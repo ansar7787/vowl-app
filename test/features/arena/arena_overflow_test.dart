@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
+import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_result_dialog.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_score_hud.dart';
+import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_rapid_judge_mechanic.dart';
+import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_speed_spell_mechanic.dart';
+import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_word_snap_mechanic.dart';
 
 void main() {
   group('1v1 Arena Overflow Resistance Verification', () {
@@ -44,15 +50,56 @@ void main() {
         await tester.pumpWidget(
           buildTestWidget(
             screenSize: size,
+            child: MediaQuery(
+              data: const MediaQueryData(
+                size: size,
+                textScaler: TextScaler.linear(1.3),
+              ),
+              child: const ArenaScoreHud(
+                myName: 'Sir Christopher Alexander Montgomery III',
+                rivalName: 'Grandmaster Elizabeth Catherine Windermere',
+                myScore: 9999,
+                rivalScore: 8888,
+                currentQuestionIndex: 4,
+                totalQuestions: 5,
+                timeRemaining: 1,
+                myDuelWins: 50,
+                rivalDuelWins: 35,
+                isAiRival: true,
+                aiTierLabel: 'MED',
+                comboStreak: 4,
+                isDark: true,
+                animateTimer: false,
+              ),
+            ),
+          ),
+        );
+
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'ArenaScoreHud gives standard full names enough width without truncation on 390px phone',
+      (tester) async {
+        const size = Size(390, 844);
+        setupScreen(tester, size);
+
+        await tester.pumpWidget(
+          buildTestWidget(
+            screenSize: size,
             child: const ArenaScoreHud(
-              myName: 'Sir Christopher Alexander Montgomery III',
-              rivalName: 'Grandmaster Elizabeth Catherine Windermere',
-              myScore: 9999,
-              rivalScore: 8888,
-              currentQuestionIndex: 4,
-              totalQuestions: 5,
-              timeRemaining: 1,
-              isDark: true,
+              myName: 'Muhammad Khan',
+              rivalName: 'Computer',
+              myScore: 240,
+              rivalScore: 180,
+              currentQuestionIndex: 2,
+              totalQuestions: 7,
+              timeRemaining: 14,
+              isAiRival: true,
+              aiTierLabel: 'MED',
+              isDark: false,
               animateTimer: false,
             ),
           ),
@@ -60,6 +107,10 @@ void main() {
 
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        final nameRender = tester.renderObject<RenderParagraph>(
+          find.text('Muhammad Khan'),
+        );
+        expect(nameRender.didExceedMaxLines, isFalse);
       },
     );
 
@@ -87,6 +138,7 @@ void main() {
               payoutCoins: 50,
               roomCode: 'VOWL-DUEL-999',
               showConfetti: false,
+              onWatchBonusAd: () async => 50,
               onRematch: () {},
               onClose: () {},
             ),
@@ -128,6 +180,14 @@ void main() {
 
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        final myNameRender = tester.renderObject<RenderParagraph>(
+          find.text('Lexicon Master'),
+        );
+        final rivalNameRender = tester.renderObject<RenderParagraph>(
+          find.text('Sophia Chen'),
+        );
+        expect(myNameRender.didExceedMaxLines, isFalse);
+        expect(rivalNameRender.didExceedMaxLines, isFalse);
       },
     );
 
@@ -358,6 +418,124 @@ void main() {
           ),
         );
 
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'SpeedSpell (11-letter word), WordSnap (10-letter word), and RapidJudge do not overflow on 320x640 with 1.3x text scale',
+      (tester) async {
+        const size = Size(320, 640);
+        setupScreen(tester, size);
+
+        const baseState = ArenaDuelState(
+          currentQuestionIndex: 0,
+          myScore: 100,
+          rivalScore: 90,
+          timeRemaining: 20,
+        );
+
+        await tester.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(
+              size: size,
+              textScaler: TextScaler.linear(1.3),
+            ),
+            child: buildTestWidget(
+              screenSize: size,
+              child: ArenaSpeedSpellMechanic(
+                challenge: const ArenaChallenge(
+                  mechanic: ArenaMechanicType.speedSpell,
+                  id: 'SS_LONG',
+                  prompt:
+                      'Fill the blanks — meaning: an instrument that measures temperature accurately',
+                  correctAnswer: 'thermometer',
+                  missingLetters: ['e', 'o', 'e'],
+                  missingPositions: [2, 5, 9],
+                  explanation: 'Thermometer.',
+                ),
+                state: baseState,
+                isDark: false,
+                isMidnight: false,
+                borderColor: AppColors.slate200,
+                textPrimary: AppColors.slate900,
+                textSecondary: AppColors.slate500,
+                onDraftChanged: (_) {},
+                onSubmitLetters: (_) {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(
+              size: size,
+              textScaler: TextScaler.linear(1.3),
+            ),
+            child: buildTestWidget(
+              screenSize: size,
+              child: ArenaWordSnapMechanic(
+                challenge: const ArenaChallenge(
+                  mechanic: ArenaMechanicType.wordSnap,
+                  id: 'WS_LONG',
+                  prompt: 'Practical contact with and observation of events',
+                  correctAnswer: 'experience',
+                  scrambledLetters: 'CNEEIRPXEE',
+                  explanation: 'Experience.',
+                ),
+                state: baseState,
+                isDark: false,
+                isMidnight: false,
+                borderColor: AppColors.slate200,
+                textPrimary: AppColors.slate900,
+                textSecondary: AppColors.slate500,
+                onSubmitWord: (_) {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(
+              size: size,
+              textScaler: TextScaler.linear(1.3),
+            ),
+            child: buildTestWidget(
+              screenSize: size,
+              child: ArenaRapidJudgeMechanic(
+                challenge: const ArenaChallenge(
+                  mechanic: ArenaMechanicType.rapidJudge,
+                  id: 'RJ_LONG',
+                  prompt: 'Judge grammar',
+                  correctAnswer: '',
+                  explanation: 'Rules.',
+                  rapidItems: [
+                    RapidJudgeItem(
+                      sentence:
+                          'Neither the senior researchers nor the lead assistant were informed about the scheduling change before noon.',
+                      isCorrect: false,
+                      rule: 'Use singular verb "was" with nearest singular noun.',
+                    ),
+                  ],
+                ),
+                state: baseState.copyWith(rapidCurrentItemIndex: 0),
+                isDark: false,
+                isMidnight: false,
+                borderColor: AppColors.slate200,
+                textPrimary: AppColors.slate900,
+                textSecondary: AppColors.slate500,
+                onJudgeItem: (_, _) {},
+              ),
+            ),
+          ),
+        );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       },

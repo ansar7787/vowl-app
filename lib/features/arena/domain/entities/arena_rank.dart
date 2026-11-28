@@ -40,21 +40,6 @@ extension ArenaRankExt on ArenaRank {
     }
   }
 
-  String get emoji {
-    switch (this) {
-      case ArenaRank.recruit:
-        return '🥉';
-      case ArenaRank.contender:
-        return '🥈';
-      case ArenaRank.gladiator:
-        return '🥇';
-      case ArenaRank.champion:
-        return '💎';
-      case ArenaRank.legend:
-        return '👑';
-    }
-  }
-
   IconData get icon {
     switch (this) {
       case ArenaRank.recruit:
@@ -82,21 +67,6 @@ extension ArenaRankExt on ArenaRank {
         return AppColors.amber500;
       case ArenaRank.legend:
         return AppColors.rose500;
-    }
-  }
-
-  List<Color> get gradientColors {
-    switch (this) {
-      case ArenaRank.recruit:
-        return const [AppColors.slate500, AppColors.slate600];
-      case ArenaRank.contender:
-        return const [AppColors.blue500, AppColors.indigo500];
-      case ArenaRank.gladiator:
-        return const [AppColors.violet500, AppColors.indigo600];
-      case ArenaRank.champion:
-        return const [AppColors.amber400, AppColors.amber600];
-      case ArenaRank.legend:
-        return const [AppColors.rose500, AppColors.amber500];
     }
   }
 

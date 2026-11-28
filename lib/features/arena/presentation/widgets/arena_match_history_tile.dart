@@ -14,12 +14,14 @@ class ArenaMatchHistoryTile extends StatefulWidget {
   final ArenaMatchRecord record;
   final bool isDark;
   final bool isMidnight;
+  final VoidCallback? onHeaderTap;
 
   const ArenaMatchHistoryTile({
     super.key,
     required this.record,
     required this.isDark,
     this.isMidnight = false,
+    this.onHeaderTap,
   });
 
   @override
@@ -50,10 +52,10 @@ class _ArenaMatchHistoryTileState extends State<ArenaMatchHistoryTile> {
         ? AppColors.emerald500
         : (record.isDraw ? AppColors.amber500 : AppColors.rose500);
     final String statusLabel = record.isWin
-        ? context.tr('arena.victory', fallback: 'VICTORY')
+        ? context.tr('arena.victory', fallback: 'Victory')
         : (record.isDraw
-              ? context.tr('arena.draw', fallback: 'DRAW')
-              : context.tr('arena.defeat', fallback: 'DEFEAT'));
+              ? context.tr('arena.draw', fallback: 'Draw')
+              : context.tr('arena.defeat', fallback: 'Defeat'));
     final IconData statusIcon = record.isWin
         ? LucideIcons.trophy
         : (record.isDraw ? LucideIcons.scale : LucideIcons.shieldAlert);
@@ -89,153 +91,166 @@ class _ArenaMatchHistoryTileState extends State<ArenaMatchHistoryTile> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              // Opponent Avatar
-              if (record.isGhostRival &&
-                  (record.opponentPhotoUrl == null ||
-                      record.opponentPhotoUrl!.isEmpty))
-                Container(
-                  width: 38.r,
-                  height: 38.r,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      colors: [AppColors.cyan400, AppColors.blue500],
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onHeaderTap,
+            child: Row(
+              children: [
+                // Opponent Avatar
+                if (record.isGhostRival &&
+                    (record.opponentPhotoUrl == null ||
+                        record.opponentPhotoUrl!.isEmpty))
+                  Container(
+                    width: 38.r,
+                    height: 38.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: isDark ? AppColors.slate800 : AppColors.slate100,
+                      border: Border.all(
+                        color: AppColors.indigo500.withValues(alpha: 0.25),
+                      ),
                     ),
-                  ),
-                  child: ClipOval(
-                    child: Image.asset(
-                      'assets/images/vowly_head.webp',
-                      fit: BoxFit.cover,
+                    child: ClipOval(
+                      child: Image.asset(
+                        'assets/images/vowly_head.webp',
+                        fit: BoxFit.cover,
+                      ),
                     ),
-                  ),
-                )
-              else
-                UserAvatar(photoUrl: record.opponentPhotoUrl, size: 38.r),
-              SizedBox(width: 10.w),
+                  )
+                else
+                  UserAvatar(photoUrl: record.opponentPhotoUrl, size: 38.r),
+                SizedBox(width: 10.w),
 
-              // Opponent Name, Rank Badge & Mode Tag
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            record.opponentName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 13.5.sp,
-                              fontWeight: FontWeight.w800,
-                              color: textPrimary,
+                // Opponent Name, Rank Badge & Mode Tag
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              record.opponentName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 13.5.sp,
+                                fontWeight: FontWeight.w800,
+                                color: textPrimary,
+                              ),
                             ),
                           ),
-                        ),
-                        SizedBox(width: 6.w),
-                        ArenaRankBadge(
-                          rank: record.opponentRank,
-                          compact: true,
-                          isDark: isDark,
-                        ),
-                      ],
+                          SizedBox(width: 6.w),
+                          ArenaRankBadge(
+                            rank: record.opponentRank,
+                            compact: true,
+                            isDark: isDark,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 3.h),
+                      Row(
+                        children: [
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 5.w,
+                              vertical: 1.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: (record.isGhostRival
+                                      ? AppColors.indigo500
+                                      : AppColors.emerald500)
+                                  .withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(4.r),
+                            ),
+                            child: Text(
+                              record.isGhostRival
+                                  ? context.tr(
+                                      'arena.ai_rival',
+                                      fallback: 'Practice Bot',
+                                    )
+                                  : context.tr(
+                                      'arena.live_pvp',
+                                      fallback: 'Live Match',
+                                    ),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 8.5.sp,
+                                fontWeight: FontWeight.w800,
+                                color: record.isGhostRival
+                                    ? AppColors.indigo500
+                                    : AppColors.emerald500,
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 6.w),
+                          Text(
+                            _formatRelativeTime(context, record.timestamp),
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 10.sp,
+                              color: textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Score & Result Pill
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 7.w,
+                        vertical: 2.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: statusColor.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(6.r),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(statusIcon, size: 11.sp, color: statusColor),
+                          SizedBox(width: 4.w),
+                          Text(
+                            statusLabel,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 9.5.sp,
+                              fontWeight: FontWeight.w900,
+                              color: statusColor,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     SizedBox(height: 3.h),
-                    Row(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 5.w,
-                            vertical: 1.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: (record.isGhostRival
-                                    ? AppColors.cyan400
-                                    : AppColors.emerald500)
-                                .withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(4.r),
-                          ),
-                          child: Text(
-                            record.isGhostRival
-                                ? context.tr(
-                                    'arena.ai_rival',
-                                    fallback: 'AI RIVAL',
-                                  )
-                                : context.tr(
-                                    'arena.live_pvp',
-                                    fallback: 'LIVE PVP',
-                                  ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 8.5.sp,
-                              fontWeight: FontWeight.w900,
-                              color: record.isGhostRival
-                                  ? AppColors.cyan400
-                                  : AppColors.emerald500,
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 6.w),
-                        Text(
-                          _formatRelativeTime(context, record.timestamp),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 10.sp,
-                            color: textSecondary,
-                          ),
-                        ),
-                      ],
+                    Text(
+                      '${record.myScore} vs ${record.rivalScore}',
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w900,
+                        color: textPrimary,
+                      ),
                     ),
                   ],
                 ),
-              ),
-
-              // Score & Result Pill
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 7.w,
-                      vertical: 2.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: statusColor.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(6.r),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(statusIcon, size: 11.sp, color: statusColor),
-                        SizedBox(width: 4.w),
-                        Text(
-                          statusLabel,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 9.5.sp,
-                            fontWeight: FontWeight.w900,
-                            color: statusColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 3.h),
-                  Text(
-                    '${record.myScore} vs ${record.rivalScore}',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w900,
-                      color: textPrimary,
-                    ),
+                if (widget.onHeaderTap != null) ...[
+                  SizedBox(width: 4.w),
+                  Icon(
+                    LucideIcons.chevronRight,
+                    size: 14.r,
+                    color: textSecondary,
                   ),
                 ],
-              ),
-            ],
+              ],
+            ),
           ),
 
           if (record.rounds.isNotEmpty) ...[
@@ -257,27 +272,43 @@ class _ArenaMatchHistoryTileState extends State<ArenaMatchHistoryTile> {
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 6.w,
-                      vertical: 3.h,
+                      horizontal: 7.w,
+                      vertical: 4.h,
                     ),
                     decoration: BoxDecoration(
                       color: chipColor.withValues(alpha: isSelected ? 0.22 : 0.10),
-                      borderRadius: BorderRadius.circular(6.r),
+                      borderRadius: BorderRadius.circular(8.r),
                       border: Border.all(
                         color: chipColor.withValues(alpha: isSelected ? 0.90 : 0.30),
                         width: isSelected ? 1.3 : 0.8,
                       ),
                     ),
-                    child: Text(
-                      r.rapidCorrectItems != null
-                          ? '${r.mechanic.icon} ${r.rapidCorrectItems}/${r.rapidTotalItems ?? 6}'
-                          : '${r.mechanic.icon} ${r.isCorrect ? "✓" : "✗"}',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 9.5.sp,
-                        fontWeight: FontWeight.w800,
-                        color: chipColor,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          r.mechanic.iconData,
+                          size: 11.sp,
+                          color: chipColor,
+                        ),
+                        SizedBox(width: 4.w),
+                        if (r.rapidCorrectItems != null)
+                          Text(
+                            '${r.rapidCorrectItems}/${r.rapidTotalItems ?? 6}',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w700,
+                              color: chipColor,
+                            ),
+                          )
+                        else
+                          Icon(
+                            r.isCorrect ? LucideIcons.check : LucideIcons.x,
+                            size: 11.sp,
+                            color: chipColor,
+                          ),
+                      ],
                     ),
                   ),
                 );
@@ -295,16 +326,30 @@ class _ArenaMatchHistoryTileState extends State<ArenaMatchHistoryTile> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '${selectedRound.mechanic.icon} ${selectedRound.mechanic.displayName}',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 10.5.sp,
-                        fontWeight: FontWeight.w900,
-                        color: selectedRound.isCorrect
-                            ? AppColors.emerald500
-                            : AppColors.rose500,
-                      ),
+                    Row(
+                      children: [
+                        Icon(
+                          selectedRound.mechanic.iconData,
+                          size: 12.sp,
+                          color: selectedRound.isCorrect
+                              ? AppColors.emerald500
+                              : AppColors.rose500,
+                        ),
+                        SizedBox(width: 6.w),
+                        Expanded(
+                          child: Text(
+                            selectedRound.mechanic.displayName,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w800,
+                              color: selectedRound.isCorrect
+                                  ? AppColors.emerald500
+                                  : AppColors.rose500,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     if (selectedRound.prompt?.isNotEmpty ?? false) ...[
                       SizedBox(height: 3.h),

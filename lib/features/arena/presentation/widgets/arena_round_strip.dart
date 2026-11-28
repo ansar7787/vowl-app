@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
@@ -42,27 +41,6 @@ class ArenaRoundStrip extends StatelessWidget {
     }
   }
 
-  IconData _iconData(ArenaMechanicType type) {
-    switch (type) {
-      case ArenaMechanicType.wordSnap:
-        return LucideIcons.zap;
-      case ArenaMechanicType.typeDuel:
-        return LucideIcons.keyboard;
-      case ArenaMechanicType.rapidJudge:
-        return LucideIcons.checkSquare;
-      case ArenaMechanicType.sentenceBuild:
-        return LucideIcons.puzzle;
-      case ArenaMechanicType.spotError:
-        return LucideIcons.target;
-      case ArenaMechanicType.mcq:
-        return LucideIcons.helpCircle;
-      case ArenaMechanicType.speedSpell:
-        return LucideIcons.trophy;
-      case ArenaMechanicType.voiceDuel:
-        return LucideIcons.mic;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final mechanic = challenge.mechanic;
@@ -87,55 +65,80 @@ class ArenaRoundStrip extends StatelessWidget {
       },
       child: Container(
         key: ValueKey<String>('${mechanic.key}_$currentRound'),
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: accentColor.withValues(alpha: isDark ? 0.12 : 0.08),
-          borderRadius: BorderRadius.circular(10.r),
+          color: accentColor.withValues(alpha: isDark ? 0.12 : 0.07),
+          borderRadius: BorderRadius.circular(14.r),
           border: Border.all(
             color: accentColor.withValues(alpha: 0.25),
             width: 1.0,
           ),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
-              mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(_iconData(mechanic), size: 12.sp, color: accentColor),
-                SizedBox(width: 5.w),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    '${mechanic.icon} ${context.tr('arena.mechanic_${mechanic.key}', fallback: mechanic.displayName).toUpperCase()}',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.8,
-                      color: accentColor,
-                    ),
+                Expanded(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        mechanic.iconData,
+                        size: 14.sp,
+                        color: accentColor,
+                      ),
+                      SizedBox(width: 6.w),
+                      Flexible(
+                        child: Text(
+                          context.tr(
+                            'arena.mechanic_${mechanic.key}',
+                            fallback: mechanic.displayName,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w800,
+                            color: accentColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                Text(
+                  context.tr(
+                    'arena.round_announce',
+                    args: ['$currentRound', '$totalRounds'],
+                    fallback: 'Round $currentRound of $totalRounds',
+                  ),
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.5.sp,
+                    fontWeight: FontWeight.w700,
+                    color: textSecondary,
                   ),
                 ),
               ],
             ),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                context.tr(
-                  'arena.round_announce',
-                  args: ['$currentRound', '$totalRounds'],
-                  fallback: 'ROUND $currentRound OF $totalRounds',
-                ),
-                softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 10.sp,
-                  letterSpacing: 0.8,
-                  fontWeight: FontWeight.w700,
-                  color: textSecondary,
-                ),
+            SizedBox(height: 4.h),
+            Text(
+              context.tr(
+                'arena.mechanic_${mechanic.key}_instr',
+                fallback: mechanic.instruction,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w500,
+                color: textSecondary,
               ),
             ),
           ],

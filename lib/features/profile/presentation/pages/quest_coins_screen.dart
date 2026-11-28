@@ -1438,6 +1438,11 @@ class VowlCoinsScreen extends StatelessWidget {
           'coin_history.arena_duel_refund',
           fallback: '1v1 Arena Draw Refund',
         );
+      case 'coin_history.arena_duel_ad_bonus':
+        return context.tr(
+          'coin_history.arena_duel_ad_bonus',
+          fallback: '1v1 Arena Video Bonus',
+        );
       case 'coin_history.referral_welcome':
         return context.tr(
           'coin_history.referral_welcome',

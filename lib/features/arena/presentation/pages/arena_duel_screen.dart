@@ -7,8 +7,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/ad_service.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -31,13 +31,13 @@ import 'package:vowl/features/arena/presentation/widgets/arena_score_hud.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_waiting_view.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_mcq_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_rapid_judge_mechanic.dart';
-import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_round_announce_card.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_sentence_build_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_speed_spell_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_spot_error_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_type_duel_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_word_snap_mechanic.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/auth/domain/usecases/update_user_coins.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 class ArenaDuelScreen extends StatelessWidget {
@@ -83,19 +83,15 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
   StreamSubscription<Map<String, dynamic>>? _rematchSubscription;
   Timer? _countdownTimer;
   Timer? _backgroundForfeitTimer;
-  Timer? _announceTimer;
   bool _isOffline = false;
   bool _hasTriggeredMatchFound = false;
   bool _hasTriggeredFirstBlood = false;
-
-  // Brief non-blocking round announce overlay tracker
-  int _lastAnnouncedRound = -1;
-  bool _showRoundAnnounce = false;
 
   // Live PvP rematch handshake state
   bool _waitingForRematchAccept = false;
   bool _isProcessingRematchNav = false;
   bool _isResultDialogOpen = false;
+  bool _watchedPostMatchRewardedAd = false;
   String? _incomingRematchRequester;
 
   @override
@@ -186,7 +182,6 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
         currentUser: user,
       );
       if (mounted) {
-        context.read<AuthBloc>().add(const AuthReloadUser());
         Navigator.of(
           context,
           rootNavigator: true,
@@ -217,7 +212,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
       if (mounted) {
         CustomSnackBar.show(
           context: context,
-          message: 'Not enough coins (30🪙 required) for rematch.',
+          message: 'Not enough coins (30 coins required) for rematch.',
           type: CustomSnackBarType.warning,
         );
       }
@@ -233,7 +228,6 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
         currentUser: user,
       );
       if (mounted) {
-        context.read<AuthBloc>().add(const AuthReloadUser());
         Navigator.of(
           context,
           rootNavigator: true,
@@ -278,20 +272,6 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
     }
   }
 
-  void _triggerRoundAnnounce(int roundIdx) {
-    if (_lastAnnouncedRound == roundIdx) return;
-    _lastAnnouncedRound = roundIdx;
-    _announceTimer?.cancel();
-    if (VowlMotion.lowAnimationModeOverride.value) return;
-
-    setState(() => _showRoundAnnounce = true);
-    _announceTimer = Timer(const Duration(milliseconds: 1100), () {
-      if (mounted) {
-        setState(() => _showRoundAnnounce = false);
-      }
-    });
-  }
-
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused ||
@@ -322,7 +302,6 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
       );
     }
     if (mounted) {
-      context.read<AuthBloc>().add(const AuthReloadUser());
       final nav = Navigator.of(context, rootNavigator: true);
       if (nav.canPop()) {
         nav.pop();
@@ -337,7 +316,6 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
     WidgetsBinding.instance.removeObserver(this);
     _backgroundForfeitTimer?.cancel();
     _countdownTimer?.cancel();
-    _announceTimer?.cancel();
     _networkSubscription?.cancel();
     _rematchSubscription?.cancel();
     super.dispose();
@@ -373,38 +351,11 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
       },
       child: Scaffold(
         backgroundColor: backgroundColor,
-        appBar: AppBar(
-          backgroundColor: isMidnight
-              ? Colors.black
-              : (isDark ? AppColors.slate900 : Colors.white),
-          surfaceTintColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: Icon(LucideIcons.x, size: 20.sp, color: textPrimary),
-            onPressed: () => _confirmExit(context),
-          ),
-          title: Row(
-            mainAxisSize: MainAxisSize.min,
+        body: SafeArea(
+          child: Stack(
             children: [
-              Icon(LucideIcons.swords, size: 18.sp, color: AppColors.indigo500),
-              SizedBox(width: 8.w),
-              Text(
-                '1v1 Arena Duel',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w800,
-                  color: textPrimary,
-                ),
-              ),
-            ],
-          ),
-          centerTitle: true,
-        ),
-        body: Stack(
-          children: [
-            Column(
-              children: [
+              Column(
+                children: [
                 if (_isOffline)
                   Container(
                     width: double.infinity,
@@ -433,7 +384,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                         SizedBox(width: 8.w),
                         Flexible(
                           child: Text(
-                            'Reconnecting to Arena... Checking network connection',
+                            'Reconnecting... Checking connection',
                             softWrap: true,
                             style: TextStyle(
                               fontSize: 11.sp,
@@ -465,7 +416,8 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                           child: Text(
                             context.tr(
                               'arena.waiting_rematch',
-                              fallback: 'Waiting for rival to accept rematch...',
+                              fallback:
+                                  'Waiting for opponent to accept rematch...',
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -539,7 +491,6 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                             di.sl<HapticService>().heavy();
                           }
                         }
-                        _triggerRoundAnnounce(state.currentQuestionIndex);
                       }
 
                       if (state.hasFirstBlood && !_hasTriggeredFirstBlood) {
@@ -549,7 +500,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                         }
                         CustomSnackBar.show(
                           context: context,
-                          message: '⚡ FIRST BLOOD! Early round advantage.',
+                          message: 'Early round lead!',
                           type: CustomSnackBarType.success,
                         );
                       }
@@ -563,7 +514,6 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                       }
 
                       if (state.isCompleted && !_isResultDialogOpen) {
-                        context.read<AuthBloc>().add(const AuthReloadUser());
                         if (di.sl.isRegistered<SoundService>()) {
                           if (state.isWinner) {
                             di.sl<SoundService>().playArenaVictory();
@@ -592,6 +542,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                         return ArenaMatchingLoader(
                           roomCode: state.session?.roomCode,
                           showShareCode: true,
+                          onCancel: () => _confirmExit(context),
                         );
                       }
 
@@ -619,15 +570,12 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                       final challenge = state.currentChallenge;
                       if (challenge == null) {
                         return const ArenaMatchingLoader(
-                          customMessage: 'Loading next pentathlon round...',
+                          customMessage: 'Loading next round...',
                         );
                       }
 
                       return Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppSpacing.compact,
-                          vertical: 12.h,
-                        ),
+                        padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
@@ -702,7 +650,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                               ),
                             ),
 
-                            SizedBox(height: 14.h),
+                            SizedBox(height: 12.h),
 
                             // Active Round Strip + Mechanic Dispatch
                             Expanded(
@@ -732,69 +680,40 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                                       roundState.session?.challenges.length ??
                                       7;
 
-                                  return Stack(
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
                                     children: [
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.stretch,
-                                        children: [
-                                          ArenaRoundStrip(
-                                            challenge: activeChal,
-                                            currentRound:
-                                                roundState.currentQuestionIndex +
-                                                1,
-                                            totalRounds: totalRounds,
-                                            isDark: isDark,
-                                          ),
-                                          SizedBox(height: 10.h),
-                                          Expanded(
-                                            child: AnimatedSwitcher(
-                                              duration: VowlMotion.fast,
-                                              switchInCurve: Curves.easeOut,
-                                              switchOutCurve: Curves.easeIn,
-                                              child: KeyedSubtree(
-                                                key: ValueKey<int>(
-                                                  roundState
-                                                      .currentQuestionIndex,
-                                                ),
-                                                child: _buildRoundWidget(
-                                                  challenge: activeChal,
-                                                  state: roundState,
-                                                  user: user,
-                                                  isDark: isDark,
-                                                  isMidnight: isMidnight,
-                                                  borderColor: borderColor,
-                                                  textPrimary: textPrimary,
-                                                  textSecondary: textSecondary,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                      ArenaRoundStrip(
+                                        challenge: activeChal,
+                                        currentRound:
+                                            roundState.currentQuestionIndex + 1,
+                                        totalRounds: totalRounds,
+                                        isDark: isDark,
                                       ),
-                                      if (_showRoundAnnounce &&
-                                          !roundState.isAnswered)
-                                        Positioned.fill(
-                                          child: GestureDetector(
-                                            behavior:
-                                                HitTestBehavior.translucent,
-                                            onTap: () => setState(
-                                              () => _showRoundAnnounce = false,
+                                      SizedBox(height: 10.h),
+                                      Expanded(
+                                        child: AnimatedSwitcher(
+                                          duration: VowlMotion.fast,
+                                          switchInCurve: Curves.easeOut,
+                                          switchOutCurve: Curves.easeIn,
+                                          child: KeyedSubtree(
+                                            key: ValueKey<int>(
+                                              roundState.currentQuestionIndex,
                                             ),
-                                            child: IgnorePointer(
-                                              child: ArenaRoundAnnounceCard(
-                                                roundNumber:
-                                                    roundState
-                                                        .currentQuestionIndex +
-                                                    1,
-                                                totalRounds: totalRounds,
-                                                mechanic: activeChal.mechanic,
-                                                isDark: isDark,
-                                                isMidnight: isMidnight,
-                                              ),
+                                            child: _buildRoundWidget(
+                                              challenge: activeChal,
+                                              state: roundState,
+                                              user: user,
+                                              isDark: isDark,
+                                              isMidnight: isMidnight,
+                                              borderColor: borderColor,
+                                              textPrimary: textPrimary,
+                                              textSecondary: textSecondary,
                                             ),
                                           ),
                                         ),
+                                      ),
                                     ],
                                   );
                                 },
@@ -810,15 +729,16 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
             ),
 
             // Incoming PvP Rematch Request Overlay
-            if (_incomingRematchRequester != null && authUser != null)
-              Positioned.fill(
-                child: ArenaRematchOverlay(
-                  requesterName: _incomingRematchRequester!,
-                  onAccept: () => _acceptIncomingRematch(authUser),
-                  onDecline: _declineIncomingRematch,
+              if (_incomingRematchRequester != null && authUser != null)
+                Positioned.fill(
+                  child: ArenaRematchOverlay(
+                    requesterName: _incomingRematchRequester!,
+                    onAccept: () => _acceptIncomingRematch(authUser),
+                    onDecline: _declineIncomingRematch,
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -927,16 +847,117 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
     }
   }
 
+  void _popDuelRoute(BuildContext context) {
+    if (!context.mounted) return;
+    final nav = Navigator.of(context, rootNavigator: true);
+    if (nav.canPop()) {
+      nav.pop();
+    } else {
+      GoRouter.maybeOf(context)?.go(AppRouter.gamesRoute);
+    }
+  }
+
+  void _exitAfterMatchCompletion(BuildContext context) {
+    bool isPrem = false;
+    try {
+      final authBloc = context.read<AuthBloc>();
+      isPrem = authBloc.state.user?.isPremium ?? false;
+      authBloc.add(AuthRefreshUser());
+    } catch (_) {}
+    if (!isPrem && di.sl.isRegistered<AdService>()) {
+      final adService = di.sl<AdService>();
+      adService.recordLevelCompletion();
+      if (!_watchedPostMatchRewardedAd) {
+        adService.showInterstitialAd(
+          isPremium: false,
+          onDismissed: () => _popDuelRoute(context),
+        );
+        return;
+      }
+    }
+    _popDuelRoute(context);
+  }
+
+  Future<int?> _claimPostMatchAdBonus(
+    BuildContext context,
+    int bonusAmount,
+  ) async {
+    final user = context.read<AuthBloc>().state.user;
+    if (user == null || user.isPremium || _watchedPostMatchRewardedAd) {
+      return null;
+    }
+    if (!di.sl.isRegistered<AdService>()) return null;
+
+    final completer = Completer<int?>();
+    var rewardEarned = false;
+
+    di.sl<AdService>().showRewardedAd(
+      context: context,
+      isPremium: false,
+      onUserEarnedReward: (_) {
+        rewardEarned = true;
+      },
+      onDismissed: () async {
+        if (!rewardEarned) {
+          if (!completer.isCompleted) completer.complete(null);
+          return;
+        }
+        _watchedPostMatchRewardedAd = true;
+        try {
+          var credited = true;
+          if (di.sl.isRegistered<UpdateUserCoins>()) {
+            final res = await di.sl<UpdateUserCoins>()(
+              UpdateUserCoinsParams(
+                amountChange: bonusAmount,
+                title: 'coin_history.arena_duel_ad_bonus',
+                isEarned: true,
+              ),
+            );
+            res.fold((_) => credited = false, (_) => credited = true);
+          }
+          if (!credited) {
+            if (context.mounted) {
+              CustomSnackBar.show(
+                context: context,
+                message: 'Could not credit bonus coins. Please try again.',
+                type: CustomSnackBarType.error,
+              );
+            }
+            if (!completer.isCompleted) completer.complete(null);
+            return;
+          }
+          if (context.mounted) {
+            try {
+              final authBloc = context.read<AuthBloc>();
+              authBloc.add(
+                AuthCoinsAwardedOptimistic(
+                  amount: bonusAmount,
+                  titleKey: 'coin_history.arena_duel_ad_bonus',
+                ),
+              );
+              authBloc.add(AuthRefreshUser());
+            } catch (_) {}
+            CustomSnackBar.show(
+              context: context,
+              message: '+$bonusAmount bonus coins added!',
+              type: CustomSnackBarType.success,
+            );
+          }
+          if (!completer.isCompleted) completer.complete(bonusAmount);
+        } catch (e) {
+          debugPrint('[ArenaDuelScreen] Post-match ad bonus error: $e');
+          if (!completer.isCompleted) completer.complete(null);
+        }
+      },
+    );
+
+    return completer.future;
+  }
+
   void _confirmExit(BuildContext context) {
     final cubit = context.read<ArenaDuelCubit>();
     if (cubit.state.isCompleted) {
-      context.read<AuthBloc>().add(const AuthReloadUser());
-      final nav = Navigator.of(context, rootNavigator: true);
-      if (nav.canPop()) {
-        nav.pop();
-      } else {
-        GoRouter.of(context).go(AppRouter.gamesRoute);
-      }
+      _exitAfterMatchCompletion(context);
       return;
     }
 
@@ -955,13 +976,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
           );
         }
         if (context.mounted) {
-          context.read<AuthBloc>().add(const AuthReloadUser());
-          final nav = Navigator.of(context, rootNavigator: true);
-          if (nav.canPop()) {
-            nav.pop();
-          } else {
-            GoRouter.of(context).go(AppRouter.gamesRoute);
-          }
+          _popDuelRoute(context);
         }
       },
     );
@@ -973,6 +988,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
 
     final authState = context.read<AuthBloc>().state;
     final currentUserId = authState.user?.id ?? '';
+    final isPremiumUser = authState.user?.isPremium ?? false;
     final session = state.session;
     final rivalName = session?.opponentName(currentUserId) ?? 'Challenger';
     final rivalPhoto = session?.opponentPhotoUrl(currentUserId);
@@ -982,6 +998,9 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
     final myPhoto =
         session?.myPhotoUrl(currentUserId) ?? authState.user?.photoUrl;
     final totalRounds = session?.challenges.length ?? 7;
+    final bonusAmount = (state.isWinner || state.isDraw)
+        ? state.payoutCoins.clamp(10, 100)
+        : 20;
 
     showDialog<void>(
       context: context,
@@ -1008,6 +1027,12 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
         myDuelWins: authState.user?.duelWins ?? 0,
         rivalDuelWins: session?.opponentDuelWins(currentUserId) ?? 0,
         roundResults: state.roundResults,
+        isPremium: isPremiumUser,
+        initialAdBonusClaimed: _watchedPostMatchRewardedAd,
+        onWatchBonusAd:
+            (!isPremiumUser && di.sl.isRegistered<AdService>())
+            ? () => _claimPostMatchAdBonus(context, bonusAmount)
+            : null,
         onRematch: () {
           if (authState.status == AuthStatus.authenticated &&
               authState.user != null) {
@@ -1017,13 +1042,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
         onClose: () {
           _isResultDialogOpen = false;
           Navigator.of(dialogCtx).pop();
-          context.read<AuthBloc>().add(const AuthReloadUser());
-          final nav = Navigator.of(context, rootNavigator: true);
-          if (nav.canPop()) {
-            nav.pop();
-          } else {
-            GoRouter.of(context).go(AppRouter.gamesRoute);
-          }
+          _exitAfterMatchCompletion(context);
         },
       ),
     ).whenComplete(() {
@@ -1038,7 +1057,10 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
     BuildContext dialogCtx,
   ) async {
     final authState = context.read<AuthBloc>().state;
-    final currentUser = authState.user ?? user;
+    final liveUser = authState.user;
+    final currentUser = (liveUser != null && liveUser.coins >= user.coins)
+        ? liveUser
+        : user;
 
     if (!await ArenaNetworkHelper.ensureOnline(context)) return;
     if (!context.mounted) return;
@@ -1049,8 +1071,11 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
         user: currentUser,
         onRefuelSuccess: () {
           if (context.mounted) {
-            context.read<AuthBloc>().add(const AuthReloadUser());
-            _triggerRematch(context, currentUser, completedSession, dialogCtx);
+            final refreshed = context.read<AuthBloc>().state.user;
+            final updatedUser = (refreshed != null && refreshed.coins >= 30)
+                ? refreshed
+                : currentUser.copyWith(coins: currentUser.coins + 30);
+            _triggerRematch(context, updatedUser, completedSession, dialogCtx);
           }
         },
       );
@@ -1079,7 +1104,6 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
           previousOpponentDuelWins: oppWins,
         );
         if (context.mounted) {
-          context.read<AuthBloc>().add(const AuthReloadUser());
           Navigator.of(
             context,
             rootNavigator: true,
@@ -1110,8 +1134,10 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
         if (context.mounted) {
           CustomSnackBar.show(
             context: context,
-            message:
-                '⚔️ ${context.tr('arena.rematch_sent', fallback: 'Rematch request sent to rival!')}',
+            message: context.tr(
+              'arena.rematch_sent',
+              fallback: 'Rematch request sent.',
+            ),
             type: CustomSnackBarType.info,
           );
         }

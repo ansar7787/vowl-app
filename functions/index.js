@@ -1351,3 +1351,49 @@ exports.validateIAPReceipt = onCall(async (request) => {
     throw new HttpsError('internal', 'Purchase validation failed');
   }
 });
+
+// Sweeps abandoned 1v1 matchmaking queue tickets (>15m) and expired rooms (>24h)
+// daily in bounded batches to prevent storage bloat and read/index overhead.
+exports.cleanupStaleArenaData = onSchedule('30 3 * * *', async () => {
+  const db = admin.firestore();
+  const nowMs = Date.now();
+  const queueCutoff = admin.firestore.Timestamp.fromMillis(nowMs - 15 * 60 * 1000);
+  const roomCutoff = admin.firestore.Timestamp.fromMillis(nowMs - 24 * 60 * 60 * 1000);
+
+  let deletedQueues = 0;
+  let deletedRooms = 0;
+
+  try {
+    const staleQueueSnap = await db
+      .collection('arena_queue')
+      .where('createdAt', '<=', queueCutoff)
+      .limit(200)
+      .get();
+
+    if (!staleQueueSnap.empty) {
+      const batch = db.batch();
+      staleQueueSnap.docs.forEach((doc) => batch.delete(doc.ref));
+      await batch.commit();
+      deletedQueues = staleQueueSnap.size;
+    }
+
+    const staleRoomsSnap = await db
+      .collection('arena_rooms')
+      .where('createdAt', '<=', roomCutoff)
+      .limit(100)
+      .get();
+
+    if (!staleRoomsSnap.empty) {
+      await Promise.all(
+        staleRoomsSnap.docs.map((doc) => db.recursiveDelete(doc.ref)),
+      );
+      deletedRooms = staleRoomsSnap.size;
+    }
+
+    console.log(
+      `Arena cleanup complete: deleted ${deletedQueues} stale queue tickets and ${deletedRooms} expired rooms.`,
+    );
+  } catch (error) {
+    console.error('Arena cleanup failed:', error);
+  }
+});

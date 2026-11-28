@@ -621,6 +621,8 @@ void main() {
           of: progressCard,
           matching: find.byType(ScaleButton),
         );
+        await tester.ensureVisible(tapTarget);
+        await tester.pumpAndSettle();
         await tester.tap(tapTarget);
         await tester.pumpAndSettle();
 
@@ -903,6 +905,8 @@ void main() {
 
         expect(find.byType(BeginnerMilestoneCard), findsNothing);
         expect(find.byType(BentoArena), findsOneWidget);
+        expect(find.text('1v1 Duel Arena'), findsOneWidget);
+        expect(find.text('Play 1v1'), findsOneWidget);
       },
     );
   });

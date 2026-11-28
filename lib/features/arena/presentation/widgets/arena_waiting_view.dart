@@ -65,13 +65,12 @@ class ArenaWaitingView extends StatelessWidget {
                   ),
                   SizedBox(width: 6.w),
                   Text(
-                    'PENTATHLON MATCH COMPLETE',
+                    'Match Complete',
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.0,
+                      fontSize: 11.5.sp,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.indigo500,
                     ),
                   ),
@@ -81,28 +80,24 @@ class ArenaWaitingView extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
 
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              'WAITING FOR RIVAL TO FINISH',
-              textAlign: TextAlign.center,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 19.sp,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 0.5,
-                color: textPrimary,
-              ),
+          Text(
+            'Waiting for opponent',
+            textAlign: TextAlign.center,
+            softWrap: true,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 19.sp,
+              fontWeight: FontWeight.w800,
+              color: textPrimary,
             ),
           ),
           SizedBox(height: 6.h),
           Text(
-            'All ${state.session?.challenges.length ?? 7} rounds submitted. Rival is concluding their match.',
+            'All ${state.session?.challenges.length ?? 7} rounds submitted. Waiting for opponent to finish.',
             textAlign: TextAlign.center,
             softWrap: true,
             style: TextStyle(
-              fontSize: 12.5.sp,
+              fontSize: 13.sp,
               fontWeight: FontWeight.w500,
               color: textSecondary,
             ),
@@ -124,7 +119,7 @@ class ArenaWaitingView extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    // User Locked Side
+                    // Player Score Side
                     Expanded(
                       child: Column(
                         children: [
@@ -149,38 +144,31 @@ class ArenaWaitingView extends StatelessWidget {
                             ),
                             alignment: Alignment.center,
                             child: user.photoUrl == null
-                                ? FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(
-                                      user.safeDisplayName.isNotEmpty
-                                          ? user.safeDisplayName[0]
-                                                .toUpperCase()
-                                          : 'Y',
-                                      softWrap: true,
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 18.sp,
-                                        fontWeight: FontWeight.w800,
-                                        color: AppColors.indigo500,
-                                      ),
+                                ? Text(
+                                    user.safeDisplayName.isNotEmpty
+                                        ? user.safeDisplayName[0].toUpperCase()
+                                        : 'Y',
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 18.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.indigo500,
                                     ),
                                   )
                                 : null,
                           ),
                           SizedBox(height: 8.h),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              user.safeDisplayName,
-                              softWrap: true,
-                              maxLines: 2,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 13.sp,
-                                fontWeight: FontWeight.w700,
-                                color: textPrimary,
-                              ),
+                          Text(
+                            user.safeDisplayName,
+                            softWrap: true,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 13.5.sp,
+                              fontWeight: FontWeight.w700,
+                              color: textPrimary,
                             ),
                           ),
                           SizedBox(height: 4.h),
@@ -195,17 +183,15 @@ class ArenaWaitingView extends StatelessWidget {
                               ),
                               borderRadius: BorderRadius.circular(6.r),
                             ),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                'LOCKED: ${state.myScore} PTS',
-                                softWrap: true,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.emerald500,
-                                ),
+                            child: Text(
+                              'Score: ${state.myScore} pts',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 10.5.sp,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.emerald500,
                               ),
                             ),
                           ),
@@ -233,14 +219,14 @@ class ArenaWaitingView extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                             color: textPrimary,
                           ),
                         ),
                       ),
                     ),
 
-                    // Rival Side
+                    // Opponent Side
                     Expanded(
                       child: Column(
                         children: [
@@ -251,16 +237,13 @@ class ArenaWaitingView extends StatelessWidget {
                               height: 50.r,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    AppColors.teal500,
-                                    AppColors.blue500,
-                                  ],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
+                                color: isDark
+                                    ? AppColors.slate700
+                                    : AppColors.slate100,
                                 border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.2),
+                                  color: AppColors.indigo500.withValues(
+                                    alpha: 0.25,
+                                  ),
                                 ),
                               ),
                               child: ClipOval(
@@ -293,37 +276,31 @@ class ArenaWaitingView extends StatelessWidget {
                               ),
                               alignment: Alignment.center,
                               child: rivalPhoto == null || rivalPhoto!.isEmpty
-                                  ? FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Text(
-                                        rivalName.isNotEmpty
-                                            ? rivalName[0].toUpperCase()
-                                            : 'R',
-                                        softWrap: true,
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 18.sp,
-                                          fontWeight: FontWeight.w800,
-                                          color: AppColors.rose500,
-                                        ),
+                                  ? Text(
+                                      rivalName.isNotEmpty
+                                          ? rivalName[0].toUpperCase()
+                                          : 'R',
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 18.sp,
+                                        fontWeight: FontWeight.w800,
+                                        color: AppColors.rose500,
                                       ),
                                     )
                                   : null,
                             ),
                           SizedBox(height: 8.h),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              rivalName,
-                              softWrap: true,
-                              maxLines: 2,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 13.sp,
-                                fontWeight: FontWeight.w700,
-                                color: textPrimary,
-                              ),
+                          Text(
+                            rivalName,
+                            softWrap: true,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 13.5.sp,
+                              fontWeight: FontWeight.w700,
+                              color: textPrimary,
                             ),
                           ),
                           SizedBox(height: 4.h),
@@ -336,17 +313,15 @@ class ArenaWaitingView extends StatelessWidget {
                               color: AppColors.amber500.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(6.r),
                             ),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                'RIVAL: ${state.rivalScore} PTS',
-                                softWrap: true,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.amber500,
-                                ),
+                            child: Text(
+                              'Opponent: ${state.rivalScore} pts',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 10.5.sp,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.amber500,
                               ),
                             ),
                           ),
@@ -358,7 +333,7 @@ class ArenaWaitingView extends StatelessWidget {
 
                 SizedBox(height: 18.h),
 
-                // Modern Linear Indicator (Never 2019 Spinner)
+                // Linear Progress Indicator
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
                   child: LinearProgressIndicator(
@@ -373,11 +348,10 @@ class ArenaWaitingView extends StatelessWidget {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  'Waiting for rival to finish...',
+                  'Finishing up...',
                   softWrap: true,
                   style: TextStyle(
-                    fontSize: 11.sp,
-                    fontStyle: FontStyle.italic,
+                    fontSize: 11.5.sp,
                     color: textSecondary,
                   ),
                 ),
@@ -398,25 +372,25 @@ class ArenaWaitingView extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(LucideIcons.zap, size: 16.sp, color: AppColors.amber500),
+                Icon(LucideIcons.clock, size: 16.sp, color: AppColors.amber500),
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Speed Tiebreaker Active',
+                        'Speed tiebreaker',
                         softWrap: true,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 12.5.sp,
+                          fontWeight: FontWeight.w700,
                           color: textPrimary,
                         ),
                       ),
                       SizedBox(height: 2.h),
                       Text(
-                        'If points tie, the faster player wins. Every second counts!',
+                        'If scores tie, the faster player wins.',
                         softWrap: true,
                         style: TextStyle(
                           fontSize: 11.sp,

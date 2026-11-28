@@ -373,69 +373,6 @@ class ArenaCurriculumEngine {
     return generateQuestions(count: count, seed: seed);
   }
 
-  /// Generates questions with a progressive difficulty curve:
-  /// Round 1-2: Easy (or untagged fallback)
-  /// Round 3-4: Medium
-  /// Round 5: Hard
-  static Future<List<ArenaQuestion>> generateProgressiveQuestionsAsync({
-    int count = 5,
-    int? seed,
-    QuestService? questService,
-  }) async {
-    final questions = await generateQuestionsAsync(
-      count: count * 2, // Get extra to have selection pool
-      seed: seed,
-      questService: questService,
-    );
-
-    if (questions.length < count) return questions;
-
-    // Sort by difficulty: easy first, then medium, then hard
-    final easy = questions.where((q) => q.difficulty == 'easy').toList();
-    final medium = questions.where((q) => q.difficulty == 'medium').toList();
-    final hard = questions.where((q) => q.difficulty == 'hard').toList();
-    final untagged = questions.where((q) => q.difficulty == null).toList();
-
-    // Progressive curve: easy, easy, medium, medium, hard
-    final progressive = <ArenaQuestion>[];
-    // Round 1-2: easy (or untagged fallback)
-    final easyPool = [...easy, ...untagged];
-    for (int i = 0; i < 2 && easyPool.isNotEmpty; i++) {
-      progressive.add(easyPool.removeAt(0));
-    }
-    // Round 3-4: medium (or remaining easy/untagged)
-    final medPool = [...medium, ...easyPool];
-    for (
-      int i = 0;
-      i < 2 && medPool.isNotEmpty && progressive.length < 4;
-      i++
-    ) {
-      final q = medPool.removeAt(0);
-      if (!progressive.any((p) => p.question == q.question)) {
-        progressive.add(q);
-      }
-    }
-    // Round 5: hard (or remaining medium)
-    final hardPool = [...hard, ...medPool];
-    for (final q in hardPool) {
-      if (progressive.length >= count) break;
-      if (!progressive.any((p) => p.question == q.question)) {
-        progressive.add(q);
-        break;
-      }
-    }
-
-    // Fill any remaining with whatever's available
-    for (final q in questions) {
-      if (progressive.length >= count) break;
-      if (!progressive.any((p) => p.question == q.question)) {
-        progressive.add(q);
-      }
-    }
-
-    return progressive.take(count).toList();
-  }
-
   /// Loads dedicated 1v1 Arena batches from `assets/curriculum/arena/`
   /// supporting up to 20 batches per discipline, aiming for [count] questions.
   static Future<List<ArenaQuestion>> _loadDedicatedArenaBatches(

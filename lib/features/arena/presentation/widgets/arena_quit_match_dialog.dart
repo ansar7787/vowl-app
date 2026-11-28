@@ -132,13 +132,6 @@ class ArenaQuitMatchDialog extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.indigo500,
                     borderRadius: BorderRadius.circular(12.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.indigo500.withValues(alpha: 0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
                   ),
                   child: Text(
                     isWaitingLobby ? 'Keep Waiting' : 'Keep Playing',
@@ -161,7 +154,7 @@ class ArenaQuitMatchDialog extends StatelessWidget {
                   height: 38.h,
                   alignment: Alignment.center,
                   child: Text(
-                    isWaitingLobby ? 'Leave Room' : 'Forfeit (-30🪙)',
+                    isWaitingLobby ? 'Leave Room' : 'Forfeit (30 coins)',
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 13.sp,

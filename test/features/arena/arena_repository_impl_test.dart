@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/features/arena/data/repositories/arena_repository_impl.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/domain/entities/arena_match_record.dart';
@@ -364,6 +365,7 @@ void main() {
     test('writeMatchHistory trims oldest records past 50-doc cap and getMatchHistory parses results', () async {
       final historyColl = MockCollectionReference();
       final orderedQuery = MockQuery();
+      final pruneQuery = MockQuery();
       final limitedQuery = MockQuery();
       final existingQuerySnap = MockQuerySnapshot();
       final newDocRef = MockDocumentReference();
@@ -374,7 +376,8 @@ void main() {
       when(() => newDocRef.id).thenReturn('REC_NEW');
       when(() => historyColl.orderBy('timestamp', descending: true))
           .thenReturn(orderedQuery);
-      when(() => orderedQuery.get()).thenAnswer((_) async => existingQuerySnap);
+      when(() => orderedQuery.limit(65)).thenReturn(pruneQuery);
+      when(() => pruneQuery.get()).thenAnswer((_) async => existingQuerySnap);
       when(() => orderedQuery.limit(50)).thenReturn(limitedQuery);
       when(() => firestore.batch()).thenReturn(batch);
       when(() => batch.commit()).thenAnswer((_) async {});
@@ -436,8 +439,282 @@ void main() {
       expect(batch.deletedDocIds, ['OLD_49', 'OLD_50']);
 
       final fetched = await repo.getMatchHistory(userId: hostUser.id, limit: 50);
-      expect(fetched.length, 51);
+      expect(fetched.length, 50);
       expect(fetched.first.id, 'OLD_0');
+    });
+
+    test('writeMatchHistory persists locally and getMatchHistory returns cached record when Firestore fails', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+
+      final historyColl = MockCollectionReference();
+      final newDocRef = MockDocumentReference();
+      final orderedQuery = MockQuery();
+      final pruneQuery = MockQuery();
+      final limitedQuery = MockQuery();
+
+      when(() => userDocRef.collection('arena_match_history')).thenReturn(historyColl);
+      when(() => historyColl.doc('REC_LOCAL_1')).thenReturn(newDocRef);
+      when(() => historyColl.orderBy('timestamp', descending: true)).thenReturn(orderedQuery);
+      when(() => orderedQuery.limit(65)).thenReturn(pruneQuery);
+      when(() => pruneQuery.get()).thenThrow(Exception('PERMISSION_DENIED'));
+      when(() => orderedQuery.limit(50)).thenReturn(limitedQuery);
+      when(() => limitedQuery.get()).thenThrow(Exception('PERMISSION_DENIED'));
+      when(() => firestore.batch()).thenThrow(Exception('PERMISSION_DENIED'));
+
+      final repo = ArenaRepositoryImpl(
+        firestore,
+        _SequenceRandom([1]),
+        prefs,
+      );
+      final localRecord = ArenaMatchRecord(
+        id: 'REC_LOCAL_1',
+        roomCode: 'VOWL-AI-123456',
+        opponentName: 'Computer',
+        opponentRank: ArenaRank.contender,
+        isGhostRival: true,
+        result: 'win',
+        myScore: 480,
+        rivalScore: 390,
+        myCorrectCount: 6,
+        rivalCorrectCount: 4,
+        rounds: const [
+          ArenaRoundResult(
+            mechanic: ArenaMechanicType.mcq,
+            isCorrect: true,
+            myTimeMs: 2500,
+            myPoints: 82,
+          ),
+        ],
+        timestamp: DateTime(2026, 11, 28, 12, 0),
+      );
+
+      await repo.writeMatchHistory(userId: hostUser.id, record: localRecord);
+
+      final fetched = await repo.getMatchHistory(userId: hostUser.id, limit: 50);
+      expect(fetched.length, 1);
+      expect(fetched.first.id, 'REC_LOCAL_1');
+      expect(fetched.first.myScore, 480);
+    });
+
+    test('getMatchHistory merges unsynced local records with Firestore docs without duplicates', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+
+      final historyColl = MockCollectionReference();
+      final orderedQuery = MockQuery();
+      final pruneQuery = MockQuery();
+      final limitedQuery = MockQuery();
+      final querySnap = MockQuerySnapshot();
+      final newDocRef = MockDocumentReference();
+
+      when(() => userDocRef.collection('arena_match_history')).thenReturn(historyColl);
+      when(() => historyColl.doc(any())).thenReturn(newDocRef);
+      when(() => historyColl.orderBy('timestamp', descending: true)).thenReturn(orderedQuery);
+      when(() => orderedQuery.limit(65)).thenReturn(pruneQuery);
+      when(() => pruneQuery.get()).thenThrow(Exception('OFFLINE'));
+      when(() => firestore.batch()).thenThrow(Exception('OFFLINE'));
+      when(() => orderedQuery.limit(50)).thenReturn(limitedQuery);
+      when(() => limitedQuery.get()).thenAnswer((_) async => querySnap);
+
+      final cloudDoc = MockQueryDocumentSnapshot();
+      when(() => cloudDoc.id).thenReturn('REC_CLOUD');
+      when(() => cloudDoc.data()).thenReturn({
+        'id': 'REC_CLOUD',
+        'roomCode': 'VOWL-DUEL-111222',
+        'opponentName': 'CloudRival',
+        'opponentRank': ArenaRank.recruit.key,
+        'isGhostRival': false,
+        'result': 'loss',
+        'myScore': 310,
+        'rivalScore': 420,
+        'myCorrectCount': 4,
+        'rivalCorrectCount': 6,
+        'rounds': <dynamic>[],
+        'timestamp': Timestamp.fromDate(DateTime(2026, 11, 28, 10, 0)),
+      });
+      when(() => querySnap.docs).thenReturn([cloudDoc]);
+
+      final repo = ArenaRepositoryImpl(
+        firestore,
+        _SequenceRandom([1]),
+        prefs,
+      );
+
+      final unsyncedLocal = ArenaMatchRecord(
+        id: 'REC_LOCAL_ONLY',
+        roomCode: 'VOWL-AI-777888',
+        opponentName: 'Practice Bot',
+        opponentRank: ArenaRank.gladiator,
+        isGhostRival: true,
+        result: 'win',
+        myScore: 530,
+        rivalScore: 410,
+        myCorrectCount: 7,
+        rivalCorrectCount: 5,
+        rounds: const [],
+        timestamp: DateTime(2026, 11, 28, 12, 30),
+      );
+
+      await repo.writeMatchHistory(userId: hostUser.id, record: unsyncedLocal);
+
+      final fetched = await repo.getMatchHistory(userId: hostUser.id, limit: 50);
+      expect(fetched.map((r) => r.id).toList(), ['REC_LOCAL_ONLY', 'REC_CLOUD']);
+    });
+
+    test('getMatchHistory serves repeat opens from memory cache and writeMatchHistory skips prune reads under 50 docs', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+
+      final historyColl = MockCollectionReference();
+      final orderedQuery = MockQuery();
+      final limited50Query = MockQuery();
+      final pruneQuery = MockQuery();
+      final querySnap = MockQuerySnapshot();
+      final newDocRef = MockDocumentReference();
+
+      when(() => userDocRef.collection('arena_match_history')).thenReturn(historyColl);
+      when(() => historyColl.doc(any())).thenReturn(newDocRef);
+      when(() => newDocRef.set(any())).thenAnswer((_) async {});
+      when(() => historyColl.orderBy('timestamp', descending: true)).thenReturn(orderedQuery);
+      when(() => orderedQuery.limit(50)).thenReturn(limited50Query);
+      when(() => orderedQuery.limit(65)).thenReturn(pruneQuery);
+      when(() => limited50Query.get()).thenAnswer((_) async => querySnap);
+
+      final cloudDoc = MockQueryDocumentSnapshot();
+      when(() => cloudDoc.id).thenReturn('REC_BASE');
+      when(() => cloudDoc.data()).thenReturn({
+        'id': 'REC_BASE',
+        'roomCode': 'VOWL-AI-101010',
+        'opponentName': 'Bot Alpha',
+        'opponentRank': ArenaRank.recruit.key,
+        'isGhostRival': true,
+        'result': 'win',
+        'myScore': 450,
+        'rivalScore': 350,
+        'rounds': <dynamic>[],
+        'timestamp': Timestamp.fromDate(DateTime(2026, 11, 28, 9, 0)),
+      });
+      when(() => querySnap.docs).thenReturn([cloudDoc]);
+
+      final repo = ArenaRepositoryImpl(firestore, _SequenceRandom([1]), prefs);
+
+      // 1. First read fetches from Firestore once (knows count = 1 < 50).
+      final first = await repo.getMatchHistory(userId: hostUser.id, limit: 50);
+      expect(first.map((r) => r.id), ['REC_BASE']);
+
+      // 2. Subsequent writes under 50 docs do 0 prune reads and keep memory cache hot.
+      await repo.writeMatchHistory(
+        userId: hostUser.id,
+        record: ArenaMatchRecord(
+          id: 'REC_SECOND',
+          roomCode: 'VOWL-AI-202020',
+          opponentName: 'Bot Beta',
+          opponentRank: ArenaRank.contender,
+          isGhostRival: true,
+          result: 'win',
+          myScore: 520,
+          rivalScore: 410,
+          myCorrectCount: 6,
+          rivalCorrectCount: 5,
+          rounds: const [],
+          timestamp: DateTime(2026, 11, 28, 11, 0),
+        ),
+      );
+
+      // 3. Repeat getMatchHistory (both limit: 50 & limit: 3) serves from memory with 0 extra Firestore reads.
+      final second50 = await repo.getMatchHistory(userId: hostUser.id, limit: 50);
+      final second3 = await repo.getMatchHistory(userId: hostUser.id, limit: 3);
+
+      expect(second50.map((r) => r.id), ['REC_SECOND', 'REC_BASE']);
+      expect(second3.map((r) => r.id), ['REC_SECOND', 'REC_BASE']);
+
+      verify(() => limited50Query.get()).called(1);
+      verifyNever(() => pruneQuery.get());
+      verify(() => newDocRef.set(any())).called(1);
+    });
+
+    test('getMatchHistory with small limit=3 full page does not falsely assume <50 total docs', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+
+      final historyColl = MockCollectionReference();
+      final orderedQuery = MockQuery();
+      final limited3Query = MockQuery();
+      final pruneQuery = MockQuery();
+      final query3Snap = MockQuerySnapshot();
+      final newDocRef = MockDocumentReference();
+      final batch = MockWriteBatch();
+
+      when(() => userDocRef.collection('arena_match_history')).thenReturn(historyColl);
+      when(() => historyColl.doc(any())).thenReturn(newDocRef);
+      when(() => newDocRef.id).thenReturn('REC_NEW_SMALL_PAGE');
+      when(() => historyColl.orderBy('timestamp', descending: true)).thenReturn(orderedQuery);
+      when(() => orderedQuery.limit(3)).thenReturn(limited3Query);
+      when(() => orderedQuery.limit(65)).thenReturn(pruneQuery);
+      when(() => firestore.batch()).thenReturn(batch);
+      when(() => batch.commit()).thenAnswer((_) async {});
+
+      final docs3 = List<QueryDocumentSnapshot<Map<String, dynamic>>>.generate(3, (i) {
+        final d = MockQueryDocumentSnapshot();
+        when(() => d.id).thenReturn('EXIST_$i');
+        when(() => d.data()).thenReturn({
+          'id': 'EXIST_$i',
+          'roomCode': 'VOWL-AI-$i',
+          'opponentName': 'Bot',
+          'opponentRank': ArenaRank.recruit.key,
+          'isGhostRival': true,
+          'result': 'win',
+          'myScore': 400,
+          'rivalScore': 300,
+          'rounds': <dynamic>[],
+          'timestamp': Timestamp.fromDate(DateTime(2026, 11, 20)),
+        });
+        return d;
+      });
+      when(() => query3Snap.docs).thenReturn(docs3);
+      when(() => limited3Query.get()).thenAnswer((_) async => query3Snap);
+
+      // Suppose remote actually has 50 docs when checked on writeMatchHistory prune.
+      final full50Snap = MockQuerySnapshot();
+      final docs50 = List<QueryDocumentSnapshot<Map<String, dynamic>>>.generate(50, (i) {
+        final d = MockQueryDocumentSnapshot();
+        final ref = MockDocumentReference();
+        when(() => d.id).thenReturn('CLOUD_$i');
+        when(() => d.reference).thenReturn(ref);
+        when(() => ref.id).thenReturn('CLOUD_$i');
+        when(() => d.data()).thenReturn({});
+        return d;
+      });
+      when(() => full50Snap.docs).thenReturn(docs50);
+      when(() => pruneQuery.get()).thenAnswer((_) async => full50Snap);
+
+      final repo = ArenaRepositoryImpl(firestore, _SequenceRandom([1]), prefs);
+
+      // Calling getMatchHistory(limit: 3) returns full page of 3 -> count remains unknown!
+      await repo.getMatchHistory(userId: hostUser.id, limit: 3);
+
+      // Next writeMatchHistory must still verify count via limit(65) & prune oldest past 50.
+      await repo.writeMatchHistory(
+        userId: hostUser.id,
+        record: ArenaMatchRecord(
+          id: 'REC_NEW_SMALL_PAGE',
+          roomCode: 'VOWL-AI-999',
+          opponentName: 'Bot',
+          opponentRank: ArenaRank.contender,
+          isGhostRival: true,
+          result: 'win',
+          myScore: 500,
+          rivalScore: 400,
+          myCorrectCount: 6,
+          rivalCorrectCount: 5,
+          rounds: const [],
+          timestamp: DateTime(2026, 11, 28, 12, 0),
+        ),
+      );
+
+      verify(() => pruneQuery.get()).called(1);
+      expect(batch.deletedDocIds, ['CLOUD_49']);
     });
   });
 }

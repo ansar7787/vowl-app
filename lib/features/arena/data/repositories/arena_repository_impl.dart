@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/coin_ledger_helper.dart';
 import 'package:vowl/features/arena/data/services/arena_curriculum_engine.dart';
 import 'package:vowl/features/arena/data/utils/arena_ai_difficulty_engine.dart';
@@ -36,22 +38,130 @@ class MatchmakingCanceledException implements Exception {
   String toString() => message;
 }
 
+class _CachedMatchHistory {
+  final List<ArenaMatchRecord> records;
+  final int coveredLimit;
+  final DateTime fetchedAt;
+  final bool hasRemoteSync;
+
+  const _CachedMatchHistory({
+    required this.records,
+    required this.coveredLimit,
+    required this.fetchedAt,
+    required this.hasRemoteSync,
+  });
+}
+
 class ArenaRepositoryImpl implements ArenaRepository {
   final FirebaseFirestore _firestore;
   final Random _secureRandom;
+  final SharedPreferences? _preferences;
   int _sessionConsecutiveWins = 0;
   final Map<String, _ActiveQueueSearch> _activeSearches = {};
+  final Map<String, _CachedMatchHistory> _historyCache = {};
+  final Map<String, int> _knownRemoteHistoryCount = {};
+  final Map<String, int> _writesSincePrune = {};
+  final Set<String> _usersWithPendingQueueTicket = {};
 
   static const Duration _kNetworkTimeout = Duration(seconds: 10);
+  static const Duration _kHistoryCacheTtl = Duration(minutes: 5);
   static const int _kMaxRoomCodeAttempts = 5;
   static const int _kStakeCoins = 30;
   static const int _kWinnerPayout = 50;
   static const int _kLoserPayout = 10;
   static const int _kMaxMatchHistoryCount = 50;
+  static const int _kPruneQueryLimit = 65;
+  static const int _kPruneIntervalWrites = 10;
+  static const String _kLocalHistoryKeyPrefix = 'arena_match_history_v1_';
+  static const String _kKnownCountKeyPrefix = 'arena_history_count_v1_';
+  static const String _kWritesSincePruneKeyPrefix =
+      'arena_history_writes_prune_v1_';
+  static const String _kQueueTicketFlagPrefix = 'arena_queue_pending_v1_';
 
-  ArenaRepositoryImpl([FirebaseFirestore? firestore, Random? secureRandom])
-    : _firestore = firestore ?? FirebaseFirestore.instance,
-      _secureRandom = secureRandom ?? Random.secure();
+  ArenaRepositoryImpl([
+    FirebaseFirestore? firestore,
+    Random? secureRandom,
+    SharedPreferences? preferences,
+  ]) : _firestore = firestore ?? FirebaseFirestore.instance,
+       _secureRandom = secureRandom ?? Random.secure(),
+       _preferences = preferences;
+
+  Future<SharedPreferences?> _getLocalPreferences() async {
+    if (_preferences != null) return _preferences;
+    try {
+      return await SharedPreferences.getInstance();
+    } catch (e) {
+      debugPrint('[ArenaRepositoryImpl] SharedPreferences unavailable: $e');
+      return null;
+    }
+  }
+
+  Map<String, dynamic> _encodeRecordForLocalJson(ArenaMatchRecord record) {
+    final map = Map<String, dynamic>.from(record.toMap());
+    map['id'] = record.id;
+    map['timestamp'] = record.timestamp.toUtc().toIso8601String();
+    return map;
+  }
+
+  Future<List<ArenaMatchRecord>> _loadLocalMatchHistory(String userId) async {
+    if (userId.isEmpty) return const [];
+    final prefs = await _getLocalPreferences();
+    if (prefs == null) return const [];
+    try {
+      final raw = prefs.getString('$_kLocalHistoryKeyPrefix$userId');
+      if (raw == null || raw.isEmpty) return const [];
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return const [];
+      final records = <ArenaMatchRecord>[];
+      for (final item in decoded) {
+        if (item is Map<String, dynamic>) {
+          records.add(ArenaMatchRecord.fromMap(item));
+        } else if (item is Map) {
+          records.add(
+            ArenaMatchRecord.fromMap(
+              item.map((k, v) => MapEntry(k.toString(), v)),
+            ),
+          );
+        }
+      }
+      records.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+      return records.take(_kMaxMatchHistoryCount).toList();
+    } catch (e) {
+      debugPrint('[ArenaRepositoryImpl] _loadLocalMatchHistory error: $e');
+      return const [];
+    }
+  }
+
+  Future<void> _saveLocalMatchHistory({
+    required String userId,
+    required List<ArenaMatchRecord> records,
+  }) async {
+    if (userId.isEmpty) return;
+    final prefs = await _getLocalPreferences();
+    if (prefs == null) return;
+    try {
+      final trimmed = records.take(_kMaxMatchHistoryCount).toList();
+      final payload = jsonEncode(
+        trimmed.map(_encodeRecordForLocalJson).toList(),
+      );
+      await prefs.setString('$_kLocalHistoryKeyPrefix$userId', payload);
+    } catch (e) {
+      debugPrint('[ArenaRepositoryImpl] _saveLocalMatchHistory error: $e');
+    }
+  }
+
+  Future<void> _upsertLocalMatchRecord({
+    required String userId,
+    required ArenaMatchRecord record,
+  }) async {
+    final existing = await _loadLocalMatchHistory(userId);
+    final merged = <ArenaMatchRecord>[
+      record,
+      ...existing.where((r) => r.id != record.id),
+    ];
+    merged.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+    await _saveLocalMatchHistory(userId: userId, records: merged);
+  }
 
   String _generateRoomCode([String prefix = 'VOWL-DUEL']) {
     final code = _secureRandom.nextInt(900000) + 100000;
@@ -67,6 +177,55 @@ class ArenaRepositoryImpl implements ArenaRepository {
       case ArenaAiDifficultyTier.hard:
         return 20;
     }
+  }
+
+  Future<void> _setPendingQueueFlag(String userId, bool hasPending) async {
+    if (userId.isEmpty) return;
+    if (hasPending) {
+      _usersWithPendingQueueTicket.add(userId);
+    } else {
+      _usersWithPendingQueueTicket.remove(userId);
+    }
+    final prefs = await _getLocalPreferences();
+    if (prefs == null) return;
+    try {
+      await prefs.setBool('$_kQueueTicketFlagPrefix$userId', hasPending);
+    } catch (_) {}
+  }
+
+  Future<bool> _hasPendingQueueTicket(String userId) async {
+    if (_usersWithPendingQueueTicket.contains(userId)) return true;
+    final prefs = await _getLocalPreferences();
+    if (prefs == null) return false;
+    try {
+      return prefs.getBool('$_kQueueTicketFlagPrefix$userId') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> _cleanupStaleQueueIfNeeded(String userId) async {
+    final activeSearch = _activeSearches.remove(userId);
+    if (activeSearch != null) {
+      activeSearch.isCanceled = true;
+      try {
+        await activeSearch.subscription?.cancel();
+      } catch (_) {}
+      if (!activeSearch.completer.isCompleted) {
+        activeSearch.completer.complete(null);
+      }
+    }
+    final shouldDeleteRemote =
+        activeSearch != null || await _hasPendingQueueTicket(userId);
+    if (!shouldDeleteRemote) return;
+    try {
+      await _firestore
+          .collection('arena_queue')
+          .doc(userId)
+          .delete()
+          .timeout(const Duration(seconds: 3));
+    } catch (_) {}
+    await _setPendingQueueFlag(userId, false);
   }
 
   @override
@@ -88,12 +247,13 @@ class ArenaRepositoryImpl implements ArenaRepository {
           .delete()
           .timeout(const Duration(seconds: 3));
     } catch (_) {}
+    await _setPendingQueueFlag(userId, false);
   }
 
   @override
   Future<ArenaDuelSession> quickMatch({required UserEntity currentUser}) async {
-    // 0. Ensure any stale or orphaned queue state for this user is purged
-    await cancelMatchmaking(userId: currentUser.id);
+    // 0. Ensure any stale or orphaned queue state for this user is purged (0 writes if clean)
+    await _cleanupStaleQueueIfNeeded(currentUser.id);
 
     // 1. Deduct entry stake (30 coins)
     await _deductEntryStake(currentUser.id);
@@ -215,9 +375,11 @@ class ArenaRepositoryImpl implements ArenaRepository {
           'roomCode': myRoomCode,
           'createdAt': FieldValue.serverTimestamp(),
         });
+        await _setPendingQueueFlag(currentUser.id, true);
 
         if (search.isCanceled) {
           await myTicketRef.delete().catchError((_) {});
+          await _setPendingQueueFlag(currentUser.id, false);
           _activeSearches.remove(currentUser.id);
           throw const MatchmakingCanceledException();
         }
@@ -249,6 +411,7 @@ class ArenaRepositoryImpl implements ArenaRepository {
           try {
             await myTicketRef.delete();
           } catch (_) {}
+          await _setPendingQueueFlag(currentUser.id, false);
         }
 
         if (search.isCanceled) {
@@ -493,6 +656,7 @@ class ArenaRepositoryImpl implements ArenaRepository {
     await _deductEntryStake(currentUser.id);
 
     try {
+      Map<String, dynamic>? joinedRoomData;
       await _firestore.runTransaction((tx) async {
         final snap = await tx.get(docRef);
         if (!snap.exists || snap.data() == null) {
@@ -504,17 +668,18 @@ class ArenaRepositoryImpl implements ArenaRepository {
                 roomData['guestId'] != currentUser.id)) {
           throw Exception('This duel room is already full.');
         }
-        tx.update(docRef, {
+        final guestUpdates = {
           'guestId': currentUser.id,
           'guestName': currentUser.safeDisplayName,
           'guestPhotoUrl': currentUser.photoUrl,
           'guestDuelWins': currentUser.duelWins,
           'status': 'in_progress',
-        });
+        };
+        tx.update(docRef, guestUpdates);
+        joinedRoomData = {...roomData, ...guestUpdates};
       }).timeout(_kNetworkTimeout);
 
-      final updatedSnap = await docRef.get().timeout(_kNetworkTimeout);
-      return _mapSession(cleanCode, updatedSnap.data()!);
+      return _mapSession(cleanCode, joinedRoomData!);
     } catch (e) {
       await _refundEntryStake(currentUser.id);
       rethrow;
@@ -747,6 +912,8 @@ class ArenaRepositoryImpl implements ArenaRepository {
       final newRoomRef = _firestore.collection('arena_rooms').doc(newRoomCode);
       final rematchRef = _rematchDocRef(cleanOrigCode);
 
+      String? existingAcceptedCode;
+      late Map<String, dynamic> createdRoomData;
       await _firestore.runTransaction((tx) async {
         final rematchSnap = await tx.get(rematchRef);
         final existingNewCode =
@@ -756,10 +923,11 @@ class ArenaRepositoryImpl implements ArenaRepository {
             existingNewCode != null &&
             existingNewCode.isNotEmpty) {
           // Room already auto-created via simultaneous accept
+          existingAcceptedCode = existingNewCode;
           return;
         }
 
-        tx.set(newRoomRef, {
+        createdRoomData = {
           'roomCode': newRoomCode,
           'rematchFromRoomCode': cleanOrigCode,
           'hostId': orig['hostId'],
@@ -783,7 +951,8 @@ class ArenaRepositoryImpl implements ArenaRepository {
           'guestFinished': false,
           'challenges': challengeMaps,
           'createdAt': FieldValue.serverTimestamp(),
-        });
+        };
+        tx.set(newRoomRef, createdRoomData);
 
         tx.set(rematchRef, {
           'status': 'accepted',
@@ -792,16 +961,19 @@ class ArenaRepositoryImpl implements ArenaRepository {
         }, SetOptions(merge: true));
       }).timeout(_kNetworkTimeout);
 
-      // Re-fetch rematch request to guarantee exact winning room code
-      final finalRematch = await rematchRef.get().timeout(_kNetworkTimeout);
-      final winningCode =
-          (finalRematch.data()?['newRoomCode'] as String?) ?? newRoomCode;
-      final createdRoomSnap = await _firestore
-          .collection('arena_rooms')
-          .doc(winningCode)
-          .get()
-          .timeout(_kNetworkTimeout);
-      return _mapSession(winningCode, createdRoomSnap.data()!);
+      if (existingAcceptedCode != null) {
+        final createdRoomSnap = await _firestore
+            .collection('arena_rooms')
+            .doc(existingAcceptedCode!)
+            .get()
+            .timeout(_kNetworkTimeout);
+        return _mapSession(existingAcceptedCode!, createdRoomSnap.data()!);
+      }
+
+      return _mapSession(
+        newRoomCode,
+        {...createdRoomData, 'createdAt': Timestamp.now()},
+      );
     } catch (e) {
       await _refundEntryStake(currentUser.id);
       rethrow;
@@ -840,12 +1012,79 @@ class ArenaRepositoryImpl implements ArenaRepository {
     } catch (_) {}
   }
 
+  Future<int?> _getKnownRemoteCount(String userId) async {
+    if (_knownRemoteHistoryCount.containsKey(userId)) {
+      return _knownRemoteHistoryCount[userId];
+    }
+    final prefs = await _getLocalPreferences();
+    if (prefs == null) return null;
+    try {
+      final stored = prefs.getInt('$_kKnownCountKeyPrefix$userId');
+      if (stored != null) {
+        _knownRemoteHistoryCount[userId] = stored;
+      }
+      return stored;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _setKnownRemoteCount(String userId, int count) async {
+    _knownRemoteHistoryCount[userId] = count;
+    final prefs = await _getLocalPreferences();
+    if (prefs == null) return;
+    try {
+      await prefs.setInt('$_kKnownCountKeyPrefix$userId', count);
+    } catch (_) {}
+  }
+
+  Future<int> _getWritesSincePrune(String userId) async {
+    if (_writesSincePrune.containsKey(userId)) {
+      return _writesSincePrune[userId]!;
+    }
+    final prefs = await _getLocalPreferences();
+    if (prefs == null) return 0;
+    try {
+      final stored = prefs.getInt('$_kWritesSincePruneKeyPrefix$userId') ?? 0;
+      _writesSincePrune[userId] = stored;
+      return stored;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  Future<void> _setWritesSincePrune(String userId, int writes) async {
+    _writesSincePrune[userId] = writes;
+    final prefs = await _getLocalPreferences();
+    if (prefs == null) return;
+    try {
+      await prefs.setInt('$_kWritesSincePruneKeyPrefix$userId', writes);
+    } catch (_) {}
+  }
+
+  void _updateMemoryCacheOnWrite(String userId, ArenaMatchRecord record) {
+    final existing = _historyCache[userId];
+    if (existing == null || !existing.hasRemoteSync) return;
+    final updated = <ArenaMatchRecord>[
+      record,
+      ...existing.records.where((r) => r.id != record.id),
+    ]..sort((a, b) => b.timestamp.compareTo(a.timestamp));
+    _historyCache[userId] = _CachedMatchHistory(
+      records: updated.take(_kMaxMatchHistoryCount).toList(),
+      coveredLimit: existing.coveredLimit,
+      fetchedAt: existing.fetchedAt,
+      hasRemoteSync: true,
+    );
+  }
+
   @override
   Future<void> writeMatchHistory({
     required String userId,
     required ArenaMatchRecord record,
   }) async {
     if (userId.isEmpty) return;
+    await _upsertLocalMatchRecord(userId: userId, record: record);
+    _updateMemoryCacheOnWrite(userId, record);
     try {
       final historyColl = _firestore
           .collection('users')
@@ -853,17 +1092,47 @@ class ArenaRepositoryImpl implements ArenaRepository {
           .collection('arena_match_history');
       final newDocRef = historyColl.doc(record.id);
 
-      // Fetch existing records ordered newest-first to enforce 50-doc cap atomically
-      final existingSnap = await historyColl
-          .orderBy('timestamp', descending: true)
-          .get()
-          .timeout(_kNetworkTimeout);
+      final knownCount = await _getKnownRemoteCount(userId);
+      final writesSincePrune = await _getWritesSincePrune(userId);
+
+      // Amortize 50-doc overflow pruning to avoid reading the entire history on
+      // every duel: skip reads entirely while known count < 50, and once >= 50
+      // prune only every _kPruneIntervalWrites (10 matches) with a bounded limit.
+      final bool shouldCheckPrune =
+          knownCount == null ||
+          (knownCount >= _kMaxMatchHistoryCount &&
+              writesSincePrune >= _kPruneIntervalWrites);
+
+      if (!shouldCheckPrune) {
+        await newDocRef.set(record.toMap()).timeout(_kNetworkTimeout);
+        if (knownCount < _kMaxMatchHistoryCount) {
+          await _setKnownRemoteCount(userId, knownCount + 1);
+          await _setWritesSincePrune(userId, 0);
+        } else {
+          await _setWritesSincePrune(userId, writesSincePrune + 1);
+        }
+        return;
+      }
+
+      List<QueryDocumentSnapshot<Map<String, dynamic>>> existingDocs = const [];
+      bool listSucceeded = false;
+      try {
+        final existingSnap = await historyColl
+            .orderBy('timestamp', descending: true)
+            .limit(_kPruneQueryLimit)
+            .get()
+            .timeout(_kNetworkTimeout);
+        existingDocs = existingSnap.docs;
+        listSucceeded = true;
+      } catch (e) {
+        debugPrint('[ArenaRepositoryImpl] writeMatchHistory list error: $e');
+      }
 
       final batch = _firestore.batch();
       batch.set(newDocRef, record.toMap());
 
-      if (existingSnap.docs.length >= _kMaxMatchHistoryCount) {
-        final overflowDocs = existingSnap.docs.skip(_kMaxMatchHistoryCount - 1);
+      if (existingDocs.length >= _kMaxMatchHistoryCount) {
+        final overflowDocs = existingDocs.skip(_kMaxMatchHistoryCount - 1);
         for (final doc in overflowDocs) {
           if (doc.id != record.id) {
             batch.delete(doc.reference);
@@ -872,6 +1141,15 @@ class ArenaRepositoryImpl implements ArenaRepository {
       }
 
       await batch.commit().timeout(_kNetworkTimeout);
+
+      if (listSucceeded) {
+        final alreadyExisted = existingDocs.any((d) => d.id == record.id);
+        final nextCount = existingDocs.length >= _kMaxMatchHistoryCount
+            ? _kMaxMatchHistoryCount
+            : (alreadyExisted ? existingDocs.length : existingDocs.length + 1);
+        await _setKnownRemoteCount(userId, nextCount);
+        await _setWritesSincePrune(userId, 0);
+      }
     } catch (e) {
       debugPrint('[ArenaRepositoryImpl] writeMatchHistory error: $e');
     }
@@ -883,21 +1161,95 @@ class ArenaRepositoryImpl implements ArenaRepository {
     int limit = 50,
   }) async {
     if (userId.isEmpty) return const [];
+    final safeLimit = limit.clamp(1, _kMaxMatchHistoryCount);
+    final cached = _historyCache[userId];
+    if (cached != null &&
+        cached.hasRemoteSync &&
+        DateTime.now().difference(cached.fetchedAt) < _kHistoryCacheTtl &&
+        cached.coveredLimit >= safeLimit) {
+      return cached.records.take(safeLimit).toList();
+    }
+
+    final localRecords = await _loadLocalMatchHistory(userId);
     try {
       final snap = await _firestore
           .collection('users')
           .doc(userId)
           .collection('arena_match_history')
           .orderBy('timestamp', descending: true)
-          .limit(limit)
+          .limit(safeLimit)
           .get()
           .timeout(_kNetworkTimeout);
-      return snap.docs
+      final remoteRecords = snap.docs
           .map((d) => ArenaMatchRecord.fromMap(d.data(), docId: d.id))
           .toList();
+
+      if (remoteRecords.length < safeLimit) {
+        await _setKnownRemoteCount(userId, remoteRecords.length);
+      } else if (safeLimit >= _kMaxMatchHistoryCount &&
+          (await _getKnownRemoteCount(userId)) == null) {
+        await _setKnownRemoteCount(userId, _kMaxMatchHistoryCount);
+      }
+
+      if (remoteRecords.isEmpty) {
+        final result = localRecords.take(safeLimit).toList();
+        _historyCache[userId] = _CachedMatchHistory(
+          records: result,
+          coveredLimit: safeLimit,
+          fetchedAt: DateTime.now(),
+          hasRemoteSync: true,
+        );
+        return result;
+      }
+      if (localRecords.isEmpty) {
+        final boundedRemote = remoteRecords.take(safeLimit).toList();
+        await _saveLocalMatchHistory(userId: userId, records: boundedRemote);
+        _historyCache[userId] = _CachedMatchHistory(
+          records: boundedRemote,
+          coveredLimit: safeLimit,
+          fetchedAt: DateTime.now(),
+          hasRemoteSync: true,
+        );
+        return boundedRemote;
+      }
+
+      final remoteIds = remoteRecords.map((r) => r.id).toSet();
+      final cutoff = remoteRecords.length >= safeLimit
+          ? remoteRecords.last.timestamp
+          : null;
+      final unsyncedLocals = localRecords
+          .where(
+            (r) =>
+                !remoteIds.contains(r.id) &&
+                (cutoff == null || !r.timestamp.isBefore(cutoff)),
+          )
+          .toList();
+
+      if (unsyncedLocals.isEmpty) {
+        await _saveLocalMatchHistory(userId: userId, records: remoteRecords);
+        _historyCache[userId] = _CachedMatchHistory(
+          records: remoteRecords,
+          coveredLimit: safeLimit,
+          fetchedAt: DateTime.now(),
+          hasRemoteSync: true,
+        );
+        return remoteRecords;
+      }
+
+      final merged = <ArenaMatchRecord>[...remoteRecords, ...unsyncedLocals]
+        ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
+      final capped = merged.take(safeLimit).toList();
+      await _saveLocalMatchHistory(userId: userId, records: capped);
+      _historyCache[userId] = _CachedMatchHistory(
+        records: capped,
+        coveredLimit: safeLimit,
+        fetchedAt: DateTime.now(),
+        hasRemoteSync: true,
+      );
+      return capped;
     } catch (e) {
       debugPrint('[ArenaRepositoryImpl] getMatchHistory error: $e');
-      return const [];
+      return localRecords.take(safeLimit).toList();
     }
   }
 
@@ -1028,6 +1380,11 @@ class ArenaRepositoryImpl implements ArenaRepository {
           'status': 'completed',
           if (isWinner) 'winnerId': currentUser.id,
         });
+        await docRef
+            .collection('liveProgress')
+            .doc(currentUser.id)
+            .delete()
+            .catchError((_) {});
       } catch (_) {}
     }
   }
@@ -1062,6 +1419,11 @@ class ArenaRepositoryImpl implements ArenaRepository {
         }
 
         await docRef.update({'status': 'abandoned'}).timeout(_kNetworkTimeout);
+        await docRef
+            .collection('liveProgress')
+            .doc(userId)
+            .delete()
+            .catchError((_) {});
       }
     } catch (_) {}
   }

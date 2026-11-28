@@ -56,13 +56,12 @@ class ArenaWordClashHero extends StatelessWidget {
           if (targetWord != null) ...[
             Text(
               isAntonym
-                  ? 'SELECT THE DIRECT OPPOSITE OF:'
-                  : 'SELECT THE CLOSEST SYNONYM TO:',
+                  ? 'Select the opposite word'
+                  : 'Select the closest synonym',
               softWrap: true,
               style: TextStyle(
-                fontSize: 11.sp,
-                letterSpacing: 1.1,
-                fontWeight: FontWeight.w700,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
                 color: textSecondary,
               ),
             ),

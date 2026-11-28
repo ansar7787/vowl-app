@@ -1,18 +1,22 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
+import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_in_app_keyboard.dart';
 
-/// Mechanic 7: Speed Spell 🏆
-/// OTP-style individual letter fields with auto-advance, backspace → previous box,
-/// and instant auto-submit when all blanks are filled.
+/// Mechanic 7: Speed Spell
+/// Tap-selectable blank letter slots paired with the in-app QWERTY keyboard:
+/// 0ms latency, instant auto-advance, deterministic backspace, and auto-submit.
 class ArenaSpeedSpellMechanic extends StatefulWidget {
   final ArenaChallenge challenge;
   final ArenaDuelState state;
@@ -43,147 +47,241 @@ class ArenaSpeedSpellMechanic extends StatefulWidget {
 }
 
 class _ArenaSpeedSpellMechanicState extends State<ArenaSpeedSpellMechanic> {
-  final List<TextEditingController> _controllers = [];
-  final List<FocusNode> _focusNodes = [];
-  final List<FocusNode> _listenerFocusNodes = [];
+  List<String> _typedLetters = [];
+  int _activeBlankIdx = 0;
   bool _hasSubmittedLocally = false;
+
+  bool get _areAllBlanksFilled =>
+      _typedLetters.isNotEmpty && _typedLetters.every((c) => c.isNotEmpty);
 
   @override
   void initState() {
     super.initState();
-    _initBlankInputs();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _focusNodes.isNotEmpty && !widget.state.isAnswered) {
-        _focusNodes.first.requestFocus();
-      }
-    });
+    _initBlanks();
   }
 
   @override
   void didUpdateWidget(covariant ArenaSpeedSpellMechanic oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.challenge.id != widget.challenge.id) {
-      _disposeBlankInputs();
       _hasSubmittedLocally = false;
-      _initBlankInputs();
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _focusNodes.isNotEmpty && !widget.state.isAnswered) {
-          _focusNodes.first.requestFocus();
-        }
-      });
+      _initBlanks();
     }
   }
 
-  void _initBlankInputs() {
+  void _initBlanks() {
     final blankCount = widget.challenge.missingPositions?.length ?? 0;
-    for (var i = 0; i < blankCount; i++) {
-      _controllers.add(TextEditingController());
-      _focusNodes.add(FocusNode());
-      _listenerFocusNodes.add(FocusNode(skipTraversal: true));
-    }
-  }
-
-  void _disposeBlankInputs() {
-    for (final c in _controllers) {
-      c.dispose();
-    }
-    for (final f in _focusNodes) {
-      f.dispose();
-    }
-    for (final l in _listenerFocusNodes) {
-      l.dispose();
-    }
-    _controllers.clear();
-    _focusNodes.clear();
-    _listenerFocusNodes.clear();
-  }
-
-  @override
-  void dispose() {
-    _disposeBlankInputs();
-    super.dispose();
-  }
-
-  void _onBoxChanged(int blankIdx, String rawValue) {
-    if (widget.state.isAnswered || _hasSubmittedLocally) return;
-
-    final clean = rawValue.replaceAll(RegExp(r'[^a-zA-Z]'), '').toLowerCase();
-    if (clean.isEmpty) {
-      _controllers[blankIdx].text = '';
-      _notifyDraft();
-      return;
-    }
-
-    // Handle multi-character input or fast paste across sequential blank boxes
-    var cursor = blankIdx;
-    for (var i = 0; i < clean.length && cursor < _controllers.length; i++) {
-      final ch = clean[i];
-      _controllers[cursor].value = TextEditingValue(
-        text: ch,
-        selection: const TextSelection.collapsed(offset: 1),
-      );
-      cursor++;
-    }
-
-    _notifyDraft();
-
-    // Auto-advance focus to next empty blank
-    if (cursor < _focusNodes.length) {
-      _focusNodes[cursor].requestFocus();
-    }
-
-    _checkAutoSubmit();
-  }
-
-  void _handleKeyEvent(int blankIdx, KeyEvent event) {
-    if (event is KeyDownEvent &&
-        event.logicalKey == LogicalKeyboardKey.backspace &&
-        _controllers[blankIdx].text.isEmpty &&
-        blankIdx > 0) {
-      _controllers[blankIdx - 1].clear();
-      _focusNodes[blankIdx - 1].requestFocus();
-      _notifyDraft();
-    }
+    _typedLetters = List<String>.filled(blankCount, '');
+    _activeBlankIdx = 0;
   }
 
   void _notifyDraft() {
-    final combined = _controllers.map((c) => c.text.trim()).join('');
-    widget.onDraftChanged(combined);
+    widget.onDraftChanged(_typedLetters.join(''));
+  }
+
+  void _onKeyTap(String letter) {
+    if (widget.state.isAnswered || _hasSubmittedLocally) return;
+    if (_typedLetters.isEmpty) return;
+
+    final idx = _activeBlankIdx.clamp(0, _typedLetters.length - 1);
+    final nextLetters = List<String>.from(_typedLetters);
+    nextLetters[idx] = letter.toLowerCase();
+
+    var nextActive = -1;
+    for (var j = idx + 1; j < nextLetters.length; j++) {
+      if (nextLetters[j].isEmpty) {
+        nextActive = j;
+        break;
+      }
+    }
+    if (nextActive == -1) {
+      for (var j = 0; j < idx; j++) {
+        if (nextLetters[j].isEmpty) {
+          nextActive = j;
+          break;
+        }
+      }
+    }
+
+    setState(() {
+      _typedLetters = nextLetters;
+      _activeBlankIdx = nextActive != -1 ? nextActive : idx;
+    });
+    _notifyDraft();
+    _checkAutoSubmit();
+  }
+
+  void _onBackspace() {
+    if (widget.state.isAnswered || _hasSubmittedLocally) return;
+    if (_typedLetters.isEmpty) return;
+
+    final idx = _activeBlankIdx.clamp(0, _typedLetters.length - 1);
+    final nextLetters = List<String>.from(_typedLetters);
+    var nextActive = idx;
+
+    if (nextLetters[idx].isNotEmpty) {
+      nextLetters[idx] = '';
+    } else if (idx > 0) {
+      nextActive = idx - 1;
+      nextLetters[nextActive] = '';
+    }
+
+    setState(() {
+      _typedLetters = nextLetters;
+      _activeBlankIdx = nextActive;
+    });
+    _notifyDraft();
+  }
+
+  void _onBlankTap(int blankIdx) {
+    if (widget.state.isAnswered || _hasSubmittedLocally) return;
+    if (blankIdx < 0 || blankIdx >= _typedLetters.length) return;
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().light();
+    }
+    setState(() {
+      _activeBlankIdx = blankIdx;
+    });
   }
 
   void _checkAutoSubmit() {
     if (_hasSubmittedLocally || widget.state.isAnswered) return;
-    if (_controllers.isEmpty) return;
-    if (_controllers.every((c) => c.text.trim().length == 1)) {
-      _hasSubmittedLocally = true;
-      final filled = _controllers
-          .map((c) => c.text.trim().toLowerCase())
-          .join('');
-      final expected = (widget.challenge.missingLetters ?? [])
-          .join('')
-          .toLowerCase();
-      final isCorrect = filled == expected;
+    if (!_areAllBlanksFilled) return;
 
-      if (isCorrect) {
-        if (di.sl.isRegistered<HapticService>()) {
-          di.sl<HapticService>().success();
-        }
-        if (di.sl.isRegistered<SoundService>()) {
-          di.sl<SoundService>().playCorrect(
-            comboStep: widget.state.currentQuestionIndex + 1,
-          );
-        }
-      } else {
-        if (di.sl.isRegistered<HapticService>()) {
-          di.sl<HapticService>().error();
-        }
-        if (di.sl.isRegistered<SoundService>()) {
-          di.sl<SoundService>().playWrong();
-        }
-      }
+    final filled = _typedLetters.join('').toLowerCase();
+    final expected = (widget.challenge.missingLetters ?? [])
+        .join('')
+        .toLowerCase();
+    final isCorrect = filled == expected;
 
-      widget.onSubmitLetters(filled);
+    if (isCorrect) {
+      _submitLetters(filled, isCorrect: true);
+    } else if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
     }
+  }
+
+  void _submitLetters(String filled, {required bool isCorrect}) {
+    if (_hasSubmittedLocally || widget.state.isAnswered) return;
+    _hasSubmittedLocally = true;
+
+    if (isCorrect) {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().success();
+      }
+      if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playCorrect(
+          comboStep: widget.state.currentQuestionIndex + 1,
+        );
+      }
+    } else {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().error();
+      }
+      if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playWrong();
+      }
+    }
+
+    widget.onSubmitLetters(filled);
+  }
+
+  void _handleManualSubmit() {
+    if (_hasSubmittedLocally ||
+        widget.state.isAnswered ||
+        !_areAllBlanksFilled) {
+      return;
+    }
+    final filled = _typedLetters.join('').toLowerCase();
+    final expected = (widget.challenge.missingLetters ?? [])
+        .join('')
+        .toLowerCase();
+    _submitLetters(filled, isCorrect: filled == expected);
+  }
+
+  Widget _buildCharTile({
+    required int charIdx,
+    required String answer,
+    required Map<int, int> posToBlank,
+    required bool isAnswered,
+    required bool isCorrect,
+    required bool needsReview,
+    required double clueWidth,
+    required double blankWidth,
+    required double tileHeight,
+    required double fontSize,
+  }) {
+    final blankIdx = posToBlank[charIdx];
+    if (blankIdx == null || blankIdx >= _typedLetters.length) {
+      return Container(
+        width: clueWidth,
+        height: tileHeight,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: widget.isDark ? AppColors.slate900 : AppColors.slate100,
+          borderRadius: BorderRadius.circular(8.r),
+          border: Border.all(color: widget.borderColor),
+        ),
+        child: Text(
+          answer[charIdx].toUpperCase(),
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: fontSize,
+            fontWeight: FontWeight.w900,
+            color: widget.textPrimary,
+          ),
+        ),
+      );
+    }
+
+    final letter = _typedLetters[blankIdx];
+    final hasChar = letter.isNotEmpty;
+    final isActive = !isAnswered && blankIdx == _activeBlankIdx;
+    final boxBorderColor = isAnswered
+        ? (isCorrect ? AppColors.emerald500 : AppColors.rose500)
+        : (isActive ? AppColors.indigo500 : AppColors.amber500);
+
+    return GestureDetector(
+      key: Key('speed_spell_blank_$blankIdx'),
+      onTap: () => _onBlankTap(blankIdx),
+      child: Container(
+        width: blankWidth,
+        height: tileHeight,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: isActive
+              ? AppColors.indigo500.withValues(alpha: widget.isDark ? 0.18 : 0.10)
+              : AppColors.amber500.withValues(alpha: needsReview ? 0.18 : 0.12),
+          borderRadius: BorderRadius.circular(8.r),
+          border: Border.all(
+            color: boxBorderColor,
+            width: isActive ? 2.0 : 1.5,
+          ),
+        ),
+        child: hasChar
+            ? Text(
+                letter.toUpperCase(),
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.w900,
+                  color: isAnswered
+                      ? (isCorrect ? AppColors.emerald500 : AppColors.rose500)
+                      : AppColors.amber500,
+                ),
+              )
+            : (isActive
+                  ? Container(
+                      width: blankWidth * 0.45,
+                      height: 2.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.indigo500,
+                        borderRadius: BorderRadius.circular(1.r),
+                      ),
+                    )
+                  : null),
+      ),
+    );
   }
 
   @override
@@ -195,8 +293,8 @@ class _ArenaSpeedSpellMechanicState extends State<ArenaSpeedSpellMechanic> {
     final missingPositions = widget.challenge.missingPositions ?? const <int>[];
     final isAnswered = widget.state.isAnswered;
     final isCorrect = widget.state.isCorrect == true;
+    final needsReviewSubmit = !isAnswered && _areAllBlanksFilled;
 
-    // Map word index -> blank box index
     final posToBlank = <int, int>{};
     for (var b = 0; b < missingPositions.length; b++) {
       posToBlank[missingPositions[b]] = b;
@@ -208,28 +306,35 @@ class _ArenaSpeedSpellMechanicState extends State<ArenaSpeedSpellMechanic> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: EdgeInsets.all(AppSpacing.cardSpacious),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.card,
+              vertical: 14.h,
+            ),
             decoration: BoxDecoration(
               color: cardBg,
               borderRadius: BorderRadius.circular(18.r),
               border: Border.all(
-                color: AppColors.amber500.withValues(alpha: 0.4),
-                width: 1.5,
+                color: AppColors.amber500.withValues(
+                  alpha: needsReviewSubmit ? 0.75 : 0.4,
+                ),
+                width: needsReviewSubmit ? 1.8 : 1.5,
               ),
             ),
             child: Column(
               children: [
                 Text(
-                  'FILL THE MISSING LETTERS',
+                  context.tr(
+                    'arena.speed_spell_label',
+                    fallback: 'Fill in the missing letters',
+                  ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.5.sp,
-                    letterSpacing: 1.1,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.amber500,
                   ),
                 ),
-                SizedBox(height: 8.h),
+                SizedBox(height: 6.h),
                 Text(
                   widget.challenge.prompt,
                   textAlign: TextAlign.center,
@@ -242,105 +347,116 @@ class _ArenaSpeedSpellMechanicState extends State<ArenaSpeedSpellMechanic> {
                     color: widget.textPrimary,
                   ),
                 ),
-                SizedBox(height: 20.h),
+                SizedBox(height: 14.h),
 
-                // Word Tiles + OTP Blank Boxes Row
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 5.w,
-                  runSpacing: 8.h,
-                  children: List.generate(answer.length, (charIdx) {
-                    final blankIdx = posToBlank[charIdx];
-                    if (blankIdx == null || blankIdx >= _controllers.length) {
-                      return Container(
-                        width: 30.w,
-                        height: 42.h,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: widget.isDark
-                              ? AppColors.slate900
-                              : AppColors.slate100,
-                          borderRadius: BorderRadius.circular(8.r),
-                          border: Border.all(color: widget.borderColor),
-                        ),
-                        child: Text(
-                          answer[charIdx].toUpperCase(),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 17.sp,
-                            fontWeight: FontWeight.w900,
-                            color: widget.textPrimary,
-                          ),
-                        ),
-                      );
-                    }
-
-                    final boxBorderColor = isAnswered
-                        ? (isCorrect ? AppColors.emerald500 : AppColors.rose500)
-                        : AppColors.amber500;
+                // Responsive single-row word tiles + tappable blank boxes
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final charCount = answer.isEmpty ? 1 : answer.length;
+                    final gap = charCount <= 7
+                        ? 5.w
+                        : (charCount <= 10 ? 3.5.w : 2.5.w);
+                    final budget =
+                        (constraints.maxWidth - (charCount - 1) * gap) /
+                        charCount;
+                    final maxClueW = math.max(30.w, 22.0);
+                    final clueW = budget.clamp(18.0, maxClueW);
+                    final maxBlankW = math.max(34.w, 24.0);
+                    final blankW = budget.clamp(20.0, maxBlankW);
+                    final maxTileH = math.max(42.h, 34.0);
+                    final tileH = (budget * 1.35).clamp(32.0, maxTileH);
+                    final maxFont = math.max(17.sp, 13.0);
+                    final fontSize = (budget * 0.54).clamp(11.0, maxFont);
 
                     return SizedBox(
-                      width: 34.w,
-                      height: 42.h,
-                      child: KeyboardListener(
-                        focusNode: _listenerFocusNodes[blankIdx],
-                        onKeyEvent: (ev) => _handleKeyEvent(blankIdx, ev),
-                        child: TextField(
-                          controller: _controllers[blankIdx],
-                          focusNode: _focusNodes[blankIdx],
-                          enabled: !isAnswered,
-                          autocorrect: false,
-                          enableSuggestions: false,
-                          textCapitalization: TextCapitalization.none,
-                          textAlign: TextAlign.center,
-                          maxLength: 2,
-                          onChanged: (v) => _onBoxChanged(blankIdx, v),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 17.sp,
-                            fontWeight: FontWeight.w900,
-                            color: boxBorderColor,
-                          ),
-                          decoration: InputDecoration(
-                            counterText: '',
-                            contentPadding: EdgeInsets.zero,
-                            filled: true,
-                            fillColor: AppColors.amber500.withValues(
-                              alpha: 0.12,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                              borderSide: BorderSide(
-                                color: boxBorderColor,
-                                width: 1.6,
+                      width: double.infinity,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.center,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: List.generate(answer.length, (charIdx) {
+                            return Padding(
+                              padding: EdgeInsets.only(
+                                right: charIdx < answer.length - 1 ? gap : 0,
                               ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                              borderSide: BorderSide(
-                                color: AppColors.amber500,
-                                width: 1.6,
+                              child: _buildCharTile(
+                                charIdx: charIdx,
+                                answer: answer,
+                                posToBlank: posToBlank,
+                                isAnswered: isAnswered,
+                                isCorrect: isCorrect,
+                                needsReview: needsReviewSubmit,
+                                clueWidth: clueW,
+                                blankWidth: blankW,
+                                tileHeight: tileH,
+                                fontSize: fontSize,
                               ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                              borderSide: const BorderSide(
-                                color: AppColors.indigo500,
-                                width: 2.0,
-                              ),
-                            ),
-                          ),
+                            );
+                          }),
                         ),
                       ),
                     );
-                  }),
+                  },
                 ),
+
+                if (needsReviewSubmit) ...[
+                  SizedBox(height: 10.h),
+                  Text(
+                    context.tr(
+                      'arena.check_letters_backspace',
+                      fallback: 'Check letters or tap Backspace',
+                    ),
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 10.5.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.amber500,
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                  ScaleButton(
+                    onTap: _handleManualSubmit,
+                    child: Container(
+                      height: 38.h,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: AppColors.indigo500,
+                        borderRadius: BorderRadius.circular(11.r),
+                      ),
+                      child: Text(
+                        context.tr(
+                          'arena.submit_answer',
+                          fallback: 'Submit Answer',
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
 
+          if (!isAnswered) ...[
+            SizedBox(height: 10.h),
+            ArenaInAppKeyboard(
+              onKeyTap: _onKeyTap,
+              onBackspace: _onBackspace,
+              onSubmit: needsReviewSubmit ? _handleManualSubmit : null,
+              canSubmit: needsReviewSubmit,
+              isDark: widget.isDark,
+              isMidnight: widget.isMidnight,
+            ),
+          ],
+
           if (isAnswered) ...[
-            SizedBox(height: 14.h),
+            SizedBox(height: 12.h),
             Container(
               padding: EdgeInsets.all(14.r),
               decoration: BoxDecoration(

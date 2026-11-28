@@ -86,19 +86,30 @@ class _ArenaRematchOverlayState extends State<ArenaRematchOverlay> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
                 decoration: BoxDecoration(
-                  color: AppColors.amber500.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(14.r),
+                  color: AppColors.amber500.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12.r),
                 ),
-                child: Text(
-                  '⚔️ REMATCH REQUEST • ${_secondsLeft}s',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.amber500,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      LucideIcons.swords,
+                      size: 13.sp,
+                      color: AppColors.amber500,
+                    ),
+                    SizedBox(width: 5.w),
+                    Text(
+                      'Rematch · ${_secondsLeft}s',
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 11.5.sp,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.amber500,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(height: 12.h),
@@ -106,23 +117,23 @@ class _ArenaRematchOverlayState extends State<ArenaRematchOverlay> {
                 context.tr(
                   'arena.rematch_request_title',
                   args: [widget.requesterName],
-                  fallback: '${widget.requesterName} wants a rematch!',
+                  fallback: '${widget.requesterName} wants a rematch',
                 ),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 18.sp,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w800,
                   color: isDark ? Colors.white : AppColors.slate900,
                 ),
               ),
               SizedBox(height: 6.h),
               Text(
-                'New 7-round Hybrid Pentathlon • Entry 30🪙',
+                'New 7-round match · 30 coins entry',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.sp,
+                  fontSize: 12.5.sp,
                   color: isDark ? AppColors.slate400 : AppColors.slate600,
                 ),
               ),
@@ -175,9 +186,7 @@ class _ArenaRematchOverlayState extends State<ArenaRematchOverlay> {
                         height: 44.h,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [AppColors.indigo500, AppColors.indigo600],
-                          ),
+                          color: AppColors.indigo500,
                           borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: Row(
@@ -189,16 +198,20 @@ class _ArenaRematchOverlayState extends State<ArenaRematchOverlay> {
                               color: Colors.white,
                             ),
                             SizedBox(width: 6.w),
-                            Text(
-                              context.tr(
-                                'arena.rematch_accept',
-                                fallback: 'Accept (30🪙)',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 13.5.sp,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
+                            Flexible(
+                              child: Text(
+                                context.tr(
+                                  'arena.rematch_accept',
+                                  fallback: 'Accept (30 coins)',
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
                           ],

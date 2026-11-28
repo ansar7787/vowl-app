@@ -6,6 +6,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
@@ -82,27 +83,44 @@ class _ArenaSentenceBuildMechanicState
       final words = _placedIndices.map((i) => _wordPool[i]).toList();
       final built = words.join(' ').trim().toLowerCase();
       final target = widget.challenge.correctAnswer.trim().toLowerCase();
-      final isCorrect = built == target;
-
-      if (isCorrect) {
-        if (di.sl.isRegistered<HapticService>()) {
-          di.sl<HapticService>().success();
-        }
-        if (di.sl.isRegistered<SoundService>()) {
-          di.sl<SoundService>().playCorrect(
-            comboStep: widget.state.currentQuestionIndex + 1,
-          );
-        }
-      } else {
-        if (di.sl.isRegistered<HapticService>()) {
-          di.sl<HapticService>().error();
-        }
-        if (di.sl.isRegistered<SoundService>()) {
-          di.sl<SoundService>().playWrong();
-        }
+      if (built == target) {
+        _submitWords(words, isCorrect: true);
+      } else if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
       }
-      widget.onSubmitSentence(words);
     }
+  }
+
+  void _submitWords(List<String> words, {required bool isCorrect}) {
+    if (widget.state.isAnswered) return;
+    if (isCorrect) {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().success();
+      }
+      if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playCorrect(
+          comboStep: widget.state.currentQuestionIndex + 1,
+        );
+      }
+    } else {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().error();
+      }
+      if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playWrong();
+      }
+    }
+    widget.onSubmitSentence(words);
+  }
+
+  void _handleManualSubmit() {
+    if (widget.state.isAnswered || _placedIndices.length != _wordPool.length) {
+      return;
+    }
+    final words = _placedIndices.map((i) => _wordPool[i]).toList();
+    final built = words.join(' ').trim().toLowerCase();
+    final target = widget.challenge.correctAnswer.trim().toLowerCase();
+    _submitWords(words, isCorrect: built == target);
   }
 
   void _onPlacedTap(int slotPos) {
@@ -133,6 +151,8 @@ class _ArenaSentenceBuildMechanicState
         : (widget.isDark ? AppColors.slate800 : Colors.white);
     final isAnswered = widget.state.isAnswered;
     final isCorrect = widget.state.isCorrect == true;
+    final isTrayFullUnverified =
+        !isAnswered && _placedIndices.length == _wordPool.length;
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -155,7 +175,10 @@ class _ArenaSentenceBuildMechanicState
                 Text(
                   widget.challenge.prompt.isNotEmpty
                       ? widget.challenge.prompt
-                      : 'Arrange the words into the correct sentence',
+                      : context.tr(
+                          'arena.arrange_words_prompt',
+                          fallback: 'Arrange the words into the correct sentence',
+                        ),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
@@ -166,7 +189,12 @@ class _ArenaSentenceBuildMechanicState
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  '${_placedIndices.length} / ${_wordPool.length} words placed',
+                  context.tr(
+                    'arena.words_placed_counter',
+                    args: ['${_placedIndices.length}', '${_wordPool.length}'],
+                    fallback:
+                        '${_placedIndices.length} / ${_wordPool.length} words placed',
+                  ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 10.5.sp,
@@ -190,8 +218,10 @@ class _ArenaSentenceBuildMechanicState
               border: Border.all(
                 color: isAnswered
                     ? (isCorrect ? AppColors.emerald500 : AppColors.rose500)
-                    : widget.borderColor,
-                width: isAnswered ? 1.8 : 1.2,
+                    : (isTrayFullUnverified
+                          ? AppColors.amber500
+                          : widget.borderColor),
+                width: (isAnswered || isTrayFullUnverified) ? 1.8 : 1.2,
               ),
             ),
             child: Column(
@@ -201,7 +231,10 @@ class _ArenaSentenceBuildMechanicState
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 16.h),
                     child: Text(
-                      'Tap words below in order...',
+                      context.tr(
+                        'arena.tap_words_order',
+                        fallback: 'Tap words below in order...',
+                      ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Outfit',
@@ -228,7 +261,9 @@ class _ArenaSentenceBuildMechanicState
                                 ? (isCorrect
                                       ? AppColors.emerald500
                                       : AppColors.rose500)
-                                : AppColors.violet500,
+                                : (isTrayFullUnverified
+                                      ? AppColors.amber600
+                                      : AppColors.violet500),
                             borderRadius: BorderRadius.circular(10.r),
                           ),
                           child: Text(
@@ -251,12 +286,26 @@ class _ArenaSentenceBuildMechanicState
                     children: [
                       Expanded(
                         child: Text(
-                          'Tap any placed word to undo',
+                          isTrayFullUnverified
+                              ? context.tr(
+                                  'arena.check_word_order',
+                                  fallback:
+                                      'Check word order or tap a word to fix',
+                                )
+                              : context.tr(
+                                  'arena.tap_word_undo',
+                                  fallback: 'Tap any placed word to undo',
+                                ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 10.sp,
-                            color: widget.textSecondary,
+                            fontWeight: isTrayFullUnverified
+                                ? FontWeight.w700
+                                : FontWeight.w400,
+                            color: isTrayFullUnverified
+                                ? AppColors.amber500
+                                : widget.textSecondary,
                           ),
                         ),
                       ),
@@ -277,7 +326,7 @@ class _ArenaSentenceBuildMechanicState
                           color: AppColors.rose500,
                         ),
                         label: Text(
-                          'Clear All',
+                          context.tr('arena.clear_all', fallback: 'Clear All'),
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 11.sp,
@@ -287,6 +336,32 @@ class _ArenaSentenceBuildMechanicState
                         ),
                       ),
                     ],
+                  ),
+                ],
+                if (isTrayFullUnverified) ...[
+                  SizedBox(height: 10.h),
+                  ScaleButton(
+                    onTap: _handleManualSubmit,
+                    child: Container(
+                      height: 40.h,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: AppColors.violet500,
+                        borderRadius: BorderRadius.circular(11.r),
+                      ),
+                      child: Text(
+                        context.tr(
+                          'arena.submit_answer',
+                          fallback: 'Submit Answer',
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ],

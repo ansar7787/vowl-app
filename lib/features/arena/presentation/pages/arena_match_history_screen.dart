@@ -8,19 +8,45 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_match_record.dart';
 import 'package:vowl/features/arena/domain/repositories/arena_repository.dart';
+import 'package:vowl/features/arena/presentation/widgets/arena_ledger_match_card.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_match_history_tile.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 
+class _MatchHistoryPayload {
+  final List<ArenaMatchRecord> records;
+  final bool loadError;
+
+  const _MatchHistoryPayload({
+    this.records = const [],
+    this.loadError = false,
+  });
+}
+
 /// Displays the player's last 50 completed 1v1 Arena duels with
-/// opponent rank badges, scores, and per-round mechanic breakdowns.
+/// opponent rank badges, scores, per-round breakdowns, and coin-ledger fallbacks.
 class ArenaMatchHistoryScreen extends StatefulWidget {
   final UserEntity user;
+  final int? initialHighlightIndex;
+  final String? initialRecordId;
 
-  const ArenaMatchHistoryScreen({super.key, required this.user});
+  const ArenaMatchHistoryScreen({
+    super.key,
+    required this.user,
+    this.initialHighlightIndex,
+    this.initialRecordId,
+  });
 
-  static Route<void> route({required UserEntity user}) {
+  static Route<void> route({
+    required UserEntity user,
+    int? initialHighlightIndex,
+    String? initialRecordId,
+  }) {
     return MaterialPageRoute<void>(
-      builder: (_) => ArenaMatchHistoryScreen(user: user),
+      builder: (_) => ArenaMatchHistoryScreen(
+        user: user,
+        initialHighlightIndex: initialHighlightIndex,
+        initialRecordId: initialRecordId,
+      ),
     );
   }
 
@@ -30,7 +56,7 @@ class ArenaMatchHistoryScreen extends StatefulWidget {
 }
 
 class _ArenaMatchHistoryScreenState extends State<ArenaMatchHistoryScreen> {
-  late Future<List<ArenaMatchRecord>> _historyFuture;
+  late Future<_MatchHistoryPayload> _historyFuture;
 
   @override
   void initState() {
@@ -38,14 +64,28 @@ class _ArenaMatchHistoryScreenState extends State<ArenaMatchHistoryScreen> {
     _historyFuture = _loadHistory();
   }
 
-  Future<List<ArenaMatchRecord>> _loadHistory() {
-    if (!di.sl.isRegistered<ArenaRepository>()) {
-      return Future.value(const []);
+  Future<_MatchHistoryPayload> _loadHistory() async {
+    if (!di.sl.isRegistered<ArenaRepository>() || widget.user.id.isEmpty) {
+      return const _MatchHistoryPayload();
     }
-    return di.sl<ArenaRepository>().getMatchHistory(
-      userId: widget.user.id,
-      limit: 50,
-    );
+    try {
+      final records = await di.sl<ArenaRepository>().getMatchHistory(
+        userId: widget.user.id,
+        limit: 50,
+      );
+      return _MatchHistoryPayload(records: records);
+    } catch (e) {
+      debugPrint('[ArenaMatchHistoryScreen] _loadHistory error: $e');
+      return const _MatchHistoryPayload(loadError: true);
+    }
+  }
+
+  Future<void> _refresh() async {
+    final next = _loadHistory();
+    setState(() {
+      _historyFuture = next;
+    });
+    await next;
   }
 
   @override
@@ -77,7 +117,7 @@ class _ArenaMatchHistoryScreenState extends State<ArenaMatchHistoryScreen> {
         ),
         centerTitle: true,
       ),
-      body: FutureBuilder<List<ArenaMatchRecord>>(
+      body: FutureBuilder<_MatchHistoryPayload>(
         future: _historyFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -86,8 +126,18 @@ class _ArenaMatchHistoryScreenState extends State<ArenaMatchHistoryScreen> {
             );
           }
 
-          final records = snapshot.data ?? const [];
-          if (records.isEmpty) {
+          final payload = snapshot.data ?? const _MatchHistoryPayload();
+          final richRecords = payload.records;
+          final allLedger = ArenaLedgerHistoryHelper.extractFromUser(
+            widget.user,
+            limit: 50,
+          );
+          final ledgerRecords = ArenaLedgerHistoryHelper.filterUnrecorded(
+            allLedger,
+            richRecords,
+          );
+
+          if (richRecords.isEmpty && ledgerRecords.isEmpty) {
             return Center(
               child: Padding(
                 padding: EdgeInsets.all(24.r),
@@ -95,16 +145,20 @@ class _ArenaMatchHistoryScreenState extends State<ArenaMatchHistoryScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      LucideIcons.swords,
+                      payload.loadError
+                          ? LucideIcons.wifiOff
+                          : LucideIcons.swords,
                       size: 36.r,
                       color: AppColors.indigo500,
                     ),
                     SizedBox(height: 12.h),
                     Text(
-                      context.tr(
-                        'arena.match_history_empty',
-                        fallback: 'No Match History Yet',
-                      ),
+                      payload.loadError
+                          ? 'Could Not Load Match History'
+                          : context.tr(
+                              'arena.match_history_empty',
+                              fallback: 'No Match History Yet',
+                            ),
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 16.sp,
@@ -114,7 +168,9 @@ class _ArenaMatchHistoryScreenState extends State<ArenaMatchHistoryScreen> {
                     ),
                     SizedBox(height: 6.h),
                     Text(
-                      'Complete a 7-round Hybrid Pentathlon duel to see detailed round-by-round replays here.',
+                      payload.loadError
+                          ? 'Check your connection and try again.'
+                          : 'Complete a 7-round match to see detailed round-by-round results here.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Outfit',
@@ -122,33 +178,122 @@ class _ArenaMatchHistoryScreenState extends State<ArenaMatchHistoryScreen> {
                         color: textSecondary,
                       ),
                     ),
+                    if (payload.loadError) ...[
+                      SizedBox(height: 14.h),
+                      TextButton.icon(
+                        onPressed: _refresh,
+                        icon: Icon(LucideIcons.refreshCw, size: 15.r),
+                        label: const Text('Retry'),
+                      ),
+                    ],
                   ],
                 ),
               ),
             );
           }
 
+          final items = <Widget>[];
+          for (final record in richRecords) {
+            final isHighlighted = widget.initialRecordId == record.id;
+            items.add(
+              Container(
+                decoration: isHighlighted
+                    ? BoxDecoration(
+                        borderRadius: BorderRadius.circular(19.r),
+                        border: Border.all(
+                          color: AppColors.indigo500,
+                          width: 1.5,
+                        ),
+                      )
+                    : null,
+                child: ArenaMatchHistoryTile(
+                  record: record,
+                  isDark: isDark,
+                  isMidnight: isMidnight,
+                ),
+              ),
+            );
+          }
+
+          if (ledgerRecords.isNotEmpty) {
+            if (richRecords.isEmpty) {
+              items.add(
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 10.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.indigo500.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: AppColors.indigo500.withValues(alpha: 0.22),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        LucideIcons.info,
+                        size: 15.r,
+                        color: AppColors.indigo500,
+                      ),
+                      SizedBox(width: 8.w),
+                      Expanded(
+                        child: Text(
+                          'Showing summary from your coin ledger. Tap any match for payout details.',
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w600,
+                            color: textSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            } else {
+              items.add(
+                Padding(
+                  padding: EdgeInsets.only(top: 6.h, bottom: 2.h),
+                  child: Text(
+                    'Earlier Coin-Ledger Matches',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w800,
+                      color: textSecondary,
+                    ),
+                  ),
+                ),
+              );
+            }
+
+            for (int i = 0; i < ledgerRecords.length; i++) {
+              items.add(
+                ArenaLedgerMatchCard(
+                  entry: ledgerRecords[i],
+                  isDark: isDark,
+                  isMidnight: isMidnight,
+                  expandable: true,
+                  initiallyExpanded:
+                      richRecords.isEmpty && widget.initialHighlightIndex == i,
+                ),
+              );
+            }
+          }
+
           return RefreshIndicator(
-            onRefresh: () async {
-              setState(() {
-                _historyFuture = _loadHistory();
-              });
-              await _historyFuture;
-            },
+            onRefresh: _refresh,
             child: ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(
                 parent: BouncingScrollPhysics(),
               ),
               padding: EdgeInsets.all(16.r),
-              itemCount: records.length,
+              itemCount: items.length,
               separatorBuilder: (_, _) => SizedBox(height: 10.h),
-              itemBuilder: (context, index) {
-                return ArenaMatchHistoryTile(
-                  record: records[index],
-                  isDark: isDark,
-                  isMidnight: isMidnight,
-                );
-              },
+              itemBuilder: (_, index) => items[index],
             ),
           );
         },

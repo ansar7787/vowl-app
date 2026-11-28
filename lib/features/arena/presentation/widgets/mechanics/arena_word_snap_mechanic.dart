@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -6,6 +8,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
@@ -84,24 +87,45 @@ class _ArenaWordSnapMechanicState extends State<ArenaWordSnapMechanic> {
           spelled.toLowerCase() ==
           widget.challenge.correctAnswer.trim().toLowerCase();
       if (isCorrect) {
-        if (di.sl.isRegistered<HapticService>()) {
-          di.sl<HapticService>().success();
-        }
-        if (di.sl.isRegistered<SoundService>()) {
-          di.sl<SoundService>().playCorrect(
-            comboStep: widget.state.currentQuestionIndex + 1,
-          );
-        }
-      } else {
-        if (di.sl.isRegistered<HapticService>()) {
-          di.sl<HapticService>().error();
-        }
-        if (di.sl.isRegistered<SoundService>()) {
-          di.sl<SoundService>().playWrong();
-        }
+        _submitWord(spelled, isCorrect: true);
+      } else if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
       }
-      widget.onSubmitWord(spelled);
     }
+  }
+
+  void _submitWord(String spelled, {required bool isCorrect}) {
+    if (widget.state.isAnswered) return;
+    if (isCorrect) {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().success();
+      }
+      if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playCorrect(
+          comboStep: widget.state.currentQuestionIndex + 1,
+        );
+      }
+    } else {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().error();
+      }
+      if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playWrong();
+      }
+    }
+    widget.onSubmitWord(spelled);
+  }
+
+  void _handleManualSubmit() {
+    if (widget.state.isAnswered ||
+        _placedIndices.length != _poolLetters.length) {
+      return;
+    }
+    final spelled = _placedIndices.map((i) => _poolLetters[i]).join('');
+    final isCorrect =
+        spelled.toLowerCase() ==
+        widget.challenge.correctAnswer.trim().toLowerCase();
+    _submitWord(spelled, isCorrect: isCorrect);
   }
 
   void _onPlacedTileTap(int slotPos) {
@@ -132,6 +156,8 @@ class _ArenaWordSnapMechanicState extends State<ArenaWordSnapMechanic> {
         : (widget.isDark ? AppColors.slate800 : Colors.white);
     final isAnswered = widget.state.isAnswered;
     final isCorrect = widget.state.isCorrect == true;
+    final isTrayFullUnverified =
+        !isAnswered && _placedIndices.length == _poolLetters.length;
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -152,12 +178,14 @@ class _ArenaWordSnapMechanicState extends State<ArenaWordSnapMechanic> {
             child: Column(
               children: [
                 Text(
-                  'UNSCRAMBLE THE WORD',
+                  context.tr(
+                    'arena.unscramble_word_label',
+                    fallback: 'Arrange letters to match the clue',
+                  ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.5.sp,
-                    letterSpacing: 1.0,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: widget.textSecondary,
                   ),
                 ),
@@ -214,70 +242,106 @@ class _ArenaWordSnapMechanicState extends State<ArenaWordSnapMechanic> {
               border: Border.all(
                 color: isAnswered
                     ? (isCorrect ? AppColors.emerald500 : AppColors.rose500)
-                    : widget.borderColor,
-                width: isAnswered ? 1.8 : 1.2,
+                    : (isTrayFullUnverified
+                          ? AppColors.amber500
+                          : widget.borderColor),
+                width: (isAnswered || isTrayFullUnverified) ? 1.8 : 1.2,
               ),
             ),
             child: Column(
               children: [
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 6.w,
-                  runSpacing: 8.h,
-                  children: List.generate(_poolLetters.length, (slotIdx) {
-                    final hasTile = slotIdx < _placedIndices.length;
-                    final letter = hasTile
-                        ? _poolLetters[_placedIndices[slotIdx]]
-                        : '';
-                    final Color tileBg;
-                    final Color tileBorder;
-                    if (isAnswered && hasTile) {
-                      tileBg = isCorrect
-                          ? AppColors.emerald500.withValues(alpha: 0.2)
-                          : AppColors.rose500.withValues(alpha: 0.2);
-                      tileBorder = isCorrect
-                          ? AppColors.emerald500
-                          : AppColors.rose500;
-                    } else if (hasTile) {
-                      tileBg = AppColors.indigo500;
-                      tileBorder = AppColors.indigo600;
-                    } else {
-                      tileBg = widget.isDark
-                          ? AppColors.slate800
-                          : Colors.white;
-                      tileBorder = widget.borderColor;
-                    }
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final n = _poolLetters.isEmpty ? 1 : _poolLetters.length;
+                    final gap = n <= 7 ? 6.w : (n <= 9 ? 4.w : 3.w);
+                    final budget =
+                        (constraints.maxWidth - (n - 1) * gap) / n;
+                    final maxW = math.max(34.w, 24.0);
+                    final slotWidth = budget.clamp(20.0, maxW);
+                    final maxH = math.max(40.h, 32.0);
+                    final slotHeight = (slotWidth * 1.18).clamp(28.0, maxH);
+                    final maxFont = math.max(16.sp, 12.0);
+                    final slotFont = (slotWidth * 0.48).clamp(11.0, maxFont);
 
-                    return GestureDetector(
-                      onTap: hasTile && !isAnswered
-                          ? () => _onPlacedTileTap(slotIdx)
-                          : null,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 140),
-                        width: 34.w,
-                        height: 40.h,
+                    return SizedBox(
+                      width: double.infinity,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: tileBg,
-                          borderRadius: BorderRadius.circular(10.r),
-                          border: Border.all(color: tileBorder, width: 1.5),
-                        ),
-                        child: Text(
-                          letter,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w900,
-                            color: hasTile
-                                ? (isAnswered
-                                      ? widget.textPrimary
-                                      : Colors.white)
-                                : widget.textSecondary,
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: List.generate(_poolLetters.length, (slotIdx) {
+                            final hasTile = slotIdx < _placedIndices.length;
+                            final letter = hasTile
+                                ? _poolLetters[_placedIndices[slotIdx]]
+                                : '';
+                            final Color tileBg;
+                            final Color tileBorder;
+                            if (isAnswered && hasTile) {
+                              tileBg = isCorrect
+                                  ? AppColors.emerald500.withValues(alpha: 0.2)
+                                  : AppColors.rose500.withValues(alpha: 0.2);
+                              tileBorder = isCorrect
+                                  ? AppColors.emerald500
+                                  : AppColors.rose500;
+                            } else if (hasTile) {
+                              tileBg = isTrayFullUnverified
+                                  ? AppColors.amber600
+                                  : AppColors.indigo500;
+                              tileBorder = isTrayFullUnverified
+                                  ? AppColors.amber600
+                                  : AppColors.indigo600;
+                            } else {
+                              tileBg = widget.isDark
+                                  ? AppColors.slate800
+                                  : Colors.white;
+                              tileBorder = widget.borderColor;
+                            }
+
+                            return Padding(
+                              padding: EdgeInsets.only(
+                                right: slotIdx < _poolLetters.length - 1
+                                    ? gap
+                                    : 0,
+                              ),
+                              child: GestureDetector(
+                                onTap: hasTile && !isAnswered
+                                    ? () => _onPlacedTileTap(slotIdx)
+                                    : null,
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 140),
+                                  width: slotWidth,
+                                  height: slotHeight,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: tileBg,
+                                    borderRadius: BorderRadius.circular(10.r),
+                                    border: Border.all(
+                                      color: tileBorder,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    letter,
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: slotFont,
+                                      fontWeight: FontWeight.w900,
+                                      color: hasTile
+                                          ? (isAnswered
+                                                ? widget.textPrimary
+                                                : Colors.white)
+                                          : widget.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
                         ),
                       ),
                     );
-                  }),
+                  },
                 ),
                 if (_placedIndices.isNotEmpty && !isAnswered) ...[
                   SizedBox(height: 10.h),
@@ -286,12 +350,26 @@ class _ArenaWordSnapMechanicState extends State<ArenaWordSnapMechanic> {
                     children: [
                       Expanded(
                         child: Text(
-                          'Tap a placed letter to undo',
+                          isTrayFullUnverified
+                              ? context.tr(
+                                  'arena.check_letter_order',
+                                  fallback:
+                                      'Check order or tap a letter to fix',
+                                )
+                              : context.tr(
+                                  'arena.tap_letter_undo',
+                                  fallback: 'Tap a placed letter to undo',
+                                ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 10.sp,
-                            color: widget.textSecondary,
+                            fontWeight: isTrayFullUnverified
+                                ? FontWeight.w700
+                                : FontWeight.w400,
+                            color: isTrayFullUnverified
+                                ? AppColors.amber500
+                                : widget.textSecondary,
                           ),
                         ),
                       ),
@@ -312,7 +390,7 @@ class _ArenaWordSnapMechanicState extends State<ArenaWordSnapMechanic> {
                           color: AppColors.rose500,
                         ),
                         label: Text(
-                          'Clear All',
+                          context.tr('arena.clear_all', fallback: 'Clear All'),
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 11.sp,
@@ -322,6 +400,32 @@ class _ArenaWordSnapMechanicState extends State<ArenaWordSnapMechanic> {
                         ),
                       ),
                     ],
+                  ),
+                ],
+                if (isTrayFullUnverified) ...[
+                  SizedBox(height: 10.h),
+                  ScaleButton(
+                    onTap: _handleManualSubmit,
+                    child: Container(
+                      height: 40.h,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: AppColors.indigo500,
+                        borderRadius: BorderRadius.circular(11.r),
+                      ),
+                      child: Text(
+                        context.tr(
+                          'arena.submit_answer',
+                          fallback: 'Submit Answer',
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ],

@@ -429,7 +429,7 @@ class ArenaDuelCubit extends Cubit<ArenaDuelState> {
   // =========================================================================
 
   /// Called when Type Duel text changes so timeouts evaluate typed drafts and
-  /// live PvP rivals see character count progress (throttled every 500ms).
+  /// live PvP rivals see character count progress (throttled every 1000ms).
   void onTypeDuelTextChanged(String text, UserEntity currentUser) {
     if (state.isAnswered) return;
     _currentTypeDuelDraft = text;
@@ -438,7 +438,7 @@ class ArenaDuelCubit extends Cubit<ArenaDuelState> {
     if (session != null && !session.isGhostRival) {
       final len = text.length;
       final nowMs = DateTime.now().millisecondsSinceEpoch;
-      if (len != _lastSyncedChars && nowMs - _lastTypingSyncMs >= 500) {
+      if (len != _lastSyncedChars && nowMs - _lastTypingSyncMs >= 1000) {
         _lastSyncedChars = len;
         _lastTypingSyncMs = nowMs;
         unawaited(
@@ -609,7 +609,7 @@ class ArenaDuelCubit extends Cubit<ArenaDuelState> {
       correctAnswer: '$correctItems/$totalItems correct',
       explanation: missedNotes.isEmpty
           ? 'All statements judged accurately!'
-          : 'Missed: ${missedNotes.take(3).join(' • ')}',
+          : 'Missed: ${missedNotes.join(' • ')}',
     );
 
     emit(
@@ -966,14 +966,6 @@ class ArenaDuelCubit extends Cubit<ArenaDuelState> {
 
     if (state.session != null) {
       final session = state.session!;
-      await _repository.completeMatch(
-        roomCode: session.roomCode,
-        currentUser: currentUser,
-        isWinner: isWinner,
-        isDraw: isDraw,
-        isPerfect: isPerfect,
-      );
-
       final oppWins = session.opponentDuelWins(currentUser.id);
       final matchRecord = ArenaMatchRecord(
         id: '${session.roomCode}_${DateTime.now().millisecondsSinceEpoch}',
@@ -992,9 +984,18 @@ class ArenaDuelCubit extends Cubit<ArenaDuelState> {
         rounds: state.roundResults,
         timestamp: DateTime.now(),
       );
+      // Persist local/cache match record BEFORE updating user stats so AuthBloc
+      // listeners (ArenaStatsScreen Recent Matches) read the fresh record on emit.
       await _repository.writeMatchHistory(
         userId: currentUser.id,
         record: matchRecord,
+      );
+      await _repository.completeMatch(
+        roomCode: session.roomCode,
+        currentUser: currentUser,
+        isWinner: isWinner,
+        isDraw: isDraw,
+        isPerfect: isPerfect,
       );
     }
   }
@@ -1016,13 +1017,6 @@ class ArenaDuelCubit extends Cubit<ArenaDuelState> {
 
     if (state.session != null) {
       final session = state.session!;
-      await _repository.completeMatch(
-        roomCode: session.roomCode,
-        currentUser: currentUser,
-        isWinner: true,
-        isDraw: false,
-      );
-
       final matchRecord = ArenaMatchRecord(
         id: '${session.roomCode}_forfeit_${DateTime.now().millisecondsSinceEpoch}',
         roomCode: session.roomCode,
@@ -1043,6 +1037,12 @@ class ArenaDuelCubit extends Cubit<ArenaDuelState> {
       await _repository.writeMatchHistory(
         userId: currentUser.id,
         record: matchRecord,
+      );
+      await _repository.completeMatch(
+        roomCode: session.roomCode,
+        currentUser: currentUser,
+        isWinner: true,
+        isDraw: false,
       );
     }
   }

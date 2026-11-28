@@ -6,6 +6,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
@@ -92,14 +93,21 @@ class ArenaSpotErrorMechanic extends StatelessWidget {
                       color: AppColors.rose500,
                     ),
                     SizedBox(width: 6.w),
-                    Text(
-                      'TAP THE WRONG WORD',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        letterSpacing: 1.1,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.rose500,
+                    Flexible(
+                      child: Text(
+                        context.tr(
+                          'arena.spot_error_label',
+                          fallback: 'Tap the word with a mistake',
+                        ),
+                        softWrap: true,
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.rose500,
+                        ),
                       ),
                     ),
                   ],

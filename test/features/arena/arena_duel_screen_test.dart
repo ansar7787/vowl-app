@@ -1,26 +1,42 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/ad_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/domain/entities/arena_duel_session.dart';
 import 'package:vowl/features/arena/domain/entities/arena_match_record.dart';
+import 'package:vowl/features/arena/domain/entities/arena_rank.dart';
 import 'package:vowl/features/arena/domain/repositories/arena_repository.dart';
 import 'package:vowl/features/arena/presentation/pages/arena_duel_screen.dart';
+import 'package:vowl/features/arena/presentation/pages/arena_match_history_screen.dart';
+import 'package:vowl/features/arena/presentation/pages/arena_stats_screen.dart';
+import 'package:vowl/features/arena/presentation/widgets/arena_ledger_match_card.dart';
+import 'package:vowl/features/arena/presentation/widgets/arena_match_history_tile.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/auth/domain/usecases/update_user_coins.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 class _MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
 
 class _MockNetworkInfo extends Mock implements NetworkInfo {}
+
+class _MockAdService extends Mock implements AdService {}
+
+class _MockUpdateUserCoins extends Mock implements UpdateUserCoins {}
 
 class _ScreenFakeArenaRepository implements ArenaRepository {
   final StreamController<ArenaDuelSession> roomController =
@@ -31,6 +47,7 @@ class _ScreenFakeArenaRepository implements ArenaRepository {
   bool acceptRematchCalled = false;
   bool declineRematchCalled = false;
   bool completeMatchCalled = false;
+  bool rematchGhostAiCalled = false;
 
   @override
   Future<ArenaDuelSession> quickMatch({required UserEntity currentUser}) async =>
@@ -51,7 +68,24 @@ class _ScreenFakeArenaRepository implements ArenaRepository {
     String? previousGuestPhotoUrl,
     required double previousAccuracy,
     int previousOpponentDuelWins = 0,
-  }) async => throw UnimplementedError();
+  }) async {
+    rematchGhostAiCalled = true;
+    return ArenaDuelSession(
+      roomCode: 'VOWL-AI-REMATCH',
+      hostId: currentUser.id,
+      hostName: currentUser.safeDisplayName,
+      guestId: previousGuestId,
+      guestName: previousGuestName,
+      guestPhotoUrl: previousGuestPhotoUrl,
+      stake: 30,
+      pot: 60,
+      status: 'in_progress',
+      isGhostRival: true,
+      ghostAccuracy: previousAccuracy,
+      challenges: [_build7Challenges()[1]],
+      createdAt: DateTime.now(),
+    );
+  }
 
   @override
   Future<ArenaDuelSession> createRoomCode({
@@ -269,6 +303,22 @@ void main() {
   late _ScreenFakeArenaRepository fakeRepo;
   late bool prevLowAnim;
 
+  setUpAll(() async {
+    final fontLoader = FontLoader('Outfit');
+    for (final path in [
+      'assets/fonts/Outfit-Regular.ttf',
+      'assets/fonts/Outfit-Bold.ttf',
+      'assets/fonts/Outfit-ExtraBold.ttf',
+    ]) {
+      final file = File(path);
+      if (file.existsSync()) {
+        final bytes = file.readAsBytesSync();
+        fontLoader.addFont(Future.value(ByteData.sublistView(bytes)));
+      }
+    }
+    await fontLoader.load();
+  });
+
   setUp(() async {
     prevLowAnim = VowlMotion.lowAnimationModeOverride.value;
     VowlMotion.lowAnimationModeOverride.value = true;
@@ -331,49 +381,72 @@ void main() {
     await tester.pump();
 
     // Round 1: Word Snap
-    expect(find.text('ROUND 1 OF 7'), findsOneWidget);
+    expect(find.text('Round 1 of 7'), findsOneWidget);
     for (final ch in ['G', 'L', 'A', 'D']) {
-      await tester.tap(find.text(ch).last);
+      final tile = find.text(ch).last;
+      await tester.ensureVisible(tile);
+      await tester.pump();
+      await tester.tap(tile);
       await tester.pump();
     }
     await tester.pump(const Duration(milliseconds: 1700));
 
-    // Round 2: Type Duel
-    expect(find.text('ROUND 2 OF 7'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'win');
-    await tester.pump();
-    await tester.tap(find.text('Submit Word'));
+    // Round 2: Type Duel (tap in-app keyboard keys -> auto-submits exact answer)
+    expect(find.text('Round 2 of 7'), findsOneWidget);
+    for (final keyId in ['arena_key_w', 'arena_key_i', 'arena_key_n']) {
+      final keyFinder = find.byKey(Key(keyId));
+      await tester.ensureVisible(keyFinder);
+      await tester.pump();
+      await tester.tap(keyFinder);
+      await tester.pump();
+    }
     await tester.pump(const Duration(milliseconds: 1700));
 
     // Round 3: Rapid Fire Judge (2 items)
-    expect(find.text('ROUND 3 OF 7'), findsOneWidget);
-    await tester.tap(find.text('WRONG'));
+    expect(find.text('Round 3 of 7'), findsOneWidget);
+    await tester.ensureVisible(find.text('Wrong'));
     await tester.pump();
-    await tester.tap(find.text('CORRECT'));
+    await tester.tap(find.text('Wrong'));
+    await tester.pump();
+    await tester.ensureVisible(find.text('Correct'));
+    await tester.pump();
+    await tester.tap(find.text('Correct'));
     await tester.pump(const Duration(milliseconds: 1700));
 
     // Round 4: Sentence Build
-    expect(find.text('ROUND 4 OF 7'), findsOneWidget);
+    expect(find.text('Round 4 of 7'), findsOneWidget);
     for (final word in ['Birds', 'fly']) {
-      await tester.tap(find.text(word).last);
+      final chip = find.text(word).last;
+      await tester.ensureVisible(chip);
+      await tester.pump();
+      await tester.tap(chip);
       await tester.pump();
     }
     await tester.pump(const Duration(milliseconds: 1700));
 
     // Round 5: Spot the Error
-    expect(find.text('ROUND 5 OF 7'), findsOneWidget);
+    expect(find.text('Round 5 of 7'), findsOneWidget);
+    await tester.ensureVisible(find.text('less'));
+    await tester.pump();
     await tester.tap(find.text('less'));
     await tester.pump(const Duration(milliseconds: 1700));
 
     // Round 6: MCQ Classic
-    expect(find.text('ROUND 6 OF 7'), findsOneWidget);
+    expect(find.text('Round 6 of 7'), findsOneWidget);
+    await tester.ensureVisible(find.text('Fast'));
+    await tester.pump();
     await tester.tap(find.text('Fast'));
     await tester.pump(const Duration(milliseconds: 1700));
 
-    // Round 7: Speed Spell (2 blanks -> auto-submits)
-    expect(find.text('ROUND 7 OF 7'), findsOneWidget);
-    await tester.enterText(find.byType(TextField).at(0), 'i');
-    await tester.enterText(find.byType(TextField).at(1), 'h');
+    // Round 7: Speed Spell (2 blanks -> tap in-app keyboard keys -> auto-submits)
+    expect(find.text('Round 7 of 7'), findsOneWidget);
+    for (final keyId in ['arena_key_i', 'arena_key_h']) {
+      final keyFinder = find.byKey(Key(keyId));
+      await tester.ensureVisible(keyFinder);
+      await tester.pump();
+      await tester.tap(keyFinder);
+      await tester.pump();
+    }
     await tester.pump(const Duration(milliseconds: 1700));
 
     // Advance past finalization suspense delay (1400ms) + allow Ghost timers to settle
@@ -383,7 +456,7 @@ void main() {
     expect(fakeRepo.completeMatchCalled, isTrue);
     expect(fakeRepo.savedRecords.length, 1);
     expect(fakeRepo.savedRecords.first.rounds.length, 7);
-    expect(find.text('ROUND BREAKDOWN'), findsOneWidget);
+    expect(find.text('Round breakdown'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 50));
@@ -419,9 +492,9 @@ void main() {
     });
     await tester.pump();
 
-    expect(find.text('LexiconRival wants a rematch!'), findsOneWidget);
+    expect(find.text('LexiconRival wants a rematch'), findsOneWidget);
 
-    await tester.tap(find.text('Accept (30🪙)'));
+    await tester.tap(find.text('Accept (30 coins)'));
     await tester.pump(const Duration(milliseconds: 50));
     expect(fakeRepo.acceptRematchCalled, isTrue);
 
@@ -466,7 +539,7 @@ void main() {
     });
     await tester.pump();
 
-    await tester.tap(find.text('Accept (30🪙)'));
+    await tester.tap(find.text('Accept (30 coins)'));
     await tester.pump(const Duration(milliseconds: 50));
 
     // Must NOT try to accept or stall requester — auto-declines instead
@@ -476,4 +549,515 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 50));
   });
+
+  testWidgets('ArenaDuelScreen enters rounds directly with zero blocking intro popup even when animations are enabled', (
+    tester,
+  ) async {
+    VowlMotion.lowAnimationModeOverride.value = false;
+
+    final ghostSession = ArenaDuelSession(
+      roomCode: 'VOWL-AI-INTRO1',
+      hostId: testUser.id,
+      hostName: testUser.safeDisplayName,
+      guestId: 'computer_easy',
+      guestName: 'Computer',
+      stake: 30,
+      pot: 60,
+      status: 'in_progress',
+      isGhostRival: true,
+      ghostAccuracy: 0.65,
+      challenges: _build7Challenges(),
+      createdAt: DateTime.now(),
+    );
+
+    await tester.pumpWidget(buildHarness(ghostSession));
+    await tester.pump();
+
+    expect(find.text('Tap anywhere to start'), findsNothing);
+    expect(find.byType(AppBar), findsNothing);
+    expect(find.text('1v1 Match'), findsOneWidget);
+    expect(find.text('Round 1 of 7'), findsOneWidget);
+    expect(find.text('Unscramble the letters'), findsOneWidget);
+    expect(find.text('Happy'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 50));
+  });
+
+  testWidgets('ArenaStatsScreen displays rich ArenaMatchHistoryTile & Join/Invite dock actions', (
+    tester,
+  ) async {
+    fakeRepo.savedRecords.add(
+      ArenaMatchRecord(
+        id: 'REC_HUB_1',
+        roomCode: 'VOWL-DUEL-777',
+        opponentName: 'AthenaPro',
+        opponentRank: ArenaRank.gladiator,
+        result: 'win',
+        myScore: 610,
+        rivalScore: 490,
+        myCorrectCount: 6,
+        rivalCorrectCount: 5,
+        rounds: const [
+          ArenaRoundResult(
+            mechanic: ArenaMechanicType.wordSnap,
+            isCorrect: true,
+            myTimeMs: 3100,
+            myPoints: 80,
+          ),
+        ],
+        timestamp: DateTime.now(),
+      ),
+    );
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(393, 852),
+        minTextAdapt: true,
+        builder: (_, _) => BlocProvider<AuthBloc>.value(
+          value: mockAuthBloc,
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const ArenaStatsScreen(user: testUser),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Play Arena Duel'), findsOneWidget);
+    expect(find.text('Join'), findsOneWidget);
+    expect(find.text('Invite'), findsOneWidget);
+    final playButtonText = tester.renderObject<RenderParagraph>(
+      find.text('Play Arena Duel'),
+    );
+    expect(playButtonText.didExceedMaxLines, isFalse);
+    expect(find.byType(ArenaMatchHistoryTile), findsOneWidget);
+    expect(find.text('AthenaPro'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
+  testWidgets('ArenaStatsScreen falls back cleanly on coinHistory and opens ArenaMatchHistoryScreen on card tap', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    final ledgerUser = testUser.copyWith(
+      coinHistory: [
+        {
+          'titleKey': 'coin_history.arena_duel_win',
+          'amount': 50,
+          'isEarned': true,
+          'date': now.subtract(const Duration(minutes: 10)).toIso8601String(),
+        },
+        {
+          'titleKey': 'coin_history.arena_duel_stake',
+          'amount': -30,
+          'isEarned': false,
+          'date': now.subtract(const Duration(minutes: 11)).toIso8601String(),
+        },
+        {
+          'titleKey': 'coin_history.arena_duel_consolation',
+          'amount': 10,
+          'isEarned': true,
+          'date': now.subtract(const Duration(hours: 2)).toIso8601String(),
+        },
+      ],
+    );
+    when(() => mockAuthBloc.state)
+        .thenReturn(AuthState.authenticated(ledgerUser));
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(393, 852),
+        minTextAdapt: true,
+        builder: (_, _) => BlocProvider<AuthBloc>.value(
+          value: mockAuthBloc,
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: ArenaStatsScreen(user: ledgerUser),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ArenaLedgerMatchCard), findsNWidgets(2));
+    expect(find.text('Victory'), findsOneWidget);
+    expect(find.text('Defeat'), findsOneWidget);
+    expect(find.text('Match Entry'), findsNothing);
+
+    await tester.ensureVisible(find.text('Defeat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Defeat'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ArenaMatchHistoryScreen), findsOneWidget);
+    expect(find.text('No Match History Yet'), findsNothing);
+    expect(
+      find.text('Entry: 30 coins  ·  Reward: +10 coins  ·  Net: -20 coins'),
+      findsOneWidget,
+    );
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
+  testWidgets('ArenaMatchHistoryScreen merges rich records and deduplicates overlapping coinHistory entries', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    fakeRepo.savedRecords.add(
+      ArenaMatchRecord(
+        id: 'REC_RICH_1',
+        roomCode: 'VOWL-AI-456789',
+        opponentName: 'LexiconBot',
+        opponentRank: ArenaRank.gladiator,
+        isGhostRival: true,
+        result: 'win',
+        myScore: 550,
+        rivalScore: 440,
+        myCorrectCount: 7,
+        rivalCorrectCount: 5,
+        rounds: const [],
+        timestamp: now.subtract(const Duration(seconds: 20)),
+      ),
+    );
+
+    final mixedUser = testUser.copyWith(
+      coinHistory: [
+        {
+          'titleKey': 'coin_history.arena_duel_win',
+          'amount': 50,
+          'isEarned': true,
+          'date': now.subtract(const Duration(seconds: 15)).toIso8601String(),
+        },
+        {
+          'titleKey': 'coin_history.arena_duel_consolation',
+          'amount': 10,
+          'isEarned': true,
+          'date': now.subtract(const Duration(days: 2)).toIso8601String(),
+        },
+      ],
+    );
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(393, 852),
+        minTextAdapt: true,
+        builder: (_, _) => MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: ArenaMatchHistoryScreen(user: mixedUser),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ArenaMatchHistoryTile), findsOneWidget);
+    expect(find.text('LexiconBot'), findsOneWidget);
+    expect(find.text('Earlier Coin-Ledger Matches'), findsOneWidget);
+    expect(find.byType(ArenaLedgerMatchCard), findsOneWidget);
+    expect(find.text('Defeat'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
+  testWidgets('ArenaStatsScreen play dock displays full CTA label without ellipsis on 360px phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(393, 852),
+        minTextAdapt: true,
+        builder: (_, _) => BlocProvider<AuthBloc>.value(
+          value: mockAuthBloc,
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const ArenaStatsScreen(user: testUser),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    final playButtonText = tester.renderObject<RenderParagraph>(
+      find.text('Play Arena Duel'),
+    );
+    expect(playButtonText.didExceedMaxLines, isFalse);
+    expect(find.text('Join'), findsOneWidget);
+    expect(find.text('Invite'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
+  testWidgets(
+    'ArenaDuelScreen gates exit interstitial for free users only and bypasses all ads for VIP',
+    (tester) async {
+      final mockAdService = _MockAdService();
+      when(() => mockAdService.recordLevelCompletion()).thenReturn(true);
+      when(
+        () => mockAdService.showInterstitialAd(
+          isPremium: any(named: 'isPremium'),
+          onDismissed: any(named: 'onDismissed'),
+          force: any(named: 'force'),
+        ),
+      ).thenAnswer((inv) {
+        (inv.namedArguments[#onDismissed] as VoidCallback)();
+      });
+      di.sl.registerSingleton<AdService>(mockAdService);
+
+      // 1. Free user completes 1-round match & taps Back to Arena -> triggers exit interstitial
+      final freeSession = ArenaDuelSession(
+        roomCode: 'VOWL-AI-AD1',
+        hostId: testUser.id,
+        hostName: testUser.safeDisplayName,
+        guestId: 'computer_easy',
+        guestName: 'Computer',
+        stake: 30,
+        pot: 60,
+        status: 'in_progress',
+        isGhostRival: true,
+        ghostAccuracy: 0.65,
+        challenges: [_build7Challenges()[1]], // Type Duel ('win')
+        createdAt: DateTime.now(),
+      );
+
+      await tester.pumpWidget(buildHarness(freeSession));
+      await tester.pump();
+      for (final keyId in ['arena_key_w', 'arena_key_i', 'arena_key_n']) {
+        final keyFinder = find.byKey(Key(keyId));
+        await tester.ensureVisible(keyFinder);
+        await tester.pump();
+        await tester.tap(keyFinder);
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 1700));
+      await tester.pump(const Duration(milliseconds: 1600));
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text('Watch Ad · 2x Payout (+60 coins)'), findsOneWidget);
+      final backToArena = find.text('Back to Arena');
+      await tester.ensureVisible(backToArena);
+      await tester.pump();
+      await tester.tap(backToArena);
+      await tester.pump();
+
+      verify(() => mockAdService.recordLevelCompletion()).called(1);
+      verify(
+        () => mockAdService.showInterstitialAd(
+          isPremium: false,
+          onDismissed: any(named: 'onDismissed'),
+          force: any(named: 'force'),
+        ),
+      ).called(1);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 2));
+
+      // 2. VIP user completes match -> zero ad CTAs and zero interstitials on exit
+      reset(mockAdService);
+      when(() => mockAuthBloc.state).thenReturn(
+        AuthState.authenticated(testUser.copyWith(isPremium: true)),
+      );
+      await tester.pumpWidget(buildHarness(freeSession));
+      await tester.pump();
+      for (final keyId in ['arena_key_w', 'arena_key_i', 'arena_key_n']) {
+        final keyFinder = find.byKey(Key(keyId));
+        await tester.ensureVisible(keyFinder);
+        await tester.pump();
+        await tester.tap(keyFinder);
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 1700));
+      await tester.pump(const Duration(milliseconds: 1600));
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.textContaining('Watch Ad'), findsNothing);
+      final vipBackToArena = find.text('Back to Arena');
+      await tester.ensureVisible(vipBackToArena);
+      await tester.pump();
+      await tester.tap(vipBackToArena);
+      await tester.pump();
+
+      verifyNever(() => mockAdService.recordLevelCompletion());
+      verifyNever(
+        () => mockAdService.showInterstitialAd(
+          isPremium: any(named: 'isPremium'),
+          onDismissed: any(named: 'onDismissed'),
+          force: any(named: 'force'),
+        ),
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 2));
+    },
+  );
+
+  testWidgets(
+    'ArenaDuelScreen post-match rewarded ad awards bonus coins and skips duplicate exit interstitial',
+    (tester) async {
+      registerFallbackValue(const UpdateUserCoinsParams(amountChange: 0));
+      final mockAdService = _MockAdService();
+      final mockUpdateCoins = _MockUpdateUserCoins();
+
+      when(() => mockAdService.recordLevelCompletion()).thenReturn(true);
+      when(
+        () => mockAdService.showRewardedAd(
+          context: any(named: 'context'),
+          isPremium: any(named: 'isPremium'),
+          onUserEarnedReward: any(named: 'onUserEarnedReward'),
+          onDismissed: any(named: 'onDismissed'),
+        ),
+      ).thenAnswer((inv) async {
+        final onEarned =
+            inv.namedArguments[#onUserEarnedReward] as Function(RewardItem);
+        final onDismissed = inv.namedArguments[#onDismissed] as VoidCallback;
+        onEarned(RewardItem(1, 'coins'));
+        onDismissed();
+      });
+      when(() => mockUpdateCoins(any()))
+          .thenAnswer((_) async => const Right(null));
+
+      di.sl.registerSingleton<AdService>(mockAdService);
+      di.sl.registerSingleton<UpdateUserCoins>(mockUpdateCoins);
+
+      final freeSession = ArenaDuelSession(
+        roomCode: 'VOWL-AI-AD2',
+        hostId: testUser.id,
+        hostName: testUser.safeDisplayName,
+        guestId: 'computer_easy',
+        guestName: 'Computer',
+        stake: 30,
+        pot: 60,
+        status: 'in_progress',
+        isGhostRival: true,
+        ghostAccuracy: 0.65,
+        challenges: [_build7Challenges()[1]],
+        createdAt: DateTime.now(),
+      );
+
+      await tester.pumpWidget(buildHarness(freeSession));
+      await tester.pump();
+      for (final keyId in ['arena_key_w', 'arena_key_i', 'arena_key_n']) {
+        final keyFinder = find.byKey(Key(keyId));
+        await tester.ensureVisible(keyFinder);
+        await tester.pump();
+        await tester.tap(keyFinder);
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 1700));
+      await tester.pump(const Duration(milliseconds: 1600));
+      await tester.pump(const Duration(seconds: 1));
+
+      final adCta = find.text('Watch Ad · 2x Payout (+60 coins)');
+      expect(adCta, findsOneWidget);
+      await tester.ensureVisible(adCta);
+      await tester.pump();
+      await tester.tap(adCta);
+      await tester.pump();
+
+      verify(
+        () => mockUpdateCoins(
+          const UpdateUserCoinsParams(
+            amountChange: 60,
+            title: 'coin_history.arena_duel_ad_bonus',
+            isEarned: true,
+          ),
+        ),
+      ).called(1);
+      verify(
+        () => mockAuthBloc.add(
+          const AuthCoinsAwardedOptimistic(
+            amount: 60,
+            titleKey: 'coin_history.arena_duel_ad_bonus',
+          ),
+        ),
+      ).called(1);
+      expect(find.text('Bonus Claimed (+60 coins)'), findsOneWidget);
+
+      final backToArena = find.text('Back to Arena');
+      await tester.ensureVisible(backToArena);
+      await tester.pump();
+      await tester.tap(backToArena);
+      await tester.pump();
+
+      verify(() => mockAdService.recordLevelCompletion()).called(1);
+      verifyNever(
+        () => mockAdService.showInterstitialAd(
+          isPremium: any(named: 'isPremium'),
+          onDismissed: any(named: 'onDismissed'),
+          force: any(named: 'force'),
+        ),
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 2));
+    },
+  );
+
+  testWidgets(
+    'ArenaDuelScreen Rematch bypasses interstitial ad and recordLevelCompletion',
+    (tester) async {
+      final mockAdService = _MockAdService();
+      di.sl.registerSingleton<AdService>(mockAdService);
+
+      final aiSession = ArenaDuelSession(
+        roomCode: 'VOWL-AI-REMATCH1',
+        hostId: testUser.id,
+        hostName: testUser.safeDisplayName,
+        guestId: 'computer_easy',
+        guestName: 'Computer',
+        stake: 30,
+        pot: 60,
+        status: 'in_progress',
+        isGhostRival: true,
+        ghostAccuracy: 0.65,
+        challenges: [_build7Challenges()[1]],
+        createdAt: DateTime.now(),
+      );
+
+      await tester.pumpWidget(buildHarness(aiSession));
+      await tester.pump();
+      for (final keyId in ['arena_key_w', 'arena_key_i', 'arena_key_n']) {
+        final keyFinder = find.byKey(Key(keyId));
+        await tester.ensureVisible(keyFinder);
+        await tester.pump();
+        await tester.tap(keyFinder);
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 1700));
+      await tester.pump(const Duration(milliseconds: 1600));
+      await tester.pump(const Duration(seconds: 1));
+
+      final rematchBtn = find.text('Rematch (30 coins)');
+      expect(rematchBtn, findsOneWidget);
+      await tester.ensureVisible(rematchBtn);
+      await tester.pump();
+      await tester.tap(rematchBtn);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(fakeRepo.rematchGhostAiCalled, isTrue);
+      verifyNever(() => mockAdService.recordLevelCompletion());
+      verifyNever(
+        () => mockAdService.showInterstitialAd(
+          isPremium: any(named: 'isPremium'),
+          onDismissed: any(named: 'onDismissed'),
+          force: any(named: 'force'),
+        ),
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 2));
+    },
+  );
 }

@@ -1444,6 +1444,7 @@ void main() {
 
       expect(find.byType(ModernFeatureBar), findsOneWidget);
       expect(find.text('PREMIUM PERKS'), findsOneWidget);
+      expect(find.text('Games & 1v1 Arena'), findsOneWidget);
 
       await scrollTo(
         tester,

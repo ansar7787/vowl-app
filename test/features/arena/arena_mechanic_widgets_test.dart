@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/domain/entities/arena_match_record.dart';
@@ -13,7 +14,6 @@ import 'package:vowl/features/arena/presentation/widgets/arena_result_dialog.dar
 import 'package:vowl/features/arena/presentation/widgets/arena_round_strip.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_mcq_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_rapid_judge_mechanic.dart';
-import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_round_announce_card.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_sentence_build_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_speed_spell_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_spot_error_mechanic.dart';
@@ -75,7 +75,17 @@ void main() {
       await tester.pump();
       expect(find.text('Clear All'), findsNothing);
 
-      // Place all 4 letters in order G-L-A-D -> auto-submits
+      // Place wrong order D-L-A-G first -> must NOT auto-submit, shows Submit Answer
+      for (final ch in ['D', 'L', 'A', 'G']) {
+        await tester.tap(find.text(ch).last);
+        await tester.pump();
+      }
+      expect(submitted, isNull);
+      expect(find.text('Submit Answer'), findsOneWidget);
+
+      // Clear & place all 4 letters in right order G-L-A-D -> auto-submits!
+      await tester.tap(find.text('Clear All'));
+      await tester.pump();
       for (final ch in ['G', 'L', 'A', 'D']) {
         await tester.tap(find.text(ch).last);
         await tester.pump();
@@ -113,11 +123,190 @@ void main() {
       );
 
       expect(find.text('4/7'), findsOneWidget);
-      await tester.enterText(find.byType(TextField), 'victory');
-      await tester.pump();
+      expect(find.text('Starts with V · 7 letters'), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+
+      // Typing a wrong guess allows manual submission or backspace correction
+      for (final ch in ['w', 'i', 'n']) {
+        await tester.tap(find.byKey(Key('arena_key_$ch')));
+        await tester.pump();
+      }
+      expect(submitted, isNull);
       await tester.tap(find.text('Submit Word'));
       await tester.pump();
+      expect(submitted, 'win');
+
+      // Answered state hides in-app keyboard cleanly
+      await tester.pumpWidget(
+        _wrap(
+          ArenaTypeDuelMechanic(
+            challenge: challenge,
+            state: baseState.copyWith(isAnswered: true, isCorrect: false),
+            isDark: false,
+            isMidnight: false,
+            borderColor: AppColors.slate200,
+            textPrimary: AppColors.slate900,
+            textSecondary: AppColors.slate500,
+            onTextChanged: (_) {},
+            onSubmitWord: (_) {},
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byKey(const Key('arena_key_backspace')), findsNothing);
+    });
+
+    testWidgets('ArenaTypeDuelMechanic auto-submits exact match & fits compact phone height with keyboard', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      String? submitted;
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(393, 852),
+          minTextAdapt: true,
+          builder: (_, _) => MaterialApp(
+            home: Scaffold(
+              body: SizedBox(
+                width: 360,
+                height: 430,
+                child: ArenaTypeDuelMechanic(
+                  challenge: const ArenaChallenge(
+                    mechanic: ArenaMechanicType.typeDuel,
+                    id: 'TD_COMPACT',
+                    prompt: 'A feeling of great triumph and achievement',
+                    correctAnswer: 'victory',
+                    letterCount: 7,
+                    explanation: 'Victory.',
+                  ),
+                  state: baseState.copyWith(rivalCharactersTyped: 3),
+                  isDark: false,
+                  isMidnight: false,
+                  borderColor: AppColors.slate200,
+                  textPrimary: AppColors.slate900,
+                  textSecondary: AppColors.slate500,
+                  onTextChanged: (_) {},
+                  onSubmitWord: (w) => submitted = w,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('arena_key_backspace')), findsOneWidget);
+      final keyboardBox = tester.getRect(find.byKey(const Key('arena_key_backspace')));
+      expect(keyboardBox.bottom, lessThanOrEqualTo(430));
+
+      for (final ch in ['v', 'i', 'c', 't', 'o', 'r', 'y']) {
+        await tester.tap(find.byKey(Key('arena_key_$ch')));
+        await tester.pump();
+      }
       expect(submitted, 'victory');
+    });
+
+    testWidgets('ArenaTypeDuelMechanic lets player tap any letter slot to fix a middle typo', (
+      tester,
+    ) async {
+      String? submitted;
+      const challenge = ArenaChallenge(
+        mechanic: ArenaMechanicType.typeDuel,
+        id: 'TD_SLOT_EDIT',
+        prompt: 'Opposite of defeat',
+        correctAnswer: 'win',
+        letterCount: 3,
+        explanation: 'Win.',
+      );
+
+      await tester.pumpWidget(
+        _wrap(
+          ArenaTypeDuelMechanic(
+            challenge: challenge,
+            state: baseState,
+            isDark: false,
+            isMidnight: false,
+            borderColor: AppColors.slate200,
+            textPrimary: AppColors.slate900,
+            textSecondary: AppColors.slate500,
+            onTextChanged: (_) {},
+            onSubmitWord: (w) => submitted = w,
+          ),
+        ),
+      );
+
+      await tester.tap(find.byKey(const Key('arena_key_w')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('arena_key_o'))); // typo at slot 1
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('arena_key_n')));
+      await tester.pump();
+      expect(submitted, isNull);
+
+      // Jump straight to middle slot 1 and fix 'o' -> 'i' without deleting slot 2!
+      await tester.tap(find.byKey(const Key('type_duel_slot_1')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('arena_key_i')));
+      await tester.pump();
+      expect(submitted, 'win');
+    });
+
+    testWidgets('ArenaTypeDuelMechanic auto-submits shorter acceptedSpelling and ignores gapped drafts', (
+      tester,
+    ) async {
+      String? submitted;
+      const challenge = ArenaChallenge(
+        mechanic: ArenaMechanicType.typeDuel,
+        id: 'TD_ALT_SPELL',
+        prompt: 'Hue or shade',
+        correctAnswer: 'colour',
+        acceptedSpellings: ['color'],
+        letterCount: 6,
+        explanation: 'Both UK and US spellings accepted.',
+      );
+
+      await tester.pumpWidget(
+        _wrap(
+          ArenaTypeDuelMechanic(
+            challenge: challenge,
+            state: baseState,
+            isDark: false,
+            isMidnight: false,
+            borderColor: AppColors.slate200,
+            textPrimary: AppColors.slate900,
+            textSecondary: AppColors.slate500,
+            onTextChanged: (_) {},
+            onSubmitWord: (w) => submitted = w,
+          ),
+        ),
+      );
+
+      // Skipping slot 0 (leaving gap at index 0) must never falsely concatenate/submit.
+      await tester.tap(find.byKey(const Key('type_duel_slot_1')));
+      await tester.pump();
+      for (final ch in ['c', 'o', 'l', 'o', 'r']) {
+        await tester.tap(find.byKey(Key('arena_key_$ch')));
+        await tester.pump();
+      }
+      expect(submitted, isNull);
+
+      // Clear back and type contiguous 5-letter 'color' inside 6-slot 'colour' -> auto-submits!
+      for (var i = 0; i < 5; i++) {
+        await tester.tap(find.byKey(const Key('arena_key_backspace')));
+        await tester.pump();
+      }
+      await tester.tap(find.byKey(const Key('type_duel_slot_0')));
+      await tester.pump();
+      for (final ch in ['c', 'o', 'l', 'o', 'r']) {
+        await tester.tap(find.byKey(Key('arena_key_$ch')));
+        await tester.pump();
+      }
+      expect(submitted, 'color');
     });
 
     testWidgets('ArenaRapidJudgeMechanic displays sentence and fires CORRECT/WRONG', (
@@ -164,7 +353,7 @@ void main() {
       );
 
       expect(find.text("She don't know."), findsOneWidget);
-      await tester.tap(find.text('WRONG'));
+      await tester.tap(find.text('Wrong'));
       await tester.pump();
       expect(lastIndex, 0);
       expect(lastChoice, isFalse);
@@ -199,10 +388,19 @@ void main() {
         ),
       );
 
-      for (final word in ['Cats', 'sleep', 'well']) {
+      // Placing wrong order first stays editable with Submit Answer button
+      for (final word in ['well', 'Cats', 'sleep']) {
         await tester.tap(find.text(word).last);
         await tester.pump();
       }
+      expect(submitted, isNull);
+      expect(find.text('Submit Answer'), findsOneWidget);
+
+      // Undo misplaced first tile ('well'), then re-tap from pool -> auto-submits right order
+      await tester.tap(find.text('well').first);
+      await tester.pump();
+      await tester.tap(find.text('well').last);
+      await tester.pump();
       expect(submitted, ['Cats', 'sleep', 'well']);
     });
 
@@ -309,16 +507,98 @@ void main() {
         ),
       );
 
-      expect(find.byType(TextField), findsNWidgets(2));
-      await tester.enterText(find.byType(TextField).at(0), 'a');
-      await tester.enterText(find.byType(TextField).at(1), 'i');
+      expect(find.byKey(const Key('speed_spell_blank_0')), findsOneWidget);
+      expect(find.byKey(const Key('speed_spell_blank_1')), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+
+      // Wrong letters allow review & deterministic backspace without instant lockout
+      await tester.tap(find.byKey(const Key('arena_key_x')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('arena_key_y')));
+      await tester.pump();
+      expect(submitted, isNull);
+      expect(find.text('Submit Answer'), findsOneWidget);
+
+      // Deterministic backspace clears blank 1 ('y'), then steps back to blank 0 ('x')
+      await tester.tap(find.byKey(const Key('arena_key_backspace')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('arena_key_backspace')));
+      await tester.pump();
+
+      // Type right missing letters 'a', 'i' -> auto-submits immediately!
+      await tester.tap(find.byKey(const Key('arena_key_a')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('arena_key_i')));
+      await tester.pump();
+      expect(submitted, 'ai');
+
+      await tester.pumpWidget(
+        _wrap(
+          ArenaSpeedSpellMechanic(
+            challenge: challenge,
+            state: baseState.copyWith(isAnswered: true, isCorrect: true),
+            isDark: false,
+            isMidnight: false,
+            borderColor: AppColors.slate200,
+            textPrimary: AppColors.slate900,
+            textSecondary: AppColors.slate500,
+            onDraftChanged: (_) {},
+            onSubmitLetters: (_) {},
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byKey(const Key('arena_key_backspace')), findsNothing);
+    });
+
+    testWidgets('ArenaSpeedSpellMechanic lets player tap any blank tile directly to fix a typo', (
+      tester,
+    ) async {
+      String? submitted;
+      const challenge = ArenaChallenge(
+        mechanic: ArenaMechanicType.speedSpell,
+        id: 'SP_OVERTYPE',
+        prompt: 'Meaning: to make clear',
+        correctAnswer: 'clarify',
+        displayMask: 'cl_r_fy',
+        missingLetters: ['a', 'i'],
+        missingPositions: [2, 4],
+        explanation: 'Clarify.',
+      );
+
+      await tester.pumpWidget(
+        _wrap(
+          ArenaSpeedSpellMechanic(
+            challenge: challenge,
+            state: baseState,
+            isDark: false,
+            isMidnight: false,
+            borderColor: AppColors.slate200,
+            textPrimary: AppColors.slate900,
+            textSecondary: AppColors.slate500,
+            onDraftChanged: (_) {},
+            onSubmitLetters: (s) => submitted = s,
+          ),
+        ),
+      );
+
+      await tester.tap(find.byKey(const Key('arena_key_a')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('arena_key_u')));
+      await tester.pump();
+      expect(submitted, isNull);
+
+      // Tap blank 1 directly and replace typo 'u' with 'i' -> auto-submits!
+      await tester.tap(find.byKey(const Key('speed_spell_blank_1')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('arena_key_i')));
       await tester.pump();
       expect(submitted, 'ai');
     });
   });
 
-  group('Pentathlon Support Widgets (Announce, RoundStrip, Rank, Rematch, History)', () {
-    testWidgets('ArenaRoundAnnounceCard and ArenaRoundStrip render mechanic metadata', (
+  group('Arena Support Widgets (RoundStrip, Rank, Rematch, History)', () {
+    testWidgets('ArenaRoundStrip renders mechanic metadata', (
       tester,
     ) async {
       const challenge = ArenaChallenge(
@@ -331,30 +611,18 @@ void main() {
 
       await tester.pumpWidget(
         _wrap(
-          const Column(
-            children: [
-              ArenaRoundStrip(
-                challenge: challenge,
-                currentRound: 2,
-                totalRounds: 7,
-                isDark: false,
-              ),
-              Expanded(
-                child: ArenaRoundAnnounceCard(
-                  roundNumber: 2,
-                  totalRounds: 7,
-                  mechanic: ArenaMechanicType.typeDuel,
-                  isDark: false,
-                  isMidnight: false,
-                ),
-              ),
-            ],
+          const ArenaRoundStrip(
+            challenge: challenge,
+            currentRound: 2,
+            totalRounds: 7,
+            isDark: false,
           ),
         ),
       );
 
-      expect(find.text('ROUND 2 OF 7'), findsOneWidget);
-      expect(find.text('TYPE DUEL'), findsOneWidget);
+      expect(find.text('Round 2 of 7'), findsOneWidget);
+      expect(find.text('Type Duel'), findsOneWidget);
+      expect(find.text('Type the word from memory'), findsOneWidget);
     });
 
     testWidgets('ArenaRankBadge, ArenaRematchOverlay, ArenaMatchHistoryTile & ArenaResultDialog breakdown render cleanly', (
@@ -402,7 +670,7 @@ void main() {
       expect(find.textContaining('CHAMPION'), findsOneWidget);
       expect(find.text('LexiconKing'), findsOneWidget);
       expect(find.text('520 vs 410'), findsOneWidget);
-      expect(find.text('LexiconKing wants a rematch!'), findsOneWidget);
+      expect(find.text('LexiconKing wants a rematch'), findsOneWidget);
 
       await tester.pumpWidget(
         _wrap(
@@ -445,8 +713,12 @@ void main() {
         ),
       );
 
-      expect(find.text('ROUND BREAKDOWN'), findsOneWidget);
+      expect(find.text('Round breakdown'), findsOneWidget);
       expect(find.textContaining('7/7'), findsAtLeastNWidgets(1));
+      expect(find.text('Victory'), findsOneWidget);
+      expect(find.text('You won +60 coins.'), findsNothing);
+      expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
+      expect(find.byIcon(LucideIcons.shieldAlert), findsOneWidget);
 
       // Tapping a round breakdown chip expands the mistake/explanation review card
       final chipFinder = find.textContaining('Word Snap');
@@ -456,6 +728,145 @@ void main() {
       await tester.pump();
       expect(find.text('Answer: enormous'), findsOneWidget);
       expect(find.text('Enormous means very large.'), findsOneWidget);
+    });
+
+    testWidgets('ArenaResultDialog Defeat card places outcome badge in center and coins once in rewards', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(
+          ArenaResultDialog(
+            isWinner: false,
+            myScore: 310,
+            rivalScore: 480,
+            myCorrectCount: 4,
+            rivalCorrectCount: 6,
+            myTotalTimeMs: 28000,
+            rivalTotalTimeMs: 24000,
+            myName: 'Muhammad Khan',
+            rivalName: 'Sophia Chen',
+            payoutCoins: 10,
+            totalRounds: 7,
+            showConfetti: false,
+            onRematch: () {},
+            onClose: () {},
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('Defeat'), findsOneWidget);
+      expect(find.text('+10 coins returned.'), findsNothing);
+      expect(find.text('Coins Returned'), findsOneWidget);
+      expect(find.text('+10 coins'), findsOneWidget);
+      expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
+      expect(find.byIcon(LucideIcons.shieldAlert), findsOneWidget);
+    });
+
+    testWidgets('ArenaResultDialog keeps avatars, scores, and badges aligned even when one name wraps to 2 lines', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(
+          ArenaResultDialog(
+            isWinner: false,
+            myScore: 310,
+            rivalScore: 480,
+            myCorrectCount: 4,
+            rivalCorrectCount: 6,
+            myTotalTimeMs: 28000,
+            rivalTotalTimeMs: 24000,
+            myName: 'Alexander Hamilton Senior Junior III',
+            rivalName: 'Bot',
+            payoutCoins: 10,
+            totalRounds: 7,
+            showConfetti: false,
+            onRematch: () {},
+            onClose: () {},
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final trophyCenter = tester.getCenter(find.byIcon(LucideIcons.trophy));
+      final defeatCenter = tester.getCenter(find.byIcon(LucideIcons.shieldAlert));
+      expect(trophyCenter.dy, closeTo(defeatCenter.dy, 1.0));
+
+      final myScoreCenter = tester.getCenter(find.text('310'));
+      final rivalScoreCenter = tester.getCenter(find.text('480'));
+      expect(myScoreCenter.dy, closeTo(rivalScoreCenter.dy, 1.0));
+
+      final longNameParagraph = tester.widget<Text>(
+        find.text('Alexander Hamilton Senior Junior III'),
+      );
+      expect(longNameParagraph.maxLines, 2);
+    });
+
+    testWidgets('ArenaResultDialog shows post-match rewarded ad boost for free users and hides ads for VIP', (
+      tester,
+    ) async {
+      var watchCalls = 0;
+      await tester.pumpWidget(
+        _wrap(
+          ArenaResultDialog(
+            isWinner: true,
+            myScore: 510,
+            rivalScore: 400,
+            myCorrectCount: 6,
+            rivalCorrectCount: 5,
+            myName: 'Aria',
+            rivalName: 'Bot',
+            payoutCoins: 50,
+            totalRounds: 7,
+            showConfetti: false,
+            isPremium: false,
+            onWatchBonusAd: () async {
+              watchCalls++;
+              return 50;
+            },
+            onRematch: () {},
+            onClose: () {},
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final adCta = find.text('Watch Ad · 2x Payout (+50 coins)');
+      expect(adCta, findsOneWidget);
+      await tester.ensureVisible(adCta);
+      await tester.tap(adCta);
+      await tester.pumpAndSettle();
+
+      expect(watchCalls, 1);
+      expect(find.text('Bonus Claimed (+50 coins)'), findsOneWidget);
+
+      // Second tap must be ignored once claimed.
+      await tester.tap(find.text('Bonus Claimed (+50 coins)'));
+      await tester.pump();
+      expect(watchCalls, 1);
+
+      // VIP users never see rewarded ad buttons.
+      await tester.pumpWidget(
+        _wrap(
+          ArenaResultDialog(
+            isWinner: false,
+            myScore: 300,
+            rivalScore: 450,
+            myName: 'VIP User',
+            rivalName: 'Bot',
+            payoutCoins: 10,
+            totalRounds: 7,
+            showConfetti: false,
+            isPremium: true,
+            onWatchBonusAd: () async => 20,
+            onRematch: () {},
+            onClose: () {},
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.textContaining('Watch Ad'), findsNothing);
     });
   });
 }

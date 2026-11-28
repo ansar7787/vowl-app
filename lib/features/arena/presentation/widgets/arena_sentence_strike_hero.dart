@@ -46,12 +46,11 @@ class ArenaSentenceStrikeHero extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'SELECT THE PRECISE GRAMMATICAL & REGISTER FIT:',
+            'Choose the best fit',
             softWrap: true,
             style: TextStyle(
-              fontSize: 10.5.sp,
-              letterSpacing: 1.0,
-              fontWeight: FontWeight.w700,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
               color: textSecondary,
             ),
           ),

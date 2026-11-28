@@ -41,27 +41,31 @@ class ArenaRankBadge extends StatelessWidget {
 
     if (compact) {
       return Container(
-        padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+        padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: isDark ? 0.20 : 0.12),
-          borderRadius: BorderRadius.circular(6.r),
+          color: color.withValues(alpha: isDark ? 0.18 : 0.10),
+          borderRadius: BorderRadius.circular(8.r),
           border: Border.all(
-            color: color.withValues(alpha: 0.40),
-            width: 0.8,
+            color: color.withValues(alpha: 0.35),
+            width: 0.9,
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(rank.icon, size: 10.sp, color: color),
-            SizedBox(width: 3.w),
-            Text(
-              rankLabel,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 9.sp,
-                fontWeight: FontWeight.w800,
-                color: color,
+            SizedBox(width: 4.w),
+            Flexible(
+              child: Text(
+                rankLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 9.5.sp,
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                ),
               ),
             ),
           ],
@@ -72,29 +76,26 @@ class ArenaRankBadge extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: rank.gradientColors),
+        color: color,
         borderRadius: BorderRadius.circular(10.r),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.28),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(rank.icon, size: 13.sp, color: Colors.white),
           SizedBox(width: 5.w),
-          Text(
-            '${rank.emoji} ${rankLabel.toUpperCase()}',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 0.6,
-              color: Colors.white,
+          Flexible(
+            child: Text(
+              rankLabel.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.5,
+                color: Colors.white,
+              ),
             ),
           ),
         ],

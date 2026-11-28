@@ -314,13 +314,14 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(find.text('1v1 Duel'), findsOneWidget);
-        // Exact production rewards verified from repository implementations
         expect(
-          find.textContaining('WIN 50'),
-          findsOneWidget,
-        ); // 1v1 duel winner
+          tester.getTopLeft(find.text('1v1 Duel')).dy,
+          lessThan(tester.getTopLeft(find.text('QUICK RESUME')).dy),
+        );
+        // Exact production rewards verified from repository implementations
+        expect(find.textContaining('WIN 50'), findsOneWidget); // 1v1 duel winner
         expect(find.textContaining('+5 XP'), findsOneWidget);
-        expect(find.textContaining('30🪙 entry'), findsOneWidget);
+        expect(find.textContaining('30 coins entry'), findsOneWidget);
         expect(
           find.text('+50 XP'),
           findsNothing,

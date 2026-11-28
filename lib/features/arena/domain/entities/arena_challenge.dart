@@ -1,7 +1,8 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/features/arena/domain/entities/arena_duel_session.dart';
 
-/// All mechanic types supported in the Arena Hybrid Pentathlon.
+/// All mechanic types supported in the Arena duel rounds.
 enum ArenaMechanicType {
   wordSnap,
   typeDuel,
@@ -36,7 +37,7 @@ extension ArenaMechanicTypeExt on ArenaMechanicType {
     }
   }
 
-  /// Display name shown in round announce card and result dialog.
+  /// Display name shown in round strip and result summary.
   String get displayName {
     switch (this) {
       case ArenaMechanicType.wordSnap:
@@ -58,47 +59,47 @@ extension ArenaMechanicTypeExt on ArenaMechanicType {
     }
   }
 
-  /// Emoji icon for round announce card and round strip.
-  String get icon {
+  /// Vector icon representing each mechanic in headers and round summaries.
+  IconData get iconData {
     switch (this) {
       case ArenaMechanicType.wordSnap:
-        return '⚡';
+        return LucideIcons.zap;
       case ArenaMechanicType.typeDuel:
-        return '📝';
+        return LucideIcons.keyboard;
       case ArenaMechanicType.rapidJudge:
-        return '✅❌';
+        return LucideIcons.checkSquare;
       case ArenaMechanicType.sentenceBuild:
-        return '🧩';
+        return LucideIcons.puzzle;
       case ArenaMechanicType.spotError:
-        return '🎯';
+        return LucideIcons.target;
       case ArenaMechanicType.mcq:
-        return '🎲';
+        return LucideIcons.helpCircle;
       case ArenaMechanicType.speedSpell:
-        return '🏆';
+        return LucideIcons.award;
       case ArenaMechanicType.voiceDuel:
-        return '🎙️';
+        return LucideIcons.mic;
     }
   }
 
-  /// One-line instruction shown in round announce card.
+  /// One-line instruction shown in round strip.
   String get instruction {
     switch (this) {
       case ArenaMechanicType.wordSnap:
-        return 'Unscramble the letters!';
+        return 'Unscramble the letters';
       case ArenaMechanicType.typeDuel:
-        return 'Type the word from memory!';
+        return 'Type the word from memory';
       case ArenaMechanicType.rapidJudge:
-        return 'Correct or Wrong?';
+        return 'Correct or wrong?';
       case ArenaMechanicType.sentenceBuild:
-        return 'Arrange the words!';
+        return 'Arrange the words';
       case ArenaMechanicType.spotError:
-        return 'Tap the wrong word!';
+        return 'Tap the wrong word';
       case ArenaMechanicType.mcq:
-        return 'Choose the right answer!';
+        return 'Choose the right answer';
       case ArenaMechanicType.speedSpell:
-        return 'Fill the missing letters!';
+        return 'Fill in the missing letters';
       case ArenaMechanicType.voiceDuel:
-        return 'Pronounce the word!';
+        return 'Say the word aloud';
     }
   }
 
