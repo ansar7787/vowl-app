@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/arena/domain/entities/arena_duel_session.dart';
 import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_context_blitz_hero.dart';
-import 'package:vowl/features/arena/presentation/widgets/arena_discipline_strip.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_option_tile.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_phrase_duel_hero.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_score_hud.dart';
@@ -55,7 +55,7 @@ void main() {
       );
 
       expect(find.text('ABUNDANT'), findsOneWidget);
-      expect(find.text('SELECT THE CLOSEST SYNONYM TO:'), findsOneWidget);
+      expect(find.text('Select the closest synonym'), findsOneWidget);
     });
 
     testWidgets('ArenaPhraseDuelHero renders idiom question correctly', (
@@ -89,7 +89,7 @@ void main() {
         ),
       );
 
-      expect(find.text('DECIPHER THE FIGURATIVE EXPRESSION:'), findsOneWidget);
+      expect(find.text('What does this expression mean?'), findsOneWidget);
       expect(
         find.text('What is the meaning of the idiom "Break the ice"?'),
         findsOneWidget,
@@ -122,10 +122,7 @@ void main() {
           ),
         );
 
-        expect(
-          find.text('SELECT THE PRECISE GRAMMATICAL & REGISTER FIT:'),
-          findsOneWidget,
-        );
+        expect(find.text('Choose the best fit'), findsOneWidget);
         expect(
           find.text('The research findings ___ the initial hypothesis.'),
           findsOneWidget,
@@ -159,10 +156,7 @@ void main() {
           ),
         );
 
-        expect(
-          find.text('ANALYZE CONTEXT CLUES & INFER THE MISSING MEANING:'),
-          findsOneWidget,
-        );
+        expect(find.text('Find meaning from context'), findsOneWidget);
         expect(find.textContaining('remained completely'), findsOneWidget);
       },
     );
@@ -255,35 +249,10 @@ void main() {
         expect(find.text('240 pts'), findsOneWidget);
         expect(find.text('Rival Bot'), findsOneWidget);
         expect(find.text('180 pts'), findsOneWidget);
-        expect(find.text('🔥×3'), findsOneWidget);
+        expect(find.text('×3'), findsOneWidget);
+        expect(find.byIcon(LucideIcons.flame), findsOneWidget);
         expect(find.text('MED'), findsOneWidget);
-      },
-    );
-
-    testWidgets(
-      'ArenaDisciplineStrip renders animated discipline label and round count',
-      (tester) async {
-        const q = ArenaQuestion(
-          question: 'Select the synonym of "VIBRANT":',
-          options: ['Lively', 'Dull', 'Quiet', 'Dark'],
-          correctIndex: 0,
-          explanation: 'Vibrant means full of energy and life.',
-          discipline: 'word_clash',
-        );
-
-        await tester.pumpWidget(
-          _wrapWithScreenUtil(
-            const ArenaDisciplineStrip(
-              question: q,
-              currentRound: 3,
-              totalRounds: 5,
-              isDark: false,
-            ),
-          ),
-        );
-
-        expect(find.text('WORD CLASH • SYNONYM'), findsOneWidget);
-        expect(find.text('ROUND 3 OF 5'), findsOneWidget);
+        expect(find.text('1v1 Match'), findsOneWidget);
       },
     );
   });

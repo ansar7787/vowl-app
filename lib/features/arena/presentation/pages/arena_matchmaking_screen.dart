@@ -326,28 +326,33 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
                               color: AppColors.amber500.withValues(alpha: 0.35),
                             ),
                           ),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  LucideIcons.coins,
-                                  size: 13.r,
-                                  color: AppColors.amber500,
-                                ),
-                                SizedBox(width: 5.w),
-                                Text(
-                                  'Entry 30🪙 • Winner Takes 50🪙 + 5 XP',
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                LucideIcons.coins,
+                                size: 13.r,
+                                color: isDark
+                                    ? AppColors.amber400
+                                    : AppColors.amber600,
+                              ),
+                              SizedBox(width: 5.w),
+                              Flexible(
+                                child: Text(
+                                  'Entry 30 coins · Win 50 coins + 5 XP',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 10.5.sp,
-                                    fontWeight: FontWeight.w800,
-                                    color: AppColors.amber500,
+                                    fontSize: 11.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: isDark
+                                        ? AppColors.amber400
+                                        : AppColors.amber600,
                                   ),
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -511,12 +516,11 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
             ),
           ),
           child: Text(
-            'ARENA PENTATHLON • 5 ROUNDS',
+            '7-Round Match',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.2,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w700,
               color: AppColors.indigo500,
             ),
           ),
@@ -547,35 +551,31 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  myName,
-                  softWrap: true,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w800,
-                    color: textPrimary,
-                  ),
+              child: Text(
+                myName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 13.5.sp,
+                  fontWeight: FontWeight.w800,
+                  color: textPrimary,
                 ),
               ),
             ),
             SizedBox(width: 48.w),
             Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  rivalName,
-                  softWrap: true,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w800,
-                    color: textPrimary,
-                  ),
+              child: Text(
+                rivalName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 13.5.sp,
+                  fontWeight: FontWeight.w800,
+                  color: textPrimary,
                 ),
               ),
             ),
@@ -584,7 +584,7 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
 
         SizedBox(height: 14.h),
 
-        // 5-Round Disciplines Strip with Icon Preview (⚡🎯💥🧠👑)
+        // 7-Round Mechanics Strip
         Container(
           padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
           decoration: BoxDecoration(
@@ -597,60 +597,65 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _disciplineChip(
-                      icon: LucideIcons.zap,
-                      label: 'R1 Clash',
-                      color: AppColors.indigo500,
-                      isDark: isDark,
-                    ),
-                    SizedBox(width: 4.w),
-                    _disciplineChip(
-                      icon: LucideIcons.target,
-                      label: 'R2 Phrase',
-                      color: AppColors.emerald500,
-                      isDark: isDark,
-                    ),
-                    SizedBox(width: 4.w),
-                    _disciplineChip(
-                      icon: LucideIcons.flame,
-                      label: 'R3 Strike',
-                      color: AppColors.rose500,
-                      isDark: isDark,
-                    ),
-                    SizedBox(width: 4.w),
-                    _disciplineChip(
-                      icon: LucideIcons.brainCircuit,
-                      label: 'R4 Blitz',
-                      color: AppColors.blue500,
-                      isDark: isDark,
-                    ),
-                    SizedBox(width: 4.w),
-                    _disciplineChip(
-                      icon: LucideIcons.crown,
-                      label: 'R5 Climax',
-                      color: AppColors.amber500,
-                      isDark: isDark,
-                    ),
-                  ],
-                ),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 4.w,
+                runSpacing: 4.h,
+                children: [
+                  _disciplineChip(
+                    icon: LucideIcons.zap,
+                    label: 'R1 Snap',
+                    color: AppColors.indigo500,
+                    isDark: isDark,
+                  ),
+                  _disciplineChip(
+                    icon: LucideIcons.keyboard,
+                    label: 'R2 Type',
+                    color: AppColors.emerald500,
+                    isDark: isDark,
+                  ),
+                  _disciplineChip(
+                    icon: LucideIcons.checkSquare,
+                    label: 'R3 Judge',
+                    color: AppColors.blue500,
+                    isDark: isDark,
+                  ),
+                  _disciplineChip(
+                    icon: LucideIcons.puzzle,
+                    label: 'R4 Build',
+                    color: AppColors.violet500,
+                    isDark: isDark,
+                  ),
+                  _disciplineChip(
+                    icon: LucideIcons.target,
+                    label: 'R5 Error',
+                    color: AppColors.rose500,
+                    isDark: isDark,
+                  ),
+                  _disciplineChip(
+                    icon: LucideIcons.helpCircle,
+                    label: 'R6 MCQ',
+                    color: AppColors.teal500,
+                    isDark: isDark,
+                  ),
+                  _disciplineChip(
+                    icon: LucideIcons.award,
+                    label: 'R7 Spell',
+                    color: AppColors.amber500,
+                    isDark: isDark,
+                  ),
+                ],
               ),
               SizedBox(height: 5.h),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  '5 PROGRESSIVE ROUNDS • EASY → MEDIUM → HARD',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 8.5.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
-                    color: isDark ? AppColors.indigo400 : AppColors.indigo600,
-                  ),
+              Text(
+                '7 rounds · Easy to Hard',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 10.sp,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? AppColors.indigo400 : AppColors.indigo600,
                 ),
               ),
             ],

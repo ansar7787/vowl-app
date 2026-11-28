@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/app_router.dart';
 
 /// Clean, production-grade modal displayed when a player has insufficient coins
 /// to enter a 1v1 Arena Duel. Features structured balance breakdown, human copy,
@@ -13,6 +15,7 @@ class ArenaRefuelDialog extends StatelessWidget {
   final bool isPremium;
   final VoidCallback onWatchAd;
   final VoidCallback onCancel;
+  final VoidCallback? onGoVip;
 
   const ArenaRefuelDialog({
     super.key,
@@ -21,6 +24,7 @@ class ArenaRefuelDialog extends StatelessWidget {
     this.isPremium = false,
     required this.onWatchAd,
     required this.onCancel,
+    this.onGoVip,
   });
 
   static Future<bool?> show({
@@ -29,6 +33,7 @@ class ArenaRefuelDialog extends StatelessWidget {
     int requiredCoins = 30,
     bool isPremium = false,
     required VoidCallback onWatchAd,
+    VoidCallback? onGoVip,
   }) {
     return showDialog<bool>(
       context: context,
@@ -42,6 +47,16 @@ class ArenaRefuelDialog extends StatelessWidget {
           onWatchAd();
         },
         onCancel: () => Navigator.of(ctx).pop(false),
+        onGoVip: () {
+          Navigator.of(ctx).pop(false);
+          if (onGoVip != null) {
+            onGoVip();
+          } else {
+            try {
+              GoRouter.of(ctx).push(AppRouter.premiumRoute);
+            } catch (_) {}
+          }
+        },
       ),
     );
   }
@@ -125,18 +140,17 @@ class ArenaRefuelDialog extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            'YOUR BALANCE',
+                            'Your balance',
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.8,
+                              fontSize: 10.5.sp,
+                              fontWeight: FontWeight.w600,
                               color: textSecondary,
                             ),
                           ),
                           SizedBox(height: 3.h),
                           Text(
-                            '$currentCoins 🪙',
+                            '$currentCoins coins',
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 15.sp,
@@ -156,18 +170,17 @@ class ArenaRefuelDialog extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            'ENTRY FEE',
+                            'Entry fee',
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.8,
+                              fontSize: 10.5.sp,
+                              fontWeight: FontWeight.w600,
                               color: textSecondary,
                             ),
                           ),
                           SizedBox(height: 3.h),
                           Text(
-                            '$requiredCoins 🪙',
+                            '$requiredCoins coins',
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 15.sp,
@@ -186,7 +199,7 @@ class ArenaRefuelDialog extends StatelessWidget {
               // 4. Concise, Human Subtitle
               Text(
                 isPremium
-                    ? 'As a VIP member, refuel 30 coins instantly with zero ads.'
+                    ? 'As a VIP member, add 30 coins right away with no ads.'
                     : 'Watch a short video to get 30 coins.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -207,45 +220,27 @@ class ArenaRefuelDialog extends StatelessWidget {
                   height: 46.h,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    gradient: isPremium
-                        ? const LinearGradient(
-                            colors: [AppColors.indigo500, AppColors.indigo600],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          )
-                        : const LinearGradient(
-                            colors: [AppColors.amber500, AppColors.amber600],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
+                    color: isPremium
+                        ? AppColors.indigo500
+                        : AppColors.amber500,
                     borderRadius: BorderRadius.circular(12.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color:
-                            (isPremium
-                                    ? AppColors.indigo500
-                                    : AppColors.amber500)
-                                .withValues(alpha: 0.32),
-                        blurRadius: 8,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
                   ),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          isPremium ? LucideIcons.crown : LucideIcons.video,
-                          size: 16.sp,
-                          color: Colors.white,
-                        ),
-                        SizedBox(width: 8.w),
-                        Text(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        isPremium ? LucideIcons.crown : LucideIcons.video,
+                        size: 16.sp,
+                        color: Colors.white,
+                      ),
+                      SizedBox(width: 8.w),
+                      Flexible(
+                        child: Text(
                           isPremium
-                              ? 'VIP Instant Refuel (+30🪙)'
-                              : 'Watch Video (+30🪙)',
+                              ? 'VIP Instant Refuel (+30 coins)'
+                              : 'Watch Video (+30 coins)',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 14.sp,
@@ -253,11 +248,71 @@ class ArenaRefuelDialog extends StatelessWidget {
                             color: Colors.white,
                           ),
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              if (!isPremium) ...[
+                SizedBox(height: 10.h),
+                ScaleButton(
+                  onTap: () {
+                    if (onGoVip != null) {
+                      onGoVip!();
+                    } else {
+                      Navigator.of(context).pop(false);
+                      try {
+                        GoRouter.of(context).push(AppRouter.premiumRoute);
+                      } catch (_) {}
+                    }
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 10.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.indigo500.withValues(
+                        alpha: isDark ? 0.16 : 0.08,
+                      ),
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(
+                        color: AppColors.indigo500.withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          LucideIcons.crown,
+                          size: 14.sp,
+                          color: isDark
+                              ? AppColors.indigo400
+                              : AppColors.indigo500,
+                        ),
+                        SizedBox(width: 6.w),
+                        Flexible(
+                          child: Text(
+                            'Go VIP · Ad-Free & Instant Refills',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w700,
+                              color: isDark
+                                  ? AppColors.indigo400
+                                  : AppColors.indigo500,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
                 ),
-              ),
+              ],
 
               SizedBox(height: 10.h),
 

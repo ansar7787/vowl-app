@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -12,6 +13,7 @@ import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_update_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 /// Root application scaffold wrapping top-level tab destinations in a stateful shell.
 class MainWrapper extends StatefulWidget {
@@ -204,6 +206,8 @@ class _MainWrapperState extends State<MainWrapper> {
     String label,
   ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final isSelected = widget.navigationShell.currentIndex == index;
 
     // Vowl Brand Palette
@@ -212,6 +216,44 @@ class _MainWrapperState extends State<MainWrapper> {
     final inactiveColor =
         isDark ? AppColors.slate400 : AppColors.slate500;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
+
+    AuthBloc? authBloc;
+    try {
+      authBloc = BlocProvider.of<AuthBloc>(context, listen: false);
+    } catch (_) {}
+
+    Widget buildGamesBadge() {
+      if (authBloc == null) return const SizedBox.shrink();
+      return BlocBuilder<AuthBloc, AuthState>(
+        bloc: authBloc,
+        buildWhen: (prev, curr) =>
+            ((prev.user?.totalDuelsPlayed ?? 1) == 0 && prev.user != null) !=
+            ((curr.user?.totalDuelsPlayed ?? 1) == 0 && curr.user != null),
+        builder: (_, state) {
+          final user = state.user;
+          final showDot = user != null && user.totalDuelsPlayed == 0;
+          if (!showDot) return const SizedBox.shrink();
+          return Positioned(
+            right: 8.w,
+            top: 3.h,
+            child: Container(
+              width: 7.r,
+              height: 7.r,
+              decoration: BoxDecoration(
+                color: AppColors.indigo500,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: isMidnight
+                      ? Colors.black
+                      : (isDark ? AppColors.slate900 : Colors.white),
+                  width: 1.2,
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    }
 
     return Expanded(
       child: Semantics(
@@ -245,13 +287,18 @@ class _MainWrapperState extends State<MainWrapper> {
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(14.r),
                       ),
-                      alignment: Alignment.center,
-                      child: _NavIconSpring(
-                        icon: icon,
-                        color: isSelected ? activeColor : inactiveColor,
-                        size: 23.r,
-                        isSelected: isSelected,
-                        reduceMotion: reduceMotion,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          _NavIconSpring(
+                            icon: icon,
+                            color: isSelected ? activeColor : inactiveColor,
+                            size: 23.r,
+                            isSelected: isSelected,
+                            reduceMotion: reduceMotion,
+                          ),
+                          if (index == 1) buildGamesBadge(),
+                        ],
                       ),
                     ),
                     SizedBox(height: 2.h),

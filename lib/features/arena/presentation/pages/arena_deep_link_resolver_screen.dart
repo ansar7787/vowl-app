@@ -133,7 +133,7 @@ class _ArenaDeepLinkResolverScreenState
           context.read<AuthBloc>().add(const AuthRefreshUser());
           CustomSnackBar.show(
             context: context,
-            message: '👑 +30 VIP Coins added! Entering the duel...',
+            message: '+30 VIP coins added! Joining match...',
             type: CustomSnackBarType.success,
           );
           _resolveAndJoin();
@@ -233,29 +233,12 @@ class _ArenaDeepLinkResolverScreenState
                     width: 68.r,
                     height: 68.r,
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: _isCoinRefuelNeeded
-                            ? [AppColors.amber500, AppColors.amber600]
-                            : (_errorMessage != null
-                                  ? [AppColors.rose500, AppColors.rose700]
-                                  : [AppColors.indigo500, AppColors.indigo600]),
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      color: _isCoinRefuelNeeded
+                          ? AppColors.amber500
+                          : (_errorMessage != null
+                                ? AppColors.rose500
+                                : AppColors.indigo500),
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color:
-                              (_isCoinRefuelNeeded
-                                      ? AppColors.amber500
-                                      : (_errorMessage != null
-                                            ? AppColors.rose500
-                                            : AppColors.indigo500))
-                                  .withValues(alpha: 0.35),
-                          blurRadius: 16,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
                     ),
                     child: Center(
                       child: Icon(
@@ -274,8 +257,8 @@ class _ArenaDeepLinkResolverScreenState
                     _isCoinRefuelNeeded
                         ? 'Not Enough Coins'
                         : (_errorMessage != null
-                              ? 'Duel Unavailable'
-                              : 'Duel Ready!'),
+                              ? 'Match Unavailable'
+                              : 'Match Ready'),
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 20.sp,
@@ -297,12 +280,12 @@ class _ArenaDeepLinkResolverScreenState
                       ),
                     ),
                     child: Text(
-                      'ROOM CODE: ${widget.roomCode.toUpperCase()}',
+                      'Room code: ${widget.roomCode.toUpperCase()}',
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 1.5,
+                        letterSpacing: 1.0,
                         color: isDark ? Colors.white : AppColors.indigo600,
                       ),
                     ),
@@ -325,23 +308,24 @@ class _ArenaDeepLinkResolverScreenState
                             child: Column(
                               children: [
                                 Text(
-                                  'YOUR BALANCE',
+                                  'Your balance',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 10.sp,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 0.8,
+                                    fontSize: 10.5.sp,
+                                    fontWeight: FontWeight.w600,
                                     color: textSecondary,
                                   ),
                                 ),
                                 SizedBox(height: 3.h),
                                 Text(
-                                  '${context.watch<AuthBloc>().state.user?.coins ?? 0} 🪙',
+                                  '${context.watch<AuthBloc>().state.user?.coins ?? 0} coins',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 15.sp,
                                     fontWeight: FontWeight.w800,
-                                    color: AppColors.amber500,
+                                    color: isDark
+                                        ? AppColors.amber400
+                                        : AppColors.amber600,
                                   ),
                                 ),
                               ],
@@ -356,18 +340,17 @@ class _ArenaDeepLinkResolverScreenState
                             child: Column(
                               children: [
                                 Text(
-                                  'ENTRY FEE',
+                                  'Entry fee',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 10.sp,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 0.8,
+                                    fontSize: 10.5.sp,
+                                    fontWeight: FontWeight.w600,
                                     color: textSecondary,
                                   ),
                                 ),
                                 SizedBox(height: 3.h),
                                 Text(
-                                  '30 🪙',
+                                  '30 coins',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 15.sp,
@@ -384,8 +367,8 @@ class _ArenaDeepLinkResolverScreenState
                     SizedBox(height: 12.h),
                     Text(
                       context.watch<AuthBloc>().state.user?.isPremium == true
-                          ? 'As a VIP member, refuel 30 coins instantly with zero ads.'
-                          : 'Watch a short video to get 30 coins and accept this duel.',
+                          ? 'As a VIP member, add 30 coins right away with no ads.'
+                          : 'Watch a short video to get 30 coins and join this match.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Outfit',
@@ -402,42 +385,12 @@ class _ArenaDeepLinkResolverScreenState
                         height: 46.h,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          gradient:
+                          color:
                               context.watch<AuthBloc>().state.user?.isPremium ==
                                   true
-                              ? const LinearGradient(
-                                  colors: [
-                                    AppColors.indigo500,
-                                    AppColors.indigo600,
-                                  ],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                )
-                              : const LinearGradient(
-                                  colors: [
-                                    AppColors.amber500,
-                                    AppColors.amber600,
-                                  ],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
+                              ? AppColors.indigo500
+                              : AppColors.amber500,
                           borderRadius: BorderRadius.circular(12.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color:
-                                  (context
-                                                  .watch<AuthBloc>()
-                                                  .state
-                                                  .user
-                                                  ?.isPremium ==
-                                              true
-                                          ? AppColors.indigo500
-                                          : AppColors.amber500)
-                                      .withValues(alpha: 0.32),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -451,16 +404,24 @@ class _ArenaDeepLinkResolverScreenState
                               color: Colors.white,
                             ),
                             SizedBox(width: 8.w),
-                            Text(
-                              context.watch<AuthBloc>().state.user?.isPremium ==
-                                      true
-                                  ? 'VIP Instant Refuel (+30🪙)'
-                                  : 'Watch Video (+30🪙)',
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
+                            Flexible(
+                              child: Text(
+                                context
+                                            .watch<AuthBloc>()
+                                            .state
+                                            .user
+                                            ?.isPremium ==
+                                        true
+                                    ? 'VIP Instant Refuel (+30 coins)'
+                                    : 'Watch Video (+30 coins)',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
                           ],

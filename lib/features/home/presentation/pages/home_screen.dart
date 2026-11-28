@@ -35,6 +35,7 @@ import 'package:vowl/features/home/presentation/widgets/home_section_header.dart
 import 'package:vowl/features/home/presentation/widgets/unified_stats_row.dart';
 import 'package:vowl/features/home/presentation/widgets/beginner_milestone_card.dart';
 import 'package:vowl/features/home/presentation/widgets/daily_words_sprint_card.dart';
+import 'package:vowl/features/home/presentation/widgets/home_arena_duel_card.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
 import 'package:vowl/features/referral/domain/repositories/referral_repository.dart';
@@ -443,7 +444,24 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ] else ...[
                         // --------------------------------------------------
-                        // 4. DAILY PRACTICE (Micro-Workouts & Targeted Skill Drills)
+                        // 4. 1v1 DUEL ARENA (High-Visibility Competitive Entry)
+                        // --------------------------------------------------
+                        SliverPadding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppSpacing.screen,
+                          ),
+                          sliver: SliverToBoxAdapter(
+                            child: Column(
+                              children: [
+                                SizedBox(height: 16.h),
+                                HomeArenaDuelCard(user: user),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        // --------------------------------------------------
+                        // 4.5 DAILY PRACTICE (Micro-Workouts & Targeted Skill Drills)
                         // --------------------------------------------------
                         HomeSliverSectionHeader(
                           title: context.tr(

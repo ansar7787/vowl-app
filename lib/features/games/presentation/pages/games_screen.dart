@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -11,14 +10,8 @@ import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/utils/app_router.dart';
-import 'package:vowl/features/arena/domain/repositories/arena_repository.dart';
-import 'package:vowl/features/arena/presentation/pages/arena_duel_screen.dart';
-import 'package:vowl/features/arena/presentation/pages/arena_lobby_waiting_screen.dart';
-import 'package:vowl/features/arena/presentation/pages/arena_matchmaking_screen.dart';
-import 'package:vowl/features/arena/presentation/utils/arena_network_helper.dart';
-import 'package:vowl/features/arena/presentation/utils/arena_refuel_helper.dart';
-import 'package:vowl/features/social_share/domain/entities/share_card_data.dart';
-import 'package:vowl/features/social_share/presentation/widgets/share_card_preview_modal.dart';
+import 'package:vowl/features/arena/presentation/utils/arena_room_actions.dart';
+import 'package:vowl/features/arena/presentation/widgets/arena_rank_badge.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
@@ -29,7 +22,6 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
-import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/toll_gate_helper.dart';
 import 'package:vowl/core/data/constants/curriculum_manifest.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
@@ -122,11 +114,11 @@ class _GamesScreenState extends State<GamesScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // 1. Quick Resume Hero Card (1-Tap Direct Play)
-                          _QuickResumeHeroCard(user: user, isDark: isDark),
-
-                          // 2. 1v1 PvP Staking Arena (Full-Width Flagship Card)
+                          // 1. 1v1 PvP Staking Arena (Flagship First-Slot Card)
                           _PvPArenaCard(user: user, isDark: isDark),
+
+                          // 2. Quick Resume Hero Card (1-Tap Direct Play)
+                          _QuickResumeHeroCard(user: user, isDark: isDark),
 
                           // 3. Curriculum Mastery Tier Card (Replaces 0.1% bar)
                           _CurriculumMasteryCard(user: user, isDark: isDark),
@@ -812,11 +804,6 @@ class _PvPArenaCard extends StatefulWidget {
 class _PvPArenaCardState extends State<_PvPArenaCard> {
   bool _isLoading = false;
 
-  void _showRefuelDialog() {
-    final liveUser = context.read<AuthBloc>().state.user ?? widget.user;
-    ArenaRefuelHelper.showRefuelDialog(context: context, user: liveUser);
-  }
-
   DateTime? _lastMatchTapTime;
 
   Future<void> _startQuickMatch() async {
@@ -829,460 +816,17 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
     _lastMatchTapTime = now;
 
     if (_isLoading) return;
-
-    if (!await ArenaNetworkHelper.ensureOnline(context)) return;
-    if (!mounted) return;
-
-    final liveUser = context.read<AuthBloc>().state.user ?? widget.user;
-    if (liveUser.coins < 30) {
-      _showRefuelDialog();
-      return;
-    }
-
-    Navigator.of(
-      context,
-      rootNavigator: true,
-    ).push(ArenaMatchmakingScreen.route(user: liveUser));
+    await ArenaRoomActions.startQuickMatch(context, widget.user);
   }
 
-  String _extractDuelRoomCode(String raw) {
-    var code = raw.trim().toUpperCase();
-    if (code.contains('/DUEL/')) {
-      code = code
-          .split('/DUEL/')
-          .last
-          .split('?')
-          .first
-          .split('#')
-          .first
-          .split('/')
-          .first
-          .trim();
-    } else if (code.contains('CODE=')) {
-      code = code.split('CODE=').last.split('&').first.split('#').first.trim();
-    }
-    return code;
-  }
-
-  Future<void> _showJoinRoomDialog() async {
-    if (!await ArenaNetworkHelper.ensureOnline(context)) return;
-    if (!mounted) return;
-
-    final liveUser = context.read<AuthBloc>().state.user ?? widget.user;
-    if (liveUser.coins < 30) {
-      _showRefuelDialog();
-      return;
-    }
-
-    final controller = TextEditingController();
-    bool isJoining = false;
-    final clipboardCandidateNotifier = ValueNotifier<String?>(null);
-    bool isDialogDisposed = false;
-
-    // Check clipboard for potential duel code
-    Clipboard.getData(Clipboard.kTextPlain)
-        .then((clip) {
-          if (isDialogDisposed) return;
-          final text = clip?.text;
-          if (text != null && text.trim().isNotEmpty) {
-            final extracted = _extractDuelRoomCode(text);
-            if (extracted.length >= 4 &&
-                extracted.length <= 16 &&
-                !extracted.contains(' ')) {
-              clipboardCandidateNotifier.value = extracted;
-            }
-          }
-        })
-        .catchError((_) {});
-
-    showDialog(
-      context: context,
-      builder: (dialogCtx) => StatefulBuilder(
-        builder: (ctx, setDialogState) {
-          final isDark = Theme.of(ctx).brightness == Brightness.dark;
-          final isMidnight =
-              isDark && Theme.of(ctx).scaffoldBackgroundColor == Colors.black;
-          final cardBg = isMidnight
-              ? AppColors.midnightSurface
-              : (isDark ? const Color(0xFF131A29) : Colors.white);
-          final textPrimary = isDark ? Colors.white : AppColors.slate900;
-          final textSecondary = isDark
-              ? AppColors.slate400
-              : AppColors.slate600;
-          final borderCol = isDark
-              ? AppColors.indigo500.withValues(alpha: 0.22)
-              : AppColors.indigo500.withValues(alpha: 0.16);
-
-          return Dialog(
-            backgroundColor: cardBg,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24.r),
-              side: BorderSide(color: borderCol, width: 1.0),
-            ),
-            child: SingleChildScrollView(
-              padding: EdgeInsets.all(AppSpacing.cardSpacious),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Header Row: Swords icon + Title
-                  Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.all(8.r),
-                        decoration: BoxDecoration(
-                          color: AppColors.indigo500.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                        child: Icon(
-                          LucideIcons.swords,
-                          color: AppColors.indigo500,
-                          size: 18.sp,
-                        ),
-                      ),
-                      SizedBox(width: 10.w),
-                      Expanded(
-                        child: Text(
-                          'Join 1v1 Duel',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 17.sp,
-                            fontWeight: FontWeight.w800,
-                            color: textPrimary,
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        visualDensity: VisualDensity.compact,
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
-                        icon: Icon(
-                          LucideIcons.x,
-                          size: 18.sp,
-                          color: textSecondary,
-                        ),
-                        onPressed: () => Navigator.of(dialogCtx).pop(),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 12.h),
-
-                  // Stake Badge
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 5.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.amber500.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(8.r),
-                      border: Border.all(
-                        color: AppColors.amber500.withValues(alpha: 0.3),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          LucideIcons.coins,
-                          size: 13.r,
-                          color: AppColors.amber500,
-                        ),
-                        SizedBox(width: 5.w),
-                        Text(
-                          'Entry: 30🪙 • Winner Takes: 50🪙 + 5 XP',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 10.5.sp,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.amber500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  SizedBox(height: 14.h),
-
-                  Text(
-                    'Enter the room code shared by your challenger:',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      color: textSecondary,
-                    ),
-                  ),
-
-                  SizedBox(height: 10.h),
-
-                  // Smart Clipboard Paste Chip (if detected)
-                  ValueListenableBuilder<String?>(
-                    valueListenable: clipboardCandidateNotifier,
-                    builder: (context, clipboardCandidate, _) {
-                      if (clipboardCandidate == null ||
-                          controller.text.isNotEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return Align(
-                        alignment: Alignment.centerLeft,
-                        child: GestureDetector(
-                          onTap: () {
-                            controller.text = clipboardCandidate;
-                            setDialogState(() {});
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 10.w,
-                              vertical: 4.h,
-                            ),
-                            margin: EdgeInsets.only(bottom: 8.h),
-                            decoration: BoxDecoration(
-                              color: AppColors.indigo500.withValues(
-                                alpha: 0.12,
-                              ),
-                              borderRadius: BorderRadius.circular(8.r),
-                              border: Border.all(
-                                color: AppColors.indigo500.withValues(
-                                  alpha: 0.25,
-                                ),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  LucideIcons.clipboardPaste,
-                                  size: 12.r,
-                                  color: AppColors.indigo500,
-                                ),
-                                SizedBox(width: 4.w),
-                                Text(
-                                  'Paste "$clipboardCandidate"',
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 11.sp,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.indigo500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-
-                  // Input Box
-                  TextField(
-                    controller: controller,
-                    textCapitalization: TextCapitalization.characters,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 2.0,
-                      color: textPrimary,
-                    ),
-                    onChanged: (_) => setDialogState(() {}),
-                    decoration: InputDecoration(
-                      hintText: 'e.g. VOWL-DUEL-482913',
-                      hintStyle: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.5,
-                        color: textSecondary.withValues(alpha: 0.6),
-                      ),
-                      prefixIcon: Icon(
-                        LucideIcons.keyRound,
-                        size: 16.r,
-                        color: isDark
-                            ? AppColors.indigo400
-                            : AppColors.indigo600,
-                      ),
-                      suffixIcon: controller.text.isNotEmpty
-                          ? IconButton(
-                              icon: Icon(
-                                LucideIcons.x,
-                                size: 14.r,
-                                color: textSecondary,
-                              ),
-                              onPressed: () {
-                                controller.clear();
-                                setDialogState(() {});
-                              },
-                            )
-                          : null,
-                      filled: true,
-                      fillColor: isDark
-                          ? const Color(0xFF070A12)
-                          : const Color(0xFFF1F5F9),
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal: 14.w,
-                        vertical: 12.h,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: BorderSide(color: borderCol),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: BorderSide(color: borderCol),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(
-                          color: AppColors.indigo500,
-                          width: 1.5,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  SizedBox(height: 18.h),
-
-                  // Submit Button
-                  ElevatedButton(
-                    onPressed: isJoining
-                        ? null
-                        : () async {
-                            final code = _extractDuelRoomCode(controller.text);
-                            if (code.isEmpty) return;
-
-                            if (!await ArenaNetworkHelper.ensureOnline(context)) {
-                              setDialogState(() => isJoining = false);
-                              return;
-                            }
-                            if (!mounted) return;
-
-                            setDialogState(() => isJoining = true);
-                            try {
-                              final currentUser =
-                                  context.read<AuthBloc>().state.user ??
-                                  widget.user;
-                              final repo = di.sl<ArenaRepository>();
-                              final session = await repo.joinRoom(
-                                roomCode: code,
-                                currentUser: currentUser,
-                              );
-                              if (dialogCtx.mounted) {
-                                Navigator.of(dialogCtx).pop();
-                              }
-                              if (mounted) {
-                                Navigator.of(
-                                  context,
-                                  rootNavigator: true,
-                                ).push(ArenaDuelScreen.route(session: session));
-                              }
-                            } catch (e) {
-                              setDialogState(() => isJoining = false);
-                              if (mounted) {
-                                final errorMsg = e
-                                    .toString()
-                                    .replaceFirst('Exception: ', '')
-                                    .trim();
-                                CustomSnackBar.show(
-                                  context: context,
-                                  message: errorMsg.isNotEmpty
-                                      ? errorMsg
-                                      : 'Could not join duel room.',
-                                  type: CustomSnackBarType.error,
-                                );
-                              }
-                            }
-                          },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.indigo500,
-                      foregroundColor: Colors.white,
-                      minimumSize: Size(double.infinity, 44.h),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      elevation: 0,
-                    ),
-                    child: isJoining
-                        ? const VowlMicroLoader(color: Colors.white, size: 16)
-                        : Text(
-                            'Enter Duel (30🪙)',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 13.sp,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                  ),
-
-                  SizedBox(height: 8.h),
-
-                  TextButton(
-                    onPressed: () => Navigator.of(dialogCtx).pop(),
-                    child: Text(
-                      'Cancel',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        color: textSecondary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-    ).whenComplete(() {
-      isDialogDisposed = true;
-      clipboardCandidateNotifier.dispose();
-      controller.dispose();
-    });
-  }
+  Future<void> _showJoinRoomDialog() =>
+      ArenaRoomActions.showJoinRoomDialog(context, widget.user);
 
   Future<void> _createDuelInvite() async {
     if (_isLoading) return;
-
-    if (!await ArenaNetworkHelper.ensureOnline(context)) return;
-    if (!mounted) return;
-
-    final liveUser = context.read<AuthBloc>().state.user ?? widget.user;
-    if (liveUser.coins < 30) {
-      _showRefuelDialog();
-      return;
-    }
-
     setState(() => _isLoading = true);
     try {
-      final repo = di.sl<ArenaRepository>();
-      final session = await repo.createRoomCode(currentUser: liveUser);
-
-      if (mounted) {
-        // 1. Navigate to dedicated full-screen Waiting Lobby
-        Navigator.of(
-          context,
-          rootNavigator: true,
-        ).push(ArenaLobbyWaitingScreen.route(session: session));
-
-        // 2. Open rich photo Share Card modal immediately
-        ShareCardPreviewModal.show(
-          context: context,
-          data: ShareCardData.fromDuelInvite(
-            userName: liveUser.safeDisplayName,
-            userPhotoUrl: liveUser.photoUrl,
-            roomCode: session.roomCode,
-          ),
-        );
-      }
-    } catch (e) {
-      debugPrint('[_PvPArenaCard] Create duel invite error: $e');
-      if (mounted) {
-        CustomSnackBar.show(
-          context: context,
-          message: 'Could not create invite room. Please try again!',
-          type: CustomSnackBarType.error,
-        );
-      }
+      await ArenaRoomActions.createDuelInvite(context, widget.user);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -1384,21 +928,33 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                               Row(
                                 children: [
                                   Expanded(
-                                    child: Text(
-                                      context.tr(
-                                        'games.pvp_title',
-                                        fallback: '1v1 Duel',
-                                      ),
-                                      maxLines: 2,
-                                      softWrap: true,
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 15.sp,
-                                        fontWeight: FontWeight.w900,
-                                        color: widget.isDark
-                                            ? Colors.white
-                                            : AppColors.slate900,
-                                      ),
+                                    child: Wrap(
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      spacing: 6.w,
+                                      runSpacing: 4.h,
+                                      children: [
+                                        Text(
+                                          context.tr(
+                                            'games.pvp_title',
+                                            fallback: '1v1 Duel',
+                                          ),
+                                          maxLines: 2,
+                                          softWrap: true,
+                                          style: TextStyle(
+                                            fontFamily: 'Outfit',
+                                            fontSize: 15.sp,
+                                            fontWeight: FontWeight.w900,
+                                            color: widget.isDark
+                                                ? Colors.white
+                                                : AppColors.slate900,
+                                          ),
+                                        ),
+                                        ArenaRankBadge.fromWins(
+                                          duelWins: widget.user.duelWins,
+                                          isDark: widget.isDark,
+                                        ),
+                                      ],
                                     ),
                                   ),
                                   SizedBox(width: 8.w),
@@ -1452,7 +1008,7 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                                 context.tr(
                                   'games.pvp_subtitle',
                                   fallback:
-                                      '30🪙 entry • 5-round live vocabulary duel',
+                                      '30 coins entry · 7-round live pentathlon duel',
                                 ),
                                 maxLines: 2,
                                 softWrap: true,

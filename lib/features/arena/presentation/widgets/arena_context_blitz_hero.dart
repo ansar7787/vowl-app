@@ -53,12 +53,11 @@ class ArenaContextBlitzHero extends StatelessWidget {
               SizedBox(width: 6.w),
               Expanded(
                 child: Text(
-                  'ANALYZE CONTEXT CLUES & INFER THE MISSING MEANING:',
+                  'Find meaning from context',
                   softWrap: true,
                   style: TextStyle(
-                    fontSize: 10.5.sp,
-                    letterSpacing: 0.9,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: textSecondary,
                   ),
                 ),

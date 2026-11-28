@@ -49,7 +49,7 @@ class ArenaGridOptionTile extends StatelessWidget {
     return ScaleButton(
       onTap: isAnswered ? null : onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
         decoration: BoxDecoration(
           color: btnBg,
           borderRadius: BorderRadius.circular(14.r),
@@ -58,42 +58,35 @@ class ArenaGridOptionTile extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 22.w,
-              height: 22.w,
+              width: 24.w,
+              height: 24.w,
               decoration: BoxDecoration(
                 color: isDark ? AppColors.slate800 : AppColors.slate100,
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  String.fromCharCode(65 + index),
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    color: textPrimary,
-                  ),
+              child: Text(
+                String.fromCharCode(65 + index),
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w800,
+                  color: textPrimary,
                 ),
               ),
             ),
-            SizedBox(width: 8.w),
+            SizedBox(width: 10.w),
             Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  text,
-                  softWrap: true,
-                  maxLines: 2,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w700,
-                    color: txtColor,
-                  ),
+              child: Text(
+                text,
+                softWrap: true,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 13.5.sp,
+                  fontWeight: FontWeight.w700,
+                  color: txtColor,
                 ),
               ),
             ),
@@ -150,7 +143,7 @@ class ArenaListOptionTile extends StatelessWidget {
     return ScaleButton(
       onTap: isAnswered ? null : onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         decoration: BoxDecoration(
           color: btnBg,
           borderRadius: BorderRadius.circular(14.r),
@@ -166,35 +159,28 @@ class ArenaListOptionTile extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  String.fromCharCode(65 + index),
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w800,
-                    color: textPrimary,
-                  ),
+              child: Text(
+                String.fromCharCode(65 + index),
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w800,
+                  color: textPrimary,
                 ),
               ),
             ),
             SizedBox(width: 12.w),
             Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  text,
-                  softWrap: true,
-                  maxLines: 3,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
-                    color: txtColor,
-                  ),
+              child: Text(
+                text,
+                softWrap: true,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                  color: txtColor,
                 ),
               ),
             ),

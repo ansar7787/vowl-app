@@ -14,12 +14,14 @@ class ArenaMatchingLoader extends StatefulWidget {
   final String? roomCode;
   final String? customMessage;
   final bool showShareCode;
+  final VoidCallback? onCancel;
 
   const ArenaMatchingLoader({
     super.key,
     this.roomCode,
     this.customMessage,
     this.showShareCode = false,
+    this.onCancel,
   });
 
   @override
@@ -149,24 +151,13 @@ class _ArenaMatchingLoaderState extends State<ArenaMatchingLoader>
                         },
                       ),
 
-                      // Inner Core Glow
+                      // Inner Core Badge
                       Container(
                         width: 74.r,
                         height: 74.r,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           shape: BoxShape.circle,
-                          gradient: const LinearGradient(
-                            colors: [AppColors.indigo500, AppColors.indigo600],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.indigo500.withValues(alpha: 0.4),
-                              blurRadius: 20,
-                              spreadRadius: 2,
-                            ),
-                          ],
+                          color: AppColors.indigo500,
                         ),
                       ),
 
@@ -193,12 +184,11 @@ class _ArenaMatchingLoaderState extends State<ArenaMatchingLoader>
 
               // Title Header
               Text(
-                '1v1 ARENA MATCHMAKING',
+                'Finding a match',
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.5,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.indigo500,
                 ),
               ),
@@ -243,29 +233,25 @@ class _ArenaMatchingLoaderState extends State<ArenaMatchingLoader>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'ROOM CODE',
+                              'Room code',
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 9.sp,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 1.2,
+                                fontSize: 10.sp,
+                                fontWeight: FontWeight.w700,
                                 color: textSecondary,
                               ),
                             ),
                             SizedBox(height: 2.h),
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                widget.roomCode!.toUpperCase(),
-                                maxLines: 1,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 15.sp,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 1.5,
-                                  color: textPrimary,
-                                ),
+                            Text(
+                              widget.roomCode!.toUpperCase(),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 15.sp,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.5,
+                                color: textPrimary,
                               ),
                             ),
                           ],
@@ -294,7 +280,7 @@ class _ArenaMatchingLoaderState extends State<ArenaMatchingLoader>
                               CustomSnackBar.show(
                                 context: context,
                                 message:
-                                    'Room code copied to clipboard! Share it with a friend.',
+                                    'Room code copied to clipboard. Share it with a friend.',
                                 type: CustomSnackBarType.success,
                                 duration: const Duration(seconds: 2),
                               );
@@ -310,17 +296,17 @@ class _ArenaMatchingLoaderState extends State<ArenaMatchingLoader>
                               size: 18.sp,
                               color: AppColors.indigo500,
                             ),
-                            tooltip: 'Share Duel Invite',
+                            tooltip: 'Share Match Invite',
                             onPressed: () {
                               final code = widget.roomCode!.toUpperCase();
                               SharePlus.instance.share(
                                 ShareParams(
                                   text:
-                                      '⚔️ I\'m waiting for you in the Vowl 1v1 Arena!\n'
+                                      'I am waiting for you in a Vowl 1v1 match.\n'
                                       'Room Code: $code\n\n'
-                                      'Tap the link to join our vocabulary duel:\n'
+                                      'Tap the link to join our vocabulary match:\n'
                                       '${AppUrls.duel(code)}',
-                                  subject: '⚔️ 1v1 Vocabulary Duel Challenge',
+                                  subject: '1v1 Vocabulary Match Invite',
                                 ),
                               );
                             },
@@ -338,6 +324,29 @@ class _ArenaMatchingLoaderState extends State<ArenaMatchingLoader>
                     fontFamily: 'Outfit',
                     fontSize: 11.sp,
                     color: textSecondary,
+                  ),
+                ),
+              ],
+              if (widget.onCancel != null) ...[
+                SizedBox(height: 14.h),
+                TextButton(
+                  onPressed: widget.onCancel,
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 14.w,
+                      vertical: 6.h,
+                    ),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(
+                    widget.showShareCode ? 'Leave Room' : 'Cancel',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w700,
+                      color: textSecondary,
+                    ),
                   ),
                 ),
               ],

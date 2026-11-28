@@ -1,15 +1,22 @@
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/home/presentation/pages/main_wrapper.dart';
 
 class MockLocaleService extends Mock implements LocaleService {}
+
+class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -633,6 +640,79 @@ void main() {
 
         expect(find.byType(MainWrapper), findsOneWidget);
         expect(tester.takeException(), isNull);
+      },
+    );
+  });
+
+  group('Group 6: Arena First-Duel Indicator Badge', () {
+    Finder findGamesDot() => find.byWidgetPredicate((w) {
+      if (w is! Container) return false;
+      final dec = w.decoration;
+      if (dec is! BoxDecoration) return false;
+      return dec.shape == BoxShape.circle &&
+          dec.color == AppColors.indigo500 &&
+          w.constraints?.maxWidth == 7.0;
+    });
+
+    testWidgets(
+      'shows 7dp indigo indicator dot on Games tab when totalDuelsPlayed == 0',
+      (tester) async {
+        final mockAuthBloc = MockAuthBloc();
+        const freshUser = UserEntity(
+          id: 'u_0',
+          email: 'u0@vowl.app',
+          displayName: 'New Duelist',
+          duelWins: 0,
+          duelLosses: 0,
+        );
+        when(() => mockAuthBloc.state)
+            .thenReturn(AuthState.authenticated(freshUser));
+
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() => tester.view.resetPhysicalSize());
+        addTearDown(() => tester.view.resetDevicePixelRatio());
+
+        await tester.pumpWidget(
+          BlocProvider<AuthBloc>.value(
+            value: mockAuthBloc,
+            child: createWidgetUnderTest(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(findGamesDot(), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'hides indigo indicator dot on Games tab once totalDuelsPlayed > 0',
+      (tester) async {
+        final mockAuthBloc = MockAuthBloc();
+        const veteranUser = UserEntity(
+          id: 'u_1',
+          email: 'u1@vowl.app',
+          displayName: 'Veteran Duelist',
+          duelWins: 1,
+          duelLosses: 1,
+        );
+        when(() => mockAuthBloc.state)
+            .thenReturn(AuthState.authenticated(veteranUser));
+
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() => tester.view.resetPhysicalSize());
+        addTearDown(() => tester.view.resetDevicePixelRatio());
+
+        await tester.pumpWidget(
+          BlocProvider<AuthBloc>.value(
+            value: mockAuthBloc,
+            child: createWidgetUnderTest(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(findGamesDot(), findsNothing);
       },
     );
   });

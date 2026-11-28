@@ -10,6 +10,8 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
+import 'package:vowl/features/arena/presentation/widgets/arena_rank_badge.dart';
 
 class ArenaScoreHud extends StatefulWidget {
   final String myName;
@@ -27,6 +29,10 @@ class ArenaScoreHud extends StatefulWidget {
   final String? aiTierLabel;
   final bool animateTimer;
   final int comboStreak;
+  final int maxRoundSeconds;
+  final ArenaMechanicType? mechanic;
+  final int myDuelWins;
+  final int rivalDuelWins;
 
   const ArenaScoreHud({
     super.key,
@@ -45,6 +51,10 @@ class ArenaScoreHud extends StatefulWidget {
     this.aiTierLabel,
     this.animateTimer = true,
     this.comboStreak = 0,
+    this.maxRoundSeconds = 15,
+    this.mechanic,
+    this.myDuelWins = 0,
+    this.rivalDuelWins = 0,
   });
 
   @override
@@ -74,10 +84,12 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
       _comboScale = 0.0;
     }
 
+    final roundMax = widget.maxRoundSeconds > 0 ? widget.maxRoundSeconds : 15;
+
     if (widget.animateTimer) {
       _controller = AnimationController(
         vsync: this,
-        duration: const Duration(seconds: 15),
+        duration: Duration(seconds: roundMax),
       );
       _controller!.addListener(_onTick);
       _controller!.addStatusListener(_onStatus);
@@ -122,18 +134,21 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
 
     if (!widget.animateTimer) return;
 
+    final roundMax = widget.maxRoundSeconds > 0 ? widget.maxRoundSeconds : 15;
+
     if (_controller == null) {
       _controller = AnimationController(
         vsync: this,
-        duration: const Duration(seconds: 15),
+        duration: Duration(seconds: roundMax),
       );
       _controller!.addListener(_onTick);
       _controller!.addStatusListener(_onStatus);
     }
 
-    if (oldWidget.currentQuestionIndex != widget.currentQuestionIndex) {
+    if (oldWidget.currentQuestionIndex != widget.currentQuestionIndex ||
+        oldWidget.maxRoundSeconds != widget.maxRoundSeconds) {
       _lastHapticSecond = -1;
-      _controller!.duration = const Duration(seconds: 15);
+      _controller!.duration = Duration(seconds: roundMax);
       if (!widget.isAnswered) {
         _controller!.forward(from: 0.0);
       }
@@ -144,8 +159,12 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
 
   void _onTick() {
     if (_controller == null) return;
+    final roundMax = widget.maxRoundSeconds > 0 ? widget.maxRoundSeconds : 15;
     final remainingFraction = 1.0 - _controller!.value;
-    final remainingSec = (remainingFraction * 15).ceil().clamp(0, 15);
+    final remainingSec = (remainingFraction * roundMax).ceil().clamp(
+      0,
+      roundMax,
+    );
 
     if (remainingSec <= 5 &&
         remainingSec > 0 &&
@@ -194,50 +213,52 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
     }
   }
 
+  Widget _buildTimerPill(bool isDark, int seconds, Color barColor, bool isUrgent) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.5.h),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.slate800 : AppColors.slate100,
+        borderRadius: BorderRadius.circular(10.r),
+        border: Border.all(
+          color: barColor.withValues(alpha: isUrgent ? 0.65 : 0.30),
+          width: 0.9,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(LucideIcons.clock, size: 12.sp, color: barColor),
+          SizedBox(width: 4.w),
+          Text(
+            '${seconds}s',
+            maxLines: 1,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w800,
+              color: barColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildAnimatedTimerBadge(bool isDark) {
+    final roundMax = widget.maxRoundSeconds > 0 ? widget.maxRoundSeconds : 15;
     return AnimatedBuilder(
       animation: _controller!,
       builder: (context, _) {
         final fraction = (1.0 - _controller!.value).clamp(0.0, 1.0);
-        final secondsLeft = (fraction * 15).ceil().clamp(0, 15);
+        final secondsLeft = (fraction * roundMax).ceil().clamp(0, roundMax);
         final barColor = _getBarColor(fraction);
         final isUrgent = secondsLeft <= 5;
 
-        return Container(
-              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.ultraDeep : AppColors.slate100,
-                borderRadius: BorderRadius.circular(20.r),
-                border: Border.all(
-                  color: barColor.withValues(alpha: isUrgent ? 0.6 : 0.3),
-                  width: 1.w,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(LucideIcons.clock, size: 11.5.sp, color: barColor),
-                  SizedBox(width: 4.w),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      '${secondsLeft}s',
-                      softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 11.5.sp,
-                        fontWeight: FontWeight.w800,
-                        color: barColor,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            )
+        return _buildTimerPill(isDark, secondsLeft, barColor, isUrgent)
             .animate(target: isUrgent ? 1 : 0)
             .scale(
               begin: const Offset(1, 1),
-              end: const Offset(1.08, 1.08),
+              end: const Offset(1.06, 1.06),
               duration: 400.ms,
               curve: Curves.easeInOut,
             );
@@ -246,36 +267,78 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
   }
 
   Widget _buildStaticTimerBadge(bool isDark) {
-    final fraction = (widget.timeRemaining / 15.0).clamp(0.0, 1.0);
+    final roundMax = widget.maxRoundSeconds > 0 ? widget.maxRoundSeconds : 15;
+    final fraction = (widget.timeRemaining / roundMax).clamp(0.0, 1.0);
     final barColor = _getBarColor(fraction);
     final isUrgent = widget.timeRemaining <= 5;
 
+    return _buildTimerPill(isDark, widget.timeRemaining, barColor, isUrgent);
+  }
+
+  Widget _buildComboBadge(bool isDark) {
+    final comboColor = isDark ? AppColors.amber400 : AppColors.amber600;
+    return AnimatedScale(
+      scale: _comboScale,
+      duration: VowlMotion.fast,
+      curve: Curves.easeOutBack,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
+        decoration: BoxDecoration(
+          color: isDark
+              ? AppColors.amber900.withValues(alpha: 0.45)
+              : AppColors.amber100,
+          borderRadius: BorderRadius.circular(8.r),
+          border: Border.all(
+            color: AppColors.amber500.withValues(alpha: 0.45),
+            width: 0.9,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(LucideIcons.flame, size: 11.sp, color: comboColor),
+            SizedBox(width: 3.w),
+            Text(
+              '×${widget.comboStreak}',
+              maxLines: 1,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 10.sp,
+                fontWeight: FontWeight.w800,
+                color: comboColor,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMatchTypeBadge(bool isDark) {
+    final badgeColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.5.h),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.ultraDeep : AppColors.slate100,
-        borderRadius: BorderRadius.circular(20.r),
+        color: badgeColor.withValues(alpha: isDark ? 0.14 : 0.08),
+        borderRadius: BorderRadius.circular(8.r),
         border: Border.all(
-          color: barColor.withValues(alpha: isUrgent ? 0.6 : 0.3),
-          width: 1.w,
+          color: badgeColor.withValues(alpha: 0.24),
+          width: 0.9,
         ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(LucideIcons.clock, size: 11.5.sp, color: barColor),
+          Icon(LucideIcons.swords, size: 10.sp, color: badgeColor),
           SizedBox(width: 4.w),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              '${widget.timeRemaining}s',
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.5.sp,
-                fontWeight: FontWeight.w800,
-                color: barColor,
-              ),
+          Text(
+            '1v1 Match',
+            maxLines: 1,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 9.sp,
+              fontWeight: FontWeight.w800,
+              color: badgeColor,
             ),
           ),
         ],
@@ -283,36 +346,41 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
     );
   }
 
-  Widget _buildComboBadge(bool isDark) {
-    return AnimatedScale(
-      scale: _comboScale,
-      duration: VowlMotion.fast,
-      curve: Curves.easeOutBack,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 3.h),
-        decoration: BoxDecoration(
-          color: isDark
-              ? AppColors.amber900.withValues(alpha: 0.4)
-              : AppColors.amber100,
-          borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(
-            color: AppColors.amber500.withValues(alpha: 0.5),
-            width: 1.w,
-          ),
+  Widget _buildModeBadge(bool isDark, String badgeLabel) {
+    final accent = widget.isAiRival
+        ? (isDark ? AppColors.cyan400 : AppColors.indigo600)
+        : (isDark ? AppColors.emerald400 : AppColors.emerald600);
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 3.h),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: isDark ? 0.16 : 0.10),
+        borderRadius: BorderRadius.circular(8.r),
+        border: Border.all(
+          color: accent.withValues(alpha: 0.30),
+          width: 0.9,
         ),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            '🔥×${widget.comboStreak}',
-            softWrap: true,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 5.r,
+            height: 5.r,
+            decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+          ),
+          SizedBox(width: 4.w),
+          Text(
+            badgeLabel,
+            maxLines: 1,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w800,
-              color: isDark ? AppColors.amber400 : AppColors.amber600,
+              fontSize: 9.sp,
+              fontWeight: FontWeight.w700,
+              color: accent,
+              letterSpacing: 0.4,
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -321,7 +389,7 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
   Widget build(BuildContext context) {
     final isDark = widget.isDark;
 
-    // AI/Rival name and badge resolution
+    // Opponent name and status badge resolution
     final String displayRivalName;
     final String badgeLabel;
 
@@ -350,172 +418,56 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
 
     return RepaintBoundary(
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 9.h),
         decoration: BoxDecoration(
           color: isDark ? AppColors.midnightSurface : AppColors.white,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(18.r),
           border: Border.all(
             color: isDark ? AppColors.slate800 : AppColors.slate200,
             width: 1.w,
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.black.withValues(alpha: isDark ? 0.35 : 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 3),
+              color: AppColors.black.withValues(alpha: isDark ? 0.25 : 0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
             ),
           ],
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Top Row: User - Timer/Combo - Rival
+            // Row 1: Balanced avatars, scores, and ranks (no timer squeezing names)
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Current User Avatar
-                UserAvatar(photoUrl: widget.myPhotoUrl, size: 40.r),
-                SizedBox(width: 8.w),
-
-                // Current User Details
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                  child: Row(
                     children: [
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          widget.myName,
-                          softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w700,
-                            color: isDark
-                                ? AppColors.white
-                                : AppColors.slate900,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 2.h),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          '${widget.myScore} pts',
-                          softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.indigo500,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                SizedBox(width: 6.w),
-
-                // Center Dynamic Timer Badge + Combo Streak
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (_controller != null)
-                      _buildAnimatedTimerBadge(isDark)
-                    else
-                      _buildStaticTimerBadge(isDark),
-                    if (widget.comboStreak >= 2) ...[
-                      SizedBox(width: 4.w),
-                      _buildComboBadge(isDark),
-                    ],
-                  ],
-                ),
-
-                SizedBox(width: 6.w),
-
-                // Rival Details
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          displayRivalName,
-                          softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w700,
-                            color: isDark
-                                ? AppColors.white
-                                : AppColors.slate900,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 2.h),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerRight,
-                        child: Row(
+                      UserAvatar(photoUrl: widget.myPhotoUrl, size: 36.r),
+                      SizedBox(width: 8.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 5.w,
-                                vertical: 1.5.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: widget.isAiRival
-                                    ? AppColors.cyan400.withValues(alpha: 0.15)
-                                    : AppColors.emerald500.withValues(
-                                        alpha: 0.15,
-                                      ),
-                                borderRadius: BorderRadius.circular(4.r),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    width: 4.5.r,
-                                    height: 4.5.r,
-                                    decoration: BoxDecoration(
-                                      color: widget.isAiRival
-                                          ? AppColors.cyan400
-                                          : AppColors.emerald500,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                                  SizedBox(width: 3.w),
-                                  Text(
-                                    badgeLabel,
-                                    softWrap: true,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 8.5.sp,
-                                      fontWeight: FontWeight.w800,
-                                      color: widget.isAiRival
-                                          ? AppColors.cyan400
-                                          : AppColors.emerald500,
-                                      letterSpacing: 0.5,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(width: 5.w),
                             Text(
-                              '${widget.rivalScore} pts',
-                              softWrap: true,
+                              '${widget.myScore} pts',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 13.sp,
+                                fontSize: 15.sp,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.amber500,
+                                color: isDark
+                                    ? AppColors.indigo400
+                                    : AppColors.indigo600,
                               ),
+                            ),
+                            SizedBox(height: 2.h),
+                            ArenaRankBadge.fromWins(
+                              duelWins: widget.myDuelWins,
+                              isDark: isDark,
                             ),
                           ],
                         ),
@@ -524,90 +476,196 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
                   ),
                 ),
 
-                SizedBox(width: 8.w),
+                SizedBox(width: 12.w),
 
-                // Rival Avatar
-                if (widget.isAiRival &&
-                    (widget.rivalPhotoUrl == null ||
-                        widget.rivalPhotoUrl!.isEmpty))
-                  Container(
-                    width: 40.r,
-                    height: 40.r,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: const LinearGradient(
-                        colors: [AppColors.cyan400, AppColors.blue500],
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '${widget.rivalScore} pts',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.end,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 15.sp,
+                                fontWeight: FontWeight.w800,
+                                color: isDark
+                                    ? AppColors.amber400
+                                    : AppColors.amber600,
+                              ),
+                            ),
+                            SizedBox(height: 2.h),
+                            ArenaRankBadge.fromWins(
+                              duelWins: widget.rivalDuelWins,
+                              isDark: isDark,
+                            ),
+                          ],
+                        ),
                       ),
-                      border: Border.all(
-                        color: AppColors.white.withValues(alpha: 0.2),
-                      ),
-                    ),
-                    child: ClipOval(
-                      child: Image.asset(
-                        'assets/images/vowly_head.webp',
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  )
-                else
-                  UserAvatar(photoUrl: widget.rivalPhotoUrl, size: 40.r),
+                      SizedBox(width: 8.w),
+                      if (widget.isAiRival &&
+                          (widget.rivalPhotoUrl == null ||
+                              widget.rivalPhotoUrl!.isEmpty))
+                        Container(
+                          width: 36.r,
+                          height: 36.r,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: isDark
+                                ? AppColors.slate800
+                                : AppColors.slate100,
+                            border: Border.all(
+                              color: AppColors.indigo500.withValues(alpha: 0.25),
+                            ),
+                          ),
+                          child: ClipOval(
+                            child: Image.asset(
+                              'assets/images/vowly_head.webp',
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        )
+                      else
+                        UserAvatar(photoUrl: widget.rivalPhotoUrl, size: 36.r),
+                    ],
+                  ),
+                ),
               ],
             ),
 
-            SizedBox(height: 10.h),
+            SizedBox(height: 4.h),
 
-            // Fluid 120fps countdown bar with single CustomPainter
-            if (_controller != null)
-              AnimatedBuilder(
-                animation: _controller!,
-                builder: (context, _) {
-                  final progress = _controller!.value;
-                  final remaining = (1.0 - progress).clamp(0.0, 1.0);
-                  final barColor = _getBarColor(remaining);
-                  final isUrgent = (remaining * 15.0) <= 5.0;
-
-                  return SizedBox(
-                        height: 5.h,
-                        width: double.infinity,
-                        child: CustomPaint(
-                          painter: _CountdownBarPainter(
-                            progress: remaining,
-                            barColor: barColor,
-                            isDark: isDark,
-                          ),
-                        ),
-                      )
-                      .animate(target: isUrgent ? 1 : 0)
-                      .scale(
-                        begin: const Offset(1, 1),
-                        end: const Offset(1, 1.35),
-                        duration: 500.ms,
-                        curve: Curves.easeInOut,
-                      );
-                },
-              )
-            else
-              SizedBox(
-                height: 5.h,
-                width: double.infinity,
-                child: CustomPaint(
-                  painter: _CountdownBarPainter(
-                    progress: (widget.timeRemaining / 15.0).clamp(0.0, 1.0),
-                    barColor: _getBarColor(
-                      (widget.timeRemaining / 15.0).clamp(0.0, 1.0),
+            // Row 2: Full-width readable player names directly beneath avatars
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.myName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? AppColors.white : AppColors.slate900,
                     ),
-                    isDark: isDark,
                   ),
                 ),
-              ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Text(
+                    displayRivalName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? AppColors.white : AppColors.slate900,
+                    ),
+                  ),
+                ),
+              ],
+            ),
 
-            SizedBox(height: 8.h),
+            SizedBox(height: 7.h),
 
-            // Round progress dots
-            _RoundProgressDots(
-              currentQuestionIndex: widget.currentQuestionIndex,
-              totalQuestions: widget.totalQuestions,
-              isDark: isDark,
+            // Row 3: Timer pill beside its countdown bar, plus combo
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (_controller != null)
+                  _buildAnimatedTimerBadge(isDark)
+                else
+                  _buildStaticTimerBadge(isDark),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: _controller != null
+                      ? AnimatedBuilder(
+                          animation: _controller!,
+                          builder: (context, _) {
+                            final roundMax = widget.maxRoundSeconds > 0
+                                ? widget.maxRoundSeconds.toDouble()
+                                : 15.0;
+                            final progress = _controller!.value;
+                            final remaining = (1.0 - progress).clamp(0.0, 1.0);
+                            final barColor = _getBarColor(remaining);
+                            final isUrgent = (remaining * roundMax) <= 5.0;
+
+                            return SizedBox(
+                                  height: 5.h,
+                                  width: double.infinity,
+                                  child: CustomPaint(
+                                    painter: _CountdownBarPainter(
+                                      progress: remaining,
+                                      barColor: barColor,
+                                      isDark: isDark,
+                                    ),
+                                  ),
+                                )
+                                .animate(target: isUrgent ? 1 : 0)
+                                .scale(
+                                  begin: const Offset(1, 1),
+                                  end: const Offset(1, 1.25),
+                                  duration: 500.ms,
+                                  curve: Curves.easeInOut,
+                                );
+                          },
+                        )
+                      : Builder(
+                          builder: (_) {
+                            final roundMax = widget.maxRoundSeconds > 0
+                                ? widget.maxRoundSeconds.toDouble()
+                                : 15.0;
+                            final ratio = (widget.timeRemaining / roundMax)
+                                .clamp(0.0, 1.0);
+                            return SizedBox(
+                              height: 5.h,
+                              width: double.infinity,
+                              child: CustomPaint(
+                                painter: _CountdownBarPainter(
+                                  progress: ratio,
+                                  barColor: _getBarColor(ratio),
+                                  isDark: isDark,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                ),
+                if (widget.comboStreak >= 2) ...[
+                  SizedBox(width: 8.w),
+                  _buildComboBadge(isDark),
+                ],
+              ],
+            ),
+
+            SizedBox(height: 6.h),
+
+            // Row 4: Compact 1v1 Match tag, round progress dots, and rival mode badge
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Flexible(child: _buildMatchTypeBadge(isDark)),
+                SizedBox(width: 6.w),
+                _RoundProgressDots(
+                  currentQuestionIndex: widget.currentQuestionIndex,
+                  totalQuestions: widget.totalQuestions,
+                  isDark: isDark,
+                ),
+                SizedBox(width: 6.w),
+                _buildModeBadge(isDark, badgeLabel),
+              ],
             ),
           ],
         ),
@@ -618,8 +676,7 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
 
 /// High-performance 120fps painter for the countdown bar.
 ///
-/// Draws rounded background track, subtle glow shadow, and rounded fill
-/// in a single efficient paint call.
+/// Draws a crisp rounded background track and solid rounded fill.
 class _CountdownBarPainter extends CustomPainter {
   final double progress;
   final Color barColor;
@@ -655,18 +712,9 @@ class _CountdownBarPainter extends CustomPainter {
     );
     final fillRRect = RRect.fromRectAndRadius(fillRect, fillRadius);
 
-    // 2. Subtle glow shadow via Paint..maskFilter
-    final glowPaint = Paint()
-      ..color = barColor.withValues(alpha: 0.45)
-      ..style = PaintingStyle.fill
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
-    canvas.drawRRect(fillRRect, glowPaint);
-
-    // 3. Rounded rect fill on top
+    // 2. Crisp flat solid fill
     final fillPaint = Paint()
-      ..shader = LinearGradient(
-        colors: [barColor, barColor.withValues(alpha: 0.85)],
-      ).createShader(fillRect)
+      ..color = barColor
       ..style = PaintingStyle.fill;
     canvas.drawRRect(fillRRect, fillPaint);
   }
@@ -710,7 +758,7 @@ class _RoundProgressDots extends StatelessWidget {
         }
 
         return Padding(
-          padding: EdgeInsets.symmetric(horizontal: 3.5.w),
+          padding: EdgeInsets.symmetric(horizontal: 2.5.w),
           child: _RoundDot(state: dotState, isDark: isDark),
         );
       }),

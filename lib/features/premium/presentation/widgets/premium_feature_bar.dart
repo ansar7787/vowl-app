@@ -140,7 +140,7 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                   ),
                   subtitle: context.tr(
                     'premium.pillar_zero_ads_sub',
-                    fallback: 'No interruptions',
+                    fallback: 'Games & 1v1 Arena',
                   ),
                 ),
               ),

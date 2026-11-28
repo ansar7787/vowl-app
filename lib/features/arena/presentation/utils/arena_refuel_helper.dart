@@ -42,27 +42,12 @@ class ArenaRefuelHelper {
     VoidCallback? onSuccess,
   }) async {
     if (user.isPremium) {
-      try {
-        if (di.sl.isRegistered<UpdateUserCoins>()) {
-          await di.sl<UpdateUserCoins>()(
-            const UpdateUserCoinsParams(
-              amountChange: 30,
-              title: 'VIP Arena Refuel',
-            ),
-          );
-        }
-        if (context.mounted) {
-          context.read<AuthBloc>().add(AuthRefreshUser());
-          CustomSnackBar.show(
-            context: context,
-            message: '👑 +30 VIP Coins added! Ready to enter duel.',
-            type: CustomSnackBarType.success,
-          );
-          onSuccess?.call();
-        }
-      } catch (e) {
-        debugPrint('[ArenaRefuelHelper] VIP refuel error: $e');
-      }
+      await _creditRefuelCoins(
+        context: context,
+        title: 'VIP Arena Refuel',
+        successMessage: '+30 VIP coins added! Ready to play.',
+        onSuccess: onSuccess,
+      );
       return;
     }
 
@@ -73,28 +58,57 @@ class ArenaRefuelHelper {
       isPremium: user.isPremium,
       onDismissed: () {},
       onUserEarnedReward: (_) async {
-        try {
-          if (di.sl.isRegistered<UpdateUserCoins>()) {
-            await di.sl<UpdateUserCoins>()(
-              const UpdateUserCoinsParams(
-                amountChange: 30,
-                title: 'Arena Refuel',
-              ),
-            );
-          }
-          if (context.mounted) {
-            context.read<AuthBloc>().add(AuthRefreshUser());
-            CustomSnackBar.show(
-              context: context,
-              message: '+30 Coins added! Ready to enter duel.',
-              type: CustomSnackBarType.success,
-            );
-            onSuccess?.call();
-          }
-        } catch (e) {
-          debugPrint('[ArenaRefuelHelper] Refuel reward error: $e');
-        }
+        await _creditRefuelCoins(
+          context: context,
+          title: 'Arena Refuel',
+          successMessage: '+30 Coins added! Ready to enter duel.',
+          onSuccess: onSuccess,
+        );
       },
     );
+  }
+
+  static Future<void> _creditRefuelCoins({
+    required BuildContext context,
+    required String title,
+    required String successMessage,
+    VoidCallback? onSuccess,
+  }) async {
+    try {
+      if (di.sl.isRegistered<UpdateUserCoins>()) {
+        final res = await di.sl<UpdateUserCoins>()(
+          UpdateUserCoinsParams(
+            amountChange: 30,
+            title: title,
+            isEarned: true,
+          ),
+        );
+        final succeeded = res.fold((_) => false, (_) => true);
+        if (!succeeded) {
+          if (context.mounted) {
+            CustomSnackBar.show(
+              context: context,
+              message: 'Could not add coins. Please try again.',
+              type: CustomSnackBarType.error,
+            );
+          }
+          return;
+        }
+      }
+      if (!context.mounted) return;
+      try {
+        final authBloc = context.read<AuthBloc>();
+        authBloc.add(AuthCoinsAwardedOptimistic(amount: 30, titleKey: title));
+        authBloc.add(AuthRefreshUser());
+      } catch (_) {}
+      CustomSnackBar.show(
+        context: context,
+        message: successMessage,
+        type: CustomSnackBarType.success,
+      );
+      onSuccess?.call();
+    } catch (e) {
+      debugPrint('[ArenaRefuelHelper] Refuel reward error: $e');
+    }
   }
 }

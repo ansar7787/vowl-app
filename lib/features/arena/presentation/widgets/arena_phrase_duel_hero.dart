@@ -56,13 +56,12 @@ class ArenaPhraseDuelHero extends StatelessWidget {
         children: [
           Text(
             isIdiom
-                ? 'DECIPHER THE FIGURATIVE EXPRESSION:'
-                : 'FIT THE NATURAL COLLOCATING PHRASE:',
+                ? 'What does this expression mean?'
+                : 'Choose the natural phrase',
             softWrap: true,
             style: TextStyle(
-              fontSize: 10.5.sp,
-              letterSpacing: 1.0,
-              fontWeight: FontWeight.w700,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
               color: textSecondary,
             ),
           ),

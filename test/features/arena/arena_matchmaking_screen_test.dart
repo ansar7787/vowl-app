@@ -137,7 +137,7 @@ void main() {
       expect(find.text('Cancel Matchmaking'), findsOneWidget);
       expect(find.byIcon(LucideIcons.x), findsOneWidget);
       expect(find.text('Finding an opponent...'), findsOneWidget);
-      expect(find.textContaining('Entry 30🪙'), findsOneWidget);
+      expect(find.textContaining('Entry 30 coins'), findsOneWidget);
     });
 
     testWidgets(

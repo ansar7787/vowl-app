@@ -98,7 +98,7 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
     CustomSnackBar.show(
       context: context,
       message:
-          '⚔️ ${activeSession.guestName ?? "Challenger"} joined! Duel starting...',
+          '${activeSession.guestName ?? "Challenger"} joined. Match starting...',
       type: CustomSnackBarType.success,
       duration: const Duration(seconds: 2),
     );
@@ -234,28 +234,33 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                       color: AppColors.amber500.withValues(alpha: 0.35),
                     ),
                   ),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          LucideIcons.coins,
-                          color: AppColors.amber500,
-                          size: 14.r,
-                        ),
-                        SizedBox(width: 6.w),
-                        Text(
-                          'Entry 30🪙 each • Winner takes 50🪙 + 5 XP',
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        LucideIcons.coins,
+                        color: isDark
+                            ? AppColors.amber400
+                            : AppColors.amber600,
+                        size: 14.r,
+                      ),
+                      SizedBox(width: 6.w),
+                      Flexible(
+                        child: Text(
+                          'Entry 30 coins each · Win 50 coins + 5 XP',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 11.sp,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.amber500,
+                            fontWeight: FontWeight.w700,
+                            color: isDark
+                                ? AppColors.amber400
+                                : AppColors.amber600,
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
 
@@ -268,15 +273,6 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                     color: cardBg,
                     borderRadius: BorderRadius.circular(20.r),
                     border: Border.all(color: borderColor),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.indigo500.withValues(
-                          alpha: isDark ? 0.08 : 0.04,
-                        ),
-                        blurRadius: 16,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
                   ),
                   child: Row(
                     children: [
@@ -288,12 +284,12 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                             SizedBox(height: 8.h),
                             Text(
                               user?.safeDisplayName ?? 'Host',
-                              maxLines: 2,
-                              softWrap: true,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 13.sp,
+                                fontSize: 13.5.sp,
                                 fontWeight: FontWeight.w800,
                                 color: textPrimary,
                               ),
@@ -311,12 +307,11 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                                 borderRadius: BorderRadius.circular(6.r),
                               ),
                               child: Text(
-                                'READY',
+                                'Ready',
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  fontSize: 9.sp,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 0.8,
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.emerald500,
                                 ),
                               ),
@@ -418,7 +413,7 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                               'Challenger',
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 13.sp,
+                                fontSize: 13.5.sp,
                                 fontWeight: FontWeight.w700,
                                 color: textSecondary,
                               ),
@@ -436,13 +431,14 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                                 borderRadius: BorderRadius.circular(6.r),
                               ),
                               child: Text(
-                                'WAITING...',
+                                'Waiting...',
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  fontSize: 9.sp,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 0.8,
-                                  color: AppColors.amber500,
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: isDark
+                                      ? AppColors.amber400
+                                      : AppColors.amber600,
                                 ),
                               ),
                             ),
@@ -467,33 +463,30 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                   child: Column(
                     children: [
                       Text(
-                        'DUEL ROOM CODE',
+                        'Room code',
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 10.sp,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.5,
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w700,
                           color: textSecondary,
                         ),
                       ),
                       SizedBox(height: 8.h),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          widget.session.roomCode.toUpperCase(),
-                          maxLines: 1,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 2.5,
-                            color: isDark ? Colors.white : AppColors.indigo600,
-                          ),
+                      Text(
+                        widget.session.roomCode.toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 21.sp,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.5,
+                          color: isDark ? Colors.white : AppColors.indigo600,
                         ),
                       ),
                       SizedBox(height: 4.h),
                       Text(
-                        'Share this code or image card with your challenger to start.',
+                        'Share this code or invite card with your friend to start.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Outfit',
@@ -519,7 +512,7 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                                   );
                                   CustomSnackBar.show(
                                     context: context,
-                                    message: 'Room code copied to clipboard!',
+                                    message: 'Room code copied to clipboard.',
                                     type: CustomSnackBarType.success,
                                     duration: const Duration(seconds: 2),
                                   );
@@ -587,22 +580,8 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                                 height: 42.h,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [
-                                      AppColors.indigo500,
-                                      AppColors.indigo600,
-                                    ],
-                                  ),
+                                  color: AppColors.indigo500,
                                   borderRadius: BorderRadius.circular(12.r),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: AppColors.indigo500.withValues(
-                                        alpha: 0.35,
-                                      ),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -653,7 +632,7 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                             size: 16,
                           )
                         : Text(
-                            'Dissolve Room & Refund (30🪙)',
+                            'Close Room & Refund (30 coins)',
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 12.5.sp,
