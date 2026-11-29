@@ -717,8 +717,9 @@ void main() {
       expect(find.textContaining('7/7'), findsAtLeastNWidgets(1));
       expect(find.text('Victory'), findsOneWidget);
       expect(find.text('You won +60 coins.'), findsNothing);
-      expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
-      expect(find.byIcon(LucideIcons.shieldAlert), findsOneWidget);
+      expect(find.byIcon(LucideIcons.trophy), findsNWidgets(2));
+      expect(find.byIcon(LucideIcons.shieldAlert), findsNothing);
+      expect(find.byIcon(LucideIcons.crown), findsNothing);
 
       // Tapping a round breakdown chip expands the mistake/explanation review card
       final chipFinder = find.textContaining('Word Snap');
@@ -760,7 +761,8 @@ void main() {
       expect(find.text('Coins Returned'), findsOneWidget);
       expect(find.text('+10 coins'), findsOneWidget);
       expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
-      expect(find.byIcon(LucideIcons.shieldAlert), findsOneWidget);
+      expect(find.byIcon(LucideIcons.shieldAlert), findsNothing);
+      expect(find.byIcon(LucideIcons.crown), findsNothing);
     });
 
     testWidgets('ArenaResultDialog keeps avatars, scores, and badges aligned even when one name wraps to 2 lines', (
@@ -788,9 +790,9 @@ void main() {
       );
       await tester.pump();
 
+      final myAvatarCenter = tester.getCenter(find.byType(CircleAvatar).first);
       final trophyCenter = tester.getCenter(find.byIcon(LucideIcons.trophy));
-      final defeatCenter = tester.getCenter(find.byIcon(LucideIcons.shieldAlert));
-      expect(trophyCenter.dy, closeTo(defeatCenter.dy, 1.0));
+      expect(myAvatarCenter.dy, closeTo(trophyCenter.dy, 1.0));
 
       final myScoreCenter = tester.getCenter(find.text('310'));
       final rivalScoreCenter = tester.getCenter(find.text('480'));
@@ -831,8 +833,9 @@ void main() {
       );
       await tester.pump();
 
-      final adCta = find.text('Watch Ad · 2x Payout (+50 coins)');
+      final adCta = find.text('Double Coins');
       expect(adCta, findsOneWidget);
+      expect(find.text('+50 coins'), findsNWidgets(2));
       await tester.ensureVisible(adCta);
       await tester.tap(adCta);
       await tester.pumpAndSettle();
@@ -866,7 +869,9 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.textContaining('Watch Ad'), findsNothing);
+      expect(find.text('Double Coins'), findsNothing);
+      expect(find.text('Get 20 Coins Back'), findsNothing);
+      expect(find.text('Watch short video'), findsNothing);
     });
   });
 }

@@ -45,6 +45,31 @@ class ArenaRoomActions {
     return code;
   }
 
+  static void _withEntryCoins(
+    BuildContext context,
+    UserEntity fallbackUser, {
+    required void Function(UserEntity readyUser) onReady,
+  }) {
+    final liveUser = context.read<AuthBloc>().state.user ?? fallbackUser;
+    if (liveUser.coins >= 30) {
+      onReady(liveUser);
+      return;
+    }
+
+    ArenaRefuelHelper.showRefuelDialog(
+      context: context,
+      user: liveUser,
+      onRefuelSuccess: () {
+        if (!context.mounted) return;
+        final refreshed = context.read<AuthBloc>().state.user;
+        final updatedUser = (refreshed != null && refreshed.coins >= 30)
+            ? refreshed
+            : liveUser.copyWith(coins: liveUser.coins + 30);
+        onReady(updatedUser);
+      },
+    );
+  }
+
   static Future<void> startQuickMatch(
     BuildContext context,
     UserEntity fallbackUser,
@@ -55,16 +80,16 @@ class ArenaRoomActions {
     if (!await ArenaNetworkHelper.ensureOnline(context)) return;
     if (!context.mounted) return;
 
-    final liveUser = context.read<AuthBloc>().state.user ?? fallbackUser;
-    if (liveUser.coins < 30) {
-      ArenaRefuelHelper.showRefuelDialog(context: context, user: liveUser);
-      return;
-    }
-
-    Navigator.of(
+    _withEntryCoins(
       context,
-      rootNavigator: true,
-    ).push(ArenaMatchmakingScreen.route(user: liveUser));
+      fallbackUser,
+      onReady: (readyUser) {
+        Navigator.of(
+          context,
+          rootNavigator: true,
+        ).push(ArenaMatchmakingScreen.route(user: readyUser));
+      },
+    );
   }
 
   static Future<void> createDuelInvite(
@@ -77,12 +102,17 @@ class ArenaRoomActions {
     if (!await ArenaNetworkHelper.ensureOnline(context)) return;
     if (!context.mounted) return;
 
-    final liveUser = context.read<AuthBloc>().state.user ?? fallbackUser;
-    if (liveUser.coins < 30) {
-      ArenaRefuelHelper.showRefuelDialog(context: context, user: liveUser);
-      return;
-    }
+    _withEntryCoins(
+      context,
+      fallbackUser,
+      onReady: (readyUser) => _launchDuelInvite(context, readyUser),
+    );
+  }
 
+  static Future<void> _launchDuelInvite(
+    BuildContext context,
+    UserEntity liveUser,
+  ) async {
     try {
       final repo = di.sl<ArenaRepository>();
       final session = await repo.createRoomCode(currentUser: liveUser);
@@ -124,11 +154,17 @@ class ArenaRoomActions {
     if (!await ArenaNetworkHelper.ensureOnline(context)) return;
     if (!context.mounted) return;
 
-    final liveUser = context.read<AuthBloc>().state.user ?? fallbackUser;
-    if (liveUser.coins < 30) {
-      ArenaRefuelHelper.showRefuelDialog(context: context, user: liveUser);
-      return;
-    }
+    _withEntryCoins(
+      context,
+      fallbackUser,
+      onReady: (readyUser) => _openJoinRoomDialog(context, readyUser),
+    );
+  }
+
+  static void _openJoinRoomDialog(
+    BuildContext context,
+    UserEntity liveUser,
+  ) {
 
     final controller = TextEditingController();
     bool isJoining = false;
@@ -182,7 +218,7 @@ class ArenaRoomActions {
             setDialogState(() => isJoining = true);
             try {
               final currentUser =
-                  context.read<AuthBloc>().state.user ?? fallbackUser;
+                  context.read<AuthBloc>().state.user ?? liveUser;
               final repo = di.sl<ArenaRepository>();
               final session = await repo.joinRoom(
                 roomCode: code,

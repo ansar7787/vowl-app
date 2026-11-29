@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,6 +36,7 @@ class _ArenaDeepLinkResolverScreenState
   String? _errorMessage;
   bool _isCoinRefuelNeeded = false;
   bool _isAuthNeeded = false;
+  bool _isRefuelBusy = false;
 
   @override
   void initState() {
@@ -114,65 +117,95 @@ class _ArenaDeepLinkResolverScreenState
     }
   }
 
-  void _watchAdForRefuel() async {
+  Future<void> _watchAdForRefuel() async {
+    if (_isRefuelBusy) return;
     final authState = context.read<AuthBloc>().state;
     final user = authState.user;
     if (user == null) return;
 
-    if (user.isPremium) {
-      try {
-        if (di.sl.isRegistered<UpdateUserCoins>()) {
-          await di.sl<UpdateUserCoins>()(
-            const UpdateUserCoinsParams(
-              amountChange: 30,
-              title: 'VIP Arena Refuel',
-            ),
-          );
-        }
-        if (mounted) {
-          context.read<AuthBloc>().add(const AuthRefreshUser());
-          CustomSnackBar.show(
-            context: context,
-            message: '+30 VIP coins added! Joining match...',
-            type: CustomSnackBarType.success,
-          );
-          _resolveAndJoin();
-        }
-      } catch (e) {
-        debugPrint('[ArenaDeepLinkResolverScreen] VIP Refuel error: $e');
+    _isRefuelBusy = true;
+    try {
+      if (user.isPremium) {
+        await _creditDeepLinkRefuel(
+          title: 'VIP Arena Refuel',
+          successMessage: '+30 VIP coins added! Joining match...',
+        );
+        return;
       }
-      return;
-    }
 
-    final adService = di.sl<AdService>();
-    adService.showRewardedAd(
-      context: context,
-      isPremium: user.isPremium,
-      onDismissed: () {},
-      onUserEarnedReward: (_) async {
-        try {
-          if (di.sl.isRegistered<UpdateUserCoins>()) {
-            await di.sl<UpdateUserCoins>()(
-              const UpdateUserCoinsParams(
-                amountChange: 30,
+      if (!di.sl.isRegistered<AdService>()) return;
+      final adService = di.sl<AdService>();
+      final completer = Completer<void>();
+      var rewardEarned = false;
+
+      try {
+        await adService.showRewardedAd(
+          context: context,
+          isPremium: user.isPremium,
+          onUserEarnedReward: (_) {
+            rewardEarned = true;
+          },
+          onDismissed: () async {
+            if (rewardEarned) {
+              await _creditDeepLinkRefuel(
                 title: 'Arena Duel Refuel',
-              ),
-            );
-          }
+                successMessage: '+30 Coins added! Entering the duel...',
+              );
+            }
+            if (!completer.isCompleted) completer.complete();
+          },
+        );
+      } catch (e) {
+        debugPrint('[ArenaDeepLinkResolverScreen] Rewarded ad error: $e');
+        if (!completer.isCompleted) completer.complete();
+      }
+
+      await completer.future;
+    } finally {
+      _isRefuelBusy = false;
+    }
+  }
+
+  Future<void> _creditDeepLinkRefuel({
+    required String title,
+    required String successMessage,
+  }) async {
+    try {
+      if (di.sl.isRegistered<UpdateUserCoins>()) {
+        final res = await di.sl<UpdateUserCoins>()(
+          UpdateUserCoinsParams(
+            amountChange: 30,
+            title: title,
+            isEarned: true,
+          ),
+        );
+        final succeeded = res.fold((_) => false, (_) => true);
+        if (!succeeded) {
           if (mounted) {
-            context.read<AuthBloc>().add(const AuthRefreshUser());
             CustomSnackBar.show(
               context: context,
-              message: '+30 Coins added! Entering the duel...',
-              type: CustomSnackBarType.success,
+              message: 'Could not add coins. Please try again.',
+              type: CustomSnackBarType.error,
             );
-            _resolveAndJoin();
           }
-        } catch (e) {
-          debugPrint('[ArenaDeepLinkResolverScreen] Refuel reward error: $e');
+          return;
         }
-      },
-    );
+      }
+      if (!mounted) return;
+      try {
+        final authBloc = context.read<AuthBloc>();
+        authBloc.add(AuthCoinsAwardedOptimistic(amount: 30, titleKey: title));
+        authBloc.add(const AuthRefreshUser());
+      } catch (_) {}
+      CustomSnackBar.show(
+        context: context,
+        message: successMessage,
+        type: CustomSnackBarType.success,
+      );
+      _resolveAndJoin();
+    } catch (e) {
+      debugPrint('[ArenaDeepLinkResolverScreen] Refuel reward error: $e');
+    }
   }
 
   @override
@@ -308,7 +341,7 @@ class _ArenaDeepLinkResolverScreenState
                             child: Column(
                               children: [
                                 Text(
-                                  'Your balance',
+                                  'Your Balance',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 10.5.sp,
@@ -340,7 +373,7 @@ class _ArenaDeepLinkResolverScreenState
                             child: Column(
                               children: [
                                 Text(
-                                  'Entry fee',
+                                  'Match Entry',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 10.5.sp,
@@ -367,8 +400,8 @@ class _ArenaDeepLinkResolverScreenState
                     SizedBox(height: 12.h),
                     Text(
                       context.watch<AuthBloc>().state.user?.isPremium == true
-                          ? 'As a VIP member, add 30 coins right away with no ads.'
-                          : 'Watch a short video to get 30 coins and join this match.',
+                          ? 'Add 30 coins right away to enter this 1v1 match.'
+                          : 'Watch a short video ad to get 30 coins and join.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Outfit',
@@ -378,55 +411,74 @@ class _ArenaDeepLinkResolverScreenState
                         height: 1.35,
                       ),
                     ),
-                    SizedBox(height: 20.h),
-                    ScaleButton(
-                      onTap: _watchAdForRefuel,
-                      child: Container(
-                        height: 46.h,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color:
-                              context.watch<AuthBloc>().state.user?.isPremium ==
-                                  true
-                              ? AppColors.indigo500
-                              : AppColors.amber500,
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              context.watch<AuthBloc>().state.user?.isPremium ==
-                                      true
-                                  ? LucideIcons.crown
-                                  : LucideIcons.video,
-                              size: 16.sp,
-                              color: Colors.white,
+                    SizedBox(height: 18.h),
+                    Builder(
+                      builder: (context) {
+                        final isVip =
+                            context.watch<AuthBloc>().state.user?.isPremium ==
+                            true;
+                        return ScaleButton(
+                          onTap: _watchAdForRefuel,
+                          child: Container(
+                            constraints: BoxConstraints(minHeight: 48.h),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 14.w,
+                              vertical: 10.h,
                             ),
-                            SizedBox(width: 8.w),
-                            Flexible(
-                              child: Text(
-                                context
-                                            .watch<AuthBloc>()
-                                            .state
-                                            .user
-                                            ?.isPremium ==
-                                        true
-                                    ? 'VIP Instant Refuel (+30 coins)'
-                                    : 'Watch Video (+30 coins)',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w800,
+                            decoration: BoxDecoration(
+                              color: AppColors.indigo500,
+                              borderRadius: BorderRadius.circular(14.r),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  isVip
+                                      ? LucideIcons.zap
+                                      : Icons.play_circle_filled_rounded,
+                                  size: 20.sp,
                                   color: Colors.white,
                                 ),
-                              ),
+                                SizedBox(width: 10.w),
+                                Expanded(
+                                  child: Text(
+                                    isVip
+                                        ? 'Instant Coin Refill'
+                                        : 'Watch Video Ad',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 8.w),
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 9.w,
+                                    vertical: 4.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.18),
+                                    borderRadius: BorderRadius.circular(8.r),
+                                  ),
+                                  child: Text(
+                                    '+30 coins',
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 11.5.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
+                          ),
+                        );
+                      },
                     ),
                     SizedBox(height: 10.h),
                     ScaleButton(

@@ -120,6 +120,100 @@ class ArenaResultDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // 0. Clean Solid Match Outcome Banner (zero gradients, modern match icon)
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+                decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: isDark ? 0.14 : 0.08),
+                  borderRadius: BorderRadius.circular(14.r),
+                  border: Border.all(
+                    color: statusColor.withValues(alpha: 0.28),
+                    width: 1.0,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 34.r,
+                      height: 34.r,
+                      decoration: BoxDecoration(
+                        color: statusColor.withValues(
+                          alpha: isDark ? 0.22 : 0.14,
+                        ),
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Center(
+                        child: Icon(
+                          isWinner ? LucideIcons.trophy : LucideIcons.swords,
+                          size: 17.sp,
+                          color: statusColor,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            isSpeedTieBreak && isWinner
+                                ? 'Speed Victory'
+                                : centerOutcomeLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w800,
+                              color: textPrimary,
+                            ),
+                          ),
+                          Text(
+                            isWinner
+                                ? 'You won this 1v1 duel'
+                                : (isDraw
+                                      ? 'All scores tied — entry returned'
+                                      : 'Consolation reward earned'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w500,
+                              color: textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: surfaceColor,
+                        borderRadius: BorderRadius.circular(8.r),
+                        border: Border.all(
+                          color: statusColor.withValues(alpha: 0.30),
+                        ),
+                      ),
+                      child: Text(
+                        '$myScore - $rivalScore',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.5.sp,
+                          fontWeight: FontWeight.w800,
+                          color: statusColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 10.h),
+
               // 1. Head-to-Head Telemetry Card with synchronized row baselines
               Container(
                 padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 10.w),
@@ -140,7 +234,7 @@ class ArenaResultDialog extends StatelessWidget {
                         2: FlexColumnWidth(1),
                       },
                       children: [
-                        // Row 1: Both avatars aligned on exact horizontal axis + centered outcome pill
+                        // Row 1: Both avatars aligned on exact horizontal axis + centered match pill
                         TableRow(
                           children: [
                             Center(
@@ -171,12 +265,13 @@ class ArenaResultDialog extends StatelessWidget {
                                   ),
                                 ),
                                 child: Text(
-                                  centerOutcomeLabel,
+                                  isSpeedTieBreak ? 'SPEED' : 'FINAL',
                                   maxLines: 1,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 10.sp,
+                                    fontSize: 9.5.sp,
                                     fontWeight: FontWeight.w900,
+                                    letterSpacing: 0.4,
                                     color: statusColor,
                                   ),
                                 ),
@@ -505,7 +600,9 @@ class ArenaResultDialog extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                             color: isWinner
                                 ? AppColors.emerald500
-                                : AppColors.amber500,
+                                : (isDark
+                                      ? AppColors.amber400
+                                      : AppColors.amber600),
                           ),
                         ),
                       ],
@@ -650,92 +747,7 @@ class ArenaResultDialog extends StatelessWidget {
                 ),
               ],
 
-              SizedBox(height: 18.h),
-
-              // 5. Share Card Action (Winners & Contenders)
-              ScaleButton(
-                onTap: () {
-                  final code = roomCode.isNotEmpty ? roomCode : 'VOWL';
-                  final effectiveRival = rivalName.isNotEmpty
-                      ? rivalName
-                      : 'Challenger';
-                  final shareData = isWinner
-                      ? ShareCardData.fromArenaVictory(
-                          userName: myName,
-                          userPhotoUrl: myPhotoUrl,
-                          myScore: myScore,
-                          rivalScore: rivalScore,
-                          rivalName: effectiveRival,
-                          roomCode: code,
-                          payoutCoins: payoutCoins,
-                          isAiRival: isAiRival,
-                        )
-                      : (isDraw
-                            ? ShareCardData.fromArenaDraw(
-                                userName: myName,
-                                userPhotoUrl: myPhotoUrl,
-                                myScore: myScore,
-                                rivalScore: rivalScore,
-                                rivalName: effectiveRival,
-                                roomCode: code,
-                                payoutCoins: payoutCoins,
-                                isAiRival: isAiRival,
-                              )
-                            : ShareCardData.fromArenaDefeat(
-                                userName: myName,
-                                userPhotoUrl: myPhotoUrl,
-                                myScore: myScore,
-                                rivalScore: rivalScore,
-                                rivalName: effectiveRival,
-                                roomCode: code,
-                                payoutCoins: payoutCoins,
-                                isAiRival: isAiRival,
-                              ));
-                  ShareCardPreviewModal.show(context: context, data: shareData);
-                },
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 12.h,
-                    horizontal: 12.w,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.indigo500.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12.r),
-                    border: Border.all(
-                      color: AppColors.indigo500,
-                      width: 1.2.w,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        LucideIcons.share2,
-                        size: 15.sp,
-                        color: AppColors.indigo500,
-                      ),
-                      SizedBox(width: 8.w),
-                      Flexible(
-                        child: Text(
-                          isWinner
-                              ? 'Share Victory Card'
-                              : (isDraw
-                                    ? 'Share Draw Card'
-                                    : 'Share Match Card'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.indigo500,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.h),
+              SizedBox(height: 14.h),
 
               if (!isPremium && onWatchBonusAd != null) ...[
                 _ArenaPostMatchAdButton(
@@ -747,27 +759,28 @@ class ArenaResultDialog extends StatelessWidget {
                   isDark: isDark,
                   onWatchAd: onWatchBonusAd!,
                 ),
-                SizedBox(height: 8.h),
+                SizedBox(height: 10.h),
               ],
 
-              // Rematch Button
+              // Primary Rematch Button
               ScaleButton(
                 onTap: onRematch,
                 child: Container(
+                  constraints: BoxConstraints(minHeight: 48.h),
                   padding: EdgeInsets.symmetric(
-                    vertical: 14.h,
-                    horizontal: 12.w,
+                    vertical: 12.h,
+                    horizontal: 14.w,
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.indigo500,
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(14.r),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
                         LucideIcons.swords,
-                        size: 18.sp,
+                        size: 17.sp,
                         color: Colors.white,
                       ),
                       SizedBox(width: 8.w),
@@ -789,24 +802,148 @@ class ArenaResultDialog extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 6.h),
+              SizedBox(height: 10.h),
 
-              // Back to Arena Hub Button
-              ScaleButton(
-                onTap: onClose,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
-                  child: Text(
-                    'Back to Arena',
-                    softWrap: true,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                      color: textSecondary,
+              // Secondary Row: Share Card + Back to Arena
+              Row(
+                children: [
+                  Expanded(
+                    child: ScaleButton(
+                      onTap: () {
+                        final code = roomCode.isNotEmpty ? roomCode : 'VOWL';
+                        final effectiveRival = rivalName.isNotEmpty
+                            ? rivalName
+                            : 'Challenger';
+                        final shareData = isWinner
+                            ? ShareCardData.fromArenaVictory(
+                                userName: myName,
+                                userPhotoUrl: myPhotoUrl,
+                                myScore: myScore,
+                                rivalScore: rivalScore,
+                                rivalName: effectiveRival,
+                                roomCode: code,
+                                payoutCoins: payoutCoins,
+                                isAiRival: isAiRival,
+                              )
+                            : (isDraw
+                                  ? ShareCardData.fromArenaDraw(
+                                      userName: myName,
+                                      userPhotoUrl: myPhotoUrl,
+                                      myScore: myScore,
+                                      rivalScore: rivalScore,
+                                      rivalName: effectiveRival,
+                                      roomCode: code,
+                                      payoutCoins: payoutCoins,
+                                      isAiRival: isAiRival,
+                                    )
+                                  : ShareCardData.fromArenaDefeat(
+                                      userName: myName,
+                                      userPhotoUrl: myPhotoUrl,
+                                      myScore: myScore,
+                                      rivalScore: rivalScore,
+                                      rivalName: effectiveRival,
+                                      roomCode: code,
+                                      payoutCoins: payoutCoins,
+                                      isAiRival: isAiRival,
+                                    ));
+                        ShareCardPreviewModal.show(
+                          context: context,
+                          data: shareData,
+                        );
+                      },
+                      child: Container(
+                        constraints: BoxConstraints(minHeight: 42.h),
+                        padding: EdgeInsets.symmetric(
+                          vertical: 10.h,
+                          horizontal: 10.w,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.indigo500.withValues(
+                            alpha: isDark ? 0.14 : 0.08,
+                          ),
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(
+                            color: AppColors.indigo500.withValues(alpha: 0.45),
+                            width: 1.0,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              LucideIcons.share2,
+                              size: 14.sp,
+                              color: isDark
+                                  ? AppColors.indigo400
+                                  : AppColors.indigo500,
+                            ),
+                            SizedBox(width: 6.w),
+                            Flexible(
+                              child: Text(
+                                'Share',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: isDark
+                                      ? AppColors.indigo400
+                                      : AppColors.indigo500,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    flex: 2,
+                    child: ScaleButton(
+                      onTap: onClose,
+                      child: Container(
+                        constraints: BoxConstraints(minHeight: 42.h),
+                        padding: EdgeInsets.symmetric(
+                          vertical: 10.h,
+                          horizontal: 12.w,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? AppColors.slate800.withValues(alpha: 0.72)
+                              : AppColors.slate100,
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(color: borderColor, width: 1.0),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              LucideIcons.arrowLeft,
+                              size: 14.sp,
+                              color: textSecondary,
+                            ),
+                            SizedBox(width: 6.w),
+                            Flexible(
+                              child: Text(
+                                'Back to Arena',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: textPrimary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -1144,58 +1281,146 @@ class _ArenaPostMatchAdButtonState extends State<_ArenaPostMatchAdButton> {
   @override
   Widget build(BuildContext context) {
     final amount = _earnedAmount ?? widget.bonusCoins;
-    final accentColor = _isClaimed ? AppColors.emerald500 : AppColors.amber500;
-    final label = _isClaimed
-        ? 'Bonus Claimed (+$amount coins)'
-        : (widget.isRecovery
-              ? 'Watch Ad · Recover +$amount coins'
-              : 'Watch Ad · 2x Payout (+$amount coins)');
 
-    return ScaleButton(
-      onTap: (_isBusy || _isClaimed) ? null : _handleTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 11.h, horizontal: 12.w),
+    if (_isClaimed) {
+      return Container(
+        constraints: BoxConstraints(minHeight: 48.h),
+        padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 14.w),
         decoration: BoxDecoration(
-          color: accentColor.withValues(alpha: widget.isDark ? 0.16 : 0.10),
-          borderRadius: BorderRadius.circular(12.r),
+          color: AppColors.emerald500.withValues(
+            alpha: widget.isDark ? 0.16 : 0.10,
+          ),
+          borderRadius: BorderRadius.circular(14.r),
           border: Border.all(
-            color: accentColor.withValues(alpha: _isClaimed ? 0.45 : 0.65),
-            width: 1.2.w,
+            color: AppColors.emerald500.withValues(alpha: 0.45),
+            width: 1.1,
           ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (_isBusy)
-              SizedBox(
-                width: 15.r,
-                height: 15.r,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.0,
-                  valueColor: AlwaysStoppedAnimation<Color>(accentColor),
-                ),
-              )
-            else
-              Icon(
-                _isClaimed ? LucideIcons.checkCircle2 : LucideIcons.video,
-                size: 15.sp,
-                color: accentColor,
-              ),
+            Icon(
+              LucideIcons.checkCircle2,
+              size: 17.sp,
+              color: widget.isDark
+                  ? AppColors.emerald400
+                  : AppColors.emerald600,
+            ),
             SizedBox(width: 8.w),
             Flexible(
               child: Text(
-                label,
+                'Bonus Claimed (+$amount coins)',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.5.sp,
+                  fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
                   color: widget.isDark
-                      ? accentColor
-                      : (_isClaimed
-                            ? AppColors.emerald600
-                            : AppColors.amber600),
+                      ? AppColors.emerald400
+                      : AppColors.emerald600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final isRecovery = widget.isRecovery;
+    final bgColor = isRecovery
+        ? (widget.isDark ? AppColors.slate800 : const Color(0xFFFFFBEB))
+        : AppColors.emerald600;
+    final borderColor = isRecovery
+        ? AppColors.amber500.withValues(alpha: widget.isDark ? 0.65 : 0.75)
+        : AppColors.emerald600;
+    final primaryInk = isRecovery
+        ? (widget.isDark ? Colors.white : AppColors.slate900)
+        : Colors.white;
+    final subInk = isRecovery
+        ? (widget.isDark ? AppColors.slate400 : AppColors.slate600)
+        : Colors.white.withValues(alpha: 0.85);
+    final playIconColor = isRecovery
+        ? (widget.isDark ? AppColors.amber400 : AppColors.amber600)
+        : Colors.white;
+    final badgeBg = isRecovery
+        ? AppColors.amber500
+        : Colors.white.withValues(alpha: 0.18);
+    final badgeInk = isRecovery ? AppColors.slate900 : Colors.white;
+    final title = isRecovery ? 'Get $amount Coins Back' : 'Double Coins';
+
+    return ScaleButton(
+      onTap: _isBusy ? null : _handleTap,
+      child: Container(
+        constraints: BoxConstraints(minHeight: 50.h),
+        padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 14.w),
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: borderColor, width: 1.2),
+        ),
+        child: Row(
+          children: [
+            if (_isBusy)
+              SizedBox(
+                width: 18.r,
+                height: 18.r,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.2,
+                  valueColor: AlwaysStoppedAnimation<Color>(playIconColor),
+                ),
+              )
+            else
+              Icon(
+                Icons.play_circle_filled_rounded,
+                size: 22.sp,
+                color: playIconColor,
+              ),
+            SizedBox(width: 10.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.5.sp,
+                      fontWeight: FontWeight.w800,
+                      color: primaryInk,
+                    ),
+                  ),
+                  Text(
+                    'Watch short video',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.w500,
+                      color: subInk,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: 8.w),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
+              decoration: BoxDecoration(
+                color: badgeBg,
+                borderRadius: BorderRadius.circular(9.r),
+              ),
+              child: Text(
+                '+$amount coins',
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 11.5.sp,
+                  fontWeight: FontWeight.w800,
+                  color: badgeInk,
                 ),
               ),
             ),
@@ -1290,13 +1515,9 @@ class _ResultAvatarBadge extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         avatarWidget,
-        if (isColumnWinner || isColumnLoser) ...[
+        if (isColumnWinner) ...[
           SizedBox(width: 5.w),
-          Icon(
-            isColumnWinner ? LucideIcons.trophy : LucideIcons.shieldAlert,
-            size: 14.sp,
-            color: isColumnWinner ? AppColors.amber500 : AppColors.rose500,
-          ),
+          Icon(LucideIcons.trophy, size: 14.sp, color: AppColors.amber500),
         ],
       ],
     );

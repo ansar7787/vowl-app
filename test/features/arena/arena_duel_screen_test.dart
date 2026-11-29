@@ -24,6 +24,7 @@ import 'package:vowl/features/arena/domain/repositories/arena_repository.dart';
 import 'package:vowl/features/arena/presentation/pages/arena_duel_screen.dart';
 import 'package:vowl/features/arena/presentation/pages/arena_match_history_screen.dart';
 import 'package:vowl/features/arena/presentation/pages/arena_stats_screen.dart';
+import 'package:vowl/features/arena/presentation/utils/arena_refuel_helper.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_ledger_match_card.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_match_history_tile.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
@@ -844,7 +845,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1600));
       await tester.pump(const Duration(seconds: 1));
 
-      expect(find.text('Watch Ad · 2x Payout (+60 coins)'), findsOneWidget);
+      expect(find.text('Double Coins'), findsOneWidget);
+      expect(find.text('+60 coins'), findsNWidgets(2));
       final backToArena = find.text('Back to Arena');
       await tester.ensureVisible(backToArena);
       await tester.pump();
@@ -881,7 +883,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1600));
       await tester.pump(const Duration(seconds: 1));
 
-      expect(find.textContaining('Watch Ad'), findsNothing);
+      expect(find.text('Double Coins'), findsNothing);
+      expect(find.text('Get 20 Coins Back'), findsNothing);
       final vipBackToArena = find.text('Back to Arena');
       await tester.ensureVisible(vipBackToArena);
       await tester.pump();
@@ -958,8 +961,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1600));
       await tester.pump(const Duration(seconds: 1));
 
-      final adCta = find.text('Watch Ad · 2x Payout (+60 coins)');
+      final adCta = find.text('Double Coins');
       expect(adCta, findsOneWidget);
+      expect(find.text('+60 coins'), findsNWidgets(2));
       await tester.ensureVisible(adCta);
       await tester.pump();
       await tester.tap(adCta);
@@ -1058,6 +1062,180 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 2));
+    },
+  );
+
+  testWidgets(
+    'ArenaDuelScreen defeat recovery ad credits +20 coins back and Back to Arena exits cleanly',
+    (tester) async {
+      registerFallbackValue(const UpdateUserCoinsParams(amountChange: 0));
+      final mockAdService = _MockAdService();
+      final mockUpdateCoins = _MockUpdateUserCoins();
+
+      when(() => mockAdService.recordLevelCompletion()).thenReturn(true);
+      when(
+        () => mockAdService.showRewardedAd(
+          context: any(named: 'context'),
+          isPremium: any(named: 'isPremium'),
+          onUserEarnedReward: any(named: 'onUserEarnedReward'),
+          onDismissed: any(named: 'onDismissed'),
+        ),
+      ).thenAnswer((inv) async {
+        final onEarned =
+            inv.namedArguments[#onUserEarnedReward] as Function(RewardItem);
+        final onDismissed = inv.namedArguments[#onDismissed] as VoidCallback;
+        onEarned(RewardItem(1, 'coins'));
+        onDismissed();
+      });
+      when(() => mockUpdateCoins(any()))
+          .thenAnswer((_) async => const Right(null));
+
+      di.sl.registerSingleton<AdService>(mockAdService);
+      di.sl.registerSingleton<UpdateUserCoins>(mockUpdateCoins);
+
+      final defeatSession = ArenaDuelSession(
+        roomCode: 'VOWL-AI-LOSS20',
+        hostId: testUser.id,
+        hostName: testUser.safeDisplayName,
+        guestId: 'computer_hard',
+        guestName: 'Computer',
+        stake: 30,
+        pot: 60,
+        status: 'in_progress',
+        isGhostRival: true,
+        ghostAccuracy: 1.0,
+        challenges: [_build7Challenges()[5]],
+        createdAt: DateTime.now(),
+      );
+
+      await tester.pumpWidget(buildHarness(defeatSession));
+      await tester.pump();
+      // Tap a wrong MCQ option ('Slow') so Ghost AI ('computer_hard') wins 1-0.
+      final wrongOption = find.text('Slow');
+      await tester.ensureVisible(wrongOption);
+      await tester.pump();
+      await tester.tap(wrongOption);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1700));
+      await tester.pump(const Duration(milliseconds: 1600));
+      await tester.pump(const Duration(seconds: 2));
+
+      expect(find.text('Defeat'), findsOneWidget);
+      final recoveryCta = find.text('Get 20 Coins Back');
+      expect(recoveryCta, findsOneWidget);
+      expect(find.text('+20 coins'), findsOneWidget);
+
+      await tester.ensureVisible(recoveryCta);
+      await tester.pump();
+      await tester.tap(recoveryCta);
+      await tester.pump();
+
+      verify(
+        () => mockUpdateCoins(
+          const UpdateUserCoinsParams(
+            amountChange: 20,
+            title: 'coin_history.arena_duel_ad_bonus',
+            isEarned: true,
+          ),
+        ),
+      ).called(1);
+      expect(find.text('Bonus Claimed (+20 coins)'), findsOneWidget);
+
+      final backToArena = find.text('Back to Arena');
+      await tester.ensureVisible(backToArena);
+      await tester.pump();
+      await tester.tap(backToArena);
+      await tester.pump();
+
+      verify(() => mockAdService.recordLevelCompletion()).called(1);
+      verifyNever(
+        () => mockAdService.showInterstitialAd(
+          isPremium: any(named: 'isPremium'),
+          onDismissed: any(named: 'onDismissed'),
+          force: any(named: 'force'),
+        ),
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 2));
+    },
+  );
+
+  testWidgets(
+    'ArenaRefuelHelper credits +30 coins and fires onSuccess only after ad dismissal',
+    (tester) async {
+      registerFallbackValue(const UpdateUserCoinsParams(amountChange: 0));
+      final mockAdService = _MockAdService();
+      final mockUpdateCoins = _MockUpdateUserCoins();
+
+      late Function(RewardItem) capturedOnEarned;
+      late VoidCallback capturedOnDismissed;
+
+      when(
+        () => mockAdService.showRewardedAd(
+          context: any(named: 'context'),
+          isPremium: any(named: 'isPremium'),
+          onUserEarnedReward: any(named: 'onUserEarnedReward'),
+          onDismissed: any(named: 'onDismissed'),
+        ),
+      ).thenAnswer((inv) async {
+        capturedOnEarned =
+            inv.namedArguments[#onUserEarnedReward] as Function(RewardItem);
+        capturedOnDismissed = inv.namedArguments[#onDismissed] as VoidCallback;
+      });
+      when(() => mockUpdateCoins(any()))
+          .thenAnswer((_) async => const Right(null));
+
+      di.sl.registerSingleton<AdService>(mockAdService);
+      di.sl.registerSingleton<UpdateUserCoins>(mockUpdateCoins);
+
+      late BuildContext capturedContext;
+      await tester.pumpWidget(
+        BlocProvider<AuthBloc>.value(
+          value: mockAuthBloc,
+          child: MaterialApp(
+            home: Scaffold(
+              body: Builder(
+                builder: (ctx) {
+                  capturedContext = ctx;
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+
+      var onSuccessCalled = false;
+      final futureResult = ArenaRefuelHelper.refuelCoins(
+        context: capturedContext,
+        user: testUser.copyWith(coins: 10),
+        onSuccess: () => onSuccessCalled = true,
+      );
+      await tester.pump();
+
+      // Fire reward while fullscreen ad is still visible: must NOT credit or navigate yet.
+      capturedOnEarned(RewardItem(1, 'coins'));
+      await tester.pump();
+      verifyNever(() => mockUpdateCoins(any()));
+      expect(onSuccessCalled, isFalse);
+
+      // Now dismiss the fullscreen ad -> credits +30 and triggers onSuccess.
+      capturedOnDismissed();
+      final result = await futureResult;
+      await tester.pump();
+
+      expect(result, isTrue);
+      expect(onSuccessCalled, isTrue);
+      verify(
+        () => mockUpdateCoins(
+          const UpdateUserCoinsParams(
+            amountChange: 30,
+            title: 'Arena Refuel',
+            isEarned: true,
+          ),
+        ),
+      ).called(1);
     },
   );
 }

@@ -25,6 +25,7 @@ import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
 import 'package:vowl/features/home/presentation/pages/home_screen.dart';
 import 'package:vowl/features/home/presentation/widgets/bento_arena.dart';
+import 'package:vowl/features/home/presentation/widgets/home_arena_duel_card.dart';
 import 'package:vowl/features/home/presentation/widgets/beginner_milestone_card.dart';
 import 'package:vowl/features/home/presentation/widgets/home_hero_header.dart';
 import 'package:vowl/features/home/presentation/widgets/continue_learning_card.dart';
@@ -589,6 +590,9 @@ void main() {
       (tester) async {
         await pumpHomeScreen(tester);
 
+        homeScrollController.jumpTo(450);
+        await tester.pumpAndSettle();
+
         final firstCategoryTile = find
             .descendant(
               of: find.byType(BentoArena),
@@ -596,6 +600,8 @@ void main() {
             )
             .first;
 
+        await tester.ensureVisible(firstCategoryTile);
+        await tester.pumpAndSettle();
         await tester.tap(firstCategoryTile);
         await tester.pumpAndSettle();
 
@@ -611,7 +617,7 @@ void main() {
       (tester) async {
         await pumpHomeScreen(tester);
 
-        homeScrollController.jumpTo(700);
+        homeScrollController.jumpTo(950);
         await tester.pumpAndSettle();
 
         final progressCard = find.byType(GlobalProgressCard);
@@ -857,9 +863,9 @@ void main() {
     });
   });
 
-  group('Group 15: Progressive RPG Gating', () {
+  group('Group 15: Immediate Full Home Cockpit for New Users', () {
     testWidgets(
-      'renders BeginnerMilestoneCard for beginner with totalLevelsCompleted < 2',
+      'brand-new user with totalLevelsCompleted == 0 sees full cockpit immediately without Level 2 lock wall',
       (tester) async {
         const beginnerUser = UserEntity(
           id: 'beg_user',
@@ -873,40 +879,18 @@ void main() {
         ).thenReturn(AuthState.authenticated(beginnerUser));
 
         await pumpHomeScreen(tester);
-
-        expect(find.byType(BeginnerMilestoneCard), findsOneWidget);
-        expect(find.byType(BentoArena), findsNothing);
-        expect(find.text('EXPLORE & TOOLS'), findsNothing);
-      },
-    );
-
-    testWidgets(
-      'tapping bypass button in BeginnerMilestoneCard reveals full cockpit including BentoArena',
-      (tester) async {
-        const beginnerUser = UserEntity(
-          id: 'beg_user',
-          email: 'beg@vowl.app',
-          displayName: 'Beginner Learner',
-          totalExp: 0,
-          currentStreak: 1,
-        );
-        when(
-          () => mockAuthBloc.state,
-        ).thenReturn(AuthState.authenticated(beginnerUser));
-
-        await pumpHomeScreen(tester);
-
-        expect(find.byType(BeginnerMilestoneCard), findsOneWidget);
-        final bypassBtn = find.text('Explore all features now →');
-        expect(bypassBtn, findsOneWidget);
-
-        await tester.tap(bypassBtn);
-        await tester.pumpAndSettle();
 
         expect(find.byType(BeginnerMilestoneCard), findsNothing);
-        expect(find.byType(BentoArena), findsOneWidget);
+        expect(find.text('Skill Arena & Tools Unlock at Level 2'), findsNothing);
+        expect(find.byType(HomeArenaDuelCard), findsOneWidget);
         expect(find.text('1v1 Duel Arena'), findsOneWidget);
         expect(find.text('Play 1v1'), findsOneWidget);
+        expect(find.byType(DiscoveryDeck), findsOneWidget);
+        expect(find.byType(BentoArena), findsOneWidget);
+        homeScrollController.jumpTo(950);
+        await tester.pumpAndSettle();
+        expect(find.byType(GlobalProgressCard), findsOneWidget);
+        expect(tester.takeException(), isNull);
       },
     );
   });

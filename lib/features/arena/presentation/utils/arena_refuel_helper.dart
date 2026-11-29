@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/utils/ad_service.dart';
@@ -14,6 +16,8 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 /// with consistent messaging, analytics, and AuthBloc synchronization.
 class ArenaRefuelHelper {
   ArenaRefuelHelper._();
+
+  static bool _isRefueling = false;
 
   /// Displays the refuel dialog and wires the ad/VIP claim flow.
   static void showRefuelDialog({
@@ -36,39 +40,68 @@ class ArenaRefuelHelper {
   }
 
   /// Executes coin addition (+30) via VIP bypass or rewarded video ad.
-  static Future<void> refuelCoins({
+  ///
+  /// Credits coins and invokes [onSuccess] only after the ad finishes and is
+  /// dismissed, never behind an active full-screen ad overlay. Returns `true`
+  /// when coins are credited cleanly.
+  static Future<bool> refuelCoins({
     required BuildContext context,
     required UserEntity user,
     VoidCallback? onSuccess,
   }) async {
-    if (user.isPremium) {
-      await _creditRefuelCoins(
-        context: context,
-        title: 'VIP Arena Refuel',
-        successMessage: '+30 VIP coins added! Ready to play.',
-        onSuccess: onSuccess,
-      );
-      return;
-    }
+    if (_isRefueling) return false;
+    _isRefueling = true;
 
-    if (!di.sl.isRegistered<AdService>()) return;
-    final adService = di.sl<AdService>();
-    adService.showRewardedAd(
-      context: context,
-      isPremium: user.isPremium,
-      onDismissed: () {},
-      onUserEarnedReward: (_) async {
-        await _creditRefuelCoins(
+    try {
+      if (user.isPremium) {
+        return await _creditRefuelCoins(
+          context: context,
+          title: 'VIP Arena Refuel',
+          successMessage: '+30 VIP coins added! Ready to play.',
+          onSuccess: onSuccess,
+        );
+      }
+
+      if (!di.sl.isRegistered<AdService>()) return false;
+      final adService = di.sl<AdService>();
+      final completer = Completer<bool>();
+      var rewardEarned = false;
+
+      Future<void> finishAfterDismiss() async {
+        if (!rewardEarned) {
+          if (!completer.isCompleted) completer.complete(false);
+          return;
+        }
+        final credited = await _creditRefuelCoins(
           context: context,
           title: 'Arena Refuel',
           successMessage: '+30 Coins added! Ready to enter duel.',
           onSuccess: onSuccess,
         );
-      },
-    );
+        if (!completer.isCompleted) completer.complete(credited);
+      }
+
+      try {
+        await adService.showRewardedAd(
+          context: context,
+          isPremium: user.isPremium,
+          onUserEarnedReward: (_) {
+            rewardEarned = true;
+          },
+          onDismissed: finishAfterDismiss,
+        );
+      } catch (e) {
+        debugPrint('[ArenaRefuelHelper] Rewarded ad error: $e');
+        if (!completer.isCompleted) completer.complete(false);
+      }
+
+      return await completer.future;
+    } finally {
+      _isRefueling = false;
+    }
   }
 
-  static Future<void> _creditRefuelCoins({
+  static Future<bool> _creditRefuelCoins({
     required BuildContext context,
     required String title,
     required String successMessage,
@@ -92,10 +125,10 @@ class ArenaRefuelHelper {
               type: CustomSnackBarType.error,
             );
           }
-          return;
+          return false;
         }
       }
-      if (!context.mounted) return;
+      if (!context.mounted) return false;
       try {
         final authBloc = context.read<AuthBloc>();
         authBloc.add(AuthCoinsAwardedOptimistic(amount: 30, titleKey: title));
@@ -107,8 +140,10 @@ class ArenaRefuelHelper {
         type: CustomSnackBarType.success,
       );
       onSuccess?.call();
+      return true;
     } catch (e) {
       debugPrint('[ArenaRefuelHelper] Refuel reward error: $e');
+      return false;
     }
   }
 }

@@ -33,7 +33,6 @@ import 'package:vowl/features/home/presentation/widgets/daily_mystery_chest_card
 import 'package:vowl/features/home/presentation/widgets/weekly_league_reward_home_card.dart';
 import 'package:vowl/features/home/presentation/widgets/home_section_header.dart';
 import 'package:vowl/features/home/presentation/widgets/unified_stats_row.dart';
-import 'package:vowl/features/home/presentation/widgets/beginner_milestone_card.dart';
 import 'package:vowl/features/home/presentation/widgets/daily_words_sprint_card.dart';
 import 'package:vowl/features/home/presentation/widgets/home_arena_duel_card.dart';
 import 'package:vowl/core/utils/locale_service.dart';
@@ -53,7 +52,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final ValueNotifier<int?> _globalRank = ValueNotifier(null);
   final ValueNotifier<bool> _isRankLoading = ValueNotifier(true);
-  bool _bypassBeginnerGate = false;
 
   final math.Random _random = math.Random();
   late final ConfettiController _confettiController;
@@ -420,128 +418,101 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
 
                       // --------------------------------------------------
-                      // 4. PROGRESSIVE RPG GATING (Beginner Lock vs Full Cockpit)
+                      // 4. 1v1 DUEL ARENA (High-Visibility Competitive Entry)
                       // --------------------------------------------------
-                      if (!_bypassBeginnerGate &&
-                          user.totalLevelsCompleted < 2) ...[
-                        SliverPadding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: AppSpacing.screen,
+                      SliverPadding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSpacing.screen,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            children: [
+                              SizedBox(height: 14.h),
+                              HomeArenaDuelCard(user: user),
+                            ],
                           ),
-                          sliver: SliverToBoxAdapter(
-                            child: Column(
-                              children: [
-                                SizedBox(height: 24.h),
-                                BeginnerMilestoneCard(
-                                  user: user,
-                                  onUnlockNow: () => setState(
-                                    () => _bypassBeginnerGate = true,
-                                  ),
+                        ),
+                      ),
+
+                      // --------------------------------------------------
+                      // 4.5 DAILY PRACTICE (Micro-Workouts & Targeted Skill Drills)
+                      // --------------------------------------------------
+                      HomeSliverSectionHeader(
+                        title: context.tr(
+                          'home.daily_practice_title',
+                          fallback: 'Daily Practice',
+                        ),
+                        subtitle: context.tr(
+                          'home.daily_practice_subtitle',
+                          fallback: 'Targeted daily workouts',
+                        ),
+                        categoryColor: IllustrationColors.brightBlue,
+                        onSeeAll: () => context.push(AppRouter.libraryRoute),
+                      ),
+                      SliverToBoxAdapter(
+                        child: DiscoveryDeck(
+                          user: user,
+                          onLaunchQuest: (id) => _launchThemedQuest(context, id),
+                        ),
+                      ),
+
+                      // --------------------------------------------------
+                      // 5. CURRICULUM BENTO ARENA + WEAK-SPOT REVIEW
+                      // --------------------------------------------------
+                      SliverPadding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSpacing.screen,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            children: [
+                              SizedBox(height: 24.h),
+                              HomeSectionHeader(
+                                title: context.tr(
+                                  'home.quest_arena_title',
+                                  fallback: 'Quest Arena',
                                 ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ] else ...[
-                        // --------------------------------------------------
-                        // 4. 1v1 DUEL ARENA (High-Visibility Competitive Entry)
-                        // --------------------------------------------------
-                        SliverPadding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: AppSpacing.screen,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: Column(
-                              children: [
-                                SizedBox(height: 16.h),
-                                HomeArenaDuelCard(user: user),
-                              ],
-                            ),
-                          ),
-                        ),
-
-                        // --------------------------------------------------
-                        // 4.5 DAILY PRACTICE (Micro-Workouts & Targeted Skill Drills)
-                        // --------------------------------------------------
-                        HomeSliverSectionHeader(
-                          title: context.tr(
-                            'home.daily_practice_title',
-                            fallback: 'Daily Practice',
-                          ),
-                          subtitle: context.tr(
-                            'home.daily_practice_subtitle',
-                            fallback: 'Targeted daily workouts',
-                          ),
-                          categoryColor: IllustrationColors.brightBlue,
-                          onSeeAll: () => context.push(AppRouter.libraryRoute),
-                        ),
-                        SliverToBoxAdapter(
-                          child: DiscoveryDeck(
-                            user: user,
-                            onLaunchQuest: (id) =>
-                                _launchThemedQuest(context, id),
-                          ),
-                        ),
-
-                        // --------------------------------------------------
-                        // 5. CURRICULUM BENTO ARENA + WEAK-SPOT REVIEW
-                        // --------------------------------------------------
-                        SliverPadding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: AppSpacing.screen,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: Column(
-                              children: [
-                                SizedBox(height: 24.h),
-                                HomeSectionHeader(
-                                  title: context.tr(
-                                    'home.quest_arena_title',
-                                    fallback: 'Quest Arena',
-                                  ),
-                                  subtitle: context.tr(
+                                subtitle: context.tr(
+                                  'home.quest_arena_subtitle',
+                                  fallback: 'Pick up where you left off',
+                                ),
+                                localizedTitleKey: 'home.quest_arena_title',
+                                localizedSubtitleKey:
                                     'home.quest_arena_subtitle',
-                                    fallback: 'Pick up where you left off',
-                                  ),
-                                  localizedTitleKey: 'home.quest_arena_title',
-                                  localizedSubtitleKey:
-                                      'home.quest_arena_subtitle',
-                                  categoryColor: AppColors.indigo500,
-                                  onSeeAll: () =>
-                                      context.push(AppRouter.libraryRoute),
-                                ),
-                                BentoArena(user: user, collapsed: true),
-                              ],
-                            ),
+                                categoryColor: AppColors.indigo500,
+                                onSeeAll: () =>
+                                    context.push(AppRouter.libraryRoute),
+                              ),
+                              BentoArena(user: user, collapsed: true),
+                            ],
                           ),
                         ),
+                      ),
 
-                        // --------------------------------------------------
-                        // 6. PROGRESS CARD (Total levels + Rank)
-                        // --------------------------------------------------
-                        SliverPadding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: AppSpacing.screen,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: Column(
-                              children: [
-                                SizedBox(height: 24.h),
-                                ValueListenableBuilder<int?>(
-                                  valueListenable: _globalRank,
-                                  builder: (context, rank, child) {
-                                    return GlobalProgressCard(
-                                      user: user,
-                                      globalRank: rank,
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
+                      // --------------------------------------------------
+                      // 6. PROGRESS CARD (Total levels + Rank)
+                      // --------------------------------------------------
+                      SliverPadding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSpacing.screen,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            children: [
+                              SizedBox(height: 24.h),
+                              ValueListenableBuilder<int?>(
+                                valueListenable: _globalRank,
+                                builder: (context, rank, child) {
+                                  return GlobalProgressCard(
+                                    user: user,
+                                    globalRank: rank,
+                                  );
+                                },
+                              ),
+                            ],
                           ),
                         ),
-
-                      ],
+                      ),
 
                       // --------------------------------------------------
                       // 7. DAILY NOTE / LANGUAGE NOTE

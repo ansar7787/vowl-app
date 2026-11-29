@@ -47,7 +47,7 @@ extension ArenaRankExt on ArenaRank {
       case ArenaRank.contender:
         return LucideIcons.swords;
       case ArenaRank.gladiator:
-        return LucideIcons.crown;
+        return LucideIcons.award;
       case ArenaRank.champion:
         return LucideIcons.gem;
       case ArenaRank.legend:
