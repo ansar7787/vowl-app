@@ -248,19 +248,34 @@ class AppRouter {
       return null;
     }
 
-    final authName = authState.user?.displayName;
+    final user = authState.user;
+    final authName = user?.displayName;
     final resolvedName = (authName != null && authName.trim().isNotEmpty)
         ? authName
         : (firebaseUser?.displayName ?? 'Traveler');
     final encodedName = Uri.encodeComponent(resolvedName);
 
-    // 5. Resume pending post-signup welcome setup until Start Learning is tapped,
+    final isRecentAuth = WelcomeSetupService.isRecentAccountTimestamps(
+      creationTime: firebaseUser?.metadata.creationTime,
+      lastSignInTime: firebaseUser?.metadata.lastSignInTime,
+    );
+    final isReturningAccount =
+        (user != null &&
+            (user.totalLevelsCompleted > 0 || user.totalExp > 0)) ||
+        WelcomeSetupService.isReturningAccountTimestamps(
+          creationTime: firebaseUser?.metadata.creationTime,
+          lastSignInTime: firebaseUser?.metadata.lastSignInTime,
+        );
+    final hasCompletedRemoteSetup = user?.hasCompletedWelcomeSetup ?? false;
+    final needsWelcomeSetup =
+        !WelcomeSetupService.isCompletedCached && !hasCompletedRemoteSetup;
+
+    // 5. Resume pending welcome setup until Start Learning is tapped,
     // even if the app was closed midway and cold-started through Splash.
-    if (WelcomeSetupService.isPendingCached &&
-        !WelcomeSetupService.isCompletedCached) {
-      return path == welcomeSetupRoute
-          ? null
-          : '$welcomeSetupRoute?name=$encodedName';
+    if (WelcomeSetupService.isPendingCached && needsWelcomeSetup) {
+      if (path == welcomeSetupRoute) return null;
+      final returningSuffix = isReturningAccount ? '&returning=1' : '';
+      return '$welcomeSetupRoute?name=$encodedName$returningSuffix';
     }
 
     // Process pending deep link if app cold-started from notification or unauth state
@@ -277,21 +292,18 @@ class AppRouter {
 
     // 6. Authenticated and verified — redirect away from auth/verify/root.
     if (isAuthRoute || path == verifyEmailRoute || path == '/') {
-      final isNewUser =
-          firebaseUser != null &&
-          firebaseUser.metadata.creationTime != null &&
-          firebaseUser.metadata.lastSignInTime != null &&
-          firebaseUser.metadata.creationTime!
-                  .difference(firebaseUser.metadata.lastSignInTime!)
-                  .inSeconds
-                  .abs() <
-              60;
+      final isNewUser = isRecentAuth && !isReturningAccount;
 
       if (isNewUser) {
-        if (!WelcomeSetupService.isCompletedCached) {
+        if (needsWelcomeSetup) {
           return '$welcomeSetupRoute?name=$encodedName';
         }
         return '$hatchingRoute?name=$encodedName';
+      }
+      // Returning user created before WelcomeSetup existed: show setup once so
+      // preferences sync to Firestore, then send straight to /home (never hatching).
+      if (needsWelcomeSetup && user != null) {
+        return '$welcomeSetupRoute?name=$encodedName&returning=1';
       }
       return homeRoute;
     }

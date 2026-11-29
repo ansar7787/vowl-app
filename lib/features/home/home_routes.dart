@@ -106,7 +106,11 @@ class HomeRoutes {
           state.uri.queryParameters['name'],
           fallback,
         );
-        return WelcomeSetupPage(userName: name);
+        final isReturning = state.uri.queryParameters['returning'] == '1';
+        return WelcomeSetupPage(
+          userName: name,
+          isReturningUser: isReturning,
+        );
       },
     ),
     GoRoute(

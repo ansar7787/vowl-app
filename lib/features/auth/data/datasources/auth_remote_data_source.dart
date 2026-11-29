@@ -6,6 +6,7 @@ import 'package:vowl/features/auth/data/models/user_model.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/welcome_setup_service.dart';
 
 /// Data source interface handling direct backend network API integrations for
 /// authentication.
@@ -479,6 +480,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       displayName: resolvedName,
       photoUrl: resolvedPhoto,
       isEmailVerified: firebaseUser.emailVerified,
+      hasCompletedWelcomeSetup: WelcomeSetupService.isReturningAccountTimestamps(
+        creationTime: firebaseUser.metadata.creationTime,
+        lastSignInTime: firebaseUser.metadata.lastSignInTime,
+      ),
       lastDailyRewardDate:
           DateTime.now(), // Defensively prevents false startup daily reward triggers
       dailyXpHistory: const {},

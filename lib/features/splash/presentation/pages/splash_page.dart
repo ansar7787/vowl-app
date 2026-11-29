@@ -9,7 +9,9 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/features/auth/data/models/user_model.dart';
 import 'package:vowl/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
@@ -95,8 +97,11 @@ class _SplashPageState extends State<SplashPage> {
                 .get()
                 .timeout(const Duration(seconds: 2));
             if (doc.exists && doc.data() != null) {
-              authoritativeUser = UserModel.fromMap(doc.data()!, doc.id).copyWith(
-                isEmailVerified: currentUser.emailVerified,
+              final parsed = UserModel.fromMap(doc.data()!, doc.id);
+              authoritativeUser = parsed.copyWith(
+                isEmailVerified:
+                    AuthVerificationHelper.isVerifiedUser(currentUser) ||
+                    parsed.isEmailVerified,
               );
               await di.sl<AuthLocalDataSource>().cacheUser(authoritativeUser);
             }
@@ -110,7 +115,14 @@ class _SplashPageState extends State<SplashPage> {
                     email: currentUser.email ?? '',
                     displayName: currentUser.displayName,
                     photoUrl: currentUser.photoURL,
-                    isEmailVerified: currentUser.emailVerified,
+                    isEmailVerified: AuthVerificationHelper.isVerifiedUser(
+                      currentUser,
+                    ),
+                    hasCompletedWelcomeSetup:
+                        WelcomeSetupService.isReturningAccountTimestamps(
+                          creationTime: currentUser.metadata.creationTime,
+                          lastSignInTime: currentUser.metadata.lastSignInTime,
+                        ),
                     dailyXpHistory: const {},
                     recentActivities: const [],
                   ),

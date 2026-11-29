@@ -218,6 +218,21 @@ class UserEntity {
   /// Total count of 1v1 PvP staking duel losses.
   final int duelLosses;
 
+  // ---------------------------------------------------------------------------
+  // Account-Synced Learning Preferences (reinstall & cross-device restore)
+  // ---------------------------------------------------------------------------
+  /// Selected UI interface language BCP-47 code (e.g. 'en', 'hi').
+  final String? appLocale;
+
+  /// Selected offline translation target language BCP-47 code (e.g. 'hi', 'es').
+  final String? translationTargetLang;
+
+  /// Selected English pronunciation voice preset ID (e.g. 'clear_guide', 'indian_english').
+  final String? ttsVoicePreset;
+
+  /// Whether this account has completed the one-time WelcomeSetupScreen.
+  final bool hasCompletedWelcomeSetup;
+
   /// Creates a [UserEntity] instance.
   const UserEntity({
     required this.id,
@@ -276,6 +291,10 @@ class UserEntity {
     this.lastDuelDate,
     this.duelWins = 0,
     this.duelLosses = 0,
+    this.appLocale,
+    this.translationTargetLang,
+    this.ttsVoicePreset,
+    this.hasCompletedWelcomeSetup = false,
   }) : _rawIsPremium = isPremium;
 
   // ---------------------------------------------------------------------------
@@ -576,6 +595,7 @@ class UserEntity {
     int? dailyDuelsPlayedToday,
     int? duelWins,
     int? duelLosses,
+    bool? hasCompletedWelcomeSetup,
 
     // Nullable fields use Object? + _absent sentinel so callers can pass null
     // explicitly to clear the value, or omit entirely to preserve existing.
@@ -595,6 +615,9 @@ class UserEntity {
     Object? pendingReferralCode = _absent,
     Object? currentReferralMonthKey = _absent,
     Object? lastDuelDate = _absent,
+    Object? appLocale = _absent,
+    Object? translationTargetLang = _absent,
+    Object? ttsVoicePreset = _absent,
   }) {
     return UserEntity(
       id: id,
@@ -644,6 +667,8 @@ class UserEntity {
           dailyDuelsPlayedToday ?? this.dailyDuelsPlayedToday,
       duelWins: duelWins ?? this.duelWins,
       duelLosses: duelLosses ?? this.duelLosses,
+      hasCompletedWelcomeSetup:
+          hasCompletedWelcomeSetup ?? this.hasCompletedWelcomeSetup,
       // Nullable: sentinel pattern — explicit null clears; absent preserves.
       displayName: identical(displayName, _absent)
           ? this.displayName
@@ -693,6 +718,15 @@ class UserEntity {
       lastDuelDate: identical(lastDuelDate, _absent)
           ? this.lastDuelDate
           : lastDuelDate as DateTime?,
+      appLocale: identical(appLocale, _absent)
+          ? this.appLocale
+          : appLocale as String?,
+      translationTargetLang: identical(translationTargetLang, _absent)
+          ? this.translationTargetLang
+          : translationTargetLang as String?,
+      ttsVoicePreset: identical(ttsVoicePreset, _absent)
+          ? this.ttsVoicePreset
+          : ttsVoicePreset as String?,
     );
   }
 
@@ -768,7 +802,11 @@ class UserEntity {
         other.dailyDuelsPlayedToday == dailyDuelsPlayedToday &&
         other.lastDuelDate == lastDuelDate &&
         other.duelWins == duelWins &&
-        other.duelLosses == duelLosses;
+        other.duelLosses == duelLosses &&
+        other.appLocale == appLocale &&
+        other.translationTargetLang == translationTargetLang &&
+        other.ttsVoicePreset == ttsVoicePreset &&
+        other.hasCompletedWelcomeSetup == hasCompletedWelcomeSetup;
   }
 
   @override
@@ -837,6 +875,10 @@ class UserEntity {
       lastDuelDate,
       duelWins,
       duelLosses,
+      appLocale,
+      translationTargetLang,
+      ttsVoicePreset,
+      hasCompletedWelcomeSetup,
     ]);
     return Object.hash(h1, h2, h3);
   }

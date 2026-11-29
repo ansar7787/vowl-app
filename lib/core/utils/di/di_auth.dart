@@ -259,6 +259,7 @@ void initAuthFeature(GetIt sl) {
       sendEmailVerification: sl<SendEmailVerification>(),
       networkInfo: sl<NetworkInfo>(),
       localDataSource: sl<AuthLocalDataSource>(),
+      updateUser: sl<UpdateUser>(),
     ),
     dispose: (bloc) => bloc.close(),
   );
