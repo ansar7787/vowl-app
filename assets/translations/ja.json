@@ -2583,7 +2583,31 @@
     "have_account": "すでにアカウントをお持ちですか?",
     "log_in": "ログイン",
     "skip": "スキップ",
-    "step_indicator": "ステップ {0} / {1}"
+    "step_indicator": "ステップ {0} / {1}",
+    "step_counter": "{0} / {1}",
+    "go_to_slide": "スライド {0} へ移動",
+    "feature_selected": "{0}、選択中",
+    "feature_unselected": "{0}、未選択",
+    "slide1_headline": "自信を持って英語を話そう",
+    "slide1_subtitle": "発音とリアルタイム会話を鍛えるインタラクティブなゲームで楽しく学べます。",
+    "slide1_f1": "音声練習",
+    "slide1_f2": "単語パズル",
+    "slide1_f3": "米英ボイス",
+    "slide2_headline": "50以上の言語をオフライン翻訳",
+    "slide2_subtitle": "どこでも使える高速オフライン翻訳と毎日の単語ブーストで語彙力を伸ばせます。",
+    "slide2_f1": "オフライン翻訳",
+    "slide2_f2": "毎日10単語",
+    "slide2_f3": "オフライン対応",
+    "slide3_headline": "途切れない学習習慣を作ろう",
+    "slide3_subtitle": "毎日の連続記録を伸ばし、相棒の衣装を集めて成長を実感しよう。",
+    "slide3_f1": "連続保護シールド",
+    "slide3_f2": "衣装＆バッジ",
+    "slide3_f3": "分散記憶法",
+    "slide4_headline": "リアルタイム 1v1 対戦",
+    "slide4_subtitle": "世界中のプレイヤーやスマートAIとスピーディな単語バトルに挑戦しよう。",
+    "slide4_f1": "対戦アリーナ",
+    "slide4_f2": "高速ラウンド",
+    "slide4_f3": "トロフィー＆コイン"
   },
   "practice": {
     "go_premium": "無制限の習熟を解き放つ",
@@ -2622,10 +2646,10 @@
     "feature_unlimited_practice": "無制限のマスタリートレーニング",
     "feature_vip_badges": "VIPバッジ",
     "feature_vip_loot": "毎日100枚の無料ボーナスコイン",
-    "feature_world_accents": "世界の声のアクセント（イギリス、アメリカ、オーストラリア、インド）",
+    "feature_world_accents": "プロ音声スタジオ (0.5x–1.5x 速度・スロー練習)",
     "feature_zero_ads": "広告なし",
     "free_trial": "無料体験を始める",
-    "hero_subtitle": "プレミアム機能で英語を習得する",
+    "hero_subtitle": "プロ音声スタジオ搭載の広告なし20,000レベル\n自信を持って話すためのすべてがここに",
     "hero_title": "無限の成長。",
     "need_help": "助けが必要ですか？",
     "no_network": "インターネットに接続されていません。ネットワークを確認して、もう一度お試しください。",
@@ -2669,7 +2693,9 @@
     "feature_arena_refuel": "1v1アリーナの即時補給（広告なし）",
     "hero_badge": "100% 広告なし • 20,000以上のレベル",
     "pillar_levels": "20,000 レベル",
-    "pillar_levels_sub": "100のゲームをアンロック"
+    "pillar_levels_sub": "100のゲームをアンロック",
+    "pillar_accents": "音声スタジオ",
+    "pillar_accents_sub": "速度調整・スロー"
   },
   "profile": {
     "picture_updated": "プロフィール写真が正常に更新されました。",
@@ -2927,7 +2953,10 @@
     "title": "設定",
     "translation_language": "翻訳言語",
     "translation_language_subtitle": "ゲームでのヒントや説明に使用されます",
-    "language_selection_subtitle": "アプリのインターフェース言語"
+    "language_selection_subtitle": "アプリのインターフェース言語",
+    "badge_new": "新着",
+    "voice_test": "試聴",
+    "voice_playing": "再生中"
   },
   "settings_dialogs": {
     "account_deleted_success": "あなたのアカウントは正常に削除されました。",
@@ -4221,5 +4250,39 @@
     "play_duel_cta": "アリーナデュエルをプレイ",
     "join_short": "参加",
     "invite_short": "招待"
+  },
+  "welcome_setup": {
+    "title": "Vowl を設定しよう",
+    "subtitle": "言語と学習用の音声を選びましょう。",
+    "app_language_label": "アプリの言語",
+    "translation_label": "テキスト・音声翻訳",
+    "translation_default": "タップして選択",
+    "start_learning": "学習を始める！",
+    "settings_note": "設定からいつでも変更できます",
+    "voice_label": "発音ボイス",
+    "voice_free_tag": "すべて無料",
+    "voice_test": "試聴",
+    "voice_playing": "再生中",
+    "translation_count_tag": "58言語",
+    "translation_prompt": "タップして選択"
+  },
+  "voice_discovery": {
+    "title": "ご存知ですか？",
+    "tag": "無料アクセント変更",
+    "subtitle": "学習音声をカスタマイズできます！アメリカ・イギリス・オーストラリア・インド英語をすべて無料で試せます。",
+    "explore_cta": "音声を見る",
+    "later": "あとで"
+  },
+  "voice_studio": {
+    "title": "プロ音声スタジオ",
+    "pro_pill": "PRO",
+    "unlocked_pill": "解放済み",
+    "slow_mode_title": "スロー練習モード",
+    "slow_mode_subtitle": "音節が聞き取りやすい 0.65x スロー再生",
+    "slow_badge": "スロー 0.65x",
+    "speed_title": "再生スピード",
+    "slow_active_hint": "スロー練習モード有効中 — スライダーで速度をいつでも変更できます",
+    "pro_info_title": "プロ音声スタジオ",
+    "pro_info_body": "6つのアクセント音声はすべて無料！Vowl Premium でスロー練習モード (0.65x) と速度調整 (0.5x–1.5x) が使えます。"
   }
 }

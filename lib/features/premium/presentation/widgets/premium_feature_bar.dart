@@ -15,7 +15,7 @@ class _LocalPalette {
 }
 
 /// Feature strip presenting the core VIP value pillars
-/// (Zero Ads, 20,000 Levels, Real Accents, and Offline Mode)
+/// (Zero Ads, 20,000 Levels, Pro Voice Studio, and Offline Mode)
 /// alongside an expandable detailed perks manifest.
 class ModernFeatureBar extends StatefulWidget {
   const ModernFeatureBar({super.key});
@@ -166,15 +166,15 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                 child: _buildPillarItem(
                   context,
                   isDark: isDark,
-                  icon: LucideIcons.volume2,
+                  icon: LucideIcons.sliders,
                   iconColor: AppColors.violet500,
                   title: context.tr(
                     'premium.pillar_accents',
-                    fallback: 'Real Accents',
+                    fallback: 'Pro Voice Studio',
                   ),
                   subtitle: context.tr(
                     'premium.pillar_accents_sub',
-                    fallback: 'US & UK voices',
+                    fallback: 'Speed & Slow Mode',
                   ),
                 ),
               ),
@@ -249,10 +249,10 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                 ),
                 _buildListFeature(
                   context,
-                  icon: LucideIcons.volume2,
+                  icon: LucideIcons.sliders,
                   title: context.tr(
                     'premium.feature_world_accents',
-                    fallback: 'World Voice Accents (British, US, AU & IN)',
+                    fallback: 'Pro Voice Studio (0.5x–1.5x Speed & Slow Mode)',
                   ),
                   color: AppColors.violet500,
                 ),

@@ -52,6 +52,8 @@ void main() {
         });
 
     SharedPreferences.setMockInitialValues({});
+    TtsVoiceHelper.invalidatePresetCache();
+    TtsVoiceHelper.invalidateVoiceStudioCache();
     if (!di.sl.isRegistered<AppLogger>()) {
       di.sl.registerLazySingleton<AppLogger>(() => const DebugAppLogger());
     }
@@ -97,7 +99,8 @@ void main() {
       expect(find.text('Australian Accent'), findsOneWidget);
       expect(find.text('Indian English'), findsOneWidget);
       expect(find.text('Device Default'), findsOneWidget);
-      expect(find.text('UNLOCKED'), findsWidgets);
+      expect(find.byIcon(LucideIcons.lock), findsNothing);
+      expect(find.text('PRO'), findsNothing);
       expect(find.text('Done'), findsOneWidget);
 
       // Verify no RenderFlex overflow error was triggered
@@ -223,8 +226,9 @@ void main() {
   );
 
   testWidgets(
-    'free user opening sheet with initial preset set to locked voice sanitizes safely to Clear Guide',
+    'free user can select all 6 accents freely while Pro Voice Studio shows PRO gate',
     (tester) async {
+      TtsVoiceHelper.invalidateVoiceStudioCache();
       await tester.pumpWidget(
         buildTestableWidget(
           initialPreset: TtsVoicePreset.britishAccent,
@@ -233,13 +237,132 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Check lock icons and PRO badges are rendered for locked presets
-      expect(find.byIcon(LucideIcons.lock), findsWidgets);
-      expect(find.text('PRO'), findsWidgets);
+      // Accents remain free; Pro Voice Studio carries the PRO badge & locks
+      expect(find.text('Pro Voice Studio'), findsOneWidget);
+      expect(find.text('Slow Practice Mode'), findsOneWidget);
+      expect(find.text('PRO'), findsOneWidget);
+      expect(find.byIcon(LucideIcons.lock), findsNWidgets(2));
 
-      // Verify that the sheet opens without error and clear guide is rendered
+      // Select Indian English as a free user without paywall interruption
+      await tester.ensureVisible(find.text('Indian English'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Indian English'));
+      await tester.pumpAndSettle();
+
+      final saved = await TtsVoiceHelper.getSavedPreset();
+      expect(saved, TtsVoicePreset.indianEnglish);
+
+      // Verify sheet renders cleanly with zero overflow or errors
       expect(find.text('Pronunciation Voice'), findsOneWidget);
       expect(find.text('Clear Guide'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'premium user can toggle Slow Practice Mode and pick custom speech speed chips',
+    (tester) async {
+      TtsVoiceHelper.invalidateVoiceStudioCache();
+      await tester.pumpWidget(
+        buildTestableWidget(
+          initialPreset: TtsVoicePreset.clearGuide,
+          isPremium: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('UNLOCKED'), findsOneWidget);
+      expect(find.byTooltip('Test studio voice speed'), findsOneWidget);
+      expect(find.byIcon(LucideIcons.lock), findsNothing);
+
+      // Enable Slow Practice Mode
+      await tester.ensureVisible(find.text('Slow Practice Mode'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Slow Practice Mode'));
+      await tester.pumpAndSettle();
+
+      expect(await TtsVoiceHelper.isSlowPracticeMode(isPremium: true), isTrue);
+      expect(find.text('0.65x'), findsOneWidget);
+
+      // Tap 1.25x preset speed chip -> turns off slow mode and saves 1.25x
+      await tester.ensureVisible(find.text('1.25x'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('1.25x'));
+      await tester.pumpAndSettle();
+
+      expect(await TtsVoiceHelper.isSlowPracticeMode(isPremium: true), isFalse);
+      expect(
+        await TtsVoiceHelper.getSavedSpeedMultiplier(isPremium: true),
+        equals(1.25),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Pro Voice Studio renders cleanly on narrow 320px device in both free and Pro modes',
+    (tester) async {
+      TtsVoiceHelper.invalidateVoiceStudioCache();
+      await tester.pumpWidget(
+        buildTestableWidget(
+          screenSize: const Size(320, 640),
+          initialPreset: TtsVoicePreset.clearGuide,
+          isPremium: false,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pro Voice Studio'), findsOneWidget);
+      expect(find.text('PRO'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(
+        buildTestableWidget(
+          screenSize: const Size(320, 640),
+          initialPreset: TtsVoicePreset.clearGuide,
+          isPremium: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pro Voice Studio'), findsOneWidget);
+      expect(find.text('UNLOCKED'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'free user in discovery mode tapping locked Slow Practice Mode sees gentle Pro info dialog',
+    (tester) async {
+      TtsVoiceHelper.invalidateVoiceStudioCache();
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(360, 690),
+          builder: (context, child) => const MaterialApp(
+            home: Scaffold(
+              body: TtsVoiceSelectionBottomSheet(
+                initialPreset: TtsVoicePreset.clearGuide,
+                isPremium: false,
+                showUpgradePaywall: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Slow Practice Mode'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Slow Practice Mode'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Got it'), findsOneWidget);
+      expect(
+        await TtsVoiceHelper.isSlowPracticeMode(isPremium: false),
+        isFalse,
+      );
+      await tester.tap(find.text('Got it'));
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     },
   );

@@ -34,6 +34,7 @@ import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/translation_service.dart';
+import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/features/settings/presentation/widgets/tts_voice_selection_bottom_sheet.dart';
 
@@ -161,6 +162,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } catch (_) {}
   }
 
+  String _buildPronunciationSubtitle(BuildContext context) {
+    bool isPrem = false;
+    try {
+      isPrem = context.select<AuthBloc, bool>(
+        (bloc) => bloc.state.user?.isPremium ?? false,
+      );
+    } catch (_) {}
+    if (!isPrem) return _voicePresetVal.title;
+    if (TtsVoiceHelper.slowPracticeModeCached) {
+      return '${_voicePresetVal.title} · ${context.tr('voice_studio.slow_badge', fallback: 'Slow 0.65x')}';
+    }
+    final speed = TtsVoiceHelper.speedMultiplierCached;
+    if ((speed - TtsVoiceHelper.defaultSpeedMultiplier).abs() >= 0.025) {
+      final label = speed
+          .toStringAsFixed(2)
+          .replaceFirst(RegExp(r'\.?0+$'), '');
+      return '${_voicePresetVal.title} · ${label}x';
+    }
+    return _voicePresetVal.title;
+  }
+
   Future<void> _loadPackageInfo() async {
     final info = await PackageInfo.fromPlatform();
     final prefs = await SharedPreferences.getInstance();
@@ -173,6 +195,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final lowAnimationPref = prefs.getBool('low_animation_mode') ?? false;
     final analyticsPref = prefs.getBool('analytics_enabled') ?? true;
     final voicePreset = await TtsVoiceHelper.getSavedPreset();
+    await TtsVoiceHelper.loadVoiceStudioSettings();
 
     if (!mounted) return;
     _appVersionVal = info.version;
@@ -604,118 +627,158 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                               isLoading: _isLoadingVal,
                                               onChanged: _toggleGameSounds,
                                             ),
-                                            SettingsTile(
-                                              title: context.tr(
-                                                'settings.pronunciation_voice',
-                                                fallback: 'Pronunciation Voice',
-                                              ),
-                                              subtitle: _voicePresetVal.title,
-                                              icon: Icons
-                                                  .record_voice_over_rounded,
-                                              color: AppColors.indigo500,
-                                              onTap: () async {
-                                                final newPreset =
-                                                    await TtsVoiceSelectionBottomSheet.show(
-                                                      context,
-                                                      currentPreset:
-                                                          _voicePresetVal,
-                                                    );
-                                                if (newPreset != null &&
-                                                    mounted) {
-                                                  _voicePresetVal = newPreset;
-                                                  _updateState();
-                                                }
-                                              },
-                                              trailing: Row(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  ScaleButton(
-                                                    onTap: _testVoicePreset,
-                                                    child: Container(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                            horizontal: 10.w,
-                                                            vertical: 5.h,
-                                                          ),
-                                                      decoration: BoxDecoration(
-                                                        color: _isPlayingVoice
-                                                            ? AppColors
-                                                                  .indigo500
-                                                            : AppColors
-                                                                  .indigo500
-                                                                  .withValues(
-                                                                    alpha: 0.12,
-                                                                  ),
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              12.r,
-                                                            ),
-                                                        border: Border.all(
-                                                          color: AppColors
-                                                              .indigo500
-                                                              .withValues(
-                                                                alpha: 0.3,
-                                                              ),
+                                            ValueListenableBuilder<int>(
+                                              valueListenable:
+                                                  FeatureBadgeService.version,
+                                              builder: (context, _, _) =>
+                                                  SettingsTile(
+                                                    title: context.tr(
+                                                      'settings.pronunciation_voice',
+                                                      fallback:
+                                                          'Pronunciation Voice',
+                                                    ),
+                                                    subtitle:
+                                                        _buildPronunciationSubtitle(
+                                                          context,
                                                         ),
-                                                      ),
-                                                      child: Row(
-                                                        mainAxisSize:
-                                                            MainAxisSize.min,
-                                                        children: [
-                                                          Icon(
-                                                            _isPlayingVoice
-                                                                ? Icons
-                                                                      .stop_rounded
-                                                                : Icons
-                                                                      .play_arrow_rounded,
-                                                            color:
-                                                                _isPlayingVoice
-                                                                ? Colors.white
-                                                                : AppColors
-                                                                      .indigo500,
-                                                            size: 16.r,
-                                                          ),
-                                                          SizedBox(width: 4.w),
-                                                          Text(
-                                                            _isPlayingVoice
-                                                                ? context.tr(
-                                                                    'settings.voice_playing',
-                                                                    fallback:
-                                                                        'Playing',
-                                                                  )
-                                                                : context.tr(
-                                                                    'settings.voice_test',
-                                                                    fallback:
-                                                                        'Test',
-                                                                  ),
-                                                            style: TextStyle(
-                                                              fontFamily:
-                                                                  'Outfit',
-                                                              fontSize: 12.sp,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700,
+                                                    icon: Icons
+                                                        .record_voice_over_rounded,
+                                                    color: AppColors.indigo500,
+                                                    showNewBadge:
+                                                        FeatureBadgeService
+                                                            .isNewCached(
+                                                              FeatureBadgeService
+                                                                  .voicePreset,
+                                                            ),
+                                                    onTap: () async {
+                                                      await FeatureBadgeService
+                                                          .markSeen(
+                                                            FeatureBadgeService
+                                                                .voicePreset,
+                                                          );
+                                                      if (!context.mounted) {
+                                                        return;
+                                                      }
+                                                      final newPreset =
+                                                          await TtsVoiceSelectionBottomSheet.show(
+                                                            context,
+                                                            currentPreset:
+                                                                _voicePresetVal,
+                                                          );
+                                                      await TtsVoiceHelper.loadVoiceStudioSettings();
+                                                      if (mounted) {
+                                                        if (newPreset != null) {
+                                                          _voicePresetVal =
+                                                              newPreset;
+                                                        }
+                                                        _updateState();
+                                                      }
+                                                    },
+                                                    trailing: Row(
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: [
+                                                        ScaleButton(
+                                                          onTap:
+                                                              _testVoicePreset,
+                                                          child: Container(
+                                                            padding:
+                                                                EdgeInsets.symmetric(
+                                                                  horizontal:
+                                                                      10.w,
+                                                                  vertical: 5.h,
+                                                                ),
+                                                            decoration: BoxDecoration(
                                                               color:
                                                                   _isPlayingVoice
-                                                                  ? Colors.white
+                                                                  ? AppColors
+                                                                        .indigo500
                                                                   : AppColors
-                                                                        .indigo500,
+                                                                        .indigo500
+                                                                        .withValues(
+                                                                          alpha:
+                                                                              0.12,
+                                                                        ),
+                                                              borderRadius:
+                                                                  BorderRadius.circular(
+                                                                    12.r,
+                                                                  ),
+                                                              border: Border.all(
+                                                                color: AppColors
+                                                                    .indigo500
+                                                                    .withValues(
+                                                                      alpha:
+                                                                          0.3,
+                                                                    ),
+                                                              ),
+                                                            ),
+                                                            child: Row(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .min,
+                                                              children: [
+                                                                Icon(
+                                                                  _isPlayingVoice
+                                                                      ? Icons
+                                                                            .stop_rounded
+                                                                      : Icons
+                                                                            .play_arrow_rounded,
+                                                                  color:
+                                                                      _isPlayingVoice
+                                                                      ? Colors
+                                                                            .white
+                                                                      : AppColors
+                                                                            .indigo500,
+                                                                  size: 16.r,
+                                                                ),
+                                                                SizedBox(
+                                                                  width: 4.w,
+                                                                ),
+                                                                Text(
+                                                                  _isPlayingVoice
+                                                                      ? context.tr(
+                                                                          'settings.voice_playing',
+                                                                          fallback:
+                                                                              'Playing',
+                                                                        )
+                                                                      : context.tr(
+                                                                          'settings.voice_test',
+                                                                          fallback:
+                                                                              'Test',
+                                                                        ),
+                                                                  style: TextStyle(
+                                                                    fontFamily:
+                                                                        'Outfit',
+                                                                    fontSize:
+                                                                        12.sp,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w700,
+                                                                    color:
+                                                                        _isPlayingVoice
+                                                                        ? Colors
+                                                                              .white
+                                                                        : AppColors
+                                                                              .indigo500,
+                                                                  ),
+                                                                ),
+                                                              ],
                                                             ),
                                                           ),
-                                                        ],
-                                                      ),
+                                                        ),
+                                                        SizedBox(width: 6.w),
+                                                        Icon(
+                                                          Icons
+                                                              .chevron_right_rounded,
+                                                          color: isDark
+                                                              ? Colors.white38
+                                                              : Colors
+                                                                    .grey[400],
+                                                          size: 18.r,
+                                                        ),
+                                                      ],
                                                     ),
                                                   ),
-                                                  SizedBox(width: 6.w),
-                                                  Icon(
-                                                    Icons.chevron_right_rounded,
-                                                    color: isDark
-                                                        ? Colors.white38
-                                                        : Colors.grey[400],
-                                                    size: 18.r,
-                                                  ),
-                                                ],
-                                              ),
                                             ),
                                             SettingsSwitchTile(
                                               title: context.tr(
@@ -817,84 +880,110 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                                 ),
                                               ),
                                             ),
-                                            SettingsTile(
-                                              title: context.tr(
-                                                'settings.translation_language',
-                                                fallback:
-                                                    'Game Hint Translation',
-                                              ),
-                                              subtitle: context.tr(
-                                                'settings.translation_language_subtitle',
-                                                fallback:
-                                                    'Word definitions and explanations',
-                                              ),
-                                              icon: Icons.g_translate_rounded,
-                                              color: AppColors.amber500,
-                                              onTap: () async {
-                                                await LanguageSelectionBottomSheet.show(
-                                                  context,
-                                                  currentLanguage:
-                                                      _translationLanguageNameVal,
-                                                );
-                                                if (!mounted) return;
-                                                _loadTranslationLanguageName();
-                                              },
-                                              trailing:
-                                                  _translationLanguageNameVal !=
-                                                      null
-                                                  ? Container(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                            horizontal: 10.w,
-                                                            vertical: 5.h,
-                                                          ),
-                                                      decoration: BoxDecoration(
-                                                        color: AppColors
-                                                            .amber500
-                                                            .withValues(
-                                                              alpha: 0.1,
+                                            ValueListenableBuilder<int>(
+                                              valueListenable:
+                                                  FeatureBadgeService.version,
+                                              builder: (context, _, _) =>
+                                                  SettingsTile(
+                                                    title: context.tr(
+                                                      'settings.translation_language',
+                                                      fallback:
+                                                          'Game Hint Translation',
+                                                    ),
+                                                    subtitle: context.tr(
+                                                      'settings.translation_language_subtitle',
+                                                      fallback:
+                                                          'Word definitions and explanations',
+                                                    ),
+                                                    icon: Icons
+                                                        .g_translate_rounded,
+                                                    color: AppColors.amber500,
+                                                    showNewBadge:
+                                                        FeatureBadgeService
+                                                            .isNewCached(
+                                                              FeatureBadgeService
+                                                                  .translationLanguage,
                                                             ),
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              10.r,
-                                                            ),
-                                                        border: Border.all(
-                                                          color: AppColors
-                                                              .amber500
-                                                              .withValues(
-                                                                alpha: 0.25,
-                                                              ),
-                                                        ),
-                                                      ),
-                                                      child: Row(
-                                                        mainAxisSize:
-                                                            MainAxisSize.min,
-                                                        children: [
-                                                          Text(
-                                                            '${TranslationService.getFlag(_translationLanguageNameVal!)} $_translationLanguageNameVal',
-                                                            style: TextStyle(
-                                                              fontFamily:
-                                                                  'Outfit',
-                                                              fontSize: 12.sp,
+                                                    onTap: () async {
+                                                      await FeatureBadgeService
+                                                          .markSeen(
+                                                            FeatureBadgeService
+                                                                .translationLanguage,
+                                                          );
+                                                      if (!context.mounted) {
+                                                        return;
+                                                      }
+                                                      await LanguageSelectionBottomSheet.show(
+                                                        context,
+                                                        currentLanguage:
+                                                            _translationLanguageNameVal,
+                                                      );
+                                                      if (!mounted) return;
+                                                      _loadTranslationLanguageName();
+                                                    },
+                                                    trailing:
+                                                        _translationLanguageNameVal !=
+                                                            null
+                                                        ? Container(
+                                                            padding:
+                                                                EdgeInsets.symmetric(
+                                                                  horizontal:
+                                                                      10.w,
+                                                                  vertical: 5.h,
+                                                                ),
+                                                            decoration: BoxDecoration(
                                                               color: AppColors
-                                                                  .amber500,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700,
+                                                                  .amber500
+                                                                  .withValues(
+                                                                    alpha: 0.1,
+                                                                  ),
+                                                              borderRadius:
+                                                                  BorderRadius.circular(
+                                                                    10.r,
+                                                                  ),
+                                                              border: Border.all(
+                                                                color: AppColors
+                                                                    .amber500
+                                                                    .withValues(
+                                                                      alpha:
+                                                                          0.25,
+                                                                    ),
+                                                              ),
                                                             ),
-                                                          ),
-                                                          SizedBox(width: 4.w),
-                                                          Icon(
-                                                            Icons
-                                                                .chevron_right_rounded,
-                                                            size: 14.r,
-                                                            color: AppColors
-                                                                .amber500,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    )
-                                                  : null,
+                                                            child: Row(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .min,
+                                                              children: [
+                                                                Text(
+                                                                  '${TranslationService.getFlag(_translationLanguageNameVal!)} $_translationLanguageNameVal',
+                                                                  style: TextStyle(
+                                                                    fontFamily:
+                                                                        'Outfit',
+                                                                    fontSize:
+                                                                        12.sp,
+                                                                    color: AppColors
+                                                                        .amber500,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w700,
+                                                                  ),
+                                                                ),
+                                                                SizedBox(
+                                                                  width: 4.w,
+                                                                ),
+                                                                Icon(
+                                                                  Icons
+                                                                      .chevron_right_rounded,
+                                                                  size: 14.r,
+                                                                  color: AppColors
+                                                                      .amber500,
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          )
+                                                        : null,
+                                                  ),
                                             ),
                                           ],
                                         ),

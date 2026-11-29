@@ -2583,7 +2583,31 @@
     "have_account": "هل لديك حساب بالفعل؟",
     "log_in": "تسجيل الدخول",
     "skip": "تخطى",
-    "step_indicator": "الخطوة {0}_ من {1}"
+    "step_indicator": "الخطوة {0}_ من {1}",
+    "step_counter": "{0} من {1}",
+    "go_to_slide": "انتقل إلى الشريحة {0}",
+    "feature_selected": "{0}، محدد",
+    "feature_unselected": "{0}، غير محدد",
+    "slide1_headline": "تحدّث الإنجليزية بثقة",
+    "slide1_subtitle": "العب ألعابًا تفاعلية تدرّب نطقك ومحادثتك الفورية.",
+    "slide1_f1": "تدريب صوتي",
+    "slide1_f2": "ألغاز الكلمات",
+    "slide1_f3": "أصوات US و UK",
+    "slide2_headline": "ترجم وتعلّم +50 لغة",
+    "slide2_subtitle": "ترجمات فورية بدون إنترنت وكلمات يومية لتوسيع مفرداتك في أي مكان.",
+    "slide2_f1": "مترجم بدون نت",
+    "slide2_f2": "10 كلمات يوميًا",
+    "slide2_f3": "وضع بدون نت",
+    "slide3_headline": "ابنِ عادة تعلّم لا تنقطع",
+    "slide3_subtitle": "احصل على سلاسل يومية، وافتح أزياءً لرفيقك، واحتفل بتقدّمك الحقيقي.",
+    "slide3_f1": "دروع السلسلة",
+    "slide3_f2": "أزياء وشارات",
+    "slide3_f3": "ذاكرة متباعدة",
+    "slide4_headline": "تنافس في مبارزات 1v1 مباشرة",
+    "slide4_subtitle": "تحدَّ لاعبين حول العالم أو اصقل مهاراتك ضد ذكاء اصطناعي سريع.",
+    "slide4_f1": "ساحة مباشرة",
+    "slide4_f2": "جولات خاطفة",
+    "slide4_f3": "كؤوس وعملات"
   },
   "practice": {
     "go_premium": "افتح السيطرة اللامحدودة",
@@ -2622,10 +2646,10 @@
     "feature_unlimited_practice": "تدريب الإتقان غير المحدود",
     "feature_vip_badges": "شارة الشخصيات المهمة",
     "feature_vip_loot": "100 عملة مكافأة مجانية يومياً",
-    "feature_world_accents": "لكنات الصوت العالمية (بريطانية، أمريكية، أسترالية، وهندية)",
+    "feature_world_accents": "استوديو الصوت (سرعة 0.5x–1.5x ووضع بطيء)",
     "feature_zero_ads": "بدون إعلانات",
     "free_trial": "ابدأ التجربة المجانية",
-    "hero_subtitle": "اتقن اللغة الإنجليزية مع الميزات المتميزة",
+    "hero_subtitle": "20,000 مستوى بدون إعلانات مع أدوات استوديو الصوت الاحترافي\nكل ما تحتاجه للتحدث بثقة",
     "hero_title": "النمو اللامحدود.",
     "need_help": "هل تحتاج إلى مساعدة؟",
     "no_network": "لا يوجد اتصال بالإنترنت. يرجى التحقق من الشبكة الخاصة بك والمحاولة مرة أخرى.",
@@ -2669,7 +2693,9 @@
     "feature_arena_refuel": "إعادة تعبئة فورية لساحة 1v1 (بدون إعلانات)",
     "hero_badge": "100% بدون إعلانات • أكثر من 20,000 مستوى",
     "pillar_levels": "20,000 مستوى",
-    "pillar_levels_sub": "100 لعبة مفتوحة"
+    "pillar_levels_sub": "100 لعبة مفتوحة",
+    "pillar_accents": "استوديو الصوت",
+    "pillar_accents_sub": "السرعة والبطيء"
   },
   "profile": {
     "picture_updated": "تم تحديث الصورة الشخصية بنجاح!",
@@ -2927,7 +2953,10 @@
     "title": "الإعدادات",
     "translation_language": "لغة الترجمة",
     "translation_language_subtitle": "يُستخدم للتلميحات والشروحات في الألعاب",
-    "language_selection_subtitle": "لغة واجهة التطبيق"
+    "language_selection_subtitle": "لغة واجهة التطبيق",
+    "badge_new": "جديد",
+    "voice_test": "تجربة",
+    "voice_playing": "يعمل الآن"
   },
   "settings_dialogs": {
     "account_deleted_success": "تم حذف حسابك بنجاح.",
@@ -4221,5 +4250,39 @@
     "play_duel_cta": "العب مبارزة الساحة",
     "join_short": "انضمام",
     "invite_short": "دعوة"
+  },
+  "welcome_setup": {
+    "title": "لنُعِدّ تطبيق Vowl لك",
+    "subtitle": "اختر لغاتك وصوت التعلّم.",
+    "app_language_label": "لغة التطبيق",
+    "translation_label": "ترجمة النص والصوت",
+    "translation_default": "اضغط للاختيار",
+    "start_learning": "ابدأ التعلّم!",
+    "settings_note": "يمكنك تغيير أي من هذه في الإعدادات بأي وقت",
+    "voice_label": "صوت النطق",
+    "voice_free_tag": "الكل مجاني",
+    "voice_test": "تجربة",
+    "voice_playing": "يعمل الآن",
+    "translation_count_tag": "58 لغة",
+    "translation_prompt": "اضغط للاختيار"
+  },
+  "voice_discovery": {
+    "title": "هل تعلم؟",
+    "tag": "لهجات مجانية",
+    "subtitle": "يمكنك تخصيص صوت التعلّم! جرّب الإنجليزية الأمريكية أو البريطانية أو الأسترالية أو الهندية — مجانًا بالكامل.",
+    "explore_cta": "استكشف الأصوات",
+    "later": "لاحقًا"
+  },
+  "voice_studio": {
+    "title": "استوديو الصوت الاحترافي",
+    "pro_pill": "PRO",
+    "unlocked_pill": "مفتوح",
+    "slow_mode_title": "وضع التدريب البطيء",
+    "slow_mode_subtitle": "سرعة هادئة 0.65x لوضوح النطق والمقاطع",
+    "slow_badge": "بطيء 0.65x",
+    "speed_title": "سرعة النطق",
+    "slow_active_hint": "الوضع البطيء مفعّل — حرّك شريط السرعة في أي وقت للضبط اليدوي",
+    "pro_info_title": "استوديو الصوت الاحترافي",
+    "pro_info_body": "جميع اللهجات الست مجانية! يمكنك الترقية إلى Vowl Premium لوضع التدريب البطيء (0.65x) والتحكم بالسرعة (0.5x–1.5x)."
   }
 }

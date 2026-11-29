@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show VoidCallback;
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:vowl/core/utils/app_logger.dart';
@@ -120,7 +121,11 @@ class SpeechServiceImpl implements SpeechService {
     String locale = "en-US",
   }) async {
     try {
-      await _ttsService.speak(text, rate: rate, locale: locale);
+      await _ttsService.speak(
+        text,
+        rate: TtsVoiceHelper.scaleExplicitRate(rate),
+        locale: locale,
+      );
     } catch (e) {
       sl<AppLogger>().error(
         'SpeechService: TTS speech execution error',

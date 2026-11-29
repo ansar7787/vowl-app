@@ -2583,7 +2583,31 @@
     "have_account": "¿Ya tienes una cuenta?",
     "log_in": "Iniciar sesión",
     "skip": "Saltar",
-    "step_indicator": "Paso {0} de {1}"
+    "step_indicator": "Paso {0} de {1}",
+    "step_counter": "{0} de {1}",
+    "go_to_slide": "Ir a la diapositiva {0}",
+    "feature_selected": "{0}, seleccionado",
+    "feature_unselected": "{0}, sin seleccionar",
+    "slide1_headline": "Habla inglés con confianza",
+    "slide1_subtitle": "Juega partidas interactivas que entrenan tu pronunciación y conversación en tiempo real.",
+    "slide1_f1": "Práctica de voz",
+    "slide1_f2": "Puzles verbales",
+    "slide1_f3": "Voces US y UK",
+    "slide2_headline": "Traduce y aprende 50+ idiomas",
+    "slide2_subtitle": "Traducciones instantáneas sin conexión y retos diarios para ampliar tu vocabulario.",
+    "slide2_f1": "Traductor offline",
+    "slide2_f2": "10 palabras/día",
+    "slide2_f3": "Modo sin red",
+    "slide3_headline": "Crea un hábito inquebrantable",
+    "slide3_subtitle": "Gana rachas diarias, desbloquea atuendos para tu compañero y celebra tu progreso.",
+    "slide3_f1": "Escudos de racha",
+    "slide3_f2": "Atuendos y logros",
+    "slide3_f3": "Memoria espaciada",
+    "slide4_headline": "Duelos 1v1 en tiempo real",
+    "slide4_subtitle": "Desafía a jugadores de todo el mundo o entrena contra la IA en batallas relámpago.",
+    "slide4_f1": "Arena en vivo",
+    "slide4_f2": "Rondas rápidas",
+    "slide4_f3": "Trofeos y monedas"
   },
   "practice": {
     "go_premium": "Desbloquea Maestría Ilimitada",
@@ -2622,10 +2646,10 @@
     "feature_unlimited_practice": "Entrenamiento de Maestría Ilimitada",
     "feature_vip_badges": "INSIGNIAS VIP",
     "feature_vip_loot": "100 Monedas de Bonificación Gratis Diarias",
-    "feature_world_accents": "Acentos de voz del mundo (británico, estadounidense, australiano e indio)",
+    "feature_world_accents": "Estudio de Voz Pro (Velocidad 0.5x–1.5x y Modo Lento)",
     "feature_zero_ads": "CERO ANUNCIOS",
     "free_trial": "Comenzar prueba gratis",
-    "hero_subtitle": "Domina el inglés con funciones premium",
+    "hero_subtitle": "20,000 niveles sin anuncios con Estudio de Voz Pro\nTodo lo que necesitas para hablar con confianza",
     "hero_title": "Crecimiento ilimitado.",
     "need_help": "¿Necesitas ayuda?",
     "no_network": "Sin conexión a internet. Por favor, verifica tu red e inténtalo de nuevo.",
@@ -2669,7 +2693,9 @@
     "feature_arena_refuel": "Recarga instantánea de Arena 1v1 (sin anuncios)",
     "hero_badge": "100% SIN PUBLICIDAD • MÁS DE 20,000 NIVELES",
     "pillar_levels": "20,000 Niveles",
-    "pillar_levels_sub": "100 juegos desbloqueados"
+    "pillar_levels_sub": "100 juegos desbloqueados",
+    "pillar_accents": "Estudio de Voz",
+    "pillar_accents_sub": "Velocidad y Lento"
   },
   "profile": {
     "picture_updated": "¡Foto de perfil actualizada exitosamente!",
@@ -2927,7 +2953,10 @@
     "title": "Configuración",
     "translation_language": "Idioma de traducción",
     "translation_language_subtitle": "Usado para pistas y explicaciones en juegos",
-    "language_selection_subtitle": "Idioma de la interfaz de la aplicación"
+    "language_selection_subtitle": "Idioma de la interfaz de la aplicación",
+    "badge_new": "Nuevo",
+    "voice_test": "Probar",
+    "voice_playing": "Sonando"
   },
   "settings_dialogs": {
     "account_deleted_success": "Tu cuenta ha sido eliminada con éxito.",
@@ -4221,5 +4250,39 @@
     "play_duel_cta": "Jugar duelo Arena",
     "join_short": "Unirse",
     "invite_short": "Invitar"
+  },
+  "welcome_setup": {
+    "title": "Configuremos tu Vowl",
+    "subtitle": "Elige tus idiomas y tu voz de práctica.",
+    "app_language_label": "Idioma de la app",
+    "translation_label": "Traducción de texto y voz",
+    "translation_default": "Toca para elegir",
+    "start_learning": "¡Empezar a aprender!",
+    "settings_note": "Puedes cambiarlo en Ajustes cuando quieras",
+    "voice_label": "Voz de pronunciación",
+    "voice_free_tag": "Todas gratis",
+    "voice_test": "Probar",
+    "voice_playing": "Sonando",
+    "translation_count_tag": "58 idiomas",
+    "translation_prompt": "Toca para elegir"
+  },
+  "voice_discovery": {
+    "title": "¿Sabías que...?",
+    "tag": "Acentos gratis",
+    "subtitle": "¡Puedes personalizar tu voz de estudio! Prueba acento estadounidense, británico, australiano o indio — todo gratis.",
+    "explore_cta": "Explorar voces",
+    "later": "Luego"
+  },
+  "voice_studio": {
+    "title": "Estudio de Voz Pro",
+    "pro_pill": "PRO",
+    "unlocked_pill": "ACTIVO",
+    "slow_mode_title": "Modo Práctica Lenta",
+    "slow_mode_subtitle": "Ritmo suave 0.65x para pronunciar cada sílaba",
+    "slow_badge": "Lento 0.65x",
+    "speed_title": "Velocidad de voz",
+    "slow_active_hint": "Modo Lento activo — ajusta el control cuando quieras velocidad personalizada",
+    "pro_info_title": "Estudio de Voz Pro",
+    "pro_info_body": "¡Los 6 acentos son gratis! Pásate a Vowl Premium cuando quieras para Modo Lento (0.65x) y velocidad personalizada (0.5x–1.5x)."
   }
 }

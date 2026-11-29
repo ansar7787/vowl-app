@@ -3,14 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 import 'onboarding_illustrations.dart';
 
-/// Five-slide onboarding.
+/// Four-slide onboarding.
 ///
 /// Designed to fit 100% of the screen height on standard viewports, with a
 /// sliver/scrollable fallback for smaller screens or larger accessibility text.
@@ -26,7 +28,7 @@ class OnboardingScreen extends StatefulWidget {
   /// "Skip" – go to wherever your current onboarding Skip goes.
   final VoidCallback onSkip;
 
-  /// "Get Started" on slide 5.
+  /// "Get Started" on the final slide.
   final VoidCallback onGetStarted;
 
   /// Optional callback for login route (kept for API compatibility).
@@ -39,18 +41,21 @@ class OnboardingScreen extends StatefulWidget {
 // ── content ────────────────────────────────────────────────────────────────
 
 class _Feature {
-  const _Feature(this.icon, this.title);
+  const _Feature(this.icon, this.titleKey, this.title);
   final IconData icon;
+  final String titleKey;
   final String title;
 }
 
 class _Slide {
   const _Slide({
+    required this.headlineKey,
     required this.headline,
+    required this.subtitleKey,
     required this.subtitle,
     required this.features,
   });
-  final String headline, subtitle;
+  final String headlineKey, headline, subtitleKey, subtitle;
   final List<_Feature> features;
 
   /// Signature Vowl primary Indigo brand gradient for all slides.
@@ -65,53 +70,79 @@ class _Slide {
 
 const _slides = <_Slide>[
   _Slide(
+    headlineKey: 'onboarding.slide1_headline',
     headline: 'Speak English With Confidence',
+    subtitleKey: 'onboarding.slide1_subtitle',
     subtitle:
         'Play interactive games that train your pronunciation and real-time conversation.',
     features: [
-      _Feature(Icons.mic_rounded, 'Voice Practice'),
-      _Feature(Icons.extension_rounded, 'Word Puzzles'),
-      _Feature(Icons.forum_rounded, 'Daily Roleplay'),
+      _Feature(Icons.mic_rounded, 'onboarding.slide1_f1', 'Voice Practice'),
+      _Feature(Icons.extension_rounded, 'onboarding.slide1_f2', 'Word Puzzles'),
+      _Feature(Icons.public_rounded, 'onboarding.slide1_f3', 'US & UK Voices'),
     ],
   ),
   _Slide(
+    headlineKey: 'onboarding.slide2_headline',
     headline: 'Translate & Learn 50+ Languages',
+    subtitleKey: 'onboarding.slide2_subtitle',
     subtitle:
         'Instant offline translations and daily word accelerators to expand your vocabulary anywhere.',
     features: [
-      _Feature(Icons.translate_rounded, 'Offline Translator'),
-      _Feature(Icons.auto_stories_rounded, 'Daily 10 Words'),
-      _Feature(Icons.public_off_rounded, 'Offline Mode'),
+      _Feature(
+        Icons.translate_rounded,
+        'onboarding.slide2_f1',
+        'Offline Translator',
+      ),
+      _Feature(
+        Icons.auto_stories_rounded,
+        'onboarding.slide2_f2',
+        'Daily 10 Words',
+      ),
+      _Feature(Icons.public_off_rounded, 'onboarding.slide2_f3', 'Offline Mode'),
     ],
   ),
   _Slide(
+    headlineKey: 'onboarding.slide3_headline',
     headline: 'Build an Unbreakable Habit',
+    subtitleKey: 'onboarding.slide3_subtitle',
     subtitle:
         'Earn daily streaks, unlock outfits for your buddy, and celebrate real progress.',
     features: [
-      _Feature(Icons.shield_rounded, 'Streak Shields'),
-      _Feature(Icons.checkroom_rounded, 'Outfits & Badges'),
-      _Feature(Icons.auto_awesome_rounded, 'Ad-Free for Premium'),
+      _Feature(Icons.shield_rounded, 'onboarding.slide3_f1', 'Streak Shields'),
+      _Feature(
+        Icons.checkroom_rounded,
+        'onboarding.slide3_f2',
+        'Outfits & Badges',
+      ),
+      _Feature(
+        Icons.autorenew_rounded,
+        'onboarding.slide3_f3',
+        'Spaced Memory',
+      ),
     ],
   ),
   _Slide(
-    headline: 'Master Natural World Accents',
-    subtitle:
-        'Track your daily fluency growth and train your ear with authentic global voices.',
-    features: [
-      _Feature(Icons.bolt_rounded, 'Daily Streaks'),
-      _Feature(Icons.autorenew_rounded, 'Spaced Memory'),
-      _Feature(Icons.public_rounded, 'US & UK Voices'),
-    ],
-  ),
-  _Slide(
+    headlineKey: 'onboarding.slide4_headline',
     headline: 'Clash in Real-Time 1v1 Duels',
+    subtitleKey: 'onboarding.slide4_subtitle',
     subtitle:
         'Challenge live players worldwide or sharpen your skills against smart AI in lightning word battles.',
     features: [
-      _Feature(Icons.sports_esports_rounded, 'Real-Time Arena'),
-      _Feature(Icons.timer_rounded, 'Lightning Rounds'),
-      _Feature(Icons.emoji_events_rounded, 'Trophies & Coins'),
+      _Feature(
+        Icons.sports_esports_rounded,
+        'onboarding.slide4_f1',
+        'Real-Time Arena',
+      ),
+      _Feature(
+        Icons.timer_rounded,
+        'onboarding.slide4_f2',
+        'Lightning Rounds',
+      ),
+      _Feature(
+        Icons.emoji_events_rounded,
+        'onboarding.slide4_f3',
+        'Trophies & Coins',
+      ),
     ],
   ),
 ];
@@ -168,15 +199,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       'assets/illustrations/onb_rewards_gift.svg',
     ],
     [
-      'assets/illustrations/onb_progress_base.svg',
-      'assets/illustrations/onb_progress_card.svg',
-      'assets/illustrations/onb_progress_globe.svg',
-      'assets/illustrations/onb_progress_chip1.svg',
-      'assets/illustrations/onb_progress_chip2.svg',
-      'assets/illustrations/onb_progress_chip3.svg',
-      'assets/illustrations/onb_progress_waves.svg',
-    ],
-    [
       'assets/illustrations/duel_base.svg',
       'assets/illustrations/duel_cardA.svg',
       'assets/illustrations/duel_cardB.svg',
@@ -203,7 +225,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         vg.loadPicture(loader, null, onError: (e, stack) {});
       } catch (_) {}
     }
-    if ((index == 3 || index == 4) && mounted) {
+    if (index == 3 && mounted) {
       try {
         precacheImage(const AssetImage(kVowlyHead), context);
       } catch (_) {}
@@ -304,7 +326,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = isDark ? AppColors.slate900 : Colors.white;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final bg = isMidnight
+        ? Colors.black
+        : (isDark ? AppColors.slate900 : Colors.white);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
@@ -329,56 +355,64 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         },
         child: Scaffold(
           backgroundColor: bg,
-          body: SafeArea(
-            child: ValueListenableBuilder<int>(
-              valueListenable: _pageNotifier,
-              builder: (context, currentPage, _) {
-                final slide = _slides[currentPage];
-                final isLast = currentPage == _slides.length - 1;
+          body: Stack(
+            children: [
+              const Positioned.fill(child: MeshGradientBackground()),
+              SafeArea(
+                bottom: false,
+                child: ValueListenableBuilder<int>(
+                  valueListenable: _pageNotifier,
+                  builder: (context, currentPage, _) {
+                    final slide = _slides[currentPage];
+                    final isLast = currentPage == _slides.length - 1;
 
-                return Column(
-                  children: [
-                    _Header(
-                      page: currentPage,
-                      total: _slides.length,
-                      ink: slide.ink,
-                      onSkip: () => _leave(widget.onSkip),
-                    ),
-                    Expanded(
-                      child: PageView.builder(
-                        controller: _pages,
-                        itemCount: _slides.length,
-                        onPageChanged: _onPageChanged,
-                        itemBuilder: (context, i) {
-                          final active = i == currentPage;
-                          return _SlidePage(
-                            index: i,
-                            slide: _slides[i],
-                            entrance: _reduceMotion
-                                ? kAlwaysCompleteAnimation
-                                : (active
-                                      ? _entrance
-                                      : kAlwaysDismissedAnimation),
-                            // Inactive pages stay still → only one scene animates.
-                            ambient: active
-                                ? _ambient
-                                : kAlwaysDismissedAnimation,
-                          );
-                        },
-                      ),
-                    ),
-                    _BottomBar(
-                      page: currentPage,
-                      total: _slides.length,
-                      slide: slide,
-                      isLast: isLast,
-                      onPrimary: _next,
-                      onPageSelect: _goTo,
-                    ),
-                  ],
-                );
-              },
-            ),
+                    return Column(
+                      children: [
+                        _Header(
+                          page: currentPage,
+                          total: _slides.length,
+                          ink: slide.ink,
+                          onSkip: () => _leave(widget.onSkip),
+                        ),
+                        Expanded(
+                          child: PageView.builder(
+                            controller: _pages,
+                            itemCount: _slides.length,
+                            onPageChanged: _onPageChanged,
+                            itemBuilder: (context, i) {
+                              final active = i == currentPage;
+                              return _SlidePage(
+                                index: i,
+                                slide: _slides[i],
+                                pageController: _pages,
+                                reduceMotion: _reduceMotion,
+                                entrance: _reduceMotion
+                                    ? kAlwaysCompleteAnimation
+                                    : (active
+                                          ? _entrance
+                                          : kAlwaysDismissedAnimation),
+                                // Inactive pages stay still → only one scene animates.
+                                ambient: active
+                                    ? _ambient
+                                    : kAlwaysDismissedAnimation,
+                              );
+                            },
+                          ),
+                        ),
+                        _BottomBar(
+                          page: currentPage,
+                          total: _slides.length,
+                          slide: slide,
+                          isLast: isLast,
+                          onPrimary: _next,
+                          onPageSelect: _goTo,
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -405,12 +439,16 @@ class _Header extends StatelessWidget {
     final effectiveInk = isDark ? AppColors.indigo400 : ink;
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(AppSpacing.spacious, 6, 12, 0),
+      padding: EdgeInsetsDirectional.fromSTEB(AppSpacing.spacious, 6, 12, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Semantics(
-            label: 'Step ${page + 1} of $total',
+            label: context.tr(
+              'onboarding.step_indicator',
+              args: ['${page + 1}', '$total'],
+              fallback: 'Step ${page + 1} of $total',
+            ),
             excludeSemantics: true,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 350),
@@ -425,8 +463,13 @@ class _Header extends StatelessWidget {
                 ),
               ),
               child: Text(
-                '${page + 1} of $total',
+                context.tr(
+                  'onboarding.step_counter',
+                  args: ['${page + 1}', '$total'],
+                  fallback: '${page + 1} of $total',
+                ),
                 style: TextStyle(
+                  fontFamily: 'Outfit',
                   fontWeight: FontWeight.w700,
                   fontSize: 12.5,
                   color: effectiveInk,
@@ -434,18 +477,31 @@ class _Header extends StatelessWidget {
               ),
             ),
           ),
-          ScaleButton(
-            onTap: onSkip,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              alignment: Alignment.center,
-              child: Text(
-                'Skip',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 13.5,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+          Semantics(
+            button: true,
+            child: ScaleButton(
+              onTap: onSkip,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 7,
+                ),
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  context.tr('onboarding.skip', fallback: 'Skip'),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13.5,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ),
@@ -460,11 +516,15 @@ class _SlidePage extends StatefulWidget {
   const _SlidePage({
     required this.index,
     required this.slide,
+    required this.pageController,
+    required this.reduceMotion,
     required this.entrance,
     required this.ambient,
   });
   final int index;
   final _Slide slide;
+  final PageController pageController;
+  final bool reduceMotion;
   final Animation<double> entrance, ambient;
 
   @override
@@ -481,112 +541,163 @@ class _SlidePageState extends State<_SlidePage>
     super.build(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
 
     return LayoutBuilder(
       builder: (context, c) {
-        // Dynamic illustration height: scales with viewport height (healthy hero proportion)
-        final illH = (c.maxHeight * 0.40).clamp(150.0, 260.0);
+        // Dynamic illustration height: scales with viewport height (hero 52% proportion)
+        final illH = (c.maxHeight * 0.52).clamp(180.0, 340.0);
+        final headline = context.tr(
+          widget.slide.headlineKey,
+          fallback: widget.slide.headline,
+        );
+        final subtitle = context.tr(
+          widget.slide.subtitleKey,
+          fallback: widget.slide.subtitle,
+        );
 
-        return SingleChildScrollView(
-          physics: const ClampingScrollPhysics(),
-          padding: AppSpacing.spaciousPadding,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: c.maxHeight),
-            child: IntrinsicHeight(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Spacer(flex: 2),
-                  _TactileStage(
-                    height: illH,
-                    child: OnboardingIllustration(
-                      index: widget.index,
-                      entrance: widget.entrance,
-                      ambient: widget.ambient,
-                    ),
-                  ),
-                  const Spacer(flex: 3),
-                  // Heading (1 line) + Subtitle lockup with standard 8dp spacing
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            widget.slide.headline,
-                            textAlign: TextAlign.center,
-                            maxLines: 1,
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              fontSize: 21,
-                              fontWeight: FontWeight.w700,
-                              height: 1.2,
-                              letterSpacing: -0.3,
-                              color: scheme.onSurface,
-                            ),
+        return Stack(
+          children: [
+            // Soft gradient blob behind illustration
+            Positioned(
+              top: c.maxHeight * 0.05,
+              left: 0,
+              right: 0,
+              height: illH + 80,
+              child: IgnorePointer(
+                child: Center(
+                  child: Container(
+                    width: 300,
+                    height: 300,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          AppColors.indigo500.withValues(
+                            alpha: isDark ? 0.08 : 0.06,
                           ),
-                        ),
+                          Colors.transparent,
+                        ],
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        widget.slide.subtitle,
-                        textAlign: TextAlign.center,
-                        maxLines: 3,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w400,
-                          height: 1.35,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-                  // Gamified Tag Cloud: symmetrical 2-and-1 pyramid layout across ALL 5 slides
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Flexible(
-                              child: _FeaturePill(
-                                feature: widget.slide.features[0],
-                                ink: widget.slide.ink,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: _FeaturePill(
-                                feature: widget.slide.features[1],
-                                ink: widget.slide.ink,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Flexible(
-                              child: _FeaturePill(
-                                feature: widget.slide.features[2],
-                                ink: widget.slide.ink,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
                     ),
                   ),
-                  const Spacer(flex: 3),
-                ],
+                ),
               ),
             ),
-          ),
+            SingleChildScrollView(
+              physics: const ClampingScrollPhysics(),
+              padding: AppSpacing.spaciousPadding,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: c.maxHeight),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 8),
+                    AnimatedBuilder(
+                      animation: widget.pageController,
+                      builder: (context, child) {
+                        double parallax = 0;
+                        if (!widget.reduceMotion &&
+                            widget.pageController.hasClients &&
+                            widget.pageController.position.haveDimensions) {
+                          parallax =
+                              ((widget.pageController.page ??
+                                          widget.index.toDouble()) -
+                                      widget.index)
+                                  .clamp(-1.0, 1.0);
+                        }
+                        return Transform.translate(
+                          offset: Offset(parallax * -30, 0),
+                          child: child,
+                        );
+                      },
+                      child: _TactileStage(
+                        height: illH,
+                        child: OnboardingIllustration(
+                          index: widget.index,
+                          entrance: widget.entrance,
+                          ambient: widget.ambient,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: (c.maxHeight * 0.045).clamp(12.0, 28.0)),
+                    // Narrower funnel text lockup (maxWidth 320) for visual rhythm
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 320),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Semantics(
+                              header: true,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  headline,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 1,
+                                  style:
+                                      (theme.textTheme.headlineSmall ??
+                                              const TextStyle())
+                                          .copyWith(
+                                            fontFamily: 'Outfit',
+                                            fontSize: 28,
+                                            fontWeight: FontWeight.w800,
+                                            height: 1.15,
+                                            letterSpacing: -0.5,
+                                            color: scheme.onSurface,
+                                          ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              subtitle,
+                              textAlign: TextAlign.center,
+                              maxLines: 3,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontFamily: 'Outfit',
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w400,
+                                height: 1.45,
+                                color: scheme.onSurface.withValues(alpha: 0.65),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    // Single horizontal row of 3 scannable feature pills
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          for (
+                            int i = 0;
+                            i < widget.slide.features.length;
+                            i++
+                          ) ...[
+                            Flexible(
+                              child: _FeaturePill(
+                                feature: widget.slide.features[i],
+                                ink: widget.slide.ink,
+                              ),
+                            ),
+                            if (i < widget.slide.features.length - 1)
+                              const SizedBox(width: 8),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                ),
+              ),
+            ),
+          ],
         );
       },
     );
@@ -628,16 +739,42 @@ class _TactileStageState extends State<_TactileStage>
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
       onTap: _onTap,
       behavior: HitTestBehavior.opaque,
       child: SizedBox(
         height: widget.height,
-        child: AnimatedBuilder(
-          animation: _scale,
-          builder: (context, child) =>
-              Transform.scale(scale: _scale.value, child: child),
-          child: widget.child,
+        child: Column(
+          children: [
+            Expanded(
+              child: AnimatedBuilder(
+                animation: _scale,
+                builder: (context, child) =>
+                    Transform.scale(scale: _scale.value, child: child),
+                child: widget.child,
+              ),
+            ),
+            // Soft ground shadow creating floating depth
+            IgnorePointer(
+              child: Container(
+                height: 20,
+                margin: const EdgeInsets.symmetric(horizontal: 60),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  boxShadow: [
+                    BoxShadow(
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.04)
+                          : Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 24,
+                      spreadRadius: 8,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -691,12 +828,21 @@ class _FeaturePillState extends State<_FeaturePill>
 
     final unselectedBg = effectiveInk.withValues(alpha: isDark ? .16 : .08);
     final unselectedBorder = effectiveInk.withValues(alpha: isDark ? .30 : .18);
+    final pillLabel = context.tr(
+      widget.feature.titleKey,
+      fallback: widget.feature.title,
+    );
 
     return Semantics(
       button: true,
       selected: _selected,
-      label:
-          '${widget.feature.title}, ${_selected ? "selected" : "unselected"}',
+      label: context.tr(
+        _selected
+            ? 'onboarding.feature_selected'
+            : 'onboarding.feature_unselected',
+        args: [pillLabel],
+        fallback: '$pillLabel, ${_selected ? "selected" : "unselected"}',
+      ),
       child: GestureDetector(
         onTap: _onTap,
         behavior: HitTestBehavior.opaque,
@@ -707,7 +853,7 @@ class _FeaturePillState extends State<_FeaturePill>
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7.5),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7.5),
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: _selected
@@ -743,18 +889,18 @@ class _FeaturePillState extends State<_FeaturePill>
                         ? Icons.check_circle_rounded
                         : widget.feature.icon,
                     key: ValueKey<bool>(_selected),
-                    size: 15,
+                    size: 14,
                     color: _selected ? Colors.white : effectiveInk,
                   ),
                 ),
-                const SizedBox(width: 7),
+                const SizedBox(width: 5),
                 Flexible(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: AnimatedDefaultTextStyle(
                       duration: const Duration(milliseconds: 180),
                       style: TextStyle(
-                        fontFamily: theme.textTheme.bodyMedium?.fontFamily,
+                        fontFamily: 'Outfit',
                         fontSize: 12.5,
                         fontWeight: _selected
                             ? FontWeight.w700
@@ -762,11 +908,7 @@ class _FeaturePillState extends State<_FeaturePill>
                         letterSpacing: -0.1,
                         color: _selected ? Colors.white : scheme.onSurface,
                       ),
-                      child: Text(
-                        widget.feature.title,
-                        maxLines: 1,
-                        softWrap: false,
-                      ),
+                      child: Text(pillLabel, maxLines: 1, softWrap: false),
                     ),
                   ),
                 ),
@@ -798,49 +940,57 @@ class _BottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final effectiveInk = isDark ? AppColors.indigo400 : slide.ink;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.spacious,
         12,
         AppSpacing.spacious,
-        20,
+        bottomPadding > 0 ? bottomPadding + 12 : 28,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           // Smooth expanding pill page indicator with interactive tap navigation
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(total, (i) {
-              final isSelected = i == page;
-              return GestureDetector(
-                onTap: onPageSelect != null ? () => onPageSelect!(i) : null,
-                behavior: HitTestBehavior.opaque,
-                child: Semantics(
-                  button: true,
-                  label: 'Go to slide ${i + 1}',
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 8,
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 380),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(total, (i) {
+                final isSelected = i == page;
+                return GestureDetector(
+                  onTap: onPageSelect != null ? () => onPageSelect!(i) : null,
+                  behavior: HitTestBehavior.opaque,
+                  child: Semantics(
+                    button: true,
+                    label: context.tr(
+                      'onboarding.go_to_slide',
+                      args: ['${i + 1}'],
+                      fallback: 'Go to slide ${i + 1}',
                     ),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 380),
-                      curve: Curves.easeInOutCubic,
-                      width: isSelected ? 28 : 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? effectiveInk
-                            : effectiveInk.withValues(alpha: 0.22),
-                        borderRadius: BorderRadius.circular(4),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 8,
+                      ),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 380),
+                        curve: Curves.easeInOutCubic,
+                        width: isSelected ? 28 : 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? effectiveInk
+                              : effectiveInk.withValues(alpha: 0.22),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              );
-            }),
+                );
+              }),
+            ),
           ),
           const SizedBox(height: 16),
           ConstrainedBox(
@@ -848,35 +998,47 @@ class _BottomBar extends StatelessWidget {
             child: SizedBox(
               width: double.infinity,
               height: 52,
-              child: ScaleButton(
-                onTap: onPrimary,
-                scaleDown: 0.97,
-                child: Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: slide.buttonGradient,
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                    ),
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: slide.buttonGradient.last.withValues(
-                          alpha: 0.32,
-                        ),
-                        blurRadius: 16,
-                        offset: const Offset(0, 5),
+              child: Semantics(
+                button: true,
+                child: ScaleButton(
+                  onTap: onPrimary,
+                  scaleDown: 0.97,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: slide.buttonGradient,
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
                       ),
-                    ],
-                  ),
-                  child: Center(
-                    child: Text(
-                      isLast ? 'Get Started' : 'Continue',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.3,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: slide.buttonGradient.last.withValues(
+                            alpha: 0.32,
+                          ),
+                          blurRadius: 16,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: Center(
+                      child: Text(
+                        isLast
+                            ? context.tr(
+                                'onboarding.get_started',
+                                fallback: 'Get Started',
+                              )
+                            : context.tr(
+                                'onboarding.continue',
+                                fallback: 'Continue',
+                              ),
+                        style: const TextStyle(
+                          fontFamily: 'Outfit',
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.3,
+                        ),
                       ),
                     ),
                   ),

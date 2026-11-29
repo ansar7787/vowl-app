@@ -59,10 +59,13 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
     _startResendCooldown();
     // Auto-dispatch verification email reliably on mount via AuthBloc
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && !_hasAutoDispatched) {
-        _hasAutoDispatched = true;
-        _requestVerificationEmail();
+      if (!mounted || _hasAutoDispatched) return;
+      _hasAutoDispatched = true;
+      final authState = context.read<AuthBloc>().state;
+      if (authState.user?.isEmailVerified == true) {
+        return;
       }
+      _requestVerificationEmail();
     });
   }
 

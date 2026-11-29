@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart' as gsignin;
 import 'package:vowl/features/auth/data/models/user_model.dart';
 import 'package:vowl/core/utils/app_logger.dart';
+import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 
 /// Data source interface handling direct backend network API integrations for
@@ -308,6 +309,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         email: user.email ?? googleUser.email,
         displayName: resolvedName,
         photoUrl: initialPhotoUrl,
+        isEmailVerified: AuthVerificationHelper.isVerifiedUser(user),
         isAdmin: false,
         lastLoginDate: DateTime.now(),
         currentStreak: 0,
@@ -368,6 +370,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
       final updates = <String, dynamic>{
         'timeZoneOffsetMinutes': DateTime.now().timeZoneOffset.inMinutes,
+        if (AuthVerificationHelper.isVerifiedUser(user))
+          'isEmailVerified': true,
       };
       if (!hasCustomName && effectiveName != 'Vowl Learner') {
         updates['displayName'] = effectiveName;

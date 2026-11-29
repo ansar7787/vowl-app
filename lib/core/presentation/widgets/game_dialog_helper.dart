@@ -24,6 +24,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/layout/game_briefing_scope.dart';
 import 'package:vowl/core/presentation/widgets/game_briefing_layer.dart';
+import 'package:vowl/core/presentation/widgets/voice_discovery_card.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -230,6 +231,9 @@ class GameDialogHelper {
                         Navigator.of(context).pop(popResult);
                       }
                     }
+                    unawaited(
+                      VoiceDiscoveryCard.maybeScheduleAfterGame(gameType),
+                    );
                   },
                 );
               }
@@ -277,6 +281,9 @@ class GameDialogHelper {
                         } catch (_) {
                           Navigator.of(context).pop(popResult);
                         }
+                        unawaited(
+                          VoiceDiscoveryCard.maybeScheduleAfterGame(gameType),
+                        );
                       },
                     );
                   }

@@ -46,7 +46,7 @@ void main() {
     });
 
     testWidgets(
-      'small phone (360x640) text scale 1.0 renders all 5 slides with no overflow',
+      'small phone (360x640) text scale 1.0 renders all 4 slides with no overflow',
       (tester) async {
         tester.view.physicalSize = const Size(360 * 2, 640 * 2);
         tester.view.devicePixelRatio = 2.0;
@@ -83,13 +83,6 @@ void main() {
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Master Natural World Accents'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-
-        // Advance to Slide 5
-        await tester.tap(find.text('Continue'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
         expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -97,7 +90,7 @@ void main() {
     );
 
     testWidgets(
-      'compact phone (320x568) text scale 1.0 (iPhone SE) renders all 5 slides with no overflow',
+      'compact phone (320x568) text scale 1.0 (iPhone SE) renders all 4 slides with no overflow',
       (tester) async {
         tester.view.physicalSize = const Size(320 * 2, 568 * 2);
         tester.view.devicePixelRatio = 2.0;
@@ -134,13 +127,6 @@ void main() {
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Master Natural World Accents'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-
-        // Advance to Slide 5
-        await tester.tap(find.text('Continue'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
         expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -148,7 +134,7 @@ void main() {
     );
 
     testWidgets(
-      'standard iPhone (390x844) renders all 5 slides with no overflow',
+      'standard iPhone (390x844) renders all 4 slides with no overflow',
       (tester) async {
         tester.view.physicalSize = const Size(390 * 3, 844 * 3);
         tester.view.devicePixelRatio = 3.0;
@@ -181,12 +167,6 @@ void main() {
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Master Natural World Accents'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-
-        await tester.tap(find.text('Continue'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
         expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -194,7 +174,7 @@ void main() {
     );
 
     testWidgets(
-      'large phone (412x915) text scale 1.5 renders all 5 slides with no overflow',
+      'large phone (412x915) text scale 1.5 renders all 4 slides with no overflow',
       (tester) async {
         tester.view.physicalSize = const Size(412 * 3, 915 * 3);
         tester.view.devicePixelRatio = 3.0;
@@ -227,12 +207,6 @@ void main() {
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Master Natural World Accents'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-
-        await tester.tap(find.text('Continue'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
         expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -240,7 +214,7 @@ void main() {
     );
 
     testWidgets(
-      'tall flagship (430x932) text scale 1.25 renders all 5 slides with no overflow',
+      'tall flagship (430x932) text scale 1.25 renders all 4 slides with no overflow',
       (tester) async {
         tester.view.physicalSize = const Size(430 * 3, 932 * 3);
         tester.view.devicePixelRatio = 3.0;
@@ -273,12 +247,6 @@ void main() {
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Master Natural World Accents'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-
-        await tester.tap(find.text('Continue'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
         expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -286,7 +254,7 @@ void main() {
     );
 
     testWidgets(
-      'tablet / foldable (600x960) text scale 1.0 renders all 5 slides with no overflow',
+      'tablet / foldable (600x960) text scale 1.0 renders all 4 slides with no overflow',
       (tester) async {
         tester.view.physicalSize = const Size(600 * 2, 960 * 2);
         tester.view.devicePixelRatio = 2.0;
@@ -314,12 +282,6 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
         expect(find.text('Build an Unbreakable Habit'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-
-        await tester.tap(find.text('Continue'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Master Natural World Accents'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
@@ -394,11 +356,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 750));
       expect(skipFired, isTrue);
 
-      // Navigate to slide 5 and tap Get Started
-      await tester.tap(find.text('Continue'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-
+      // Navigate to slide 4 and tap Get Started
       await tester.tap(find.text('Continue'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -429,7 +387,7 @@ void main() {
       // Slide 1 features
       expect(find.text('Voice Practice'), findsOneWidget);
       expect(find.text('Word Puzzles'), findsOneWidget);
-      expect(find.text('Daily Roleplay'), findsOneWidget);
+      expect(find.text('US & UK Voices'), findsOneWidget);
 
       // Slide 2 features
       await tester.tap(find.text('Continue'));
@@ -445,17 +403,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.text('Streak Shields'), findsOneWidget);
       expect(find.text('Outfits & Badges'), findsOneWidget);
-      expect(find.text('Ad-Free for Premium'), findsOneWidget);
+      expect(find.text('Spaced Memory'), findsOneWidget);
 
       // Slide 4 features
-      await tester.tap(find.text('Continue'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Daily Streaks'), findsOneWidget);
-      expect(find.text('Spaced Memory'), findsOneWidget);
-      expect(find.text('US & UK Voices'), findsOneWidget);
-
-      // Slide 5 features
       await tester.tap(find.text('Continue'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));

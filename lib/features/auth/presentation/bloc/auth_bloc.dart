@@ -28,6 +28,10 @@ import 'package:firebase_auth/firebase_auth.dart' as fb_auth;
 import 'package:flutter/painting.dart' show imageCache;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
+import 'package:vowl/core/utils/feature_badge_service.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
+import 'package:vowl/core/utils/voice_discovery_service.dart';
+import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/core/utils/offline_reward_sync_service.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 
@@ -466,6 +470,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final themeMode = prefs.getString('theme_mode');
       final isMidnight = prefs.getBool('is_midnight');
       final appLocale = prefs.getString('app_locale');
+      final vowlAppLocale = prefs.getString('vowl_app_locale');
       final targetLanguage = prefs.getString('target_language');
       final soundEnabled = prefs.getBool('sound_enabled');
       final notificationsEnabled = prefs.getBool('notifications_enabled');
@@ -478,9 +483,24 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final onboardingComplete = prefs.getBool(
         OnboardingService.prefsKeyHasSeenOnboarding,
       );
+      final voiceDiscoverySeen = isAccountDeletion
+          ? null
+          : prefs.getBool(VoiceDiscoveryService.prefsKeyHasSeenVoiceDiscovery);
+      final seenBadges = isAccountDeletion
+          ? null
+          : prefs.getStringList(FeatureBadgeService.prefsKeySeenBadges);
       // Accessibility & audio preferences are device-scoped, not user-scoped.
       final lowAnimationMode = prefs.getBool('low_animation_mode');
       final gameSoundsEnabled = prefs.getBool('game_sounds_enabled');
+      final ttsVoicePreset = isAccountDeletion
+          ? null
+          : prefs.getString('tts_voice_preset');
+      final ttsSpeedMultiplier = isAccountDeletion
+          ? null
+          : prefs.getDouble('tts_speed_multiplier');
+      final ttsSlowPracticeMode = isAccountDeletion
+          ? null
+          : prefs.getBool('tts_slow_practice_mode');
 
       // Preserve user-scoped sequence and daily progress keys on normal logout
       final userScopedStrings = <String, String>{};
@@ -523,6 +543,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       if (appLocale != null) {
         await prefs.setString('app_locale', appLocale);
       }
+      if (vowlAppLocale != null) {
+        await prefs.setString('vowl_app_locale', vowlAppLocale);
+      }
       if (targetLanguage != null) {
         await prefs.setString('target_language', targetLanguage);
       }
@@ -550,11 +573,52 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         // flickers to the onboarding page during this session either.
         OnboardingService.refreshCacheFromValue(onboardingComplete);
       }
+      WelcomeSetupService.refreshCacheFromValue(false);
+      if (voiceDiscoverySeen != null) {
+        await prefs.setBool(
+          VoiceDiscoveryService.prefsKeyHasSeenVoiceDiscovery,
+          voiceDiscoverySeen,
+        );
+        VoiceDiscoveryService.refreshCacheFromValue(voiceDiscoverySeen);
+      } else {
+        VoiceDiscoveryService.refreshCacheFromValue(false);
+      }
+      if (seenBadges != null) {
+        await prefs.setStringList(
+          FeatureBadgeService.prefsKeySeenBadges,
+          seenBadges,
+        );
+      } else {
+        await FeatureBadgeService.loadCached();
+      }
       if (lowAnimationMode != null) {
         await prefs.setBool('low_animation_mode', lowAnimationMode);
       }
       if (gameSoundsEnabled != null) {
         await prefs.setBool('game_sounds_enabled', gameSoundsEnabled);
+      }
+      if (ttsVoicePreset != null) {
+        await prefs.setString(
+          TtsVoiceHelper.prefsKeyVoicePreset,
+          ttsVoicePreset,
+        );
+      } else if (isAccountDeletion) {
+        TtsVoiceHelper.invalidatePresetCache();
+      }
+      if (ttsSpeedMultiplier != null) {
+        await prefs.setDouble(
+          TtsVoiceHelper.prefsKeySpeedMultiplier,
+          ttsSpeedMultiplier,
+        );
+      }
+      if (ttsSlowPracticeMode != null) {
+        await prefs.setBool(
+          TtsVoiceHelper.prefsKeySlowPracticeMode,
+          ttsSlowPracticeMode,
+        );
+      }
+      if (isAccountDeletion) {
+        TtsVoiceHelper.invalidateVoiceStudioCache();
       }
 
       // Restore user-scoped entries on normal logout
@@ -784,6 +848,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     return remoteUser.copyWith(
       displayName: reconciledDisplayName,
       photoUrl: reconciledPhotoUrl,
+      isEmailVerified:
+          remoteUser.isEmailVerified || currentUser.isEmailVerified,
       completedLevels: mergedCompleted,
       unlockedLevels: mergedUnlocked,
       starRatings: mergedStarRatings,

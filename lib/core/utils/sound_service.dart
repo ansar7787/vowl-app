@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/audio_recording_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -519,7 +520,7 @@ class SoundServiceImpl implements SoundService {
     try {
       await _ttsService.speak(
         text,
-        rate: speed,
+        rate: TtsVoiceHelper.scaleExplicitRate(speed),
         locale: locale,
         pauseMarkers: pauseMarkers,
       );

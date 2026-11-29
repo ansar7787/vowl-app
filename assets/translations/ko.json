@@ -2583,7 +2583,31 @@
     "have_account": "이미 계정이 있으신가요?",
     "log_in": "로그인",
     "skip": "건너뛰기",
-    "step_indicator": "{1}의 단계 {0}"
+    "step_indicator": "{1}의 단계 {0}",
+    "step_counter": "{0} / {1}",
+    "go_to_slide": "슬라이드 {0}(으)로 이동",
+    "feature_selected": "{0}, 선택됨",
+    "feature_unselected": "{0}, 선택 안 됨",
+    "slide1_headline": "자신 있게 영어로 말해보세요",
+    "slide1_subtitle": "발음과 실시간 회화 실력을 키워주는 인터랙티브 게임을 즐겨보세요.",
+    "slide1_f1": "음성 연습",
+    "slide1_f2": "단어 퍼즐",
+    "slide1_f3": "US·UK 음성",
+    "slide2_headline": "50+ 언어 번역 및 학습",
+    "slide2_subtitle": "어디서나 쓸 수 있는 빠른 오프라인 번역과 매일의 단어 학습으로 어휘력을 넓히세요.",
+    "slide2_f1": "오프라인 번역기",
+    "slide2_f2": "매일 10단어",
+    "slide2_f3": "오프라인 모드",
+    "slide3_headline": "꾸준한 학습 습관을 만드세요",
+    "slide3_subtitle": "매일 스트릭을 쌓고 친구 의상을 잠금 해제하며 성장을 축하하세요.",
+    "slide3_f1": "스트릭 보호막",
+    "slide3_f2": "의상 & 배지",
+    "slide3_f3": "간격 반복 기억",
+    "slide4_headline": "실시간 1v1 단어 대결",
+    "slide4_subtitle": "전 세계 플레이어 또는 스마트 AI와 짜릿한 스피드 단어 대결을 펼쳐보세요.",
+    "slide4_f1": "실시간 아레나",
+    "slide4_f2": "번개 라운드",
+    "slide4_f3": "트로피 & 코인"
   },
   "practice": {
     "go_premium": "무제한 마스터리 잠금 해제",
@@ -2622,10 +2646,10 @@
     "feature_unlimited_practice": "무제한 마스터리 훈련",
     "feature_vip_badges": "VIP 배지",
     "feature_vip_loot": "매일 100개의 무료 보너스 코인",
-    "feature_world_accents": "세계 음성 억양 (영국, 미국, 호주 및 인도)",
+    "feature_world_accents": "프로 보이스 스튜디오 (0.5x–1.5x 속도 및 느림 모드)",
     "feature_zero_ads": "광고 없음",
     "free_trial": "무료 체험 시작",
-    "hero_subtitle": "프리미엄 기능으로 영어를 마스터하세요",
+    "hero_subtitle": "프로 보이스 스튜디오가 포함된 광고 없는 20,000개 레벨\n자신 있게 말하기 위한 모든 기능",
     "hero_title": "무한 성장.",
     "need_help": "도움이 필요하세요?",
     "no_network": "인터넷 연결이 없습니다. 네트워크를 확인하고 다시 시도하세요.",
@@ -2669,7 +2693,9 @@
     "feature_arena_refuel": "즉시 1v1 아레나 연료 보충 (광고 없음)",
     "hero_badge": "100% 광고 없음 • 20,000개 이상의 레벨",
     "pillar_levels": "20,000개 레벨",
-    "pillar_levels_sub": "100개 게임 잠금 해제"
+    "pillar_levels_sub": "100개 게임 잠금 해제",
+    "pillar_accents": "보이스 스튜디오",
+    "pillar_accents_sub": "속도·느림 모드"
   },
   "profile": {
     "picture_updated": "프로필 사진이 성공적으로 업데이트되었습니다!",
@@ -2927,7 +2953,10 @@
     "title": "설정",
     "translation_language": "번역 언어",
     "translation_language_subtitle": "게임에서 힌트와 설명에 사용됩니다",
-    "language_selection_subtitle": "앱 인터페이스 언어"
+    "language_selection_subtitle": "앱 인터페이스 언어",
+    "badge_new": "NEW",
+    "voice_test": "들어보기",
+    "voice_playing": "재생 중"
   },
   "settings_dialogs": {
     "account_deleted_success": "귀하의 계정이 성공적으로 삭제되었습니다.",
@@ -4221,5 +4250,39 @@
     "play_duel_cta": "아레나 대결 플레이",
     "join_short": "참가",
     "invite_short": "초대"
+  },
+  "welcome_setup": {
+    "title": "Vowl 맞춤 설정",
+    "subtitle": "사용할 언어와 학습 음성을 선택하세요.",
+    "app_language_label": "앱 언어",
+    "translation_label": "텍스트 및 음성 번역",
+    "translation_default": "눌러서 선택하기",
+    "start_learning": "학습 시작하기!",
+    "settings_note": "설정에서 언제든지 바꿀 수 있어요",
+    "voice_label": "발음 음성",
+    "voice_free_tag": "모두 무료",
+    "voice_test": "들어보기",
+    "voice_playing": "재생 중",
+    "translation_count_tag": "58개 언어",
+    "translation_prompt": "눌러서 선택하기"
+  },
+  "voice_discovery": {
+    "title": "알고 계셨나요?",
+    "tag": "무료 발음 억양 선택",
+    "subtitle": "학습 음성을 바꿀 수 있어요! 미국식, 영국식, 호주식, 인도식 영어를 모두 무료로 이용해 보세요.",
+    "explore_cta": "음성 둘러보기",
+    "later": "나중에"
+  },
+  "voice_studio": {
+    "title": "프로 보이스 스튜디오",
+    "pro_pill": "PRO",
+    "unlocked_pill": "사용 중",
+    "slow_mode_title": "느리게 듣기 모드",
+    "slow_mode_subtitle": "또렷한 음절 학습을 위한 0.65x 부드러운 속도",
+    "slow_badge": "느림 0.65x",
+    "speed_title": "음성 속도",
+    "slow_active_hint": "느리게 듣기 모드 사용 중 — 슬라이더로 원하는 속도를 조절하세요",
+    "pro_info_title": "프로 보이스 스튜디오",
+    "pro_info_body": "6가지 억양 음성은 모두 무료입니다! Vowl Premium으로 느리게 듣기 모드(0.65x)와 속도 조절(0.5x–1.5x)을 이용해 보세요."
   }
 }

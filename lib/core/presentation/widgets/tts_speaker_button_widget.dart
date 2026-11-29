@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
 
 /// Production-grade audio speaker button for on-demand Text-to-Speech narration.
 ///
@@ -164,7 +166,9 @@ class _TtsSpeakerButtonWidgetState extends State<TtsSpeakerButtonWidget> {
     });
 
     try {
-      final double? targetRate = slow ? 0.3 : null;
+      final double? targetRate = slow
+          ? math.min(0.3, TtsVoiceHelper.resolveEffectiveRate())
+          : null;
       if (di.sl.isRegistered<TtsService>()) {
         await di.sl<TtsService>().speak(
           widget.text,

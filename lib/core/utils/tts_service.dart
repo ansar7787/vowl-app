@@ -176,10 +176,11 @@ class TtsServiceImpl implements TtsService {
       await TtsVoiceHelper.warmUpVoices(_flutterTts);
 
       final preset = await TtsVoiceHelper.getSavedPreset(force: true);
+      await TtsVoiceHelper.loadVoiceStudioSettings(force: true);
       final targetLocale = TtsVoiceHelper.resolveLocaleForPreset(preset);
       _activeEnginePreset = preset;
       _activeLocale = targetLocale;
-      _activeRate = 0.44;
+      _activeRate = TtsVoiceHelper.resolveEffectiveRate();
       await TtsVoiceHelper.applyPresetToTts(
         _flutterTts,
         preset: preset,
@@ -239,10 +240,11 @@ class TtsServiceImpl implements TtsService {
         await _initTts();
       }
       final preset = await TtsVoiceHelper.getSavedPreset(force: true);
+      await TtsVoiceHelper.loadVoiceStudioSettings(force: true);
       final targetLocale = TtsVoiceHelper.resolveLocaleForPreset(preset);
       _activeEnginePreset = preset;
       _activeLocale = targetLocale;
-      _activeRate = 0.44;
+      _activeRate = TtsVoiceHelper.resolveEffectiveRate();
       await TtsVoiceHelper.applyPresetToTts(
         _flutterTts,
         preset: preset,
@@ -278,7 +280,7 @@ class TtsServiceImpl implements TtsService {
         );
         _activeEnginePreset = targetPreset;
         _activeLocale = targetLocale;
-        _activeRate = 0.44;
+        _activeRate = TtsVoiceHelper.resolveEffectiveRate();
       }
     } catch (e) {
       sl<AppLogger>().warning('TtsService: preWarm failed: $e', tag: 'TTS');
@@ -313,6 +315,9 @@ class TtsServiceImpl implements TtsService {
         _flutterTts,
         preset: preset,
       );
+      final targetPreviewRate = TtsVoiceHelper.resolveEffectiveRate();
+      await _flutterTts.setSpeechRate(targetPreviewRate);
+      _activeRate = targetPreviewRate;
 
       if (sessionId != _activeSessionId) return;
 
@@ -440,10 +445,10 @@ class TtsServiceImpl implements TtsService {
         );
         _activeEnginePreset = targetPreset;
         _activeLocale = targetLocale;
-        _activeRate = 0.44;
+        _activeRate = TtsVoiceHelper.resolveEffectiveRate();
       }
 
-      final targetRate = rate ?? 0.44;
+      final targetRate = rate ?? TtsVoiceHelper.resolveEffectiveRate();
       if (_activeRate != targetRate) {
         await _flutterTts.setSpeechRate(targetRate);
         _activeRate = targetRate;

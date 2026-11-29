@@ -4,6 +4,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 
 import 'package:vowl/features/splash/presentation/pages/splash_page.dart';
 import 'package:vowl/features/onboarding/presentation/pages/hatching_page.dart';
+import 'package:vowl/features/onboarding/presentation/pages/welcome_setup_page.dart';
 import 'package:vowl/features/home/presentation/pages/main_wrapper.dart';
 import 'package:vowl/features/home/presentation/pages/home_screen.dart';
 import 'package:vowl/features/games/presentation/pages/games_screen.dart';
@@ -65,6 +66,9 @@ class HomeRoutes {
   /// Streak calendar and stats route path.
   static const String streakRoute = '/streak';
 
+  /// Post-signup one-time language welcome setup route path.
+  static const String welcomeSetupRoute = '/welcome-setup';
+
   /// Post-onboarding pet hatching route path.
   static const String hatchingRoute = '/hatching';
 
@@ -91,6 +95,20 @@ class HomeRoutes {
   /// Global list of route definitions for the main application shell and pages.
   static final List<RouteBase> routes = [
     GoRoute(path: splashRoute, builder: (context, state) => const SplashPage()),
+    GoRoute(
+      path: welcomeSetupRoute,
+      builder: (context, state) {
+        final fallback = context.tr(
+          'routes.default_traveler_name',
+          fallback: 'Traveler',
+        );
+        final name = _sanitizeDeepLinkName(
+          state.uri.queryParameters['name'],
+          fallback,
+        );
+        return WelcomeSetupPage(userName: name);
+      },
+    ),
     GoRoute(
       path: hatchingRoute,
       builder: (context, state) {

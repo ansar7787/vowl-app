@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/error/failures.dart';
+import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:vowl/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:vowl/features/auth/data/models/user_model.dart';
@@ -102,7 +103,8 @@ class AuthRepositoryImpl
         _emit(
           cached.copyWith(
             isEmailVerified:
-                firebaseUser.emailVerified || cached.isEmailVerified,
+                AuthVerificationHelper.isVerifiedUser(firebaseUser) ||
+                cached.isEmailVerified,
           ),
         );
       } else {
@@ -174,7 +176,8 @@ class AuthRepositoryImpl
         final userModel = UserModel.fromMap(doc.data()!, doc.id);
         var resolvedUser = userModel.copyWith(
           isEmailVerified:
-              firebaseUser.emailVerified || userModel.isEmailVerified,
+              AuthVerificationHelper.isVerifiedUser(firebaseUser) ||
+              userModel.isEmailVerified,
         );
 
         // Self-heal display name and photo from Firebase Auth or Google providerData
@@ -335,7 +338,9 @@ class AuthRepositoryImpl
                   : null);
 
         final resolvedUser = cached.copyWith(
-          isEmailVerified: firebaseUser.emailVerified || cached.isEmailVerified,
+          isEmailVerified:
+              AuthVerificationHelper.isVerifiedUser(firebaseUser) ||
+              cached.isEmailVerified,
           displayName: effectiveName,
         );
         // Self-heal to Firestore in background so missing document is created
@@ -378,10 +383,12 @@ class AuthRepositoryImpl
 
         if (doc.exists && doc.data() != null) {
           try {
-            final user = UserModel.fromMap(
-              doc.data()!,
-              doc.id,
-            ).copyWith(isEmailVerified: firebaseUser.emailVerified);
+            final parsed = UserModel.fromMap(doc.data()!, doc.id);
+            final user = parsed.copyWith(
+              isEmailVerified:
+                  AuthVerificationHelper.isVerifiedUser(firebaseUser) ||
+                  parsed.isEmailVerified,
+            );
 
             // Auto-heal expired subscription status in Firestore
             if (doc.data()?['isPremium'] == true && !user.isPremium) {
@@ -410,7 +417,8 @@ class AuthRepositoryImpl
         return Right(
           cached.copyWith(
             isEmailVerified:
-                firebaseUser.emailVerified || cached.isEmailVerified,
+                AuthVerificationHelper.isVerifiedUser(firebaseUser) ||
+                cached.isEmailVerified,
           ),
         );
       }
@@ -430,10 +438,10 @@ class AuthRepositoryImpl
           ? cached.email
           : (firebaseUser.email ?? '');
 
+      final isVerified = AuthVerificationHelper.isVerifiedUser(firebaseUser);
       final newUser = (cached != null && cached.id == firebaseUser.uid)
           ? cached.copyWith(
-              isEmailVerified:
-                  firebaseUser.emailVerified || cached.isEmailVerified,
+              isEmailVerified: isVerified || cached.isEmailVerified,
               displayName: effectiveName,
             )
           : UserModel(
@@ -445,7 +453,7 @@ class AuthRepositoryImpl
               currentStreak: 0,
               previousStreak: 0,
               lastStreakDate: null,
-              isEmailVerified: firebaseUser.emailVerified,
+              isEmailVerified: isVerified,
               dailyXpHistory: const {},
               recentActivities: const [],
             );
@@ -469,7 +477,8 @@ class AuthRepositoryImpl
           return Right(
             cached.copyWith(
               isEmailVerified:
-                  firebaseUser.emailVerified || cached.isEmailVerified,
+                  AuthVerificationHelper.isVerifiedUser(firebaseUser) ||
+                  cached.isEmailVerified,
             ),
           );
         }
@@ -527,6 +536,8 @@ class AuthRepositoryImpl
         } catch (_) {}
         final activeUser = _firebaseAuth.currentUser ?? current;
 
+        final isVerified = AuthVerificationHelper.isVerifiedUser(activeUser);
+
         // Fetch authoritative fresh profile from Firestore so local cache has real data
         UserModel? model;
         try {
@@ -535,7 +546,10 @@ class AuthRepositoryImpl
               .doc(activeUser.uid)
               .get();
           if (doc.exists && doc.data() != null) {
-            model = UserModel.fromMap(doc.data()!, doc.id);
+            final parsed = UserModel.fromMap(doc.data()!, doc.id);
+            model = parsed.copyWith(
+              isEmailVerified: isVerified || parsed.isEmailVerified,
+            );
           }
         } catch (_) {}
 
@@ -548,6 +562,7 @@ class AuthRepositoryImpl
               ? activeUser.displayName!.trim()
               : 'Vowl Learner',
           photoUrl: activeUser.photoURL,
+          isEmailVerified: isVerified,
           lastLoginDate: DateTime.now(),
           currentStreak: 0,
           previousStreak: 0,
@@ -625,6 +640,12 @@ class AuthRepositoryImpl
         await activeUser.reload();
         activeUser = _firebaseAuth.currentUser ?? activeUser;
       } catch (_) {}
+
+      // Google / Apple OAuth and already-verified sessions must never receive
+      // redundant verification emails.
+      if (AuthVerificationHelper.isVerifiedUser(activeUser)) {
+        return const Right(null);
+      }
 
       // Resilient email dispatch with retry:
       // Immediately after account creation, Firebase Auth backend needs a brief
@@ -704,7 +725,9 @@ class AuthRepositoryImpl
 
             final resolvedUser = userModel.copyWith(
               displayName: effectiveName,
-              isEmailVerified: refreshedUser.emailVerified,
+              isEmailVerified:
+                  AuthVerificationHelper.isVerifiedUser(refreshedUser) ||
+                  userModel.isEmailVerified,
             );
             await _localDataSource.cacheUser(resolvedUser);
             _emit(resolvedUser);
@@ -748,7 +771,9 @@ class AuthRepositoryImpl
                 (cached != null && cached.id == refreshedUser.uid)
                 ? cached.copyWith(
                     displayName: effectiveName,
-                    isEmailVerified: refreshedUser.emailVerified,
+                    isEmailVerified:
+                        AuthVerificationHelper.isVerifiedUser(refreshedUser) ||
+                        cached.isEmailVerified,
                   )
                 : UserModel(
                     id: refreshedUser.uid,
@@ -764,7 +789,9 @@ class AuthRepositoryImpl
                     currentStreak: 0,
                     previousStreak: 0,
                     lastStreakDate: null,
-                    isEmailVerified: refreshedUser.emailVerified,
+                    isEmailVerified: AuthVerificationHelper.isVerifiedUser(
+                      refreshedUser,
+                    ),
                     dailyXpHistory: const {},
                     recentActivities: const [],
                   );
@@ -894,7 +921,7 @@ class AuthRepositoryImpl
       email: firebaseUser.email ?? '',
       displayName: resolvedName,
       photoUrl: resolvedPhoto,
-      isEmailVerified: firebaseUser.emailVerified,
+      isEmailVerified: AuthVerificationHelper.isVerifiedUser(firebaseUser),
       lastDailyRewardDate:
           DateTime.now(), // Defensively prevents false startup daily reward triggers
       dailyXpHistory: const {},

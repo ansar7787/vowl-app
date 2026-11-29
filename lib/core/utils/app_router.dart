@@ -6,9 +6,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'dart:async';
 
+import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
+import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 // Modular Feature Routes
@@ -70,6 +72,7 @@ class AppRouter {
   // Translation
   static const String translateRoute = '/translate';
 
+  static const String welcomeSetupRoute = '/welcome-setup';
   static const String hatchingRoute = '/hatching';
   static const String vowlMascotRoute = '/vowl-mascot';
 
@@ -184,13 +187,31 @@ class AppRouter {
   // ── Redirect logic ────────────────────────────────────────────────────────
 
   static String? _redirect(BuildContext context, GoRouterState state) {
-    // 0. Normalize incoming deep link if present
-    final normalized = normalizeDeepLink(state.uri);
-    final path = normalized ?? state.uri.path;
+    return resolveRedirectForState(
+      uri: state.uri,
+      authState: di.sl<AuthBloc>().state,
+      firebaseUser: di.sl.isRegistered<FirebaseAuth>()
+          ? di.sl<FirebaseAuth>().currentUser
+          : null,
+    );
+  }
 
-    final authState = di.sl<AuthBloc>().state;
+  /// Evaluates navigation redirects deterministically for the current [uri],
+  /// [authState], and optional [firebaseUser].
+  @visibleForTesting
+  static String? resolveRedirectForState({
+    required Uri uri,
+    required AuthState authState,
+    User? firebaseUser,
+  }) {
+    // 0. Normalize incoming deep link if present
+    final normalized = normalizeDeepLink(uri);
+    final path = normalized ?? uri.path;
+
     final isAuthenticated = authState.status == AuthStatus.authenticated;
-    final isVerified = authState.user?.isEmailVerified ?? false;
+    final isVerified =
+        (authState.user?.isEmailVerified ?? false) ||
+        AuthVerificationHelper.isVerifiedUser(firebaseUser);
 
     final isOnboardingRoute = path == onboardingRoute;
     final isLoginRoute = path == loginRoute;
@@ -227,6 +248,21 @@ class AppRouter {
       return null;
     }
 
+    final authName = authState.user?.displayName;
+    final resolvedName = (authName != null && authName.trim().isNotEmpty)
+        ? authName
+        : (firebaseUser?.displayName ?? 'Traveler');
+    final encodedName = Uri.encodeComponent(resolvedName);
+
+    // 5. Resume pending post-signup welcome setup until Start Learning is tapped,
+    // even if the app was closed midway and cold-started through Splash.
+    if (WelcomeSetupService.isPendingCached &&
+        !WelcomeSetupService.isCompletedCached) {
+      return path == welcomeSetupRoute
+          ? null
+          : '$welcomeSetupRoute?name=$encodedName';
+    }
+
     // Process pending deep link if app cold-started from notification or unauth state
     if (AppRouter.pendingDeepLink != null) {
       final link = AppRouter.pendingDeepLink!;
@@ -235,37 +271,27 @@ class AppRouter {
     }
 
     // Redirect to canonical path if an external deep link arrived with non-canonical URI
-    if (normalized != null && normalized != state.uri.path) {
+    if (normalized != null && normalized != uri.path) {
       return normalized;
     }
 
-    // 5. Authenticated and verified — redirect away from auth/verify/root.
-    if (isAuthRoute ||
-        path == verifyEmailRoute ||
-        path == '/') {
-      // FIX (TESTABILITY): resolve FirebaseAuth through the DI container,
-      // like every other dependency this method reads (`di.sl<AuthBloc>()`
-      // above), rather than the static `FirebaseAuth.instance` singleton
-      // accessor. Same object at runtime (di_core.dart registers
-      // `FirebaseAuth.instance` under this type), but this path is now
-      // mockable in router/widget tests without needing a real Firebase app.
-      final currentUser = di.sl<FirebaseAuth>().currentUser;
+    // 6. Authenticated and verified — redirect away from auth/verify/root.
+    if (isAuthRoute || path == verifyEmailRoute || path == '/') {
       final isNewUser =
-          currentUser != null &&
-          currentUser.metadata.creationTime != null &&
-          currentUser.metadata.lastSignInTime != null &&
-          currentUser.metadata.creationTime!
-                  .difference(currentUser.metadata.lastSignInTime!)
+          firebaseUser != null &&
+          firebaseUser.metadata.creationTime != null &&
+          firebaseUser.metadata.lastSignInTime != null &&
+          firebaseUser.metadata.creationTime!
+                  .difference(firebaseUser.metadata.lastSignInTime!)
                   .inSeconds
                   .abs() <
               60;
 
       if (isNewUser) {
-        final authName = authState.user?.displayName;
-        final name = (authName != null && authName.trim().isNotEmpty)
-            ? authName
-            : (currentUser.displayName ?? 'Traveler');
-        return '$hatchingRoute?name=${Uri.encodeComponent(name)}';
+        if (!WelcomeSetupService.isCompletedCached) {
+          return '$welcomeSetupRoute?name=$encodedName';
+        }
+        return '$hatchingRoute?name=$encodedName';
       }
       return homeRoute;
     }

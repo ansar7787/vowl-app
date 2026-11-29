@@ -2597,7 +2597,31 @@
     "have_account": "Already have an account? ",
     "log_in": "Log In",
     "skip": "Skip",
-    "step_indicator": "Step {0} of {1}"
+    "step_indicator": "Step {0} of {1}",
+    "step_counter": "{0} of {1}",
+    "go_to_slide": "Go to slide {0}",
+    "feature_selected": "{0}, selected",
+    "feature_unselected": "{0}, unselected",
+    "slide1_headline": "Speak English With Confidence",
+    "slide1_subtitle": "Play interactive games that train your pronunciation and real-time conversation.",
+    "slide1_f1": "Voice Practice",
+    "slide1_f2": "Word Puzzles",
+    "slide1_f3": "US & UK Voices",
+    "slide2_headline": "Translate & Learn 50+ Languages",
+    "slide2_subtitle": "Instant offline translations and daily word accelerators to expand your vocabulary anywhere.",
+    "slide2_f1": "Offline Translator",
+    "slide2_f2": "Daily 10 Words",
+    "slide2_f3": "Offline Mode",
+    "slide3_headline": "Build an Unbreakable Habit",
+    "slide3_subtitle": "Earn daily streaks, unlock outfits for your buddy, and celebrate real progress.",
+    "slide3_f1": "Streak Shields",
+    "slide3_f2": "Outfits & Badges",
+    "slide3_f3": "Spaced Memory",
+    "slide4_headline": "Clash in Real-Time 1v1 Duels",
+    "slide4_subtitle": "Challenge live players worldwide or sharpen your skills against smart AI in lightning word battles.",
+    "slide4_f1": "Real-Time Arena",
+    "slide4_f2": "Lightning Rounds",
+    "slide4_f3": "Trophies & Coins"
   },
   "practice": {
     "go_premium": "Unlock Unlimited Mastery",
@@ -2636,12 +2660,12 @@
     "feature_unlimited_practice": "Unlimited Mastery Training",
     "feature_vip_badges": "VIP BADGES",
     "feature_vip_loot": "100 Free Bonus Coins Daily",
-    "feature_world_accents": "World Voice Accents (British, US, AU & IN)",
+    "feature_world_accents": "Pro Voice Studio (0.5x–1.5x Speed & Slow Mode)",
     "feature_zero_ads": "ZERO ADS",
     "feature_arena_refuel": "Instant 1v1 Arena Refuel (Zero Ads)",
     "free_trial": "Start Free Trial",
     "hero_badge": "100% AD-FREE • 20,000+ LEVELS",
-    "hero_subtitle": "20,000 ad-free levels with real US & UK voices\nEverything you need to speak with confidence",
+    "hero_subtitle": "20,000 ad-free levels with Pro Voice Studio controls\nEverything you need to speak with confidence",
     "hero_title": "Unlimited Growth.",
     "pillar_levels": "20,000 Levels",
     "pillar_levels_sub": "100 games unlocked",
@@ -2683,7 +2707,9 @@
     "payment_cancelled": "Payment cancelled.",
     "payment_verifying_notice": "Payment received (Ref: {0}). Your transaction was confirmed by your bank, but server synchronization is delayed. Your Pro access will activate shortly. Please do not pay again.",
     "start_questing": "Continue Learning",
-    "continue_learning": "Continue Learning"
+    "continue_learning": "Continue Learning",
+    "pillar_accents": "Pro Voice Studio",
+    "pillar_accents_sub": "Speed & Slow Mode"
   },
   "profile": {
     "picture_updated": "Profile photo updated successfully!",
@@ -2941,7 +2967,10 @@
     "title": "Settings",
     "translation_language": "Translation Language",
     "translation_language_subtitle": "Used for hints and explanations in games",
-    "language_selection_subtitle": "App interface language"
+    "language_selection_subtitle": "App interface language",
+    "badge_new": "New",
+    "voice_test": "Test",
+    "voice_playing": "Playing"
   },
   "settings_dialogs": {
     "account_deleted_success": "Your account has been successfully deleted.",
@@ -4221,5 +4250,39 @@
     "play_duel_cta": "Play Arena Duel",
     "join_short": "Join",
     "invite_short": "Invite"
+  },
+  "welcome_setup": {
+    "title": "Let's set up your Vowl",
+    "subtitle": "Choose your languages and learning voice.",
+    "app_language_label": "App Language",
+    "translation_label": "Text & Voice Translation",
+    "translation_default": "Tap to choose",
+    "start_learning": "Start Learning!",
+    "settings_note": "You can change any of these in Settings anytime",
+    "voice_label": "Pronunciation Voice",
+    "voice_free_tag": "All Free",
+    "voice_test": "Test",
+    "voice_playing": "Playing",
+    "translation_count_tag": "58 Languages",
+    "translation_prompt": "Tap to choose"
+  },
+  "voice_discovery": {
+    "title": "Did you know?",
+    "tag": "Free Accent Customization",
+    "subtitle": "You can customize your learning voice! Try American, British, Australian, or Indian English, all included free.",
+    "explore_cta": "Explore Voices",
+    "later": "Later"
+  },
+  "voice_studio": {
+    "title": "Pro Voice Studio",
+    "pro_pill": "PRO",
+    "unlocked_pill": "UNLOCKED",
+    "slow_mode_title": "Slow Practice Mode",
+    "slow_mode_subtitle": "Gentle 0.65x pace for syllable clarity",
+    "slow_badge": "Slow 0.65x",
+    "speed_title": "Speech Speed",
+    "slow_active_hint": "Slow Practice Mode is active. Use the slider anytime for a custom speed.",
+    "pro_info_title": "Pro Voice Studio",
+    "pro_info_body": "All 6 accent voices are free! Upgrade to Vowl Premium anytime for Slow Practice Mode (0.65x) and custom speech speed (0.5x–1.5x)."
   }
 }

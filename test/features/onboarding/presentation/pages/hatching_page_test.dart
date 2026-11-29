@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
@@ -13,6 +14,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/onboarding/presentation/pages/hatching_page.dart';
@@ -44,6 +46,9 @@ void main() {
   });
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    TtsVoiceHelper.invalidatePresetCache();
+    TtsVoiceHelper.invalidateVoiceStudioCache();
     mockHaptic = MockHapticService();
     mockTts = MockTtsService();
     mockLocale = MockLocaleService();
@@ -108,6 +113,8 @@ void main() {
   });
 
   tearDown(() {
+    TtsVoiceHelper.invalidatePresetCache();
+    TtsVoiceHelper.invalidateVoiceStudioCache();
     if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
     if (di.sl.isRegistered<TtsService>()) di.sl.unregister<TtsService>();
     if (di.sl.isRegistered<LocaleService>()) di.sl.unregister<LocaleService>();
@@ -347,6 +354,44 @@ void main() {
       verify(() => mockTts.speak(any(), locale: 'en-US', rate: 0.5)).called(1);
       await tester.pump(const Duration(seconds: 3));
     });
+
+    testWidgets(
+      'English locale honors saved Pronunciation Voice preset (Indian English -> en-IN)',
+      (tester) async {
+        await TtsVoiceHelper.savePreset(TtsVoicePreset.indianEnglish);
+        when(() => mockLocale.currentLocale).thenReturn(const Locale('en'));
+
+        await tester.pumpWidget(buildHatchingHarness());
+        await tester.pump();
+        await tester.tap(find.byIcon(Icons.auto_awesome));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 1600));
+
+        verify(
+          () => mockTts.speak(any(), locale: 'en-IN', rate: 0.5),
+        ).called(1);
+        await tester.pump(const Duration(seconds: 3));
+      },
+    );
+
+    testWidgets(
+      'English locale honors saved British Accent preset (British Accent -> en-GB)',
+      (tester) async {
+        await TtsVoiceHelper.savePreset(TtsVoicePreset.britishAccent);
+        when(() => mockLocale.currentLocale).thenReturn(const Locale('en'));
+
+        await tester.pumpWidget(buildHatchingHarness());
+        await tester.pump();
+        await tester.tap(find.byIcon(Icons.auto_awesome));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 1600));
+
+        verify(
+          () => mockTts.speak(any(), locale: 'en-GB', rate: 0.5),
+        ).called(1);
+        await tester.pump(const Duration(seconds: 3));
+      },
+    );
   });
 
   // =========================================================================
