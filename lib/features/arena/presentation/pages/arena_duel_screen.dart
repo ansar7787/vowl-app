@@ -91,6 +91,8 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
   bool _waitingForRematchAccept = false;
   bool _isProcessingRematchNav = false;
   bool _isResultDialogOpen = false;
+  bool _isExitingDuel = false;
+  bool _isClaimingPostMatchAd = false;
   bool _watchedPostMatchRewardedAd = false;
   String? _incomingRematchRequester;
 
@@ -513,7 +515,9 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                         }
                       }
 
-                      if (state.isCompleted && !_isResultDialogOpen) {
+                      if (state.isCompleted &&
+                          !_isResultDialogOpen &&
+                          !_isExitingDuel) {
                         if (di.sl.isRegistered<SoundService>()) {
                           if (state.isWinner) {
                             di.sl<SoundService>().playArenaVictory();
@@ -848,16 +852,19 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
   }
 
   void _popDuelRoute(BuildContext context) {
-    if (!context.mounted) return;
+    if (!mounted || !context.mounted) return;
     final nav = Navigator.of(context, rootNavigator: true);
     if (nav.canPop()) {
       nav.pop();
     } else {
-      GoRouter.maybeOf(context)?.go(AppRouter.gamesRoute);
+      GoRouter.maybeOf(context)?.go(AppRouter.arenaRoute);
     }
   }
 
   void _exitAfterMatchCompletion(BuildContext context) {
+    if (_isExitingDuel) return;
+    _isExitingDuel = true;
+
     bool isPrem = false;
     try {
       final authBloc = context.read<AuthBloc>();
@@ -883,75 +890,88 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
     int bonusAmount,
   ) async {
     final user = context.read<AuthBloc>().state.user;
-    if (user == null || user.isPremium || _watchedPostMatchRewardedAd) {
+    if (_isClaimingPostMatchAd ||
+        user == null ||
+        user.isPremium ||
+        _watchedPostMatchRewardedAd) {
       return null;
     }
     if (!di.sl.isRegistered<AdService>()) return null;
 
+    _isClaimingPostMatchAd = true;
     final completer = Completer<int?>();
     var rewardEarned = false;
 
-    di.sl<AdService>().showRewardedAd(
-      context: context,
-      isPremium: false,
-      onUserEarnedReward: (_) {
-        rewardEarned = true;
-      },
-      onDismissed: () async {
-        if (!rewardEarned) {
-          if (!completer.isCompleted) completer.complete(null);
-          return;
-        }
-        _watchedPostMatchRewardedAd = true;
-        try {
-          var credited = true;
-          if (di.sl.isRegistered<UpdateUserCoins>()) {
-            final res = await di.sl<UpdateUserCoins>()(
-              UpdateUserCoinsParams(
-                amountChange: bonusAmount,
-                title: 'coin_history.arena_duel_ad_bonus',
-                isEarned: true,
-              ),
-            );
-            res.fold((_) => credited = false, (_) => credited = true);
-          }
-          if (!credited) {
-            if (context.mounted) {
-              CustomSnackBar.show(
-                context: context,
-                message: 'Could not credit bonus coins. Please try again.',
-                type: CustomSnackBarType.error,
-              );
-            }
+    try {
+      await di.sl<AdService>().showRewardedAd(
+        context: context,
+        isPremium: false,
+        onUserEarnedReward: (_) {
+          rewardEarned = true;
+        },
+        onDismissed: () async {
+          if (!rewardEarned) {
             if (!completer.isCompleted) completer.complete(null);
             return;
           }
-          if (context.mounted) {
-            try {
-              final authBloc = context.read<AuthBloc>();
-              authBloc.add(
-                AuthCoinsAwardedOptimistic(
-                  amount: bonusAmount,
-                  titleKey: 'coin_history.arena_duel_ad_bonus',
+          _watchedPostMatchRewardedAd = true;
+          try {
+            var credited = true;
+            if (di.sl.isRegistered<UpdateUserCoins>()) {
+              final res = await di.sl<UpdateUserCoins>()(
+                UpdateUserCoinsParams(
+                  amountChange: bonusAmount,
+                  title: 'coin_history.arena_duel_ad_bonus',
+                  isEarned: true,
                 ),
               );
-              authBloc.add(AuthRefreshUser());
-            } catch (_) {}
-            CustomSnackBar.show(
-              context: context,
-              message: '+$bonusAmount bonus coins added!',
-              type: CustomSnackBarType.success,
-            );
+              res.fold((_) => credited = false, (_) => credited = true);
+            }
+            if (!credited) {
+              _watchedPostMatchRewardedAd = false;
+              if (context.mounted) {
+                CustomSnackBar.show(
+                  context: context,
+                  message: 'Could not credit bonus coins. Please try again.',
+                  type: CustomSnackBarType.error,
+                );
+              }
+              if (!completer.isCompleted) completer.complete(null);
+              return;
+            }
+            if (context.mounted) {
+              try {
+                final authBloc = context.read<AuthBloc>();
+                authBloc.add(
+                  AuthCoinsAwardedOptimistic(
+                    amount: bonusAmount,
+                    titleKey: 'coin_history.arena_duel_ad_bonus',
+                  ),
+                );
+                authBloc.add(AuthRefreshUser());
+              } catch (_) {}
+              CustomSnackBar.show(
+                context: context,
+                message: '+$bonusAmount bonus coins added!',
+                type: CustomSnackBarType.success,
+              );
+            }
+            if (!completer.isCompleted) completer.complete(bonusAmount);
+          } catch (e) {
+            _watchedPostMatchRewardedAd = false;
+            debugPrint('[ArenaDuelScreen] Post-match ad bonus error: $e');
+            if (!completer.isCompleted) completer.complete(null);
           }
-          if (!completer.isCompleted) completer.complete(bonusAmount);
-        } catch (e) {
-          debugPrint('[ArenaDuelScreen] Post-match ad bonus error: $e');
-          if (!completer.isCompleted) completer.complete(null);
-        }
-      },
-    );
-
-    return completer.future;
+        },
+      );
+      return await completer.future;
+    } catch (e) {
+      debugPrint('[ArenaDuelScreen] Rewarded ad trigger error: $e');
+      if (!completer.isCompleted) completer.complete(null);
+      return null;
+    } finally {
+      _isClaimingPostMatchAd = false;
+    }
   }
 
   void _confirmExit(BuildContext context) {
@@ -967,6 +987,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
       context: context,
       isWaitingLobby: isWaiting,
       onForfeit: () async {
+        _isExitingDuel = true;
         final session = cubit.state.session;
         final authState = context.read<AuthBloc>().state;
         if (session != null && authState.user != null) {
@@ -983,7 +1004,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
   }
 
   void _showResultDialog(BuildContext context, ArenaDuelState state) {
-    if (_isResultDialogOpen || !mounted) return;
+    if (_isResultDialogOpen || _isExitingDuel || !mounted) return;
     _isResultDialogOpen = true;
 
     final authState = context.read<AuthBloc>().state;

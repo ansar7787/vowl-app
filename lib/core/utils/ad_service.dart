@@ -501,26 +501,35 @@ class AdService {
         }
 
         bool isCancelled = false;
+        BuildContext? loadingDialogContext;
         showDialog<void>(
           context: context,
           barrierDismissible: false,
-          builder: (dialogCtx) => _AdLoadingDialog(
-            onCancel: () {
-              isCancelled = true;
-              Navigator.of(dialogCtx).pop();
-            },
-          ),
+          builder: (dialogCtx) {
+            loadingDialogContext = dialogCtx;
+            return _AdLoadingDialog(
+              onCancel: () {
+                isCancelled = true;
+                if (dialogCtx.mounted && Navigator.of(dialogCtx).canPop()) {
+                  Navigator.of(dialogCtx).pop();
+                }
+              },
+            );
+          },
         );
 
         final isLoaded = await waitForRewardedAd(
           timeout: const Duration(milliseconds: 3500),
         );
 
-        if (context.mounted && !isCancelled) {
-          Navigator.of(context, rootNavigator: true).pop();
+        if (!isCancelled &&
+            loadingDialogContext != null &&
+            loadingDialogContext!.mounted &&
+            Navigator.of(loadingDialogContext!).canPop()) {
+          Navigator.of(loadingDialogContext!).pop();
         }
 
-        if (isCancelled) {
+        if (isCancelled || !context.mounted) {
           onDismissed();
           return;
         }
@@ -573,11 +582,21 @@ class AdService {
       },
     );
 
-    _rewardedAd!.setImmersiveMode(true);
-    _rewardedAd!.show(
-      onUserEarnedReward: (_, reward) => onUserEarnedReward(reward),
-    );
+    final ad = _rewardedAd!;
     _rewardedAd = null;
+    try {
+      ad.setImmersiveMode(true);
+      ad.show(
+        onUserEarnedReward: (_, reward) => onUserEarnedReward(reward),
+      );
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint('AdService: Rewarded show threw: $e');
+      }
+      ad.dispose();
+      loadRewardedAd();
+      onDismissed();
+    }
   }
 
   /// Convenience wrapper for hint-based rewarded ad flows.
@@ -655,11 +674,7 @@ class _AdLoadingDialog extends StatelessWidget {
                   height: 56.r,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: [AppColors.indigo500, AppColors.violet500],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: AppColors.indigo500,
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.indigo500.withValues(alpha: 0.35),

@@ -88,11 +88,7 @@ class _ProfileArenaCardState extends State<ProfileArenaCard> {
                 Container(
                   padding: EdgeInsets.all(10.r),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppColors.indigo500, AppColors.violet500],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: AppColors.indigo500,
                     borderRadius: BorderRadius.circular(14.r),
                     boxShadow: [
                       BoxShadow(

@@ -241,7 +241,7 @@ class _ArenaLedgerMatchCardState extends State<ArenaLedgerMatchCard> {
         subtitle = '+${entry.amount} Coins · +5 XP';
         amountText = '+${entry.amount} coins';
         statusColor = AppColors.emerald500;
-        statusIcon = entry.isPerfect ? LucideIcons.crown : LucideIcons.trophy;
+        statusIcon = entry.isPerfect ? LucideIcons.medal : LucideIcons.trophy;
       case ArenaLedgerMatchOutcome.loss:
         label = context.tr('arena.defeat', fallback: 'Defeat');
         subtitle = '+${entry.amount} Coins Consolation';
