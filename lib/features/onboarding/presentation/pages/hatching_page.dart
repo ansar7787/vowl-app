@@ -14,6 +14,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:confetti/confetti.dart';
 
@@ -77,23 +78,30 @@ class _HatchingPageState extends State<HatchingPage> {
 
   /// Pre-warms the native TTS engine, voice list, and preferences in the background
   /// while the user is viewing and tapping the egg, removing the 1-2s delay.
-  void _preWarmTtsEngine() {
+  Future<void> _preWarmTtsEngine() async {
     try {
-      if (sl.isRegistered<TtsService>()) {
-        final locale = sl.isRegistered<LocaleService>()
-            ? sl<LocaleService>().currentLocale
-            : const Locale('en');
-        final ttsLang = _mapLocaleToTtsLanguage(locale.languageCode);
-        sl<TtsService>().preWarm(locale: ttsLang);
+      if (!sl.isRegistered<TtsService>()) return;
+      final locale = sl.isRegistered<LocaleService>()
+          ? sl<LocaleService>().currentLocale
+          : const Locale('en');
+      final nonEnglishTag = _mapNonEnglishTtsLanguage(locale.languageCode);
+      if (nonEnglishTag != null) {
+        await sl<TtsService>().preWarm(locale: nonEnglishTag);
+      } else {
+        final preset = await TtsVoiceHelper.getSavedPreset();
+        await sl<TtsService>().preWarm(
+          locale: TtsVoiceHelper.resolveLocaleForPreset(preset),
+          preset: preset,
+        );
       }
     } catch (_) {}
   }
 
-  /// Maps a locale language code to a TTS-compatible language tag.
-  /// Falls back to en-US for unsupported languages.
-  String _mapLocaleToTtsLanguage(String languageCode) {
+  /// Maps non-English UI locales to their matching TTS language tags.
+  /// Returns `null` for English or unknown codes so the user's selected
+  /// pronunciation preset (e.g. `en-IN`, `en-GB`, `en-AU`, `en-US`) applies.
+  String? _mapNonEnglishTtsLanguage(String languageCode) {
     const map = {
-      'en': 'en-US',
       'hi': 'hi-IN',
       'es': 'es-ES',
       'pt': 'pt-BR',
@@ -112,7 +120,7 @@ class _HatchingPageState extends State<HatchingPage> {
       'bn': 'bn-IN',
       'gu': 'gu-IN',
     };
-    return map[languageCode] ?? 'en-US';
+    return map[languageCode];
   }
 
   void _onTapEgg() {
@@ -201,12 +209,25 @@ class _HatchingPageState extends State<HatchingPage> {
           }
         }
 
+        final introMessage = _getIntroMessage(context);
         final locale = sl.isRegistered<LocaleService>()
             ? sl<LocaleService>().currentLocale
             : const Locale('en');
-        final ttsLang = _mapLocaleToTtsLanguage(locale.languageCode);
+        final nonEnglishTag = _mapNonEnglishTtsLanguage(locale.languageCode);
+        final String ttsLang;
+        if (nonEnglishTag != null) {
+          ttsLang = nonEnglishTag;
+        } else {
+          final preset = await TtsVoiceHelper.getSavedPreset();
+          ttsLang = TtsVoiceHelper.resolveLocaleForPreset(preset);
+        }
+        if (!mounted) return;
 
-        await tts.speak(_getIntroMessage(context), locale: ttsLang, rate: 0.5);
+        await tts.speak(
+          introMessage,
+          locale: ttsLang,
+          rate: TtsVoiceHelper.scaleExplicitRate(0.5),
+        );
       } else {
         _startTypewriter();
       }

@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// Buddy head, used as the profile avatar on slide 4 and player avatar on slide 5.
+/// Buddy head avatar used by the Duel scene (slide 4).
 const String kVowlyHead = 'assets/images/vowly_head.webp';
 
 /// Every illustration is authored on a 360×320 stage. Each slide is a stack of
@@ -72,11 +72,6 @@ Widget _scaleAt(double px, double py, double s, Widget c) => Transform.scale(
   alignment: Alignment(px / (kStageW / 2) - 1, py / (kStageH / 2) - 1),
   child: c,
 );
-Widget _rotateAt(double px, double py, double a, Widget c) => Transform.rotate(
-  angle: a,
-  alignment: Alignment(px / (kStageW / 2) - 1, py / (kStageH / 2) - 1),
-  child: c,
-);
 
 // ── public widget ──────────────────────────────────────────────────────────
 
@@ -100,7 +95,6 @@ class OnboardingIllustration extends StatelessWidget {
     'Illustration: a microphone with sound waves, speech bubbles and a word-puzzle tile',
     'Illustration: a phone camera scanning a plant, next to an open book and a vocabulary card',
     'Illustration: an open sticker album with a medal, gift, hat and sunglasses rewards',
-    'Illustration: a progress dashboard with a bar chart, progress ring and a globe',
     'Illustration: two players facing off in a 1 vs 1 real-time word duel with cards, stopwatch and trophy',
   ];
 
@@ -110,7 +104,7 @@ class OnboardingIllustration extends StatelessWidget {
       0 => _SpeechScene(entrance: entrance, ambient: ambient),
       1 => _ScanScene(entrance: entrance, ambient: ambient),
       2 => _RewardsScene(entrance: entrance, ambient: ambient),
-      3 => _ProgressScene(entrance: entrance, ambient: ambient),
+      3 => _DuelScene(entrance: entrance, ambient: ambient),
       _ => _DuelScene(entrance: entrance, ambient: ambient),
     };
     return Semantics(
@@ -432,139 +426,7 @@ class _RewardsScene extends StatelessWidget {
   }
 }
 
-// ── Slide 4 · progress ─────────────────────────────────────────────────────
-
-class _ProgressScene extends StatelessWidget {
-  const _ProgressScene({required this.entrance, required this.ambient});
-  final Animation<double> entrance, ambient;
-
-  @override
-  Widget build(BuildContext context) {
-    final both = Listenable.merge([entrance, ambient]);
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        _still('progress', 'base'),
-        _fx(both, 'progress', 'card', (c) {
-          final e = _seg(entrance, 0, .42);
-          return _fade(e, _shift(0, (1 - e) * 14, c));
-        }),
-        // Buddy head as the profile avatar (the only place the buddy appears).
-        Positioned(
-          left: 33,
-          top: 77,
-          width: 30,
-          height: 30,
-          child: AnimatedBuilder(
-            animation: entrance,
-            child: ClipOval(
-              child: Image.asset(
-                kVowlyHead,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
-            ),
-            builder: (context, child) => _fade(_seg(entrance, 0, .32), child!),
-          ),
-        ),
-        Positioned.fill(
-          child: AnimatedBuilder(
-            animation: entrance,
-            builder: (context, _) =>
-                CustomPaint(painter: _ChartPainter(entrance: entrance.value)),
-          ),
-        ),
-        // Globe: gentle float + tiny tilt.
-        _fx(both, 'progress', 'globe', (c) {
-          final e = _seg(entrance, 0, .42);
-          return _fade(
-            e,
-            _shift(
-              0,
-              _wave(ambient) * 4,
-              _rotateAt(292, 78, _wave(ambient) * .05, c),
-            ),
-          );
-        }),
-        for (var i = 0; i < 3; i++)
-          _fx(entrance, 'progress', 'chip${i + 1}', (c) {
-            final e = _seg(entrance, .24 + i * .09, .62 + i * .09);
-            return _fade(e, _shift(0, (1 - e) * 6, c));
-          }),
-        _fx(
-          entrance,
-          'progress',
-          'waves',
-          (c) => _fade(_seg(entrance, .30, .75), c),
-        ),
-      ],
-    );
-  }
-}
-
-/// Bars (with 3D tops) + ring. Decorative sample shapes – no numbers shown.
-class _ChartPainter extends CustomPainter {
-  const _ChartPainter({required this.entrance});
-  final double entrance;
-
-  static const _targets = [.38, .56, .50, .92];
-
-  double _p(double begin, double end, [Curve c = Curves.easeOutCubic]) =>
-      c.transform(((entrance - begin) / (end - begin)).clamp(0.0, 1.0));
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const baseline = 204.0, left = 52.0, step = 23.0, barW = 15.0, maxH = 66.0;
-    for (var i = 0; i < _targets.length; i++) {
-      final h = maxH * _targets[i] * _p(.08 + i * .08, .54 + i * .08);
-      if (h <= 0) continue;
-      final hero = i == _targets.length - 1;
-      final x = left + i * step, y = baseline - h;
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(x, y, barW, h),
-          const Radius.circular(4),
-        ),
-        Paint()
-          ..color = hero ? const Color(0xFF6366F1) : const Color(0xFFC7D2FE),
-      );
-      canvas.drawPath(
-        Path()
-          ..moveTo(x, y + 3)
-          ..lineTo(x + 5, y - 3)
-          ..lineTo(x + 20, y - 3)
-          ..lineTo(x + 15, y + 3)
-          ..close(),
-        Paint()
-          ..color = hero ? const Color(0xFF4F46E5) : const Color(0xFFA5B4FC),
-      );
-    }
-
-    const c = Offset(186, 160);
-    const r = 24.0;
-    final track = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 8
-      ..strokeCap = StrokeCap.round
-      ..color = const Color(0xFFE0E7FF);
-    canvas.drawCircle(c, r, track);
-    final sweep = 2 * math.pi * .72 * _p(.18, .70);
-    if (sweep > 0) {
-      canvas.drawArc(
-        Rect.fromCircle(center: c, radius: r),
-        -math.pi / 2,
-        sweep,
-        false,
-        track..color = const Color(0xFF6366F1),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ChartPainter o) => o.entrance != entrance;
-}
-
-// ── Slide 5 · 1 vs 1 duel ──────────────────────────────────────────────────
+// ── Slide 4 · 1 vs 1 duel ──────────────────────────────────────────────────
 
 class _DuelScene extends StatelessWidget {
   const _DuelScene({required this.entrance, required this.ambient});

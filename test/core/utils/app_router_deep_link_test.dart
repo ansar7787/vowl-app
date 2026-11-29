@@ -1,5 +1,17 @@
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/welcome_setup_service.dart';
+import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+
+class _MockFirebaseUser extends Mock implements firebase_auth.User {}
+
+class _MockUserMetadata extends Mock implements firebase_auth.UserMetadata {}
+
+class _MockUserInfo extends Mock implements firebase_auth.UserInfo {}
 
 void main() {
   group('AppRouter.normalizeDeepLink', () {
@@ -76,5 +88,163 @@ void main() {
       expect(AppRouter.normalizeDeepLink(Uri.parse('/home')), isNull);
       expect(AppRouter.normalizeDeepLink(Uri.parse('/profile')), isNull);
     });
+  });
+
+  group('AppRouter.resolveRedirectForState (welcome setup persistence)', () {
+    final verifiedUser = AuthState.authenticated(
+      const UserEntity(
+        id: 'u1',
+        email: 'aria@vowl.app',
+        displayName: 'Aria',
+        isEmailVerified: true,
+      ),
+    );
+
+    setUp(() async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      SharedPreferences.setMockInitialValues({});
+      await WelcomeSetupService.resetSetup();
+    });
+
+    tearDown(() async {
+      await WelcomeSetupService.resetSetup();
+    });
+
+    test(
+      'returns user from /home back to welcomeSetupRoute while setup is pending',
+      () async {
+        await WelcomeSetupService.markPending();
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/home'),
+            authState: verifiedUser,
+          ),
+          '/welcome-setup?name=Aria',
+        );
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/welcome-setup'),
+            authState: verifiedUser,
+          ),
+          isNull,
+        );
+      },
+    );
+
+    test(
+      'allows /home once completeSetup finishes and for existing users with no pending flag',
+      () async {
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/home'),
+            authState: verifiedUser,
+          ),
+          isNull,
+        );
+
+        await WelcomeSetupService.markPending();
+        await WelcomeSetupService.completeSetup();
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/home'),
+            authState: verifiedUser,
+          ),
+          isNull,
+        );
+      },
+    );
+  });
+
+  group('AppRouter.resolveRedirectForState (OAuth vs Email verification)', () {
+    setUp(() async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      SharedPreferences.setMockInitialValues({});
+      await WelcomeSetupService.resetSetup();
+    });
+
+    tearDown(() async {
+      await WelcomeSetupService.resetSetup();
+    });
+
+    test(
+      'routes new Google Sign-In user straight to welcomeSetup even if cached entity lags isEmailVerified',
+      () {
+        final fbUser = _MockFirebaseUser();
+        final metadata = _MockUserMetadata();
+        final googleInfo = _MockUserInfo();
+        final now = DateTime.now();
+
+        when(() => metadata.creationTime).thenReturn(now);
+        when(() => metadata.lastSignInTime).thenReturn(now);
+        when(() => googleInfo.providerId).thenReturn('google.com');
+        when(() => fbUser.emailVerified).thenReturn(true);
+        when(() => fbUser.providerData).thenReturn([googleInfo]);
+        when(() => fbUser.metadata).thenReturn(metadata);
+        when(() => fbUser.displayName).thenReturn('Aria');
+
+        final laggingAuthState = AuthState.authenticated(
+          const UserEntity(
+            id: 'g1',
+            email: 'aria@gmail.com',
+            displayName: 'Aria',
+            isEmailVerified: false,
+          ),
+        );
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/signup'),
+            authState: laggingAuthState,
+            firebaseUser: fbUser,
+          ),
+          '/welcome-setup?name=Aria',
+        );
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/login'),
+            authState: laggingAuthState,
+            firebaseUser: fbUser,
+          ),
+          '/welcome-setup?name=Aria',
+        );
+      },
+    );
+
+    test(
+      'routes unverified email/password signup user to /verify-email',
+      () {
+        final fbUser = _MockFirebaseUser();
+        final metadata = _MockUserMetadata();
+        final passwordInfo = _MockUserInfo();
+        final now = DateTime.now();
+
+        when(() => metadata.creationTime).thenReturn(now);
+        when(() => metadata.lastSignInTime).thenReturn(now);
+        when(() => passwordInfo.providerId).thenReturn('password');
+        when(() => fbUser.emailVerified).thenReturn(false);
+        when(() => fbUser.providerData).thenReturn([passwordInfo]);
+        when(() => fbUser.metadata).thenReturn(metadata);
+
+        final unverifiedEmailState = AuthState.authenticated(
+          const UserEntity(
+            id: 'e1',
+            email: 'aria@vowl.app',
+            displayName: 'Aria',
+            isEmailVerified: false,
+          ),
+        );
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/signup'),
+            authState: unverifiedEmailState,
+            firebaseUser: fbUser,
+          ),
+          '/verify-email',
+        );
+      },
+    );
   });
 }

@@ -10,14 +10,14 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 /// Modal bottom sheet allowing users to customize speech pronunciation voice style.
 /// Designed with responsive layout to prevent overflows across all screen sizes and text scales.
-/// Supports Freemium monetization: free users can preview all voices, while premium voices
-/// gracefully trigger [AppRouter.premiumRoute] when tapped for selection.
+/// All standard regional & style voice presets are free for every learner.
 class TtsVoiceSelectionBottomSheet extends StatefulWidget {
   final TtsVoicePreset initialPreset;
   final bool? isPremium;
@@ -59,6 +59,8 @@ class TtsVoiceSelectionBottomSheet extends StatefulWidget {
 class _TtsVoiceSelectionBottomSheetState
     extends State<TtsVoiceSelectionBottomSheet> {
   late TtsVoicePreset _selectedPreset;
+  double _speedMultiplier = TtsVoiceHelper.defaultSpeedMultiplier;
+  bool _slowPracticeMode = false;
   String? _currentlyPlayingId;
   StreamSubscription<AuthState>? _authSubscription;
 
@@ -81,12 +83,14 @@ class _TtsVoiceSelectionBottomSheetState
     _selectedPreset = (widget.initialPreset.isPremium && !_isPremium)
         ? TtsVoicePreset.clearGuide
         : widget.initialPreset;
+    TtsVoiceHelper.syncPremiumStatusHint(widget.isPremium);
+    _loadVoiceStudioState();
 
     try {
       if (di.sl.isRegistered<AuthBloc>()) {
         _authSubscription = di.sl<AuthBloc>().stream.listen((_) {
           if (mounted) {
-            setState(() {});
+            _loadVoiceStudioState();
           }
         });
       }
@@ -94,7 +98,33 @@ class _TtsVoiceSelectionBottomSheetState
   }
 
   @override
+  void didUpdateWidget(covariant TtsVoiceSelectionBottomSheet oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isPremium != widget.isPremium) {
+      TtsVoiceHelper.syncPremiumStatusHint(widget.isPremium);
+      _loadVoiceStudioState();
+    }
+  }
+
+  Future<void> _loadVoiceStudioState() async {
+    await TtsVoiceHelper.loadVoiceStudioSettings();
+    final isPrem = _isPremium;
+    final savedSpeed = await TtsVoiceHelper.getSavedSpeedMultiplier(
+      isPremium: isPrem,
+    );
+    final savedSlow = await TtsVoiceHelper.isSlowPracticeMode(
+      isPremium: isPrem,
+    );
+    if (!mounted) return;
+    setState(() {
+      _speedMultiplier = savedSpeed;
+      _slowPracticeMode = savedSlow;
+    });
+  }
+
+  @override
   void dispose() {
+    TtsVoiceHelper.syncPremiumStatusHint(null);
     _authSubscription?.cancel();
     try {
       if (di.sl.isRegistered<TtsService>()) {
@@ -173,7 +203,7 @@ class _TtsVoiceSelectionBottomSheetState
       if (!mounted) return;
 
       if (!widget.showUpgradePaywall) {
-        // Post-signup/login mode: Do not show hard paywall. Show polite informational guidance.
+        // Post-signup/discovery mode: Do not show hard paywall. Show polite informational guidance.
         _showPostSignupVoiceInfoDialog();
         return;
       }
@@ -183,7 +213,7 @@ class _TtsVoiceSelectionBottomSheetState
 
       // Re-check premium status upon return and refresh UI immediately
       if (mounted) {
-        setState(() {});
+        await _loadVoiceStudioState();
         if (_isPremium) {
           await _applyPresetSelection(preset);
         }
@@ -192,6 +222,103 @@ class _TtsVoiceSelectionBottomSheetState
     }
 
     await _applyPresetSelection(preset);
+  }
+
+  Future<void> _openProUpgradeOrInfo() async {
+    di.sl<HapticService>().selection();
+    try {
+      if (di.sl.isRegistered<TtsService>()) {
+        await di.sl<TtsService>().stop();
+      }
+    } catch (_) {}
+    if (mounted) {
+      setState(() {
+        _currentlyPlayingId = null;
+      });
+    }
+    if (!mounted) return;
+
+    if (!widget.showUpgradePaywall) {
+      _showPostSignupVoiceInfoDialog();
+      return;
+    }
+
+    await context.push(AppRouter.premiumRoute);
+    if (mounted) {
+      await _loadVoiceStudioState();
+    }
+  }
+
+  Future<void> _toggleSlowPracticeMode(bool enabled) async {
+    if (!_isPremium) {
+      await _openProUpgradeOrInfo();
+      return;
+    }
+    di.sl<HapticService>().selection();
+    final wasPlaying = _currentlyPlayingId != null;
+    setState(() {
+      _slowPracticeMode = enabled;
+      _currentlyPlayingId = null;
+    });
+    await TtsVoiceHelper.saveSlowPracticeMode(enabled);
+    try {
+      if (di.sl.isRegistered<TtsService>()) {
+        if (wasPlaying) {
+          await di.sl<TtsService>().stop();
+        }
+        await di.sl<TtsService>().reloadVoice();
+      }
+    } catch (_) {}
+  }
+
+  double _snapSpeed(double multiplier) {
+    final clamped = multiplier.clamp(
+      TtsVoiceHelper.minSpeedMultiplier,
+      TtsVoiceHelper.maxSpeedMultiplier,
+    );
+    return (clamped * 20).round() / 20.0;
+  }
+
+  void _onSpeedSliderChanged(double multiplier) {
+    if (!_isPremium) return;
+    final snapped = _snapSpeed(multiplier);
+    if (snapped == _speedMultiplier && !_slowPracticeMode) return;
+    di.sl<HapticService>().selection();
+    setState(() {
+      _speedMultiplier = snapped;
+      _slowPracticeMode = false;
+    });
+  }
+
+  Future<void> _updateSpeechSpeed(double multiplier) async {
+    if (!_isPremium) {
+      await _openProUpgradeOrInfo();
+      return;
+    }
+    final clamped = _snapSpeed(multiplier);
+    final wasPlaying = _currentlyPlayingId != null;
+    setState(() {
+      _speedMultiplier = clamped;
+      _slowPracticeMode = false;
+      if (wasPlaying) {
+        _currentlyPlayingId = null;
+      }
+    });
+    await TtsVoiceHelper.saveSlowPracticeMode(false);
+    await TtsVoiceHelper.saveSpeedMultiplier(clamped);
+    try {
+      if (di.sl.isRegistered<TtsService>()) {
+        if (wasPlaying) {
+          await di.sl<TtsService>().stop();
+        }
+        await di.sl<TtsService>().reloadVoice();
+      }
+    } catch (_) {}
+  }
+
+  String _formatSpeedLabel(double value) {
+    final text = value.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
+    return '${text}x';
   }
 
   void _showPostSignupVoiceInfoDialog() {
@@ -217,7 +344,7 @@ class _TtsVoiceSelectionBottomSheetState
           child: Icon(LucideIcons.crown, color: AppColors.amber500, size: 24.r),
         ),
         title: Text(
-          'Premium Voice Accent',
+          context.tr('voice_studio.pro_info_title', fallback: 'Pro Voice Studio'),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'Outfit',
@@ -227,7 +354,11 @@ class _TtsVoiceSelectionBottomSheetState
           ),
         ),
         content: Text(
-          'Free accounts start with standard natural voices. You can unlock British, US, Australian, and Indian accents anytime with Vowl Premium.\n\nIf you already have a Premium subscription, simply log in to get full instant access.',
+          context.tr(
+            'voice_studio.pro_info_body',
+            fallback:
+                'All 6 accent voices are free! Upgrade to Vowl Premium anytime for Slow Practice Mode (0.65x) and custom speech speed (0.5x–1.5x).',
+          ),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'Outfit',
@@ -401,7 +532,10 @@ class _TtsVoiceSelectionBottomSheetState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Pronunciation Voice',
+                        context.tr(
+                          'settings.pronunciation_voice',
+                          fallback: 'Pronunciation Voice',
+                        ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 18.sp,
@@ -791,35 +925,49 @@ class _TtsVoiceSelectionBottomSheetState
               );
             }),
 
-            SizedBox(height: 12.h),
+            SizedBox(height: 8.h),
+
+            // Pro Voice Studio (Slow Practice Mode & Custom Speed Control)
+            _buildProVoiceStudio(
+              context,
+              isDark: isDark,
+              isMidnight: isMidnight,
+              borderColor: borderColor,
+              isUserPremium: isUserPremium,
+            ),
+
+            SizedBox(height: 14.h),
 
             // Bottom Action Button
-            SizedBox(
-              width: double.infinity,
-              height: 50.h,
-              child: ScaleButton(
-                onTap: _closeSheet,
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.indigo500,
-                    borderRadius: BorderRadius.circular(16.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.indigo500.withValues(alpha: 0.35),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
+            Semantics(
+              button: true,
+              child: SizedBox(
+                width: double.infinity,
+                height: 50.h,
+                child: ScaleButton(
+                  onTap: _closeSheet,
+                  child: Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.indigo500,
+                      borderRadius: BorderRadius.circular(16.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.indigo500.withValues(alpha: 0.35),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      context.tr('common.done', fallback: 'Done'),
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        letterSpacing: 0.3,
                       ),
-                    ],
-                  ),
-                  child: Text(
-                    'Done',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                      letterSpacing: 0.3,
                     ),
                   ),
                 ),
@@ -827,6 +975,408 @@ class _TtsVoiceSelectionBottomSheetState
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildProVoiceStudio(
+    BuildContext context, {
+    required bool isDark,
+    required bool isMidnight,
+    required Color borderColor,
+    required bool isUserPremium,
+  }) {
+    final cardBg = isMidnight
+        ? const Color(0xFF0F1523)
+        : (isDark ? const Color(0xFF161F33) : AppColors.slate50);
+    final activeMultiplier = isUserPremium
+        ? (_slowPracticeMode
+              ? TtsVoiceHelper.slowPracticeMultiplier
+              : _speedMultiplier)
+        : TtsVoiceHelper.defaultSpeedMultiplier;
+    final sliderValue = activeMultiplier.clamp(
+      TtsVoiceHelper.minSpeedMultiplier,
+      TtsVoiceHelper.maxSpeedMultiplier,
+    );
+    const presetSpeeds = [0.75, 1.0, 1.25];
+
+    return Container(
+      padding: EdgeInsets.all(14.r),
+      decoration: BoxDecoration(
+        color: cardBg,
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(
+          color: isUserPremium
+              ? AppColors.indigo500.withValues(alpha: 0.35)
+              : borderColor,
+          width: 1.0,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                LucideIcons.sliders,
+                size: 16.r,
+                color: AppColors.indigo500,
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Text(
+                  context.tr(
+                    'voice_studio.title',
+                    fallback: 'Pro Voice Studio',
+                  ),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (isUserPremium) ...[
+                _AudioPreviewButton(
+                  isPlaying: _currentlyPlayingId == _selectedPreset.id,
+                  isSelected: true,
+                  isDark: isDark,
+                  tooltip: 'Test studio voice speed',
+                  stopTooltip: 'Stop studio voice sample',
+                  onTap: () => _playPreview(_selectedPreset),
+                ),
+                SizedBox(width: 6.w),
+              ],
+              GestureDetector(
+                onTap: isUserPremium ? null : _openProUpgradeOrInfo,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 7.w,
+                    vertical: 2.5.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? const Color(0xFF261D0C)
+                        : const Color(0xFFFEF3C7),
+                    borderRadius: BorderRadius.circular(6.r),
+                    border: Border.all(
+                      color: isDark
+                          ? const Color(0xFF453314)
+                          : const Color(0xFFFDE68A),
+                      width: 0.8,
+                    ),
+                  ),
+                  child: Text(
+                    isUserPremium
+                        ? context.tr(
+                            'voice_studio.unlocked_pill',
+                            fallback: 'UNLOCKED',
+                          )
+                        : context.tr(
+                            'voice_studio.pro_pill',
+                            fallback: 'PRO',
+                          ),
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 9.5.sp,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.7,
+                      color: isDark
+                          ? const Color(0xFFFBBF24)
+                          : const Color(0xFFD97706),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 12.h),
+
+          // 1. Slow Practice Mode
+          Semantics(
+            toggled: isUserPremium && _slowPracticeMode,
+            label: context.tr(
+              'voice_studio.slow_mode_title',
+              fallback: 'Slow Practice Mode',
+            ),
+            child: InkWell(
+              onTap: () => _toggleSlowPracticeMode(!_slowPracticeMode),
+              borderRadius: BorderRadius.circular(12.r),
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 4.h),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 34.r,
+                      height: 34.r,
+                      decoration: BoxDecoration(
+                        color: AppColors.teal500.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Icon(
+                        Icons.slow_motion_video_rounded,
+                        size: 18.r,
+                        color: AppColors.teal500,
+                      ),
+                    ),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            context.tr(
+                              'voice_studio.slow_mode_title',
+                              fallback: 'Slow Practice Mode',
+                            ),
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 13.5.sp,
+                              fontWeight: FontWeight.w700,
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(
+                            context.tr(
+                              'voice_studio.slow_mode_subtitle',
+                              fallback: 'Gentle 0.65x pace for syllable clarity',
+                            ),
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.sp,
+                              color: isDark ? Colors.white54 : Colors.black54,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
+                    if (!isUserPremium)
+                      _buildProLockCircle(isDark)
+                    else
+                      Switch(
+                        value: _slowPracticeMode,
+                        onChanged: _toggleSlowPracticeMode,
+                        activeThumbColor: Colors.white,
+                        activeTrackColor: AppColors.teal500,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: 10.h),
+            child: Divider(
+              height: 1,
+              color: isDark
+                  ? Colors.white.withValues(alpha: 0.08)
+                  : AppColors.slate200,
+            ),
+          ),
+
+          // 2. Speech Speed Slider & Quick Presets
+          Row(
+            children: [
+              Icon(
+                LucideIcons.gauge,
+                size: 16.r,
+                color: AppColors.indigo500,
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Text(
+                  context.tr(
+                    'voice_studio.speed_title',
+                    fallback: 'Speech Speed',
+                  ),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.5.sp,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Builder(
+                builder: (_) {
+                  final badgeAccent = (_slowPracticeMode && isUserPremium)
+                      ? AppColors.teal500
+                      : AppColors.indigo500;
+                  return Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 3.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: badgeAccent.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: Text(
+                      _formatSpeedLabel(activeMultiplier),
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 11.5.sp,
+                        fontWeight: FontWeight.w800,
+                        color: badgeAccent,
+                      ),
+                    ),
+                  );
+                },
+              ),
+              if (!isUserPremium) ...[
+                SizedBox(width: 6.w),
+                _buildProLockCircle(isDark),
+              ],
+            ],
+          ),
+
+          GestureDetector(
+            onTap: isUserPremium ? null : _openProUpgradeOrInfo,
+            behavior: HitTestBehavior.opaque,
+            child: AbsorbPointer(
+              absorbing: !isUserPremium,
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  activeTrackColor: isUserPremium
+                      ? AppColors.indigo500
+                      : (isDark ? Colors.white24 : AppColors.slate300),
+                  inactiveTrackColor: isDark
+                      ? Colors.white12
+                      : AppColors.slate200,
+                  thumbColor: isUserPremium
+                      ? AppColors.indigo500
+                      : (isDark ? Colors.white38 : AppColors.slate400),
+                  overlayColor: AppColors.indigo500.withValues(alpha: 0.14),
+                  trackHeight: 4.h,
+                ),
+                child: Slider(
+                  value: sliderValue,
+                  min: TtsVoiceHelper.minSpeedMultiplier,
+                  max: TtsVoiceHelper.maxSpeedMultiplier,
+                  divisions: 20,
+                  label: _formatSpeedLabel(sliderValue),
+                  onChanged: isUserPremium ? _onSpeedSliderChanged : null,
+                  onChangeEnd: isUserPremium ? _updateSpeechSpeed : null,
+                ),
+              ),
+            ),
+          ),
+
+          Row(
+            children: [
+              for (int i = 0; i < presetSpeeds.length; i++) ...[
+                Expanded(
+                  child: _buildSpeedPresetChip(
+                    speed: presetSpeeds[i],
+                    isActive:
+                        !(_slowPracticeMode && isUserPremium) &&
+                        (activeMultiplier - presetSpeeds[i]).abs() < 0.025,
+                    isDark: isDark,
+                    borderColor: borderColor,
+                  ),
+                ),
+                if (i < presetSpeeds.length - 1) SizedBox(width: 8.w),
+              ],
+            ],
+          ),
+
+          if (isUserPremium && _slowPracticeMode) ...[
+            SizedBox(height: 8.h),
+            Text(
+              context.tr(
+                'voice_studio.slow_active_hint',
+                fallback:
+                    'Slow Practice Mode is active. Use the slider anytime for a custom speed.',
+              ),
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 10.5.sp,
+                color: AppColors.teal500,
+                fontWeight: FontWeight.w600,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSpeedPresetChip({
+    required double speed,
+    required bool isActive,
+    required bool isDark,
+    required Color borderColor,
+  }) {
+    return Semantics(
+      button: true,
+      selected: isActive,
+      child: GestureDetector(
+        onTap: () => _updateSpeechSpeed(speed),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: EdgeInsets.symmetric(vertical: 7.h),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: isActive
+                ? AppColors.indigo500
+                : (isDark
+                      ? Colors.white.withValues(alpha: 0.06)
+                      : Colors.white),
+            borderRadius: BorderRadius.circular(10.r),
+            border: Border.all(
+              color: isActive ? AppColors.indigo500 : borderColor,
+              width: 1,
+            ),
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              _formatSpeedLabel(speed),
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
+                color: isActive
+                    ? Colors.white
+                    : (isDark ? Colors.white70 : AppColors.slate700),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProLockCircle(bool isDark) {
+    return Container(
+      width: 22.r,
+      height: 22.r,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: isDark
+            ? Colors.white.withValues(alpha: 0.05)
+            : Colors.black.withValues(alpha: 0.04),
+        border: Border.all(
+          color: isDark ? Colors.white12 : Colors.black12,
+          width: 1,
+        ),
+      ),
+      child: Icon(
+        LucideIcons.lock,
+        size: 11.r,
+        color: isDark ? Colors.white38 : Colors.black38,
       ),
     );
   }
@@ -838,12 +1388,16 @@ class _AudioPreviewButton extends StatefulWidget {
   final bool isPlaying;
   final bool isSelected;
   final bool isDark;
+  final String? tooltip;
+  final String? stopTooltip;
   final VoidCallback onTap;
 
   const _AudioPreviewButton({
     required this.isPlaying,
     required this.isSelected,
     required this.isDark,
+    this.tooltip,
+    this.stopTooltip,
     required this.onTap,
   });
 
@@ -891,15 +1445,15 @@ class _AudioPreviewButtonState extends State<_AudioPreviewButton>
     final activeColor = AppColors.indigo500;
     final idleColor = widget.isDark ? Colors.white54 : Colors.black45;
 
+    final tooltipLabel = widget.isPlaying
+        ? (widget.stopTooltip ?? 'Stop voice sample')
+        : (widget.tooltip ?? 'Listen to voice sample');
+
     return Tooltip(
-      message: widget.isPlaying
-          ? 'Stop voice sample'
-          : 'Listen to voice sample',
+      message: tooltipLabel,
       child: Semantics(
         button: true,
-        label: widget.isPlaying
-            ? 'Stop voice sample'
-            : 'Listen to voice sample',
+        label: tooltipLabel,
         child: Material(
           color: Colors.transparent,
           child: InkWell(

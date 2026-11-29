@@ -13,6 +13,7 @@ import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/login_cubit.dart';
 import 'package:vowl/features/auth/presentation/widgets/login_widgets.dart';
@@ -103,8 +104,11 @@ class _LoginViewState extends State<LoginView> {
                 final name = (authName != null && authName.trim().isNotEmpty)
                     ? authName
                     : (user?.displayName ?? 'Traveler');
+                final targetRoute = !WelcomeSetupService.isCompletedCached
+                    ? AppRouter.welcomeSetupRoute
+                    : AppRouter.hatchingRoute;
                 context.go(
-                  '${AppRouter.hatchingRoute}?name=${Uri.encodeComponent(name)}',
+                  '$targetRoute?name=${Uri.encodeComponent(name)}',
                 );
               }
             }

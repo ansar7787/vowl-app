@@ -32,7 +32,11 @@ import 'package:vowl/core/utils/security_service.dart';
 import 'package:vowl/core/utils/production_guard.dart';
 import 'package:vowl/core/utils/offline_play_gate_service.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
+import 'package:vowl/core/utils/feature_badge_service.dart';
+import 'package:vowl/core/utils/voice_discovery_service.dart';
+import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/profile_bloc.dart';
@@ -117,11 +121,19 @@ void main() async {
   final firebaseFuture = safeInitializeFirebase();
   final securityFuture = safeCheckSecurity();
   final onboardingFuture = OnboardingService.loadCached();
+  final setupFuture = WelcomeSetupService.loadCached();
+  final voiceDiscoveryFuture = VoiceDiscoveryService.loadCached();
+  final featureBadgeFuture = FeatureBadgeService.loadCached();
+  final voiceStudioFuture = TtsVoiceHelper.loadVoiceStudioSettings();
 
   await dotEnvFuture;
   final FirebaseApp? firebaseApp = await firebaseFuture;
   final bool isSecure = await securityFuture;
   await onboardingFuture;
+  await setupFuture;
+  await voiceDiscoveryFuture;
+  await featureBadgeFuture;
+  await voiceStudioFuture;
   await OfflinePlayGateService.instance.init();
 
   if (firebaseApp != null) {

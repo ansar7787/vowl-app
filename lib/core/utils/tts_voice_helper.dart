@@ -27,21 +27,21 @@ enum TtsVoicePreset {
     'British Accent',
     'Refined UK English for IELTS & international study',
     Icons.travel_explore_rounded,
-    isPremium: true,
+    isPremium: false,
   ),
   australianAccent(
     'australian_accent',
     'Australian Accent',
     'Natural Aussie English pronunciation for global mastery',
     Icons.terrain_rounded,
-    isPremium: true,
+    isPremium: false,
   ),
   indianEnglish(
     'indian_english',
     'Indian English',
     'Clear South Asian English pronunciation & intonation',
     Icons.translate_rounded,
-    isPremium: true,
+    isPremium: false,
   ),
   systemDefault(
     'system_default',
@@ -79,11 +79,163 @@ class TtsVoiceHelper {
   TtsVoiceHelper._();
 
   static const String prefsKeyVoicePreset = 'tts_voice_preset';
+  static const String prefsKeySpeedMultiplier = 'tts_speed_multiplier';
+  static const String prefsKeySlowPracticeMode = 'tts_slow_practice_mode';
+
+  static const double defaultSpeechRate = 0.44;
+  static const double minSpeedMultiplier = 0.5;
+  static const double maxSpeedMultiplier = 1.5;
+  static const double defaultSpeedMultiplier = 1.0;
+  static const double slowPracticeMultiplier = 0.65;
+
   static TtsVoicePreset? _cachedPreset;
+  static double _cachedSpeedMultiplier = defaultSpeedMultiplier;
+  static bool _cachedSlowPracticeMode = false;
+  static bool _studioLoaded = false;
+  static bool? _sessionPremiumHint;
+
+  /// Updates an optional premium hint for contexts without a logged-in [AuthBloc]
+  /// (such as isolated widget tests passing an explicit `isPremium` parameter).
+  static void syncPremiumStatusHint(bool? isPremium) {
+    _sessionPremiumHint = isPremium;
+  }
+
+  static bool _resolveCurrentUserPremium() {
+    try {
+      if (di.sl.isRegistered<AuthBloc>()) {
+        final user = di.sl<AuthBloc>().state.user;
+        if (user != null) {
+          return user.isPremium;
+        }
+      }
+    } catch (_) {}
+    return _sessionPremiumHint ?? false;
+  }
 
   /// Invalidates the in-memory cached preset (forces re-reading from SharedPreferences).
   static void invalidatePresetCache() {
     _cachedPreset = null;
+  }
+
+  /// Resets in-memory Pro Voice Studio speed and slow-mode caches.
+  static void invalidateVoiceStudioCache() {
+    _cachedSpeedMultiplier = defaultSpeedMultiplier;
+    _cachedSlowPracticeMode = false;
+    _studioLoaded = false;
+    _sessionPremiumHint = null;
+  }
+
+  /// Pre-loads Pro Voice Studio speed and slow-mode settings from disk into memory.
+  static Future<void> loadVoiceStudioSettings({bool force = false}) async {
+    if (!force && _studioLoaded) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final savedSpeed =
+          prefs.getDouble(prefsKeySpeedMultiplier) ?? defaultSpeedMultiplier;
+      _cachedSpeedMultiplier = _normalizeMultiplier(savedSpeed);
+      _cachedSlowPracticeMode =
+          prefs.getBool(prefsKeySlowPracticeMode) ?? false;
+      _studioLoaded = true;
+    } catch (_) {
+      _cachedSpeedMultiplier = defaultSpeedMultiplier;
+      _cachedSlowPracticeMode = false;
+      _studioLoaded = true;
+    }
+  }
+
+  static double _normalizeMultiplier(double value) {
+    final clamped = value.clamp(minSpeedMultiplier, maxSpeedMultiplier);
+    return (clamped * 20).round() / 20.0;
+  }
+
+  /// Synchronous raw speed multiplier currently cached in memory (`0.5..1.5`).
+  static double get speedMultiplierCached => _cachedSpeedMultiplier;
+
+  /// Synchronous raw Slow Practice Mode toggle currently cached in memory.
+  static bool get slowPracticeModeCached => _cachedSlowPracticeMode;
+
+  /// Retrieves the persisted Pro speed multiplier, falling back to `1.0` for
+  /// free accounts.
+  static Future<double> getSavedSpeedMultiplier({
+    bool? isPremium,
+    bool force = false,
+  }) async {
+    await loadVoiceStudioSettings(force: force);
+    final premium = isPremium ?? _resolveCurrentUserPremium();
+    return premium ? _cachedSpeedMultiplier : defaultSpeedMultiplier;
+  }
+
+  /// Persists the custom speech speed multiplier (`0.5..1.5`) and syncs cache.
+  static Future<void> saveSpeedMultiplier(double multiplier) async {
+    final normalized = _normalizeMultiplier(multiplier);
+    _cachedSpeedMultiplier = normalized;
+    _studioLoaded = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setDouble(prefsKeySpeedMultiplier, normalized);
+    } catch (e) {
+      if (di.sl.isRegistered<AppLogger>()) {
+        di.sl<AppLogger>().warning(
+          'TtsVoiceHelper: Failed to persist speed multiplier: $e',
+          tag: 'TTS',
+        );
+      }
+    }
+  }
+
+  /// Retrieves whether Slow Practice Mode is persisted and active for a Pro user.
+  static Future<bool> isSlowPracticeMode({
+    bool? isPremium,
+    bool force = false,
+  }) async {
+    await loadVoiceStudioSettings(force: force);
+    final premium = isPremium ?? _resolveCurrentUserPremium();
+    return premium && _cachedSlowPracticeMode;
+  }
+
+  /// Persists the Slow Practice Mode preference and updates memory cache.
+  static Future<void> saveSlowPracticeMode(bool enabled) async {
+    _cachedSlowPracticeMode = enabled;
+    _studioLoaded = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(prefsKeySlowPracticeMode, enabled);
+    } catch (e) {
+      if (di.sl.isRegistered<AppLogger>()) {
+        di.sl<AppLogger>().warning(
+          'TtsVoiceHelper: Failed to persist slow practice mode: $e',
+          tag: 'TTS',
+        );
+      }
+    }
+  }
+
+  /// Effective playback multiplier accounting for Pro gating and Slow Mode.
+  static double getEffectiveSpeedMultiplier({bool? isPremium}) {
+    final premium = isPremium ?? _resolveCurrentUserPremium();
+    if (!premium) return defaultSpeedMultiplier;
+    if (_cachedSlowPracticeMode) return slowPracticeMultiplier;
+    return _cachedSpeedMultiplier.clamp(
+      minSpeedMultiplier,
+      maxSpeedMultiplier,
+    );
+  }
+
+  /// Effective native `flutter_tts` rate using [defaultSpeechRate] scaled by
+  /// Pro Voice Studio speed or Slow Practice Mode.
+  static double resolveEffectiveRate({bool? isPremium}) {
+    return (defaultSpeechRate *
+            getEffectiveSpeedMultiplier(isPremium: isPremium))
+        .clamp(0.18, 0.95);
+  }
+
+  /// Scales an explicit baseline rate (such as `SoundService.playTts` default)
+  /// proportionally to active Pro Voice Studio settings, returning [baseRate]
+  /// unchanged when at default `1.0x`.
+  static double scaleExplicitRate(double baseRate, {bool? isPremium}) {
+    final mult = getEffectiveSpeedMultiplier(isPremium: isPremium);
+    if (mult == defaultSpeedMultiplier) return baseRate;
+    return (baseRate * mult).clamp(0.18, 0.95);
   }
 
   /// Retrieves the saved voice preset or defaults to [TtsVoicePreset.clearGuide].
@@ -98,24 +250,6 @@ class TtsVoiceHelper {
       final id = prefs.getString(prefsKeyVoicePreset);
       final preset = TtsVoicePreset.fromId(id);
 
-      // If the saved preset is premium, verify active entitlement
-      if (preset.isPremium) {
-        try {
-          if (di.sl.isRegistered<AuthBloc>()) {
-            final authState = di.sl<AuthBloc>().state;
-            if (authState.status == AuthStatus.authenticated &&
-                !(authState.user?.isPremium ?? false)) {
-              _cachedPreset = TtsVoicePreset.clearGuide;
-              return TtsVoicePreset.clearGuide;
-            }
-            if (authState.status == AuthStatus.unauthenticated) {
-              _cachedPreset = TtsVoicePreset.clearGuide;
-              return TtsVoicePreset.clearGuide;
-            }
-          }
-        } catch (_) {}
-      }
-
       _cachedPreset = preset;
       return preset;
     } catch (e) {
@@ -128,22 +262,6 @@ class TtsVoiceHelper {
   static Future<void> savePreset(TtsVoicePreset preset) async {
     _cachedPreset = preset;
     try {
-      // Guard against saving premium presets for non-premium accounts
-      if (preset.isPremium) {
-        try {
-          if (di.sl.isRegistered<AuthBloc>()) {
-            final authState = di.sl<AuthBloc>().state;
-            if (authState.status == AuthStatus.authenticated &&
-                !(authState.user?.isPremium ?? false)) {
-              return;
-            }
-            if (authState.status == AuthStatus.unauthenticated) {
-              return;
-            }
-          }
-        } catch (_) {}
-      }
-
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(prefsKeyVoicePreset, preset.id);
     } catch (e) {
@@ -220,8 +338,7 @@ class TtsVoiceHelper {
       await tts.setLanguage(targetLocale);
 
       // 2. Cadence and Pitch Calibration
-      // Standard adult language learning mode: 0.44 speech rate with 1.0 natural pitch
-      await tts.setSpeechRate(0.44);
+      await tts.setSpeechRate(resolveEffectiveRate());
       await tts.setPitch(1.0);
 
       await tts.setVolume(1.0);

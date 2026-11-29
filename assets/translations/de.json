@@ -2583,7 +2583,31 @@
     "have_account": "Sie haben bereits ein Konto?",
     "log_in": "Anmelden",
     "skip": "Überspringen",
-    "step_indicator": "Schritt {0} von {1}"
+    "step_indicator": "Schritt {0} von {1}",
+    "step_counter": "{0} von {1}",
+    "go_to_slide": "Zu Folie {0}",
+    "feature_selected": "{0}, ausgewählt",
+    "feature_unselected": "{0}, nicht ausgewählt",
+    "slide1_headline": "Sprich Englisch voller Vertrauen",
+    "slide1_subtitle": "Spiele interaktive Übungen für deine Aussprache und flüssige Echtzeit-Gespräche.",
+    "slide1_f1": "Stimmtraining",
+    "slide1_f2": "Worträtsel",
+    "slide1_f3": "US- & UK-Stimmen",
+    "slide2_headline": "Übersetze 50+ Sprachen offline",
+    "slide2_subtitle": "Sofortige Offline-Übersetzungen und tägliche Vokabel-Booster für unterwegs.",
+    "slide2_f1": "Offline-Übersetzer",
+    "slide2_f2": "10 Wörter täglich",
+    "slide2_f3": "Offline-Modus",
+    "slide3_headline": "Entwickle eine feste Lernroutine",
+    "slide3_subtitle": "Sammle Tages-Streaks, schalte Outfits frei und feiere deinen echten Fortschritt.",
+    "slide3_f1": "Streak-Schilde",
+    "slide3_f2": "Outfits & Abzeichen",
+    "slide3_f3": "Verteiltes Lernen",
+    "slide4_headline": "Spiele Live-1v1-Wortduelle",
+    "slide4_subtitle": "Fordere Spieler weltweit heraus oder trainiere blitzschnell gegen smarte KI.",
+    "slide4_f1": "Live-Arena",
+    "slide4_f2": "Blitzrunden",
+    "slide4_f3": "Pokale & Münzen"
   },
   "practice": {
     "go_premium": "Entsperre unbegrenzte Meisterschaft",
@@ -2622,10 +2646,10 @@
     "feature_unlimited_practice": "Unbegrenztes Meisterschaftstraining",
     "feature_vip_badges": "VIP-ABZEICHEN",
     "feature_vip_loot": "Täglich 100 kostenlose Bonusmünzen",
-    "feature_world_accents": "Weltweite Sprachakzente (Britisch, US, AU & IN)",
+    "feature_world_accents": "Pro-Sprachstudio (0.5x–1.5x Tempo & Langsam-Modus)",
     "feature_zero_ads": "KEINE WERBUNG",
     "free_trial": "Kostenlose Testversion starten",
-    "hero_subtitle": "Meistere Englisch mit Premium-Funktionen",
+    "hero_subtitle": "20.000 werbefreie Level mit dem Pro-Sprachstudio\nAlles für sicheres Sprechen",
     "hero_title": "Unbegrenztes Wachstum.",
     "need_help": "Brauchen Sie Hilfe?",
     "no_network": "Keine Internetverbindung. Bitte überprüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
@@ -2669,7 +2693,9 @@
     "feature_arena_refuel": "Sofortiges 1v1-Arena-Auftanken (keine Werbung)",
     "hero_badge": "100 % WERBEFREI • 20.000+ LEVEL",
     "pillar_levels": "20.000 Level",
-    "pillar_levels_sub": "100 Spiele freigeschaltet"
+    "pillar_levels_sub": "100 Spiele freigeschaltet",
+    "pillar_accents": "Pro-Sprachstudio",
+    "pillar_accents_sub": "Tempo & Langsam"
   },
   "profile": {
     "picture_updated": "Profilfoto erfolgreich aktualisiert!",
@@ -2927,7 +2953,10 @@
     "title": "Einstellungen",
     "translation_language": "Übersetzungssprache",
     "translation_language_subtitle": "Wird für Hinweise und Erklärungen in Spielen verwendet",
-    "language_selection_subtitle": "App-Benutzeroberflächensprache"
+    "language_selection_subtitle": "App-Benutzeroberflächensprache",
+    "badge_new": "Neu",
+    "voice_test": "Testen",
+    "voice_playing": "Läuft"
   },
   "settings_dialogs": {
     "account_deleted_success": "Ihr Konto wurde erfolgreich gelöscht.",
@@ -4221,5 +4250,39 @@
     "play_duel_cta": "Arena-Duell spielen",
     "join_short": "Beitreten",
     "invite_short": "Einladen"
+  },
+  "welcome_setup": {
+    "title": "Richten wir dein Vowl ein",
+    "subtitle": "Wähle deine Sprachen und Lernstimme.",
+    "app_language_label": "App-Sprache",
+    "translation_label": "Text- & Sprachübersetzung",
+    "translation_default": "Zum Wählen tippen",
+    "start_learning": "Jetzt lernen!",
+    "settings_note": "Jederzeit in den Einstellungen änderbar",
+    "voice_label": "Aussprache-Stimme",
+    "voice_free_tag": "Alle gratis",
+    "voice_test": "Testen",
+    "voice_playing": "Läuft",
+    "translation_count_tag": "58 Sprachen",
+    "translation_prompt": "Zum Wählen tippen"
+  },
+  "voice_discovery": {
+    "title": "Schon gewusst?",
+    "tag": "Kostenlose Akzente",
+    "subtitle": "Du kannst deine Lernstimme anpassen! Teste US-, britisches, australisches oder indisches Englisch — alles kostenlos.",
+    "explore_cta": "Stimmen ansehen",
+    "later": "Später"
+  },
+  "voice_studio": {
+    "title": "Pro-Sprachstudio",
+    "pro_pill": "PRO",
+    "unlocked_pill": "AKTIV",
+    "slow_mode_title": "Langsam-Übungsmodus",
+    "slow_mode_subtitle": "Klares 0.65x-Tempo für deutliche Silben",
+    "slow_badge": "Langsam 0.65x",
+    "speed_title": "Sprechtempo",
+    "slow_active_hint": "Langsam-Modus aktiv — Regler jederzeit für eigenes Tempo ziehen",
+    "pro_info_title": "Pro-Sprachstudio",
+    "pro_info_body": "Alle 6 Akzente sind kostenlos! Hol dir Vowl Premium für den Langsam-Modus (0.65x) und individuelles Tempo (0.5x–1.5x)."
   }
 }

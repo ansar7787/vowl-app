@@ -134,7 +134,7 @@ class PremiumHero extends StatelessWidget {
                   String subtitle = context.tr(
                     'premium.hero_subtitle',
                     fallback:
-                        '20,000 ad-free levels with real US & UK voices\nEverything you need to speak with confidence',
+                        '20,000 ad-free levels with Pro Voice Studio controls\nEverything you need to speak with confidence',
                   );
                   if (subtitle.endsWith('.') ||
                       subtitle.endsWith('।') ||

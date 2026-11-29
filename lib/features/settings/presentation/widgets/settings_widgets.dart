@@ -125,6 +125,7 @@ class SettingsTile extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget? trailing;
   final bool isDestructive;
+  final bool showNewBadge;
 
   const SettingsTile({
     super.key,
@@ -135,6 +136,7 @@ class SettingsTile extends StatelessWidget {
     this.onTap,
     this.trailing,
     this.isDestructive = false,
+    this.showNewBadge = false,
   });
 
   @override
@@ -156,13 +158,37 @@ class SettingsTile extends StatelessWidget {
             child: Row(
               children: [
                 ExcludeSemantics(
-                  child: Container(
-                    padding: EdgeInsets.all(10.r),
-                    decoration: BoxDecoration(
-                      color: color.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Icon(icon, color: color, size: 20.r),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(10.r),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        child: Icon(icon, color: color, size: 20.r),
+                      ),
+                      if (showNewBadge)
+                        Positioned(
+                          top: -3.r,
+                          right: -3.r,
+                          child: Container(
+                            width: 10.r,
+                            height: 10.r,
+                            decoration: BoxDecoration(
+                              color: AppColors.red500,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: isDark
+                                    ? AppColors.midnightNavy
+                                    : Colors.white,
+                                width: 1.5,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
                 SizedBox(width: 14.w),
@@ -171,19 +197,75 @@ class SettingsTile extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AutoSizeText(
-                        title,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w600,
-                          color: isDestructive
-                              ? Colors.red
-                              : (Theme.of(context).colorScheme.onSurface),
-                        ),
-                        maxLines: 1,
-                        minFontSize: 11,
-                        overflow: TextOverflow.ellipsis,
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final canShowInlineBadge =
+                              showNewBadge && constraints.maxWidth >= 56;
+                          return Wrap(
+                            spacing: 6.w,
+                            runSpacing: 4.h,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              AutoSizeText(
+                                title,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 15.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: isDestructive
+                                      ? Colors.red
+                                      : (Theme.of(context)
+                                          .colorScheme
+                                          .onSurface),
+                                ),
+                                maxLines: 1,
+                                minFontSize: 11,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              if (canShowInlineBadge)
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 6.w,
+                                    vertical: 2.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color:
+                                        AppColors.red500.withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(8.r),
+                                  ),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Container(
+                                          width: 5.r,
+                                          height: 5.r,
+                                          decoration: const BoxDecoration(
+                                            color: AppColors.red500,
+                                            shape: BoxShape.circle,
+                                          ),
+                                        ),
+                                        SizedBox(width: 3.w),
+                                        Text(
+                                          context.tr(
+                                            'settings.badge_new',
+                                            fallback: 'New',
+                                          ),
+                                          style: TextStyle(
+                                            fontFamily: 'Outfit',
+                                            fontSize: 9.5.sp,
+                                            fontWeight: FontWeight.w800,
+                                            color: AppColors.red500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
                       ),
                       if (subtitle != null) ...[
                         SizedBox(height: 4.h),

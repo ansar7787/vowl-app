@@ -38,8 +38,12 @@ class ShowcaseSlide {
   });
 }
 
-/// Central catalog of showcase slides shared between the Full-Screen Onboarding Page
-/// and the in-app Feature Directory bottom sheet tour.
+/// Central catalog of showcase slides for the in-app Feature Directory bottom sheet tour.
+///
+/// NOTE: This showcase catalog is intentionally independent from the main
+/// onboarding slides (`lib/features/onboarding/onboarding_screen.dart`).
+/// The main onboarding uses SVG illustrations; this showcase uses icon-based
+/// feature cards in a bottom sheet.
 abstract final class VowlShowcaseCatalog {
   VowlShowcaseCatalog._();
 
@@ -170,9 +174,9 @@ abstract final class VowlShowcaseCatalog {
         ),
         ShowcaseHighlight(
           icon: LucideIcons.globe,
-          title: '6 World Accents',
+          title: '6 World Accents — All Free',
           subtitle:
-              'Practice listening to American, British, Australian, and Indian voices',
+              'Practice listening to American, British, Australian, Indian, Teacher, and System voices — all included',
           tint: Color(0xFF059669),
         ),
       ],

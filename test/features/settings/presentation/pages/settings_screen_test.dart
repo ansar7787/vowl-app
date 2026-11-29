@@ -22,6 +22,7 @@ import 'package:url_launcher_platform_interface/url_launcher_platform_interface.
 import 'package:vowl/core/presentation/widgets/loading_overlay.dart';
 import 'package:vowl/core/theme/theme_cubit.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -210,6 +211,7 @@ void main() {
       'tts_voice_preset': 'clear_guide',
       'translation_target_lang': 'es', // Spanish
     });
+    await FeatureBadgeService.resetAll();
 
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(const MethodChannel('flutter_tts'), (
@@ -600,10 +602,15 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Clear Guide'), findsOneWidget);
+        expect(find.text('New'), findsNWidgets(2));
 
         await tapVisible(tester, find.text('Pronunciation Voice'));
 
         expect(find.byType(TtsVoiceSelectionBottomSheet), findsOneWidget);
+        expect(
+          FeatureBadgeService.isNewCached(FeatureBadgeService.voicePreset),
+          isFalse,
+        );
       },
     );
 

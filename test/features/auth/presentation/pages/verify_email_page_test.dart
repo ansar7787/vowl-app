@@ -145,4 +145,27 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(VerifyEmailStatusText), findsOneWidget);
   });
+
+  testWidgets(
+    'does not dispatch AuthSendEmailVerificationRequested when user is already verified',
+    (tester) async {
+      const verifiedUser = UserEntity(
+        id: 'user123',
+        email: 'aria@gmail.com',
+        displayName: 'Aria',
+        isEmailVerified: true,
+      );
+      when(
+        () => mockAuthBloc.state,
+      ).thenReturn(AuthState.authenticated(verifiedUser));
+
+      await tester.pumpWidget(createWidgetUnderTest());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      verifyNever(
+        () => mockAuthBloc.add(const AuthSendEmailVerificationRequested()),
+      );
+    },
+  );
 }

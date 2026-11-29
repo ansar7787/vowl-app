@@ -2583,7 +2583,31 @@
     "have_account": "已有账户？",
     "log_in": "登录",
     "skip": "跳过",
-    "step_indicator": "步骤 {0} 的 {1}"
+    "step_indicator": "步骤 {0} 的 {1}",
+    "step_counter": "{0} / {1}",
+    "go_to_slide": "前往第 {0} 页",
+    "feature_selected": "{0}，已选中",
+    "feature_unselected": "{0}，未选中",
+    "slide1_headline": "自信开口说英语",
+    "slide1_subtitle": "畅玩互动游戏，训练地道发音与实时对话能力。",
+    "slide1_f1": "语音练习",
+    "slide1_f2": "单词拼图",
+    "slide1_f3": "美英双语音",
+    "slide2_headline": "支持 50+ 语种离线翻译",
+    "slide2_subtitle": "随时随地离线即时翻译，每日词汇加速记忆。",
+    "slide2_f1": "离线翻译器",
+    "slide2_f2": "每日 10 词",
+    "slide2_f3": "离线模式",
+    "slide3_headline": "养成坚持学习的好习惯",
+    "slide3_subtitle": "赢取每日连胜，解锁伙伴装扮，见证真实进步。",
+    "slide3_f1": "连胜护盾",
+    "slide3_f2": "装扮与徽章",
+    "slide3_f3": "间隔记忆",
+    "slide4_headline": "实时 1v1 词汇对决",
+    "slide4_subtitle": "与全球玩家在线比拼，或与智能 AI 展开闪电词战。",
+    "slide4_f1": "实时竞技场",
+    "slide4_f2": "闪电回合",
+    "slide4_f3": "奖杯与金币"
   },
   "practice": {
     "go_premium": "解锁无限精通",
@@ -2622,10 +2646,10 @@
     "feature_unlimited_practice": "无限精通训练",
     "feature_vip_badges": "VIP 徽章",
     "feature_vip_loot": "每日100免费奖励金币",
-    "feature_world_accents": "世界语音口音（英式、美式、澳洲式和印度式）",
+    "feature_world_accents": "专业语音工作室 (0.5x–1.5x 语速与慢速模式)",
     "feature_zero_ads": "零广告",
     "free_trial": "开始免费试用",
-    "hero_subtitle": "使用高级功能掌握英语",
+    "hero_subtitle": "20,000 个无广告关卡搭配专业语音工作室\n助你自信开口说英语",
     "hero_title": "无限增长。",
     "need_help": "需要帮助吗？",
     "no_network": "没有网络连接。请检查您的网络并重试。",
@@ -2669,7 +2693,9 @@
     "feature_arena_refuel": "即时1v1对战竞技场补给（无广告）",
     "hero_badge": "100% 无广告 • 20,000+ 关卡",
     "pillar_levels": "20,000 个关卡",
-    "pillar_levels_sub": "已解锁 100 款游戏"
+    "pillar_levels_sub": "已解锁 100 款游戏",
+    "pillar_accents": "专业语音工作室",
+    "pillar_accents_sub": "语速与慢速模式"
   },
   "profile": {
     "picture_updated": "头像已成功更新！",
@@ -2927,7 +2953,10 @@
     "title": "设置",
     "translation_language": "翻译语言",
     "translation_language_subtitle": "用于游戏中的提示和说明",
-    "language_selection_subtitle": "应用界面语言"
+    "language_selection_subtitle": "应用界面语言",
+    "badge_new": "新",
+    "voice_test": "试听",
+    "voice_playing": "播放中"
   },
   "settings_dialogs": {
     "account_deleted_success": "您的账户已成功删除。",
@@ -4221,5 +4250,39 @@
     "play_duel_cta": "开始竞技对决",
     "join_short": "加入",
     "invite_short": "邀请"
+  },
+  "welcome_setup": {
+    "title": "设置你的 Vowl",
+    "subtitle": "选择你的语言和学习语音。",
+    "app_language_label": "应用语言",
+    "translation_label": "文本与语音翻译",
+    "translation_default": "点击选择",
+    "start_learning": "开始学习！",
+    "settings_note": "你随时可以在设置中更改这些选项",
+    "voice_label": "发音语音",
+    "voice_free_tag": "全部免费",
+    "voice_test": "试听",
+    "voice_playing": "播放中",
+    "translation_count_tag": "58 种语言",
+    "translation_prompt": "点击选择"
+  },
+  "voice_discovery": {
+    "title": "你知道吗？",
+    "tag": "免费口音定制",
+    "subtitle": "你可以自由切换学习语音！试试美式、英式、澳式或印式英语 — 全部免费。",
+    "explore_cta": "探索语音",
+    "later": "稍后"
+  },
+  "voice_studio": {
+    "title": "专业语音工作室",
+    "pro_pill": "PRO",
+    "unlocked_pill": "已解锁",
+    "slow_mode_title": "慢速练习模式",
+    "slow_mode_subtitle": "0.65x 柔和慢速，清晰听清每个音节",
+    "slow_badge": "慢速 0.65x",
+    "speed_title": "语速调节",
+    "slow_active_hint": "慢速练习模式已开启 — 拖动滑块即可切换自定义语速",
+    "pro_info_title": "专业语音工作室",
+    "pro_info_body": "全部 6 种口音音色均免费！随时升级 Vowl Premium 解锁慢速练习模式 (0.65x) 和自定义语速 (0.5x–1.5x)。"
   }
 }

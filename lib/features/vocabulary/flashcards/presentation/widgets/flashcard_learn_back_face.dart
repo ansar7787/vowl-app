@@ -50,7 +50,7 @@ class _FlashcardLearnBackFaceState extends State<FlashcardLearnBackFace> {
     if (di.sl.isRegistered<TtsService>()) {
       try {
         TtsSpeakerButtonWidget.stopAll();
-        di.sl<TtsService>().speak(text, locale: locale ?? 'en-US');
+        di.sl<TtsService>().speak(text, locale: locale);
       } catch (_) {}
     }
   }
