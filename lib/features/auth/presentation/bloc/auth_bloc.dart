@@ -9,6 +9,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/data/constants/curriculum_manifest.dart';
+import 'package:vowl/core/data/constants/quest_registry.dart';
 import 'package:vowl/core/usecases/usecase.dart';
 import 'package:vowl/core/utils/coin_ledger_helper.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
@@ -1016,26 +1017,29 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     _lastCompletedOptimisticKey = key;
     _lastCompletedOptimisticTime = now;
 
-    // Phase progress: Mark all 3 phases complete when the level is conquered
-    final updatedPhaseProgress = Map<String, Map<String, Set<String>>>.from(
-      currentUser.phaseProgress.map(
-        (k, v) => MapEntry(
-          k,
-          Map<String, Set<String>>.from(
-            v.map((lk, lv) => MapEntry(lk, Set<String>.from(lv))),
+    // Phase progress: Mark all 3 phases complete only for active 3-phase games
+    Map<String, Map<String, Set<String>>>? updatedPhaseProgress;
+    if (QuestRegistry.isPhasedGame(event.gameType)) {
+      updatedPhaseProgress = Map<String, Map<String, Set<String>>>.from(
+        currentUser.phaseProgress.map(
+          (k, v) => MapEntry(
+            k,
+            Map<String, Set<String>>.from(
+              v.map((lk, lv) => MapEntry(lk, Set<String>.from(lv))),
+            ),
           ),
         ),
-      ),
-    );
-    final gamePhases = Map<String, Set<String>>.from(
-      updatedPhaseProgress[event.gameType] ?? {},
-    );
-    final levelPhases = Set<String>.from(
-      gamePhases[event.level.toString()] ?? {},
-    );
-    levelPhases.addAll({'learn', 'practice', 'mastery'});
-    gamePhases[event.level.toString()] = levelPhases;
-    updatedPhaseProgress[event.gameType] = gamePhases;
+      );
+      final gamePhases = Map<String, Set<String>>.from(
+        updatedPhaseProgress[event.gameType] ?? {},
+      );
+      final levelPhases = Set<String>.from(
+        gamePhases[event.level.toString()] ?? {},
+      );
+      levelPhases.addAll({'learn', 'practice', 'mastery'});
+      gamePhases[event.level.toString()] = levelPhases;
+      updatedPhaseProgress[event.gameType] = gamePhases;
+    }
 
     final updatedUser = currentUser.copyWith(
       completedLevels: completedLevels,
@@ -1045,7 +1049,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       coins: currentUser.coins + finalCoins,
       coinHistory: updatedCoinHistory,
       dailyXpHistory: dailyHistory,
-      phaseProgress: updatedPhaseProgress,
+      phaseProgress: updatedPhaseProgress ?? currentUser.phaseProgress,
     );
 
     _localDataSource.cacheUser(UserModel.fromEntity(updatedUser));

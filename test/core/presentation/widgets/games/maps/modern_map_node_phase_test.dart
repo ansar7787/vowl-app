@@ -27,6 +27,8 @@ void main() {
   Widget buildNode({
     required UserEntity user,
     required TickerProvider vsync,
+    String categoryId = 'vocabulary',
+    String gameType = 'flashcards',
   }) {
     unlockPathController = AnimationController(vsync: vsync);
     glowController = AnimationController(vsync: vsync);
@@ -66,8 +68,8 @@ void main() {
                   category: GameCategory.vocabulary,
                 ),
                 isDark: false,
-                categoryId: 'vocabulary',
-                gameType: 'flashcards',
+                categoryId: categoryId,
+                gameType: gameType,
               ),
             ),
           ),
@@ -96,6 +98,28 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.byType(PhaseProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('ModernMapNode hides PhaseProgressIndicator for single-phase category games', (tester) async {
+    const plainUser = UserEntity(
+      id: 'test_u2',
+      email: 'test2@vowl.app',
+    );
+
+    await tester.pumpWidget(
+      TestVSyncWidget(
+        builder: (context, vsync) => buildNode(
+          user: plainUser,
+          vsync: vsync,
+          categoryId: 'reading',
+          gameType: 'readAndAnswer',
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(PhaseProgressIndicator), findsNothing);
   });
 }
 

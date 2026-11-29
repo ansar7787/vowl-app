@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vowl/core/data/constants/quest_registry.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/widgets/quest_briefing_overlay.dart';
 import 'package:vowl/core/utils/game_instruction_service.dart';
@@ -20,21 +21,7 @@ class GameBriefingLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const phasedGames = {
-      'flashcards',
-      'synonymSearch',
-      'antonymSearch',
-      'contextClues',
-      'phrasalVerbs',
-      'idioms',
-      'academicWord',
-      'topicVocab',
-      'wordFormation',
-      'prefixSuffix',
-      'collocations',
-      'contextualUsage',
-    };
-    final isPhased = phasedGames.contains(gameType.name);
+    final isPhased = QuestRegistry.isPhasedGame(gameType.name);
 
     final briefing = GameInstructionService.getBriefing(
       context,

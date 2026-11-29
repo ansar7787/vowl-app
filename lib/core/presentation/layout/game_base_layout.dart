@@ -11,6 +11,7 @@ import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
+import 'package:vowl/core/data/constants/quest_registry.dart';
 import 'package:vowl/core/presentation/models/game_scaffold_config.dart';
 import 'package:vowl/core/presentation/widgets/game_scaffold.dart';
 import 'package:vowl/core/presentation/layout/game_briefing_scope.dart';
@@ -187,12 +188,14 @@ class _GameBaseLayoutState<B extends StateStreamableSource<S>, S>
   void _onExitPressed(BuildContext ctx) {
     _ttsService.stop();
     _soundService.stopTts();
+    final isPhased = QuestRegistry.isPhasedGame(widget.config.gameType.name);
     GameDialogHelper.showExitConfirmation(
       ctx,
-      title: 'QUIT MASTERY?',
-      description:
-          'Your Learn and Practice progress are safe! This mastery round will end without saving your score.',
-      continueButtonText: 'KEEP PLAYING',
+      title: isPhased ? 'QUIT MASTERY?' : null,
+      description: isPhased
+          ? 'Your Learn and Practice progress are safe! This mastery round will end without saving your score.'
+          : null,
+      continueButtonText: isPhased ? 'KEEP PLAYING' : null,
       onQuit: () => Navigator.of(ctx).pop(),
     );
   }
