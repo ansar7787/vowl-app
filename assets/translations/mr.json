@@ -539,7 +539,7 @@
     },
     "ambientId_instruction": "Close your eyes. Where are these sounds coming from?",
     "american": "अमेरिकी",
-    "antonym_search_instruction": "सटीक उलट शब्द मध्यकेंद्रात चिकटवा.",
+    "antonym_search_instruction": "Tap two words on the board that mean the exact opposite.",
     "article_insertion_instruction": "Pop the correct article orb",
     "assemble_sentence": "वाक्य तयार करा",
     "audioFillBlanks_instruction": "ऐका आणि गहाळ शब्द निवडा.",
@@ -1210,13 +1210,22 @@
       "title": "प्राणी सफारी"
     },
     "antonymSearch": {
-      "actionText": "शोध सुरू करा",
-      "objective": "मुख्य शब्दाचा अचूक विरुद्ध ओळखा आणि ते जोडण्यासाठी ते केंद्र कोरमध्ये ठेवा़. नंतर, आपले उत्तर पुष्टी करण्यासाठी जोडी मोठ्याने बोला.",
-      "rule_0": "केंद्र कोअर शब्द वाचा",
-      "rule_1": "मुख्य भागात विरुद्ध शब्द ठोकून टाका",
-      "rule_2": "जोडी स्पष्टपणे मोठ्या आवाजात बोला",
-      "tip": "प्रो टिप: विरुद्धार्थी संकल्पना पूर्णपणे उलट असतात. जर मुख्य शब्द 'गरम' असेल, तर तुम्ही त्यास शमवण्यासाठी 'थंड' शोधत आहात!",
-      "title": "विपरीतार्थक शोध"
+      "actionText": "Start Match Blitz",
+      "level_100": {
+        "actionText": "Start 4-Pair Blitz",
+        "objective": "Level 100 unlocked! The board now expands to 8 words (4 opposite pairs). Stay sharp and clear every pair before time runs out.",
+        "rule_0": "Scan all 8 words on the board",
+        "rule_1": "Pair all 4 opposites without mistakes",
+        "rule_2": "Chain streaks to protect all 3 lives",
+        "tip": "PRO TIP: Lock the easiest opposite pair first to shrink the board fast!",
+        "title": "Antonym Search: 4-Pair Blitz"
+      },
+      "objective": "Clear every opposite word pair on the board before the timer runs out. Fast streaks build your combo multiplier!",
+      "rule_0": "Scan the 6-word board",
+      "rule_1": "Tap a word and its exact opposite",
+      "rule_2": "Clear all pairs before time runs out",
+      "tip": "PRO TIP: Watch out for close words—opposites reverse the meaning completely, like 'generous' and 'stingy'.",
+      "title": "Antonym Search"
     },
     "articleInsertion": {
       "actionText": "खेळ सुरू करा",

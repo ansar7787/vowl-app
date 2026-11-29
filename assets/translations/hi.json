@@ -539,7 +539,7 @@
     },
     "ambientId_instruction": "Close your eyes. Where are these sounds coming from?",
     "american": "अमेरिकी",
-    "antonym_search_instruction": "सटीक विपरीत शब्द को केंद्र कोर में चिपकाएँ।",
+    "antonym_search_instruction": "Tap two words on the board that mean the exact opposite.",
     "article_insertion_instruction": "Pop the correct article orb",
     "assemble_sentence": "वाक्य बनाओ",
     "audioFillBlanks_instruction": "सुनें और गायब शब्द चुनें।",
@@ -1210,13 +1210,22 @@
       "title": "जानवर सफारी"
     },
     "antonymSearch": {
-      "actionText": "खोज शुरू करें",
-      "objective": "मुख्य शब्द का सटीक विपरीत पहचानें और उन्हें जोड़ने के लिए इसे केंद्रीय कोर में पिरो दें। फिर, अपने उत्तर की पुष्टि के लिए उस जोड़ी को जोर से बोलें।",
-      "rule_0": "केंद्र मुख्य शब्द पढ़ें",
-      "rule_1": "विपरीत शब्द को मूल में जोड़ें",
-      "rule_2": "जोड़ी को स्पष्ट रूप से जोर से बोलें",
-      "tip": "प्रो टिप: विलोम शब्द पूरी तरह विपरीत अवधारणाएँ होते हैं। अगर कोर कहता है 'गरम', तो आप इसे संतुलित करने के लिए 'ठंडा' ढूँढ रहे हैं!",
-      "title": "विलोम शब्द खोज"
+      "actionText": "Start Match Blitz",
+      "level_100": {
+        "actionText": "Start 4-Pair Blitz",
+        "objective": "Level 100 unlocked! The board now expands to 8 words (4 opposite pairs). Stay sharp and clear every pair before time runs out.",
+        "rule_0": "Scan all 8 words on the board",
+        "rule_1": "Pair all 4 opposites without mistakes",
+        "rule_2": "Chain streaks to protect all 3 lives",
+        "tip": "PRO TIP: Lock the easiest opposite pair first to shrink the board fast!",
+        "title": "Antonym Search: 4-Pair Blitz"
+      },
+      "objective": "Clear every opposite word pair on the board before the timer runs out. Fast streaks build your combo multiplier!",
+      "rule_0": "Scan the 6-word board",
+      "rule_1": "Tap a word and its exact opposite",
+      "rule_2": "Clear all pairs before time runs out",
+      "tip": "PRO TIP: Watch out for close words—opposites reverse the meaning completely, like 'generous' and 'stingy'.",
+      "title": "Antonym Search"
     },
     "articleInsertion": {
       "actionText": "खेलना शुरू करें",

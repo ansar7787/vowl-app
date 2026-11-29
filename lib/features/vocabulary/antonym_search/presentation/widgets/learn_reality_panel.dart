@@ -1,0 +1,258 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
+
+/// Accessible pole selector pill used above the split-curtain comparison card.
+class LearnPoleButton extends StatelessWidget {
+  final String label;
+  final bool isActive;
+  final Color activeColor;
+  final bool isDark;
+  final VoidCallback onTap;
+
+  const LearnPoleButton({
+    super.key,
+    required this.label,
+    required this.isActive,
+    required this.activeColor,
+    required this.isDark,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleButton(
+      onTap: onTap,
+      child: Container(
+        constraints: BoxConstraints(minHeight: 48.h),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: isActive
+              ? activeColor.withValues(alpha: isDark ? 0.22 : 0.14)
+              : (isDark ? AppColors.slate900 : Colors.white),
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(
+            color: isActive
+                ? activeColor
+                : (isDark ? AppColors.slate800 : AppColors.slate200),
+            width: isActive ? 2 : 1.2,
+          ),
+        ),
+        child: Center(
+          child: Text(
+            label.toUpperCase(),
+            textAlign: TextAlign.center,
+            softWrap: true,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.6,
+              color: isActive
+                  ? activeColor
+                  : (isDark ? AppColors.slate300 : AppColors.slate700),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Single pole reality panel inside [LearnSplitCurtainCard].
+class LearnRealityPanel extends StatelessWidget {
+  final LearnSideData side;
+  final String badgeText;
+  final Color accent;
+  final bool isDark;
+  final VoidCallback onSpeakWord;
+  final VoidCallback onSpeakSentence;
+
+  const LearnRealityPanel({
+    super.key,
+    required this.side,
+    required this.badgeText,
+    required this.accent,
+    required this.isDark,
+    required this.onSpeakWord,
+    required this.onSpeakSentence,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(18.w),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.slate900 : Colors.white,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: accent.withValues(alpha: 0.4), width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8.w,
+            runSpacing: 4.h,
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: Text(
+                  badgeText,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 10.sp,
+                    fontWeight: FontWeight.w800,
+                    color: accent,
+                    letterSpacing: 1.0,
+                  ),
+                ),
+              ),
+              if (side.partOfSpeech.isNotEmpty)
+                Text(
+                  side.partOfSpeech,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontStyle: FontStyle.italic,
+                    color: isDark ? AppColors.slate400 : AppColors.slate500,
+                  ),
+                ),
+            ],
+          ),
+          SizedBox(height: 12.h),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      side.word,
+                      softWrap: true,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 26.sp,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? Colors.white : AppColors.slate900,
+                      ),
+                    ),
+                    if (side.ipa.isNotEmpty)
+                      Text(
+                        side.ipa,
+                        softWrap: true,
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          color: isDark
+                              ? AppColors.slate400
+                              : AppColors.slate600,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              ScaleButton(
+                onTap: onSpeakWord,
+                child: Container(
+                  width: 48.r,
+                  height: 48.r,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.14),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.volume_up_rounded,
+                    color: accent,
+                    size: 22.r,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            side.headline,
+            softWrap: true,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w600,
+              color: accent,
+            ),
+          ),
+          SizedBox(height: 12.h),
+          Container(
+            padding: EdgeInsets.all(12.w),
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: isDark ? 0.1 : 0.06),
+              borderRadius: BorderRadius.circular(12.r),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    '"${side.sentence}"',
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 14.sp,
+                      height: 1.4,
+                      color: isDark ? AppColors.slate200 : AppColors.slate800,
+                    ),
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                ScaleButton(
+                  onTap: onSpeakSentence,
+                  child: SizedBox(
+                    width: 40.r,
+                    height: 40.r,
+                    child: Icon(
+                      Icons.play_circle_fill_rounded,
+                      color: accent,
+                      size: 26.r,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (side.outcome.isNotEmpty) ...[
+            SizedBox(height: 10.h),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.bolt_rounded, size: 16.r, color: accent),
+                SizedBox(width: 6.w),
+                Expanded(
+                  child: Text(
+                    side.outcome,
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.5.sp,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? AppColors.slate300 : AppColors.slate700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

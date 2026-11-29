@@ -539,7 +539,7 @@
     },
     "ambientId_instruction": "Close your eyes. Where are these sounds coming from?",
     "american": "美国的",
-    "antonym_search_instruction": "将完全相反的词弹入中心核心。",
+    "antonym_search_instruction": "Tap two words on the board that mean the exact opposite.",
     "article_insertion_instruction": "Pop the correct article orb",
     "assemble_sentence": "造句",
     "audioFillBlanks_instruction": "听并选择缺失的单词。",
@@ -1210,13 +1210,22 @@
       "title": "动物狩猎"
     },
     "antonymSearch": {
-      "actionText": "开始搜索",
-      "objective": "确定核心词的完全相反词，并将其固定在中心核心以融合它们。然后，大声说出这对词以确认你的答案。",
-      "rule_0": "阅读中心核心词",
-      "rule_1": "把相反的词拍进核心",
-      "rule_2": "清楚地大声说出这一对",
-      "tip": "专业提示：反义词是完全相反的概念。如果核心词是“热”，那么你要找的是“冷”来中和它！",
-      "title": "反义词搜索"
+      "actionText": "Start Match Blitz",
+      "level_100": {
+        "actionText": "Start 4-Pair Blitz",
+        "objective": "Level 100 unlocked! The board now expands to 8 words (4 opposite pairs). Stay sharp and clear every pair before time runs out.",
+        "rule_0": "Scan all 8 words on the board",
+        "rule_1": "Pair all 4 opposites without mistakes",
+        "rule_2": "Chain streaks to protect all 3 lives",
+        "tip": "PRO TIP: Lock the easiest opposite pair first to shrink the board fast!",
+        "title": "Antonym Search: 4-Pair Blitz"
+      },
+      "objective": "Clear every opposite word pair on the board before the timer runs out. Fast streaks build your combo multiplier!",
+      "rule_0": "Scan the 6-word board",
+      "rule_1": "Tap a word and its exact opposite",
+      "rule_2": "Clear all pairs before time runs out",
+      "tip": "PRO TIP: Watch out for close words—opposites reverse the meaning completely, like 'generous' and 'stingy'.",
+      "title": "Antonym Search"
     },
     "articleInsertion": {
       "actionText": "开始游戏",

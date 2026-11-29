@@ -1,0 +1,282 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_mastery_controller.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
+import 'package:vowl/features/vocabulary/data/models/vocabulary_quest_model.dart';
+import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
+
+void main() {
+  group('Antonym Search Curriculum JSON Integrity (60 files, A2-C2)', () {
+    test(
+      'all 60 batch files exist with valid cefr tags and matching schemas',
+      () {
+        const cefrRanges = <List<Object>>[
+          [1, 40, 'A2'],
+          [41, 80, 'B1'],
+          [81, 120, 'B2'],
+          [121, 160, 'C1'],
+          [161, 200, 'C2'],
+        ];
+
+        var totalFiles = 0;
+        for (int batch = 1; batch <= 20; batch++) {
+          final start = (batch - 1) * 10 + 1;
+          final end = batch * 10;
+          final expectedCefr =
+              cefrRanges.firstWhere(
+                    (r) => start >= (r[0] as int) && start <= (r[1] as int),
+                  )[2]
+                  as String;
+
+          for (final phase in ['learn', 'practice', 'mastery']) {
+            final file = File(
+              'assets/curriculum/vocabulary/antonymSearch_${phase}_${start}_$end.json',
+            );
+            expect(file.existsSync(), isTrue, reason: 'Missing ${file.path}');
+            totalFiles++;
+
+            final decoded =
+                jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+            expect(decoded['gameType'], equals('antonymSearch'));
+            expect(decoded['phase'], equals(phase));
+            expect(decoded['batchIndex'], equals(batch));
+            expect(decoded['cefr'], equals(expectedCefr));
+
+            final quests = decoded['quests'] as List<dynamic>;
+            expect(quests.length, equals(30));
+
+            for (final q in quests.cast<Map<String, dynamic>>()) {
+              expect(q['cefr'], equals(expectedCefr));
+              expect(q.containsKey('difficulty'), isFalse);
+            }
+          }
+        }
+        expect(totalFiles, equals(60));
+      },
+    );
+
+    test('Mastery quests deserialize cleanly via VocabularyQuestModel', () {
+      final raw = File(
+        'assets/curriculum/vocabulary/antonymSearch_mastery_1_10.json',
+      ).readAsStringSync();
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final quests = (decoded['quests'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+
+      final model = VocabularyQuestModel.fromJson(quests.first, 'test_q1');
+      expect(model.subtype, equals(GameSubtype.antonymSearch));
+      expect(model.word, equals('GENEROUS'));
+      expect(model.correctAnswer, equals('STINGY'));
+      expect(model.synonyms, hasLength(3));
+      expect(model.antonyms, hasLength(3));
+      expect(model.options, hasLength(4));
+      expect(model.options, contains('STINGY'));
+    });
+
+    test('Mastery level 101+ uses 4 opposite pairs (8 tiles)', () {
+      final raw = File(
+        'assets/curriculum/vocabulary/antonymSearch_mastery_101_110.json',
+      ).readAsStringSync();
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final quests = (decoded['quests'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+      final model = VocabularyQuestModel.fromJson(quests.first, 'test_q101');
+      expect(AntonymMasteryController.extractPairs(model), hasLength(4));
+    });
+  });
+
+  group('AntonymLearnController', () {
+    late AntonymLearnController controller;
+
+    setUp(() {
+      controller = AntonymLearnController();
+    });
+
+    tearDown(() {
+      controller.dispose();
+    });
+
+    test('parses 3 real pairs for Level 1 and handles curtain/navigation', () {
+      final raw = File(
+        'assets/curriculum/vocabulary/antonymSearch_learn_1_10.json',
+      ).readAsStringSync();
+      final parsed = AntonymLearnController.parseBatchForLevel(raw, 1);
+
+      expect(parsed, hasLength(3));
+      expect(parsed.first.leftSide.word, equals('Generous'));
+      expect(parsed.first.rightSide.word, equals('Stingy'));
+      expect(parsed.first.confusableWord, equals('Frugal'));
+
+      controller.pairs.value = parsed;
+      controller.snapCurtain(showOpposite: true);
+      expect(controller.curtainFraction.value, equals(0.0));
+      expect(controller.hasExploredOpposite.value, isTrue);
+
+      controller.toggleConfusable();
+      expect(controller.showConfusable.value, isTrue);
+
+      expect(controller.nextPair(), isTrue);
+      expect(controller.currentIndex.value, equals(1));
+      expect(controller.showConfusable.value, isFalse);
+
+      controller.previousPair();
+      expect(controller.currentIndex.value, equals(0));
+    });
+  });
+
+  group('AntonymPracticeController', () {
+    late AntonymPracticeController controller;
+
+    setUp(() {
+      controller = AntonymPracticeController();
+    });
+
+    tearDown(() {
+      controller.dispose();
+    });
+
+    test('solves Story Reverser and Counter-Dialogue exercises', () {
+      final raw = File(
+        'assets/curriculum/vocabulary/antonymSearch_practice_1_10.json',
+      ).readAsStringSync();
+      final parsed = AntonymPracticeController.parseBatchForLevel(raw, 1);
+      expect(parsed, hasLength(3));
+
+      controller.exercises.value = parsed;
+      controller.currentIndex.value = 0;
+      controller.activeSlotId.value = 's1';
+
+      // Wrong pick increments shakeCount
+      controller.pickStoryReplacement('frugal');
+      expect(controller.storyShakeCount.value, equals(1));
+      expect(controller.isExerciseComplete.value, isFalse);
+
+      // Right picks complete Story Reverser
+      controller.pickStoryReplacement('generous');
+      expect(controller.activeSlotId.value, equals('s2'));
+      controller.pickStoryReplacement('here');
+      expect(controller.isExerciseComplete.value, isTrue);
+      expect(
+        controller.buildCompletedStoryText(parsed[0]),
+        contains('generous'),
+      );
+      expect(controller.buildCompletedStoryText(parsed[0]), contains('here'));
+
+      // Advance to Counter-Dialogue
+      expect(controller.advanceExercise(), isTrue);
+      expect(controller.currentIndex.value, equals(1));
+      expect(controller.currentExercise!.isStoryReverser, isFalse);
+
+      controller.tapPoolWord('right');
+      controller.tapPoolWord('nearby');
+      expect(controller.canCheckDialogue, isTrue);
+
+      // Partial check keeps correct slot locked & clears wrong slot
+      controller.checkDialogueAnswer();
+      expect(controller.lockedDialogueIndices.value, equals({0}));
+      expect(controller.placedWords.value[1], isNull);
+      expect(controller.dialogueShakeCount.value, equals(1));
+
+      controller.tapPoolWord('here');
+      controller.checkDialogueAnswer();
+      expect(controller.isExerciseComplete.value, isTrue);
+    });
+  });
+
+  group('AntonymMasteryController', () {
+    late AntonymMasteryController controller;
+
+    const quest = VocabularyQuest(
+      id: 'VOC_ANTONYMSEARCH_L1_Q1',
+      type: QuestType.vocabulary,
+      subtype: GameSubtype.antonymSearch,
+      instruction: 'Pair opposites',
+      difficulty: 1,
+      word: 'GENEROUS',
+      correctAnswer: 'STINGY',
+      synonyms: ['GENEROUS', 'HERE', 'RIGHT'],
+      antonyms: ['STINGY', 'THERE', 'LEFT'],
+      options: ['NEARBY', 'STINGY', 'FRUGAL', 'POLITE'],
+    );
+
+    setUp(() {
+      controller = AntonymMasteryController();
+      controller.loadQuest(quest);
+    });
+
+    tearDown(() {
+      controller.dispose();
+    });
+
+    test('O(1) pair matching, deselect, hint, mismatch, and clear', () {
+      expect(controller.boardWords.value, hasLength(6));
+      expect(controller.totalPairsCount.value, equals(3));
+
+      // Tap same tile twice deselects cleanly
+      controller.onTileTapped(
+        'GENEROUS',
+        onBoardCleared: () {},
+        onMismatch: (_, _) {},
+      );
+      expect(controller.selectedWord.value, equals('GENEROUS'));
+      controller.onTileTapped(
+        'GENEROUS',
+        onBoardCleared: () {},
+        onMismatch: (_, _) {},
+      );
+      expect(controller.selectedWord.value, isNull);
+
+      // Hint highlights an unsolved pair
+      controller.activateHint();
+      expect(controller.hintHighlightedWords.value, hasLength(2));
+      controller.selectedWord.value = null;
+
+      // Clear all 3 pairs
+      var cleared = false;
+      for (final p in const [
+        ['GENEROUS', 'STINGY'],
+        ['HERE', 'THERE'],
+        ['RIGHT', 'LEFT'],
+      ]) {
+        controller.onTileTapped(
+          p[0],
+          onBoardCleared: () => cleared = true,
+          onMismatch: (_, _) {},
+        );
+        controller.onTileTapped(
+          p[1],
+          onBoardCleared: () => cleared = true,
+          onMismatch: (_, _) {},
+        );
+      }
+
+      expect(cleared, isTrue);
+      expect(controller.comboStreak.value, equals(3));
+      expect(controller.solvedPairs.value, hasLength(3));
+    });
+
+    test('mismatch resets streak and triggers callback', () {
+      var mismatchCalled = false;
+      controller.comboStreak.value = 2;
+
+      controller.onTileTapped(
+        'GENEROUS',
+        onBoardCleared: () {},
+        onMismatch: (_, _) => mismatchCalled = true,
+      );
+      controller.onTileTapped(
+        'HERE',
+        onBoardCleared: () {},
+        onMismatch: (_, _) => mismatchCalled = true,
+      );
+
+      expect(mismatchCalled, isTrue);
+      expect(controller.comboStreak.value, equals(0));
+      expect(controller.shakeCount.value, equals(1));
+    });
+  });
+}

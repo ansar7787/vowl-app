@@ -1,0 +1,145 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+
+/// Expandable nuance drawer highlighting close-cousin traps and native speaker tips.
+class LearnConfusableDrawer extends StatelessWidget {
+  final String confusableWord;
+  final String confusableNote;
+  final String nativeTip;
+  final bool isExpanded;
+  final VoidCallback onToggle;
+
+  const LearnConfusableDrawer({
+    super.key,
+    required this.confusableWord,
+    required this.confusableNote,
+    required this.nativeTip,
+    required this.isExpanded,
+    required this.onToggle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (confusableWord.isNotEmpty) ...[
+          ScaleButton(
+            onTap: onToggle,
+            child: Container(
+              constraints: BoxConstraints(minHeight: 48.h),
+              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+              decoration: BoxDecoration(
+                color: AppColors.amber500.withValues(
+                  alpha: isDark ? 0.14 : 0.1,
+                ),
+                borderRadius: BorderRadius.circular(14.r),
+                border: Border.all(
+                  color: AppColors.amber500.withValues(alpha: 0.35),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.warning_amber_rounded,
+                        color: isDark ? AppColors.amber400 : AppColors.amber600,
+                        size: 20.r,
+                      ),
+                      SizedBox(width: 8.w),
+                      Expanded(
+                        child: Text(
+                          "Don't confuse with: $confusableWord",
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.5.sp,
+                            fontWeight: FontWeight.w700,
+                            color: isDark
+                                ? AppColors.amber200
+                                : AppColors.amber900,
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        isExpanded
+                            ? Icons.keyboard_arrow_up_rounded
+                            : Icons.keyboard_arrow_down_rounded,
+                        color: isDark ? AppColors.amber200 : AppColors.amber600,
+                      ),
+                    ],
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    child: isExpanded
+                        ? Padding(
+                            padding: EdgeInsets.only(top: 10.h),
+                            child: Text(
+                              confusableNote,
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 13.sp,
+                                height: 1.4,
+                                color: isDark
+                                    ? AppColors.slate200
+                                    : AppColors.slate800,
+                              ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(height: 12.h),
+        ],
+        if (nativeTip.isNotEmpty)
+          Container(
+            padding: EdgeInsets.all(14.w),
+            decoration: BoxDecoration(
+              color: AppColors.indigo500.withValues(
+                alpha: isDark ? 0.14 : 0.08,
+              ),
+              borderRadius: BorderRadius.circular(14.r),
+              border: Border.all(
+                color: AppColors.indigo500.withValues(alpha: 0.25),
+              ),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.tips_and_updates_rounded,
+                  color: AppColors.indigo500,
+                  size: 18.r,
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Text(
+                    nativeTip,
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.sp,
+                      height: 1.4,
+                      fontWeight: FontWeight.w500,
+                      color: isDark ? AppColors.slate200 : AppColors.slate800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}

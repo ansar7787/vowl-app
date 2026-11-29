@@ -539,7 +539,7 @@
     },
     "ambientId_instruction": "Close your eyes. Where are these sounds coming from?",
     "american": "అమెరికన్",
-    "antonym_search_instruction": "కచ్చితుగా విరుద్ధమైన పదాన్ని మధ్య గుండ్రకంలో ఉంచండి.",
+    "antonym_search_instruction": "Tap two words on the board that mean the exact opposite.",
     "article_insertion_instruction": "Pop the correct article orb",
     "assemble_sentence": "వాక్యాన్ని నిర్మించండి",
     "audioFillBlanks_instruction": "వినండి మరియు మరచిన పదాన్ని ఎంచుకోండి.",
@@ -1210,13 +1210,22 @@
       "title": "జంతు సఫారీ"
     },
     "antonymSearch": {
-      "actionText": "శోధన ప్రారంభించండి",
-      "objective": "ప్రధాన పదానికి ఖచ్చితమైన విరుద్ధాన్ని గుర్తించండి మరియు వాటిని కలపడానికి మధ్యకేంద్రంలో విభజించండి. ఆ తర్వాత, మీ సమాధానాన్ని ధృవీకరించడానికి ఆ జంటను<TEntity>గా పలకండి.",
-      "rule_0": "కేంద్ర మూల పదాన్ని చదవండి",
-      "rule_1": "విరుద్ధ పదాన్ని మృణ్మయంలోకి తావేయండి",
-      "rule_2": "జంటను స్పష్టంగా మరియూ పెద్దవరంతో మాట్లాడండి",
-      "tip": "ప్రొ టిప్: విరుద్ధ పదాలు పూర్తిగా వ్యతిరేకమైన భావాలు. ముక్య పదం 'వేడి' అని అయితే, దానిని సానుకూలం చేయడానికి 'చల్ల' అని చూడండి!",
-      "title": "విరుద్ధ పదం శోధన"
+      "actionText": "Start Match Blitz",
+      "level_100": {
+        "actionText": "Start 4-Pair Blitz",
+        "objective": "Level 100 unlocked! The board now expands to 8 words (4 opposite pairs). Stay sharp and clear every pair before time runs out.",
+        "rule_0": "Scan all 8 words on the board",
+        "rule_1": "Pair all 4 opposites without mistakes",
+        "rule_2": "Chain streaks to protect all 3 lives",
+        "tip": "PRO TIP: Lock the easiest opposite pair first to shrink the board fast!",
+        "title": "Antonym Search: 4-Pair Blitz"
+      },
+      "objective": "Clear every opposite word pair on the board before the timer runs out. Fast streaks build your combo multiplier!",
+      "rule_0": "Scan the 6-word board",
+      "rule_1": "Tap a word and its exact opposite",
+      "rule_2": "Clear all pairs before time runs out",
+      "tip": "PRO TIP: Watch out for close words—opposites reverse the meaning completely, like 'generous' and 'stingy'.",
+      "title": "Antonym Search"
     },
     "articleInsertion": {
       "actionText": "ఆడడం ప్రారంభించండి",

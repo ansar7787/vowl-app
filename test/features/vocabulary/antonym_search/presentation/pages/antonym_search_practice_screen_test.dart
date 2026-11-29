@@ -1,79 +1,203 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/pages/antonym_search_practice_screen.dart';
+
+class _MockTtsService extends Mock implements TtsService {}
+
+class _MockHapticService extends Mock implements HapticService {}
+
+class _DelayedAssetBundle extends CachingAssetBundle {
+  final String payload;
+  final Duration delay;
+
+  _DelayedAssetBundle({required this.payload, this.delay = Duration.zero});
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async {
+    if (delay > Duration.zero) {
+      await Future<void>.delayed(delay);
+    }
+    return payload;
+  }
+
+  @override
+  Future<ByteData> load(String key) async =>
+      ByteData.sublistView(Uint8List.fromList(utf8.encode(payload)));
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Widget buildTestableWidget(Widget child) {
-    return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      builder: (context, _) => MaterialApp(
-        home: child,
-      ),
+  late _MockTtsService mockTts;
+  late _MockHapticService mockHaptic;
+
+  setUp(() async {
+    VowlMotion.lowAnimationModeOverride.value = true;
+    await di.sl.reset();
+    mockTts = _MockTtsService();
+    mockHaptic = _MockHapticService();
+    when(() => mockTts.stop()).thenAnswer((_) async {});
+    when(() => mockTts.speak(any())).thenAnswer((_) async {});
+    when(() => mockHaptic.selection()).thenAnswer((_) async {});
+    when(() => mockHaptic.success()).thenAnswer((_) async {});
+    when(() => mockHaptic.error()).thenAnswer((_) async {});
+    di.sl.registerSingleton<TtsService>(mockTts);
+    di.sl.registerSingleton<HapticService>(mockHaptic);
+  });
+
+  tearDown(() async {
+    VowlMotion.lowAnimationModeOverride.value = false;
+    await di.sl.reset();
+  });
+
+  Widget wrapScreen(Widget child, {AssetBundle? bundle}) {
+    final app = ScreenUtilInit(
+      designSize: const Size(390, 844),
+      minTextAdapt: true,
+      builder: (context, _) =>
+          MaterialApp(theme: AppTheme.lightTheme, home: child),
     );
+    return bundle != null
+        ? DefaultAssetBundle(bundle: bundle, child: app)
+        : app;
   }
 
   group('AntonymSearchPracticeScreen', () {
     testWidgets(
-        'renders contrast choice exercise, validates option, and advances to typing exercise',
-        (tester) async {
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const AntonymSearchPracticeScreen(level: 1),
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      'shows GameShimmerLoading (never CircularProgressIndicator) and renders Story Reverser',
+      (tester) async {
+        final raw = File(
+          'assets/curriculum/vocabulary/antonymSearch_practice_1_10.json',
+        ).readAsStringSync();
+        final bundle = _DelayedAssetBundle(
+          payload: raw,
+          delay: const Duration(milliseconds: 80),
+        );
 
-      expect(find.byType(AntonymSearchPracticeScreen), findsOneWidget);
-      expect(find.text('CONTRAST SELECTION'), findsOneWidget);
-      expect(
-          find.textContaining('I am standing right here, but my brother is'),
-          findsOneWidget);
+        await tester.pumpWidget(
+          wrapScreen(
+            const AntonymSearchPracticeScreen(level: 1),
+            bundle: bundle,
+          ),
+        );
+        await tester.pump();
 
-      // Select correct option (index 0)
-      final optionFinder =
-          find.textContaining('I am standing right here, but my brother is');
-      await tester.ensureVisible(optionFinder);
-      await tester.pumpAndSettle();
-      await tester.tap(optionFinder);
-      await tester.pumpAndSettle();
+        expect(find.byType(GameShimmerLoading), findsOneWidget);
+        expect(find.byType(CircularProgressIndicator), findsNothing);
 
-      // Submit answer
-      final checkFinder = find.text('Check Answer');
-      await tester.ensureVisible(checkFinder);
-      await tester.pumpAndSettle();
-      await tester.tap(checkFinder);
-      await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 120));
+        await tester.pumpAndSettle();
 
-      expect(find.textContaining('Perfect!'), findsOneWidget);
-      expect(find.text('Next Exercise ➔'), findsOneWidget);
+        expect(find.text('Contrast Workshop'), findsOneWidget);
+        expect(find.text('0% FLIPPED'), findsOneWidget);
+      },
+    );
 
-      // Advance to exercise 2 (typing active recall)
-      final nextFinder = find.text('Next Exercise ➔');
-      await tester.ensureVisible(nextFinder);
-      await tester.pumpAndSettle();
-      await tester.tap(nextFinder);
-      await tester.pumpAndSettle();
+    testWidgets(
+      'completes Story Reverser, Counter-Dialogue, AppBar Hint, and Mastery routing',
+      (tester) async {
+        tester.view.physicalSize = const Size(780, 1688);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
 
-      expect(find.text('ACTIVE RECALL TYPING'), findsOneWidget);
-      expect(find.byType(TextField), findsOneWidget);
+        final router = GoRouter(
+          initialLocation: '/practice',
+          routes: [
+            GoRoute(
+              path: '/practice',
+              builder: (context, _) =>
+                  const AntonymSearchPracticeScreen(level: 1),
+            ),
+            GoRoute(
+              path: '/game',
+              builder: (context, _) =>
+                  const Scaffold(body: Text('MASTERY_DESTINATION')),
+            ),
+          ],
+        );
 
-      // Enter typed antonym
-      await tester.enterText(find.byType(TextField), 'there');
-      await tester.pumpAndSettle();
+        final raw = File(
+          'assets/curriculum/vocabulary/antonymSearch_practice_1_10.json',
+        ).readAsStringSync();
+        final bundle = _DelayedAssetBundle(payload: raw);
 
-      // Check typed answer
-      final checkFinder2 = find.text('Check Answer');
-      await tester.ensureVisible(checkFinder2);
-      await tester.pumpAndSettle();
-      await tester.tap(checkFinder2);
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          DefaultAssetBundle(
+            bundle: bundle,
+            child: ScreenUtilInit(
+              designSize: const Size(390, 844),
+              minTextAdapt: true,
+              builder: (context, _) => MaterialApp.router(
+                theme: AppTheme.lightTheme,
+                routerConfig: router,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Excellent! You mastered the polar opposite.'),
-          findsOneWidget);
-    });
+        // AppBar Hint toggles hint box
+        await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
+        await tester.pumpAndSettle();
+        expect(find.textContaining("Opposite of 'stingy'"), findsOneWidget);
+
+        // Wrong pick shows helpful feedback
+        await tester.tap(find.text('frugal'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('does not reverse'), findsOneWidget);
+
+        // Correct picks complete Exercise 1 (Story Reverser)
+        await tester.tap(find.text('generous'));
+        await tester.pumpAndSettle();
+        expect(find.text('50% FLIPPED'), findsOneWidget);
+
+        await tester.tap(find.text('here'));
+        await tester.pumpAndSettle();
+        expect(find.text('100% FLIPPED'), findsOneWidget);
+        expect(find.text('Next Opposite Exercise'), findsOneWidget);
+
+        // Exercise 2: Counter-Dialogue
+        await tester.tap(find.text('Next Opposite Exercise'));
+        await tester.pumpAndSettle();
+        expect(find.text('SPEAKER A'), findsOneWidget);
+
+        await tester.tap(find.text('right'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('here'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Check Opposite Reply'));
+        await tester.pumpAndSettle();
+        expect(find.text('Next Opposite Exercise'), findsOneWidget);
+
+        // Exercise 3: Story Reverser -> Mastery route
+        await tester.tap(find.text('Next Opposite Exercise'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('generous'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('here'));
+        await tester.pumpAndSettle();
+        expect(find.text('Enter Mastery Phase'), findsOneWidget);
+
+        await tester.tap(find.text('Enter Mastery Phase'));
+        await tester.pumpAndSettle();
+        expect(find.text('MASTERY_DESTINATION'), findsOneWidget);
+      },
+    );
   });
 }

@@ -1,608 +1,789 @@
 {
-    "gameType": "antonymSearch",
-    "phase": "learn",
-    "batchIndex": 1,
-    "levels": "1-10",
-    "quests": [
-        {
-            "id": "VOC_ANTONYMSEARCH_L1_LEARN_Q1",
-            "level": 1,
-            "conceptTitle": "Polar Opposite: Here ↔ There",
-            "word": "Here ↔ There",
-            "pronunciation": "/hɪər/ ↔ /ðeər/",
-            "definition": "Location contrast: 'Here' indicates proximity to the speaker; 'There' marks distance away from the speaker.",
-            "example": "Please come over here and sit next to me.",
-            "usageExample": "Put the delivery boxes over there near the garage.",
-            "nativeTip": "'Here' is anchored to the speaker's current spot. 'There' always points outward to another location.",
-            "visualAnchor": "📍 HERE = Right with speaker | 🗺️ THERE = Away at a distance",
-            "familyWords": ["Near", "Far", "Nearby", "Distant"],
-            "commonMistake": "Don't confuse 'there' (location) with 'their' (possessive) or 'they're' (they are).",
-            "rawExtra": {
-                "baseWord": "HERE",
-                "antonym": "THERE",
-                "contrastDimension": "Spatial Proximity",
-                "gradientScale": ["HERE", "strong HERE", "neutral", "a trace of there", "THERE"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L1_LEARN_Q2",
-            "level": 1,
-            "conceptTitle": "Polar Opposite: Give ↔ Take",
-            "word": "Give ↔ Take",
-            "pronunciation": "/ɡɪv/ ↔ /teɪk/",
-            "definition": "Action direction: 'Give' transfers an item outward to another; 'Take' brings an item inward into your own possession.",
-            "example": "She wants to give you a birthday present.",
-            "usageExample": "Take an umbrella with you in case it rains.",
-            "nativeTip": "'Give' is generous and outward; 'Take' is acquiring and inward. In social settings, 'give and take' denotes compromise.",
-            "visualAnchor": "🎁 GIVE = Outward to others | 🤲 TAKE = Inward to self",
-            "familyWords": ["Offer", "Receive", "Donate", "Accept"],
-            "commonMistake": "Don't say 'give a picture' when you capture one on camera — say 'take a picture'.",
-            "rawExtra": {
-                "baseWord": "GIVE",
-                "antonym": "TAKE",
-                "contrastDimension": "Direction of Possession",
-                "gradientScale": ["GIVE", "GIVE fully", "undecided", "starting to take", "TAKE"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L1_LEARN_Q3",
-            "level": 1,
-            "conceptTitle": "Polar Opposite: Right ↔ Left",
-            "word": "Right ↔ Left",
-            "pronunciation": "/raɪt/ ↔ /lɛft/",
-            "definition": "Spatial orientation: 'Right' is the side of most people's dominant writing hand; 'Left' is the opposite side toward the heart.",
-            "example": "Turn right at the traffic lights.",
-            "usageExample": "He wears his watch on his left wrist.",
-            "nativeTip": "'Right' also means correct or just in other contexts, but spatially its absolute opposite is 'left'.",
-            "visualAnchor": "➡️ RIGHT = Eastward / Clockwise | ⬅️ LEFT = Westward / Counterclockwise",
-            "familyWords": ["Rightward", "Leftward", "Clockwise", "Counterclockwise"],
-            "commonMistake": "'Left' is also the past tense of 'leave', but as a direction it strictly opposes 'right'.",
-            "rawExtra": {
-                "baseWord": "RIGHT",
-                "antonym": "LEFT",
-                "contrastDimension": "Lateral Direction",
-                "gradientScale": ["RIGHT", "strong RIGHT", "neutral", "a hint of left", "LEFT"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L2_LEARN_Q1",
-            "level": 2,
-            "conceptTitle": "Polar Opposite: Good ↔ Bad",
-            "word": "Good ↔ Bad",
-            "pronunciation": "/ɡʊd/ ↔ /bæd/",
-            "definition": "Quality & Ethics: 'Good' signifies desirable, beneficial, or high standard; 'Bad' marks undesirable, harmful, or inferior quality.",
-            "example": "Eating fresh fruit is good for your health.",
-            "usageExample": "Spoiled milk has a very bad smell.",
-            "nativeTip": "English uses 'well' for health and manner ('I feel well'), but 'good' for inherent quality ('This soup is good').",
-            "visualAnchor": "⭐ GOOD = Positive & Desirable | ❌ BAD = Negative & Harmful",
-            "familyWords": ["Great", "Poor", "Virtuous", "Evil"],
-            "commonMistake": "Don't say 'I did good on the test' in formal English — say 'I did well on the test'.",
-            "rawExtra": {
-                "baseWord": "GOOD",
-                "antonym": "BAD",
-                "contrastDimension": "Quality & Standard",
-                "gradientScale": ["GOOD", "truly GOOD", "moderate", "fairly BAD", "BAD"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L2_LEARN_Q2",
-            "level": 2,
-            "conceptTitle": "Polar Opposite: Ever ↔ Never",
-            "word": "Ever ↔ Never",
-            "pronunciation": "/ˈɛvər/ ↔ /ˈnɛvər/",
-            "definition": "Frequency of occurrence: 'Ever' means at any point in time; 'Never' means at zero points in time (not ever).",
-            "example": "Have you ever seen the northern lights?",
-            "usageExample": "I have never tasted caviar in my life.",
-            "nativeTip": "'Never' is already negative ('not + ever'). Never use a double negative like 'I don't never go'.",
-            "visualAnchor": "⏳ EVER = Any point in time | 🚫 NEVER = Zero points in time",
-            "familyWords": ["Always", "Sometimes", "Rarely", "Seldom"],
-            "commonMistake": "Don't say 'I haven't never' — always say 'I have never' or 'I haven't ever'.",
-            "rawExtra": {
-                "baseWord": "EVER",
-                "antonym": "NEVER",
-                "contrastDimension": "Temporal Frequency",
-                "gradientScale": ["EVER", "extremely EVER", "balanced", "a little NEVER", "NEVER"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L2_LEARN_Q3",
-            "level": 2,
-            "conceptTitle": "Polar Opposite: First ↔ Last",
-            "word": "First ↔ Last",
-            "pronunciation": "/fɜːrst/ ↔ /læst/",
-            "definition": "Ordinal sequence: 'First' precedes all others in a series; 'Last' concludes all others with none remaining behind.",
-            "example": "She crossed the finish line in first place.",
-            "usageExample": "He was the last student to leave the classroom.",
-            "nativeTip": "'At first' means initially; 'at last' means finally after waiting. Notice how the opposites produce opposite idioms!",
-            "visualAnchor": "🥇 FIRST = Head of the line | 🏁 LAST = Tail of the line",
-            "familyWords": ["Initial", "Final", "Beginning", "Concluding"],
-            "commonMistake": "Don't confuse 'last' (final) with 'latest' (most recent, with more expected to come).",
-            "rawExtra": {
-                "baseWord": "FIRST",
-                "antonym": "LAST",
-                "contrastDimension": "Sequential Position",
-                "gradientScale": ["FIRST", "quite FIRST", "moderate", "somewhat LAST", "LAST"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L3_LEARN_Q1",
-            "level": 3,
-            "conceptTitle": "Polar Opposite: Day ↔ Night",
-            "word": "Day ↔ Night",
-            "pronunciation": "/deɪ/ ↔ /naɪt/",
-            "definition": "Solar rhythm: 'Day' is the illuminated period between sunrise and sunset; 'Night' is the dark period under moonlight.",
-            "example": "The sun shines brightly throughout the day.",
-            "usageExample": "The stars are clearly visible at night.",
-            "nativeTip": "Native speakers say 'by day' and 'at night' (notice the preposition shift!). Also, 'day and night' signifies nonstop effort.",
-            "visualAnchor": "☀️ DAY = Sunlight & Activity | 🌙 NIGHT = Darkness & Rest",
-            "familyWords": ["Daytime", "Nighttime", "Dawn", "Dusk"],
-            "commonMistake": "Say 'in the morning' or 'in the daytime', but always 'at night' (not 'in the night' for general habits).",
-            "rawExtra": {
-                "baseWord": "DAY",
-                "antonym": "NIGHT",
-                "contrastDimension": "Diurnal Illumination",
-                "gradientScale": ["DAY", "complete DAY", "mixed", "a hint of night", "NIGHT"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L3_LEARN_Q2",
-            "level": 3,
-            "conceptTitle": "Polar Opposite: Big ↔ Little",
-            "word": "Big ↔ Little",
-            "pronunciation": "/bɪɡ/ ↔ /ˈlɪtəl/",
-            "definition": "Magnitude of physical scale: 'Big' exceeds average size or impact; 'Little' is limited or below average in size or count.",
-            "example": "They bought a big house with a huge garden.",
-            "usageExample": "A little bird landed right on the windowsill.",
-            "nativeTip": "'Little' often carries an affectionate tone ('my little brother', 'a little gift'), while 'small' is purely factual.",
-            "visualAnchor": "🐘 BIG = Immense size | 🐥 LITTLE = Tiny & endearing",
-            "familyWords": ["Large", "Small", "Giant", "Miniature"],
-            "commonMistake": "Don't say 'a few water' — use 'a little water' for uncountable nouns.",
-            "rawExtra": {
-                "baseWord": "BIG",
-                "antonym": "LITTLE",
-                "contrastDimension": "Physical Magnitude",
-                "gradientScale": ["BIG", "quite BIG", "in between", "fairly LITTLE", "LITTLE"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L3_LEARN_Q3",
-            "level": 3,
-            "conceptTitle": "Polar Opposite: Home ↔ Away",
-            "word": "Home ↔ Away",
-            "pronunciation": "/hoʊm/ ↔ /əˈweɪ/",
-            "definition": "Territorial presence: 'Home' is your own residence or home stadium; 'Away' is off your ground, in distant territory.",
-            "example": "After a long trip, it feels wonderful to be home.",
-            "usageExample": "Our soccer team played an away game in Chicago.",
-            "nativeTip": "In sports and travel, 'home and away' defines where matches happen. 'Away' requires movement or distance from home base.",
-            "visualAnchor": "🏡 HOME = Native territory | ✈️ AWAY = Distant / Foreign ground",
-            "familyWords": ["Domestic", "Foreign", "Local", "Remote"],
-            "commonMistake": "Don't say 'I go to home' — say 'I go home' (no preposition needed with home as adverb).",
-            "rawExtra": {
-                "baseWord": "HOME",
-                "antonym": "AWAY",
-                "contrastDimension": "Territorial Ground",
-                "gradientScale": ["HOME", "extremely HOME", "balanced", "fairly AWAY", "AWAY"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L4_LEARN_Q1",
-            "level": 4,
-            "conceptTitle": "Polar Opposite: Man ↔ Woman",
-            "word": "Man ↔ Woman",
-            "pronunciation": "/mæn/ ↔ /ˈwʊmən/",
-            "definition": "Gender contrast: 'Man' denotes an adult human male; 'Woman' denotes an adult human female.",
-            "example": "The tall man held the door open for the guests.",
-            "usageExample": "The woman was elected mayor of the city.",
-            "nativeTip": "Notice the irregular plurals: one man / two men (/mɛn/), one woman / two women (/ˈwɪmɪn/). Pronunciation changes drastically!",
-            "visualAnchor": "👨 MAN = Adult male | 👩 WOMAN = Adult female",
-            "familyWords": ["Gentleman", "Lady", "Boy", "Girl"],
-            "commonMistake": "Watch the plural spelling and vowel: 'women' is pronounced 'WIM-in', never 'WOM-en'.",
-            "rawExtra": {
-                "baseWord": "MAN",
-                "antonym": "WOMAN",
-                "contrastDimension": "Adult Human Gender",
-                "gradientScale": ["MAN", "strong MAN", "mixed", "a hint of woman", "WOMAN"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L4_LEARN_Q2",
-            "level": 4,
-            "conceptTitle": "Polar Opposite: Same ↔ Other",
-            "word": "Same ↔ Other",
-            "pronunciation": "/seɪm/ ↔ /ˈʌðər/",
-            "definition": "Identity & uniqueness: 'Same' means identical or unchanged; 'Other' denotes different, distinct, or alternative.",
-            "example": "We both ordered the exact same coffee.",
-            "usageExample": "If that table is taken, let us choose the other one.",
-            "nativeTip": "'Same' almost always takes the definite article ('the same'). 'Other' points to the alternative item.",
-            "visualAnchor": "🪞 SAME = Identical twin | 🔀 OTHER = Distinct alternative",
-            "familyWords": ["Identical", "Different", "Equal", "Alternative"],
-            "commonMistake": "Always say 'the same as' (never 'the same than' or 'the same with').",
-            "rawExtra": {
-                "baseWord": "SAME",
-                "antonym": "OTHER",
-                "contrastDimension": "Identity & Distinctness",
-                "gradientScale": ["SAME", "quite SAME", "average", "mildly OTHER", "OTHER"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L4_LEARN_Q3",
-            "level": 4,
-            "conceptTitle": "Polar Opposite: Father ↔ Mother",
-            "word": "Father ↔ Mother",
-            "pronunciation": "/ˈfɑːðər/ ↔ /ˈmʌðər/",
-            "definition": "Parental lineage: 'Father' is a male parent; 'Mother' is a female parent.",
-            "example": "His father taught him how to play guitar.",
-            "usageExample": "Her mother works as a pediatric surgeon.",
-            "nativeTip": "Informal pairs follow parallel symmetry: Dad ↔ Mom, Papa ↔ Mama. In idioms, 'necessity is the mother of invention'.",
-            "visualAnchor": "👨‍👧 FATHER = Paternal parent | 👩‍👧 MOTHER = Maternal parent",
-            "familyWords": ["Paternal", "Maternal", "Dad", "Mom"],
-            "commonMistake": "Capitalize Father and Mother only when using them directly as proper names: 'Ask Mother' vs 'my mother'.",
-            "rawExtra": {
-                "baseWord": "FATHER",
-                "antonym": "MOTHER",
-                "contrastDimension": "Parental Lineage",
-                "gradientScale": ["FATHER", "pure FATHER", "neutral", "a hint of mother", "MOTHER"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L5_LEARN_Q1",
-            "level": 5,
-            "conceptTitle": "Polar Opposite: Start ↔ Stop",
-            "word": "Start ↔ Stop",
-            "pronunciation": "/stɑːrt/ ↔ /stɑːp/",
-            "definition": "Process dynamic: 'Start' initiates motion or an activity; 'Stop' brings movement or action to an end.",
-            "example": "The race will start as soon as the whistle blows.",
-            "usageExample": "Please stop the car before reaching the crosswalk.",
-            "nativeTip": "Both words can be followed by verbs with -ing: 'start running', 'stop running'. But 'stop to run' means halting in order to run!",
-            "visualAnchor": "🟢 START = Green light / Initiate | 🔴 STOP = Red light / Cease",
-            "familyWords": ["Begin", "Halt", "Commence", "Terminate"],
-            "commonMistake": "Remember: 'stop doing' = quit the action; 'stop to do' = pause what you are doing in order to do something else.",
-            "rawExtra": {
-                "baseWord": "START",
-                "antonym": "STOP",
-                "contrastDimension": "Process State",
-                "gradientScale": ["START", "START completely", "undecided", "partly stop", "STOP"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L5_LEARN_Q2",
-            "level": 5,
-            "conceptTitle": "Polar Opposite: Girl ↔ Boy",
-            "word": "Girl ↔ Boy",
-            "pronunciation": "/ɡɜːrl/ ↔ /bɔɪ/",
-            "definition": "Youth gender: 'Girl' is a female child or adolescent; 'Boy' is a male child or adolescent.",
-            "example": "The little girl wore a bright yellow raincoat.",
-            "usageExample": "The boy rode his bicycle across the park.",
-            "nativeTip": "Used informally by adults among peers ('girls' night out', 'the boys'), but in professional settings use 'women' and 'men'.",
-            "visualAnchor": "👧 GIRL = Young female | 👦 BOY = Young male",
-            "familyWords": ["Daughter", "Son", "Lass", "Lad"],
-            "commonMistake": "Refer to adult professionals as women and men, reserving girl and boy for young children.",
-            "rawExtra": {
-                "baseWord": "GIRL",
-                "antonym": "BOY",
-                "contrastDimension": "Youth Gender",
-                "gradientScale": ["GIRL", "strong GIRL", "neutral", "some boy", "BOY"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L5_LEARN_Q3",
-            "level": 5,
-            "conceptTitle": "Polar Opposite: Move ↔ Stay",
-            "word": "Move ↔ Stay",
-            "pronunciation": "/muːv/ ↔ /steɪ/",
-            "definition": "Kinetic state: 'Move' means changing position, travelling, or relocating; 'Stay' means remaining rooted in one place.",
-            "example": "Do not move while the doctor takes the X-ray.",
-            "usageExample": "You should stay indoors during the heavy snowstorm.",
-            "nativeTip": "'Stay' can mean temporary lodging ('stay at a hotel') as well as physical stillness ('stay still').",
-            "visualAnchor": "🏃 MOVE = Kinetic motion | 🧘 STAY = Stillness & rootedness",
-            "familyWords": ["Travel", "Remain", "Shift", "Pause"],
-            "commonMistake": "Don't confuse 'stay' (remain) with 'live' (permanent residence).",
-            "rawExtra": {
-                "baseWord": "MOVE",
-                "antonym": "STAY",
-                "contrastDimension": "Mobility vs Stability",
-                "gradientScale": ["MOVE", "MOVE fully", "in between", "beginning to stay", "STAY"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L6_LEARN_Q1",
-            "level": 6,
-            "conceptTitle": "Polar Opposite: Lost ↔ Won",
-            "word": "Lost ↔ Won",
-            "pronunciation": "/lɔːst/ ↔ /wʌn/",
-            "definition": "Outcome of competition: 'Lost' indicates defeat or forfeiture; 'Won' denotes victory, triumph, or securing a prize.",
-            "example": "Our team lost the final match by just one goal.",
-            "usageExample": "She won the championship trophy after months of training.",
-            "nativeTip": "Pronunciation tip: 'Won' is pronounced exactly like the number 'one' (/wʌn/), never with an 'o' sound.",
-            "visualAnchor": "🥈 LOST = Defeated | 🏆 WON = Victorious champion",
-            "familyWords": ["Defeat", "Victory", "Beaten", "Triumphant"],
-            "commonMistake": "Never pronounce 'won' with the sound of 'on' — it sounds identical to 'one' (/wʌn/).",
-            "rawExtra": {
-                "baseWord": "LOST",
-                "antonym": "WON",
-                "contrastDimension": "Competitive Outcome",
-                "gradientScale": ["LOST", "very LOST", "balanced", "slightly WON", "WON"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L6_LEARN_Q2",
-            "level": 6,
-            "conceptTitle": "Polar Opposite: Live ↔ Dead",
-            "word": "Live ↔ Dead",
-            "pronunciation": "/lɪv/ or /laɪv/ ↔ /dɛd/",
-            "definition": "Biological vitality: 'Live' (/laɪv/ as adj) possesses organic life or active energy; 'Dead' is completely devoid of life.",
-            "example": "We watched the concert on live television.",
-            "usageExample": "The winter cold left the garden plants completely dead.",
-            "nativeTip": "Pay attention to part of speech: 'live' /laɪv/ is the adjective (opposing 'dead'), while 'alive' /əˈlaɪv/ is also its opposite.",
-            "visualAnchor": "🌱 LIVE = Vibrant vitality | 🍂 DEAD = Inanimate / Depleted",
-            "familyWords": ["Alive", "Lifeless", "Living", "Extinct"],
-            "commonMistake": "Don't confuse the verb 'to live' /lɪv/ with the adjective 'live' /laɪv/.",
-            "rawExtra": {
-                "baseWord": "LIVE",
-                "antonym": "DEAD",
-                "contrastDimension": "Vitality & Organic State",
-                "gradientScale": ["LIVE", "extremely LIVE", "moderate", "somewhat DEAD", "DEAD"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L6_LEARN_Q3",
-            "level": 6,
-            "conceptTitle": "Polar Opposite: Many ↔ Few",
-            "word": "Many ↔ Few",
-            "pronunciation": "/ˈmɛni/ ↔ /fjuː/",
-            "definition": "Countable quantity: 'Many' specifies a large number of discrete items; 'Few' marks a small, scarce number of countable items.",
-            "example": "There are many historical monuments in Rome.",
-            "usageExample": "Very few people attended the morning lecture.",
-            "nativeTip": "'Many' and 'few' are STRICTLY for countable nouns (books, people). For uncountable nouns (water, money), use 'much' and 'little'.",
-            "visualAnchor": "👥 MANY = Crowded abundance | 👤 FEW = Scarce countable number",
-            "familyWords": ["Numerous", "Scarce", "Plentiful", "Sparse"],
-            "commonMistake": "Don't say 'few water' or 'many time' — use 'little water' and 'much time' for uncountable things.",
-            "rawExtra": {
-                "baseWord": "MANY",
-                "antonym": "FEW",
-                "contrastDimension": "Countable Quantifier",
-                "gradientScale": ["MANY", "highly MANY", "neutral", "slightly FEW", "FEW"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L7_LEARN_Q1",
-            "level": 7,
-            "conceptTitle": "Polar Opposite: Safe ↔ Out",
-            "word": "Safe ↔ Out",
-            "pronunciation": "/seɪf/ ↔ /aʊt/",
-            "definition": "Status in sports/rules: 'Safe' means reaching a base without being tagged; 'Out' means retired or eliminated from play.",
-            "example": "The umpire raised his arms and yelled, 'Safe!'",
-            "usageExample": "Three strikes and the batter is out.",
-            "nativeTip": "While 'safe' generally opposes 'dangerous', in baseball and gaming rulebooks, 'safe' directly opposes 'out'!",
-            "visualAnchor": "🛡️ SAFE = Secured base | ❌ OUT = Eliminated from play",
-            "familyWords": ["Secure", "Retired", "Protected", "Disqualified"],
-            "commonMistake": "In sports terminology, 'out' means disqualified from active turn, while 'safe' protects your score.",
-            "rawExtra": {
-                "baseWord": "SAFE",
-                "antonym": "OUT",
-                "contrastDimension": "Rule & Status Security",
-                "gradientScale": ["SAFE", "highly SAFE", "in between", "a little OUT", "OUT"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L7_LEARN_Q2",
-            "level": 7,
-            "conceptTitle": "Polar Opposite: Remember ↔ Forget",
-            "word": "Remember ↔ Forget",
-            "pronunciation": "/rɪˈmɛmbər/ ↔ /fərˈɡɛt/",
-            "definition": "Cognitive retention: 'Remember' retains or retrieves facts from memory; 'Forget' fails to retain or recall them.",
-            "example": "Always remember to lock the front door.",
-            "usageExample": "I often forget where I placed my car keys.",
-            "nativeTip": "'Remember to do' looks to future duty; 'remember doing' recalls a past event. 'Forget' behaves identically!",
-            "visualAnchor": "💡 REMEMBER = Recalled to mind | 🌫️ FORGET = Slipped from mind",
-            "familyWords": ["Recall", "Overlook", "Recollect", "Neglect"],
-            "commonMistake": "Don't say 'I remind where I parked' — say 'I remember where I parked' ('remind' needs an object: 'remind me').",
-            "rawExtra": {
-                "baseWord": "REMEMBER",
-                "antonym": "FORGET",
-                "contrastDimension": "Cognitive Memory Access",
-                "gradientScale": ["REMEMBER", "REMEMBER actively", "undecided", "starting to forget", "FORGET"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L7_LEARN_Q3",
-            "level": 7,
-            "conceptTitle": "Polar Opposite: Love ↔ Hate",
-            "word": "Love ↔ Hate",
-            "pronunciation": "/lʌv/ ↔ /heɪt/",
-            "definition": "Emotional polarity: 'Love' is profound affection, adoration, and care; 'Hate' is intense hostility, detestation, and aversion.",
-            "example": "I absolutely love spending time with my family.",
-            "usageExample": "He hates waking up before sunrise on cold mornings.",
-            "nativeTip": "In everyday English, native speakers exaggerate with both: 'I'd love some tea' (keen preference) vs 'I hate traffic' (strong annoyance).",
-            "visualAnchor": "❤️ LOVE = Deep affection & care | 💔 HATE = Intense aversion & dislike",
-            "familyWords": ["Adore", "Detest", "Cherish", "Loathe"],
-            "commonMistake": "Be cautious when using 'hate' with people in formal speech — native speakers soften it with 'I don't particularly enjoy'.",
-            "rawExtra": {
-                "baseWord": "LOVE",
-                "antonym": "HATE",
-                "contrastDimension": "Emotional Regard",
-                "gradientScale": ["LOVE", "strong LOVE", "mixed", "some hate", "HATE"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L8_LEARN_Q1",
-            "level": 8,
-            "conceptTitle": "Polar Opposite: Hit ↔ Miss",
-            "word": "Hit ↔ Miss",
-            "pronunciation": "/hɪt/ ↔ /mɪs/",
-            "definition": "Target contact: 'Hit' strikes the intended target with accuracy; 'Miss' fails to reach, strike, or catch the target.",
-            "example": "The archer managed to hit the exact center of the bullseye.",
-            "usageExample": "If you drive too slowly, you will miss the morning train.",
-            "nativeTip": "Idiom alert: 'hit or miss' means unpredictable or variable in quality ('The restaurant food is hit or miss').",
-            "visualAnchor": "🎯 HIT = Bullseye contact | 💨 MISS = Passed by without contact",
-            "familyWords": ["Strike", "Bypass", "Catch", "Fail"],
-            "commonMistake": "'Miss' also means feeling longing for someone ('I miss you'), but in targeting it directly opposes 'hit'.",
-            "rawExtra": {
-                "baseWord": "HIT",
-                "antonym": "MISS",
-                "contrastDimension": "Target Precision",
-                "gradientScale": ["HIT", "HIT actively", "neither", "partly miss", "MISS"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L8_LEARN_Q2",
-            "level": 8,
-            "conceptTitle": "Polar Opposite: Daughter ↔ Son",
-            "word": "Daughter ↔ Son",
-            "pronunciation": "/ˈdɔːtər/ ↔ /sʌn/",
-            "definition": "Offspring gender: 'Daughter' is a female human child; 'Son' is a male human child.",
-            "example": "Their oldest daughter just graduated from medical school.",
-            "usageExample": "He took his son to his first professional baseball game.",
-            "nativeTip": "'Son' is pronounced identically to 'sun' (/sʌn/). In legal or formal records, children are listed as 'sons and daughters'.",
-            "visualAnchor": "👧 DAUGHTER = Female child | 👦 SON = Male child",
-            "familyWords": ["Girl", "Boy", "Children", "Offspring"],
-            "commonMistake": "Don't confuse the spelling of 'son' with 'sun' (in the sky), although they sound 100% identical.",
-            "rawExtra": {
-                "baseWord": "DAUGHTER",
-                "antonym": "SON",
-                "contrastDimension": "Offspring Gender",
-                "gradientScale": ["DAUGHTER", "total DAUGHTER", "mixed", "a trace of son", "SON"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L8_LEARN_Q3",
-            "level": 8,
-            "conceptTitle": "Polar Opposite: Find ↔ Lose",
-            "word": "Find ↔ Lose",
-            "pronunciation": "/faɪnd/ ↔ /luːz/",
-            "definition": "Possession status: 'Find' discovers or recovers an object; 'Lose' misplaces, forfeits, or fails to retain an item.",
-            "example": "Did you find your missing house keys under the couch?",
-            "usageExample": "Be very careful not to lose your passport at the airport.",
-            "nativeTip": "Remember the spelling: 'lose' (/luːz/ with one 'o' = misplace) vs 'loose' (/luːs/ with two 'o's = not tight).",
-            "visualAnchor": "🔍 FIND = Recover & discover | ❓ LOSE = Misplace & forfeit",
-            "familyWords": ["Discover", "Misplace", "Locate", "Forfeit"],
-            "commonMistake": "Never write 'I don't want to loose my keys' — it is always 'lose' with one 'o'.",
-            "rawExtra": {
-                "baseWord": "FIND",
-                "antonym": "LOSE",
-                "contrastDimension": "Item Retention",
-                "gradientScale": ["FIND", "FIND actively", "undecided", "partly lose", "LOSE"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L9_LEARN_Q1",
-            "level": 9,
-            "conceptTitle": "Polar Opposite: Open ↔ Shut",
-            "word": "Open ↔ Shut",
-            "pronunciation": "/ˈoʊpən/ ↔ /ʃʌt/",
-            "definition": "Access state: 'Open' allows entry, exit, or airflow; 'Shut' is completely closed, preventing passage.",
-            "example": "Please leave the window open to let in fresh morning air.",
-            "usageExample": "He shut the heavy iron gate behind him.",
-            "nativeTip": "'Shut' is more abrupt and complete than 'close'. 'Shut your mouth' is blunt, while 'keep eyes shut' emphasizes tight closure.",
-            "visualAnchor": "🚪 OPEN = Unobstructed access | 🔒 SHUT = Blocked & sealed",
-            "familyWords": ["Ajar", "Closed", "Sealed", "Unlocked"],
-            "commonMistake": "'Shut' has the same form in past tense: 'He shut the door yesterday' (never 'shutted').",
-            "rawExtra": {
-                "baseWord": "OPEN",
-                "antonym": "SHUT",
-                "contrastDimension": "Enclosure Access",
-                "gradientScale": ["OPEN", "highly OPEN", "balanced", "slightly SHUT", "SHUT"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L9_LEARN_Q2",
-            "level": 9,
-            "conceptTitle": "Polar Opposite: Husband ↔ Wife",
-            "word": "Husband ↔ Wife",
-            "pronunciation": "/ˈhʌzbənd/ ↔ /waɪf/",
-            "definition": "Matrimonial role: 'Husband' denotes a married man; 'Wife' denotes a married woman.",
-            "example": "She and her husband have been married for twenty years.",
-            "usageExample": "His wife is an accomplished concert violinist.",
-            "nativeTip": "Plural of 'wife' follows the f -> ves rule: one wife, two wives (/waɪvz/). The gender-neutral term is 'spouse'.",
-            "visualAnchor": "🤵 HUSBAND = Married man | 👰 WIFE = Married woman",
-            "familyWords": ["Spouse", "Partner", "Bride", "Groom"],
-            "commonMistake": "Always spell the plural of wife as 'wives', never 'wifes'.",
-            "rawExtra": {
-                "baseWord": "HUSBAND",
-                "antonym": "WIFE",
-                "contrastDimension": "Matrimonial Gender",
-                "gradientScale": ["HUSBAND", "pure HUSBAND", "neutral", "a trace of wife", "WIFE"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L9_LEARN_Q3",
-            "level": 9,
-            "conceptTitle": "Polar Opposite: Brother ↔ Sister",
-            "word": "Brother ↔ Sister",
-            "pronunciation": "/ˈbrʌðər/ ↔ /ˈsɪstər/",
-            "definition": "Sibling relation: 'Brother' is a male sibling sharing parents; 'Sister' is a female sibling sharing parents.",
-            "example": "My brother is two years older than I am.",
-            "usageExample": "She called her sister to share the exciting news.",
-            "nativeTip": "The umbrella term for brothers and sisters is 'siblings' ('Do you have any siblings?').",
-            "visualAnchor": "👦 BROTHER = Male sibling | 👧 SISTER = Female sibling",
-            "familyWords": ["Sibling", "Kin", "Bro", "Sis"],
-            "commonMistake": "Don't ask 'How many brothers and sisters you have?' — ask 'How many siblings do you have?' for natural fluency.",
-            "rawExtra": {
-                "baseWord": "BROTHER",
-                "antonym": "SISTER",
-                "contrastDimension": "Sibling Gender",
-                "gradientScale": ["BROTHER", "strong BROTHER", "balanced", "a hint of sister", "SISTER"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L10_LEARN_Q1",
-            "level": 10,
-            "conceptTitle": "Polar Opposite: Whole ↔ Half",
-            "word": "Whole ↔ Half",
-            "pronunciation": "/hoʊl/ ↔ /hæf/",
-            "definition": "Completeness & parentage: 'Whole' is 100% complete or sharing both parents; 'Half' is a 50% partition or sharing one parent.",
-            "example": "He ate the whole pizza by himself.",
-            "usageExample": "Cut the sandwich in half so we can share it.",
-            "nativeTip": "In family relations: a 'whole brother' shares both mother and father; a 'half brother' shares only one parent.",
-            "visualAnchor": "🌕 WHOLE = 100% Undivided | 🌗 HALF = 50% Partition",
-            "familyWords": ["Entire", "Partial", "Fraction", "Complete"],
-            "commonMistake": "The 'l' in 'half' is completely silent (/hæf/, rhyming with 'laugh'). Never pronounce the 'l'.",
-            "rawExtra": {
-                "baseWord": "WHOLE",
-                "antonym": "HALF",
-                "contrastDimension": "Completeness & Lineage",
-                "gradientScale": ["WHOLE", "extremely WHOLE", "average", "somewhat HALF", "HALF"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L10_LEARN_Q2",
-            "level": 10,
-            "conceptTitle": "Polar Opposite: Sit ↔ Stand",
-            "word": "Sit ↔ Stand",
-            "pronunciation": "/sɪt/ ↔ /stænd/",
-            "definition": "Body posture: 'Sit' rests body weight on a seat with hips bent; 'Stand' maintains an upright posture supported by one's feet.",
-            "example": "Please sit down and make yourself comfortable.",
-            "usageExample": "The audience had to stand during the national anthem.",
-            "nativeTip": "Particles transform both: 'sit down', 'sit up' (erect spine), 'stand up', 'stand by' (wait / support).",
-            "visualAnchor": "🪑 SIT = Seated resting posture | 🧍 STAND = Upright posture",
-            "familyWords": ["Rest", "Rise", "Perch", "Erect"],
-            "commonMistake": "Notice past forms: sit -> sat, stand -> stood. Both are irregular verbs.",
-            "rawExtra": {
-                "baseWord": "SIT",
-                "antonym": "STAND",
-                "contrastDimension": "Physical Posture",
-                "gradientScale": ["SIT", "SIT fully", "neither", "starting to stand", "STAND"]
-            }
-        },
-        {
-            "id": "VOC_ANTONYMSEARCH_L10_LEARN_Q3",
-            "level": 10,
-            "conceptTitle": "Polar Opposite: Inside ↔ Outside",
-            "word": "Inside ↔ Outside",
-            "pronunciation": "/ɪnˈsaɪd/ ↔ /ˌaʊtˈsaɪd/",
-            "definition": "Spatial boundary: 'Inside' refers to the interior enclosed perimeter; 'Outside' refers to the external exterior environment.",
-            "example": "It began raining heavily, so we went inside the house.",
-            "usageExample": "The children are playing outside in the fresh sunshine.",
-            "nativeTip": "In compound adjectives: 'an inside job' (secret internal collusion) vs 'outside help' (external independent support).",
-            "visualAnchor": "🏠 INSIDE = Enclosed interior | 🌳 OUTSIDE = Open exterior",
-            "familyWords": ["Interior", "Exterior", "Indoors", "Outdoors"],
-            "commonMistake": "You don't need 'to' with inside/outside as adverbs: say 'go outside', not 'go to outside'.",
-            "rawExtra": {
-                "baseWord": "INSIDE",
-                "antonym": "OUTSIDE",
-                "contrastDimension": "Spatial Enclosure",
-                "gradientScale": ["INSIDE", "complete INSIDE", "balanced", "a hint of outside", "OUTSIDE"]
-            }
-        }
-    ]
+  "gameType": "antonymSearch",
+  "phase": "learn",
+  "batchIndex": 1,
+  "levels": "1-10",
+  "cefr": "A2",
+  "quests": [
+    {
+      "id": "VOC_ANTONYMSEARCH_L1_LEARN_Q1",
+      "level": 1,
+      "cefr": "A2",
+      "topicEmoji": "🎁",
+      "sceneContext": "Splitting the Dinner Bill",
+      "leftSide": {
+        "word": "Generous",
+        "ipa": "/ˈdʒɛnərəs/",
+        "partOfSpeech": "adjective",
+        "headline": "Gives freely without keeping score",
+        "sentence": "Maya was generous enough to cover everyone's coffee.",
+        "outcome": "Warm, welcoming, happy to share"
+      },
+      "rightSide": {
+        "word": "Stingy",
+        "ipa": "/ˈstɪndʒi/",
+        "partOfSpeech": "adjective",
+        "headline": "Unwilling to share or spend",
+        "sentence": "Her neighbor was too stingy to leave even a small tip.",
+        "outcome": "Tight-fisted, refuses to share"
+      },
+      "confusableWord": "Frugal",
+      "confusableNote": "'Frugal' means smart with money (positive); 'stingy' means unwilling to share with others (negative).",
+      "nativeTip": "Opposite pairs often carry opposite social feelings: 'generous' praises, while 'stingy' criticizes."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L1_LEARN_Q2",
+      "level": 1,
+      "cefr": "A2",
+      "topicEmoji": "📍",
+      "sceneContext": "Giving Directions",
+      "leftSide": {
+        "word": "Here",
+        "ipa": "/hɪər/",
+        "partOfSpeech": "adverb",
+        "headline": "Right beside the speaker",
+        "sentence": "Keep your passport right here in your front pocket.",
+        "outcome": "Within reach — right with you now"
+      },
+      "rightSide": {
+        "word": "There",
+        "ipa": "/ðeər/",
+        "partOfSpeech": "adverb",
+        "headline": "Away at another location",
+        "sentence": "Leave your heavy suitcase over there by the check-in desk.",
+        "outcome": "At a distance — away from where you stand"
+      },
+      "confusableWord": "Nearby",
+      "confusableNote": "'Nearby' still means close to you, not away from your spot — so it is not the opposite of 'here'.",
+      "nativeTip": "Never confuse 'there' (place) with 'their' (ownership) or 'they're' (they are)."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L1_LEARN_Q3",
+      "level": 1,
+      "cefr": "A2",
+      "topicEmoji": "🧭",
+      "sceneContext": "Following GPS Turns",
+      "leftSide": {
+        "word": "Right",
+        "ipa": "/raɪt/",
+        "partOfSpeech": "adverb",
+        "headline": "Toward the east side on a clock face",
+        "sentence": "Turn right at the traffic light by the bakery.",
+        "outcome": "Moves clockwise toward the right lane"
+      },
+      "rightSide": {
+        "word": "Left",
+        "ipa": "/lɛft/",
+        "partOfSpeech": "adverb",
+        "headline": "Toward the opposite side",
+        "sentence": "Take the next left turn onto Oak Street.",
+        "outcome": "Moves counterclockwise toward the left lane"
+      },
+      "confusableWord": "Straight",
+      "confusableNote": "'Straight' means continuing forward without turning — it is neither right nor left.",
+      "nativeTip": "Remember: 'left' is also the past tense of 'leave', so check context in sentences!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L2_LEARN_Q1",
+      "level": 2,
+      "cefr": "A2",
+      "topicEmoji": "⏰",
+      "sceneContext": "Catching the Morning Train",
+      "leftSide": {
+        "word": "Early",
+        "ipa": "/ˈɜːrli/",
+        "partOfSpeech": "adjective",
+        "headline": "Before the scheduled time",
+        "sentence": "She arrived early to grab a quiet window seat.",
+        "outcome": "Plenty of time — relaxed start"
+      },
+      "rightSide": {
+        "word": "Late",
+        "ipa": "/leɪt/",
+        "partOfSpeech": "adjective",
+        "headline": "After the expected time",
+        "sentence": "Because of the traffic jam, he showed up late to the meeting.",
+        "outcome": "Behind schedule — rushed start"
+      },
+      "confusableWord": "Soon",
+      "confusableNote": "'Soon' means in the near future from now, not ahead of an expected clock time.",
+      "nativeTip": "Use 'on time' for exact punctuality; 'early' and 'late' sit on opposite sides of it."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L2_LEARN_Q2",
+      "level": 2,
+      "cefr": "A2",
+      "topicEmoji": "📅",
+      "sceneContext": "Booking a Flight",
+      "leftSide": {
+        "word": "Before",
+        "ipa": "/bɪˈfɔːr/",
+        "partOfSpeech": "preposition",
+        "headline": "Earlier in time or sequence",
+        "sentence": "Check your passport validity before booking international tickets.",
+        "outcome": "Completed ahead of the event"
+      },
+      "rightSide": {
+        "word": "After",
+        "ipa": "/ˈæftər/",
+        "partOfSpeech": "preposition",
+        "headline": "Following in time or sequence",
+        "sentence": "We will collect our bags right after the plane lands.",
+        "outcome": "Happens once the event finishes"
+      },
+      "confusableWord": "During",
+      "confusableNote": "'During' means in the middle of an event — not ahead of or following it.",
+      "nativeTip": "In casual speech, people say 'beforehand' and 'afterward' to stand alone without a noun."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L2_LEARN_Q3",
+      "level": 2,
+      "cefr": "A2",
+      "topicEmoji": "🚄",
+      "sceneContext": "Comparing Delivery Options",
+      "leftSide": {
+        "word": "Fast",
+        "ipa": "/fæst/",
+        "partOfSpeech": "adjective",
+        "headline": "Moving or happening at high speed",
+        "sentence": "Express shipping is fast enough to arrive tomorrow morning.",
+        "outcome": "Quick turnaround — minimal wait"
+      },
+      "rightSide": {
+        "word": "Slow",
+        "ipa": "/sloʊ/",
+        "partOfSpeech": "adjective",
+        "headline": "Taking a long time to move or finish",
+        "sentence": "Standard ground mail can feel slow during holiday week.",
+        "outcome": "Gradual pace — longer wait"
+      },
+      "confusableWord": "Busy",
+      "confusableNote": "'Busy' describes having many tasks, not how quickly something moves.",
+      "nativeTip": "Note: 'fast' works as both adjective and adverb ('a fast car' / 'drive fast') — never say 'fastly'!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L3_LEARN_Q1",
+      "level": 3,
+      "cefr": "A2",
+      "topicEmoji": "📚",
+      "sceneContext": "Choosing a Study Spot",
+      "leftSide": {
+        "word": "Quiet",
+        "ipa": "/ˈkwaɪət/",
+        "partOfSpeech": "adjective",
+        "headline": "Little or no disturbing sound",
+        "sentence": "The third-floor reading room stays quiet all afternoon.",
+        "outcome": "Calm environment — easy to focus"
+      },
+      "rightSide": {
+        "word": "Noisy",
+        "ipa": "/ˈnɔɪzi/",
+        "partOfSpeech": "adjective",
+        "headline": "Full of loud, distracting sounds",
+        "sentence": "The street-side cafe gets too noisy during rush hour.",
+        "outcome": "Loud chatter — hard to concentrate"
+      },
+      "confusableWord": "Silent",
+      "confusableNote": "'Silent' means zero sound at all; 'quiet' simply means low, gentle noise.",
+      "nativeTip": "Watch spelling: 'quiet' (low sound) vs 'quite' (fairly/very) — learners swap these often!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L3_LEARN_Q2",
+      "level": 3,
+      "cefr": "A2",
+      "topicEmoji": "🏷️",
+      "sceneContext": "Shopping for a Laptop",
+      "leftSide": {
+        "word": "Cheap",
+        "ipa": "/tʃiːp/",
+        "partOfSpeech": "adjective",
+        "headline": "Low in price and easy on the budget",
+        "sentence": "Taking the city bus is a cheap way to commute.",
+        "outcome": "Low cost — saves money"
+      },
+      "rightSide": {
+        "word": "Expensive",
+        "ipa": "/ɪkˈspɛnsɪv/",
+        "partOfSpeech": "adjective",
+        "headline": "High in price",
+        "sentence": "Downtown parking is far too expensive for daily drivers.",
+        "outcome": "High cost — stretches the budget"
+      },
+      "confusableWord": "Free",
+      "confusableNote": "'Free' means zero cost; 'cheap' still costs money, just a small amount.",
+      "nativeTip": "Careful: calling a person's gift 'cheap' sounds rude (poor quality) — say 'affordable' or 'good value' instead!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L3_LEARN_Q3",
+      "level": 3,
+      "cefr": "A2",
+      "topicEmoji": "🛣️",
+      "sceneContext": "Driving Through Old Town",
+      "leftSide": {
+        "word": "Wide",
+        "ipa": "/waɪd/",
+        "partOfSpeech": "adjective",
+        "headline": "Broad from side to side",
+        "sentence": "The new highway has four wide lanes for smooth traffic.",
+        "outcome": "Spacious room across"
+      },
+      "rightSide": {
+        "word": "Narrow",
+        "ipa": "/ˈnæroʊ/",
+        "partOfSpeech": "adjective",
+        "headline": "Small distance from side to side",
+        "sentence": "Delivery trucks avoid that narrow alley behind the market.",
+        "outcome": "Tight fit — minimal side clearance"
+      },
+      "confusableWord": "Long",
+      "confusableNote": "'Long' measures length end-to-end, while 'wide' and 'narrow' measure side-to-side width.",
+      "nativeTip": "'Narrow' is also useful figuratively: 'a narrow escape' or 'a narrow margin'."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L4_LEARN_Q1",
+      "level": 4,
+      "cefr": "A2",
+      "topicEmoji": "📝",
+      "sceneContext": "Reading Project Guidelines",
+      "leftSide": {
+        "word": "Clear",
+        "ipa": "/klɪər/",
+        "partOfSpeech": "adjective",
+        "headline": "Easy to understand with no doubt",
+        "sentence": "Her step-by-step email gave clear instructions to everyone.",
+        "outcome": "Zero guesswork — team aligns quickly"
+      },
+      "rightSide": {
+        "word": "Confusing",
+        "ipa": "/kənˈfjuːzɪŋ/",
+        "partOfSpeech": "adjective",
+        "headline": "Hard to follow or poorly explained",
+        "sentence": "The tax form had confusing rules that puzzled first-time filers.",
+        "outcome": "Mixed signals — slows work down"
+      },
+      "confusableWord": "Detailed",
+      "confusableNote": "Something can be very 'detailed' yet still 'confusing' if it is disorganized.",
+      "nativeTip": "Notice '-ing' vs '-ed': instructions are 'confusing', while the reader feels 'confused'."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L4_LEARN_Q2",
+      "level": 4,
+      "cefr": "A2",
+      "topicEmoji": "🤝",
+      "sceneContext": "Handling Customer Support",
+      "leftSide": {
+        "word": "Polite",
+        "ipa": "/pəˈlaɪt/",
+        "partOfSpeech": "adjective",
+        "headline": "Respectful and considerate in manner",
+        "sentence": "The receptionist stayed polite even during a busy rush.",
+        "outcome": "Respectful tone — builds trust"
+      },
+      "rightSide": {
+        "word": "Rude",
+        "ipa": "/ruːd/",
+        "partOfSpeech": "adjective",
+        "headline": "Impolite, abrupt, or disrespectful",
+        "sentence": "Interrupting someone mid-sentence sounds rude in meetings.",
+        "outcome": "Creates friction — damages rapport"
+      },
+      "confusableWord": "Shy",
+      "confusableNote": "'Shy' means quiet around new people — not disrespectful like 'rude'.",
+      "nativeTip": "English softens requests to stay polite: 'Could you possibly...' beats a direct command."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L4_LEARN_Q3",
+      "level": 4,
+      "cefr": "A2",
+      "topicEmoji": "✉️",
+      "sceneContext": "Responding to a Job Offer",
+      "leftSide": {
+        "word": "Accept",
+        "ipa": "/əkˈsɛpt/",
+        "partOfSpeech": "verb",
+        "headline": "Say yes and agree to receive",
+        "sentence": "He was thrilled to accept the engineering offer.",
+        "outcome": "Agreement — moves forward"
+      },
+      "rightSide": {
+        "word": "Refuse",
+        "ipa": "/rɪˈfjuːz/",
+        "partOfSpeech": "verb",
+        "headline": "Say no and turn down",
+        "sentence": "She had to refuse the late shift due to classes.",
+        "outcome": "Declines firmly — closes option"
+      },
+      "confusableWord": "Delay",
+      "confusableNote": "'Delay' only postpones a decision; it neither accepts nor refuses it.",
+      "nativeTip": "Watch 'accept' (say yes) vs 'except' (excluding) — they sound similar but mean totally different things!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L5_LEARN_Q1",
+      "level": 5,
+      "cefr": "A2",
+      "topicEmoji": "💳",
+      "sceneContext": "Helping a Friend With Cash",
+      "leftSide": {
+        "word": "Borrow",
+        "ipa": "/ˈbɒroʊ/",
+        "partOfSpeech": "verb",
+        "headline": "Take and use temporarily, planning to return",
+        "sentence": "May I borrow your phone charger for ten minutes?",
+        "outcome": "Item moves toward you temporarily"
+      },
+      "rightSide": {
+        "word": "Lend",
+        "ipa": "/lɛnd/",
+        "partOfSpeech": "verb",
+        "headline": "Give temporarily, expecting it back",
+        "sentence": "I can lend you my spare umbrella until tomorrow.",
+        "outcome": "Item moves away from you temporarily"
+      },
+      "confusableWord": "Keep",
+      "confusableNote": "'Keep' means holding permanently without returning.",
+      "nativeTip": "Golden rule: you borrow FROM someone, and you lend TO someone!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L5_LEARN_Q2",
+      "level": 5,
+      "cefr": "A2",
+      "topicEmoji": "🏢",
+      "sceneContext": "Managing a Small Business",
+      "leftSide": {
+        "word": "Hire",
+        "ipa": "/ˈhaɪər/",
+        "partOfSpeech": "verb",
+        "headline": "Bring someone onto the team for pay",
+        "sentence": "The bakery plans to hire two weekend assistants.",
+        "outcome": "Brings talent into the company"
+      },
+      "rightSide": {
+        "word": "Fire",
+        "ipa": "/ˈfaɪər/",
+        "partOfSpeech": "verb",
+        "headline": "Dismiss someone from their job",
+        "sentence": "The manager had to fire an employee for repeated theft.",
+        "outcome": "Ends employment forcefully"
+      },
+      "confusableWord": "Quit",
+      "confusableNote": "'Quit' is when the worker leaves voluntarily; 'fire' is when the employer ends the job.",
+      "nativeTip": "In polite business English, 'let someone go' is softer than saying 'fire'."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L5_LEARN_Q3",
+      "level": 5,
+      "cefr": "A2",
+      "topicEmoji": "🚉",
+      "sceneContext": "At the Train Platform",
+      "leftSide": {
+        "word": "Arrive",
+        "ipa": "/əˈraɪv/",
+        "partOfSpeech": "verb",
+        "headline": "Reach a destination",
+        "sentence": "The express train will arrive at Platform 4 in two minutes.",
+        "outcome": "Journey ends — you reach the place"
+      },
+      "rightSide": {
+        "word": "Depart",
+        "ipa": "/dɪˈpɑːrt/",
+        "partOfSpeech": "verb",
+        "headline": "Leave to begin a journey",
+        "sentence": "International flights depart from Terminal B.",
+        "outcome": "Journey begins — you leave the place"
+      },
+      "confusableWord": "Wait",
+      "confusableNote": "'Wait' means staying still in one place — no arrival or departure.",
+      "nativeTip": "Say 'arrive AT a building/station' and 'arrive IN a city/country' — never 'arrive to'!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L6_LEARN_Q1",
+      "level": 6,
+      "cefr": "A2",
+      "topicEmoji": "☕",
+      "sceneContext": "Ordering Coffee & Checking Stamina",
+      "leftSide": {
+        "word": "Strong",
+        "ipa": "/strɔːŋ/",
+        "partOfSpeech": "adjective",
+        "headline": "Powerful, intense, or durable",
+        "sentence": "I need a strong cup of espresso before the early flight.",
+        "outcome": "High intensity or physical power"
+      },
+      "rightSide": {
+        "word": "Weak",
+        "ipa": "/wiːk/",
+        "partOfSpeech": "adjective",
+        "headline": "Lacking power, strength, or flavor",
+        "sentence": "This tea tastes weak because the bag barely steeped.",
+        "outcome": "Low force or diluted flavor"
+      },
+      "confusableWord": "Tired",
+      "confusableNote": "'Tired' describes needing sleep, whereas 'weak' describes lacking strength or concentration.",
+      "nativeTip": "In English collocations, coffee and arguments are 'strong ↔ weak', never 'heavy ↔ light'!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L6_LEARN_Q2",
+      "level": 6,
+      "cefr": "A2",
+      "topicEmoji": "🥖",
+      "sceneContext": "Checking Pantry Groceries",
+      "leftSide": {
+        "word": "Fresh",
+        "ipa": "/frɛʃ/",
+        "partOfSpeech": "adjective",
+        "headline": "Recently made, picked, or crisp",
+        "sentence": "The market bakes fresh sourdough loaves every morning.",
+        "outcome": "Crisp, flavorful, ready to eat"
+      },
+      "rightSide": {
+        "word": "Stale",
+        "ipa": "/steɪl/",
+        "partOfSpeech": "adjective",
+        "headline": "No longer fresh; dry or flat",
+        "sentence": "Open crackers turn stale after a few humid days.",
+        "outcome": "Dry, flat, past its prime"
+      },
+      "confusableWord": "Warm",
+      "confusableNote": "Fresh bread can be cold or warm, and stale bread can still be warmed up!",
+      "nativeTip": "'Stale' also describes old jokes or routine air: 'a stale office' or 'stale news'."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L6_LEARN_Q3",
+      "level": 6,
+      "cefr": "A2",
+      "topicEmoji": "🔪",
+      "sceneContext": "Prepping Dinner in the Kitchen",
+      "leftSide": {
+        "word": "Sharp",
+        "ipa": "/ʃɑːrp/",
+        "partOfSpeech": "adjective",
+        "headline": "Having a fine cutting edge or quick mind",
+        "sentence": "Use a sharp knife so tomatoes slice cleanly without crushing.",
+        "outcome": "Clean precision — effortless cut"
+      },
+      "rightSide": {
+        "word": "Dull",
+        "ipa": "/dʌl/",
+        "partOfSpeech": "adjective",
+        "headline": "Lacking an edge, shine, or excitement",
+        "sentence": "A dull blade slips easily and makes chopping slow.",
+        "outcome": "Blunt edge — struggles to cut"
+      },
+      "confusableWord": "Rough",
+      "confusableNote": "'Rough' describes an uneven surface texture, not a blunt edge.",
+      "nativeTip": "Both words double for people & events: 'a sharp mind' vs 'a dull lecture'."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L7_LEARN_Q1",
+      "level": 7,
+      "cefr": "A2",
+      "topicEmoji": "📄",
+      "sceneContext": "Signing a Work Contract",
+      "leftSide": {
+        "word": "Temporary",
+        "ipa": "/ˈtɛmpərəri/",
+        "partOfSpeech": "adjective",
+        "headline": "Lasting only for a limited time",
+        "sentence": "They set up a temporary booth for the weekend fair.",
+        "outcome": "Short-term — has an end date"
+      },
+      "rightSide": {
+        "word": "Permanent",
+        "ipa": "/ˈpɜːrmənənt/",
+        "partOfSpeech": "adjective",
+        "headline": "Intended to last indefinitely",
+        "sentence": "After her trial period, she signed a permanent contract.",
+        "outcome": "Long-term — no planned end"
+      },
+      "confusableWord": "Brief",
+      "confusableNote": "'Brief' just means short in duration (e.g., a brief meeting), not necessarily replaceable.",
+      "nativeTip": "Common real-world phrases: 'temporary housing ↔ permanent address'."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L7_LEARN_Q2",
+      "level": 7,
+      "cefr": "A2",
+      "topicEmoji": "🏛️",
+      "sceneContext": "Booking a Meeting Space",
+      "leftSide": {
+        "word": "Private",
+        "ipa": "/ˈpraɪvət/",
+        "partOfSpeech": "adjective",
+        "headline": "Restricted to certain people; not open to all",
+        "sentence": "Let's discuss salary details in a private room.",
+        "outcome": "Restricted access — confidential"
+      },
+      "rightSide": {
+        "word": "Public",
+        "ipa": "/ˈpʌblɪk/",
+        "partOfSpeech": "adjective",
+        "headline": "Open and accessible to everyone",
+        "sentence": "The city library offers free Wi-Fi to the public.",
+        "outcome": "Open access — anyone can enter"
+      },
+      "confusableWord": "Personal",
+      "confusableNote": "'Personal' means about an individual ('personal opinion'), even when shared in public.",
+      "nativeTip": "Remember: 'private sector' (businesses) vs 'public sector' (government services)."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L7_LEARN_Q3",
+      "level": 7,
+      "cefr": "A2",
+      "topicEmoji": "🏙️",
+      "sceneContext": "Touring City Architecture",
+      "leftSide": {
+        "word": "Modern",
+        "ipa": "/ˈmɒdərn/",
+        "partOfSpeech": "adjective",
+        "headline": "Up to date; belonging to recent times",
+        "sentence": "The museum added a modern glass wing last year.",
+        "outcome": "Contemporary design and tech"
+      },
+      "rightSide": {
+        "word": "Ancient",
+        "ipa": "/ˈeɪnʃənt/",
+        "partOfSpeech": "adjective",
+        "headline": "Belonging to the very distant past",
+        "sentence": "Tourists walked along ancient stone roads from Roman times.",
+        "outcome": "Thousands of years old"
+      },
+      "confusableWord": "Used",
+      "confusableNote": "'Used' simply means pre-owned (like a used phone from last year), not ancient.",
+      "nativeTip": "Don't overuse 'old' for history — 'ancient' makes your English sound far more natural!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L8_LEARN_Q1",
+      "level": 8,
+      "cefr": "A2",
+      "topicEmoji": "🗓️",
+      "sceneContext": "Negotiating Deadlines",
+      "leftSide": {
+        "word": "Flexible",
+        "ipa": "/ˈflɛksəbəl/",
+        "partOfSpeech": "adjective",
+        "headline": "Able to bend or adapt easily",
+        "sentence": "Our team enjoys flexible hours as long as deadlines are met.",
+        "outcome": "Adapts smoothly to change"
+      },
+      "rightSide": {
+        "word": "Rigid",
+        "ipa": "/ˈrɪdʒɪd/",
+        "partOfSpeech": "adjective",
+        "headline": "Stiff and unwilling to bend or change",
+        "sentence": "A rigid schedule leaves zero room for emergencies.",
+        "outcome": "Locked in — resists adjustment"
+      },
+      "confusableWord": "Careful",
+      "confusableNote": "Being 'careful' means avoiding mistakes; you can be careful and still flexible!",
+      "nativeTip": "Notice how 'flexible' is almost always praised at work, while 'rigid' sounds overly strict."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L8_LEARN_Q2",
+      "level": 8,
+      "cefr": "A2",
+      "topicEmoji": "🌤️",
+      "sceneContext": "Looking at Startup Forecasts",
+      "leftSide": {
+        "word": "Optimistic",
+        "ipa": "/ˌɒptɪˈmɪstɪk/",
+        "partOfSpeech": "adjective",
+        "headline": "Expecting good results in the future",
+        "sentence": "Analysts remain optimistic about next quarter's sales.",
+        "outcome": "Expects positive outcomes"
+      },
+      "rightSide": {
+        "word": "Pessimistic",
+        "ipa": "/ˌpɛsɪˈmɪstɪk/",
+        "partOfSpeech": "adjective",
+        "headline": "Expecting the worst outcome",
+        "sentence": "He felt pessimistic after two clients canceled.",
+        "outcome": "Expects things to go wrong"
+      },
+      "confusableWord": "Realistic",
+      "confusableNote": "Being 'realistic' means judging facts calmly — neither blindly positive nor negative.",
+      "nativeTip": "Remember the nouns too: 'optimism' ↔ 'pessimism'."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L8_LEARN_Q3",
+      "level": 8,
+      "cefr": "A2",
+      "topicEmoji": "🔍",
+      "sceneContext": "Checking Weather Predictions",
+      "leftSide": {
+        "word": "Certain",
+        "ipa": "/ˈsɜːrtən/",
+        "partOfSpeech": "adjective",
+        "headline": "Completely sure with no doubt",
+        "sentence": "The pilot was certain the storm had cleared.",
+        "outcome": "100% confident — no hesitation"
+      },
+      "rightSide": {
+        "word": "Doubtful",
+        "ipa": "/ˈdaʊtfəl/",
+        "partOfSpeech": "adjective",
+        "headline": "Uncertain or unlikely to happen",
+        "sentence": "With dark clouds overhead, an outdoor picnic looks doubtful.",
+        "outcome": "Unsure — low confidence"
+      },
+      "confusableWord": "Likely",
+      "confusableNote": "'Likely' means probable, which sits closer to 'certain' than 'doubtful'.",
+      "nativeTip": "Note the silent 'b' in 'doubt' and 'doubtful' — pronounced /ˈdaʊtfəl/!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L9_LEARN_Q1",
+      "level": 9,
+      "cefr": "A2",
+      "topicEmoji": "💧",
+      "sceneContext": "Managing Water Supplies",
+      "leftSide": {
+        "word": "Scarce",
+        "ipa": "/skɛərs/",
+        "partOfSpeech": "adjective",
+        "headline": "Hard to find; in short supply",
+        "sentence": "Fresh drinking water became scarce during the drought.",
+        "outcome": "Rare supply — must conserve"
+      },
+      "rightSide": {
+        "word": "Abundant",
+        "ipa": "/əˈbʌndənt/",
+        "partOfSpeech": "adjective",
+        "headline": "Existing in large, plentiful amounts",
+        "sentence": "After winter rains, wildflowers were abundant across the valley.",
+        "outcome": "More than enough for everyone"
+      },
+      "confusableWord": "Few",
+      "confusableNote": "'Few' only counts plural items ('few chairs'), while 'scarce' also describes uncountable things like water or time.",
+      "nativeTip": "In IELTS/TOEFL essays, 'scarce ↔ abundant' is a top-scoring upgrade over 'rare ↔ lots of'!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L9_LEARN_Q2",
+      "level": 9,
+      "cefr": "A2",
+      "topicEmoji": "🛠️",
+      "sceneContext": "Cleaning Out the Garage",
+      "leftSide": {
+        "word": "Useful",
+        "ipa": "/ˈjuːsfəl/",
+        "partOfSpeech": "adjective",
+        "headline": "Helpful for achieving a practical goal",
+        "sentence": "A pocket flashlight is useful during power outages.",
+        "outcome": "Solves real problems"
+      },
+      "rightSide": {
+        "word": "Useless",
+        "ipa": "/ˈjuːsləs/",
+        "partOfSpeech": "adjective",
+        "headline": "Serving no practical purpose at all",
+        "sentence": "A dead battery is useless without a charger.",
+        "outcome": "Cannot help get the job done"
+      },
+      "confusableWord": "Broken",
+      "confusableNote": "Something 'broken' might still be repaired or useful for spare parts; 'useless' has zero utility.",
+      "nativeTip": "Suffix rule in action: '-ful' means full of use, '-less' means without use!"
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L9_LEARN_Q3",
+      "level": 9,
+      "cefr": "A2",
+      "topicEmoji": "📋",
+      "sceneContext": "Editing a Guest List",
+      "leftSide": {
+        "word": "Include",
+        "ipa": "/ɪnˈkluːd/",
+        "partOfSpeech": "verb",
+        "headline": "Make someone or something part of a group",
+        "sentence": "Please include tax and shipping in the final quote.",
+        "outcome": "Brings inside the list"
+      },
+      "rightSide": {
+        "word": "Exclude",
+        "ipa": "/ɪkˈskluːd/",
+        "partOfSpeech": "verb",
+        "headline": "Leave someone or something out deliberately",
+        "sentence": "The discount code excludes clearance items.",
+        "outcome": "Keeps outside the list"
+      },
+      "confusableWord": "Split",
+      "confusableNote": "'Split' divides one group into parts rather than keeping items inside or outside a set.",
+      "nativeTip": "Remember the matching prepositions: 'included IN the price' vs 'excluded FROM the list'."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L10_LEARN_Q1",
+      "level": 10,
+      "cefr": "A2",
+      "topicEmoji": "🎤",
+      "sceneContext": "Speaking in a Job Interview",
+      "leftSide": {
+        "word": "Confident",
+        "ipa": "/ˈkɒnfɪdənt/",
+        "partOfSpeech": "adjective",
+        "headline": "Sure of your own ability or decision",
+        "sentence": "She gave a confident presentation without checking her notes.",
+        "outcome": "Decisive, steady, poised"
+      },
+      "rightSide": {
+        "word": "Hesitant",
+        "ipa": "/ˈhɛzɪtənt/",
+        "partOfSpeech": "adjective",
+        "headline": "Slow to speak or act because of uncertainty",
+        "sentence": "He sounded hesitant when asked about moving abroad.",
+        "outcome": "Pauses unsurely — holds back"
+      },
+      "confusableWord": "Nervous",
+      "confusableNote": "'Nervous' is an inner feeling (butterflies); 'hesitant' shows in pausing before acting.",
+      "nativeTip": "Pairing 'confident' with 'calm' shows strong workplace fluency."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L10_LEARN_Q2",
+      "level": 10,
+      "cefr": "A2",
+      "topicEmoji": "🌟",
+      "sceneContext": "Giving Team Feedback",
+      "leftSide": {
+        "word": "Praise",
+        "ipa": "/preɪz/",
+        "partOfSpeech": "verb",
+        "headline": "Express warm approval or admiration",
+        "sentence": "The coach praised the team for staying disciplined.",
+        "outcome": "Lifts morale — highlights wins"
+      },
+      "rightSide": {
+        "word": "Criticize",
+        "ipa": "/ˈkrɪtɪsaɪz/",
+        "partOfSpeech": "verb",
+        "headline": "Point out faults or judge negatively",
+        "sentence": "It is easy to criticize a plan without offering solutions.",
+        "outcome": "Points out flaws or errors"
+      },
+      "confusableWord": "Notice",
+      "confusableNote": "You can 'notice' something neutrally without praising or criticizing it.",
+      "nativeTip": "Don't confuse 'praise' (approval) with 'prize' (award) or 'price' (cost)."
+    },
+    {
+      "id": "VOC_ANTONYMSEARCH_L10_LEARN_Q3",
+      "level": 10,
+      "cefr": "A2",
+      "topicEmoji": "🌿",
+      "sceneContext": "Reading Food & Material Labels",
+      "leftSide": {
+        "word": "Natural",
+        "ipa": "/ˈnætʃərəl/",
+        "partOfSpeech": "adjective",
+        "headline": "Existing in nature; not human-made",
+        "sentence": "Cotton and wool are natural fibers that breathe well.",
+        "outcome": "Grown or formed organically"
+      },
+      "rightSide": {
+        "word": "Artificial",
+        "ipa": "/ˌɑːrtɪˈfɪʃəl/",
+        "partOfSpeech": "adjective",
+        "headline": "Made by humans to copy something natural",
+        "sentence": "This juice has zero artificial colors or sweeteners.",
+        "outcome": "Synthetic — lab or factory made"
+      },
+      "confusableWord": "Common",
+      "confusableNote": "Plastic is 'common' today, yet it is still 'artificial' — not natural.",
+      "nativeTip": "Used constantly in modern English: 'natural light ↔ artificial light', 'artificial intelligence'."
+    }
+  ]
 }

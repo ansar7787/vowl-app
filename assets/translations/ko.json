@@ -539,7 +539,7 @@
     },
     "ambientId_instruction": "Close your eyes. Where are these sounds coming from?",
     "american": "미국인",
-    "antonym_search_instruction": "정확히 반대되는 단어를 중심 코어에 끼워 넣으세요.",
+    "antonym_search_instruction": "Tap two words on the board that mean the exact opposite.",
     "article_insertion_instruction": "Pop the correct article orb",
     "assemble_sentence": "문장을 만들다",
     "audioFillBlanks_instruction": "듣고 빈칸에 들어갈 단어를 고르세요.",
@@ -1210,13 +1210,22 @@
       "title": "동물 사파리"
     },
     "antonymSearch": {
-      "actionText": "검색 시작",
-      "objective": "핵심 단어의 정확한 반대어를 찾아 그것을 중심 핵심에 끼워서 결합하세요. 그런 다음 쌍을 소리 내어 말하여 답을 확인하세요.",
-      "rule_0": "중심 핵심 단어를 읽으세요",
-      "rule_1": "반대 단어를 핵심에 끼워 넣어라",
-      "rule_2": "쌍을 분명하게 소리 내어 말하세요",
-      "tip": "전문가 팁: 반의어는 완전히 반대되는 개념입니다. 핵심이 '뜨거움'이라고 하면, 이를 중화시키기 위해 '차가움'을 찾는 것입니다!",
-      "title": "반의어 검색"
+      "actionText": "Start Match Blitz",
+      "level_100": {
+        "actionText": "Start 4-Pair Blitz",
+        "objective": "Level 100 unlocked! The board now expands to 8 words (4 opposite pairs). Stay sharp and clear every pair before time runs out.",
+        "rule_0": "Scan all 8 words on the board",
+        "rule_1": "Pair all 4 opposites without mistakes",
+        "rule_2": "Chain streaks to protect all 3 lives",
+        "tip": "PRO TIP: Lock the easiest opposite pair first to shrink the board fast!",
+        "title": "Antonym Search: 4-Pair Blitz"
+      },
+      "objective": "Clear every opposite word pair on the board before the timer runs out. Fast streaks build your combo multiplier!",
+      "rule_0": "Scan the 6-word board",
+      "rule_1": "Tap a word and its exact opposite",
+      "rule_2": "Clear all pairs before time runs out",
+      "tip": "PRO TIP: Watch out for close words—opposites reverse the meaning completely, like 'generous' and 'stingy'.",
+      "title": "Antonym Search"
     },
     "articleInsertion": {
       "actionText": "플레이 시작",

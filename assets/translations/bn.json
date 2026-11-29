@@ -539,7 +539,7 @@
     },
     "ambientId_instruction": "Close your eyes. Where are these sounds coming from?",
     "american": "আমেরিকান",
-    "antonym_search_instruction": "ঠসিয়ে দিন সম্পূর্ণ বিপরীত শব্দটি কেন্দ্র কোরের মধ্যে।",
+    "antonym_search_instruction": "Tap two words on the board that mean the exact opposite.",
     "article_insertion_instruction": "Pop the correct article orb",
     "assemble_sentence": "বাক্য তৈরি করো",
     "audioFillBlanks_instruction": "শোনো এবং অনুপস্থিত শব্দটি চয়ন করো।",
@@ -1210,13 +1210,22 @@
       "title": "প্রাণী সফারি"
     },
     "antonymSearch": {
-      "actionText": "সার্চ শুরু করুন",
-      "objective": "মূল শব্দের সঠিক বিপরীতটি চিহ্নিত করুন এবং সেগুলোকে একত্রিত করার জন্য কেন্দ্রীয় কোরের মাঝে ঢোকান। তারপর আপনার উত্তর নিশ্চিত করতে জোড়াটিকে জোরে জোরে বলুন।",
-      "rule_0": "মধ্যভাগের মূল শব্দটি পড়ুন",
-      "rule_1": "বিপরীত শব্দটি কোরে চট করুন",
-      "rule_2": "জোড়াটি স্পষ্টভাবে উচ্চারণ করুন",
-      "tip": "পেশাদার টিপস: বিপরীত অর্থের শব্দ সম্পূর্ণ বিপরীত ধারণা বোঝায়। যদি মূল শব্দ বলে 'গরম', তাহলে আপনি তা নিরপেক্ষ করতে 'ঠান্ডা' খুঁজছেন!",
-      "title": "বিরোধী শব্দ অনুসন্ধান"
+      "actionText": "Start Match Blitz",
+      "level_100": {
+        "actionText": "Start 4-Pair Blitz",
+        "objective": "Level 100 unlocked! The board now expands to 8 words (4 opposite pairs). Stay sharp and clear every pair before time runs out.",
+        "rule_0": "Scan all 8 words on the board",
+        "rule_1": "Pair all 4 opposites without mistakes",
+        "rule_2": "Chain streaks to protect all 3 lives",
+        "tip": "PRO TIP: Lock the easiest opposite pair first to shrink the board fast!",
+        "title": "Antonym Search: 4-Pair Blitz"
+      },
+      "objective": "Clear every opposite word pair on the board before the timer runs out. Fast streaks build your combo multiplier!",
+      "rule_0": "Scan the 6-word board",
+      "rule_1": "Tap a word and its exact opposite",
+      "rule_2": "Clear all pairs before time runs out",
+      "tip": "PRO TIP: Watch out for close words—opposites reverse the meaning completely, like 'generous' and 'stingy'.",
+      "title": "Antonym Search"
     },
     "articleInsertion": {
       "actionText": "খেলা শুরু করুন",

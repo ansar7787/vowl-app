@@ -553,7 +553,7 @@
     },
     "ambientId_instruction": "Listen to the sounds and choose the location.",
     "american": "American",
-    "antonym_search_instruction": "Snap the exact opposite word into the center core.",
+    "antonym_search_instruction": "Tap two words on the board that mean the exact opposite.",
     "article_insertion_instruction": "Select the correct article to complete the sentence",
     "assemble_sentence": "Build the Sentence",
     "audioFillBlanks_instruction": "Listen and choose the missing word.",
@@ -1224,12 +1224,21 @@
       "title": "Animal Safari"
     },
     "antonymSearch": {
-      "actionText": "Begin Search",
-      "objective": "Identify the core word's exact opposite and snap it into the center core to fuse them. Then, speak the pair aloud to confirm your answer.",
-      "rule_0": "Read the center core word",
-      "rule_1": "Snap the opposite word into the core",
-      "rule_2": "Speak the pair clearly aloud",
-      "tip": "PRO TIP: Antonyms are completely opposite concepts. If the core says 'hot', you're looking for 'cold' to neutralize it!",
+      "actionText": "Start Match Blitz",
+      "level_100": {
+        "actionText": "Start 4-Pair Blitz",
+        "objective": "Level 100 unlocked! The board now expands to 8 words (4 opposite pairs). Stay sharp and clear every pair before time runs out.",
+        "rule_0": "Scan all 8 words on the board",
+        "rule_1": "Pair all 4 opposites without mistakes",
+        "rule_2": "Chain streaks to protect all 3 lives",
+        "tip": "PRO TIP: Lock the easiest opposite pair first to shrink the board fast!",
+        "title": "Antonym Search: 4-Pair Blitz"
+      },
+      "objective": "Clear every opposite word pair on the board before the timer runs out. Fast streaks build your combo multiplier!",
+      "rule_0": "Scan the 6-word board",
+      "rule_1": "Tap a word and its exact opposite",
+      "rule_2": "Clear all pairs before time runs out",
+      "tip": "PRO TIP: Watch out for close words—opposites reverse the meaning completely, like 'generous' and 'stingy'.",
       "title": "Antonym Search"
     },
     "articleInsertion": {

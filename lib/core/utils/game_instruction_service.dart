@@ -1185,17 +1185,17 @@ class GameInstructionService {
     ),
     GameSubtype.antonymSearch: GameBriefing(
       title: "Antonym Search",
-      icon: Icons.electrical_services_rounded,
+      icon: Icons.compare_arrows_rounded,
       objective:
-          "Identify the core word's exact opposite and snap it into the center core to fuse them. Then, speak the pair aloud to confirm your answer.",
+          "Clear every opposite word pair on the board before the timer runs out. Fast streaks build your combo multiplier!",
       rules: [
-        "Read the center core word",
-        "Snap the opposite word into the core",
-        "Speak the pair clearly aloud",
+        "Scan the 6-word board",
+        "Tap a word and its exact opposite",
+        "Clear all pairs before time runs out",
       ],
-      actionText: "Begin Search",
+      actionText: "Start Match Blitz",
       tip:
-          "Antonyms are completely opposite concepts. If the core says 'hot', you're looking for 'cold' to neutralize it!",
+          "Watch out for close words—opposites reverse the meaning completely, like 'generous' and 'stingy'.",
     ),
     GameSubtype.contextClues: GameBriefing(
       title: "Context Clues",

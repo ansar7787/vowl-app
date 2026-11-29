@@ -539,7 +539,7 @@
     },
     "ambientId_instruction": "Close your eyes. Where are these sounds coming from?",
     "american": "അമേറിക്കൻ",
-    "antonym_search_instruction": "സമയംകളും എതിരെയുള്ള പദം കർണ്ണത്തിന്റെ മദ്ധ്യഭാഗത്തിലേക്ക് തട്ടുക.",
+    "antonym_search_instruction": "Tap two words on the board that mean the exact opposite.",
     "article_insertion_instruction": "Pop the correct article orb",
     "assemble_sentence": "വാക്യം ഉണ്ടാക്കുക",
     "audioFillBlanks_instruction": "കേട്ടു കാണകളും കാണാതെ പോയ പദം തിരഞ്ഞെടുത്തു.",
@@ -1210,13 +1210,22 @@
       "title": "മൃഗ സഫാരി"
     },
     "antonymSearch": {
-      "actionText": "തിരയല്‍ ആരംഭിക്കുക",
-      "objective": "കോർ വാക്കിന്റെ നിഗൂഢമായ വിജയവിരുദ്ധം കണ്ടെത്തി, അവയെ മധ്യ കോർയിൽ ചേർത്ത് ഒട്ടിക്കുക. ശേഷം, നിങ്ങളുടെ ഉത്തരത്തെ സ്ഥിരീകരിക്കാൻ ഈ ജോഡി വായിച്ച് പറയുക.",
-      "rule_0": "മദ്ധ്യകോർ വാക്ക് വായിക്കുക",
-      "rule_1": "പ്രതിരോധിക്കുന്ന വാക്ക് കേന്ദ്രത്തിലേക്ക് സ്‌നാപ് ചെയ്യുക",
-      "rule_2": "ജോഡിയെ വ്യക്തമാക്കി ഉയരത്തിൽ സംസാരിക്കുക",
-      "tip": "പ്രൊ ടിപ്പ്: എതിര്‍ത്ഥങ്ങള്‍ പൂര്‍ണമായും വിപരീത ആശയങ്ങളാണ്. കോര്‍ ‘ചൂട്’ എന്നു പറയുകയാണെങ്കില്‍, അതിനെ നിയന്ത്രിക്കാന്‍ ‘തണുപ്പ്’ ആയതാണെന്ന് കാണുന്നത്!",
-      "title": "വ്യാപിച്ചുപഠിക്കൽ"
+      "actionText": "Start Match Blitz",
+      "level_100": {
+        "actionText": "Start 4-Pair Blitz",
+        "objective": "Level 100 unlocked! The board now expands to 8 words (4 opposite pairs). Stay sharp and clear every pair before time runs out.",
+        "rule_0": "Scan all 8 words on the board",
+        "rule_1": "Pair all 4 opposites without mistakes",
+        "rule_2": "Chain streaks to protect all 3 lives",
+        "tip": "PRO TIP: Lock the easiest opposite pair first to shrink the board fast!",
+        "title": "Antonym Search: 4-Pair Blitz"
+      },
+      "objective": "Clear every opposite word pair on the board before the timer runs out. Fast streaks build your combo multiplier!",
+      "rule_0": "Scan the 6-word board",
+      "rule_1": "Tap a word and its exact opposite",
+      "rule_2": "Clear all pairs before time runs out",
+      "tip": "PRO TIP: Watch out for close words—opposites reverse the meaning completely, like 'generous' and 'stingy'.",
+      "title": "Antonym Search"
     },
     "articleInsertion": {
       "actionText": " കളിക്ക് തുടങ്ങിയ്ക്കുക ",
