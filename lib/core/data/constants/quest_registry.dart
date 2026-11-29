@@ -132,11 +132,35 @@ abstract class QuestRegistry {
     'accentShadowing': 'elite_mastery',
   };
 
+  /// Skill categories whose 3-phase Learn -> Practice -> Mastery loop is live.
+  ///
+  /// Single source of truth used by [getAssetPath], map navigation, briefing
+  /// badges, exit confirmations, and route guards. Add a category here as it ships.
+  static const Set<String> phasedCategories = {'vocabulary'};
+
+  static final Map<String, String> _lowercaseGameToCategory = {
+    for (final entry in gameToCategory.entries)
+      entry.key.toLowerCase(): entry.value,
+  };
+
+  /// Whether [category] uses the 3-phase Learn -> Practice -> Mastery architecture.
+  static bool isPhasedCategory(String category) =>
+      phasedCategories.contains(category.toLowerCase());
+
+  /// Whether [gameType] (case-insensitive) belongs to an active phased category.
+  static bool isPhasedGame(String gameType) {
+    final category =
+        gameToCategory[gameType] ??
+        _lowercaseGameToCategory[gameType.toLowerCase()];
+    return category != null && phasedCategories.contains(category);
+  }
+
   /// Gets the full local bundle asset path for a specific game and level batch.
   ///
   /// Batch size is 10 levels (30 questions) per file.
   /// Uses a constant O(1) mathematical index mapping to locate boundaries instantly.
-  /// Optional [phase] specifies 'learn', 'practice', or 'test'. If null, returns the base batch path.
+  /// Optional [phase] specifies 'learn', 'practice', or 'mastery'. If null,
+  /// resolves to 'mastery' only for categories in [phasedCategories].
   static String getAssetPath(String gameType, int level, {String? phase}) {
     final category = gameToCategory[gameType];
     if (category == null) {
@@ -152,7 +176,7 @@ abstract class QuestRegistry {
     final endLevel = batchIndex * 10;
 
     final resolvedPhase =
-        phase ?? ((category == 'vocabulary' || category == 'grammar' || category == 'reading' || category == 'writing' || category == 'speaking' || category == 'listening' || category == 'accent' || category == 'roleplay' || category == 'elite_mastery' || gameType == 'storyBuilder' || gameType == 'idiomMatch' || gameType == 'speedSpelling' || gameType == 'accentShadowing' || gameType == 'branchingDialogue' || gameType == 'situationalResponse' || gameType == 'jobInterview' || gameType == 'medicalConsult' || gameType == 'gourmetOrder' || gameType == 'travelDesk' || gameType == 'conflictResolver' || gameType == 'elevatorPitch' || gameType == 'socialSpark' || gameType == 'emergencyHub' || gameType == 'sentenceBuilder' || gameType == 'completeSentence' || gameType == 'describeSituationWriting' || gameType == 'fixTheSentence' || gameType == 'shortAnswerWriting' || gameType == 'opinionWriting' || gameType == 'dailyJournal' || gameType == 'summarizeStoryWriting' || gameType == 'writingEmail' || gameType == 'correctionWriting' || gameType == 'essayDrafting' || gameType == 'repeatSentence' || gameType == 'speakMissingWord' || gameType == 'pronunciationFocus' || gameType == 'dailyExpression' || gameType == 'dialogueRoleplay' || gameType == 'sceneDescriptionSpeaking' || gameType == 'situationSpeaking' || gameType == 'speakOpposite' || gameType == 'speakSynonym' || gameType == 'yesNoSpeaking' || gameType == 'audioFillBlanks' || gameType == 'audioMultipleChoice' || gameType == 'audioSentenceOrder' || gameType == 'audioTrueFalse' || gameType == 'soundImageMatch' || gameType == 'fastSpeechDecoder' || gameType == 'emotionRecognition' || gameType == 'detailSpotlight' || gameType == 'listeningInference' || gameType == 'ambientId' || gameType == 'minimalPairs' || gameType == 'intonationMimic' || gameType == 'syllableStress' || gameType == 'wordLinking' || gameType == 'shadowingChallenge' || gameType == 'vowelDistinction' || gameType == 'consonantClarity' || gameType == 'pitchPatternMatch' || gameType == 'speedVariance' || gameType == 'dialectDrill' || gameType == 'connectedSpeech' || gameType == 'pitchModulation') ? 'mastery' : null);
+        phase ?? (isPhasedCategory(category) ? 'mastery' : null);
 
     if (resolvedPhase != null) {
       return 'assets/curriculum/$category/${gameType}_${resolvedPhase}_${startLevel}_$endLevel.json';

@@ -141,6 +141,8 @@ void main() {
   Widget createWidgetUnderTest({
     ThemeMode themeMode = ThemeMode.light,
     UserEntity? customUser,
+    String gameType = 'readAndAnswer',
+    String categoryId = 'reading',
   }) {
     if (customUser != null) {
       when(
@@ -153,9 +155,9 @@ void main() {
       routes: [
         GoRoute(
           path: '/map',
-          builder: (context, state) => const ModernCategoryMap(
-            gameType: 'readAndAnswer',
-            categoryId: 'reading',
+          builder: (context, state) => ModernCategoryMap(
+            gameType: gameType,
+            categoryId: categoryId,
           ),
         ),
         GoRoute(
@@ -320,7 +322,7 @@ void main() {
     );
 
     testWidgets(
-      'tapping unlocked level node pushes /learn when learn phase not yet completed',
+      'tapping unlocked level node pushes /game directly for single-phase category even without phaseProgress',
       (tester) async {
         tester.view.physicalSize = const Size(800, 1600);
         tester.view.devicePixelRatio = 1.0;
@@ -339,9 +341,48 @@ void main() {
           await tester.pump(const Duration(milliseconds: 500));
 
           expect(navigatedRoutes, isNotEmpty);
-          expect(navigatedRoutes.first, contains('/learn'));
+          expect(navigatedRoutes.first, contains('/game'));
           expect(navigatedRoutes.first, contains('category=reading'));
           expect(navigatedRoutes.first, contains('gameType=readAndAnswer'));
+          expect(navigatedRoutes.first, contains('level=1'));
+        }
+      },
+    );
+
+    testWidgets(
+      'tapping unlocked vocabulary level node pushes /learn when learn phase not yet completed',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1600);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        const vocabUser = UserEntity(
+          id: 'user_vocab',
+          email: 'vocab@vowl.app',
+          unlockedLevels: {'flashcards': 2},
+        );
+
+        await tester.pumpWidget(
+          createWidgetUnderTest(
+            customUser: vocabUser,
+            gameType: 'flashcards',
+            categoryId: 'vocabulary',
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+
+        final level1Finder = find.widgetWithText(ScaleButton, '1');
+        if (level1Finder.evaluate().isNotEmpty) {
+          await tester.tap(level1Finder.first);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+
+          expect(navigatedRoutes, isNotEmpty);
+          expect(navigatedRoutes.first, contains('/learn'));
+          expect(navigatedRoutes.first, contains('category=vocabulary'));
+          expect(navigatedRoutes.first, contains('gameType=flashcards'));
           expect(navigatedRoutes.first, contains('level=1'));
         }
       },

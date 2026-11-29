@@ -636,6 +636,26 @@ void main() {
     );
 
     blocTest<AuthBloc, AuthState>(
+      'AuthLevelCompletedOptimistic does not record phaseProgress for single-phase games',
+      build: () => bloc,
+      seed: () => AuthState.authenticated(tUser),
+      act: (bloc) => bloc.add(
+        const AuthLevelCompletedOptimistic(
+          gameType: 'grammarQuest',
+          level: 1,
+        ),
+      ),
+      expect: () => [
+        isA<AuthState>()
+            .having(
+              (s) => s.user?.getCompletedPhases('grammarQuest', 1),
+              'completedPhases',
+              isEmpty,
+            ),
+      ],
+    );
+
+    blocTest<AuthBloc, AuthState>(
       'AuthUpdateUserPreferencesRequested preserves prior cache for diff before invoking UpdateUser',
       build: () => bloc,
       seed: () => AuthState.authenticated(tUser),

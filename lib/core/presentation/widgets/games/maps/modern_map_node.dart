@@ -10,6 +10,7 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 
+import 'package:vowl/core/data/constants/quest_registry.dart';
 import 'package:vowl/core/presentation/painters/modern_segment_path_painter.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
@@ -458,7 +459,9 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                               );
                             },
                           ),
-                        ] else ...[
+                        ] else if (QuestRegistry.isPhasedGame(
+                          widget.gameType,
+                        )) ...[
                           SizedBox(height: 2.h),
                           BlocSelector<AuthBloc, AuthState, Set<String>>(
                             selector: (state) =>
@@ -706,121 +709,24 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                           }
 
                           final user = context.read<AuthBloc>().state.user;
-                          final completedPhases = user?.getCompletedPhases(
+                          final completedPhases =
+                              user?.getCompletedPhases(
                                 widget.gameType,
                                 widget.levelNumber,
                               ) ??
                               const {};
 
-                          const phasedGames = {
-                            'flashcards',
-                            'synonymSearch',
-                            'antonymSearch',
-                            'contextClues',
-                            'phrasalVerbs',
-                            'idioms',
-                            'academicWord',
-                            'topicVocab',
-                            'wordFormation',
-                            'prefixSuffix',
-                            'collocations',
-                            'contextualUsage',
-                            'partsOfSpeech',
-                            'grammarQuest',
-                            'wordReorder',
-                            'sentenceCorrection',
-                            'tenseMastery',
-                            'subjectVerbAgreement',
-                            'articleInsertion',
-                            'questionFormatter',
-                            'clauseConnector',
-                            'voiceSwap',
-                            'punctuationMastery',
-                            'modifierPlacement',
-                            'modalsSelection',
-                            'prepositionChoice',
-                            'pronounResolution',
-                            'relativeClauses',
-                            'conditionals',
-                            'conjunctions',
-                            'directIndirectSpeech',
-                            'readAndAnswer',
-                            'findWordMeaning',
-                            'trueFalseReading',
-                            'sentenceOrderReading',
-                            'readingSpeedCheck',
-                            'guessTitle',
-                            'readAndMatch',
-                            'paragraphSummary',
-                            'readingInference',
-                            'readingConclusion',
-                            'clozeTest',
-                            'skimmingScanning',
-                            'sentenceBuilder',
-                            'completeSentence',
-                            'describeSituationWriting',
-                            'fixTheSentence',
-                            'shortAnswerWriting',
-                            'opinionWriting',
-                            'dailyJournal',
-                            'summarizeStoryWriting',
-                            'writingEmail',
-                            'correctionWriting',
-                            'essayDrafting',
-                            'repeatSentence',
-                            'speakMissingWord',
-                            'pronunciationFocus',
-                            'dailyExpression',
-                            'dialogueRoleplay',
-                            'sceneDescriptionSpeaking',
-                            'situationSpeaking',
-                            'speakOpposite',
-                            'speakSynonym',
-                            'yesNoSpeaking',
-                            'audioFillBlanks',
-                            'audioMultipleChoice',
-                            'audioSentenceOrder',
-                            'audioTrueFalse',
-                            'soundImageMatch',
-                            'fastSpeechDecoder',
-                            'emotionRecognition',
-                            'detailSpotlight',
-                            'listeningInference',
-                            'ambientId',
-                            'minimalPairs',
-                            'intonationMimic',
-                            'syllableStress',
-                            'wordLinking',
-                            'shadowingChallenge',
-                            'vowelDistinction',
-                            'consonantClarity',
-                            'pitchPatternMatch',
-                            'speedVariance',
-                            'dialectDrill',
-                            'connectedSpeech',
-                            'pitchModulation',
-                            'branchingDialogue',
-                            'situationalResponse',
-                            'jobInterview',
-                            'medicalConsult',
-                            'gourmetOrder',
-                            'travelDesk',
-                            'conflictResolver',
-                            'elevatorPitch',
-                            'socialSpark',
-                            'emergencyHub',
-                            'storyBuilder',
-                            'idiomMatch',
-                            'speedSpelling',
-                            'accentShadowing',
-                          };
-                          final isPhasedGame = phasedGames.contains(widget.gameType);
+                          final isPhasedGame = QuestRegistry.isPhasedGame(
+                            widget.gameType,
+                          );
 
                           String targetRoute;
-                          if (isPhasedGame && !completedPhases.contains('learn')) {
+                          if (isPhasedGame &&
+                              !completedPhases.contains('learn')) {
                             targetRoute =
                                 '/learn?category=${Uri.encodeQueryComponent(widget.categoryId)}&gameType=${Uri.encodeQueryComponent(widget.gameType)}&level=${widget.levelNumber}';
-                          } else if (isPhasedGame && !completedPhases.contains('practice')) {
+                          } else if (isPhasedGame &&
+                              !completedPhases.contains('practice')) {
                             targetRoute =
                                 '/practice?category=${Uri.encodeQueryComponent(widget.categoryId)}&gameType=${Uri.encodeQueryComponent(widget.gameType)}&level=${widget.levelNumber}';
                           } else {
