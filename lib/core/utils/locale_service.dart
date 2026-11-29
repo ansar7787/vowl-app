@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/utils/user_preferences_sync.dart';
 
 /// Production-grade locale service for Vowl.
 ///
@@ -165,7 +166,7 @@ class LocaleService extends ChangeNotifier {
   }
 
   /// Change the active locale, persist preference, and reload translations.
-  Future<void> setLocale(Locale locale) async {
+  Future<void> setLocale(Locale locale, {bool syncRemote = true}) async {
     if (!_isSupportedLocale(locale.languageCode)) return;
     if (locale == _currentLocale) return;
 
@@ -181,6 +182,11 @@ class LocaleService extends ChangeNotifier {
       intl.Intl.defaultLocale = locale.toString();
 
       notifyListeners();
+      if (syncRemote) {
+        UserPreferencesSync.syncIncrementalChange(
+          appLocale: locale.languageCode,
+        );
+      }
     } catch (e) {
       if (kDebugMode) {
         debugPrint('LocaleService: setLocale error: $e');

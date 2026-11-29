@@ -4,6 +4,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/user_preferences_sync.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 /// Available human-like voice presets for speech synthesis across the application.
@@ -259,7 +260,10 @@ class TtsVoiceHelper {
   }
 
   /// Persists the selected voice preset to local storage and updates the in-memory cache.
-  static Future<void> savePreset(TtsVoicePreset preset) async {
+  static Future<void> savePreset(
+    TtsVoicePreset preset, {
+    bool syncRemote = true,
+  }) async {
     _cachedPreset = preset;
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -269,6 +273,9 @@ class TtsVoiceHelper {
         'TtsVoiceHelper: Failed to persist voice preset: $e',
         tag: 'TTS',
       );
+    }
+    if (syncRemote) {
+      UserPreferencesSync.syncIncrementalChange(ttsVoicePreset: preset.id);
     }
   }
 

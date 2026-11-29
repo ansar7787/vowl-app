@@ -99,6 +99,27 @@ class WelcomeSetupService {
     return LocaleService.supportedLocales.first;
   }
 
+  /// Returns whether Firebase Auth timestamps indicate a newly created
+  /// account (`creationTime` and `lastSignInTime` within 60 seconds).
+  static bool isRecentAccountTimestamps({
+    required DateTime? creationTime,
+    required DateTime? lastSignInTime,
+  }) {
+    if (creationTime == null || lastSignInTime == null) return false;
+    return creationTime.difference(lastSignInTime).inSeconds.abs() < 60;
+  }
+
+  /// Returns whether Firebase Auth timestamps indicate a returning account
+  /// signed back in after initial signup (`creationTime` and `lastSignInTime`
+  /// at least 60 seconds apart).
+  static bool isReturningAccountTimestamps({
+    required DateTime? creationTime,
+    required DateTime? lastSignInTime,
+  }) {
+    if (creationTime == null || lastSignInTime == null) return false;
+    return creationTime.difference(lastSignInTime).inSeconds.abs() >= 60;
+  }
+
   /// Returns whether the user has previously persisted an app locale choice.
   static Future<bool> hasSavedAppLocale() async {
     try {

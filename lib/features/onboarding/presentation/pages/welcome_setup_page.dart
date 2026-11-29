@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -20,18 +21,26 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/translation_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
+import 'package:vowl/core/utils/user_preferences_sync.dart';
 import 'package:vowl/core/utils/voice_discovery_service.dart';
 import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/core/utils/widgets/language_selection_bottom_sheet.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/settings/presentation/widgets/language_picker_sheet.dart';
 import 'package:vowl/features/settings/presentation/widgets/tts_voice_selection_bottom_sheet.dart';
 
-/// Single-screen first-time welcome setup shown once after new-user registration
-/// (and before hatching), pre-filled with auto-detected language and voice preferences.
+/// Single-screen first-time welcome setup shown once after registration
+/// (or once for legacy returning accounts that have not yet configured these
+/// account preferences), pre-filled with detected or restored settings.
 class WelcomeSetupPage extends StatefulWidget {
   final String userName;
+  final bool isReturningUser;
 
-  const WelcomeSetupPage({super.key, this.userName = 'Traveler'});
+  const WelcomeSetupPage({
+    super.key,
+    this.userName = 'Traveler',
+    this.isReturningUser = false,
+  });
 
   @override
   State<WelcomeSetupPage> createState() => _WelcomeSetupPageState();
@@ -97,7 +106,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
     final detected = WelcomeSetupService.detectSupportedLocale(systemLocale);
     if (detected.locale.languageCode !=
         localeService.currentLocale.languageCode) {
-      await localeService.setLocale(detected.locale);
+      await localeService.setLocale(detected.locale, syncRemote: false);
     }
   }
 
@@ -217,9 +226,46 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
       HapticFeedback.lightImpact();
     }
     await WelcomeSetupService.completeSetup();
+
+    final targetBcp = TranslationService.bcpCodeForLanguageName(
+      _translationLangName,
+    );
+    UserPreferencesSync.syncCompletedSetup(
+      appLocale: _localeService?.currentLocale.languageCode,
+      translationTargetLang: targetBcp,
+      ttsVoicePreset: _voicePreset.id,
+    );
+
     if (!mounted) return;
+    if (_shouldSkipHatchingForReturningUser()) {
+      context.go(AppRouter.homeRoute);
+      return;
+    }
     final encoded = Uri.encodeComponent(widget.userName);
     context.go('${AppRouter.hatchingRoute}?name=$encoded');
+  }
+
+  bool _shouldSkipHatchingForReturningUser() {
+    if (widget.isReturningUser) return true;
+    try {
+      if (di.sl.isRegistered<AuthBloc>()) {
+        final user = di.sl<AuthBloc>().state.user;
+        if (user != null &&
+            (user.totalLevelsCompleted > 0 || user.totalExp > 0)) {
+          return true;
+        }
+      }
+      if (di.sl.isRegistered<FirebaseAuth>()) {
+        final fbUser = di.sl<FirebaseAuth>().currentUser;
+        if (WelcomeSetupService.isReturningAccountTimestamps(
+          creationTime: fbUser?.metadata.creationTime,
+          lastSignInTime: fbUser?.metadata.lastSignInTime,
+        )) {
+          return true;
+        }
+      }
+    } catch (_) {}
+    return false;
   }
 
   @override

@@ -13,10 +13,17 @@ import 'package:vowl/features/auth/domain/usecases/delete_account.dart';
 import 'package:vowl/features/auth/domain/usecases/forgot_password.dart';
 import 'package:vowl/features/auth/domain/usecases/get_current_user.dart';
 import 'package:vowl/features/auth/domain/usecases/send_email_verification.dart';
+import 'package:vowl/features/auth/domain/usecases/update_user.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/core/network/network_info.dart';
+import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/notification_service.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
+import 'package:vowl/core/utils/voice_discovery_service.dart';
+import 'package:vowl/core/utils/welcome_setup_service.dart';
+import 'package:vowl/features/auth/data/datasources/auth_local_data_source.dart';
+import 'package:vowl/features/auth/data/models/user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MockGetUserStream extends Mock implements GetUserStream {}
@@ -33,16 +40,21 @@ class MockGetCurrentUser extends Mock implements GetCurrentUser {}
 
 class MockSendEmailVerification extends Mock implements SendEmailVerification {}
 
+class MockUpdateUser extends Mock implements UpdateUser {}
+
 class MockNetworkInfo extends Mock implements NetworkInfo {}
 
 class MockNotificationService extends Mock implements NotificationService {}
 
 class FakeNoParams extends Fake implements NoParams {}
 
+class FakeUpdateUserParams extends Fake implements UpdateUserParams {}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() {
     registerFallbackValue(const NoParams());
+    registerFallbackValue(FakeUpdateUserParams());
   });
 
   late AuthBloc bloc;
@@ -53,6 +65,7 @@ void main() {
   late MockForgotPassword mockForgotPassword;
   late MockGetCurrentUser mockGetCurrentUser;
   late MockSendEmailVerification mockSendEmailVerification;
+  late MockUpdateUser mockUpdateUser;
   late MockNetworkInfo mockNetworkInfo;
   late MockNotificationService mockNotificationService;
   late StreamController<UserEntity?> userStreamController;
@@ -63,8 +76,12 @@ void main() {
     displayName: 'Test User',
   );
 
-  setUp(() {
+  setUp(() async {
     SharedPreferences.setMockInitialValues({});
+    TtsVoiceHelper.invalidatePresetCache();
+    await FeatureBadgeService.resetAll();
+    await VoiceDiscoveryService.reset();
+    await WelcomeSetupService.resetSetup();
     mockNotificationService = MockNotificationService();
     when(
       () => mockNotificationService.cancelAllReminders(),
@@ -89,10 +106,12 @@ void main() {
     mockForgotPassword = MockForgotPassword();
     mockGetCurrentUser = MockGetCurrentUser();
     mockSendEmailVerification = MockSendEmailVerification();
+    mockUpdateUser = MockUpdateUser();
 
     userStreamController = StreamController<UserEntity?>();
 
     when(() => mockNetworkInfo.setPremiumOverride(any())).thenReturn(null);
+    when(() => mockUpdateUser(any())).thenAnswer((_) async => const Right(null));
 
     when(
       () => mockGetUserStream(),
@@ -106,11 +125,16 @@ void main() {
       forgotPassword: mockForgotPassword,
       getCurrentUser: mockGetCurrentUser,
       sendEmailVerification: mockSendEmailVerification,
+      updateUser: mockUpdateUser,
       networkInfo: mockNetworkInfo,
     );
   });
 
-  tearDown(() {
+  tearDown(() async {
+    TtsVoiceHelper.invalidatePresetCache();
+    await FeatureBadgeService.resetAll();
+    await VoiceDiscoveryService.reset();
+    await WelcomeSetupService.resetSetup();
     if (di.sl.isRegistered<NotificationService>()) {
       di.sl.unregister<NotificationService>();
     }
@@ -609,6 +633,94 @@ void main() {
               {'learn', 'practice', 'mastery'},
             ),
       ],
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'AuthUpdateUserPreferencesRequested preserves prior cache for diff before invoking UpdateUser',
+      build: () => bloc,
+      seed: () => AuthState.authenticated(tUser),
+      setUp: () async {
+        await AuthLocalDataSourceImpl().cacheUser(
+          UserModel.fromEntity(tUser),
+        );
+        when(() => mockUpdateUser(any())).thenAnswer((_) async {
+          // Critical invariant: cache must still hold pre-update user so
+          // UserRepositoryImpl.updateUser computes a non-empty Firestore diff.
+          final cachedAtWrite = await AuthLocalDataSourceImpl().getCachedUser();
+          expect(cachedAtWrite?.hasCompletedWelcomeSetup, isFalse);
+          expect(cachedAtWrite?.appLocale, isNull);
+          return const Right(null);
+        });
+      },
+      act: (bloc) async {
+        bloc.add(
+          const AuthUpdateUserPreferencesRequested(
+            appLocale: 'hi',
+            translationTargetLang: 'es',
+            ttsVoicePreset: 'indian_english',
+            hasCompletedWelcomeSetup: true,
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        // Repeating the identical values should be a zero-write no-op
+        bloc.add(
+          const AuthUpdateUserPreferencesRequested(
+            appLocale: 'hi',
+            translationTargetLang: 'es',
+            ttsVoicePreset: 'indian_english',
+            hasCompletedWelcomeSetup: true,
+          ),
+        );
+      },
+      expect: () => [
+        isA<AuthState>()
+            .having((s) => s.user?.appLocale, 'appLocale', 'hi')
+            .having(
+              (s) => s.user?.translationTargetLang,
+              'translationTargetLang',
+              'es',
+            )
+            .having((s) => s.user?.ttsVoicePreset, 'ttsVoicePreset', 'indian_english')
+            .having(
+              (s) => s.user?.hasCompletedWelcomeSetup,
+              'hasCompletedWelcomeSetup',
+              isTrue,
+            ),
+      ],
+      verify: (_) {
+        verify(() => mockUpdateUser(any())).called(1);
+      },
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'AuthUserChanged restores synced remote preferences onto fresh install before emitting authenticated',
+      build: () => bloc,
+      act: (bloc) => userStreamController.add(
+        tUser.copyWith(
+          appLocale: 'hi',
+          translationTargetLang: 'es',
+          ttsVoicePreset: 'british_accent',
+          hasCompletedWelcomeSetup: true,
+        ),
+      ),
+      expect: () => [
+        isA<AuthState>().having(
+          (s) => s.user?.hasCompletedWelcomeSetup,
+          'hasCompletedWelcomeSetup',
+          isTrue,
+        ),
+      ],
+      verify: (_) async {
+        final prefs = await SharedPreferences.getInstance();
+        expect(WelcomeSetupService.isCompletedCached, isTrue);
+        expect(prefs.getString('vowl_app_locale'), 'hi');
+        expect(prefs.getString('translation_target_lang'), 'es');
+        expect(
+          await TtsVoiceHelper.getSavedPreset(),
+          TtsVoicePreset.britishAccent,
+        );
+        verifyNever(() => mockUpdateUser(any()));
+      },
     );
   });
 }

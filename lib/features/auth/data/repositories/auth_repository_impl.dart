@@ -7,6 +7,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/error/failures.dart';
 import 'package:vowl/core/utils/auth_verification_helper.dart';
+import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:vowl/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:vowl/features/auth/data/models/user_model.dart';
@@ -922,6 +923,10 @@ class AuthRepositoryImpl
       displayName: resolvedName,
       photoUrl: resolvedPhoto,
       isEmailVerified: AuthVerificationHelper.isVerifiedUser(firebaseUser),
+      hasCompletedWelcomeSetup: WelcomeSetupService.isReturningAccountTimestamps(
+        creationTime: firebaseUser.metadata.creationTime,
+        lastSignInTime: firebaseUser.metadata.lastSignInTime,
+      ),
       lastDailyRewardDate:
           DateTime.now(), // Defensively prevents false startup daily reward triggers
       dailyXpHistory: const {},

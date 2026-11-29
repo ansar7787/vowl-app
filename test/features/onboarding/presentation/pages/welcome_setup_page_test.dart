@@ -138,18 +138,28 @@ void main() {
   Widget buildHarness({
     Size size = const Size(390, 844),
     double textScale = 1.0,
+    bool isReturningUser = false,
   }) {
     final router = GoRouter(
       initialLocation: AppRouter.welcomeSetupRoute,
       routes: [
         GoRoute(
           path: AppRouter.welcomeSetupRoute,
-          builder: (context, state) => const WelcomeSetupPage(userName: 'Aria'),
+          builder: (context, state) => WelcomeSetupPage(
+            userName: 'Aria',
+            isReturningUser: isReturningUser,
+          ),
         ),
         GoRoute(
           path: AppRouter.hatchingRoute,
           builder: (context, state) => Scaffold(
             body: Text('HATCHING_${state.uri.queryParameters['name']}'),
+          ),
+        ),
+        GoRoute(
+          path: AppRouter.homeRoute,
+          builder: (context, state) => const Scaffold(
+            body: Text('HOME_SCREEN'),
           ),
         ),
       ],
@@ -529,6 +539,45 @@ void main() {
         expect(WelcomeSetupService.isCompletedCached, isTrue);
         expect(WelcomeSetupService.isPendingCached, isFalse);
         expect(find.text('HATCHING_Aria'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'returning legacy user skips hatching on Start Learning and syncs setup completion to AuthBloc',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(tester.view.resetPhysicalSize);
+
+        await TtsVoiceHelper.savePreset(TtsVoicePreset.indianEnglish);
+        if (di.sl.isRegistered<AuthBloc>()) {
+          await di.sl.unregister<AuthBloc>();
+        }
+        di.sl.registerSingleton<AuthBloc>(mockAuthBloc);
+        addTearDown(() async {
+          if (di.sl.isRegistered<AuthBloc>()) {
+            await di.sl.unregister<AuthBloc>();
+          }
+        });
+
+        await tester.pumpWidget(buildHarness(isReturningUser: true));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.text('Start Learning!'));
+        await tester.tap(find.text('Start Learning!'));
+        await tester.pumpAndSettle();
+
+        expect(WelcomeSetupService.isCompletedCached, isTrue);
+        expect(find.text('HOME_SCREEN'), findsOneWidget);
+        expect(find.text('HATCHING_Aria'), findsNothing);
+        verify(
+          () => mockAuthBloc.add(
+            const AuthUpdateUserPreferencesRequested(
+              ttsVoicePreset: 'indian_english',
+              hasCompletedWelcomeSetup: true,
+            ),
+          ),
+        ).called(1);
       },
     );
   });

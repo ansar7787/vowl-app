@@ -30,8 +30,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
 import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
+import 'package:vowl/core/utils/user_preferences_sync.dart';
 import 'package:vowl/core/utils/voice_discovery_service.dart';
 import 'package:vowl/core/utils/welcome_setup_service.dart';
+import 'package:vowl/features/auth/domain/usecases/update_user.dart';
 import 'package:vowl/core/utils/offline_reward_sync_service.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 
@@ -194,6 +196,31 @@ class AuthClearMessage extends AuthEvent {
   const AuthClearMessage();
 }
 
+/// Persists updated account learning preferences (`appLocale`,
+/// `translationTargetLang`, `ttsVoicePreset`, `hasCompletedWelcomeSetup`)
+/// optimistically in memory/cache and differentially to Firestore.
+class AuthUpdateUserPreferencesRequested extends AuthEvent {
+  final String? appLocale;
+  final String? translationTargetLang;
+  final String? ttsVoicePreset;
+  final bool? hasCompletedWelcomeSetup;
+
+  const AuthUpdateUserPreferencesRequested({
+    this.appLocale,
+    this.translationTargetLang,
+    this.ttsVoicePreset,
+    this.hasCompletedWelcomeSetup,
+  });
+
+  @override
+  List<Object?> get props => [
+    appLocale,
+    translationTargetLang,
+    ttsVoicePreset,
+    hasCompletedWelcomeSetup,
+  ];
+}
+
 // ============================================================================
 // STATE
 // ============================================================================
@@ -282,10 +309,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final ForgotPassword _forgotPassword;
   final GetCurrentUser _getCurrentUser;
   final SendEmailVerification _sendEmailVerification;
+  final UpdateUser? _updateUser;
   final NetworkInfo _networkInfo;
   final AuthLocalDataSource _localDataSource;
   String? _lastCompletedOptimisticKey;
   DateTime? _lastCompletedOptimisticTime;
+  String? _restoredPrefsForUserId;
 
   StreamSubscription<UserEntity?>? _userSubscription;
 
@@ -300,6 +329,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required SendEmailVerification sendEmailVerification,
     required NetworkInfo networkInfo,
     AuthLocalDataSource? localDataSource,
+    UpdateUser? updateUser,
   }) : _getUserStream = getUserStream,
        _logOut = logOut,
        _reloadUser = reloadUser,
@@ -307,6 +337,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
        _forgotPassword = forgotPassword,
        _getCurrentUser = getCurrentUser,
        _sendEmailVerification = sendEmailVerification,
+       _updateUser = updateUser,
        _networkInfo = networkInfo,
        _localDataSource = localDataSource ?? AuthLocalDataSourceImpl(),
        super(const AuthState.unknown()) {
@@ -325,6 +356,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSendEmailVerificationRequested>(_onSendEmailVerification);
     on<AuthStreamErrorOccurred>(_onStreamError);
     on<AuthClearMessage>(_onClearMessage);
+    on<AuthUpdateUserPreferencesRequested>(_onUpdateUserPreferencesRequested);
 
     _userSubscription = _getUserStream().listen(
       (user) => add(AuthUserChanged(user)),
@@ -369,6 +401,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           remoteUser: user,
           currentUser: current,
         );
+        final shouldRestorePrefs =
+            (_restoredPrefsForUserId != user.id ||
+                (!current.hasCompletedWelcomeSetup &&
+                    reconciledUser.hasCompletedWelcomeSetup)) &&
+            UserPreferencesSync.hasRestorableData(reconciledUser);
+        if (shouldRestorePrefs) {
+          await UserPreferencesSync.restoreFromUser(reconciledUser);
+          _restoredPrefsForUserId = user.id;
+        }
         _localDataSource.cacheUser(UserModel.fromEntity(reconciledUser));
         emit(AuthState.authenticated(reconciledUser));
         return;
@@ -384,6 +425,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             user = user.copyWith(displayName: cached.displayName);
           }
         } catch (_) {}
+      }
+      if (_restoredPrefsForUserId != user.id &&
+          UserPreferencesSync.hasRestorableData(user)) {
+        await UserPreferencesSync.restoreFromUser(user);
+        _restoredPrefsForUserId = user.id;
       }
       _localDataSource.cacheUser(UserModel.fromEntity(user));
       emit(AuthState.authenticated(user));
@@ -413,6 +459,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         }
       }
     } else {
+      _restoredPrefsForUserId = null;
       if (state.user != null && di.sl.isRegistered<NotificationService>()) {
         try {
           unawaited(di.sl<NotificationService>().unregisterUserOnLogout());
@@ -850,6 +897,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       photoUrl: reconciledPhotoUrl,
       isEmailVerified:
           remoteUser.isEmailVerified || currentUser.isEmailVerified,
+      hasCompletedWelcomeSetup:
+          remoteUser.hasCompletedWelcomeSetup ||
+          currentUser.hasCompletedWelcomeSetup,
+      appLocale: currentUser.appLocale ?? remoteUser.appLocale,
+      translationTargetLang:
+          currentUser.translationTargetLang ??
+          remoteUser.translationTargetLang,
+      ttsVoicePreset: currentUser.ttsVoicePreset ?? remoteUser.ttsVoicePreset,
       completedLevels: mergedCompleted,
       unlockedLevels: mergedUnlocked,
       starRatings: mergedStarRatings,
@@ -1242,6 +1297,60 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       (_) =>
           emit(state.copyWith(message: () => 'auth.email_verification_sent')),
     );
+  }
+
+  Future<void> _onUpdateUserPreferencesRequested(
+    AuthUpdateUserPreferencesRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    if (state.status == AuthStatus.loggingOut) return;
+    final currentUser = state.user;
+    if (currentUser == null) return;
+
+    final nextLocale = event.appLocale ?? currentUser.appLocale;
+    final nextTargetLang =
+        event.translationTargetLang ?? currentUser.translationTargetLang;
+    final nextVoicePreset = event.ttsVoicePreset ?? currentUser.ttsVoicePreset;
+    final nextSetupDone =
+        event.hasCompletedWelcomeSetup ?? currentUser.hasCompletedWelcomeSetup;
+
+    if (nextLocale == currentUser.appLocale &&
+        nextTargetLang == currentUser.translationTargetLang &&
+        nextVoicePreset == currentUser.ttsVoicePreset &&
+        nextSetupDone == currentUser.hasCompletedWelcomeSetup) {
+      return;
+    }
+
+    final updatedUser = currentUser.copyWith(
+      appLocale: nextLocale,
+      translationTargetLang: nextTargetLang,
+      ttsVoicePreset: nextVoicePreset,
+      hasCompletedWelcomeSetup: nextSetupDone,
+    );
+    _restoredPrefsForUserId = currentUser.id;
+    emit(AuthState.authenticated(updatedUser));
+
+    final updateUser = _updateUser;
+    if (updateUser != null) {
+      // Important: invoke updateUser BEFORE overwriting local cache so
+      // UserRepositoryImpl.updateUser can diff against the prior cached doc;
+      // updateUser caches the model itself on success.
+      Either<Failure, void> result;
+      try {
+        result = await updateUser(
+          UpdateUserParams(user: updatedUser),
+        ).timeout(const Duration(seconds: 4));
+      } catch (_) {
+        result = const Left<Failure, void>(
+          ServerFailure('update-user-timeout'),
+        );
+      }
+      if (result.isLeft()) {
+        await _localDataSource.cacheUser(UserModel.fromEntity(updatedUser));
+      }
+    } else {
+      await _localDataSource.cacheUser(UserModel.fromEntity(updatedUser));
+    }
   }
 
   // ---------------------------------------------------------------------------

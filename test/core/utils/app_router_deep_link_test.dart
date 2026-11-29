@@ -246,5 +246,106 @@ void main() {
         );
       },
     );
+
+    test(
+      'routes reinstalled returning user with hasCompletedWelcomeSetup straight to /home without setup or hatching',
+      () {
+        final fbUser = _MockFirebaseUser();
+        final metadata = _MockUserMetadata();
+        final googleInfo = _MockUserInfo();
+        final now = DateTime.now();
+
+        when(() => metadata.creationTime)
+            .thenReturn(now.subtract(const Duration(days: 30)));
+        when(() => metadata.lastSignInTime).thenReturn(now);
+        when(() => googleInfo.providerId).thenReturn('google.com');
+        when(() => fbUser.emailVerified).thenReturn(true);
+        when(() => fbUser.providerData).thenReturn([googleInfo]);
+        when(() => fbUser.metadata).thenReturn(metadata);
+        when(() => fbUser.displayName).thenReturn('Aria');
+
+        final returningAuthState = AuthState.authenticated(
+          const UserEntity(
+            id: 'r1',
+            email: 'aria@gmail.com',
+            displayName: 'Aria',
+            isEmailVerified: true,
+            hasCompletedWelcomeSetup: true,
+            appLocale: 'hi',
+            translationTargetLang: 'es',
+            ttsVoicePreset: 'indian_english',
+          ),
+        );
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/login'),
+            authState: returningAuthState,
+            firebaseUser: fbUser,
+          ),
+          '/home',
+        );
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/'),
+            authState: returningAuthState,
+            firebaseUser: fbUser,
+          ),
+          '/home',
+        );
+      },
+    );
+
+    test(
+      'routes legacy returning user without hasCompletedWelcomeSetup once to welcomeSetup with returning=1',
+      () async {
+        final fbUser = _MockFirebaseUser();
+        final metadata = _MockUserMetadata();
+        final googleInfo = _MockUserInfo();
+        final now = DateTime.now();
+
+        when(() => metadata.creationTime)
+            .thenReturn(now.subtract(const Duration(days: 60)));
+        when(() => metadata.lastSignInTime).thenReturn(now);
+        when(() => googleInfo.providerId).thenReturn('google.com');
+        when(() => fbUser.emailVerified).thenReturn(true);
+        when(() => fbUser.providerData).thenReturn([googleInfo]);
+        when(() => fbUser.metadata).thenReturn(metadata);
+        when(() => fbUser.displayName).thenReturn('Aria');
+
+        final legacyUserState = AuthState.authenticated(
+          const UserEntity(
+            id: 'legacy-1',
+            email: 'aria@gmail.com',
+            displayName: 'Aria',
+            isEmailVerified: true,
+            hasCompletedWelcomeSetup: false,
+            totalExp: 240,
+            completedLevels: {
+              'word_formation': [1, 2],
+            },
+          ),
+        );
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/login'),
+            authState: legacyUserState,
+            firebaseUser: fbUser,
+          ),
+          '/welcome-setup?name=Aria&returning=1',
+        );
+
+        await WelcomeSetupService.markPending();
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/home'),
+            authState: legacyUserState,
+            firebaseUser: fbUser,
+          ),
+          '/welcome-setup?name=Aria&returning=1',
+        );
+      },
+    );
   });
 }

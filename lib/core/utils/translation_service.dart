@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/utils/user_preferences_sync.dart';
 
 /// Service to handle free, on-device ML Kit translation.
 ///
@@ -250,6 +251,18 @@ class TranslationService {
     }
   }
 
+  /// Returns the canonical BCP-47 code for a supported display [languageName],
+  /// or `null` if [languageName] is null or unsupported.
+  static String? bcpCodeForLanguageName(String? languageName) {
+    if (languageName == null) return null;
+    return supportedLanguages[languageName]?.bcpCode;
+  }
+
+  /// Returns whether [bcpCode] matches a supported translation language.
+  static bool isSupportedTargetBcpCode(String bcpCode) {
+    return supportedLanguages.values.any((l) => l.bcpCode == bcpCode);
+  }
+
   /// Returns the BCP-47 language code of the user's configured target language (e.g. 'es', 'fr', 'de').
   Future<String?> getTargetLanguageBcpCode() async {
     final prefs = await SharedPreferences.getInstance();
@@ -274,8 +287,28 @@ class TranslationService {
     return targetDownloaded && englishDownloaded;
   }
 
+  /// Restores the persisted target language BCP-47 code from account sync
+  /// without forcing an immediate offline pack download or echoing a write
+  /// back to Firestore.
+  Future<void> restorePersistedTargetLanguage(String bcpCode) async {
+    final target = _resolveLanguage(bcpCode);
+    if (target == null) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_kTargetLangKey, target.bcpCode);
+      if (_currentTargetLanguage != target) {
+        await _translator?.close();
+        _translator = null;
+        _currentTargetLanguage = target;
+      }
+    } catch (_) {}
+  }
+
   /// Sets the user's preferred target language. This triggers model download.
-  Future<void> setTargetLanguage(TranslateLanguage target) async {
+  Future<void> setTargetLanguage(
+    TranslateLanguage target, {
+    bool syncRemote = true,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kTargetLangKey, target.bcpCode);
 
@@ -285,6 +318,11 @@ class TranslationService {
     }
 
     _currentTargetLanguage = target;
+    if (syncRemote) {
+      UserPreferencesSync.syncIncrementalChange(
+        translationTargetLang: target.bcpCode,
+      );
+    }
 
     await Future.wait(
       {
@@ -320,6 +358,7 @@ class TranslationService {
   Future<void> setLanguages({
     required TranslateLanguage source,
     required TranslateLanguage target,
+    bool syncRemote = true,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kSourceLangKey, source.bcpCode);
@@ -332,6 +371,11 @@ class TranslationService {
 
     _currentSourceLanguage = source;
     _currentTargetLanguage = target;
+    if (syncRemote) {
+      UserPreferencesSync.syncIncrementalChange(
+        translationTargetLang: target.bcpCode,
+      );
+    }
 
     await Future.wait(
       {

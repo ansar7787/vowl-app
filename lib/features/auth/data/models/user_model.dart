@@ -86,6 +86,10 @@ class UserModel extends UserEntity {
     super.lastDuelDate,
     super.duelWins,
     super.duelLosses,
+    super.appLocale,
+    super.translationTargetLang,
+    super.ttsVoicePreset,
+    super.hasCompletedWelcomeSetup,
   });
 
   // ---------------------------------------------------------------------------
@@ -175,6 +179,11 @@ class UserModel extends UserEntity {
       lastDuelDate: _parseDateTime(map['lastDuelDate']),
       duelWins: (map['duelWins'] as num?)?.toInt() ?? 0,
       duelLosses: (map['duelLosses'] as num?)?.toInt() ?? 0,
+      appLocale: _parseOptionalString(map['appLocale']),
+      translationTargetLang: _parseOptionalString(map['translationTargetLang']),
+      ttsVoicePreset: _parseOptionalString(map['ttsVoicePreset']),
+      hasCompletedWelcomeSetup:
+          (map['hasCompletedWelcomeSetup'] as bool?) ?? false,
     );
   }
 
@@ -250,6 +259,10 @@ class UserModel extends UserEntity {
       lastDuelDate: entity.lastDuelDate,
       duelWins: entity.duelWins,
       duelLosses: entity.duelLosses,
+      appLocale: entity.appLocale,
+      translationTargetLang: entity.translationTargetLang,
+      ttsVoicePreset: entity.ttsVoicePreset,
+      hasCompletedWelcomeSetup: entity.hasCompletedWelcomeSetup,
     );
   }
 
@@ -335,6 +348,10 @@ class UserModel extends UserEntity {
           : null,
       'duelWins': duelWins,
       'duelLosses': duelLosses,
+      'appLocale': appLocale,
+      'translationTargetLang': translationTargetLang,
+      'ttsVoicePreset': ttsVoicePreset,
+      'hasCompletedWelcomeSetup': hasCompletedWelcomeSetup,
     };
   }
 
@@ -399,6 +416,7 @@ class UserModel extends UserEntity {
     int? dailyDuelsPlayedToday,
     int? duelWins,
     int? duelLosses,
+    bool? hasCompletedWelcomeSetup,
     // Nullable sentinel fields
     Object? displayName = _absent,
     Object? photoUrl = _absent,
@@ -416,6 +434,9 @@ class UserModel extends UserEntity {
     Object? pendingReferralCode = _absent,
     Object? currentReferralMonthKey = _absent,
     Object? lastDuelDate = _absent,
+    Object? appLocale = _absent,
+    Object? translationTargetLang = _absent,
+    Object? ttsVoicePreset = _absent,
   }) {
     return UserModel(
       id: id,
@@ -464,6 +485,8 @@ class UserModel extends UserEntity {
           dailyDuelsPlayedToday ?? this.dailyDuelsPlayedToday,
       duelWins: duelWins ?? this.duelWins,
       duelLosses: duelLosses ?? this.duelLosses,
+      hasCompletedWelcomeSetup:
+          hasCompletedWelcomeSetup ?? this.hasCompletedWelcomeSetup,
       // Sentinel nullable fields
       displayName: identical(displayName, _absent)
           ? this.displayName
@@ -513,7 +536,22 @@ class UserModel extends UserEntity {
       lastDuelDate: identical(lastDuelDate, _absent)
           ? this.lastDuelDate
           : lastDuelDate as DateTime?,
+      appLocale: identical(appLocale, _absent)
+          ? this.appLocale
+          : appLocale as String?,
+      translationTargetLang: identical(translationTargetLang, _absent)
+          ? this.translationTargetLang
+          : translationTargetLang as String?,
+      ttsVoicePreset: identical(ttsVoicePreset, _absent)
+          ? this.ttsVoicePreset
+          : ttsVoicePreset as String?,
     );
+  }
+
+  static String? _parseOptionalString(dynamic value) {
+    if (value is! String) return null;
+    final trimmed = value.trim();
+    return trimmed.isEmpty ? null : trimmed;
   }
 
   // ---------------------------------------------------------------------------
