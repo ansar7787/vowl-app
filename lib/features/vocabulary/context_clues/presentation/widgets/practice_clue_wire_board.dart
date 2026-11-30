@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
-import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clue_wire_painter.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clue_wire_passage.dart';
 
 /// Two-column Visual Clue Wire puzzle with a dedicated center Bezier gutter.
 class PracticeClueWireBoard extends StatefulWidget {
@@ -37,15 +37,43 @@ class PracticeClueWireBoard extends StatefulWidget {
   State<PracticeClueWireBoard> createState() => _PracticeClueWireBoardState();
 }
 
-class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
+class _PracticeClueWireBoardState extends State<PracticeClueWireBoard>
+    with SingleTickerProviderStateMixin {
+  static const List<Color> _pairColors = [
+    AppColors.emerald500,
+    AppColors.indigo500,
+    AppColors.amber500,
+  ];
+
   final GlobalKey _stageKey = GlobalKey();
   final Map<int, GlobalKey> _leftPinKeys = {};
   final Map<int, GlobalKey> _rightPinKeys = {};
+  late final AnimationController _wireAnimController;
   List<ClueWireSegment> _segments = const [];
+  final Set<int> _settledLeftIndices = {};
+  int? _animatingLeftIdx;
+
+  Color _pairColor(int leftIdx) => _pairColors[leftIdx % _pairColors.length];
+
+  int? _leftForRight(int rightIdx) {
+    for (final entry in widget.connectedWires.entries) {
+      if (entry.value == rightIdx) return entry.key;
+    }
+    return null;
+  }
 
   @override
   void initState() {
     super.initState();
+    _wireAnimController =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 260),
+        )..addListener(() {
+          if (mounted) {
+            _recomputeSegments();
+          }
+        });
     WidgetsBinding.instance.addPostFrameCallback((_) => _recomputeSegments());
   }
 
@@ -55,9 +83,35 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
     if (oldWidget.item.id != widget.item.id) {
       _leftPinKeys.clear();
       _rightPinKeys.clear();
+      _settledLeftIndices.clear();
+      _animatingLeftIdx = null;
+      _wireAnimController.value = 1.0;
       _segments = const [];
+    } else if (widget.connectedWires.length > oldWidget.connectedWires.length) {
+      int? newest;
+      for (final leftIdx in widget.connectedWires.keys) {
+        if (!oldWidget.connectedWires.containsKey(leftIdx)) {
+          newest = leftIdx;
+          break;
+        }
+      }
+      _settledLeftIndices.addAll(oldWidget.connectedWires.keys);
+      _animatingLeftIdx = newest;
+      final reduceMotion =
+          MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+      if (reduceMotion) {
+        _wireAnimController.value = 1.0;
+      } else {
+        _wireAnimController.forward(from: 0.0);
+      }
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => _recomputeSegments());
+  }
+
+  @override
+  void dispose() {
+    _wireAnimController.dispose();
+    super.dispose();
   }
 
   GlobalKey _leftKey(int idx) =>
@@ -86,10 +140,15 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
 
       final lGlobal = lBox.localToGlobal(lBox.size.center(Offset.zero));
       final rGlobal = rBox.localToGlobal(rBox.size.center(Offset.zero));
+      final isAnimating =
+          leftIdx == _animatingLeftIdx &&
+          !_settledLeftIndices.contains(leftIdx);
       next.add(
         ClueWireSegment(
           start: stageBox.globalToLocal(lGlobal),
           end: stageBox.globalToLocal(rGlobal),
+          color: _pairColor(leftIdx),
+          progress: isAnimating ? _wireAnimController.value : 1.0,
         ),
       );
     });
@@ -108,17 +167,43 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _buildPassageCard(isDark),
+        ClueWirePassageCard(item: widget.item, isDark: isDark),
         SizedBox(height: 14.h),
-        Text(
-          'CONNECT EACH WORD & CLUE TO ITS MEANING',
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 11.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.0,
-            color: isDark ? Colors.amber.shade300 : Colors.amber.shade800,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                widget.isSolved
+                    ? 'ALL CLUE WIRES CONNECTED!'
+                    : (widget.activeLeftPin == null
+                          ? 'STEP 1: TAP A WORD ON THE LEFT'
+                          : 'STEP 2: TAP ITS MATCHING MEANING ON THE RIGHT'),
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.9,
+                  color: widget.isSolved
+                      ? AppColors.emerald500
+                      : (isDark
+                            ? Colors.amber.shade300
+                            : Colors.amber.shade800),
+                ),
+              ),
+            ),
+            SizedBox(width: 8.w),
+            Text(
+              '${widget.connectedWires.length}/${widget.item.pairs.length}',
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 11.5.sp,
+                fontWeight: FontWeight.w800,
+                color: isDark ? AppColors.slate300 : AppColors.slate600,
+              ),
+            ),
+          ],
         ),
         SizedBox(height: 10.h),
         ShakeableWrapper(
@@ -131,10 +216,7 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
                 child: IgnorePointer(
                   child: RepaintBoundary(
                     child: CustomPaint(
-                      painter: ClueWirePainter(
-                        segments: _segments,
-                        color: AppColors.emerald500,
-                      ),
+                      painter: ClueWirePainter(segments: _segments),
                     ),
                   ),
                 ),
@@ -151,6 +233,7 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
                           child: ClueWireLeftPinCard(
                             pair: widget.item.pairs[idx],
                             pinKey: _leftKey(idx),
+                            pairColor: _pairColor(idx),
                             isConnected: widget.connectedWires.containsKey(idx),
                             isActive: widget.activeLeftPin == idx,
                             isDark: isDark,
@@ -167,14 +250,16 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
                       children: List.generate(widget.rightMeanings.length, (
                         idx,
                       ) {
-                        final isConnected = widget.connectedWires.containsValue(
-                          idx,
-                        );
+                        final leftIdx = _leftForRight(idx);
+                        final isConnected = leftIdx != null;
                         return Padding(
                           padding: EdgeInsets.only(bottom: 10.h),
                           child: ClueWireRightPinCard(
                             meaning: widget.rightMeanings[idx],
                             pinKey: _rightKey(idx),
+                            connectedColor: leftIdx != null
+                                ? _pairColor(leftIdx)
+                                : null,
                             isConnected: isConnected,
                             hasActiveLeft: widget.activeLeftPin != null,
                             canTap: !isConnected && !widget.isSolved,
@@ -192,7 +277,7 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
         ),
         if (widget.hintVisible) ...[
           SizedBox(height: 10.h),
-          _buildInfoBanner(
+          ClueWireInfoBanner(
             text: widget.item.hint,
             color: AppColors.amber500,
             icon: Icons.lightbulb_rounded,
@@ -201,7 +286,7 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
         ],
         if (widget.feedbackMessage != null) ...[
           SizedBox(height: 10.h),
-          _buildInfoBanner(
+          ClueWireInfoBanner(
             text: widget.feedbackMessage!,
             color: widget.isSolved ? AppColors.emerald500 : AppColors.indigo500,
             icon: widget.isSolved
@@ -211,130 +296,6 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard> {
           ),
         ],
       ],
-    );
-  }
-
-  Widget _buildPassageCard(bool isDark) {
-    final targetWords = widget.item.pairs
-        .map((p) => p.word.toLowerCase())
-        .toSet();
-    final rawWords = widget.item.passage.split(RegExp(r'\s+'));
-
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(
-          color: isDark ? AppColors.slate800 : AppColors.slate200,
-          width: 1.4,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 4.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.amber.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  child: Text(
-                    'CLUE WIRE',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
-                      color: isDark
-                          ? Colors.amber.shade300
-                          : Colors.amber.shade800,
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(width: 8.w),
-              TtsSpeakerButtonWidget(
-                text: widget.item.passage,
-                color: Colors.amber.shade600,
-                size: 20.r,
-              ),
-            ],
-          ),
-          SizedBox(height: 10.h),
-          Text.rich(
-            TextSpan(
-              children: rawWords.map((token) {
-                final clean = token.toLowerCase().replaceAll(
-                  RegExp(r'[^a-z0-9-]'),
-                  '',
-                );
-                final isTarget = targetWords.contains(clean);
-                return TextSpan(
-                  text: '$token ',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 15.5.sp,
-                    height: 1.5,
-                    fontWeight: isTarget ? FontWeight.w800 : FontWeight.w500,
-                    color: isTarget
-                        ? (isDark ? AppColors.indigo400 : AppColors.indigo600)
-                        : (isDark ? AppColors.slate200 : AppColors.slate800),
-                    decoration: isTarget
-                        ? TextDecoration.underline
-                        : TextDecoration.none,
-                  ),
-                );
-              }).toList(),
-            ),
-            softWrap: true,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInfoBanner({
-    required String text,
-    required Color color,
-    required IconData icon,
-    required bool isDark,
-  }) {
-    return Container(
-      padding: EdgeInsets.all(12.r),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: isDark ? 0.15 : 0.09),
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 18.r, color: color),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              text,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white : AppColors.slate900,
-                height: 1.35,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

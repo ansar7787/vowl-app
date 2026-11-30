@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_learn_controller.dart';
 
 /// Margin deduction card unlocked once the learner highlights clue words.
@@ -78,32 +82,59 @@ class LearnMarginNoteCard extends StatelessWidget {
             SizedBox(height: 10.h),
             Wrap(
               spacing: 8.w,
-              runSpacing: 6.h,
+              runSpacing: 8.h,
               children: item.collocations
                   .map(
-                    (phrase) => Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 4.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: isDark ? AppColors.slate800 : Colors.white,
-                        borderRadius: BorderRadius.circular(8.r),
-                        border: Border.all(
-                          color: isDark
-                              ? AppColors.slate700
-                              : AppColors.slate200,
-                        ),
-                      ),
-                      child: Text(
-                        phrase,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                          color: isDark
-                              ? AppColors.slate300
-                              : AppColors.slate700,
+                    (phrase) => ScaleButton(
+                      onTap: () {
+                        if (di.sl.isRegistered<HapticService>()) {
+                          di.sl<HapticService>().selection();
+                        }
+                        if (di.sl.isRegistered<TtsService>()) {
+                          di.sl<TtsService>().speak(phrase);
+                        }
+                      },
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: 44.h),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 12.w,
+                            vertical: 8.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isDark ? AppColors.slate800 : Colors.white,
+                            borderRadius: BorderRadius.circular(10.r),
+                            border: Border.all(
+                              color: AppColors.emerald500.withValues(
+                                alpha: isDark ? 0.45 : 0.35,
+                              ),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.volume_up_rounded,
+                                size: 15.r,
+                                color: AppColors.emerald500,
+                              ),
+                              SizedBox(width: 6.w),
+                              Flexible(
+                                child: Text(
+                                  phrase,
+                                  softWrap: true,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 12.5.sp,
+                                    fontWeight: FontWeight.w600,
+                                    color: isDark
+                                        ? AppColors.slate200
+                                        : AppColors.slate700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

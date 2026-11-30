@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clash_passage_view.dart';
 
 /// Guided Contradiction Clash Fixer card:
 /// Step 1: Spot the clashing clue inside the passage.
@@ -113,21 +114,93 @@ class PracticeClashFixerCard extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 12.h),
-                _buildInteractivePassage(isDark, reduceMotion),
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(12.r),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.04)
+                        : AppColors.slate50,
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: isDark
+                          ? AppColors.slate800
+                          : AppColors.slate200.withValues(alpha: 0.8),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (!clueSpotted) ...[
+                        Text(
+                          'Tap words in the sentence below',
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w700,
+                            color: isDark
+                                ? AppColors.amber400
+                                : AppColors.amber600,
+                          ),
+                        ),
+                        SizedBox(height: 6.h),
+                      ],
+                      PracticeClashPassageView(
+                        item: item,
+                        clueSpotted: clueSpotted,
+                        isSolved: isSolved,
+                        isDark: isDark,
+                        reduceMotion: reduceMotion,
+                        onSpotClashingClue: onSpotClashingClue,
+                        onTapWrongPassageToken: onTapWrongPassageToken,
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
           if (clueSpotted) ...[
             SizedBox(height: 14.h),
-            Text(
-              'PICK THE WORD THAT FITS',
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.0,
-                color: isDark ? Colors.amber.shade300 : Colors.amber.shade800,
-              ),
+            Wrap(
+              spacing: 8.w,
+              runSpacing: 6.h,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'PICK THE WORD THAT FITS',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                    color: isDark
+                        ? Colors.amber.shade300
+                        : Colors.amber.shade800,
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  decoration: BoxDecoration(
+                    color: (isSolved ? AppColors.emerald500 : AppColors.rose500)
+                        .withValues(alpha: isDark ? 0.18 : 0.10),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Text(
+                    isSolved
+                        ? '${item.wrongWord} ➔ ${item.correctRepair}'
+                        : '${item.wrongWord} ➔ ?',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w700,
+                      color: isSolved
+                          ? AppColors.emerald500
+                          : AppColors.rose500,
+                    ),
+                  ),
+                ),
+              ],
             ),
             SizedBox(height: 10.h),
             Wrap(
@@ -205,154 +278,6 @@ class PracticeClashFixerCard extends StatelessWidget {
     );
   }
 
-  Widget _buildInteractivePassage(bool isDark, bool reduceMotion) {
-    final clueLower = item.clashingClue.toLowerCase();
-    final wrongLower = item.wrongWord.toLowerCase();
-    final passage = item.passage;
-
-    // Split around clashingClue & wrongWord cleanly
-    final spans = <_PassageSegment>[];
-    String remaining = passage;
-
-    while (remaining.isNotEmpty) {
-      final remLower = remaining.toLowerCase();
-      final clueIdx = clueLower.isNotEmpty ? remLower.indexOf(clueLower) : -1;
-      final wrongIdx = wrongLower.isNotEmpty
-          ? remLower.indexOf(wrongLower)
-          : -1;
-
-      int nextIdx = -1;
-      String matchKind = '';
-      int matchLen = 0;
-
-      if (clueIdx != -1 && (wrongIdx == -1 || clueIdx <= wrongIdx)) {
-        nextIdx = clueIdx;
-        matchKind = 'clue';
-        matchLen = item.clashingClue.length;
-      } else if (wrongIdx != -1) {
-        nextIdx = wrongIdx;
-        matchKind = 'wrong';
-        matchLen = item.wrongWord.length;
-      }
-
-      if (nextIdx == -1) {
-        spans.add(_PassageSegment(text: remaining, kind: 'plain'));
-        break;
-      }
-      if (nextIdx > 0) {
-        spans.add(
-          _PassageSegment(text: remaining.substring(0, nextIdx), kind: 'plain'),
-        );
-      }
-      spans.add(
-        _PassageSegment(
-          text: remaining.substring(nextIdx, nextIdx + matchLen),
-          kind: matchKind,
-        ),
-      );
-      remaining = remaining.substring(nextIdx + matchLen);
-    }
-
-    return Wrap(
-      spacing: 4.w,
-      runSpacing: 6.h,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: spans.expand<Widget>((seg) {
-        if (seg.kind == 'wrong') {
-          final word = isSolved ? item.correctRepair : seg.text;
-          final color = isSolved ? AppColors.emerald500 : AppColors.rose500;
-          return [
-            AnimatedContainer(
-              duration: reduceMotion
-                  ? Duration.zero
-                  : const Duration(milliseconds: 200),
-              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(color: color),
-              ),
-              child: Text(
-                word,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 15.5.sp,
-                  fontWeight: FontWeight.w800,
-                  color: color,
-                  decoration: isSolved
-                      ? TextDecoration.none
-                      : TextDecoration.lineThrough,
-                ),
-              ),
-            ),
-          ];
-        }
-        if (seg.kind == 'clue') {
-          return [
-            Semantics(
-              button: !clueSpotted,
-              label: seg.text,
-              child: GestureDetector(
-                onTap: onSpotClashingClue,
-                child: AnimatedContainer(
-                  duration: reduceMotion
-                      ? Duration.zero
-                      : const Duration(milliseconds: 200),
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                  decoration: BoxDecoration(
-                    color: clueSpotted
-                        ? AppColors.amber400.withValues(
-                            alpha: isDark ? 0.25 : 0.3,
-                          )
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(8.r),
-                    border: clueSpotted
-                        ? Border.all(color: AppColors.amber500)
-                        : null,
-                  ),
-                  child: Text(
-                    seg.text,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 15.5.sp,
-                      fontWeight: clueSpotted
-                          ? FontWeight.w700
-                          : FontWeight.w500,
-                      color: clueSpotted
-                          ? (isDark ? AppColors.amber200 : AppColors.amber900)
-                          : (isDark ? Colors.white : AppColors.slate900),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ];
-        }
-
-        return seg.text
-            .split(RegExp(r'\s+'))
-            .where((w) => w.isNotEmpty)
-            .map(
-              (w) => GestureDetector(
-                onTap: clueSpotted ? null : onTapWrongPassageToken,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 3.h),
-                  child: Text(
-                    w,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 15.5.sp,
-                      fontWeight: FontWeight.w500,
-                      color: isDark ? AppColors.slate200 : AppColors.slate800,
-                    ),
-                  ),
-                ),
-              ),
-            );
-      }).toList(),
-    );
-  }
-
   Widget _buildBanner(String text, Color color, IconData icon, bool isDark) {
     return Container(
       padding: EdgeInsets.all(12.r),
@@ -383,11 +308,4 @@ class PracticeClashFixerCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _PassageSegment {
-  final String text;
-  final String kind;
-
-  const _PassageSegment({required this.text, required this.kind});
 }

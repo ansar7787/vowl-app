@@ -43,7 +43,6 @@ class MasterySentenceCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.symmetric(horizontal: 16.w),
-      padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
         borderRadius: BorderRadius.circular(20.r),
@@ -59,128 +58,182 @@ class MasterySentenceCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 5.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: primaryColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(10.r),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18.5.r),
+        child: Stack(
+          children: [
+            Positioned(
+              left: 0,
+              top: 0,
+              bottom: 0,
+              width: 4.w,
+              child: ColoredBox(color: primaryColor),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(20.w, 16.r, 16.r, 16.r),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        quest.topicEmoji ?? '📘',
-                        style: TextStyle(fontSize: 13.sp),
-                      ),
-                      SizedBox(width: 6.w),
                       Flexible(
-                        child: Text(
-                          quest.meaningBreakdown ?? 'Context Trial',
-                          softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w700,
-                            color: primaryColor,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 10.w,
+                            vertical: 5.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: primaryColor.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(10.r),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                quest.topicEmoji ?? '📘',
+                                style: TextStyle(fontSize: 13.sp),
+                              ),
+                              SizedBox(width: 6.w),
+                              Flexible(
+                                child: Text(
+                                  quest.meaningBreakdown ?? 'Context Trial',
+                                  softWrap: true,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: primaryColor,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
+                      SizedBox(width: 8.w),
+                      TtsSpeakerButtonWidget(
+                        text: sentence,
+                        color: primaryColor,
+                        size: 20.r,
+                      ),
                     ],
                   ),
-                ),
-              ),
-              SizedBox(width: 8.w),
-              TtsSpeakerButtonWidget(
-                text: sentence,
-                color: primaryColor,
-                size: 20.r,
-              ),
-            ],
-          ),
-          SizedBox(height: 12.h),
-          Wrap(
-            spacing: 4.w,
-            runSpacing: 6.h,
-            children: tokens.map((token) {
-              final norm = _normalize(token);
-              final isTarget = norm.isNotEmpty && norm == targetNorm;
-              final isClue =
-                  highlightClues &&
-                  !isTarget &&
-                  norm.isNotEmpty &&
-                  evidenceSet.contains(norm);
+                  if (highlightClues) ...[
+                    SizedBox(height: 8.h),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.tips_and_updates_rounded,
+                          size: 14.r,
+                          color: AppColors.amber500,
+                        ),
+                        SizedBox(width: 5.w),
+                        Expanded(
+                          child: Text(
+                            'Clue illuminated',
+                            softWrap: true,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.5.sp,
+                              fontWeight: FontWeight.w700,
+                              color: isDark
+                                  ? AppColors.amber400
+                                  : AppColors.amber600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                  SizedBox(height: 12.h),
+                  Wrap(
+                    spacing: 4.w,
+                    runSpacing: 6.h,
+                    children: tokens.map((token) {
+                      final norm = _normalize(token);
+                      final isTarget = norm.isNotEmpty && norm == targetNorm;
+                      final isClue =
+                          highlightClues &&
+                          !isTarget &&
+                          norm.isNotEmpty &&
+                          evidenceSet.contains(norm);
 
-              return AnimatedContainer(
-                duration: reduceMotion
-                    ? Duration.zero
-                    : const Duration(milliseconds: 200),
-                padding: isTarget || isClue
-                    ? EdgeInsets.symmetric(horizontal: 7.w, vertical: 2.h)
-                    : EdgeInsets.symmetric(horizontal: 1.w, vertical: 2.h),
-                decoration: BoxDecoration(
-                  color: isTarget
-                      ? primaryColor.withValues(alpha: 0.16)
-                      : (isClue
-                            ? AppColors.amber400.withValues(
-                                alpha: isDark ? 0.26 : 0.3,
+                      return AnimatedContainer(
+                        duration: reduceMotion
+                            ? Duration.zero
+                            : const Duration(milliseconds: 200),
+                        padding: isTarget || isClue
+                            ? EdgeInsets.symmetric(
+                                horizontal: 7.w,
+                                vertical: 2.h,
                               )
-                            : Colors.transparent),
-                  borderRadius: BorderRadius.circular(8.r),
-                  border: isTarget
-                      ? Border.all(color: primaryColor.withValues(alpha: 0.5))
-                      : (isClue
-                            ? Border.all(
-                                color: AppColors.amber500.withValues(
-                                  alpha: 0.7,
-                                ),
-                              )
-                            : null),
-                ),
-                child: Text(
-                  token,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 16.sp,
-                    height: 1.4,
-                    fontWeight: isTarget || isClue
-                        ? FontWeight.w800
-                        : FontWeight.w500,
-                    color: isTarget
-                        ? primaryColor
-                        : (isClue
-                              ? (isDark
-                                    ? AppColors.amber200
-                                    : AppColors.amber900)
-                              : (isDark ? Colors.white : AppColors.slate900)),
+                            : EdgeInsets.symmetric(
+                                horizontal: 1.w,
+                                vertical: 2.h,
+                              ),
+                        decoration: BoxDecoration(
+                          color: isTarget
+                              ? primaryColor.withValues(alpha: 0.16)
+                              : (isClue
+                                    ? AppColors.amber400.withValues(
+                                        alpha: isDark ? 0.26 : 0.3,
+                                      )
+                                    : Colors.transparent),
+                          borderRadius: BorderRadius.circular(8.r),
+                          border: isTarget
+                              ? Border.all(
+                                  color: primaryColor.withValues(alpha: 0.5),
+                                )
+                              : (isClue
+                                    ? Border.all(
+                                        color: AppColors.amber500.withValues(
+                                          alpha: 0.7,
+                                        ),
+                                      )
+                                    : null),
+                        ),
+                        child: Text(
+                          token,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 16.sp,
+                            height: 1.4,
+                            fontWeight: isTarget || isClue
+                                ? FontWeight.w800
+                                : FontWeight.w500,
+                            color: isTarget
+                                ? primaryColor
+                                : (isClue
+                                      ? (isDark
+                                            ? AppColors.amber200
+                                            : AppColors.amber900)
+                                      : (isDark
+                                            ? Colors.white
+                                            : AppColors.slate900)),
+                          ),
+                        ),
+                      );
+                    }).toList(),
                   ),
-                ),
-              );
-            }).toList(),
-          ),
-          if (quest.word != null && quest.word!.isNotEmpty) ...[
-            SizedBox(height: 10.h),
-            Text(
-              'Spell the plain-English meaning of "${quest.word}":',
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w700,
-                color: isDark ? AppColors.slate300 : AppColors.slate600,
+                  if (quest.word != null && quest.word!.isNotEmpty) ...[
+                    SizedBox(height: 10.h),
+                    Text(
+                      'Spell the plain-English meaning of "${quest.word}":',
+                      softWrap: true,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? AppColors.slate300 : AppColors.slate600,
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
           ],
-        ],
+        ),
       ),
     );
   }

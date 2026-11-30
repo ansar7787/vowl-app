@@ -234,6 +234,10 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
                             hapticService.selection();
                             _controller.clearSlots();
                           },
+                          onBackspace: () {
+                            hapticService.selection();
+                            _controller.backspace();
+                          },
                           onLockMeaning: () => _onLockMeaning(quest),
                         ),
                         SizedBox(height: 24.h),

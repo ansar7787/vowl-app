@@ -31,12 +31,42 @@ class ContextCluesLearnScreen extends StatefulWidget {
 
 class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
   late final ContextCluesLearnController _controller;
+  final ScrollController _scrollController = ScrollController();
   bool _didStartLoad = false;
+  bool _wasClueUnlocked = false;
 
   @override
   void initState() {
     super.initState();
     _controller = ContextCluesLearnController();
+    _controller.isClueUnlocked.addListener(_onClueUnlockChanged);
+  }
+
+  void _onClueUnlockChanged() {
+    final unlocked = _controller.isClueUnlocked.value;
+    if (unlocked && !_wasClueUnlocked) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_scrollController.hasClients) return;
+        final pos = _scrollController.position;
+        if (pos.maxScrollExtent <= 0) return;
+        final target = (_scrollController.offset + 140.h).clamp(
+          0.0,
+          pos.maxScrollExtent,
+        );
+        final reduceMotion =
+            MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+        if (reduceMotion) {
+          _scrollController.jumpTo(target);
+        } else {
+          _scrollController.animateTo(
+            target,
+            duration: const Duration(milliseconds: 320),
+            curve: Curves.easeOutCubic,
+          );
+        }
+      });
+    }
+    _wasClueUnlocked = unlocked;
   }
 
   @override
@@ -53,6 +83,8 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
 
   @override
   void dispose() {
+    _controller.isClueUnlocked.removeListener(_onClueUnlockChanged);
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -67,6 +99,12 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
     _hapticSelection();
     TtsSpeakerButtonWidget.stopAll();
     final moved = _controller.nextItem();
+    if (moved) {
+      if (_scrollController.hasClients) {
+        _scrollController.jumpTo(0);
+      }
+      return;
+    }
     if (!moved) {
       PhaseProgressRecorder.recordPhaseCompleted(
         context,
@@ -84,6 +122,9 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
     _hapticSelection();
     TtsSpeakerButtonWidget.stopAll();
     _controller.previousItem();
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
   }
 
   @override
@@ -135,6 +176,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
           child: loading || item == null
               ? const GameShimmerLoading(primaryColor: AppColors.indigo500)
               : SingleChildScrollView(
+                  controller: _scrollController,
                   padding: EdgeInsets.symmetric(
                     horizontal: 16.w,
                     vertical: 12.h,

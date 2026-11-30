@@ -19,6 +19,7 @@ class MasteryLetterRack extends StatelessWidget {
   final ValueChanged<int> onTapSlot;
   final ValueChanged<int> onTapRackTile;
   final VoidCallback onClear;
+  final VoidCallback? onBackspace;
   final VoidCallback onLockMeaning;
 
   const MasteryLetterRack({
@@ -33,6 +34,7 @@ class MasteryLetterRack extends StatelessWidget {
     required this.onTapSlot,
     required this.onTapRackTile,
     required this.onClear,
+    this.onBackspace,
     required this.onLockMeaning,
   });
 
@@ -43,6 +45,7 @@ class MasteryLetterRack extends StatelessWidget {
         placedRackIndices.isNotEmpty &&
         placedRackIndices.every((idx) => idx != null);
     final hasAnyPlaced = placedRackIndices.any((idx) => idx != null);
+    final activeSlotIndex = isAnswered ? -1 : placedRackIndices.indexOf(null);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -73,10 +76,20 @@ class MasteryLetterRack extends StatelessWidget {
                         ? rackLetters[rackIdx]
                         : '';
 
+                    final isActiveCursor =
+                        !isAnswered && slotIdx == activeSlotIndex;
+
                     Color bg = isDark ? AppColors.slate900 : Colors.white;
                     Color border = letter.isNotEmpty
                         ? primaryColor
-                        : (isDark ? AppColors.slate700 : AppColors.slate300);
+                        : (isActiveCursor
+                              ? primaryColor.withValues(alpha: 0.75)
+                              : (isDark
+                                    ? AppColors.slate700
+                                    : AppColors.slate300));
+                    if (isActiveCursor && letter.isEmpty) {
+                      bg = primaryColor.withValues(alpha: isDark ? 0.14 : 0.07);
+                    }
                     Color textColor = isDark
                         ? Colors.white
                         : AppColors.slate900;
@@ -109,16 +122,22 @@ class MasteryLetterRack extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10.r),
                             border: Border.all(
                               color: border,
-                              width: letter.isNotEmpty ? 2.0 : 1.3,
+                              width: letter.isNotEmpty || isActiveCursor
+                                  ? 2.0
+                                  : 1.3,
                             ),
                           ),
                           child: Text(
-                            letter,
+                            letter.isNotEmpty
+                                ? letter
+                                : (isActiveCursor ? '_' : ''),
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 18.sp,
                               fontWeight: FontWeight.w800,
-                              color: textColor,
+                              color: letter.isNotEmpty
+                                  ? textColor
+                                  : primaryColor.withValues(alpha: 0.65),
                             ),
                           ),
                         ),
@@ -210,7 +229,7 @@ class MasteryLetterRack extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: (!isAnswered && hasAnyPlaced) ? onClear : null,
                   style: OutlinedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    padding: EdgeInsets.symmetric(horizontal: 14.w),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14.r),
                     ),
@@ -225,6 +244,29 @@ class MasteryLetterRack extends StatelessWidget {
                   ),
                 ),
               ),
+              if (onBackspace != null) ...[
+                SizedBox(width: 8.w),
+                Semantics(
+                  button: true,
+                  label: 'Backspace',
+                  child: SizedBox(
+                    height: 48.h,
+                    width: 48.w,
+                    child: OutlinedButton(
+                      onPressed: (!isAnswered && hasAnyPlaced)
+                          ? onBackspace
+                          : null,
+                      style: OutlinedButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14.r),
+                        ),
+                      ),
+                      child: Icon(Icons.backspace_outlined, size: 18.r),
+                    ),
+                  ),
+                ),
+              ],
               SizedBox(width: 10.w),
               Expanded(
                 child: SizedBox(
@@ -241,6 +283,15 @@ class MasteryLetterRack extends StatelessWidget {
                                   ? AppColors.slate800
                                   : AppColors.slate200),
                         borderRadius: BorderRadius.circular(14.r),
+                        boxShadow: (!isAnswered && isComplete)
+                            ? [
+                                BoxShadow(
+                                  color: primaryColor.withValues(alpha: 0.35),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ]
+                            : null,
                       ),
                       child: Text(
                         'Lock Meaning',

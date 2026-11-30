@@ -215,17 +215,34 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
   }
 
   Widget _buildPromptStrip(bool isDark) {
+    final totalClues = widget.item.tokens.where((t) => t.isClueWord).length;
+    final requiredClues = totalClues <= 1
+        ? totalClues
+        : (totalClues >= 3 ? 2 : 1);
+    final paintedClues = widget.paintedIndices
+        .where(
+          (idx) =>
+              idx < widget.item.tokens.length &&
+              widget.item.tokens[idx].isClueWord,
+        )
+        .length
+        .clamp(0, requiredClues);
+    final badgeColor = widget.isClueUnlocked
+        ? AppColors.emerald500
+        : AppColors.amber500;
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          widget.isClueUnlocked
-              ? Icons.check_circle_rounded
-              : Icons.brush_rounded,
-          size: 18.r,
-          color: widget.isClueUnlocked
-              ? AppColors.emerald500
-              : AppColors.amber500,
+        Padding(
+          padding: EdgeInsets.only(top: 2.h),
+          child: Icon(
+            widget.isClueUnlocked
+                ? Icons.check_circle_rounded
+                : Icons.brush_rounded,
+            size: 18.r,
+            color: badgeColor,
+          ),
         ),
         SizedBox(width: 8.w),
         Expanded(
@@ -240,6 +257,32 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
               fontWeight: FontWeight.w600,
               color: isDark ? AppColors.slate300 : AppColors.slate700,
               height: 1.35,
+            ),
+          ),
+        ),
+        SizedBox(width: 8.w),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+          decoration: BoxDecoration(
+            color: badgeColor.withValues(alpha: isDark ? 0.2 : 0.12),
+            borderRadius: BorderRadius.circular(8.r),
+            border: Border.all(color: badgeColor.withValues(alpha: 0.4)),
+          ),
+          child: Text(
+            widget.isClueUnlocked
+                ? 'Unlocked'
+                : '$paintedClues/$requiredClues clues',
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 11.5.sp,
+              fontWeight: FontWeight.w700,
+              color: isDark
+                  ? (widget.isClueUnlocked
+                        ? AppColors.emerald400
+                        : AppColors.amber400)
+                  : (widget.isClueUnlocked
+                        ? AppColors.emerald600
+                        : AppColors.amber600),
             ),
           ),
         ),

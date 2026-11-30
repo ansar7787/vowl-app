@@ -115,6 +115,14 @@ void main() {
 
       expect(controller.isGuessComplete, isTrue);
       expect(controller.currentGuess, 'REDUCE');
+
+      controller.backspace();
+      expect(controller.isGuessComplete, isFalse);
+      expect(controller.currentGuess, 'REDUC');
+
+      final lastRackIdx = usedIndices.last;
+      controller.tapRackTile(lastRackIdx);
+      expect(controller.isGuessComplete, isTrue);
       expect(controller.evaluateGuess(), isTrue);
       expect(controller.streakNotifier.value, 1);
 

@@ -315,7 +315,17 @@ void main() {
         expect(find.byType(MasteryLetterRack), findsOneWidget);
 
         final rackFinder = find.byType(MasteryLetterRack);
-        for (final ch in ['P', 'A', 'C', 'K', 'E', 'D']) {
+        // Tap wrong 2nd letter 'L', remove it with Backspace, then finish 'ACKED'
+        for (final ch in ['P', 'L']) {
+          final tile = find.descendant(of: rackFinder, matching: find.text(ch));
+          await tester.ensureVisible(tile.first);
+          await tester.tap(tile.first);
+          await tester.pump(const Duration(milliseconds: 150));
+        }
+        await tester.ensureVisible(find.byIcon(Icons.backspace_outlined));
+        await tester.tap(find.byIcon(Icons.backspace_outlined));
+        await tester.pump(const Duration(milliseconds: 150));
+        for (final ch in ['A', 'C', 'K', 'E', 'D']) {
           final tile = find.descendant(of: rackFinder, matching: find.text(ch));
           await tester.ensureVisible(tile.first);
           await tester.tap(tile.first);

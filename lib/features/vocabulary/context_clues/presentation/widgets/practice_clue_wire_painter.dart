@@ -4,48 +4,65 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
 
-/// Endpoint coordinates for a connected Bezier clue wire.
+/// Endpoint coordinates and color for a connected Bezier clue wire.
 @immutable
 class ClueWireSegment {
   final Offset start;
   final Offset end;
+  final Color color;
+  final double progress;
 
-  const ClueWireSegment({required this.start, required this.end});
+  const ClueWireSegment({
+    required this.start,
+    required this.end,
+    required this.color,
+    this.progress = 1.0,
+  });
 }
 
 /// Paints smooth cubic Bezier curves inside the dedicated center wire gutter.
 class ClueWirePainter extends CustomPainter {
   final List<ClueWireSegment> segments;
-  final Color color;
 
-  ClueWirePainter({required this.segments, required this.color});
+  ClueWirePainter({required this.segments});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 3.0
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
     for (final seg in segments) {
+      final t = seg.progress.clamp(0.0, 1.0);
+      if (t <= 0) continue;
+
+      final paint = Paint()
+        ..color = seg.color
+        ..strokeWidth = 3.0
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round;
+
       final midX = (seg.start.dx + seg.end.dx) / 2;
       final path = Path()
         ..moveTo(seg.start.dx, seg.start.dy)
         ..cubicTo(midX, seg.start.dy, midX, seg.end.dy, seg.end.dx, seg.end.dy);
-      canvas.drawPath(path, paint);
+
+      if (t >= 0.999) {
+        canvas.drawPath(path, paint);
+      } else {
+        for (final metric in path.computeMetrics()) {
+          canvas.drawPath(metric.extractPath(0, metric.length * t), paint);
+        }
+      }
     }
   }
 
   @override
   bool shouldRepaint(covariant ClueWirePainter oldDelegate) =>
-      oldDelegate.segments != segments || oldDelegate.color != color;
+      oldDelegate.segments != segments;
 }
 
 /// Left-column word & clue pin card for [PracticeClueWireBoard].
 class ClueWireLeftPinCard extends StatelessWidget {
   final ClueWirePair pair;
   final GlobalKey pinKey;
+  final Color pairColor;
   final bool isConnected;
   final bool isActive;
   final bool isDark;
@@ -55,6 +72,7 @@ class ClueWireLeftPinCard extends StatelessWidget {
     super.key,
     required this.pair,
     required this.pinKey,
+    this.pairColor = AppColors.emerald500,
     required this.isConnected,
     required this.isActive,
     required this.isDark,
@@ -63,15 +81,13 @@ class ClueWireLeftPinCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final border = isConnected
-        ? AppColors.emerald500
-        : (isActive
-              ? AppColors.indigo500
-              : (isDark ? AppColors.slate700 : AppColors.slate200));
+    final border = isConnected || isActive
+        ? pairColor
+        : (isDark ? AppColors.slate700 : AppColors.slate200);
     final bg = isConnected
-        ? AppColors.emerald500.withValues(alpha: 0.12)
+        ? pairColor.withValues(alpha: 0.12)
         : (isActive
-              ? AppColors.indigo500.withValues(alpha: 0.14)
+              ? pairColor.withValues(alpha: 0.15)
               : (isDark ? AppColors.slate900 : Colors.white));
 
     return ScaleButton(
@@ -126,9 +142,7 @@ class ClueWireLeftPinCard extends StatelessWidget {
               height: 12.r,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isConnected
-                    ? AppColors.emerald500
-                    : (isActive ? AppColors.indigo500 : AppColors.slate400),
+                color: isConnected || isActive ? pairColor : AppColors.slate400,
               ),
             ),
           ],
@@ -142,6 +156,7 @@ class ClueWireLeftPinCard extends StatelessWidget {
 class ClueWireRightPinCard extends StatelessWidget {
   final String meaning;
   final GlobalKey pinKey;
+  final Color? connectedColor;
   final bool isConnected;
   final bool hasActiveLeft;
   final bool canTap;
@@ -152,6 +167,7 @@ class ClueWireRightPinCard extends StatelessWidget {
     super.key,
     required this.meaning,
     required this.pinKey,
+    this.connectedColor,
     required this.isConnected,
     required this.hasActiveLeft,
     required this.canTap,
@@ -161,11 +177,14 @@ class ClueWireRightPinCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final activeAccent = connectedColor ?? AppColors.emerald500;
     final border = isConnected
-        ? AppColors.emerald500
-        : (isDark ? AppColors.slate700 : AppColors.slate200);
+        ? activeAccent
+        : (hasActiveLeft
+              ? AppColors.amber500.withValues(alpha: 0.7)
+              : (isDark ? AppColors.slate700 : AppColors.slate200));
     final bg = isConnected
-        ? AppColors.emerald500.withValues(alpha: 0.12)
+        ? activeAccent.withValues(alpha: 0.12)
         : (isDark ? AppColors.slate900 : Colors.white);
 
     return ScaleButton(
@@ -177,7 +196,10 @@ class ClueWireRightPinCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: border, width: isConnected ? 1.8 : 1.2),
+          border: Border.all(
+            color: border,
+            width: isConnected || hasActiveLeft ? 1.8 : 1.2,
+          ),
         ),
         child: Row(
           children: [
@@ -188,7 +210,7 @@ class ClueWireRightPinCard extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isConnected
-                    ? AppColors.emerald500
+                    ? activeAccent
                     : (hasActiveLeft ? Colors.amber : AppColors.slate400),
               ),
             ),

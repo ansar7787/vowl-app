@@ -157,13 +157,16 @@ void main() {
         });
         await tester.pumpAndSettle();
 
-        // Word 1: tap 2 clue words ('returning', 'money')
+        // Word 1: clue counter updates 0/2 -> 1/2 -> Unlocked
+        expect(find.text('0/2 clues'), findsOneWidget);
         await tester.ensureVisible(find.text('returning'));
         await tester.tap(find.text('returning'));
         await tester.pumpAndSettle();
+        expect(find.text('1/2 clues'), findsOneWidget);
         await tester.ensureVisible(find.text('money'));
         await tester.tap(find.text('money'));
         await tester.pumpAndSettle();
+        expect(find.text('Unlocked'), findsOneWidget);
 
         expect(find.text('REFUND = money paid back'), findsOneWidget);
         expect(find.byType(LearnReplyCheckCard), findsOneWidget);

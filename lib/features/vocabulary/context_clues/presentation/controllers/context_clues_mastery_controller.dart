@@ -106,6 +106,17 @@ class ContextCluesMasteryController {
     placedRackIndices.value = slots;
   }
 
+  void backspace() {
+    final slots = List<int?>.from(placedRackIndices.value);
+    for (int i = slots.length - 1; i >= 0; i--) {
+      if (slots[i] != null) {
+        slots[i] = null;
+        placedRackIndices.value = slots;
+        return;
+      }
+    }
+  }
+
   void clearSlots() {
     placedRackIndices.value = List<int?>.filled(answerChars.value.length, null);
   }
