@@ -139,7 +139,11 @@ class _CollocationsScreenState extends State<CollocationsScreen>
               customHintText: quest?.hint,
               useScrolling: false,
               disablePadding: true,
-              customFeedbackBuilder: (context, feedbackQuest, _) {
+              customFeedbackBuilder: (context, feedbackQuest, isCorrect) {
+                final isFinal = state is VocabularyLoaded
+                    ? state.isFinalFailure
+                    : false;
+                if (isCorrect != true && !isFinal) return null;
                 return CollocationMasteryFeedback(
                   quest: feedbackQuest,
                   primaryColor: theme.primaryColor,

@@ -382,5 +382,30 @@ void main() {
       expect(find.byType(GameFeedbackCard), findsOneWidget);
       expect(find.byType(CollocationMasteryFeedback), findsOneWidget);
     });
+
+    testWidgets('VocabularyLoading resets board cleanly for Pause -> Restart', (
+      tester,
+    ) async {
+      await pumpMastery(tester);
+
+      await tester.tap(find.text('heavy'));
+      await tester.pump(const Duration(milliseconds: 150));
+      await tester.tap(find.text('traffic'));
+      await tester.pump(const Duration(milliseconds: 260));
+      expect(find.text('Combo x1'), findsOneWidget);
+
+      when(
+        () => mockVocabularyBloc.state,
+      ).thenReturn(const VocabularyLoading());
+      streamController.add(const VocabularyLoading());
+      await tester.pump();
+
+      when(() => mockVocabularyBloc.state).thenReturn(initialLoaded);
+      streamController.add(initialLoaded);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(find.text('Pair Rush'), findsOneWidget);
+    });
   });
 }

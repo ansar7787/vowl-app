@@ -43,6 +43,34 @@ void main() {
       ],
       textToSpeak: 'We got stuck in heavy traffic on the bridge.',
     ),
+    CollocationLearnItem(
+      id: 'L1_Q2',
+      level: 1,
+      cefr: 'A2',
+      topicEmoji: '⏰',
+      sceneLabel: 'Morning Routine',
+      anchor: 'SET',
+      partner: 'AN ALARM',
+      pair: 'set an alarm',
+      sentenceWithSlot: 'Did you ___ an alarm for six?',
+      naturalnessTests: [
+        CollocationNaturalnessTest(
+          word: 'PUT',
+          isNatural: false,
+          naturalnessScore: 20,
+          feedback: 'Use SET for clocks.',
+        ),
+        CollocationNaturalnessTest(
+          word: 'SET',
+          isNatural: true,
+          naturalnessScore: 100,
+          feedback: '100% natural!',
+        ),
+      ],
+      coreRule: 'Use SET for alarms and timers.',
+      siblingPairs: [],
+      textToSpeak: 'Did you set an alarm for six?',
+    ),
   ];
 
   Widget wrap(Widget child) {
@@ -112,6 +140,16 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // Tapping disabled Next shows nudge
+    await tester.tap(find.text('Next Pair (1/2)'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Test the word keys above to lock the 100% natural match first!',
+      ),
+      findsOneWidget,
+    );
+
     // Tap clunky word -> stays locked
     await tester.tap(find.text('BIG'));
     await tester.pumpAndSettle();
@@ -125,7 +163,22 @@ void main() {
     expect(find.byType(CollocationSiblingStrip), findsOneWidget);
     expect(find.text('heavy rain'), findsOneWidget);
 
-    // Complete Learn phase
+    // Advance to item 2, test back button, then finish
+    await tester.tap(find.text('Next Pair (1/2)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Glue Lab: set an alarm'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Glue Lab: heavy traffic'), findsOneWidget);
+
+    await tester.tap(find.text('HEAVY'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next Pair (1/2)'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('SET'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Start Practice'));
     await tester.pumpAndSettle();
     expect(completed, isTrue);

@@ -28,26 +28,30 @@ class CollocationInlinePhraseChip extends StatelessWidget {
     final color = isFixed
         ? AppColors.emerald500
         : (isActive ? Colors.amber.shade700 : AppColors.rose500);
-    return GestureDetector(
-      onTap: isFixed ? null : onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        margin: EdgeInsets.symmetric(horizontal: 3.w, vertical: 2.h),
-        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: isDark ? 0.22 : 0.14),
-          borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(color: color, width: isActive ? 1.8 : 1.1),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 15.sp,
-            fontWeight: FontWeight.w800,
-            color: isFixed
-                ? AppColors.emerald500
-                : (isDark ? Colors.white : AppColors.slate900),
+    return Semantics(
+      button: !isFixed,
+      label: isFixed ? 'Fixed phrase: $label' : 'Tap to fix phrase: $label',
+      child: GestureDetector(
+        onTap: isFixed ? null : onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          margin: EdgeInsets.symmetric(horizontal: 3.w, vertical: 2.h),
+          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: isDark ? 0.22 : 0.14),
+            borderRadius: BorderRadius.circular(8.r),
+            border: Border.all(color: color, width: isActive ? 1.8 : 1.1),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 15.sp,
+              fontWeight: FontWeight.w800,
+              color: isFixed
+                  ? AppColors.emerald500
+                  : (isDark ? Colors.white : AppColors.slate900),
+            ),
           ),
         ),
       ),
