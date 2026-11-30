@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -64,6 +65,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
 
   void _onContinue() {
     _hapticSelection();
+    TtsSpeakerButtonWidget.stopAll();
     final moved = _controller.nextItem();
     if (!moved) {
       PhaseProgressRecorder.recordPhaseCompleted(
@@ -76,6 +78,12 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
         '/practice?category=vocabulary&gameType=contextClues&level=${widget.level}',
       );
     }
+  }
+
+  void _onPrevious() {
+    _hapticSelection();
+    TtsSpeakerButtonWidget.stopAll();
+    _controller.previousItem();
   }
 
   @override
@@ -112,7 +120,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
           level: widget.level,
           isActionEnabled: canProceed,
           actionLabel: isLast ? 'Start Practice' : 'Next Word',
-          onPrevious: index > 0 ? _controller.previousItem : null,
+          onPrevious: index > 0 ? _onPrevious : null,
           onDisabledActionTap: () {
             if (item == null) return;
             if (!_controller.isClueUnlocked.value) {

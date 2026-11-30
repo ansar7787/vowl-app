@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
@@ -64,6 +65,7 @@ class _ContextCluesPracticeScreenState
 
   void _onPrimaryAction() {
     _hapticSelection();
+    TtsSpeakerButtonWidget.stopAll();
     final moved = _controller.advance();
     if (!moved) {
       PhaseProgressRecorder.recordPhaseCompleted(

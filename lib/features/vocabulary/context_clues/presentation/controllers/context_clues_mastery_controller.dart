@@ -157,6 +157,13 @@ class ContextCluesMasteryController {
     _buildRackForQuest(quest);
   }
 
+  void resetSession() {
+    _activeQuestId = null;
+    streakNotifier.value = 0;
+    hintIlluminated.value = false;
+    placedRackIndices.value = List<int?>.filled(answerChars.value.length, null);
+  }
+
   void dispose() {
     answerChars.dispose();
     rackLetters.dispose();

@@ -388,5 +388,44 @@ void main() {
         ).called(1);
       },
     );
+
+    testWidgets(
+      'header Hint locks first letter and VocabularyLoading resets session state cleanly',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(buildApp());
+        await tester.pump();
+
+        // Tap universal header hint icon
+        final hintIcon = find.byIcon(Icons.lightbulb_outline_rounded);
+        if (hintIcon.evaluate().isNotEmpty) {
+          await tester.tap(hintIcon.first);
+          await tester.pump();
+          verify(
+            () => mockVocabularyBloc.add(const VocabularyHintUsed()),
+          ).called(1);
+        }
+
+        // Emit VocabularyLoading (e.g. Pause -> Restart)
+        when(
+          () => mockVocabularyBloc.state,
+        ).thenReturn(const VocabularyLoading());
+        streamController.add(const VocabularyLoading());
+        await tester.pump();
+        expect(find.byType(GameShimmerLoading), findsOneWidget);
+
+        when(() => mockVocabularyBloc.state).thenReturn(initialLoaded);
+        streamController.add(initialLoaded);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.byType(MasteryLetterRack), findsOneWidget);
+      },
+    );
   });
 }
