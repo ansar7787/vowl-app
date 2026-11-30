@@ -55,7 +55,13 @@
             "s2": "here"
           },
           "hint": "Opposite of 'stingy' is 'generous'; opposite of distant 'there' is 'here'.",
-          "explanation": "'Generous' and 'here' flip the review from unwelcoming and distant to warm and close."
+          "explanation": "'Generous' and 'here' flip the review from unwelcoming and distant to warm and close.",
+          "distractorFeedback": {
+            "frugal": "'Frugal' means smart with money (positive) — not openly sharing like 'generous'.",
+            "careful": "'Careful' describes caution, not warm generosity.",
+            "away": "'Away' keeps the location distant like 'there', instead of bringing it 'here'.",
+            "outside": "'Outside' names an exterior zone, not right beside you ('here')."
+          }
         }
       ]
     },
@@ -81,7 +87,11 @@
             "here"
           ],
           "hint": "Opposite of 'left' is 'right'; opposite of 'there' is 'here'.",
-          "explanation": "'Right' reverses 'left', and 'here' brings the location back to the speaker."
+          "explanation": "'Right' reverses 'left', and 'here' brings the location back to the speaker.",
+          "distractorFeedback": {
+            "straight": "'Straight' goes forward without turning — it doesn't reverse 'left' to 'right'.",
+            "nearby": "'Nearby' still means close, not a directional turn or exact opposite."
+          }
         }
       ]
     },
@@ -135,7 +145,13 @@
             "s2": "here"
           },
           "hint": "Swap 'stingy' for 'generous' and 'there' for 'here'.",
-          "explanation": "Reversing both words turns guarded behavior into open teamwork."
+          "explanation": "Reversing both words turns guarded behavior into open teamwork.",
+          "distractorFeedback": {
+            "selfish": "'Selfish' aligns with 'stingy' instead of flipping it to 'generous'.",
+            "frugal": "'Frugal' means smart with money (positive) — not openly sharing like 'generous'.",
+            "far": "'Far' stays distant like 'there'; 'here' is the direct opposite.",
+            "back": "'Back' moves backward rather than right beside you ('here')."
+          }
         }
       ]
     },
@@ -189,7 +205,13 @@
             "s2": "fast"
           },
           "hint": "Opposite of 'late' is 'early'; opposite of 'slow' is 'fast'.",
-          "explanation": "'Early' and 'fast' reverse a delayed commute into an ahead-of-time arrival."
+          "explanation": "'Early' and 'fast' reverse a delayed commute into an ahead-of-time arrival.",
+          "distractorFeedback": {
+            "soon": "'Soon' means shortly from now, not ahead of schedule ('early').",
+            "quick": "'Quick' describes speed, not arriving ahead of schedule ('early').",
+            "busy": "'Busy' means having many tasks, not high movement speed ('fast').",
+            "long": "'Long' measures length, not travel speed."
+          }
         }
       ]
     },
@@ -215,7 +237,11 @@
             "fast"
           ],
           "hint": "'After' flips to 'before'; 'slow' flips to 'fast'.",
-          "explanation": "'Before' shifts the deadline earlier, and 'fast' contrasts with 'slow'."
+          "explanation": "'Before' shifts the deadline earlier, and 'fast' contrasts with 'slow'.",
+          "distractorFeedback": {
+            "during": "'During' means in the middle of an event, not ahead of it ('before').",
+            "late": "'Late' matches slow arrival; look for the high-speed opposite."
+          }
         }
       ]
     },
@@ -284,7 +310,15 @@
             "s3": "early"
           },
           "hint": "Flip slow → fast, after → before, late → early.",
-          "explanation": "Reversing speed, sequence, and timing transforms a missed deadline into an early win."
+          "explanation": "Reversing speed, sequence, and timing transforms a missed deadline into an early win.",
+          "distractorFeedback": {
+            "heavy": "'Heavy' is about weight, not speed ('fast').",
+            "busy": "'Busy' means having many tasks, not high movement speed ('fast').",
+            "during": "'During' means in the middle of an event, not ahead of it ('before').",
+            "until": "'Until' marks an end boundary, not ahead of an event ('before').",
+            "soon": "'Soon' means shortly from now, not ahead of schedule ('early').",
+            "last": "'Last' describes order at the end, not ahead of time ('early')."
+          }
         }
       ]
     },
@@ -353,7 +387,15 @@
             "s3": "cheap"
           },
           "hint": "Flip noisy → quiet, narrow → wide, expensive → cheap.",
-          "explanation": "Opposite adjectives completely change how a home feels and costs."
+          "explanation": "Opposite adjectives completely change how a home feels and costs.",
+          "distractorFeedback": {
+            "silent": "'Silent' means zero sound at all, whereas 'quiet' means calm, low sound.",
+            "empty": "'Empty' means unoccupied; an empty hall can still echo noisily!",
+            "tall": "'Tall' measures vertical height, not side-to-side width ('wide').",
+            "long": "'Long' measures length, not travel speed.",
+            "free": "'Free' means zero cost, whereas 'cheap' just means low cost.",
+            "worthless": "'Worthless' means zero value, while 'cheap' simply means low price."
+          }
         }
       ]
     },
@@ -379,7 +421,10 @@
             "cheap"
           ],
           "hint": "'Noisy' reverses to 'quiet'; 'expensive' reverses to 'cheap'.",
-          "explanation": "'Quiet' and 'cheap' directly contrast loud and pricey."
+          "explanation": "'Quiet' and 'cheap' directly contrast loud and pricey.",
+          "distractorFeedback": {
+            "free": "'Free' means zero cost, whereas 'cheap' just means low cost."
+          }
         }
       ]
     },
@@ -448,7 +493,15 @@
             "s3": "quiet"
           },
           "hint": "Reverse narrow → wide, expensive → cheap, noisy → quiet.",
-          "explanation": "Turning all three descriptors positive creates an inviting travel recommendation."
+          "explanation": "Turning all three descriptors positive creates an inviting travel recommendation.",
+          "distractorFeedback": {
+            "deep": "'Deep' measures depth downward, not horizontal width ('wide').",
+            "short": "'Short' measures height or length, not side-to-side width ('wide').",
+            "broken": "'Broken' means damaged, not low in price ('cheap').",
+            "light": "'Light' refers to low weight, not low cost ('cheap').",
+            "fresh": "'Fresh' relates to food quality or air, not sound level ('quiet').",
+            "calm": "'Calm' describes peacefulness or mood rather than direct noise level ('quiet')."
+          }
         }
       ]
     },
@@ -517,7 +570,15 @@
             "s3": "accept"
           },
           "hint": "Flip rude → polite, confusing → clear, refuse → accept.",
-          "explanation": "'Polite', 'clear', and 'accept' turn a bad support interaction into great service."
+          "explanation": "'Polite', 'clear', and 'accept' turn a bad support interaction into great service.",
+          "distractorFeedback": {
+            "shy": "'Shy' means quiet around people, not courteous ('polite').",
+            "loud": "'Loud' refers to volume, not respectful service ('polite').",
+            "detailed": "Something can be 'detailed' and still messy or 'confusing' — only 'clear' reverses it.",
+            "long": "'Long' measures length, not travel speed.",
+            "delay": "'Delay' only postpones a choice; it doesn't say yes ('accept').",
+            "cancel": "'Cancel' calls off the deal instead of agreeing ('accept')."
+          }
         }
       ]
     },
@@ -543,7 +604,11 @@
             "accept"
           ],
           "hint": "Opposite of 'confusing' is 'clear'; opposite of 'refuse' is 'accept'.",
-          "explanation": "'Clear' removes doubt and 'accept' reverses 'refuse'."
+          "explanation": "'Clear' removes doubt and 'accept' reverses 'refuse'.",
+          "distractorFeedback": {
+            "detailed": "Something can be 'detailed' and still messy or 'confusing' — only 'clear' reverses it.",
+            "delay": "'Delay' only postpones a choice; it doesn't say yes ('accept')."
+          }
         }
       ]
     },
@@ -612,7 +677,15 @@
             "s3": "accept"
           },
           "hint": "Swap confusing → clear, rude → polite, refuse → accept.",
-          "explanation": "Reversing tone, clarity, and outcome turns rejection into approval."
+          "explanation": "Reversing tone, clarity, and outcome turns rejection into approval.",
+          "distractorFeedback": {
+            "vague": "'Vague' means unclear — that matches 'confusing' instead of flipping it!",
+            "brief": "'Brief' means short, not long-lasting ('permanent') or clear.",
+            "quiet": "'Quiet' means low sound, not respectful manners ('polite').",
+            "strict": "'Strict' relates to firm rules, not respectful politeness ('polite').",
+            "reject": "'Reject' means refusing, not saying yes ('accept').",
+            "postpone": "'Postpone' only pushes the decision later instead of accepting."
+          }
         }
       ]
     },
@@ -681,7 +754,15 @@
             "s3": "lend"
           },
           "hint": "Opposite of 'depart' is 'arrive', 'fire' is 'hire', 'borrow' is 'lend'.",
-          "explanation": "These three action verbs reverse direction completely."
+          "explanation": "These three action verbs reverse direction completely.",
+          "distractorFeedback": {
+            "wait": "'Wait' stays still without reaching a destination ('arrive').",
+            "hurry": "'Hurry' describes moving fast, not reaching a destination ('arrive').",
+            "quit": "'Quit' means the worker leaves on their own, not hiring someone ('hire').",
+            "warn": "'Warn' alerts someone; it doesn't hire them.",
+            "keep": "'Keep' holds permanently, whereas 'lend' shares temporarily.",
+            "buy": "'Buy' purchases permanently, rather than letting someone borrow ('lend')."
+          }
         }
       ]
     },
@@ -707,7 +788,11 @@
             "arrive"
           ],
           "hint": "You 'borrow' from someone; they 'lend' to you. Opposite of 'depart' is 'arrive'.",
-          "explanation": "'Lend' reverses the direction of 'borrow', and 'arrive' reverses 'depart'."
+          "explanation": "'Lend' reverses the direction of 'borrow', and 'arrive' reverses 'depart'.",
+          "distractorFeedback": {
+            "keep": "'Keep' holds permanently, whereas 'lend' shares temporarily.",
+            "wait": "'Wait' stays still without reaching a destination ('arrive')."
+          }
         }
       ]
     },
@@ -776,7 +861,15 @@
             "s3": "lend"
           },
           "hint": "Flip fire → hire, depart → arrive, borrow → lend.",
-          "explanation": "Mastering verb direction prevents common 'borrow vs lend' mistakes."
+          "explanation": "Mastering verb direction prevents common 'borrow vs lend' mistakes.",
+          "distractorFeedback": {
+            "quit": "'Quit' means the worker leaves on their own, not hiring someone ('hire').",
+            "cut": "'Cut' reduces staff instead of hiring ('hire').",
+            "leave": "'Leave' matches 'depart' instead of flipping it to 'arrive'.",
+            "stop": "'Stop' pauses motion rather than arriving at a destination.",
+            "take": "'Take' moves items toward you, opposite to giving temporarily ('lend').",
+            "sell": "'Sell' trades ownership permanently rather than lending temporarily."
+          }
         }
       ]
     },
@@ -845,7 +938,15 @@
             "s3": "sharp"
           },
           "hint": "Coffee is 'strong ↔ weak'; bread is 'fresh ↔ stale'; blades are 'sharp ↔ dull'.",
-          "explanation": "Natural English uses exact opposite collocations for drinks, food, and tools."
+          "explanation": "Natural English uses exact opposite collocations for drinks, food, and tools.",
+          "distractorFeedback": {
+            "heavy": "'Heavy' is about weight, not speed ('fast').",
+            "dark": "'Dark' describes color/roast shade, not espresso intensity ('strong').",
+            "warm": "Food can be 'warm' and still 'stale' — 'fresh' reverses 'stale'.",
+            "sweet": "'Sweet' is flavor taste, not freshly baked ('fresh').",
+            "rough": "'Rough' describes uneven texture, not a sharp edge ('sharp').",
+            "thin": "'Thin' describes thickness, not cutting precision ('sharp')."
+          }
         }
       ]
     },
@@ -871,7 +972,11 @@
             "strong"
           ],
           "hint": "Opposite of 'stale' is 'fresh'; opposite of 'weak' coffee is 'strong'.",
-          "explanation": "'Fresh' and 'strong' are the natural English opposites here."
+          "explanation": "'Fresh' and 'strong' are the natural English opposites here.",
+          "distractorFeedback": {
+            "warm": "Food can be 'warm' and still 'stale' — 'fresh' reverses 'stale'.",
+            "heavy": "'Heavy' is about weight, not speed ('fast')."
+          }
         }
       ]
     },
@@ -940,7 +1045,15 @@
             "s3": "strong"
           },
           "hint": "Reverse dull → sharp, stale → fresh, weak → strong.",
-          "explanation": "Choosing the right antonym makes food descriptions vivid and natural."
+          "explanation": "Choosing the right antonym makes food descriptions vivid and natural.",
+          "distractorFeedback": {
+            "tight": "'Tight' describes tension or fit, not a crisp edge ('sharp').",
+            "smooth": "'Smooth' describes surface feel, not blade sharpness ('sharp').",
+            "wet": "'Wet' describes moisture, not crisp freshness ('fresh').",
+            "soft": "'Soft' describes texture, not freshness.",
+            "loud": "'Loud' refers to volume, not respectful service ('polite').",
+            "bright": "'Bright' describes light or color, not concentrated flavor ('strong')."
+          }
         }
       ]
     },
@@ -1009,7 +1122,15 @@
             "s3": "public"
           },
           "hint": "Flip temporary → permanent, ancient → modern, private → public.",
-          "explanation": "Reversing duration, era, and access transforms the announcement."
+          "explanation": "Reversing duration, era, and access transforms the announcement.",
+          "distractorFeedback": {
+            "brief": "'Brief' means short, not long-lasting ('permanent') or clear.",
+            "short": "'Short' measures height or length, not side-to-side width ('wide').",
+            "used": "'Used' means pre-owned, not up-to-date ('modern').",
+            "heavy": "'Heavy' is about weight, not speed ('fast').",
+            "personal": "'Personal' relates to an individual rather than open civic access ('public').",
+            "local": "'Local' refers to nearby geography, not public vs private ownership."
+          }
         }
       ]
     },
@@ -1035,7 +1156,10 @@
             "public"
           ],
           "hint": "Opposite of 'temporary' is 'permanent'; opposite of 'private' is 'public'.",
-          "explanation": "'Permanent' and 'public' are high-frequency workplace and civic opposites."
+          "explanation": "'Permanent' and 'public' are high-frequency workplace and civic opposites.",
+          "distractorFeedback": {
+            "personal": "'Personal' relates to an individual rather than open civic access ('public')."
+          }
         }
       ]
     },
@@ -1104,7 +1228,14 @@
             "s3": "public"
           },
           "hint": "Reverse ancient → modern, temporary → permanent, private → public.",
-          "explanation": "Three crisp reversals shift time, permanence, and access together."
+          "explanation": "Three crisp reversals shift time, permanence, and access together.",
+          "distractorFeedback": {
+            "fresh": "'Fresh' relates to food quality or air, not sound level ('quiet').",
+            "brief": "'Brief' means short, not long-lasting ('permanent') or clear.",
+            "steady": "'Steady' means consistent, whereas 'permanent' means built to last.",
+            "local": "'Local' refers to nearby geography, not public vs private ownership.",
+            "safe": "'Safe' means low risk, not open to everyone ('public')."
+          }
         }
       ]
     },
@@ -1173,7 +1304,15 @@
             "s3": "certain"
           },
           "hint": "Flip rigid → flexible, pessimistic → optimistic, doubtful → certain.",
-          "explanation": "Opposite attitude words shift an entire project update from fear to confidence."
+          "explanation": "Opposite attitude words shift an entire project update from fear to confidence.",
+          "distractorFeedback": {
+            "careful": "'Careful' describes caution, not warm generosity.",
+            "gentle": "'Gentle' describes soft manner, not scheduling adaptability ('flexible').",
+            "realistic": "'Realistic' balances facts neutrally — 'optimistic' flips pessimism.",
+            "happy": "'Happy' describes present mood, not forward-looking hope ('optimistic').",
+            "likely": "'Likely' means probable, leaving room for doubt — 'certain' has zero doubt.",
+            "ready": "'Ready' means prepared, not completely sure ('certain')."
+          }
         }
       ]
     },
@@ -1199,7 +1338,10 @@
             "optimistic"
           ],
           "hint": "Opposite of 'rigid' is 'flexible'; opposite of 'pessimistic' is 'optimistic'.",
-          "explanation": "'Flexible' and 'optimistic' directly reverse stiff and negative expectations."
+          "explanation": "'Flexible' and 'optimistic' directly reverse stiff and negative expectations.",
+          "distractorFeedback": {
+            "realistic": "'Realistic' balances facts neutrally — 'optimistic' flips pessimism."
+          }
         }
       ]
     },
@@ -1268,7 +1410,13 @@
             "s3": "flexible"
           },
           "hint": "Reverse pessimistic → optimistic, doubtful → certain, rigid → flexible.",
-          "explanation": "Reversing all three words builds clear, confident workplace phrasing."
+          "explanation": "Reversing all three words builds clear, confident workplace phrasing.",
+          "distractorFeedback": {
+            "calm": "'Calm' describes peacefulness or mood rather than direct noise level ('quiet').",
+            "quiet": "'Quiet' means low sound, not respectful manners ('polite').",
+            "bright": "'Bright' describes light or color, not concentrated flavor ('strong').",
+            "fixed": "'Fixed' is rigid/locked in — 'flexible' reverses 'rigid'!"
+          }
         }
       ]
     },
@@ -1337,7 +1485,15 @@
             "s3": "include"
           },
           "hint": "Flip scarce → abundant, useless → useful, exclude → include.",
-          "explanation": "Exact opposites turn scarcity and exclusion into abundance and access."
+          "explanation": "Exact opposites turn scarcity and exclusion into abundance and access.",
+          "distractorFeedback": {
+            "few": "'Few' only counts plural objects, whereas 'abundant' means plentiful overall.",
+            "extra": "'Extra' means additional, not abundant everywhere.",
+            "broken": "'Broken' means damaged, not low in price ('cheap').",
+            "fresh": "'Fresh' relates to food quality or air, not sound level ('quiet').",
+            "split": "'Split' divides a group instead of adding everyone inside ('include').",
+            "limit": "'Limit' restricts access instead of including ('include')."
+          }
         }
       ]
     },
@@ -1363,7 +1519,10 @@
             "useful"
           ],
           "hint": "Opposite of 'scarce' is 'abundant'; opposite of 'useless' is 'useful'.",
-          "explanation": "'Abundant' reverses rarity and 'useful' reverses lack of utility."
+          "explanation": "'Abundant' reverses rarity and 'useful' reverses lack of utility.",
+          "distractorFeedback": {
+            "common": "'Common' means ordinary, not abundant or natural."
+          }
         }
       ]
     },
@@ -1432,7 +1591,14 @@
             "s3": "abundant"
           },
           "hint": "Reverse exclude → include, useless → useful, scarce → abundant.",
-          "explanation": "Precision antonyms sharpen technical and academic writing."
+          "explanation": "Precision antonyms sharpen technical and academic writing.",
+          "distractorFeedback": {
+            "remove": "'Remove' takes things out like 'exclude' — 'include' brings them in.",
+            "hide": "'Hide' conceals items rather than including them.",
+            "empty": "'Empty' means unoccupied; an empty hall can still echo noisily!",
+            "rare": "'Rare' reinforces 'scarce' instead of flipping it to 'abundant'!",
+            "short": "'Short' measures height or length, not side-to-side width ('wide')."
+          }
         }
       ]
     },
@@ -1501,7 +1667,15 @@
             "s3": "praise"
           },
           "hint": "Flip hesitant → confident, artificial → natural, criticize → praise.",
-          "explanation": "These three opposites describe effortless, well-received communication."
+          "explanation": "These three opposites describe effortless, well-received communication.",
+          "distractorFeedback": {
+            "nervous": "'Nervous' describes inner anxiety, not assured poise ('confident').",
+            "quiet": "'Quiet' means low sound, not respectful manners ('polite').",
+            "common": "'Common' means ordinary, not abundant or natural.",
+            "simple": "'Simple' means uncomplicated, not naturally grown/authentic ('natural').",
+            "notice": "'Notice' observes neutrally without expressing praise ('praise').",
+            "blame": "'Blame' assigns fault like 'criticize' — 'praise' lifts up."
+          }
         }
       ]
     },
@@ -1527,7 +1701,10 @@
             "natural"
           ],
           "hint": "Opposite of 'hesitant' is 'confident'; opposite of 'artificial' is 'natural'.",
-          "explanation": "'Confident' and 'natural' directly contrast unsure and forced delivery."
+          "explanation": "'Confident' and 'natural' directly contrast unsure and forced delivery.",
+          "distractorFeedback": {
+            "calm": "'Calm' describes peacefulness or mood rather than direct noise level ('quiet')."
+          }
         }
       ]
     },
@@ -1596,7 +1773,13 @@
             "s3": "confident"
           },
           "hint": "Reverse criticize → praise, artificial → natural, hesitant → confident.",
-          "explanation": "Mastering Level 1–10 opposites gives you sharp contrast control across life and work."
+          "explanation": "Mastering Level 1–10 opposites gives you sharp contrast control across life and work.",
+          "distractorFeedback": {
+            "ignore": "'Ignore' overlooks something completely instead of praising it.",
+            "doubt": "'Doubt' questions something rather than praising it.",
+            "loud": "'Loud' refers to volume, not respectful service ('polite').",
+            "bright": "'Bright' describes light or color, not concentrated flavor ('strong')."
+          }
         }
       ]
     }

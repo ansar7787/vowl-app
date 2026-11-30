@@ -159,10 +159,13 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.textContaining("Opposite of 'stingy'"), findsOneWidget);
 
-        // Wrong pick shows helpful feedback
+        // Wrong pick shows diagnostic trap explanation
         await tester.tap(find.text('frugal'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('does not reverse'), findsOneWidget);
+        expect(
+          find.textContaining('smart with money (positive)'),
+          findsOneWidget,
+        );
 
         // Correct picks complete Exercise 1 (Story Reverser)
         await tester.tap(find.text('generous'));

@@ -12,6 +12,7 @@ import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_feedback_summary.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_pair_board_grid.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_solved_pairs_strip.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_weak_vault_sheet.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
 import 'package:vowl/features/vocabulary/presentation/layout/vocabulary_base_layout.dart';
@@ -87,6 +88,28 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
     if (isAnsweredNotifier.value) return;
     _controller.lockOnTimeout();
     submitWrongAnswer(quest: quest, userAnswer: 'TIME_UP');
+  }
+
+  Future<void> _openWeakVaultSheet() async {
+    onGamePaused();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      ),
+      builder: (sheetCtx) => ValueListenableBuilder(
+        valueListenable: _controller.weakPairs,
+        builder: (context, entries, _) => MasteryWeakVaultSheet(
+          entries: entries,
+          onSpeakPair: _controller.speak,
+          onDismissPair: (l, r) => _controller.dismissWeakPair(l, r),
+        ),
+      ),
+    );
+    if (mounted) {
+      onGameResumed();
+    }
   }
 
   @override
@@ -241,12 +264,14 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                               ),
                               SizedBox(height: isCompact ? 8.h : 12.h),
 
-                              // ── Streak & Solved Pairs Strip ─────────────
+                              // ── Streak, Audio Toggle & Vault HUD Strip ──
                               ListenableBuilder(
                                 listenable: Listenable.merge([
                                   _controller.comboStreak,
                                   _controller.totalPairsCount,
                                   _controller.solvedPairs,
+                                  _controller.isTileVoiceEnabled,
+                                  _controller.weakPairs,
                                 ]),
                                 builder: (context, _) =>
                                     MasterySolvedPairsStrip(
@@ -257,6 +282,13 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                                       solvedPairs:
                                           _controller.solvedPairs.value,
                                       primaryColor: theme.primaryColor,
+                                      isTileVoiceEnabled:
+                                          _controller.isTileVoiceEnabled.value,
+                                      onToggleVoice:
+                                          _controller.toggleTileVoice,
+                                      weakPairsCount:
+                                          _controller.weakPairs.value.length,
+                                      onOpenVault: _openWeakVaultSheet,
                                     ),
                               ),
                               SizedBox(height: isCompact ? 10.h : 14.h),
@@ -265,6 +297,8 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                               ListenableBuilder(
                                 listenable: Listenable.merge([
                                   _controller.boardWords,
+                                  _controller.boardCues,
+                                  _controller.reviewHighlightWords,
                                   _controller.selectedWord,
                                   _controller.solvedWords,
                                   _controller.hintHighlightedWords,
@@ -274,6 +308,9 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                                 ]),
                                 builder: (context, _) => MasteryPairBoardGrid(
                                   words: _controller.boardWords.value,
+                                  wordCues: _controller.boardCues.value,
+                                  reviewWords:
+                                      _controller.reviewHighlightWords.value,
                                   selectedWord: _controller.selectedWord.value,
                                   solvedWords: _controller.solvedWords.value,
                                   hintWords:

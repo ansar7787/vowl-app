@@ -4,10 +4,13 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
+import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_phase_data_source.dart';
+import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_weak_pair_vault.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
@@ -15,6 +18,8 @@ import 'package:vowl/features/vocabulary/data/models/vocabulary_quest_model.dart
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 class _MockSoundService extends Mock implements SoundService {}
+
+class _MockTtsService extends Mock implements TtsService {}
 
 class _FakeDataSource implements AntonymPhaseDataSource {
   @override
@@ -156,7 +161,9 @@ void main() {
 
       expect(parsed, hasLength(3));
       expect(parsed.first.leftSide.word, equals('Generous'));
+      expect(parsed.first.leftSide.sideEmoji, equals('🎁'));
       expect(parsed.first.rightSide.word, equals('Stingy'));
+      expect(parsed.first.rightSide.sideEmoji, equals('✊'));
       expect(parsed.first.confusableWord, equals('Frugal'));
 
       controller.pairs.value = parsed;
@@ -198,10 +205,14 @@ void main() {
       controller.currentIndex.value = 0;
       controller.activeSlotId.value = 's1';
 
-      // Wrong pick increments shakeCount
+      // Wrong pick increments shakeCount and shows diagnostic trap explanation
       controller.pickStoryReplacement('frugal');
       expect(controller.storyShakeCount.value, equals(1));
       expect(controller.isExerciseComplete.value, isFalse);
+      expect(
+        controller.feedbackMessage.value,
+        contains('smart with money (positive)'),
+      );
 
       // Right picks complete Story Reverser
       controller.pickStoryReplacement('generous');
@@ -418,6 +429,109 @@ void main() {
         verify(() => mockSound.playCorrect(comboStep: 1)).called(1);
 
         practiceController.dispose();
+      },
+    );
+  });
+
+  group('Polysemy Cues, Tap-to-Hear TTS, Localized Notes & Weak Vault', () {
+    test('detects polysemous pair context cues and localized Learn notes', () {
+      const polyQuest = VocabularyQuest(
+        id: 'POLY_1',
+        type: QuestType.vocabulary,
+        subtype: GameSubtype.antonymSearch,
+        instruction: 'Pair opposites',
+        difficulty: 2,
+        word: 'LIGHT',
+        correctAnswer: 'HEAVY',
+        synonyms: ['LIGHT', 'HARD'],
+        antonyms: ['HEAVY', 'SOFT'],
+        options: ['HEAVY', 'DARK'],
+      );
+      final pairs = AntonymMasteryController.extractPairs(polyQuest);
+      expect(pairs[0].leftCue, equals('weight'));
+      expect(pairs[1].leftCue, equals('texture'));
+
+      final localizedPair = AntonymLearnPair.fromJson(const {
+        'id': 'LOC_1',
+        'level': 1,
+        'cefr': 'A2',
+        'leftSide': {'word': 'Fast', 'sideEmoji': '🐆'},
+        'rightSide': {'word': 'Slow', 'sideEmoji': '🐢'},
+        'confusableNote': 'English note',
+        'confusableNotesLocalized': {'es': 'Nota en español'},
+        'nativeTip': 'English tip',
+        'nativeTipsLocalized': {'es': 'Consejo en español'},
+      });
+      expect(localizedPair.localizedConfusableNote('es'), 'Nota en español');
+      expect(localizedPair.localizedNativeTip('es'), 'Consejo en español');
+      expect(localizedPair.localizedNativeTip('fr'), isNull);
+    });
+
+    test(
+      'Weak-Pair Vault persists misses, speaks tiles, and clears matches',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        await di.sl.reset();
+        final mockTts = _MockTtsService();
+        when(() => mockTts.speak(any())).thenAnswer((_) async {});
+        di.sl.registerSingleton<TtsService>(mockTts);
+        addTearDown(() async => di.sl.reset());
+
+        final prefs = await SharedPreferences.getInstance();
+        final vault = AntonymWeakPairVault(prefs: prefs);
+        final mastery = AntonymMasteryController(weakPairVault: vault);
+
+        const quest = VocabularyQuest(
+          id: 'V_Q1',
+          type: QuestType.vocabulary,
+          subtype: GameSubtype.antonymSearch,
+          instruction: 'Pair',
+          difficulty: 1,
+          word: 'GENEROUS',
+          correctAnswer: 'STINGY',
+          synonyms: ['GENEROUS', 'HERE'],
+          antonyms: ['STINGY', 'THERE'],
+          options: ['STINGY', 'KIND'],
+        );
+        mastery.loadQuest(quest);
+
+        // Selecting speaks tile and wrong match records GENEROUS|STINGY into vault
+        mastery.onTileTapped(
+          'GENEROUS',
+          onBoardCleared: () {},
+          onMismatch: (_, _) {},
+        );
+        verify(() => mockTts.speak('GENEROUS')).called(1);
+        mastery.onTileTapped(
+          'HERE',
+          onBoardCleared: () {},
+          onMismatch: (_, _) {},
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(mastery.weakPairs.value, hasLength(1));
+
+        // Muting voice disables tap TTS, and matching the missed pair removes it
+        mastery.toggleTileVoice();
+        expect(mastery.isTileVoiceEnabled.value, isFalse);
+        mastery.loadQuest(quest, forceReset: true);
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(mastery.reviewHighlightWords.value, contains('GENEROUS'));
+
+        mastery.onTileTapped(
+          'GENEROUS',
+          onBoardCleared: () {},
+          onMismatch: (_, _) {},
+        );
+        mastery.onTileTapped(
+          'STINGY',
+          onBoardCleared: () {},
+          onMismatch: (_, _) {},
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        verifyNever(() => mockTts.speak('GENEROUS'));
+        expect(mastery.weakPairs.value, isEmpty);
+
+        mastery.dispose();
       },
     );
   });

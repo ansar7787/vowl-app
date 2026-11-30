@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_confusable_drawer.dart';
@@ -163,10 +164,23 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
                           ValueListenableBuilder<bool>(
                             valueListenable: _controller.showConfusable,
                             builder: (context, expanded, _) {
+                              final langCode =
+                                  di.sl.isRegistered<LocaleService>()
+                                  ? di
+                                        .sl<LocaleService>()
+                                        .currentLocale
+                                        .languageCode
+                                  : 'en';
                               return LearnConfusableDrawer(
                                 confusableWord: pair.confusableWord,
                                 confusableNote: pair.confusableNote,
                                 nativeTip: pair.nativeTip,
+                                cefr: pair.cefr,
+                                localizedConfusableNote: pair
+                                    .localizedConfusableNote(langCode),
+                                localizedNativeTip: pair.localizedNativeTip(
+                                  langCode,
+                                ),
                                 isExpanded: expanded,
                                 onToggle: _controller.toggleConfusable,
                               );

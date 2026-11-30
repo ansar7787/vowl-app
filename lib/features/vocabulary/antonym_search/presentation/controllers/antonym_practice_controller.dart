@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -5,6 +6,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_phase_data_source.dart';
+import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_weak_pair_vault.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_models.dart';
 
 export 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_models.dart';
@@ -12,9 +14,13 @@ export 'package:vowl/features/vocabulary/antonym_search/presentation/controllers
 /// Controller managing guided Practice exercises with localized [ValueNotifier] state.
 class AntonymPracticeController {
   final AntonymPhaseDataSource _dataSource;
+  final AntonymWeakPairVault _weakPairVault;
 
-  AntonymPracticeController({AntonymPhaseDataSource? dataSource})
-    : _dataSource = dataSource ?? const AssetAntonymPhaseDataSource();
+  AntonymPracticeController({
+    AntonymPhaseDataSource? dataSource,
+    AntonymWeakPairVault? weakPairVault,
+  }) : _dataSource = dataSource ?? const AssetAntonymPhaseDataSource(),
+       _weakPairVault = weakPairVault ?? const AntonymWeakPairVault();
 
   final ValueNotifier<bool> isLoading = ValueNotifier<bool>(true);
   final ValueNotifier<List<PracticeExerciseItem>> exercises =
@@ -160,8 +166,17 @@ class AntonymPracticeController {
     } else {
       storyShakeCount.value = storyShakeCount.value + 1;
       feedbackIsSuccess.value = false;
+      final trapReason = ex.diagnosticForOption(option);
       feedbackMessage.value =
+          trapReason ??
           '"$option" does not reverse that word in context. Try another opposite!';
+      final originalWord = ex.segments
+          .where((s) => s.isSlot && s.slotId == slotId)
+          .map((s) => s.text)
+          .firstOrNull;
+      if (originalWord != null && expected != null) {
+        unawaited(_weakPairVault.recordMissedPair(originalWord, expected));
+      }
       _softWrongFeedback();
     }
   }
@@ -264,6 +279,7 @@ class AntonymPracticeController {
     final current = List<String?>.from(placedWords.value);
     final newLocked = Set<int>.from(lockedDialogueIndices.value);
     var hasMismatch = false;
+    String? firstWrongWord;
 
     for (int i = 0; i < ex.correctSequence.length; i++) {
       final expected = ex.correctSequence[i].trim().toLowerCase();
@@ -271,6 +287,7 @@ class AntonymPracticeController {
       if (actual == expected) {
         newLocked.add(i);
       } else {
+        firstWrongWord ??= current[i];
         current[i] = null;
         hasMismatch = true;
       }
@@ -292,9 +309,14 @@ class AntonymPracticeController {
       activeDialogueSlot.value = nextEmpty == -1 ? null : nextEmpty;
       dialogueShakeCount.value = dialogueShakeCount.value + 1;
       feedbackIsSuccess.value = false;
-      feedbackMessage.value = newLocked.isNotEmpty
-          ? 'Correct slots stayed locked! Fix the remaining slot.'
-          : 'Check the highlighted words above and pick their exact opposites.';
+      final trapReason = firstWrongWord != null
+          ? ex.diagnosticForOption(firstWrongWord)
+          : null;
+      feedbackMessage.value =
+          trapReason ??
+          (newLocked.isNotEmpty
+              ? 'Correct slots stayed locked! Fix the remaining slot.'
+              : 'Check the highlighted words above and pick their exact opposites.');
       _softWrongFeedback();
     }
   }

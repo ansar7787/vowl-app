@@ -5,22 +5,64 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_weak_pair_vault.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
-/// Immutable representation of a matched opposite word pair.
+/// Immutable representation of a matched opposite word pair with optional sense cue.
 @immutable
 class OppositePair {
   final String left;
   final String right;
+  final String leftCue;
+  final String rightCue;
 
-  const OppositePair({required this.left, required this.right});
+  const OppositePair({
+    required this.left,
+    required this.right,
+    this.leftCue = '',
+    this.rightCue = '',
+  });
 }
 
-/// Controller driving the Mastery Speed Pair Board with O(1) pair matching.
+/// Provides disambiguation sense tags for polysemous opposite pairs.
+class AntonymContextCueHelper {
+  static const Map<String, (String, String)> _pairCues = {
+    'HEAVY|LIGHT': ('weight', 'weight'),
+    'DARK|LIGHT': ('brightness', 'brightness'),
+    'EASY|HARD': ('task', 'task'),
+    'HARD|SOFT': ('texture', 'texture'),
+    'FAIR|STORMY': ('weather', 'weather'),
+    'FAIR|UNFAIR': ('rules', 'rules'),
+    'DULL|SHARP': ('edge', 'edge'),
+    'CLEAR|CONFUSING': ('meaning', 'meaning'),
+    'COOL|WARM': ('temp', 'temp'),
+    'COLD|HOT': ('temp', 'temp'),
+  };
+
+  /// Returns `(leftCue, rightCue)` when [left] / [right] is polysemous.
+  static (String, String) cuesFor(String left, String right) {
+    final l = left.trim().toUpperCase();
+    final r = right.trim().toUpperCase();
+    final sorted = [l, r]..sort();
+    final key = '${sorted[0]}|${sorted[1]}';
+    final entry = _pairCues[key];
+    if (entry == null) return ('', '');
+    return l == sorted[0] ? entry : (entry.$2, entry.$1);
+  }
+}
+
+/// Controller driving the Mastery Speed Pair Board with O(1) lookup, SFX, TTS & Vault.
 class AntonymMasteryController {
+  final AntonymWeakPairVault _weakPairVault;
+
+  AntonymMasteryController({AntonymWeakPairVault? weakPairVault})
+    : _weakPairVault = weakPairVault ?? const AntonymWeakPairVault();
+
   final ValueNotifier<List<String>> boardWords = ValueNotifier<List<String>>(
     const [],
   );
+  final ValueNotifier<Map<String, String>> boardCues =
+      ValueNotifier<Map<String, String>>(const {});
   final ValueNotifier<List<OppositePair>> solvedPairs =
       ValueNotifier<List<OppositePair>>(const []);
   final ValueNotifier<Set<String>> solvedWords = ValueNotifier<Set<String>>(
@@ -38,6 +80,11 @@ class AntonymMasteryController {
   final ValueNotifier<int> shakeCount = ValueNotifier<int>(0);
   final ValueNotifier<int> totalPairsCount = ValueNotifier<int>(0);
   final ValueNotifier<String?> statusBanner = ValueNotifier<String?>(null);
+  final ValueNotifier<bool> isTileVoiceEnabled = ValueNotifier<bool>(true);
+  final ValueNotifier<List<WeakOppositeEntry>> weakPairs =
+      ValueNotifier<List<WeakOppositeEntry>>(const []);
+  final ValueNotifier<Set<String>> reviewHighlightWords =
+      ValueNotifier<Set<String>>(const {});
 
   final Map<String, String> _oppositeLookup = <String, String>{};
   List<OppositePair> _orderedPairs = const [];
@@ -63,7 +110,10 @@ class AntonymMasteryController {
           l != r &&
           seen.add(l) &&
           seen.add(r)) {
-        pairs.add(OppositePair(left: l, right: r));
+        final cues = AntonymContextCueHelper.cuesFor(l, r);
+        pairs.add(
+          OppositePair(left: l, right: r, leftCue: cues.$1, rightCue: cues.$2),
+        );
       }
     }
 
@@ -71,7 +121,10 @@ class AntonymMasteryController {
       final w = (quest.word ?? '').trim().toUpperCase();
       final a = (quest.correctAnswer ?? '').trim().toUpperCase();
       if (w.isNotEmpty && a.isNotEmpty && w != a) {
-        pairs.add(OppositePair(left: w, right: a));
+        final cues = AntonymContextCueHelper.cuesFor(w, a);
+        pairs.add(
+          OppositePair(left: w, right: a, leftCue: cues.$1, rightCue: cues.$2),
+        );
       }
     }
     return pairs;
@@ -92,21 +145,24 @@ class AntonymMasteryController {
     _oppositeLookup.clear();
 
     final words = <String>[];
+    final cues = <String, String>{};
     for (final p in pairs) {
       _oppositeLookup[p.left] = p.right;
       _oppositeLookup[p.right] = p.left;
       words
         ..add(p.left)
         ..add(p.right);
+      if (p.leftCue.isNotEmpty) cues[p.left] = p.leftCue;
+      if (p.rightCue.isNotEmpty) cues[p.right] = p.rightCue;
     }
 
-    // Shuffle deterministically or randomly while avoiding identical left-right adjacency when possible.
     if (words.length > 2) {
       words.shuffle(_random);
     }
 
     totalPairsCount.value = pairs.length;
     boardWords.value = words;
+    boardCues.value = cues;
     solvedPairs.value = const [];
     solvedWords.value = const {};
     selectedWord.value = null;
@@ -114,6 +170,42 @@ class AntonymMasteryController {
     matchFlashWords.value = const {};
     mismatchFlashWords.value = const {};
     statusBanner.value = null;
+    unawaited(refreshWeakPairs());
+  }
+
+  /// Reloads the Mistake Vault and marks any overlapping board pairs for review.
+  Future<void> refreshWeakPairs() async {
+    final loaded = await _weakPairVault.loadWeakPairs();
+    if (_isDisposed) return;
+    weakPairs.value = loaded;
+    final weakWords = <String>{};
+    final boardSet = boardWords.value.toSet();
+    for (final entry in loaded) {
+      if (boardSet.contains(entry.left) && boardSet.contains(entry.right)) {
+        weakWords
+          ..add(entry.left)
+          ..add(entry.right);
+      }
+    }
+    reviewHighlightWords.value = weakWords;
+  }
+
+  /// Removes a reviewed entry directly from the Mistake Vault.
+  Future<void> dismissWeakPair(String left, String right) async {
+    final updated = await _weakPairVault.removePair(left, right);
+    if (_isDisposed) return;
+    weakPairs.value = updated;
+    await refreshWeakPairs();
+  }
+
+  /// Toggles non-blocking tile pronunciation on tile selection.
+  void toggleTileVoice() {
+    if (_isDisposed) return;
+    isTileVoiceEnabled.value = !isTileVoiceEnabled.value;
+    _selectionHaptic();
+    if (di.sl.isRegistered<SoundService>()) {
+      di.sl<SoundService>().playClick();
+    }
   }
 
   /// Resets session streak and cached quest key (used on Pause -> Restart).
@@ -149,10 +241,12 @@ class AntonymMasteryController {
       if (di.sl.isRegistered<SoundService>()) {
         di.sl<SoundService>().playClick();
       }
+      if (isTileVoiceEnabled.value) {
+        speak(normalized);
+      }
       return;
     }
 
-    // Tapping the same tile again deselects it cleanly.
     if (currentSelected == normalized) {
       selectedWord.value = null;
       _selectionHaptic();
@@ -164,7 +258,6 @@ class AntonymMasteryController {
 
     final expectedOpposite = _oppositeLookup[currentSelected];
     if (expectedOpposite == normalized) {
-      // Exact opposite match
       selectedWord.value = null;
       final canonical = _orderedPairs.firstWhere(
         (p) =>
@@ -184,6 +277,8 @@ class AntonymMasteryController {
       comboStreak.value = comboStreak.value + 1;
       statusBanner.value = null;
 
+      unawaited(_syncClearedPairWithVault(canonical.left, canonical.right));
+
       matchFlashWords.value = {currentSelected, normalized};
       _flashTimer?.cancel();
       _flashTimer = Timer(const Duration(milliseconds: 160), () {
@@ -201,7 +296,6 @@ class AntonymMasteryController {
         di.sl<SoundService>().playCorrect(comboStep: comboStreak.value);
       }
     } else {
-      // Mismatch
       selectedWord.value = null;
       comboStreak.value = 0;
       shakeCount.value = shakeCount.value + 1;
@@ -209,6 +303,10 @@ class AntonymMasteryController {
           '"$currentSelected" and "$normalized" are not opposites.';
       mismatchFlashWords.value = {currentSelected, normalized};
       _boardLocked = true;
+
+      if (expectedOpposite != null) {
+        unawaited(_recordMismatchInVault(currentSelected, expectedOpposite));
+      }
 
       _flashTimer?.cancel();
       _flashTimer = Timer(const Duration(milliseconds: 220), () {
@@ -218,6 +316,20 @@ class AntonymMasteryController {
       });
 
       onMismatch(currentSelected, normalized);
+    }
+  }
+
+  Future<void> _syncClearedPairWithVault(String left, String right) async {
+    final updated = await _weakPairVault.markPairMastered(left, right);
+    if (!_isDisposed) {
+      weakPairs.value = updated;
+    }
+  }
+
+  Future<void> _recordMismatchInVault(String left, String right) async {
+    final updated = await _weakPairVault.recordMissedPair(left, right);
+    if (!_isDisposed) {
+      weakPairs.value = updated;
     }
   }
 
@@ -263,6 +375,7 @@ class AntonymMasteryController {
     _isDisposed = true;
     _flashTimer?.cancel();
     boardWords.dispose();
+    boardCues.dispose();
     solvedPairs.dispose();
     solvedWords.dispose();
     selectedWord.dispose();
@@ -273,5 +386,8 @@ class AntonymMasteryController {
     shakeCount.dispose();
     totalPairsCount.dispose();
     statusBanner.dispose();
+    isTileVoiceEnabled.dispose();
+    weakPairs.dispose();
+    reviewHighlightWords.dispose();
   }
 }

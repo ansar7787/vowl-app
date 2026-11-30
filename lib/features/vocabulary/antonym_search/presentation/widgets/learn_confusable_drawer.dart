@@ -9,6 +9,9 @@ class LearnConfusableDrawer extends StatelessWidget {
   final String confusableWord;
   final String confusableNote;
   final String nativeTip;
+  final String cefr;
+  final String? localizedConfusableNote;
+  final String? localizedNativeTip;
   final bool isExpanded;
   final VoidCallback onToggle;
 
@@ -17,6 +20,9 @@ class LearnConfusableDrawer extends StatelessWidget {
     required this.confusableWord,
     required this.confusableNote,
     required this.nativeTip,
+    this.cefr = 'A2',
+    this.localizedConfusableNote,
+    this.localizedNativeTip,
     required this.isExpanded,
     required this.onToggle,
   });
@@ -24,6 +30,21 @@ class LearnConfusableDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final displayConfusableNote =
+        (localizedConfusableNote != null && localizedConfusableNote!.isNotEmpty)
+        ? localizedConfusableNote!
+        : confusableNote;
+    final displayNativeTip =
+        (localizedNativeTip != null && localizedNativeTip!.isNotEmpty)
+        ? localizedNativeTip!
+        : nativeTip;
+    final a2CoachTip = cefr.toUpperCase() == 'A2'
+        ? context.tr(
+            'antonym_search_ui.learn_a2_coach_tip',
+            fallback:
+                'A2 Tip: Focus on one clear situation for each opposite before testing.',
+          )
+        : '';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -111,7 +132,7 @@ class LearnConfusableDrawer extends StatelessWidget {
                         ? Padding(
                             padding: EdgeInsets.only(top: 10.h),
                             child: Text(
-                              confusableNote,
+                              displayConfusableNote,
                               softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
@@ -131,7 +152,7 @@ class LearnConfusableDrawer extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
         ],
-        if (nativeTip.isNotEmpty)
+        if (displayNativeTip.isNotEmpty)
           Container(
             padding: EdgeInsets.all(14.w),
             decoration: BoxDecoration(
@@ -143,28 +164,48 @@ class LearnConfusableDrawer extends StatelessWidget {
                 color: AppColors.indigo500.withValues(alpha: 0.25),
               ),
             ),
-            child: Row(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.tips_and_updates_rounded,
-                  color: AppColors.indigo500,
-                  size: 18.r,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.tips_and_updates_rounded,
+                      color: AppColors.indigo500,
+                      size: 18.r,
+                    ),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Text(
+                        displayNativeTip,
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          height: 1.4,
+                          fontWeight: FontWeight.w500,
+                          color: isDark
+                              ? AppColors.slate200
+                              : AppColors.slate800,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Text(
-                    nativeTip,
+                if (a2CoachTip.isNotEmpty) ...[
+                  SizedBox(height: 8.h),
+                  Text(
+                    a2CoachTip,
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      height: 1.4,
-                      fontWeight: FontWeight.w500,
-                      color: isDark ? AppColors.slate200 : AppColors.slate800,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? AppColors.indigo400 : AppColors.indigo600,
                     ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

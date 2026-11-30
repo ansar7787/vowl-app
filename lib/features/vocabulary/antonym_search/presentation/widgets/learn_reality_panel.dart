@@ -143,6 +143,24 @@ class LearnRealityPanel extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              if (side.sideEmoji.isNotEmpty) ...[
+                Container(
+                  width: 46.r,
+                  height: 46.r,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: isDark ? 0.2 : 0.12),
+                    borderRadius: BorderRadius.circular(14.r),
+                    border: Border.all(color: accent.withValues(alpha: 0.35)),
+                  ),
+                  child: Center(
+                    child: Text(
+                      side.sideEmoji,
+                      style: TextStyle(fontSize: 22.sp),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 12.w),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

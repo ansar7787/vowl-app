@@ -7,6 +7,8 @@ import 'package:vowl/core/theme/app_colors.dart';
 /// Tactile 2-column Speed Pair Board grid for Antonym Search Mastery.
 class MasteryPairBoardGrid extends StatelessWidget {
   final List<String> words;
+  final Map<String, String> wordCues;
+  final Set<String> reviewWords;
   final String? selectedWord;
   final Set<String> solvedWords;
   final Set<String> hintWords;
@@ -20,6 +22,8 @@ class MasteryPairBoardGrid extends StatelessWidget {
   const MasteryPairBoardGrid({
     super.key,
     required this.words,
+    this.wordCues = const {},
+    this.reviewWords = const {},
     required this.selectedWord,
     required this.solvedWords,
     required this.hintWords,
@@ -48,6 +52,8 @@ class MasteryPairBoardGrid extends StatelessWidget {
               Expanded(
                 child: _BoardWordTile(
                   word: leftWord,
+                  cue: wordCues[leftWord] ?? '',
+                  isReview: reviewWords.contains(leftWord),
                   isDark: isDark,
                   primaryColor: primaryColor,
                   isCompact: isCompact,
@@ -64,6 +70,8 @@ class MasteryPairBoardGrid extends StatelessWidget {
                 child: rightWord != null
                     ? _BoardWordTile(
                         word: rightWord,
+                        cue: wordCues[rightWord] ?? '',
+                        isReview: reviewWords.contains(rightWord),
                         isDark: isDark,
                         primaryColor: primaryColor,
                         isCompact: isCompact,
@@ -96,6 +104,8 @@ class MasteryPairBoardGrid extends StatelessWidget {
 
 class _BoardWordTile extends StatelessWidget {
   final String word;
+  final String cue;
+  final bool isReview;
   final bool isDark;
   final Color primaryColor;
   final bool isCompact;
@@ -108,6 +118,8 @@ class _BoardWordTile extends StatelessWidget {
 
   const _BoardWordTile({
     required this.word,
+    this.cue = '',
+    this.isReview = false,
     required this.isDark,
     required this.primaryColor,
     required this.isCompact,
@@ -216,20 +228,51 @@ class _BoardWordTile extends StatelessWidget {
                   SizedBox(width: 4.w),
                 ],
                 Flexible(
-                  child: Text(
-                    word,
-                    textAlign: TextAlign.center,
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: isCompact ? 14.sp : 15.5.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.5,
-                      decoration: isSolved
-                          ? TextDecoration.lineThrough
-                          : TextDecoration.none,
-                      color: fg,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        word,
+                        textAlign: TextAlign.center,
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: isCompact ? 14.sp : 15.5.sp,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.5,
+                          decoration: isSolved
+                              ? TextDecoration.lineThrough
+                              : TextDecoration.none,
+                          color: fg,
+                        ),
+                      ),
+                      if (cue.isNotEmpty && !isSolved)
+                        Padding(
+                          padding: EdgeInsets.only(top: 2.h),
+                          child: Text(
+                            cue,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w600,
+                              color: isSelected
+                                  ? primaryColor
+                                  : (isDark
+                                        ? AppColors.slate400
+                                        : AppColors.slate500),
+                            ),
+                          ),
+                        )
+                      else if (isReview && !isSolved)
+                        Padding(
+                          padding: EdgeInsets.only(top: 2.h),
+                          child: Icon(
+                            Icons.bookmark_rounded,
+                            size: 11.r,
+                            color: AppColors.amber500,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ],

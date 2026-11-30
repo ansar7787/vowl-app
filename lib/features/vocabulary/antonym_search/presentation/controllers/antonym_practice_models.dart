@@ -31,6 +31,7 @@ class PracticeExerciseItem {
   final List<String> correctSequence;
   final String hint;
   final String explanation;
+  final Map<String, String> distractorFeedback;
 
   const PracticeExerciseItem({
     required this.mechanic,
@@ -45,9 +46,17 @@ class PracticeExerciseItem {
     this.correctSequence = const [],
     this.hint = '',
     this.explanation = '',
+    this.distractorFeedback = const {},
   });
 
   bool get isStoryReverser => mechanic == 'storyReverser';
+
+  /// Looks up a diagnostic explanation for a chosen trap distractor [option].
+  String? diagnosticForOption(String option) {
+    final key = option.trim().toLowerCase();
+    final msg = distractorFeedback[key];
+    return (msg != null && msg.trim().isNotEmpty) ? msg : null;
+  }
 
   factory PracticeExerciseItem.fromJson(Map<String, dynamic> json) {
     final rawSlots = json['slotOptions'] as Map<String, dynamic>? ?? const {};
@@ -61,6 +70,12 @@ class PracticeExerciseItem {
         json['correctAnswers'] as Map<String, dynamic>? ?? const {};
     final parsedCorrect = <String, String>{
       for (final e in rawCorrect.entries) e.key: e.value.toString(),
+    };
+    final rawDistractorFb =
+        json['distractorFeedback'] as Map<String, dynamic>? ?? const {};
+    final parsedDistractorFb = <String, String>{
+      for (final e in rawDistractorFb.entries)
+        e.key.trim().toLowerCase(): e.value.toString().trim(),
     };
 
     return PracticeExerciseItem(
@@ -83,6 +98,7 @@ class PracticeExerciseItem {
           .toList(),
       hint: json['hint'] as String? ?? '',
       explanation: json['explanation'] as String? ?? '',
+      distractorFeedback: parsedDistractorFb,
     );
   }
 }

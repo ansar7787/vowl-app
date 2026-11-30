@@ -362,7 +362,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     });
 
-    testWidgets('wrong pair submits SubmitAnswer(false) and resets streak', (
+    testWidgets('wrong pair submits SubmitAnswer(false) and records Vault', (
       tester,
     ) async {
       await pumpMastery(tester);
@@ -374,6 +374,8 @@ void main() {
 
       verify(() => mockVocabularyBloc.add(const SubmitAnswer(false))).called(1);
       expect(find.textContaining('are not opposites'), findsOneWidget);
+      expect(find.text('VAULT 1'), findsOneWidget);
+      verify(() => mockTtsService.speak('GENEROUS')).called(1);
     });
 
     testWidgets('Level 101 expands board to 8 tiles (4 pairs)', (tester) async {

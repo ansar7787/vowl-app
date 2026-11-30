@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_mastery_controller.dart';
 
-/// Top HUD strip showing combo multiplier, pair progress, and solved pairs.
+/// Top HUD strip showing combo multiplier, pair progress, voice toggle, and Vault.
 class MasterySolvedPairsStrip extends StatelessWidget {
   final int comboStreak;
   final int totalPairs;
   final List<OppositePair> solvedPairs;
   final Color primaryColor;
+  final bool isTileVoiceEnabled;
+  final VoidCallback? onToggleVoice;
+  final int weakPairsCount;
+  final VoidCallback? onOpenVault;
 
   const MasterySolvedPairsStrip({
     super.key,
@@ -18,6 +23,10 @@ class MasterySolvedPairsStrip extends StatelessWidget {
     required this.totalPairs,
     required this.solvedPairs,
     required this.primaryColor,
+    this.isTileVoiceEnabled = true,
+    this.onToggleVoice,
+    this.weakPairsCount = 0,
+    this.onOpenVault,
   });
 
   @override
@@ -57,6 +66,79 @@ class MasterySolvedPairsStrip extends StatelessWidget {
                 ),
               ),
             ),
+            if (weakPairsCount > 0 && onOpenVault != null)
+              ScaleButton(
+                onTap: onOpenVault,
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.amber500.withValues(
+                      alpha: isDark ? 0.2 : 0.12,
+                    ),
+                    borderRadius: BorderRadius.circular(10.r),
+                    border: Border.all(
+                      color: AppColors.amber500.withValues(alpha: 0.45),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.bookmarks_rounded,
+                        size: 13.r,
+                        color: AppColors.amber500,
+                      ),
+                      SizedBox(width: 4.w),
+                      Text(
+                        context.tr(
+                          'antonym_search_ui.mastery_vault_chip',
+                          args: ['$weakPairsCount'],
+                          fallback: 'VAULT $weakPairsCount',
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w800,
+                          color: isDark
+                              ? AppColors.amber200
+                              : AppColors.amber900,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            if (onToggleVoice != null)
+              Semantics(
+                button: true,
+                label: 'Toggle tile pronunciation audio',
+                child: ScaleButton(
+                  onTap: onToggleVoice,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 5.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color:
+                          (isTileVoiceEnabled
+                                  ? AppColors.indigo500
+                                  : AppColors.slate500)
+                              .withValues(alpha: isDark ? 0.2 : 0.1),
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    child: Icon(
+                      isTileVoiceEnabled
+                          ? Icons.volume_up_rounded
+                          : Icons.volume_off_rounded,
+                      size: 15.r,
+                      color: isTileVoiceEnabled
+                          ? AppColors.indigo500
+                          : AppColors.slate400,
+                    ),
+                  ),
+                ),
+              ),
             Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 10.w,

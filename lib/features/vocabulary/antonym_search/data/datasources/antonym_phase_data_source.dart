@@ -110,6 +110,7 @@ class AssetAntonymPhaseDataSource implements AntonymPhaseDataSource {
         word: 'Generous',
         ipa: '/ˈdʒɛnərəs/',
         partOfSpeech: 'adjective',
+        sideEmoji: '🎁',
         headline: 'Gives freely without keeping score',
         sentence: "Maya was generous enough to cover everyone's coffee.",
         outcome: 'Warm, welcoming, happy to share',
@@ -118,6 +119,7 @@ class AssetAntonymPhaseDataSource implements AntonymPhaseDataSource {
         word: 'Stingy',
         ipa: '/ˈstɪndʒi/',
         partOfSpeech: 'adjective',
+        sideEmoji: '✊',
         headline: 'Unwilling to share or spend',
         sentence: 'Her neighbor was too stingy to leave even a small tip.',
         outcome: 'Tight-fisted, refuses to share',
@@ -150,6 +152,16 @@ class AssetAntonymPhaseDataSource implements AntonymPhaseDataSource {
           "Opposite of 'stingy' is 'generous'; opposite of 'there' is 'here'.",
       explanation:
           "'Generous' and 'here' flip the review from cold and distant to warm and close.",
+      distractorFeedback: {
+        'frugal':
+            "'Frugal' means careful with your own budget — only 'generous' means giving freely to others.",
+        'careful':
+            "'Careful' describes caution, not warm generosity toward guests.",
+        'away':
+            "'Away' still puts guests at a distance, matching 'there' instead of reversing it to 'here'.",
+        'outside':
+            "'Outside' changes location instead of bringing guests 'here' beside you.",
+      },
     ),
   ];
 }

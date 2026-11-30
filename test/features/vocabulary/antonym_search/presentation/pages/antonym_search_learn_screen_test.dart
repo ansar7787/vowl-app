@@ -100,6 +100,7 @@ void main() {
         expect(find.text('GENEROUS'), findsOneWidget);
         expect(find.text('STINGY'), findsOneWidget);
         expect(find.text("Don't confuse with: Frugal"), findsOneWidget);
+        expect(find.textContaining('A2 Tip:'), findsOneWidget);
       },
     );
 
