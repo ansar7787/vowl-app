@@ -41,8 +41,7 @@ class LearnConfusableDrawer extends StatelessWidget {
     final a2CoachTip = cefr.toUpperCase() == 'A2'
         ? context.tr(
             'antonym_search_ui.learn_a2_coach_tip',
-            fallback:
-                'A2 Tip: Focus on one clear situation for each opposite before testing.',
+            fallback: 'Tip: Read both examples and listen before practicing.',
           )
         : '';
 
@@ -83,13 +82,13 @@ class LearnConfusableDrawer extends StatelessWidget {
                               context.tr(
                                 'antonym_search_ui.learn_confusable_title',
                                 args: [confusableWord],
-                                fallback: "Don't confuse with: $confusableWord",
+                                fallback: 'Similar word: $confusableWord',
                               ),
                               softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 13.5.sp,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w600,
                                 color: isDark
                                     ? AppColors.amber200
                                     : AppColors.amber900,
@@ -99,11 +98,11 @@ class LearnConfusableDrawer extends StatelessWidget {
                               Text(
                                 context.tr(
                                   'antonym_search_ui.learn_confusable_tap_hint',
-                                  fallback: 'Tap to see the exact difference',
+                                  fallback: 'Tap to see the difference',
                                 ),
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  fontSize: 11.sp,
+                                  fontSize: 12.sp,
                                   fontWeight: FontWeight.w500,
                                   color: isDark
                                       ? AppColors.amber200.withValues(
@@ -136,8 +135,8 @@ class LearnConfusableDrawer extends StatelessWidget {
                               softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 13.sp,
-                                height: 1.4,
+                                fontSize: 14.sp,
+                                height: 1.45,
                                 color: isDark
                                     ? AppColors.slate200
                                     : AppColors.slate800,
@@ -182,9 +181,9 @@ class LearnConfusableDrawer extends StatelessWidget {
                         softWrap: true,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          height: 1.4,
-                          fontWeight: FontWeight.w500,
+                          fontSize: 14.sp,
+                          height: 1.45,
+                          fontWeight: FontWeight.w400,
                           color: isDark
                               ? AppColors.slate200
                               : AppColors.slate800,
@@ -200,8 +199,8 @@ class LearnConfusableDrawer extends StatelessWidget {
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w500,
                       color: isDark ? AppColors.indigo400 : AppColors.indigo600,
                     ),
                   ),

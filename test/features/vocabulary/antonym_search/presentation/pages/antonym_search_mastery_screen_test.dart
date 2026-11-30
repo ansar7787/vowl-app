@@ -318,17 +318,14 @@ void main() {
       await pumpMastery(tester);
 
       expect(find.byType(SpeedChallengeTimer), findsOneWidget);
-      expect(find.text('PAIRS 0/3'), findsOneWidget);
+      expect(find.text('Pairs 0/3'), findsOneWidget);
       expect(find.text('GENEROUS'), findsOneWidget);
       expect(find.text('STINGY'), findsOneWidget);
 
       // Tapping first tile updates live tactical target banner
       await tester.tap(find.text('GENEROUS'));
       await tester.pump(const Duration(milliseconds: 50));
-      expect(
-        find.text('Find the exact opposite of "GENEROUS"'),
-        findsOneWidget,
-      );
+      expect(find.text('Select the opposite of "GENEROUS"'), findsOneWidget);
       await tester.tap(find.text('STINGY'));
       await tester.pump(const Duration(milliseconds: 220));
 
@@ -374,7 +371,7 @@ void main() {
 
       verify(() => mockVocabularyBloc.add(const SubmitAnswer(false))).called(1);
       expect(find.textContaining('are not opposites'), findsOneWidget);
-      expect(find.text('VAULT 1'), findsOneWidget);
+      expect(find.text('Review 1'), findsOneWidget);
       verify(() => mockTtsService.speak('GENEROUS')).called(1);
     });
 
@@ -388,7 +385,7 @@ void main() {
       streamController.add(loaded101);
 
       await pumpMastery(tester, level: 101);
-      expect(find.text('PAIRS 0/4'), findsOneWidget);
+      expect(find.text('Pairs 0/4'), findsOneWidget);
       expect(find.text('SCARCE'), findsOneWidget);
       expect(find.text('ENDURING'), findsOneWidget);
     });

@@ -63,12 +63,12 @@ class PracticeStoryReverserView extends StatelessWidget {
           padding: EdgeInsets.all(16.w),
           decoration: BoxDecoration(
             color: isDark ? AppColors.slate900 : Colors.white,
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
               color: isComplete
                   ? AppColors.emerald500.withValues(alpha: 0.5)
                   : (isDark ? AppColors.slate800 : AppColors.slate200),
-              width: 1.5,
+              width: 1.2,
             ),
           ),
           child: Column(
@@ -144,7 +144,7 @@ class PracticeStoryReverserView extends StatelessWidget {
                               style: TextStyle(
                                 fontFamily: 'Outfit',
                                 fontSize: 15.sp,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                                 decoration: isSolved
                                     ? TextDecoration.none
                                     : TextDecoration.underline,
@@ -185,16 +185,19 @@ class PracticeStoryReverserView extends StatelessWidget {
                           size: 18.r,
                         ),
                         SizedBox(width: 8.w),
-                        Text(
-                          context.tr(
-                            'antonym_search_ui.practice_hear_reversed',
-                            fallback: 'Hear Reversed Story',
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.emerald500,
+                        Flexible(
+                          child: Text(
+                            context.tr(
+                              'antonym_search_ui.practice_hear_reversed',
+                              fallback: 'Listen to full story',
+                            ),
+                            softWrap: true,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 13.5.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.emerald500,
+                            ),
                           ),
                         ),
                       ],
@@ -239,13 +242,12 @@ class PracticeStoryReverserView extends StatelessWidget {
                         Text(
                           context.tr(
                             'antonym_search_ui.practice_flip_label',
-                            fallback: 'FLIP',
+                            fallback: 'Replace',
                           ),
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 10.5.sp,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.8,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
                             color: isDark
                                 ? AppColors.indigo400
                                 : AppColors.indigo600,
@@ -254,25 +256,25 @@ class PracticeStoryReverserView extends StatelessWidget {
                         Container(
                           padding: EdgeInsets.symmetric(
                             horizontal: 8.w,
-                            vertical: 2.h,
+                            vertical: 3.h,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.rose500.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(6.r),
+                            color: AppColors.rose500.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(8.r),
                           ),
                           child: Text(
-                            activeOriginalWord.toUpperCase(),
+                            activeOriginalWord,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.rose500,
                             ),
                           ),
                         ),
                         Icon(
                           Icons.arrow_forward_rounded,
-                          size: 15.r,
+                          size: 16.r,
                           color: isDark
                               ? AppColors.indigo400
                               : AppColors.indigo600,
@@ -280,13 +282,13 @@ class PracticeStoryReverserView extends StatelessWidget {
                         Text(
                           context.tr(
                             'antonym_search_ui.practice_pick_opposite_below',
-                            fallback: 'Pick its opposite below',
+                            fallback: 'Choose its opposite',
                           ),
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 12.5.sp,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w500,
                             color: isDark
                                 ? AppColors.slate200
                                 : AppColors.slate800,
@@ -299,15 +301,13 @@ class PracticeStoryReverserView extends StatelessWidget {
                   Text(
                     context.tr(
                       'antonym_search_ui.practice_pick_opposite_default',
-                      fallback:
-                          'PICK THE EXACT OPPOSITE TO FLIP THE HIGHLIGHTED WORD',
+                      fallback: 'Choose the opposite for the highlighted word',
                     ),
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.9,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
                       color: isDark ? AppColors.slate400 : AppColors.slate600,
                     ),
                   ),
@@ -332,20 +332,11 @@ class PracticeStoryReverserView extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: isDark ? AppColors.slate900 : Colors.white,
-                          borderRadius: BorderRadius.circular(14.r),
+                          borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
-                            color: AppColors.indigo500.withValues(alpha: 0.45),
-                            width: 1.5,
+                            color: AppColors.indigo500.withValues(alpha: 0.4),
+                            width: 1.2,
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.indigo500.withValues(
-                                alpha: 0.08,
-                              ),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
                         ),
                         child: Text(
                           opt,
@@ -353,7 +344,7 @@ class PracticeStoryReverserView extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 15.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: isDark ? Colors.white : AppColors.slate900,
                           ),
                         ),

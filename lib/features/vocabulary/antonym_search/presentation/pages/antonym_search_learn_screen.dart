@@ -96,12 +96,12 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
               title: pairs.isEmpty
                   ? context.tr(
                       'antonym_search_ui.learn_title_empty',
-                      fallback: 'Split Reality',
+                      fallback: 'Opposites',
                     )
                   : context.tr(
                       'antonym_search_ui.learn_title_progress',
                       args: ['${index + 1}', '${pairs.length}'],
-                      fallback: 'Split Reality (${index + 1}/${pairs.length})',
+                      fallback: 'Opposites (${index + 1}/${pairs.length})',
                     ),
               gameType: 'antonymSearch',
               level: widget.level,
@@ -114,7 +114,7 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
                     )
                   : context.tr(
                       'antonym_search_ui.learn_cta_next_pair',
-                      fallback: 'Next Opposite Pair',
+                      fallback: 'Next Pair',
                     ),
               child: pair == null
                   ? Center(
@@ -254,13 +254,12 @@ class _LearnPairHeaderStrip extends StatelessWidget {
               context.tr(
                 'antonym_search_ui.learn_level_cefr',
                 args: [cefr],
-                fallback: 'LEVEL · $cefr',
+                fallback: 'Level $cefr',
               ),
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 10.5.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.8,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
                 color: isDark ? AppColors.indigo400 : AppColors.indigo600,
               ),
             ),

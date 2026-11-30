@@ -101,10 +101,10 @@ void main() {
         await tester.pump(const Duration(milliseconds: 120));
         await tester.pumpAndSettle();
 
-        expect(find.text('Contrast Workshop'), findsOneWidget);
-        expect(find.text('0% FLIPPED'), findsOneWidget);
-        expect(find.text('Flip 2 Highlighted Words Above'), findsOneWidget);
-        expect(find.text('STINGY'), findsOneWidget);
+        expect(find.text('Practice'), findsOneWidget);
+        expect(find.text('0% done'), findsOneWidget);
+        expect(find.text('Replace 2 highlighted words'), findsOneWidget);
+        expect(find.text('stingy'), findsWidgets);
       },
     );
 
@@ -170,37 +170,37 @@ void main() {
         // Correct picks complete Exercise 1 (Story Reverser)
         await tester.tap(find.text('generous'));
         await tester.pumpAndSettle();
-        expect(find.text('50% FLIPPED'), findsOneWidget);
-        expect(find.text('Flip 1 Highlighted Word Above'), findsOneWidget);
+        expect(find.text('50% done'), findsOneWidget);
+        expect(find.text('Replace 1 highlighted word'), findsOneWidget);
 
         await tester.tap(find.text('here'));
         await tester.pumpAndSettle();
-        expect(find.text('100% FLIPPED'), findsOneWidget);
-        expect(find.text('Next Opposite Exercise'), findsOneWidget);
+        expect(find.text('100% done'), findsOneWidget);
+        expect(find.text('Next'), findsOneWidget);
 
         // Exercise 2: Counter-Dialogue
-        await tester.tap(find.text('Next Opposite Exercise'));
+        await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
-        expect(find.text('SPEAKER A'), findsOneWidget);
+        expect(find.text('Message'), findsOneWidget);
 
         await tester.tap(find.text('right'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('here'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Check Opposite Reply'));
+        await tester.tap(find.text('Check Answer'));
         await tester.pumpAndSettle();
-        expect(find.text('Next Opposite Exercise'), findsOneWidget);
+        expect(find.text('Next'), findsOneWidget);
 
         // Exercise 3: Story Reverser -> Mastery route
-        await tester.tap(find.text('Next Opposite Exercise'));
+        await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('generous'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('here'));
         await tester.pumpAndSettle();
-        expect(find.text('Enter Mastery Phase'), findsOneWidget);
+        expect(find.text('Start Challenge'), findsOneWidget);
 
-        await tester.tap(find.text('Enter Mastery Phase'));
+        await tester.tap(find.text('Start Challenge'));
         await tester.pumpAndSettle();
         expect(find.text('MASTERY_DESTINATION'), findsOneWidget);
       },

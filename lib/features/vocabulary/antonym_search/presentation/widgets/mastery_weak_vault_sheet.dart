@@ -52,12 +52,12 @@ class MasteryWeakVaultSheet extends StatelessWidget {
                   child: Text(
                     context.tr(
                       'antonym_search_ui.mastery_vault_title',
-                      fallback: 'Mistake Vault — Review Pairs',
+                      fallback: 'Missed Pairs',
                     ),
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 17.sp,
+                      fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white : AppColors.slate900,
                     ),
                   ),
@@ -69,12 +69,12 @@ class MasteryWeakVaultSheet extends StatelessWidget {
               context.tr(
                 'antonym_search_ui.mastery_vault_subtitle',
                 fallback:
-                    'Tap a pair to hear it aloud. Match cleanly on the board to clear it.',
+                    'Tap to listen. Match these cleanly in the game to clear them.',
               ),
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 12.5.sp,
+                fontSize: 13.5.sp,
                 color: isDark ? AppColors.slate400 : AppColors.slate600,
               ),
             ),
@@ -85,7 +85,7 @@ class MasteryWeakVaultSheet extends StatelessWidget {
                 child: Text(
                   context.tr(
                     'antonym_search_ui.mastery_vault_empty',
-                    fallback: 'All weak pairs cleared!',
+                    fallback: 'No missed pairs left!',
                   ),
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -140,8 +140,8 @@ class MasteryWeakVaultSheet extends StatelessWidget {
                               softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 14.5.sp,
+                                fontWeight: FontWeight.w600,
                                 color: isDark
                                     ? Colors.white
                                     : AppColors.slate900,

@@ -30,14 +30,14 @@ class LearnPoleButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
         decoration: BoxDecoration(
           color: isActive
-              ? activeColor.withValues(alpha: isDark ? 0.22 : 0.14)
+              ? activeColor.withValues(alpha: isDark ? 0.2 : 0.12)
               : (isDark ? AppColors.slate900 : Colors.white),
-          borderRadius: BorderRadius.circular(14.r),
+          borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
             color: isActive
                 ? activeColor
                 : (isDark ? AppColors.slate800 : AppColors.slate200),
-            width: isActive ? 2 : 1.2,
+            width: isActive ? 2.0 : 1.2,
           ),
         ),
         child: Center(
@@ -47,9 +47,9 @@ class LearnPoleButton extends StatelessWidget {
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.6,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.3,
               color: isActive
                   ? activeColor
                   : (isDark ? AppColors.slate300 : AppColors.slate700),
@@ -84,20 +84,20 @@ class LearnRealityPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      constraints: BoxConstraints(minHeight: 244.h),
-      padding: EdgeInsets.all(18.w),
+      constraints: BoxConstraints(minHeight: 216.h),
+      padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            accent.withValues(alpha: isDark ? 0.14 : 0.08),
+            accent.withValues(alpha: isDark ? 0.12 : 0.06),
             isDark ? AppColors.slate900 : Colors.white,
           ],
         ),
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: accent.withValues(alpha: 0.45), width: 1.5),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: accent.withValues(alpha: 0.4), width: 1.2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,7 +111,7 @@ class LearnRealityPanel extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.14),
+                  color: accent.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
@@ -119,10 +119,9 @@ class LearnRealityPanel extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: accent,
-                    letterSpacing: 1.0,
                   ),
                 ),
               ),
@@ -132,7 +131,7 @@ class LearnRealityPanel extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 12.sp,
+                    fontSize: 12.5.sp,
                     fontStyle: FontStyle.italic,
                     color: isDark ? AppColors.slate400 : AppColors.slate500,
                   ),
@@ -145,17 +144,17 @@ class LearnRealityPanel extends StatelessWidget {
             children: [
               if (side.sideEmoji.isNotEmpty) ...[
                 Container(
-                  width: 46.r,
-                  height: 46.r,
+                  width: 40.r,
+                  height: 40.r,
                   decoration: BoxDecoration(
-                    color: accent.withValues(alpha: isDark ? 0.2 : 0.12),
-                    borderRadius: BorderRadius.circular(14.r),
-                    border: Border.all(color: accent.withValues(alpha: 0.35)),
+                    color: accent.withValues(alpha: isDark ? 0.16 : 0.1),
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(color: accent.withValues(alpha: 0.3)),
                   ),
                   child: Center(
                     child: Text(
                       side.sideEmoji,
-                      style: TextStyle(fontSize: 22.sp),
+                      style: TextStyle(fontSize: 20.sp),
                     ),
                   ),
                 ),
@@ -170,8 +169,8 @@ class LearnRealityPanel extends StatelessWidget {
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 26.sp,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 24.sp,
+                        fontWeight: FontWeight.w700,
                         color: isDark ? Colors.white : AppColors.slate900,
                       ),
                     ),
@@ -180,7 +179,7 @@ class LearnRealityPanel extends StatelessWidget {
                         side.ipa,
                         softWrap: true,
                         style: TextStyle(
-                          fontSize: 13.sp,
+                          fontSize: 13.5.sp,
                           color: isDark
                               ? AppColors.slate400
                               : AppColors.slate600,
@@ -195,7 +194,7 @@ class LearnRealityPanel extends StatelessWidget {
                   width: 48.r,
                   height: 48.r,
                   decoration: BoxDecoration(
-                    color: accent.withValues(alpha: 0.14),
+                    color: accent.withValues(alpha: 0.12),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -213,7 +212,7 @@ class LearnRealityPanel extends StatelessWidget {
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 14.sp,
+              fontSize: 14.5.sp,
               fontWeight: FontWeight.w600,
               color: accent,
             ),
@@ -265,8 +264,8 @@ class LearnRealityPanel extends StatelessWidget {
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 12.5.sp,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w500,
                       color: isDark ? AppColors.slate300 : AppColors.slate700,
                     ),
                   ),
@@ -292,8 +291,8 @@ class LearnRealityPanel extends StatelessWidget {
         softWrap: true,
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 14.sp,
-          height: 1.45,
+          fontSize: 15.sp,
+          height: 1.5,
           color: isDark ? AppColors.slate200 : AppColors.slate800,
         ),
       );
@@ -314,7 +313,7 @@ class LearnRealityPanel extends StatelessWidget {
         TextSpan(
           text: match.group(0),
           style: TextStyle(
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             color: accent,
             decoration: TextDecoration.underline,
             decorationColor: accent.withValues(alpha: 0.6),
@@ -333,8 +332,8 @@ class LearnRealityPanel extends StatelessWidget {
       TextSpan(
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 14.sp,
-          height: 1.45,
+          fontSize: 15.sp,
+          height: 1.5,
           color: isDark ? AppColors.slate200 : AppColors.slate800,
         ),
         children: spans,

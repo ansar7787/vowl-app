@@ -45,12 +45,13 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
           decoration: BoxDecoration(
             color: isDark ? AppColors.slate900 : Colors.white,
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
               color: isDark ? AppColors.slate800 : AppColors.slate200,
+              width: 1.2,
             ),
           ),
           child: Row(
@@ -64,50 +65,48 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                     Wrap(
                       alignment: WrapAlignment.spaceBetween,
                       crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 6.w,
+                      spacing: 8.w,
                       runSpacing: 4.h,
                       children: [
                         Text(
                           context.tr(
                             'antonym_search_ui.learn_scene_label',
-                            fallback: 'REAL-LIFE SCENE',
+                            fallback: 'Situation',
                           ),
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.0,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.indigo500,
                           ),
                         ),
                         Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: 7.w,
-                            vertical: 2.h,
+                            horizontal: 8.w,
+                            vertical: 3.h,
                           ),
                           decoration: BoxDecoration(
                             color:
                                 (widget.hasExploredOpposite
                                         ? AppColors.emerald500
                                         : AppColors.amber500)
-                                    .withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(6.r),
+                                    .withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(8.r),
                           ),
                           child: Text(
                             widget.hasExploredOpposite
                                 ? context.tr(
                                     'antonym_search_ui.learn_both_explored',
-                                    fallback: 'BOTH SIDES EXPLORED ✓',
+                                    fallback: 'Both viewed ✓',
                                   )
                                 : context.tr(
                                     'antonym_search_ui.learn_compare_prompt',
-                                    fallback: 'COMPARE OPPOSITE →',
+                                    fallback: 'Check opposite →',
                                   ),
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 9.5.sp,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.5,
+                              fontSize: 11.5.sp,
+                              fontWeight: FontWeight.w600,
                               color: widget.hasExploredOpposite
                                   ? AppColors.emerald500
                                   : (isDark
@@ -118,14 +117,14 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 3.h),
+                    SizedBox(height: 4.h),
                     Text(
                       widget.pair.sceneContext,
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w600,
                         color: isDark ? Colors.white : AppColors.slate900,
                       ),
                     ),
@@ -224,7 +223,7 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                             side: right,
                             badgeText: context.tr(
                               'antonym_search_ui.learn_opposite_badge',
-                              fallback: 'OPPOSITE REALITY',
+                              fallback: 'Opposite',
                             ),
                             accent: AppColors.rose500,
                             isDark: isDark,
@@ -248,7 +247,7 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                                 side: left,
                                 badgeText: context.tr(
                                   'antonym_search_ui.learn_base_badge',
-                                  fallback: 'BASE WORD',
+                                  fallback: 'Word',
                                 ),
                                 accent: AppColors.emerald500,
                                 isDark: isDark,
@@ -315,14 +314,13 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
         Text(
           context.tr(
             'antonym_search_ui.learn_drag_hint',
-            fallback:
-                'Drag the curtain across or tap a word above to reverse the scene',
+            fallback: 'Swipe card or tap a word above to compare',
           ),
           textAlign: TextAlign.center,
           softWrap: true,
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 12.sp,
+            fontSize: 12.5.sp,
             fontWeight: FontWeight.w500,
             color: isDark ? AppColors.slate400 : AppColors.slate600,
           ),

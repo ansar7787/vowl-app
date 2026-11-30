@@ -46,7 +46,7 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
   @override
   String getCompletionTitle(BuildContext context) => context.tr(
     'antonym_search_ui.mastery_completion_title',
-    fallback: 'LEVEL COMPLETE!',
+    fallback: 'Level Complete!',
   );
 
   late final AntonymMasteryController _controller;
@@ -216,17 +216,17 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                                     decoration: BoxDecoration(
                                       color: hasSelected
                                           ? theme.primaryColor.withValues(
-                                              alpha: isDark ? 0.2 : 0.1,
+                                              alpha: isDark ? 0.16 : 0.08,
                                             )
                                           : (isDark
                                                 ? AppColors.slate900
                                                 : Colors.white),
-                                      borderRadius: BorderRadius.circular(14.r),
+                                      borderRadius: BorderRadius.circular(12.r),
                                       border: Border.all(
                                         color: hasSelected
                                             ? theme.primaryColor
                                             : theme.primaryColor.withValues(
-                                                alpha: 0.35,
+                                                alpha: 0.3,
                                               ),
                                         width: hasSelected ? 1.8 : 1.2,
                                       ),
@@ -237,19 +237,19 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                                               'antonym_search_ui.mastery_target_prompt',
                                               args: [selected],
                                               fallback:
-                                                  'Find the exact opposite of "$selected"',
+                                                  'Select the opposite of "$selected"',
                                             )
                                           : context.tr(
                                               'antonym_search_ui.mastery_default_banner',
                                               fallback:
-                                                  'Tap two words on the board that mean the exact opposite',
+                                                  'Match each word with its opposite',
                                             ),
                                       textAlign: TextAlign.center,
                                       softWrap: true,
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: isCompact ? 12.5.sp : 13.5.sp,
-                                        fontWeight: FontWeight.w700,
+                                        fontSize: isCompact ? 13.sp : 14.sp,
+                                        fontWeight: FontWeight.w600,
                                         color: hasSelected
                                             ? (isDark
                                                   ? Colors.white

@@ -171,40 +171,21 @@ class _BoardWordTile extends StatelessWidget {
           opacity: isSolved ? 0.38 : 1.0,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 130),
-            constraints: BoxConstraints(minHeight: isCompact ? 50.h : 60.h),
+            constraints: BoxConstraints(minHeight: isCompact ? 48.h : 56.h),
             padding: EdgeInsets.symmetric(
               horizontal: 10.w,
-              vertical: isCompact ? 10.h : 14.h,
+              vertical: isCompact ? 10.h : 12.h,
             ),
             decoration: BoxDecoration(
               color: bg,
-              borderRadius: BorderRadius.circular(16.r),
+              borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
                 color: border,
                 width:
                     (isSelected || isHinted || isMatchFlash || isMismatchFlash)
-                    ? 2.4
-                    : 1.4,
+                    ? 2.0
+                    : 1.2,
               ),
-              boxShadow: isSelected
-                  ? [
-                      BoxShadow(
-                        color: primaryColor.withValues(alpha: 0.24),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ]
-                  : (!isSolved
-                        ? [
-                            BoxShadow(
-                              color: Colors.black.withValues(
-                                alpha: isDark ? 0.22 : 0.05,
-                              ),
-                              blurRadius: 6,
-                              offset: const Offset(0, 2),
-                            ),
-                          ]
-                        : null),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -237,9 +218,9 @@ class _BoardWordTile extends StatelessWidget {
                         softWrap: true,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: isCompact ? 14.sp : 15.5.sp,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.5,
+                          fontSize: isCompact ? 14.5.sp : 15.5.sp,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.2,
                           decoration: isSolved
                               ? TextDecoration.lineThrough
                               : TextDecoration.none,
@@ -253,8 +234,8 @@ class _BoardWordTile extends StatelessWidget {
                             cue,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 11.5.sp,
+                              fontWeight: FontWeight.w500,
                               color: isSelected
                                   ? primaryColor
                                   : (isDark

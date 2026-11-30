@@ -96,11 +96,11 @@ void main() {
         await tester.pump(const Duration(milliseconds: 120));
         await tester.pumpAndSettle();
 
-        expect(find.text('Split Reality (1/3)'), findsOneWidget);
+        expect(find.text('Opposites (1/3)'), findsOneWidget);
         expect(find.text('GENEROUS'), findsOneWidget);
         expect(find.text('STINGY'), findsOneWidget);
-        expect(find.text("Don't confuse with: Frugal"), findsOneWidget);
-        expect(find.textContaining('A2 Tip:'), findsOneWidget);
+        expect(find.text('Similar word: Frugal'), findsOneWidget);
+        expect(find.textContaining('Tip:'), findsOneWidget);
       },
     );
 
@@ -120,11 +120,11 @@ void main() {
         // Switch to opposite pole via accessible button
         await tester.tap(find.text('STINGY'));
         await tester.pumpAndSettle();
-        expect(find.text('OPPOSITE REALITY'), findsWidgets);
+        expect(find.text('Opposite'), findsWidgets);
 
         // Expand confusable trap drawer
-        await tester.ensureVisible(find.text("Don't confuse with: Frugal"));
-        await tester.tap(find.text("Don't confuse with: Frugal"));
+        await tester.ensureVisible(find.text('Similar word: Frugal'));
+        await tester.tap(find.text('Similar word: Frugal'));
         await tester.pumpAndSettle();
         expect(
           find.textContaining('smart with money (positive)'),
@@ -132,13 +132,13 @@ void main() {
         );
 
         // Advance to pair 2 and step back via onPrevious
-        await tester.tap(find.text('Next Opposite Pair'));
+        await tester.tap(find.text('Next Pair'));
         await tester.pumpAndSettle();
-        expect(find.text('Split Reality (2/3)'), findsOneWidget);
+        expect(find.text('Opposites (2/3)'), findsOneWidget);
 
         await tester.tap(find.byIcon(Icons.arrow_back_rounded));
         await tester.pumpAndSettle();
-        expect(find.text('Split Reality (1/3)'), findsOneWidget);
+        expect(find.text('Opposites (1/3)'), findsOneWidget);
       },
     );
 
@@ -180,9 +180,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Next Opposite Pair'));
+      await tester.tap(find.text('Next Pair'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Next Opposite Pair'));
+      await tester.tap(find.text('Next Pair'));
       await tester.pumpAndSettle();
       expect(find.text('Start Practice'), findsOneWidget);
 

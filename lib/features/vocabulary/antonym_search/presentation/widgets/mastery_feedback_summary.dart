@@ -26,13 +26,12 @@ class MasteryFeedbackSummary extends StatelessWidget {
         Text(
           context.tr(
             'antonym_search_ui.mastery_tap_pair_hear',
-            fallback: 'TAP A PAIR TO HEAR IT ALOUD',
+            fallback: 'Tap a pair to listen',
           ),
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 10.5.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.9,
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w600,
             color: AppColors.emerald500,
           ),
         ),

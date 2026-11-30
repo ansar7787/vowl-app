@@ -47,21 +47,20 @@ class MasterySolvedPairsStrip extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
               decoration: BoxDecoration(
-                color: primaryColor.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(10.r),
+                color: primaryColor.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(8.r),
               ),
               child: Text(
                 context.tr(
                   'antonym_search_ui.mastery_pairs_progress',
                   args: ['${solvedPairs.length}', '$totalPairs'],
-                  fallback: 'PAIRS ${solvedPairs.length}/$totalPairs',
+                  fallback: 'Pairs ${solvedPairs.length}/$totalPairs',
                 ),
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.5.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.8,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
                   color: primaryColor,
                 ),
               ),
@@ -70,14 +69,17 @@ class MasterySolvedPairsStrip extends StatelessWidget {
               ScaleButton(
                 onTap: onOpenVault,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 5.h,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.amber500.withValues(
-                      alpha: isDark ? 0.2 : 0.12,
+                      alpha: isDark ? 0.18 : 0.12,
                     ),
-                    borderRadius: BorderRadius.circular(10.r),
+                    borderRadius: BorderRadius.circular(8.r),
                     border: Border.all(
-                      color: AppColors.amber500.withValues(alpha: 0.45),
+                      color: AppColors.amber500.withValues(alpha: 0.4),
                     ),
                   ),
                   child: Row(
@@ -85,7 +87,7 @@ class MasterySolvedPairsStrip extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.bookmarks_rounded,
-                        size: 13.r,
+                        size: 14.r,
                         color: AppColors.amber500,
                       ),
                       SizedBox(width: 4.w),
@@ -93,12 +95,12 @@ class MasterySolvedPairsStrip extends StatelessWidget {
                         context.tr(
                           'antonym_search_ui.mastery_vault_chip',
                           args: ['$weakPairsCount'],
-                          fallback: 'VAULT $weakPairsCount',
+                          fallback: 'Review $weakPairsCount',
                         ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
                           color: isDark
                               ? AppColors.amber200
                               : AppColors.amber900,
@@ -171,18 +173,18 @@ class MasterySolvedPairsStrip extends StatelessWidget {
                                   'antonym_search_ui.mastery_streak_multiplier',
                                   args: ['$comboStreak', '$multiplier'],
                                   fallback:
-                                      'STREAK $comboStreak (${multiplier}x)',
+                                      'Streak $comboStreak (${multiplier}x)',
                                 )
                               : context.tr(
                                   'antonym_search_ui.mastery_streak',
                                   args: ['$comboStreak'],
-                                  fallback: 'STREAK $comboStreak',
+                                  fallback: 'Streak $comboStreak',
                                 ),
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 11.5.sp,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
                             color: isHot
                                 ? AppColors.amber500
                                 : AppColors.indigo500,
@@ -253,8 +255,8 @@ class MasterySolvedPairsStrip extends StatelessWidget {
                           '${pair.left} ↔ ${pair.right}',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 11.5.sp,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 12.5.sp,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.emerald500,
                           ),
                         ),

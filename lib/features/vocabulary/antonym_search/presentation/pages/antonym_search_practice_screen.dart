@@ -118,18 +118,18 @@ class _AntonymSearchPracticeScreenState
             if (ex == null) {
               actionLabel = context.tr(
                 'antonym_search_ui.practice_cta_enter_mastery',
-                fallback: 'Enter Mastery Phase',
+                fallback: 'Start Challenge',
               );
               actionEnabled = true;
             } else if (isComplete) {
               actionLabel = isLast
                   ? context.tr(
                       'antonym_search_ui.practice_cta_enter_mastery',
-                      fallback: 'Enter Mastery Phase',
+                      fallback: 'Start Challenge',
                     )
                   : context.tr(
                       'antonym_search_ui.practice_cta_next_exercise',
-                      fallback: 'Next Opposite Exercise',
+                      fallback: 'Next',
                     );
               actionEnabled = true;
             } else if (ex.isStoryReverser) {
@@ -139,18 +139,18 @@ class _AntonymSearchPracticeScreenState
               actionLabel = remaining == 1
                   ? context.tr(
                       'antonym_search_ui.practice_cta_flip_remaining_one',
-                      fallback: 'Flip 1 Highlighted Word Above',
+                      fallback: 'Replace 1 highlighted word',
                     )
                   : context.tr(
                       'antonym_search_ui.practice_cta_flip_remaining_many',
                       args: ['$remaining'],
-                      fallback: 'Flip $remaining Highlighted Words Above',
+                      fallback: 'Replace $remaining highlighted words',
                     );
               actionEnabled = false;
             } else {
               actionLabel = context.tr(
                 'antonym_search_ui.practice_cta_check_reply',
-                fallback: 'Check Opposite Reply',
+                fallback: 'Check Answer',
               );
               actionEnabled = _controller.canCheckDialogue;
             }
@@ -158,7 +158,7 @@ class _AntonymSearchPracticeScreenState
             return PracticePhaseScaffold(
               title: context.tr(
                 'antonym_search_ui.practice_title',
-                fallback: 'Contrast Workshop',
+                fallback: 'Practice',
               ),
               gameType: 'antonymSearch',
               level: widget.level,

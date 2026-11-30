@@ -33,7 +33,7 @@ class PracticeStoryMoodMeter extends StatelessWidget {
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: moodColor.withValues(alpha: 0.35),
-          width: 1.5,
+          width: 1.2,
         ),
       ),
       child: Column(
@@ -55,8 +55,8 @@ class PracticeStoryMoodMeter extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 13.5.sp,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 14.5.sp,
+                    fontWeight: FontWeight.w600,
                     color: isDark ? Colors.white : AppColors.slate900,
                   ),
                 ),
@@ -65,19 +65,19 @@ class PracticeStoryMoodMeter extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: moodColor.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(10.r),
+                  color: moodColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
                   context.tr(
                     'antonym_search_ui.practice_percent_flipped',
                     args: ['$percent'],
-                    fallback: '$percent% FLIPPED',
+                    fallback: '$percent% done',
                   ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.5.sp,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: moodColor,
                   ),
                 ),

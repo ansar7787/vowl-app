@@ -47,8 +47,8 @@ class PracticeCounterDialogueView extends StatelessWidget {
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
+              fontSize: 14.5.sp,
+              fontWeight: FontWeight.w500,
               color: isDark ? AppColors.slate300 : AppColors.slate700,
             ),
           ),
@@ -63,7 +63,7 @@ class PracticeCounterDialogueView extends StatelessWidget {
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
               color: AppColors.rose500.withValues(alpha: 0.35),
-              width: 1.4,
+              width: 1.2,
             ),
           ),
           child: Column(
@@ -74,13 +74,12 @@ class PracticeCounterDialogueView extends StatelessWidget {
                   Text(
                     context.tr(
                       'antonym_search_ui.practice_speaker_a',
-                      fallback: 'SPEAKER A',
+                      fallback: 'Message',
                     ),
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.0,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.rose500,
                     ),
                   ),
@@ -122,7 +121,7 @@ class PracticeCounterDialogueView extends StatelessWidget {
                 color: isComplete
                     ? AppColors.emerald500
                     : AppColors.indigo500.withValues(alpha: 0.4),
-                width: 1.5,
+                width: 1.2,
               ),
             ),
             child: Column(
@@ -133,13 +132,12 @@ class PracticeCounterDialogueView extends StatelessWidget {
                     Text(
                       context.tr(
                         'antonym_search_ui.practice_your_reply',
-                        fallback: 'YOUR OPPOSITE REPLY',
+                        fallback: 'Your reply',
                       ),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.0,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
                         color: isComplete
                             ? AppColors.emerald500
                             : AppColors.indigo500,
@@ -177,15 +175,13 @@ class PracticeCounterDialogueView extends StatelessWidget {
           Text(
             context.tr(
               'antonym_search_ui.practice_tap_word_fill',
-              fallback:
-                  'TAP A WORD TO FILL THE HIGHLIGHTED BLANK (TAP ANY SLOT TO SWITCH)',
+              fallback: 'Tap words below to fill the blanks',
             ),
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.8,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
               color: isDark ? AppColors.slate400 : AppColors.slate600,
             ),
           ),
@@ -212,12 +208,12 @@ class PracticeCounterDialogueView extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: isDark ? AppColors.slate900 : Colors.white,
-                      borderRadius: BorderRadius.circular(14.r),
+                      borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
                         color: isUsed
                             ? (isDark ? AppColors.slate800 : AppColors.slate200)
-                            : AppColors.indigo500.withValues(alpha: 0.45),
-                        width: 1.5,
+                            : AppColors.indigo500.withValues(alpha: 0.4),
+                        width: 1.2,
                       ),
                     ),
                     child: Text(
@@ -226,7 +222,7 @@ class PracticeCounterDialogueView extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: isDark ? Colors.white : AppColors.slate900,
                       ),
                     ),
@@ -264,8 +260,8 @@ class PracticeCounterDialogueView extends StatelessWidget {
               match.group(1)!,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 14.5.sp,
-                fontWeight: FontWeight.w800,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w600,
                 color: AppColors.rose500,
               ),
             ),
@@ -347,8 +343,8 @@ class PracticeCounterDialogueView extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 14.5.sp,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w600,
                     color: isLocked || isComplete
                         ? AppColors.emerald500
                         : (word != null || isFocused
