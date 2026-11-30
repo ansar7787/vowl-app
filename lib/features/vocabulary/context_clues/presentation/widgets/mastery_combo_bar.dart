@@ -67,7 +67,7 @@ class MasteryComboBar extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: hasFire
                     ? (isDark ? AppColors.amber200 : AppColors.amber900)
                     : (isDark ? AppColors.slate200 : AppColors.slate800),
@@ -103,12 +103,12 @@ class MasteryComboBar extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      'Trial ${questIndex + 1} of $totalQuests',
+                      'Question ${questIndex + 1} of $totalQuests',
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 12.5.sp,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
                         color: isDark ? AppColors.slate300 : AppColors.slate600,
                       ),
                     ),
@@ -118,7 +118,7 @@ class MasteryComboBar extends StatelessWidget {
                         onTap: onOpenVault,
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
+                            horizontal: 10.w,
                             vertical: 4.h,
                           ),
                           decoration: BoxDecoration(
@@ -142,11 +142,11 @@ class MasteryComboBar extends StatelessWidget {
                               ),
                               SizedBox(width: 4.w),
                               Text(
-                                'Vault ($weakWordsCount)',
+                                'Review ($weakWordsCount)',
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  fontSize: 11.5.sp,
-                                  fontWeight: FontWeight.w800,
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w600,
                                   color: isDark
                                       ? AppColors.indigo400
                                       : AppColors.indigo600,

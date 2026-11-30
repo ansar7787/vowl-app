@@ -116,7 +116,7 @@ class _ContextCluesPracticeScreenState
         final isLast = _controller.isLastExercise;
 
         return PracticePhaseScaffold(
-          title: 'Context Clues Lab',
+          title: 'Context Clues Practice',
           gameType: 'contextClues',
           level: widget.level,
           currentExerciseIndex: index,
@@ -132,7 +132,7 @@ class _ContextCluesPracticeScreenState
             _controller.toggleHint();
           },
           isActionEnabled: !loading && errorMsg == null && solved,
-          actionLabel: isLast ? 'Enter Mastery' : 'Next Exercise',
+          actionLabel: isLast ? 'Start Quiz' : 'Next Exercise',
           onComplete: _onPrimaryAction,
           child: loading
               ? const GameShimmerLoading(primaryColor: Colors.amber)

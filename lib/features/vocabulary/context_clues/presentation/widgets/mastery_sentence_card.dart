@@ -48,7 +48,7 @@ class MasterySentenceCard extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(18.r),
         border: Border.all(
           color: primaryColor.withValues(alpha: isDark ? 0.35 : 0.22),
           width: 1.5,
@@ -62,7 +62,7 @@ class MasterySentenceCard extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(18.5.r),
+        borderRadius: BorderRadius.circular(16.5.r),
         child: Stack(
           children: [
             Positioned(
@@ -100,12 +100,12 @@ class MasterySentenceCard extends StatelessWidget {
                               SizedBox(width: 6.w),
                               Flexible(
                                 child: Text(
-                                  quest.meaningBreakdown ?? 'Context Trial',
+                                  quest.meaningBreakdown ?? 'Context clue',
                                   softWrap: true,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 12.sp,
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w600,
                                     color: primaryColor,
                                   ),
                                 ),
@@ -135,13 +135,13 @@ class MasterySentenceCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             quest.clueType != null && quest.clueType!.isNotEmpty
-                                ? 'Clue illuminated • ${ContextCluesWeakVault.formatClueType(quest.clueType!)} Clue'
-                                : 'Clue illuminated',
+                                ? 'Hint: ${ContextCluesWeakVault.formatClueType(quest.clueType!)} clue highlighted below'
+                                : 'Hint: Check the highlighted words below',
                             softWrap: true,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 11.5.sp,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
                               color: isDark
                                   ? AppColors.amber400
                                   : AppColors.amber600,
@@ -203,9 +203,9 @@ class MasterySentenceCard extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 16.sp,
-                            height: 1.4,
+                            height: 1.5,
                             fontWeight: isTarget || isClue
-                                ? FontWeight.w800
+                                ? FontWeight.w700
                                 : FontWeight.w500,
                             color: isTarget
                                 ? primaryColor
@@ -232,18 +232,18 @@ class MasterySentenceCard extends StatelessWidget {
                             answerLength ??
                             (rawClean.length > 8 ? 8 : rawClean.length);
                         final promptText = len > 0
-                            ? 'Decode the $len-letter synonym for "${quest.word}" from the clues:'
-                            : 'Spell the plain-English meaning of "${quest.word}":';
+                            ? 'Find the $len-letter synonym for "${quest.word}":'
+                            : 'Spell the meaning of "${quest.word}":';
                         return Text(
                           promptText,
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w600,
                             color: isDark
-                                ? AppColors.slate300
-                                : AppColors.slate600,
+                                ? AppColors.slate200
+                                : AppColors.slate700,
                           ),
                         );
                       },

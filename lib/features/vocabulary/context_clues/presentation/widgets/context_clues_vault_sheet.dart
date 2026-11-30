@@ -53,12 +53,12 @@ class ContextCluesVaultSheet extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Clue Review Vault',
+                      'Words to Review',
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 18.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: isDark ? Colors.white : AppColors.slate900,
                       ),
                     ),
@@ -71,7 +71,7 @@ class ContextCluesVaultSheet extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.rose500,
                         ),
                       ),
@@ -81,13 +81,12 @@ class ContextCluesVaultSheet extends StatelessWidget {
               if (clueStats.isNotEmpty) ...[
                 SizedBox(height: 8.h),
                 Text(
-                  'CLUE STRATEGY ACCURACY',
+                  'Your clue strengths',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.9,
-                    color: isDark ? AppColors.slate400 : AppColors.slate600,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? AppColors.slate300 : AppColors.slate600,
                   ),
                 ),
                 SizedBox(height: 8.h),
@@ -114,7 +113,7 @@ class ContextCluesVaultSheet extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: isDark ? Colors.white : tone,
                         ),
                       ),
@@ -124,13 +123,12 @@ class ContextCluesVaultSheet extends StatelessWidget {
               ],
               SizedBox(height: 14.h),
               Text(
-                'WORDS TO RE-CHECK',
+                'Missed words',
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.9,
-                  color: isDark ? AppColors.slate400 : AppColors.slate600,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? AppColors.slate300 : AppColors.slate600,
                 ),
               ),
               SizedBox(height: 8.h),
@@ -138,11 +136,11 @@ class ContextCluesVaultSheet extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
                   child: Text(
-                    'No missed words right now—keep decoding from context!',
+                    'No missed words yet. Missed words will show up here for review.',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 13.5.sp,
-                      color: isDark ? AppColors.slate400 : AppColors.slate600,
+                      fontSize: 14.sp,
+                      color: isDark ? AppColors.slate300 : AppColors.slate600,
                     ),
                   ),
                 )
@@ -170,7 +168,7 @@ class ContextCluesVaultSheet extends StatelessWidget {
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 14.sp,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   color: isDark
                                       ? Colors.white
                                       : AppColors.slate900,
@@ -183,8 +181,8 @@ class ContextCluesVaultSheet extends StatelessWidget {
                                   softWrap: true,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 12.5.sp,
-                                    fontWeight: FontWeight.w600,
+                                    fontSize: 13.sp,
+                                    fontWeight: FontWeight.w500,
                                     color: isDark
                                         ? AppColors.slate300
                                         : AppColors.slate700,

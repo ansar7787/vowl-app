@@ -50,19 +50,18 @@ class LearnMarginNoteCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 13.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
                 ),
               ),
               Text(
-                '${ContextCluesWeakVault.formatClueType(item.clueType).toUpperCase()} CLUE',
+                '${ContextCluesWeakVault.formatClueType(item.clueType)} clue',
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.7,
-                  color: AppColors.emerald500,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? AppColors.emerald400 : AppColors.emerald600,
                 ),
               ),
             ],
@@ -73,10 +72,10 @@ class LearnMarginNoteCard extends StatelessWidget {
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 13.5.sp,
+              fontSize: 14.sp,
               fontWeight: FontWeight.w500,
               color: isDark ? AppColors.slate200 : AppColors.slate800,
-              height: 1.4,
+              height: 1.45,
             ),
           ),
           if (item.collocations.isNotEmpty) ...[
@@ -126,7 +125,7 @@ class LearnMarginNoteCard extends StatelessWidget {
                                   softWrap: true,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 12.5.sp,
+                                    fontSize: 13.sp,
                                     fontWeight: FontWeight.w600,
                                     color: isDark
                                         ? AppColors.slate200

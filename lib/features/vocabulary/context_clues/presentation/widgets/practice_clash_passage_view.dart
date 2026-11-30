@@ -93,8 +93,8 @@ class PracticeClashPassageView extends StatelessWidget {
                 word,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 15.5.sp,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w700,
                   color: color,
                   decoration: isSolved
                       ? TextDecoration.none
@@ -131,7 +131,7 @@ class PracticeClashPassageView extends StatelessWidget {
                     seg.text,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 15.5.sp,
+                      fontSize: 16.sp,
                       fontWeight: clueSpotted
                           ? FontWeight.w700
                           : FontWeight.w500,
@@ -158,7 +158,7 @@ class PracticeClashPassageView extends StatelessWidget {
                     w,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 15.5.sp,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
                       color: isDark ? AppColors.slate200 : AppColors.slate800,
                     ),

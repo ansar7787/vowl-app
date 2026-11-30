@@ -47,12 +47,11 @@ class MasteryFeedbackPanel extends StatelessWidget {
         children: [
           if (nuance != null && nuance.isNotEmpty) ...[
             Text(
-              'NUANCE & REAL USAGE',
+              'How to use it',
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 10.5.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.9,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
                 color: accentColor,
               ),
             ),
@@ -62,10 +61,10 @@ class MasteryFeedbackPanel extends StatelessWidget {
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 13.sp,
+                fontSize: 14.sp,
                 fontWeight: FontWeight.w500,
                 color: isDark ? AppColors.slate200 : AppColors.slate800,
-                height: 1.35,
+                height: 1.4,
               ),
             ),
           ],
@@ -118,8 +117,8 @@ class MasteryFeedbackPanel extends StatelessWidget {
         label,
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 11.5.sp,
-          fontWeight: FontWeight.w700,
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w600,
           color: isDark ? Colors.white : color,
         ),
       ),

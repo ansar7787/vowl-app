@@ -134,7 +134,7 @@ class MasteryLetterRack extends StatelessWidget {
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 18.sp,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: letter.isNotEmpty
                                   ? textColor
                                   : primaryColor.withValues(alpha: 0.65),
@@ -209,7 +209,7 @@ class MasteryLetterRack extends StatelessWidget {
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 18.sp,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: isDark ? Colors.white : AppColors.slate900,
                             ),
                           ),
@@ -294,11 +294,11 @@ class MasteryLetterRack extends StatelessWidget {
                             : null,
                       ),
                       child: Text(
-                        'Lock Meaning',
+                        'Check Answer',
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 15.5.sp,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 15.sp,
+                          fontWeight: FontWeight.w700,
                           color: (!isAnswered && isComplete)
                               ? Colors.white
                               : (isDark

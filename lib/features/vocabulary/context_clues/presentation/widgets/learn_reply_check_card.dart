@@ -29,10 +29,10 @@ class LearnReplyCheckCard extends StatelessWidget {
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(18.r),
         border: Border.all(
           color: isDark ? AppColors.slate800 : AppColors.slate200,
-          width: 1.5,
+          width: 1.4,
         ),
       ),
       child: Column(
@@ -44,12 +44,11 @@ class LearnReplyCheckCard extends StatelessWidget {
               SizedBox(width: 8.w),
               Expanded(
                 child: Text(
-                  'REAL-LIFE CHECK',
+                  'Quick reply check',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.0,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.indigo500,
                   ),
                 ),
@@ -63,9 +62,9 @@ class LearnReplyCheckCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 15.sp,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: isDark ? Colors.white : AppColors.slate900,
-              height: 1.4,
+              height: 1.45,
             ),
           ),
           SizedBox(height: 12.h),
@@ -147,12 +146,12 @@ class LearnReplyCheckCard extends StatelessWidget {
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 12.5.sp,
+                            fontSize: 13.sp,
                             fontWeight: FontWeight.w600,
                             color: option.isNatural
                                 ? AppColors.emerald500
                                 : AppColors.rose500,
-                            height: 1.3,
+                            height: 1.35,
                           ),
                         ),
                       ],

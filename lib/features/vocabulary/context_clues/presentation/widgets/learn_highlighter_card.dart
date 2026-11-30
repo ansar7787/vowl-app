@@ -77,7 +77,7 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
           color: surface,
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(18.r),
           border: Border.all(
             color: widget.isClueUnlocked
                 ? AppColors.emerald500.withValues(alpha: 0.45)
@@ -107,10 +107,10 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.5.sp,
+                  fontSize: 13.sp,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.amber500,
-                  height: 1.35,
+                  color: isDark ? AppColors.amber400 : AppColors.amber600,
+                  height: 1.4,
                 ),
               ),
             ],
@@ -147,8 +147,8 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
                           'Show Clue',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.indigo500,
                           ),
                         ),
@@ -248,21 +248,21 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
         Expanded(
           child: Text(
             widget.isClueUnlocked
-                ? 'Clue highlighted! Read the margin note below.'
-                : 'Tap or swipe across the clue words that explain "${widget.item.word}".',
+                ? 'Nice! Here is what it means:'
+                : 'Tap or swipe the clues around "${widget.item.word}".',
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 13.5.sp,
+              fontSize: 14.sp,
               fontWeight: FontWeight.w600,
-              color: isDark ? AppColors.slate300 : AppColors.slate700,
-              height: 1.35,
+              color: isDark ? AppColors.slate200 : AppColors.slate700,
+              height: 1.4,
             ),
           ),
         ),
         SizedBox(width: 8.w),
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
           decoration: BoxDecoration(
             color: badgeColor.withValues(alpha: isDark ? 0.2 : 0.12),
             borderRadius: BorderRadius.circular(8.r),
@@ -274,8 +274,8 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
                 : '$paintedClues/$requiredClues clues',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 11.5.sp,
-              fontWeight: FontWeight.w700,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
               color: isDark
                   ? (widget.isClueUnlocked
                         ? AppColors.emerald400

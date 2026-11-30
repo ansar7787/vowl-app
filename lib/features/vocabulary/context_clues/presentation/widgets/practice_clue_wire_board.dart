@@ -175,16 +175,15 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard>
             Expanded(
               child: Text(
                 widget.isSolved
-                    ? 'ALL CLUE WIRES CONNECTED!'
+                    ? 'All matched!'
                     : (widget.activeLeftPin == null
-                          ? 'STEP 1: TAP A WORD ON THE LEFT'
-                          : 'STEP 2: TAP ITS MATCHING MEANING ON THE RIGHT'),
+                          ? 'Tap a word on the left first'
+                          : 'Now tap its meaning on the right'),
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.9,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
                   color: widget.isSolved
                       ? AppColors.emerald500
                       : (isDark
@@ -195,11 +194,11 @@ class _PracticeClueWireBoardState extends State<PracticeClueWireBoard>
             ),
             SizedBox(width: 8.w),
             Text(
-              '${widget.connectedWires.length}/${widget.item.pairs.length}',
+              '${widget.connectedWires.length} of ${widget.item.pairs.length}',
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 11.5.sp,
-                fontWeight: FontWeight.w800,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
                 color: isDark ? AppColors.slate300 : AppColors.slate600,
               ),
             ),

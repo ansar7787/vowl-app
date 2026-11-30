@@ -76,11 +76,11 @@ class PracticeClashFixerCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Text(
-                        'FIX THE CLASH',
+                        'Fix the sentence',
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.rose500,
                         ),
                       ),
@@ -101,16 +101,17 @@ class PracticeClashFixerCard extends StatelessWidget {
                 SizedBox(height: 10.h),
                 Text(
                   !clueSpotted
-                      ? 'Step 1: Tap the clue phrase that clashes with "${item.wrongWord}".'
+                      ? '1. Tap the words that show "${item.wrongWord}" does not fit.'
                       : (isSolved
-                            ? 'Repaired! Notice how the sentence makes complete sense now.'
-                            : 'Step 2: Swap "${item.wrongWord}" with the word that fits.'),
+                            ? 'Fixed! Now the sentence makes complete sense.'
+                            : '2. Choose a better word to replace "${item.wrongWord}".'),
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 13.5.sp,
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
-                    color: isDark ? AppColors.slate300 : AppColors.slate700,
+                    color: isDark ? AppColors.slate200 : AppColors.slate700,
+                    height: 1.4,
                   ),
                 ),
                 SizedBox(height: 12.h),
@@ -133,11 +134,11 @@ class PracticeClashFixerCard extends StatelessWidget {
                     children: [
                       if (!clueSpotted) ...[
                         Text(
-                          'Tap words in the sentence below',
+                          'Tap a phrase in the sentence below',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
                             color: isDark
                                 ? AppColors.amber400
                                 : AppColors.amber600,
@@ -168,12 +169,11 @@ class PracticeClashFixerCard extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'PICK THE WORD THAT FITS',
+                  'Choose the word that fits',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.0,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
                     color: isDark
                         ? Colors.amber.shade300
                         : Colors.amber.shade800,
@@ -246,7 +246,7 @@ class PracticeClashFixerCard extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: textColor,
                       ),
                     ),

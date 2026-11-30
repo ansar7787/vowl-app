@@ -333,8 +333,8 @@ void main() {
           await tester.pump(const Duration(milliseconds: 150));
         }
 
-        await tester.ensureVisible(find.text('Lock Meaning'));
-        await tester.tap(find.text('Lock Meaning'));
+        await tester.ensureVisible(find.text('Check Answer'));
+        await tester.tap(find.text('Check Answer'));
         await tester.pump();
 
         verify(
@@ -374,8 +374,8 @@ void main() {
           await tester.pump(const Duration(milliseconds: 150));
         }
 
-        await tester.ensureVisible(find.text('Lock Meaning'));
-        await tester.tap(find.text('Lock Meaning'));
+        await tester.ensureVisible(find.text('Check Answer'));
+        await tester.tap(find.text('Check Answer'));
         await tester.pump();
 
         verify(
@@ -460,8 +460,8 @@ void main() {
           await tester.pump(const Duration(milliseconds: 150));
         }
 
-        await tester.ensureVisible(find.text('Lock Meaning'));
-        await tester.tap(find.text('Lock Meaning'));
+        await tester.ensureVisible(find.text('Check Answer'));
+        await tester.tap(find.text('Check Answer'));
         await tester.pump();
 
         // Simulate restart / next load so the board is active and scrolled to top
@@ -476,13 +476,13 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(seconds: 1));
 
-        expect(find.text('Vault (1)'), findsOneWidget);
-        await tester.ensureVisible(find.text('Vault (1)'));
-        await tester.tap(find.text('Vault (1)'));
+        expect(find.text('Review (1)'), findsOneWidget);
+        await tester.ensureVisible(find.text('Review (1)'));
+        await tester.tap(find.text('Review (1)'));
         await tester.pumpAndSettle();
 
         expect(find.byType(ContextCluesVaultSheet), findsOneWidget);
-        expect(find.text('Clue Review Vault'), findsOneWidget);
+        expect(find.text('Words to Review'), findsOneWidget);
       },
     );
   });

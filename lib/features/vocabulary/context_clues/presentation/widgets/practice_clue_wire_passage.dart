@@ -48,12 +48,12 @@ class ClueWirePassageCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
-                    'CLUE WIRE',
+                    'Match meanings',
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w700,
                       color: isDark
                           ? Colors.amber.shade300
                           : Colors.amber.shade800,
@@ -82,9 +82,9 @@ class ClueWirePassageCard extends StatelessWidget {
                   text: '$token ',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 15.5.sp,
+                    fontSize: 16.sp,
                     height: 1.5,
-                    fontWeight: isTarget ? FontWeight.w800 : FontWeight.w500,
+                    fontWeight: isTarget ? FontWeight.w700 : FontWeight.w500,
                     color: isTarget
                         ? (isDark ? AppColors.indigo400 : AppColors.indigo600)
                         : (isDark ? AppColors.slate200 : AppColors.slate800),
