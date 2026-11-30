@@ -278,11 +278,15 @@ class AntonymPracticeController {
 
     final current = List<String?>.from(placedWords.value);
     final newLocked = Set<int>.from(lockedDialogueIndices.value);
+    final anchors = RegExp(
+      r'\[([^\]]+)\]',
+    ).allMatches(ex.speakerALine).map((m) => m.group(1) ?? '').toList();
     var hasMismatch = false;
     String? firstWrongWord;
 
     for (int i = 0; i < ex.correctSequence.length; i++) {
-      final expected = ex.correctSequence[i].trim().toLowerCase();
+      final expectedRaw = ex.correctSequence[i].trim();
+      final expected = expectedRaw.toLowerCase();
       final actual = (current[i] ?? '').trim().toLowerCase();
       if (actual == expected) {
         newLocked.add(i);
@@ -290,6 +294,9 @@ class AntonymPracticeController {
         firstWrongWord ??= current[i];
         current[i] = null;
         hasMismatch = true;
+        if (i < anchors.length && anchors[i].trim().isNotEmpty) {
+          unawaited(_weakPairVault.recordMissedPair(anchors[i], expectedRaw));
+        }
       }
     }
 

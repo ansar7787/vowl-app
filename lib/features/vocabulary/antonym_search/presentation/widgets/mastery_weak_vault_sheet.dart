@@ -62,6 +62,15 @@ class MasteryWeakVaultSheet extends StatelessWidget {
                     ),
                   ),
                 ),
+                IconButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: Icon(
+                    Icons.close_rounded,
+                    size: 20.r,
+                    color: isDark ? AppColors.slate400 : AppColors.slate600,
+                  ),
+                  tooltip: 'Close',
+                ),
               ],
             ),
             SizedBox(height: 6.h),
@@ -152,7 +161,9 @@ class MasteryWeakVaultSheet extends StatelessWidget {
                           TextButton(
                             onPressed: () {
                               onDismissPair(item.left, item.right);
-                              Navigator.of(context).pop();
+                              if (entries.length <= 1) {
+                                Navigator.of(context).pop();
+                              }
                             },
                             child: Text(
                               context.tr(

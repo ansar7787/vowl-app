@@ -531,6 +531,27 @@ void main() {
         verifyNever(() => mockTts.speak('GENEROUS'));
         expect(mastery.weakPairs.value, isEmpty);
 
+        // Counter-Dialogue mismatch also feeds into Weak-Pair Vault
+        final pracRaw = File(
+          'assets/curriculum/vocabulary/antonymSearch_practice_1_10.json',
+        ).readAsStringSync();
+        final pracItems = AssetAntonymPhaseDataSource.parsePracticeBatch(
+          pracRaw,
+          1,
+        );
+        final practice = AntonymPracticeController(weakPairVault: vault);
+        practice.exercises.value = pracItems;
+        practice.currentIndex.value = 1;
+        practice.placedWords.value = ['right', 'nearby'];
+        practice.checkDialogueAnswer();
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final recorded = await vault.loadWeakPairs();
+        expect(
+          recorded.any((e) => e.left == 'HERE' || e.right == 'HERE'),
+          isTrue,
+        );
+
+        practice.dispose();
         mastery.dispose();
       },
     );
