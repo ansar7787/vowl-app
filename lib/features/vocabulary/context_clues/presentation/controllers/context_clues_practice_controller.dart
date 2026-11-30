@@ -125,7 +125,7 @@ class ContextCluesPracticeController {
         feedbackMessage.value = item.explanation;
       } else {
         feedbackMessage.value =
-            'Nice! "${item.pairs[leftIdx].clueSpan}" proves "${item.pairs[leftIdx].word}". Connect the second word!';
+            'Nice! "${item.pairs[leftIdx].clueSpan}" explains "${item.pairs[leftIdx].word}". Now match the next word.';
       }
     } else {
       activeLeftPin.value = null;
@@ -139,7 +139,7 @@ class ContextCluesPracticeController {
         ),
       );
       feedbackMessage.value =
-          'Not "$pickedMeaning" — look closely at "${item.pairs[leftIdx].clueSpan}".';
+          'Not "$pickedMeaning" — check "${item.pairs[leftIdx].clueSpan}".';
     }
   }
 
@@ -148,15 +148,17 @@ class ContextCluesPracticeController {
   void spotClashingClue() {
     if (isExerciseSolved.value || clashClueSpotted.value) return;
     clashClueSpotted.value = true;
-    feedbackMessage.value =
-        'Clue spotted! Now pick the word that actually fits this situation.';
+    feedbackMessage.value = 'Good catch! Now choose the word that fits.';
   }
 
   void tapNonCluePassageWord() {
-    if (isExerciseSolved.value || clashClueSpotted.value) return;
+    final item = currentItem;
+    if (item == null || isExerciseSolved.value || clashClueSpotted.value) {
+      return;
+    }
     shakeTick.value++;
     feedbackMessage.value =
-        'Look for the clue that clashes with the bold word.';
+        'Look for the words that show "${item.wrongWord}" does not fit.';
   }
 
   void selectRepairWord(String word) {

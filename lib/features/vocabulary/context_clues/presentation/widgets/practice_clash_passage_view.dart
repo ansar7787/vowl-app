@@ -28,15 +28,16 @@ class PracticeClashPassageView extends StatelessWidget {
   Widget build(BuildContext context) {
     final clueLower = item.clashingClue.toLowerCase();
     final wrongLower = item.wrongWord.toLowerCase();
+    final wrongPattern = wrongLower.isNotEmpty
+        ? RegExp('\\b${RegExp.escape(wrongLower)}\\b', caseSensitive: false)
+        : null;
     final spans = <_PassageSegment>[];
     String remaining = item.passage;
 
     while (remaining.isNotEmpty) {
       final remLower = remaining.toLowerCase();
       final clueIdx = clueLower.isNotEmpty ? remLower.indexOf(clueLower) : -1;
-      final wrongIdx = wrongLower.isNotEmpty
-          ? remLower.indexOf(wrongLower)
-          : -1;
+      final wrongIdx = wrongPattern?.firstMatch(remaining)?.start ?? -1;
 
       int nextIdx = -1;
       String matchKind = '';
