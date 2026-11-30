@@ -1,28 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:vowl/core/domain/entities/game_quest.dart';
-import 'package:vowl/features/vocabulary/collocations/presentation/pages/collocations_screen.dart';
+// Explicit naming for Learn -> Practice -> Mastery architecture.
+// 1. collocations_learn_screen.dart    (Learn Phase)
+// 2. collocations_practice_screen.dart (Practice Phase)
+// 3. collocations_mastery_screen.dart  (Mastery Phase)
 
-/// Mastery Phase Screen for Collocations.
-///
-/// Executes the comprehensive natural pairing evaluation.
-/// Stage 1 tests pairing option bubbles into the collocation anchor.
-/// Stage 2 presents the optional Bonus XP Arena (+50 XP bonus, 0 hearts deducted for banking).
-class CollocationsMasteryScreen extends StatelessWidget {
-  final int level;
-  final GameSubtype gameType;
+import 'collocations_screen.dart';
 
-  const CollocationsMasteryScreen({
-    super.key,
-    required this.level,
-    this.gameType = GameSubtype.collocations,
-  });
+export 'collocations_screen.dart';
 
-  @override
-  Widget build(BuildContext context) {
-    return CollocationsScreen(
-      level: level,
-      gameType: gameType,
-      isBonusStage: true,
-    );
-  }
-}
+/// Explicit type alias for the Mastery phase of Collocations.
+typedef CollocationsMasteryScreen = CollocationsScreen;

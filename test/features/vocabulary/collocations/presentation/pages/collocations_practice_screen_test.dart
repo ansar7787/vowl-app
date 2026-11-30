@@ -1,115 +1,157 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/utils/haptic_service.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/sound_service.dart';
-import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/pages/collocations_practice_screen.dart';
-
-class MockHapticService extends Mock implements HapticService {}
-
-class MockSoundService extends Mock implements SoundService {}
-
-class MockTtsService extends Mock implements TtsService {}
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_message_polish_card.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late MockHapticService mockHapticService;
-  late MockSoundService mockSoundService;
-  late MockTtsService mockTtsService;
-
-  setUp(() async {
-    mockHapticService = MockHapticService();
-    mockSoundService = MockSoundService();
-    mockTtsService = MockTtsService();
-
-    when(() => mockHapticService.selection()).thenAnswer((_) async {});
-    when(() => mockHapticService.success()).thenAnswer((_) async {});
-    when(() => mockHapticService.error()).thenAnswer((_) async {});
-
-    when(() => mockSoundService.playCorrect()).thenAnswer((_) async {});
-    when(() => mockSoundService.playWrong()).thenAnswer((_) async {});
-
-    when(() => mockTtsService.stop()).thenAnswer((_) async {});
-    when(
-      () => mockTtsService.speak(
-        any(),
-        rate: any(named: 'rate'),
-        locale: any(named: 'locale'),
-      ),
-    ).thenAnswer((_) async {});
-
-    await di.sl.reset();
-    di.sl.registerSingleton<HapticService>(mockHapticService);
-    di.sl.registerSingleton<SoundService>(mockSoundService);
-    di.sl.registerSingleton<TtsService>(mockTtsService);
-  });
-
-  Widget buildTestableWidget(Widget child) {
-    return ScreenUtilInit(
-      designSize: const Size(390, 844),
-      builder: (context, _) => MaterialApp(
-        home: MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
-          child: child,
+  const items = [
+    CollocationPracticeItem(
+      id: 'P1_Q1',
+      level: 1,
+      cefr: 'A2',
+      topicEmoji: '💬',
+      senderRole: 'Coworker',
+      fullPolishedMessage:
+          'Sorry I missed it! I made a mistake and hit heavy traffic.',
+      hint: 'Use MAKE for mistakes and HEAVY for traffic.',
+      repairs: [
+        CollocationRepairTarget(
+          flawedPhrase: 'did a mistake',
+          prefixText: 'Sorry I missed it! I ',
+          suffixText: ' and hit ',
+          polishedPhrase: 'made a mistake',
+          correctAnchor: 'made',
+          anchorChoices: ['made', 'did', 'had'],
+          trapFeedback: {'did': "'Did a mistake' is unnatural—say MADE."},
+          ruleTip: 'Always MAKE a mistake.',
         ),
+        CollocationRepairTarget(
+          flawedPhrase: 'big traffic',
+          prefixText: '',
+          suffixText: '.',
+          polishedPhrase: 'heavy traffic',
+          correctAnchor: 'heavy',
+          anchorChoices: ['heavy', 'big', 'strong'],
+          trapFeedback: {'big': 'Use HEAVY for dense traffic.'},
+          ruleTip: 'Dense congestion takes HEAVY.',
+        ),
+      ],
+      textToSpeak: 'Sorry I missed it! I made a mistake and hit heavy traffic.',
+    ),
+  ];
+
+  Future<void> pumpPractice(WidgetTester tester, Widget child) async {
+    tester.view.physicalSize = const Size(780, 1688);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(390, 844),
+        minTextAdapt: true,
+        builder: (_, _) => MaterialApp(theme: AppTheme.lightTheme, home: child),
       ),
     );
   }
 
-  group('CollocationsPracticeScreen', () {
-    testWidgets(
-        'renders Drill 1 lexical partnership, Drill 2 sentence completion, and advances',
-        (tester) async {
-      tester.view.physicalSize = const Size(390, 844) * 2.0;
-      tester.view.devicePixelRatio = 2.0;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
-
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const CollocationsPracticeScreen(level: 1),
+  testWidgets(
+    'shows GameShimmerLoading while loading (never CircularProgressIndicator)',
+    (tester) async {
+      await pumpPractice(
+        tester,
+        CollocationsPracticeScreen(
+          level: 1,
+          loader: (_) async {
+            await Future<void>.delayed(const Duration(milliseconds: 50));
+            return items;
+          },
         ),
       );
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(GameShimmerLoading), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      await tester.pumpAndSettle();
+    },
+  );
 
-      expect(find.byType(CollocationsPracticeScreen), findsOneWidget);
-      expect(find.text('DRILL 1: LEXICAL PARTNERSHIP'), findsOneWidget);
+  testWidgets('shows GameErrorView on failure and recovers on retry', (
+    tester,
+  ) async {
+    var shouldFail = true;
+    await pumpPractice(
+      tester,
+      CollocationsPracticeScreen(
+        level: 1,
+        loader: (_) async {
+          if (shouldFail) throw Exception('failed');
+          return items;
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(GameErrorView), findsOneWidget);
 
-      // Tap LAUNDRY
-      final laundryChip = find.text('LAUNDRY');
-      expect(laundryChip, findsWidgets);
-      await tester.ensureVisible(laundryChip.first);
-      await tester.tap(laundryChip.first, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      // Drill 2 should appear
-      expect(find.text('DRILL 2: CONTEXT SENTENCE COMPLETION'), findsOneWidget);
-      final checkButton = find.text('Check');
-      expect(checkButton, findsOneWidget);
-
-      // Enter the target word in Drill 2
-      final textField = find.byType(TextField);
-      expect(textField, findsOneWidget);
-      await tester.enterText(textField, 'LAUNDRY');
-      await tester.tap(checkButton, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      // Advance to next drill
-      final nextButton = find.textContaining('Next Drill');
-      expect(nextButton, findsOneWidget);
-      await tester.ensureVisible(nextButton);
-      await tester.tap(nextButton, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-    });
+    shouldFail = false;
+    await tester.tap(find.text('TRY AGAIN'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CollocationMessagePolishCard), findsOneWidget);
   });
+
+  testWidgets(
+    'shows inline hint, trap coaching, repairs both spots, and completes',
+    (tester) async {
+      var completed = false;
+      await pumpPractice(
+        tester,
+        CollocationsPracticeScreen(
+          level: 1,
+          loader: (_) async => items,
+          onPhaseComplete: () => completed = true,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Tap AppBar lightbulb for inline hint (no SnackBar)
+      await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Use MAKE for mistakes and HEAVY for traffic.'),
+        findsOneWidget,
+      );
+      expect(find.byType(SnackBar), findsNothing);
+
+      // Wrong choice triggers trap coaching
+      await tester.tap(find.text('did'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text("'Did a mistake' is unnatural—say MADE."),
+        findsOneWidget,
+      );
+
+      // Fix Spot 1
+      await tester.tap(find.text('made'));
+      await tester.pumpAndSettle();
+      expect(find.text('1/2 Fixed'), findsOneWidget);
+
+      // Fix Spot 2
+      await tester.tap(find.text('heavy'));
+      await tester.pumpAndSettle();
+      expect(find.text('Polished ✓'), findsOneWidget);
+
+      // Finish Practice
+      await tester.tap(find.text('Enter Mastery Rush'));
+      await tester.pumpAndSettle();
+      expect(completed, isTrue);
+    },
+  );
 }

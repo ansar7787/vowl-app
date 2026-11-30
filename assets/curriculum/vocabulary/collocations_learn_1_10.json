@@ -1,725 +1,1418 @@
 {
-    "levels": "1-10",
-    "quests": [
+  "gameType": "collocations",
+  "phase": "learn",
+  "cefr": "A2",
+  "levels": "1-10",
+  "quests": [
+    {
+      "id": "VOC_COLLOCATIONS_L1_LEARN_Q1",
+      "level": 1,
+      "cefr": "A2",
+      "topicEmoji": "🚗",
+      "sceneLabel": "Morning Commute",
+      "anchor": "HEAVY",
+      "partner": "TRAFFIC",
+      "pair": "heavy traffic",
+      "sentenceWithSlot": "We got stuck in ___ traffic on the bridge.",
+      "naturalnessTests": [
         {
-            "id": "VOC_COLLOCATIONS_L1_LEARN_Q1",
-            "level": 1,
-            "word": "DO",
-            "correctAnswer": "LAUNDRY",
-            "collocationPair": "DO LAUNDRY",
-            "options": [
-                "BICYCLE",
-                "WEATHER",
-                "LAUNDRY",
-                "GUITAR"
-            ],
-            "conceptTitle": "Collocation Mastery: DO LAUNDRY",
-            "definition": "We say DO THE LAUNDRY, not 'make the laundry.' DO is the verb for everyday chores and tasks — do the laundry, do the shopping, do the cleaning — while MAKE is for creating something, like a meal or a plan.",
-            "wrongCollocations": [
-                "make the LAUNDRY",
-                "have the LAUNDRY"
-            ],
-            "contextSentence": "The washing machine broke last week, so I still need to do the ___ by hand.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "THE PILE OF DIRTY CLOTHES YOU WASH, DRY, AND FOLD",
-            "explanation": "We say DO THE LAUNDRY, not 'make the laundry.' DO is the verb for everyday chores and tasks — do the laundry, do the shopping, do the cleaning — while MAKE is for creating something, like a meal or a plan.",
-            "difficulty": 1
+          "word": "BIG",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "'Big traffic' is word-for-word translation. Native speakers measure traffic density with weight, not size."
         },
         {
-            "id": "VOC_COLLOCATIONS_L1_LEARN_Q2",
-            "level": 1,
-            "word": "MAKE",
-            "correctAnswer": "BED",
-            "collocationPair": "MAKE BED",
-            "options": [
-                "WINDOW",
-                "MIRROR",
-                "BED",
-                "CARPET"
-            ],
-            "conceptTitle": "Collocation Mastery: MAKE BED",
-            "definition": "MAKE YOUR BED is the standard phrase for tidying it after you sleep. MAKE combines with things you form or arrange, while chores like sweeping or vacuuming usually take DO.",
-            "wrongCollocations": [
-                "do your BED",
-                "take your BED"
-            ],
-            "contextSentence": "Before you leave for school, please make your ___.",
-            "instruction": "Choose the word that forms a natural pair.",
-            "hint": "STRAIGHTENING YOUR SHEETS AND PILLOW SO THE ROOM LOOKS TIDY",
-            "explanation": "MAKE YOUR BED is the standard phrase for tidying it after you sleep. MAKE combines with things you form or arrange, while chores like sweeping or vacuuming usually take DO.",
-            "difficulty": 1
+          "word": "STRONG",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "Wind can be strong, but slow car congestion is always HEAVY."
         },
         {
-            "id": "VOC_COLLOCATIONS_L1_LEARN_Q3",
-            "level": 1,
-            "word": "TAKE OUT",
-            "correctAnswer": "TRASH",
-            "collocationPair": "TAKE OUT TRASH",
-            "options": [
-                "MAIL",
-                "GARDEN",
-                "CAT",
-                "TRASH"
-            ],
-            "conceptTitle": "Collocation Mastery: TAKE OUT TRASH",
-            "definition": "TAKE OUT THE TRASH means to carry the household waste outside, usually to a bin. In British English, people more often say 'put out the rubbish,' but TAKE OUT THE TRASH is standard in American English.",
-            "wrongCollocations": [
-                "make the TRASH",
-                "give the TRASH"
-            ],
-            "contextSentence": "Could you take out the ___ before the truck comes on Monday morning?",
-            "instruction": "Select the word that fits this everyday task.",
-            "hint": "MOVING THE BAGS OF HOUSEHOLD WASTE OUTSIDE FOR COLLECTION",
-            "explanation": "TAKE OUT THE TRASH means to carry the household waste outside, usually to a bin. In British English, people more often say 'put out the rubbish,' but TAKE OUT THE TRASH is standard in American English.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L2_LEARN_Q1",
-            "level": 2,
-            "word": "MAKE",
-            "correctAnswer": "SANDWICH",
-            "collocationPair": "MAKE SANDWICH",
-            "options": [
-                "TICKET",
-                "MIRROR",
-                "SANDWICH",
-                "BLANKET"
-            ],
-            "conceptTitle": "Collocation Mastery: MAKE SANDWICH",
-            "definition": "MAKE A SANDWICH is the natural phrase for preparing this simple food. MAKE is used broadly for preparing food from ingredients — make a sandwich, make a salad, make soup.",
-            "wrongCollocations": [
-                "do a SANDWICH",
-                "have a SANDWICH prepared"
-            ],
-            "contextSentence": "There was no time to cook, so she decided to make a quick ___ for lunch.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "TWO SLICES OF BREAD WITH SOMETHING TASTY IN BETWEEN",
-            "explanation": "MAKE A SANDWICH is the natural phrase for preparing this simple food. MAKE is used broadly for preparing food from ingredients — make a sandwich, make a salad, make soup.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L2_LEARN_Q2",
-            "level": 2,
-            "word": "BOIL",
-            "correctAnswer": "EGG",
-            "collocationPair": "BOIL EGG",
-            "options": [
-                "EGG",
-                "BREAD",
-                "SALAD",
-                "SANDWICH"
-            ],
-            "conceptTitle": "Collocation Mastery: BOIL EGG",
-            "definition": "BOIL AN EGG means to cook it in hot water. BOIL is the verb we use for cooking something by putting it directly in water that is bubbling, such as boil pasta or boil vegetables.",
-            "wrongCollocations": [
-                "cook an EGG in the oven",
-                "fry a BOILED EGG"
-            ],
-            "contextSentence": "For breakfast, my dad always likes to boil an ___ and eat it with toast.",
-            "instruction": "Choose the word that matches this cooking method.",
-            "hint": "COOKING SOMETHING IN BUBBLING WATER UNTIL THE SHELL AND INSIDE ARE FIRM",
-            "explanation": "BOIL AN EGG means to cook it in hot water. BOIL is the verb we use for cooking something by putting it directly in water that is bubbling, such as boil pasta or boil vegetables.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L2_LEARN_Q3",
-            "level": 2,
-            "word": "SET",
-            "correctAnswer": "TABLE",
-            "collocationPair": "SET TABLE",
-            "options": [
-                "OVEN",
-                "MENU",
-                "TABLE",
-                "NAPKIN"
-            ],
-            "conceptTitle": "Collocation Mastery: SET TABLE",
-            "definition": "SET THE TABLE means to arrange the plates and cutlery for a meal. SET is also used for other arrangements, like set a goal or set an alarm, where you put something in place ahead of time.",
-            "wrongCollocations": [
-                "make the TABLE",
-                "do the TABLE"
-            ],
-            "contextSentence": "As soon as the guests arrived, the children rushed to set the ___ for dinner.",
-            "instruction": "Pick the word that completes this mealtime routine.",
-            "hint": "ARRANGING PLATES, GLASSES, AND CUTLERY BEFORE A MEAL BEGINS",
-            "explanation": "SET THE TABLE means to arrange the plates and cutlery for a meal. SET is also used for other arrangements, like set a goal or set an alarm, where you put something in place ahead of time.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L3_LEARN_Q1",
-            "level": 3,
-            "word": "DO",
-            "correctAnswer": "HOMEWORK",
-            "collocationPair": "DO HOMEWORK",
-            "options": [
-                "PIANO",
-                "UMBRELLA",
-                "HOMEWORK",
-                "GARDEN"
-            ],
-            "conceptTitle": "Collocation Mastery: DO HOMEWORK",
-            "definition": "DO HOMEWORK is the fixed expression for completing schoolwork outside class. DO pairs with tasks and duties, while a finished written piece, like an essay, is something you WRITE.",
-            "wrongCollocations": [
-                "make HOMEWORK",
-                "have HOMEWORK finished"
-            ],
-            "contextSentence": "My son usually does his ___ right after dinner, before he watches any television.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "SCHOOLWORK YOU COMPLETE AT HOME, USUALLY ASSIGNED BY A TEACHER",
-            "explanation": "DO HOMEWORK is the fixed expression for completing schoolwork outside class. DO pairs with tasks and duties, while a finished written piece, like an essay, is something you WRITE.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L3_LEARN_Q2",
-            "level": 3,
-            "word": "RAISE",
-            "correctAnswer": "HAND",
-            "collocationPair": "RAISE HAND",
-            "options": [
-                "VOICE",
-                "HAND",
-                "CHAIR",
-                "BOOK"
-            ],
-            "conceptTitle": "Collocation Mastery: RAISE HAND",
-            "definition": "RAISE YOUR HAND is the classroom expression for signaling you want to answer or ask something. RAISE can also combine with your voice or a concern, but never with a whole arm gesture like waving.",
-            "wrongCollocations": [
-                "lift your HAND politely",
-                "put your HAND"
-            ],
-            "contextSentence": "If you know the answer, raise your ___ instead of shouting it out.",
-            "instruction": "Choose the word that fits this classroom action.",
-            "hint": "LIFTING PART OF YOUR BODY IN CLASS TO SHOW YOU WANT TO SPEAK",
-            "explanation": "RAISE YOUR HAND is the classroom expression for signaling you want to answer or ask something. RAISE can also combine with your voice or a concern, but never with a whole arm gesture like waving.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L3_LEARN_Q3",
-            "level": 3,
-            "word": "HAND IN",
-            "correctAnswer": "ASSIGNMENT",
-            "collocationPair": "HAND IN ASSIGNMENT",
-            "options": [
-                "UMBRELLA",
-                "ASSIGNMENT",
-                "TICKET",
-                "BICYCLE"
-            ],
-            "conceptTitle": "Collocation Mastery: HAND IN ASSIGNMENT",
-            "definition": "HAND IN AN ASSIGNMENT means to submit your completed work. HAND IN is commonly used for schoolwork and forms, while HAND OUT means the opposite — giving copies to a group of people.",
-            "wrongCollocations": [
-                "make in an ASSIGNMENT",
-                "give in an ASSIGNMENT"
-            ],
-            "contextSentence": "Students must hand in their ___ by Friday afternoon, or points will be deducted.",
-            "instruction": "Select the word that completes this school routine.",
-            "hint": "GIVING YOUR COMPLETED WORK TO THE TEACHER BY A CERTAIN DATE",
-            "explanation": "HAND IN AN ASSIGNMENT means to submit your completed work. HAND IN is commonly used for schoolwork and forms, while HAND OUT means the opposite — giving copies to a group of people.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L4_LEARN_Q1",
-            "level": 4,
-            "word": "CATCH",
-            "correctAnswer": "TRAIN",
-            "collocationPair": "CATCH TRAIN",
-            "options": [
-                "TRAIN",
-                "DINNER",
-                "UMBRELLA",
-                "GUITAR"
-            ],
-            "conceptTitle": "Collocation Mastery: CATCH TRAIN",
-            "definition": "CATCH THE TRAIN means to arrive in time to board it. CATCH works for scheduled transport you might otherwise miss — catch a train, catch a flight, catch a bus.",
-            "wrongCollocations": [
-                "take the TRAIN on time",
-                "get the TRAIN quickly"
-            ],
-            "contextSentence": "If we leave now, we should still catch the seven o'clock ___ to the city.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "BOARDING PUBLIC TRANSPORT ON TIME, BEFORE IT LEAVES WITHOUT YOU",
-            "explanation": "CATCH THE TRAIN means to arrive in time to board it. CATCH works for scheduled transport you might otherwise miss — catch a train, catch a flight, catch a bus.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L4_LEARN_Q2",
-            "level": 4,
-            "word": "MISS",
-            "correctAnswer": "FLIGHT",
-            "collocationPair": "MISS FLIGHT",
-            "options": [
-                "MEAL",
-                "PASSPORT",
-                "FLIGHT",
-                "HOTEL"
-            ],
-            "conceptTitle": "Collocation Mastery: MISS FLIGHT",
-            "definition": "MISS THE FLIGHT means you arrive after it has already departed. MISS is the opposite of CATCH in this sense — you can miss a flight, a bus, or an important meeting.",
-            "wrongCollocations": [
-                "lose the FLIGHT",
-                "fail the FLIGHT"
-            ],
-            "contextSentence": "Because of the traffic jam, they nearly missed their ___ to Rome.",
-            "instruction": "Choose the word that completes this travel mishap.",
-            "hint": "WHAT HAPPENS WHEN YOU ARRIVE AT THE AIRPORT TOO LATE",
-            "explanation": "MISS THE FLIGHT means you arrive after it has already departed. MISS is the opposite of CATCH in this sense — you can miss a flight, a bus, or an important meeting.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L4_LEARN_Q3",
-            "level": 4,
-            "word": "GET ON",
-            "correctAnswer": "BUS",
-            "collocationPair": "GET ON BUS",
-            "options": [
-                "BUS",
-                "CAR",
-                "TAXI",
-                "BICYCLE"
-            ],
-            "conceptTitle": "Collocation Mastery: GET ON BUS",
-            "definition": "GET ON THE BUS is correct for vehicles you stand and walk into, like buses, trains, or planes. Smaller vehicles you sit down directly into, like a car or taxi, instead use GET IN.",
-            "wrongCollocations": [
-                "get in the BUS",
-                "climb the BUS"
-            ],
-            "contextSentence": "The doors were closing, so she had to run to get on the ___ in time.",
-            "instruction": "Pick the word that fits this kind of vehicle.",
-            "hint": "STEPPING UP AND INSIDE A LARGE VEHICLE YOU SHARE WITH OTHER PASSENGERS",
-            "explanation": "GET ON THE BUS is correct for vehicles you stand and walk into, like buses, trains, or planes. Smaller vehicles you sit down directly into, like a car or taxi, instead use GET IN.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L5_LEARN_Q1",
-            "level": 5,
-            "word": "TAKE",
-            "correctAnswer": "SHOWER",
-            "collocationPair": "TAKE SHOWER",
-            "options": [
-                "PUZZLE",
-                "SHOWER",
-                "LETTER",
-                "PIANO"
-            ],
-            "conceptTitle": "Collocation Mastery: TAKE SHOWER",
-            "definition": "TAKE A SHOWER is the standard phrase in English. TAKE combines with many daily routines that don't involve creating anything, such as take a nap or take a break.",
-            "wrongCollocations": [
-                "make a SHOWER",
-                "do a SHOWER"
-            ],
-            "contextSentence": "After the gym, he always likes to take a quick ___ before heading home.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "STANDING UNDER RUNNING WATER TO WASH YOUR WHOLE BODY",
-            "explanation": "TAKE A SHOWER is the standard phrase in English. TAKE combines with many daily routines that don't involve creating anything, such as take a nap or take a break.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L5_LEARN_Q2",
-            "level": 5,
-            "word": "GET",
-            "correctAnswer": "DRESSED",
-            "collocationPair": "GET DRESSED",
-            "options": [
-                "COOKED",
-                "DRESSED",
-                "PAINTED",
-                "WASHED"
-            ],
-            "conceptTitle": "Collocation Mastery: GET DRESSED",
-            "definition": "GET DRESSED means to put on your clothes. GET combines naturally with adjectives describing a change of state — get dressed, get ready, get tired — rather than MAKE or DO.",
-            "wrongCollocations": [
-                "make DRESSED",
-                "do DRESSED"
-            ],
-            "contextSentence": "We're leaving in ten minutes, so please get ___ as quickly as you can.",
-            "instruction": "Choose the word that completes this morning routine.",
-            "hint": "PUTTING ON YOUR CLOTHES SO YOU'RE READY TO LEAVE THE HOUSE",
-            "explanation": "GET DRESSED means to put on your clothes. GET combines naturally with adjectives describing a change of state — get dressed, get ready, get tired — rather than MAKE or DO.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L5_LEARN_Q3",
-            "level": 5,
-            "word": "BRUSH",
-            "correctAnswer": "HAIR",
-            "collocationPair": "BRUSH HAIR",
-            "options": [
-                "FLOOR",
-                "HAIR",
-                "WINDOW",
-                "CARPET"
-            ],
-            "conceptTitle": "Collocation Mastery: BRUSH HAIR",
-            "definition": "BRUSH YOUR HAIR is the natural collocation for this grooming habit. BRUSH also pairs with teeth, but the tool and motion for hair is usually described the same way.",
-            "wrongCollocations": [
-                "comb your HAIR forcefully with a brush of paint",
-                "wash your HAIR with a brush"
-            ],
-            "contextSentence": "She likes to brush her ___ in front of the mirror before school.",
-            "instruction": "Select the word that fits this grooming action.",
-            "hint": "RUNNING A TOOL WITH BRISTLES THROUGH THE STRANDS ON YOUR HEAD",
-            "explanation": "BRUSH YOUR HAIR is the natural collocation for this grooming habit. BRUSH also pairs with teeth, but the tool and motion for hair is usually described the same way.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L6_LEARN_Q1",
-            "level": 6,
-            "word": "PAY",
-            "correctAnswer": "CASH",
-            "collocationPair": "PAY CASH",
-            "options": [
-                "CARD",
-                "CHEQUE",
-                "CASH",
-                "COUPON"
-            ],
-            "conceptTitle": "Collocation Mastery: PAY CASH",
-            "definition": "PAY IN CASH is the fixed way to describe this payment method. English uses IN with CASH, but BY with CARD or CHEQUE — pay by card, pay by cheque.",
-            "wrongCollocations": [
-                "pay by CASH",
-                "pay with CASH only"
-            ],
-            "contextSentence": "The small market stall only accepts payment in ___, so bring some notes.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "PAYING WITH PHYSICAL NOTES AND COINS INSTEAD OF A CARD",
-            "explanation": "PAY IN CASH is the fixed way to describe this payment method. English uses IN with CASH, but BY with CARD or CHEQUE — pay by card, pay by cheque.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L6_LEARN_Q2",
-            "level": 6,
-            "word": "TRY ON",
-            "correctAnswer": "JACKET",
-            "collocationPair": "TRY ON JACKET",
-            "options": [
-                "JACKET",
-                "RECEIPT",
-                "WALLET",
-                "BASKET"
-            ],
-            "conceptTitle": "Collocation Mastery: TRY ON JACKET",
-            "definition": "TRY ON A JACKET means to put it on briefly to see if it fits or suits you, without buying it yet. TRY ON is used specifically for clothes and shoes before a purchase.",
-            "wrongCollocations": [
-                "try up a JACKET",
-                "wear on a JACKET"
-            ],
-            "contextSentence": "Before buying it, she asked if she could try on the ___ in a larger size.",
-            "instruction": "Choose the word that completes this shopping routine.",
-            "hint": "PUTTING ON A GARMENT IN THE FITTING ROOM TO CHECK THE FIT",
-            "explanation": "TRY ON A JACKET means to put it on briefly to see if it fits or suits you, without buying it yet. TRY ON is used specifically for clothes and shoes before a purchase.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L6_LEARN_Q3",
-            "level": 6,
-            "word": "RETURN",
-            "correctAnswer": "ITEM",
-            "collocationPair": "RETURN ITEM",
-            "options": [
-                "STAFF",
-                "QUEUE",
-                "DISCOUNT",
-                "ITEM"
-            ],
-            "conceptTitle": "Collocation Mastery: RETURN ITEM",
-            "definition": "RETURN AN ITEM means to bring purchased goods back to the store, usually for a refund or exchange. RETURN pairs with things you give back, unlike EXCHANGE, which specifically means swapping for something else.",
-            "wrongCollocations": [
-                "give back an ITEM to store",
-                "send an ITEM"
-            ],
-            "contextSentence": "If the shoes don't fit, you can return the ___ within thirty days for a full refund.",
-            "instruction": "Pick the word that fits this customer-service scenario.",
-            "hint": "TAKING SOMETHING BACK TO THE SHOP BECAUSE IT'S THE WRONG SIZE OR FAULTY",
-            "explanation": "RETURN AN ITEM means to bring purchased goods back to the store, usually for a refund or exchange. RETURN pairs with things you give back, unlike EXCHANGE, which specifically means swapping for something else.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L7_LEARN_Q1",
-            "level": 7,
-            "word": "ANSWER",
-            "correctAnswer": "PHONE",
-            "collocationPair": "ANSWER PHONE",
-            "options": [
-                "DOOR",
-                "EMAIL",
-                "PHONE",
-                "LETTER"
-            ],
-            "conceptTitle": "Collocation Mastery: ANSWER PHONE",
-            "definition": "ANSWER THE PHONE means to pick it up and respond when it rings. ANSWER also pairs with a question or the door, whenever someone is waiting for a response.",
-            "wrongCollocations": [
-                "pick the PHONE up to reply",
-                "reply the PHONE"
-            ],
-            "contextSentence": "She was in the shower, so she couldn't answer the ___ when it rang.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "PICKING UP THE DEVICE THAT'S RINGING AND SPEAKING TO WHOEVER IS CALLING",
-            "explanation": "ANSWER THE PHONE means to pick it up and respond when it rings. ANSWER also pairs with a question or the door, whenever someone is waiting for a response.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L7_LEARN_Q2",
-            "level": 7,
-            "word": "SEND",
-            "correctAnswer": "MESSAGE",
-            "collocationPair": "SEND MESSAGE",
-            "options": [
-                "SIGNATURE",
-                "MESSAGE",
-                "STAMP",
-                "ENVELOPE"
-            ],
-            "conceptTitle": "Collocation Mastery: SEND MESSAGE",
-            "definition": "SEND A MESSAGE means to transmit a written note electronically, such as a text or app message. SEND is used when the message reaches someone directly and immediately.",
-            "wrongCollocations": [
-                "do a MESSAGE",
-                "make a MESSAGE"
-            ],
-            "contextSentence": "Instead of calling, just send a quick ___ so I know you arrived safely.",
-            "instruction": "Choose the word that completes this communication method.",
-            "hint": "TYPING A SHORT NOTE ON YOUR PHONE AND DELIVERING IT INSTANTLY",
-            "explanation": "SEND A MESSAGE means to transmit a written note electronically, such as a text or app message. SEND is used when the message reaches someone directly and immediately.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L7_LEARN_Q3",
-            "level": 7,
-            "word": "LEAVE",
-            "correctAnswer": "MESSAGE",
-            "collocationPair": "LEAVE MESSAGE",
-            "options": [
-                "NUMBER",
-                "RINGTONE",
-                "MESSAGE",
-                "SIGNAL"
-            ],
-            "conceptTitle": "Collocation Mastery: LEAVE MESSAGE",
-            "definition": "LEAVE A MESSAGE means to record spoken information for someone, typically as voicemail, when they don't answer. Unlike SEND A MESSAGE, this implies the message stays waiting for the other person.",
-            "wrongCollocations": [
-                "send a MESSAGE on the recorder",
-                "keep a MESSAGE"
-            ],
-            "contextSentence": "No one picked up, so I decided to leave a ___ explaining why I called.",
-            "instruction": "Select the word that fits this phone scenario.",
-            "hint": "RECORDING A SPOKEN NOTE BECAUSE THE PERSON DIDN'T PICK UP",
-            "explanation": "LEAVE A MESSAGE means to record spoken information for someone, typically as voicemail, when they don't answer. Unlike SEND A MESSAGE, this implies the message stays waiting for the other person.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L8_LEARN_Q1",
-            "level": 8,
-            "word": "WALK",
-            "correctAnswer": "DOG",
-            "collocationPair": "WALK DOG",
-            "options": [
-                "GOLDFISH",
-                "PARROT",
-                "DOG",
-                "HAMSTER"
-            ],
-            "conceptTitle": "Collocation Mastery: WALK DOG",
-            "definition": "WALK THE DOG describes taking a pet outside for exercise. WALK is also used with people, as in walk a friend home, but not typically with pets that don't move on a leash, like cats.",
-            "wrongCollocations": [
-                "walk with the DOG on a chair",
-                "run the DOG"
-            ],
-            "contextSentence": "Every evening before dinner, my brother takes turns to walk the ___ around the block.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "TAKING YOUR PET OUTSIDE ON A LEASH FOR SOME EXERCISE",
-            "explanation": "WALK THE DOG describes taking a pet outside for exercise. WALK is also used with people, as in walk a friend home, but not typically with pets that don't move on a leash, like cats.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L8_LEARN_Q2",
-            "level": 8,
-            "word": "FEED",
-            "correctAnswer": "CAT",
-            "collocationPair": "FEED CAT",
-            "options": [
-                "PLANT",
-                "CAR",
-                "COMPUTER",
-                "CAT"
-            ],
-            "conceptTitle": "Collocation Mastery: FEED CAT",
-            "definition": "FEED THE CAT is the natural phrase for giving a pet its food. FEED is used broadly for animals and babies, describing the act of giving them something to eat.",
-            "wrongCollocations": [
-                "give food the CAT",
-                "make the CAT eat"
-            ],
-            "contextSentence": "Don't forget to feed the ___ before you leave for work this morning.",
-            "instruction": "Choose the word that completes this pet-care routine.",
-            "hint": "FILLING A PET'S BOWL WITH FOOD AT MEALTIMES",
-            "explanation": "FEED THE CAT is the natural phrase for giving a pet its food. FEED is used broadly for animals and babies, describing the act of giving them something to eat.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L8_LEARN_Q3",
-            "level": 8,
-            "word": "LOOK AFTER",
-            "correctAnswer": "BROTHER",
-            "collocationPair": "LOOK AFTER BROTHER",
-            "options": [
-                "GARDEN",
-                "SUITCASE",
-                "CALENDAR",
-                "BROTHER"
-            ],
-            "conceptTitle": "Collocation Mastery: LOOK AFTER BROTHER",
-            "definition": "LOOK AFTER YOUR BROTHER means to supervise and take care of him temporarily. LOOK AFTER is a broad, everyday phrase for caring for people, pets, or even plants while someone else is away.",
-            "wrongCollocations": [
-                "watch after your BROTHER",
-                "guard your BROTHER"
-            ],
-            "contextSentence": "Their mother asked the older sister to look after her little ___ for the afternoon.",
-            "instruction": "Pick the word that fits this family responsibility.",
-            "hint": "TAKING CARE OF A YOUNGER FAMILY MEMBER WHILE THE PARENTS ARE OUT",
-            "explanation": "LOOK AFTER YOUR BROTHER means to supervise and take care of him temporarily. LOOK AFTER is a broad, everyday phrase for caring for people, pets, or even plants while someone else is away.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L9_LEARN_Q1",
-            "level": 9,
-            "word": "TAKE",
-            "correctAnswer": "PHOTO",
-            "collocationPair": "TAKE PHOTO",
-            "options": [
-                "PHOTO",
-                "PAINTING",
-                "SCULPTURE",
-                "DRAWING"
-            ],
-            "conceptTitle": "Collocation Mastery: TAKE PHOTO",
-            "definition": "TAKE A PHOTO is the natural collocation for capturing an image. TAKE pairs with photo, picture, and video, describing the simple act of recording an image with a device.",
-            "wrongCollocations": [
-                "make a PHOTO",
-                "do a PHOTO"
-            ],
-            "contextSentence": "Could you take a ___ of us in front of the fountain before we leave?",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "USING A CAMERA OR PHONE TO CAPTURE AN IMAGE OF SOMETHING",
-            "explanation": "TAKE A PHOTO is the natural collocation for capturing an image. TAKE pairs with photo, picture, and video, describing the simple act of recording an image with a device.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L9_LEARN_Q2",
-            "level": 9,
-            "word": "PLAY",
-            "correctAnswer": "GAME",
-            "collocationPair": "PLAY GAME",
-            "options": [
-                "GAME",
-                "BOOK",
-                "NOVEL",
-                "MAGAZINE"
-            ],
-            "conceptTitle": "Collocation Mastery: PLAY GAME",
-            "definition": "PLAY A GAME is the standard collocation for this kind of fun activity. PLAY is used for games and sports, while activities without rules, like painting or reading, use different verbs.",
-            "wrongCollocations": [
-                "do a GAME",
-                "make a GAME to have fun"
-            ],
-            "contextSentence": "On rainy afternoons, the kids like to play a board ___ together at the kitchen table.",
-            "instruction": "Choose the word that completes this leisure activity.",
-            "hint": "TAKING PART IN AN ACTIVITY FOR FUN, OFTEN WITH RULES OR A BOARD",
-            "explanation": "PLAY A GAME is the standard collocation for this kind of fun activity. PLAY is used for games and sports, while activities without rules, like painting or reading, use different verbs.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L9_LEARN_Q3",
-            "level": 9,
-            "word": "GO FOR",
-            "correctAnswer": "WALK",
-            "collocationPair": "GO FOR WALK",
-            "options": [
-                "RUN",
-                "JOG",
-                "SWIM",
-                "WALK"
-            ],
-            "conceptTitle": "Collocation Mastery: GO FOR WALK",
-            "definition": "GO FOR A WALK is the right choice here because the context rules out anything faster. GO FOR pairs with several activities — a walk, a run, a swim — but only the context tells you which one fits.",
-            "wrongCollocations": [
-                "go for a WALK sprinting",
-                "take for a WALK"
-            ],
-            "contextSentence": "Since it was already dark outside, they decided to go for a calm ___ instead of jogging.",
-            "instruction": "Select the word that fits this specific situation.",
-            "hint": "HEADING OUTSIDE TO MOVE AT A CALM, UNHURRIED PACE — NOT A FAST ONE",
-            "explanation": "GO FOR A WALK is the right choice here because the context rules out anything faster. GO FOR pairs with several activities — a walk, a run, a swim — but only the context tells you which one fits.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L10_LEARN_Q1",
-            "level": 10,
-            "word": "TAKE",
-            "correctAnswer": "MEDICINE",
-            "collocationPair": "TAKE MEDICINE",
-            "options": [
-                "BANDAGE",
-                "MEDICINE",
-                "THERMOMETER",
-                "STETHOSCOPE"
-            ],
-            "conceptTitle": "Collocation Mastery: TAKE MEDICINE",
-            "definition": "TAKE MEDICINE is the standard phrase for consuming a prescribed remedy. TAKE is used broadly with medicine, pills, and vitamins, describing the act of consuming them.",
-            "wrongCollocations": [
-                "eat MEDICINE",
-                "make MEDICINE"
-            ],
-            "contextSentence": "The doctor told him to take the ___ twice a day, after breakfast and dinner.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "SWALLOWING A PILL OR SYRUP THAT A DOCTOR HAS PRESCRIBED",
-            "explanation": "TAKE MEDICINE is the standard phrase for consuming a prescribed remedy. TAKE is used broadly with medicine, pills, and vitamins, describing the act of consuming them.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L10_LEARN_Q2",
-            "level": 10,
-            "word": "CATCH",
-            "correctAnswer": "COLD",
-            "collocationPair": "CATCH COLD",
-            "options": [
-                "HEADACHE",
-                "COLD",
-                "FEVER",
-                "ALLERGY"
-            ],
-            "conceptTitle": "Collocation Mastery: CATCH COLD",
-            "definition": "CATCH A COLD means to become infected with this common illness. CATCH is used for illnesses you get from others, such as catch a cold or catch the flu, unlike serious diseases you might DEVELOP.",
-            "wrongCollocations": [
-                "get a COLD from touching",
-                "make a COLD"
-            ],
-            "contextSentence": "She always seems to catch a ___ whenever the seasons change.",
-            "instruction": "Choose the word that completes this common illness.",
-            "hint": "GETTING A MILD ILLNESS, OFTEN WITH A COUGH AND A RUNNY NOSE",
-            "explanation": "CATCH A COLD means to become infected with this common illness. CATCH is used for illnesses you get from others, such as catch a cold or catch the flu, unlike serious diseases you might DEVELOP.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L10_LEARN_Q3",
-            "level": 10,
-            "word": "GET",
-            "correctAnswer": "REST",
-            "collocationPair": "GET REST",
-            "options": [
-                "SPEED",
-                "VOLUME",
-                "REST",
-                "DISTANCE"
-            ],
-            "conceptTitle": "Collocation Mastery: GET REST",
-            "definition": "GET SOME REST means to relax or sleep so your body can recover. GET combines with REST the way it does with sleep and energy — describing something you obtain rather than create.",
-            "wrongCollocations": [
-                "make REST",
-                "do some REST"
-            ],
-            "contextSentence": "The doctor advised him to get plenty of ___ and drink lots of water.",
-            "instruction": "Pick the word that completes this piece of advice.",
-            "hint": "SLEEPING OR RELAXING ENOUGH SO YOUR BODY RECOVERS ITS ENERGY",
-            "explanation": "GET SOME REST means to relax or sleep so your body can recover. GET combines with REST the way it does with sleep and energy — describing something you obtain rather than create.",
-            "difficulty": 1
+          "word": "HEAVY",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! English uses HEAVY for dense rain, snow, traffic, and schedules."
         }
-    ]
+      ],
+      "coreRule": "Use HEAVY for dense weather, crowds, traffic, and busy schedules—never 'big' or 'strong'.",
+      "siblingPairs": [
+        {
+          "pair": "heavy rain",
+          "audioText": "heavy rain"
+        },
+        {
+          "pair": "heavy snow",
+          "audioText": "heavy snow"
+        },
+        {
+          "pair": "heavy schedule",
+          "audioText": "heavy schedule"
+        }
+      ],
+      "textToSpeak": "We got stuck in heavy traffic on the bridge."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L1_LEARN_Q2",
+      "level": 1,
+      "cefr": "A2",
+      "topicEmoji": "⏰",
+      "sceneLabel": "Morning Routine",
+      "anchor": "SET",
+      "partner": "AN ALARM",
+      "pair": "set an alarm",
+      "sentenceWithSlot": "Did you ___ an alarm for six o'clock?",
+      "naturalnessTests": [
+        {
+          "word": "PUT",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "'Put an alarm' sounds unnatural when programming a clock or phone."
+        },
+        {
+          "word": "OPEN",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "'Open an alarm' doesn't mean scheduling a wake-up time."
+        },
+        {
+          "word": "SET",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You SET an alarm, a timer, or a reminder."
+        }
+      ],
+      "coreRule": "Use SET when configuring a clock, timer, rule, or target.",
+      "siblingPairs": [
+        {
+          "pair": "set a timer",
+          "audioText": "set a timer"
+        },
+        {
+          "pair": "set a reminder",
+          "audioText": "set a reminder"
+        },
+        {
+          "pair": "set a goal",
+          "audioText": "set a goal"
+        }
+      ],
+      "textToSpeak": "Did you set an alarm for six o'clock?"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L1_LEARN_Q3",
+      "level": 1,
+      "cefr": "A2",
+      "topicEmoji": "🚌",
+      "sceneLabel": "Catching Transit",
+      "anchor": "CATCH",
+      "partner": "A BUS",
+      "pair": "catch a bus",
+      "sentenceWithSlot": "I had to sprint to ___ the last bus home.",
+      "naturalnessTests": [
+        {
+          "word": "TAKE",
+          "isNatural": false,
+          "naturalnessScore": 35,
+          "feedback": "'Take a bus' means riding one normally—but when you run just in time, native speakers say CATCH."
+        },
+        {
+          "word": "GRAB",
+          "isNatural": false,
+          "naturalnessScore": 40,
+          "feedback": "'Grab' is too casual here; CATCH pairs specifically with making a scheduled ride in time."
+        },
+        {
+          "word": "CATCH",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You CATCH a bus, train, or flight when you reach it on time."
+        }
+      ],
+      "coreRule": "Use CATCH when making scheduled transport in time (bus, train, flight)—the opposite is MISS.",
+      "siblingPairs": [
+        {
+          "pair": "catch a train",
+          "audioText": "catch a train"
+        },
+        {
+          "pair": "catch a flight",
+          "audioText": "catch a flight"
+        },
+        {
+          "pair": "miss a bus",
+          "audioText": "miss a bus"
+        }
+      ],
+      "textToSpeak": "I had to sprint to catch the last bus home."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L2_LEARN_Q1",
+      "level": 2,
+      "cefr": "A2",
+      "topicEmoji": "☕",
+      "sceneLabel": "Coffee Shop",
+      "anchor": "STRONG",
+      "partner": "COFFEE",
+      "pair": "strong coffee",
+      "sentenceWithSlot": "I need a cup of ___ coffee after that late flight.",
+      "naturalnessTests": [
+        {
+          "word": "HEAVY",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "Rain and traffic are heavy, but rich flavor and caffeine are STRONG."
+        },
+        {
+          "word": "POWERFUL",
+          "isNatural": false,
+          "naturalnessScore": 30,
+          "feedback": "Machines are powerful; drinks and flavors are STRONG."
+        },
+        {
+          "word": "STRONG",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Drinks, flavors, smells, and accents take STRONG."
+        }
+      ],
+      "coreRule": "Use STRONG for concentrated flavors, drinks, smells, wind, and opinions.",
+      "siblingPairs": [
+        {
+          "pair": "strong tea",
+          "audioText": "strong tea"
+        },
+        {
+          "pair": "strong wind",
+          "audioText": "strong wind"
+        },
+        {
+          "pair": "strong accent",
+          "audioText": "strong accent"
+        }
+      ],
+      "textToSpeak": "I need a cup of strong coffee after that late flight."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L2_LEARN_Q2",
+      "level": 2,
+      "cefr": "A2",
+      "topicEmoji": "🍽️",
+      "sceneLabel": "Ordering Food",
+      "anchor": "PLACE",
+      "partner": "AN ORDER",
+      "pair": "place an order",
+      "sentenceWithSlot": "Are you ready to ___ your order now?",
+      "naturalnessTests": [
+        {
+          "word": "DO",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You don't 'do an order' in a restaurant or online store."
+        },
+        {
+          "word": "GIVE",
+          "isNatural": false,
+          "naturalnessScore": 35,
+          "feedback": "Waiters take your order, and customers PLACE an order."
+        },
+        {
+          "word": "PLACE",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Customers PLACE an order in cafes, restaurants, and online."
+        }
+      ],
+      "coreRule": "Customers PLACE an order (or order directly); servers TAKE an order.",
+      "siblingPairs": [
+        {
+          "pair": "place a bet",
+          "audioText": "place a bet"
+        },
+        {
+          "pair": "take an order",
+          "audioText": "take an order"
+        },
+        {
+          "pair": "cancel an order",
+          "audioText": "cancel an order"
+        }
+      ],
+      "textToSpeak": "Are you ready to place your order now?"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L2_LEARN_Q3",
+      "level": 2,
+      "cefr": "A2",
+      "topicEmoji": "🪑",
+      "sceneLabel": "Restaurant Booking",
+      "anchor": "BOOK",
+      "partner": "A TABLE",
+      "pair": "book a table",
+      "sentenceWithSlot": "Let's ___ a table for four near the window.",
+      "naturalnessTests": [
+        {
+          "word": "CLOSE",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "'Close' means shutting, not reserving a seat."
+        },
+        {
+          "word": "LOCK",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You lock a door, not a restaurant reservation."
+        },
+        {
+          "word": "BOOK",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You BOOK a table, a hotel room, or a flight."
+        }
+      ],
+      "coreRule": "Use BOOK for reserving tables, rooms, seats, and tickets ahead of time.",
+      "siblingPairs": [
+        {
+          "pair": "book a room",
+          "audioText": "book a room"
+        },
+        {
+          "pair": "book a flight",
+          "audioText": "book a flight"
+        },
+        {
+          "pair": "book tickets",
+          "audioText": "book tickets"
+        }
+      ],
+      "textToSpeak": "Let's book a table for four near the window."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L3_LEARN_Q1",
+      "level": 3,
+      "cefr": "A2",
+      "topicEmoji": "🌧️",
+      "sceneLabel": "Storm Forecast",
+      "anchor": "HEAVY",
+      "partner": "RAIN",
+      "pair": "heavy rain",
+      "sentenceWithSlot": "The picnic was canceled because of ___ rain.",
+      "naturalnessTests": [
+        {
+          "word": "BIG",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "Rain isn't described as 'big' in natural English."
+        },
+        {
+          "word": "STRONG",
+          "isNatural": false,
+          "naturalnessScore": 30,
+          "feedback": "Wind is strong, while intense rain or snow is HEAVY."
+        },
+        {
+          "word": "HEAVY",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Rain, snow, and fog intensity often pair with HEAVY or DENSE."
+        }
+      ],
+      "coreRule": "Rain and snow take HEAVY; wind takes STRONG.",
+      "siblingPairs": [
+        {
+          "pair": "heavy snow",
+          "audioText": "heavy snow"
+        },
+        {
+          "pair": "light rain",
+          "audioText": "light rain"
+        },
+        {
+          "pair": "pouring rain",
+          "audioText": "pouring rain"
+        }
+      ],
+      "textToSpeak": "The picnic was canceled because of heavy rain."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L3_LEARN_Q2",
+      "level": 3,
+      "cefr": "A2",
+      "topicEmoji": "💨",
+      "sceneLabel": "Windy Coast",
+      "anchor": "STRONG",
+      "partner": "WIND",
+      "pair": "strong wind",
+      "sentenceWithSlot": "Hold onto your hat—there's a ___ wind blowing today.",
+      "naturalnessTests": [
+        {
+          "word": "HEAVY",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "Rain is heavy, but moving air and currents take STRONG."
+        },
+        {
+          "word": "HARD",
+          "isNatural": false,
+          "naturalnessScore": 30,
+          "feedback": "'Hard wind' is unnatural; native speakers say STRONG wind or high winds."
+        },
+        {
+          "word": "STRONG",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Wind, ocean currents, and sunshine take STRONG."
+        }
+      ],
+      "coreRule": "Natural forces that push or pull (wind, current) pair with STRONG.",
+      "siblingPairs": [
+        {
+          "pair": "strong current",
+          "audioText": "strong current"
+        },
+        {
+          "pair": "high winds",
+          "audioText": "high winds"
+        },
+        {
+          "pair": "gentle breeze",
+          "audioText": "gentle breeze"
+        }
+      ],
+      "textToSpeak": "Hold onto your hat—there's a strong wind blowing today."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L3_LEARN_Q3",
+      "level": 3,
+      "cefr": "A2",
+      "topicEmoji": "🌫️",
+      "sceneLabel": "Morning Visibility",
+      "anchor": "DENSE",
+      "partner": "FOG",
+      "pair": "dense fog",
+      "sentenceWithSlot": "Drivers slowed down because of ___ fog on the highway.",
+      "naturalnessTests": [
+        {
+          "word": "FAT",
+          "isNatural": false,
+          "naturalnessScore": 10,
+          "feedback": "'Fat fog' is never used in English."
+        },
+        {
+          "word": "CROWDED",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "Rooms and streets are crowded; fog and smoke are DENSE or THICK."
+        },
+        {
+          "word": "DENSE",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! DENSE fog (or thick fog) describes low visibility."
+        }
+      ],
+      "coreRule": "Use DENSE or THICK for fog, smoke, and forests where you cannot see through.",
+      "siblingPairs": [
+        {
+          "pair": "thick fog",
+          "audioText": "thick fog"
+        },
+        {
+          "pair": "clear sky",
+          "audioText": "clear sky"
+        },
+        {
+          "pair": "dense forest",
+          "audioText": "dense forest"
+        }
+      ],
+      "textToSpeak": "Drivers slowed down because of dense fog on the highway."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L4_LEARN_Q1",
+      "level": 4,
+      "cefr": "A2",
+      "topicEmoji": "🤧",
+      "sceneLabel": "Catching Illness",
+      "anchor": "CATCH",
+      "partner": "A COLD",
+      "pair": "catch a cold",
+      "sentenceWithSlot": "Wear a warm coat so you don't ___ a cold.",
+      "naturalnessTests": [
+        {
+          "word": "TAKE",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You take medicine, not a cold!"
+        },
+        {
+          "word": "WIN",
+          "isNatural": false,
+          "naturalnessScore": 10,
+          "feedback": "'Win a cold' sounds humorous—illnesses are caught."
+        },
+        {
+          "word": "CATCH",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You CATCH a cold or catch the flu."
+        }
+      ],
+      "coreRule": "Use CATCH for catching colds and viruses; use TAKE for medicine and pills.",
+      "siblingPairs": [
+        {
+          "pair": "catch the flu",
+          "audioText": "catch the flu"
+        },
+        {
+          "pair": "take medicine",
+          "audioText": "take medicine"
+        },
+        {
+          "pair": "have a fever",
+          "audioText": "have a fever"
+        }
+      ],
+      "textToSpeak": "Wear a warm coat so you don't catch a cold."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L4_LEARN_Q2",
+      "level": 4,
+      "cefr": "A2",
+      "topicEmoji": "💊",
+      "sceneLabel": "Recovery Care",
+      "anchor": "TAKE",
+      "partner": "MEDICINE",
+      "pair": "take medicine",
+      "sentenceWithSlot": "Remember to ___ your medicine right after lunch.",
+      "naturalnessTests": [
+        {
+          "word": "EAT",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "We eat food, but pills, syrups, and vitamins are TAKEN."
+        },
+        {
+          "word": "DRINK",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "Even liquid cough syrup is TAKEN, not 'drunk'."
+        },
+        {
+          "word": "TAKE",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Native speakers always TAKE medicine, vitamins, or a pill."
+        }
+      ],
+      "coreRule": "Always say TAKE medicine/pills/vitamins—never 'eat' or 'drink' medicine.",
+      "siblingPairs": [
+        {
+          "pair": "take vitamins",
+          "audioText": "take vitamins"
+        },
+        {
+          "pair": "take a pill",
+          "audioText": "take a pill"
+        },
+        {
+          "pair": "take a break",
+          "audioText": "take a break"
+        }
+      ],
+      "textToSpeak": "Remember to take your medicine right after lunch."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L4_LEARN_Q3",
+      "level": 4,
+      "cefr": "A2",
+      "topicEmoji": "🛌",
+      "sceneLabel": "Rest & Sleep",
+      "anchor": "GET",
+      "partner": "SOME REST",
+      "pair": "get some rest",
+      "sentenceWithSlot": "You look exhausted—go home and ___ some rest.",
+      "naturalnessTests": [
+        {
+          "word": "DO",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "Rest isn't a chore you 'do'."
+        },
+        {
+          "word": "MAKE",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You don't 'make rest' when recovering."
+        },
+        {
+          "word": "GET",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You GET some rest or GET enough sleep."
+        }
+      ],
+      "coreRule": "Use GET with recovery and sleep: get some rest, get enough sleep, get better.",
+      "siblingPairs": [
+        {
+          "pair": "get enough sleep",
+          "audioText": "get enough sleep"
+        },
+        {
+          "pair": "get better",
+          "audioText": "get better"
+        },
+        {
+          "pair": "take a nap",
+          "audioText": "take a nap"
+        }
+      ],
+      "textToSpeak": "You look exhausted—go home and get some rest."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L5_LEARN_Q1",
+      "level": 5,
+      "cefr": "A2",
+      "topicEmoji": "📅",
+      "sceneLabel": "Project Timeline",
+      "anchor": "MEET",
+      "partner": "A DEADLINE",
+      "pair": "meet a deadline",
+      "sentenceWithSlot": "Our team worked late to ___ Friday's deadline.",
+      "naturalnessTests": [
+        {
+          "word": "TOUCH",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "'Touch a deadline' is literal and unnatural."
+        },
+        {
+          "word": "ARRIVE",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "People arrive at places; teams MEET deadlines and goals."
+        },
+        {
+          "word": "MEET",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You MEET a deadline, target, or expectation."
+        }
+      ],
+      "coreRule": "Use MEET for hitting due dates, expectations, and standards (opposite: MISS a deadline).",
+      "siblingPairs": [
+        {
+          "pair": "miss a deadline",
+          "audioText": "miss a deadline"
+        },
+        {
+          "pair": "meet a target",
+          "audioText": "meet a target"
+        },
+        {
+          "pair": "meet expectations",
+          "audioText": "meet expectations"
+        }
+      ],
+      "textToSpeak": "Our team worked late to meet Friday's deadline."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L5_LEARN_Q2",
+      "level": 5,
+      "cefr": "A2",
+      "topicEmoji": "📝",
+      "sceneLabel": "Team Meetings",
+      "anchor": "TAKE",
+      "partner": "NOTES",
+      "pair": "take notes",
+      "sentenceWithSlot": "Could someone ___ notes while we brainstorm?",
+      "naturalnessTests": [
+        {
+          "word": "WRITE",
+          "isNatural": false,
+          "naturalnessScore": 40,
+          "feedback": "'Write notes' is understandable, but TAKE notes is the standard workplace phrase."
+        },
+        {
+          "word": "DO",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "You don't 'do notes' during a meeting or lecture."
+        },
+        {
+          "word": "TAKE",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Students and coworkers TAKE notes during talks."
+        }
+      ],
+      "coreRule": "In classes and meetings, you TAKE notes and PAY attention.",
+      "siblingPairs": [
+        {
+          "pair": "take minutes",
+          "audioText": "take minutes"
+        },
+        {
+          "pair": "keep a record",
+          "audioText": "keep a record"
+        },
+        {
+          "pair": "jot down",
+          "audioText": "jot down"
+        }
+      ],
+      "textToSpeak": "Could someone take notes while we brainstorm?"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L5_LEARN_Q3",
+      "level": 5,
+      "cefr": "A2",
+      "topicEmoji": "🤝",
+      "sceneLabel": "Negotiation",
+      "anchor": "REACH",
+      "partner": "AN AGREEMENT",
+      "pair": "reach an agreement",
+      "sentenceWithSlot": "After two hours of talks, both sides ___ an agreement.",
+      "naturalnessTests": [
+        {
+          "word": "ARRIVE",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You arrive at a city, not an agreement (without 'at')."
+        },
+        {
+          "word": "WIN",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "Negotiations end by REACHING an agreement, not winning one."
+        },
+        {
+          "word": "REACH",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Teams REACH an agreement, decision, or compromise."
+        }
+      ],
+      "coreRule": "Use REACH for outcomes after discussion: reach an agreement, reach a compromise.",
+      "siblingPairs": [
+        {
+          "pair": "reach a compromise",
+          "audioText": "reach a compromise"
+        },
+        {
+          "pair": "reach a goal",
+          "audioText": "reach a goal"
+        },
+        {
+          "pair": "sign a deal",
+          "audioText": "sign a deal"
+        }
+      ],
+      "textToSpeak": "After two hours of talks, both sides reached an agreement."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L6_LEARN_Q1",
+      "level": 6,
+      "cefr": "A2",
+      "topicEmoji": "📱",
+      "sceneLabel": "Staying Connected",
+      "anchor": "KEEP",
+      "partner": "IN TOUCH",
+      "pair": "keep in touch",
+      "sentenceWithSlot": "Even after moving abroad, we still ___ in touch.",
+      "naturalnessTests": [
+        {
+          "word": "HOLD",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "'Hold in touch' is unnatural in English."
+        },
+        {
+          "word": "SAVE",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You save files or money, not 'in touch'."
+        },
+        {
+          "word": "KEEP",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! KEEP (or stay) in touch means continuing to message or call."
+        }
+      ],
+      "coreRule": "Use KEEP or STAY with 'in touch' to mean ongoing communication.",
+      "siblingPairs": [
+        {
+          "pair": "stay in touch",
+          "audioText": "stay in touch"
+        },
+        {
+          "pair": "lose touch",
+          "audioText": "lose touch"
+        },
+        {
+          "pair": "get in touch",
+          "audioText": "get in touch"
+        }
+      ],
+      "textToSpeak": "Even after moving abroad, we still keep in touch."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L6_LEARN_Q2",
+      "level": 6,
+      "cefr": "A2",
+      "topicEmoji": "👀",
+      "sceneLabel": "Listening Closely",
+      "anchor": "PAY",
+      "partner": "ATTENTION",
+      "pair": "pay attention",
+      "sentenceWithSlot": "Please ___ attention to the safety announcement.",
+      "naturalnessTests": [
+        {
+          "word": "GIVE",
+          "isNatural": false,
+          "naturalnessScore": 30,
+          "feedback": "People give advice, but you PAY attention."
+        },
+        {
+          "word": "DO",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "'Do attention' is incorrect in English."
+        },
+        {
+          "word": "PAY",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You PAY attention, PAY a visit, or PAY a compliment."
+        }
+      ],
+      "coreRule": "Notice how PAY goes beyond money: pay attention, pay a compliment, pay respect.",
+      "siblingPairs": [
+        {
+          "pair": "pay a compliment",
+          "audioText": "pay a compliment"
+        },
+        {
+          "pair": "pay respect",
+          "audioText": "pay respect"
+        },
+        {
+          "pair": "pay a visit",
+          "audioText": "pay a visit"
+        }
+      ],
+      "textToSpeak": "Please pay attention to the safety announcement."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L6_LEARN_Q3",
+      "level": 6,
+      "cefr": "A2",
+      "topicEmoji": "📰",
+      "sceneLabel": "Sharing Updates",
+      "anchor": "BREAK",
+      "partner": "THE NEWS",
+      "pair": "break the news",
+      "sentenceWithSlot": "Someone needs to ___ the news gently to the team.",
+      "naturalnessTests": [
+        {
+          "word": "OPEN",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "'Open the news' doesn't mean telling someone important information first."
+        },
+        {
+          "word": "DROP",
+          "isNatural": false,
+          "naturalnessScore": 30,
+          "feedback": "'Drop the news' is too slangy; BREAK the news is standard for serious or big updates."
+        },
+        {
+          "word": "BREAK",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You BREAK the news when telling someone important news first."
+        }
+      ],
+      "coreRule": "Use BREAK the news (or break a promise / break a record) for major announcements or changes.",
+      "siblingPairs": [
+        {
+          "pair": "break a promise",
+          "audioText": "break a promise"
+        },
+        {
+          "pair": "break a record",
+          "audioText": "break a record"
+        },
+        {
+          "pair": "spread the word",
+          "audioText": "spread the word"
+        }
+      ],
+      "textToSpeak": "Someone needs to break the news gently to the team."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L7_LEARN_Q1",
+      "level": 7,
+      "cefr": "A2",
+      "topicEmoji": "🧭",
+      "sceneLabel": "Making Choices",
+      "anchor": "MAKE",
+      "partner": "A DECISION",
+      "pair": "make a decision",
+      "sentenceWithSlot": "Take your time before you ___ a final decision.",
+      "naturalnessTests": [
+        {
+          "word": "DO",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "Decisions are formed in your mind, so they take MAKE, not DO."
+        },
+        {
+          "word": "CREATE",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "'Create a decision' sounds robotic—native speakers say MAKE a decision."
+        },
+        {
+          "word": "MAKE",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Choices, plans, and mistakes pair with MAKE."
+        }
+      ],
+      "coreRule": "Use MAKE for choices and mental commitments: make a decision, make a plan, make a choice.",
+      "siblingPairs": [
+        {
+          "pair": "make a choice",
+          "audioText": "make a choice"
+        },
+        {
+          "pair": "make a plan",
+          "audioText": "make a plan"
+        },
+        {
+          "pair": "make an effort",
+          "audioText": "make an effort"
+        }
+      ],
+      "textToSpeak": "Take your time before you make a final decision."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L7_LEARN_Q2",
+      "level": 7,
+      "cefr": "A2",
+      "topicEmoji": "🔄",
+      "sceneLabel": "Changing Routines",
+      "anchor": "BREAK",
+      "partner": "A HABIT",
+      "pair": "break a habit",
+      "sentenceWithSlot": "Scrolling at midnight is a hard habit to ___.",
+      "naturalnessTests": [
+        {
+          "word": "CUT",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "You cut costs or hair, not habits."
+        },
+        {
+          "word": "KILL",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "'Kill a habit' sounds unnatural; native speakers BREAK a habit."
+        },
+        {
+          "word": "BREAK",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You BUILD a good habit and BREAK a bad habit."
+        }
+      ],
+      "coreRule": "Think of habits like chains: you FORM/BUILD them and BREAK them.",
+      "siblingPairs": [
+        {
+          "pair": "build a habit",
+          "audioText": "build a habit"
+        },
+        {
+          "pair": "break the ice",
+          "audioText": "break the ice"
+        },
+        {
+          "pair": "kick a habit",
+          "audioText": "kick a habit"
+        }
+      ],
+      "textToSpeak": "Scrolling at midnight is a hard habit to break."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L7_LEARN_Q3",
+      "level": 7,
+      "cefr": "A2",
+      "topicEmoji": "🎲",
+      "sceneLabel": "Calculated Boldness",
+      "anchor": "TAKE",
+      "partner": "A RISK",
+      "pair": "take a risk",
+      "sentenceWithSlot": "Starting your own bakery means you have to ___ a risk.",
+      "naturalnessTests": [
+        {
+          "word": "DO",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "'Do a risk' is unnatural."
+        },
+        {
+          "word": "MAKE",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "You make a mistake, but you TAKE a risk or TAKE a chance."
+        },
+        {
+          "word": "TAKE",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! TAKE pairs with risk, chance, and responsibility."
+        }
+      ],
+      "coreRule": "Pair TAKE with bold actions: take a risk, take a chance, take action.",
+      "siblingPairs": [
+        {
+          "pair": "take a chance",
+          "audioText": "take a chance"
+        },
+        {
+          "pair": "take action",
+          "audioText": "take action"
+        },
+        {
+          "pair": "take responsibility",
+          "audioText": "take responsibility"
+        }
+      ],
+      "textToSpeak": "Starting your own bakery means you have to take a risk."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L8_LEARN_Q1",
+      "level": 8,
+      "cefr": "A2",
+      "topicEmoji": "🧳",
+      "sceneLabel": "Getting Ready",
+      "anchor": "PACK",
+      "partner": "A SUITCASE",
+      "pair": "pack a suitcase",
+      "sentenceWithSlot": "Don't forget to ___ your suitcase the night before.",
+      "naturalnessTests": [
+        {
+          "word": "FILL",
+          "isNatural": false,
+          "naturalnessScore": 30,
+          "feedback": "You fill a glass or form, but you PACK a suitcase or bag."
+        },
+        {
+          "word": "LOAD",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "You load a car trunk, but you PACK your suitcase."
+        },
+        {
+          "word": "PACK",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! PACK pairs with bags, suitcases, and lunches."
+        }
+      ],
+      "coreRule": "Use PACK for putting clothes or items neatly into luggage (opposite: UNPACK).",
+      "siblingPairs": [
+        {
+          "pair": "pack a bag",
+          "audioText": "pack a bag"
+        },
+        {
+          "pair": "unpack a suitcase",
+          "audioText": "unpack a suitcase"
+        },
+        {
+          "pair": "pack light",
+          "audioText": "pack light"
+        }
+      ],
+      "textToSpeak": "Don't forget to pack your suitcase the night before."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L8_LEARN_Q2",
+      "level": 8,
+      "cefr": "A2",
+      "topicEmoji": "✈️",
+      "sceneLabel": "At the Gate",
+      "anchor": "BOARD",
+      "partner": "A FLIGHT",
+      "pair": "board a flight",
+      "sentenceWithSlot": "Passengers in Group 2 may now ___ the flight.",
+      "naturalnessTests": [
+        {
+          "word": "ENTER",
+          "isNatural": false,
+          "naturalnessScore": 30,
+          "feedback": "You enter a building, but passengers BOARD a plane, train, or ship."
+        },
+        {
+          "word": "CLIMB",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You climb stairs, not a flight."
+        },
+        {
+          "word": "BOARD",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! BOARD is the standard verb for planes, ships, and trains."
+        }
+      ],
+      "coreRule": "Use BOARD when stepping onto planes, ferries, and trains.",
+      "siblingPairs": [
+        {
+          "pair": "board a plane",
+          "audioText": "board a plane"
+        },
+        {
+          "pair": "board a train",
+          "audioText": "board a train"
+        },
+        {
+          "pair": "miss a flight",
+          "audioText": "miss a flight"
+        }
+      ],
+      "textToSpeak": "Passengers in Group 2 may now board the flight."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L8_LEARN_Q3",
+      "level": 8,
+      "cefr": "A2",
+      "topicEmoji": "🏨",
+      "sceneLabel": "Hotel Arrival",
+      "anchor": "MISS",
+      "partner": "A CONNECTION",
+      "pair": "miss a connection",
+      "sentenceWithSlot": "Because the first train was late, I ___ my connection.",
+      "naturalnessTests": [
+        {
+          "word": "LOST",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "You lose keys or luggage, but you MISS a bus, flight, or connection."
+        },
+        {
+          "word": "FORGOT",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "'Forgot a connection' means it slipped your mind, not that you arrived too late."
+        },
+        {
+          "word": "MISSED",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! MISS pairs with any scheduled ride or opportunity you fail to catch."
+        }
+      ],
+      "coreRule": "Use LOSE for objects/games; use MISS for flights, trains, connections, and chances.",
+      "siblingPairs": [
+        {
+          "pair": "miss a flight",
+          "audioText": "miss a flight"
+        },
+        {
+          "pair": "miss a chance",
+          "audioText": "miss a chance"
+        },
+        {
+          "pair": "catch a connection",
+          "audioText": "catch a connection"
+        }
+      ],
+      "textToSpeak": "Because the first train was late, I missed my connection."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L9_LEARN_Q1",
+      "level": 9,
+      "cefr": "A2",
+      "topicEmoji": "🙏",
+      "sceneLabel": "Sincere Apology",
+      "anchor": "DEEPLY",
+      "partner": "SORRY",
+      "pair": "deeply sorry",
+      "sentenceWithSlot": "We are ___ sorry for the delay with your shipment.",
+      "naturalnessTests": [
+        {
+          "word": "HEAVILY",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "Rain is heavy, not apologies!"
+        },
+        {
+          "word": "STRONGLY",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "'Strongly sorry' clashes—strong pairs with opinions, while DEEPLY pairs with feelings."
+        },
+        {
+          "word": "DEEPLY",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! DEEPLY pairs with emotional adjectives: sorry, grateful, moved."
+        }
+      ],
+      "coreRule": "Use DEEPLY to intensify sincere emotions (deeply sorry, deeply grateful, deeply concerned).",
+      "siblingPairs": [
+        {
+          "pair": "deeply grateful",
+          "audioText": "deeply grateful"
+        },
+        {
+          "pair": "deeply concerned",
+          "audioText": "deeply concerned"
+        },
+        {
+          "pair": "truly sorry",
+          "audioText": "truly sorry"
+        }
+      ],
+      "textToSpeak": "We are deeply sorry for the delay with your shipment."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L9_LEARN_Q2",
+      "level": 9,
+      "cefr": "A2",
+      "topicEmoji": "😞",
+      "sceneLabel": "Strong Letdown",
+      "anchor": "BITTERLY",
+      "partner": "DISAPPOINTED",
+      "pair": "bitterly disappointed",
+      "sentenceWithSlot": "Fans were ___ disappointed when the concert was canceled.",
+      "naturalnessTests": [
+        {
+          "word": "SOUR",
+          "isNatural": false,
+          "naturalnessScore": 10,
+          "feedback": "'Sour disappointed' is not an English collocation."
+        },
+        {
+          "word": "SHARPLY",
+          "isNatural": false,
+          "naturalnessScore": 25,
+          "feedback": "Prices rise sharply, while emotions like disappointment use BITTERLY."
+        },
+        {
+          "word": "BITTERLY",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! BITTERLY pairs with disappointed, cold, and regret."
+        }
+      ],
+      "coreRule": "Use BITTERLY with negative feelings or freezing weather: bitterly disappointed, bitterly cold.",
+      "siblingPairs": [
+        {
+          "pair": "bitterly cold",
+          "audioText": "bitterly cold"
+        },
+        {
+          "pair": "deeply regret",
+          "audioText": "deeply regret"
+        },
+        {
+          "pair": "greatly disappointed",
+          "audioText": "greatly disappointed"
+        }
+      ],
+      "textToSpeak": "Fans were bitterly disappointed when the concert was canceled."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L9_LEARN_Q3",
+      "level": 9,
+      "cefr": "A2",
+      "topicEmoji": "🧘",
+      "sceneLabel": "Keeping Composure",
+      "anchor": "LOSE",
+      "partner": "PATIENCE",
+      "pair": "lose patience",
+      "sentenceWithSlot": "Try not to ___ patience when learning a new skill.",
+      "naturalnessTests": [
+        {
+          "word": "DROP",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "'Drop patience' is unnatural in English."
+        },
+        {
+          "word": "MISS",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You miss trains, but you LOSE patience, temper, or focus."
+        },
+        {
+          "word": "LOSE",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You LOSE patience/focus and KEEP calm."
+        }
+      ],
+      "coreRule": "Use LOSE for dropping self-control or focus; use KEEP or STAY for calm.",
+      "siblingPairs": [
+        {
+          "pair": "keep calm",
+          "audioText": "keep calm"
+        },
+        {
+          "pair": "lose focus",
+          "audioText": "lose focus"
+        },
+        {
+          "pair": "lose your temper",
+          "audioText": "lose your temper"
+        }
+      ],
+      "textToSpeak": "Try not to lose patience when learning a new skill."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L10_LEARN_Q1",
+      "level": 10,
+      "cefr": "A2",
+      "topicEmoji": "💰",
+      "sceneLabel": "Personal Finance",
+      "anchor": "SAVE",
+      "partner": "MONEY",
+      "pair": "save money",
+      "sentenceWithSlot": "Cooking at home helps you ___ money every month.",
+      "naturalnessTests": [
+        {
+          "word": "KEEP",
+          "isNatural": false,
+          "naturalnessScore": 30,
+          "feedback": "'Keep money' means holding onto bills; building up funds over time is SAVE money."
+        },
+        {
+          "word": "COLLECT",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You collect stamps or coins as a hobby, not monthly savings."
+        },
+        {
+          "word": "SAVE",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! You SAVE money, SAVE time, and SAVE energy."
+        }
+      ],
+      "coreRule": "Use SAVE for conserving valuable resources: money, time, and energy.",
+      "siblingPairs": [
+        {
+          "pair": "save time",
+          "audioText": "save time"
+        },
+        {
+          "pair": "spend money",
+          "audioText": "spend money"
+        },
+        {
+          "pair": "waste money",
+          "audioText": "waste money"
+        }
+      ],
+      "textToSpeak": "Cooking at home helps you save money every month."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L10_LEARN_Q2",
+      "level": 10,
+      "cefr": "A2",
+      "topicEmoji": "💵",
+      "sceneLabel": "Checkout Counter",
+      "anchor": "PAY",
+      "partner": "IN CASH",
+      "pair": "pay in cash",
+      "sentenceWithSlot": "That street market prefers customers to ___ in cash.",
+      "naturalnessTests": [
+        {
+          "word": "PAY BY",
+          "isNatural": false,
+          "naturalnessScore": 35,
+          "feedback": "Native speakers say 'pay BY card', but 'pay IN cash'!"
+        },
+        {
+          "word": "GIVE",
+          "isNatural": false,
+          "naturalnessScore": 20,
+          "feedback": "You PAY in cash or PAY by card at checkout."
+        },
+        {
+          "word": "PAY",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Say PAY IN cash, or PAY BY credit card."
+        }
+      ],
+      "coreRule": "Remember the preposition split: pay IN cash vs pay BY card.",
+      "siblingPairs": [
+        {
+          "pair": "pay by card",
+          "audioText": "pay by card"
+        },
+        {
+          "pair": "pay online",
+          "audioText": "pay online"
+        },
+        {
+          "pair": "make a payment",
+          "audioText": "make a payment"
+        }
+      ],
+      "textToSpeak": "That street market prefers customers to pay in cash."
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L10_LEARN_Q3",
+      "level": 10,
+      "cefr": "A2",
+      "topicEmoji": "🏷️",
+      "sceneLabel": "Smart Shopping",
+      "anchor": "COMPARE",
+      "partner": "PRICES",
+      "pair": "compare prices",
+      "sentenceWithSlot": "I always ___ prices online before buying electronics.",
+      "naturalnessTests": [
+        {
+          "word": "MATCH",
+          "isNatural": false,
+          "naturalnessScore": 30,
+          "feedback": "Stores 'price match', while shoppers COMPARE prices across stores."
+        },
+        {
+          "word": "MEASURE",
+          "isNatural": false,
+          "naturalnessScore": 15,
+          "feedback": "You measure length or weight, not prices."
+        },
+        {
+          "word": "COMPARE",
+          "isNatural": true,
+          "naturalnessScore": 100,
+          "feedback": "100% natural! Smart buyers COMPARE prices and read reviews."
+        }
+      ],
+      "coreRule": "Use COMPARE when checking two or more options side by side (prices, offers, plans).",
+      "siblingPairs": [
+        {
+          "pair": "compare offers",
+          "audioText": "compare offers"
+        },
+        {
+          "pair": "get a discount",
+          "audioText": "get a discount"
+        },
+        {
+          "pair": "good value",
+          "audioText": "good value"
+        }
+      ],
+      "textToSpeak": "I always compare prices online before buying electronics."
+    }
+  ]
 }

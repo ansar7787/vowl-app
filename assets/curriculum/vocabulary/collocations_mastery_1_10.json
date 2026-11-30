@@ -1,635 +1,1208 @@
 {
-    "levels": "1-10",
-    "quests": [
-        {
-            "id": "VOC_COLLOCATIONS_L1_MASTERY_Q1",
-            "level": 1,
-            "word": "DO",
-            "correctAnswer": "LAUNDRY",
-            "options": [
-                "BICYCLE",
-                "WEATHER",
-                "LAUNDRY",
-                "GUITAR"
-            ],
-            "wrongCollocations": [
-                "make the LAUNDRY",
-                "have the LAUNDRY"
-            ],
-            "contextSentence": "The washing machine broke last week, so I still need to do the ___ by hand.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "THE PILE OF DIRTY CLOTHES YOU WASH, DRY, AND FOLD",
-            "explanation": "We say DO THE LAUNDRY, not 'make the laundry.' DO is the verb for everyday chores and tasks — do the laundry, do the shopping, do the cleaning — while MAKE is for creating something, like a meal or a plan.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L1_MASTERY_Q2",
-            "level": 1,
-            "word": "MAKE",
-            "correctAnswer": "BED",
-            "options": [
-                "WINDOW",
-                "MIRROR",
-                "BED",
-                "CARPET"
-            ],
-            "wrongCollocations": [
-                "do your BED",
-                "take your BED"
-            ],
-            "contextSentence": "Before you leave for school, please make your ___.",
-            "instruction": "Choose the word that forms a natural pair.",
-            "hint": "STRAIGHTENING YOUR SHEETS AND PILLOW SO THE ROOM LOOKS TIDY",
-            "explanation": "MAKE YOUR BED is the standard phrase for tidying it after you sleep. MAKE combines with things you form or arrange, while chores like sweeping or vacuuming usually take DO.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L1_MASTERY_Q3",
-            "level": 1,
-            "word": "TAKE OUT",
-            "correctAnswer": "TRASH",
-            "options": [
-                "MAIL",
-                "GARDEN",
-                "CAT",
-                "TRASH"
-            ],
-            "wrongCollocations": [
-                "make the TRASH",
-                "give the TRASH"
-            ],
-            "contextSentence": "Could you take out the ___ before the truck comes on Monday morning?",
-            "instruction": "Select the word that fits this everyday task.",
-            "hint": "MOVING THE BAGS OF HOUSEHOLD WASTE OUTSIDE FOR COLLECTION",
-            "explanation": "TAKE OUT THE TRASH means to carry the household waste outside, usually to a bin. In British English, people more often say 'put out the rubbish,' but TAKE OUT THE TRASH is standard in American English.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L2_MASTERY_Q1",
-            "level": 2,
-            "word": "MAKE",
-            "correctAnswer": "SANDWICH",
-            "options": [
-                "TICKET",
-                "MIRROR",
-                "SANDWICH",
-                "BLANKET"
-            ],
-            "wrongCollocations": [
-                "do a SANDWICH",
-                "have a SANDWICH prepared"
-            ],
-            "contextSentence": "There was no time to cook, so she decided to make a quick ___ for lunch.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "TWO SLICES OF BREAD WITH SOMETHING TASTY IN BETWEEN",
-            "explanation": "MAKE A SANDWICH is the natural phrase for preparing this simple food. MAKE is used broadly for preparing food from ingredients — make a sandwich, make a salad, make soup.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L2_MASTERY_Q2",
-            "level": 2,
-            "word": "BOIL",
-            "correctAnswer": "EGG",
-            "options": [
-                "EGG",
-                "BREAD",
-                "SALAD",
-                "SANDWICH"
-            ],
-            "wrongCollocations": [
-                "cook an EGG in the oven",
-                "fry a BOILED EGG"
-            ],
-            "contextSentence": "For breakfast, my dad always likes to boil an ___ and eat it with toast.",
-            "instruction": "Choose the word that matches this cooking method.",
-            "hint": "COOKING SOMETHING IN BUBBLING WATER UNTIL THE SHELL AND INSIDE ARE FIRM",
-            "explanation": "BOIL AN EGG means to cook it in hot water. BOIL is the verb we use for cooking something by putting it directly in water that is bubbling, such as boil pasta or boil vegetables.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L2_MASTERY_Q3",
-            "level": 2,
-            "word": "SET",
-            "correctAnswer": "TABLE",
-            "options": [
-                "OVEN",
-                "MENU",
-                "TABLE",
-                "NAPKIN"
-            ],
-            "wrongCollocations": [
-                "make the TABLE",
-                "do the TABLE"
-            ],
-            "contextSentence": "As soon as the guests arrived, the children rushed to set the ___ for dinner.",
-            "instruction": "Pick the word that completes this mealtime routine.",
-            "hint": "ARRANGING PLATES, GLASSES, AND CUTLERY BEFORE A MEAL BEGINS",
-            "explanation": "SET THE TABLE means to arrange the plates and cutlery for a meal. SET is also used for other arrangements, like set a goal or set an alarm, where you put something in place ahead of time.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L3_MASTERY_Q1",
-            "level": 3,
-            "word": "DO",
-            "correctAnswer": "HOMEWORK",
-            "options": [
-                "PIANO",
-                "UMBRELLA",
-                "HOMEWORK",
-                "GARDEN"
-            ],
-            "wrongCollocations": [
-                "make HOMEWORK",
-                "have HOMEWORK finished"
-            ],
-            "contextSentence": "My son usually does his ___ right after dinner, before he watches any television.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "SCHOOLWORK YOU COMPLETE AT HOME, USUALLY ASSIGNED BY A TEACHER",
-            "explanation": "DO HOMEWORK is the fixed expression for completing schoolwork outside class. DO pairs with tasks and duties, while a finished written piece, like an essay, is something you WRITE.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L3_MASTERY_Q2",
-            "level": 3,
-            "word": "RAISE",
-            "correctAnswer": "HAND",
-            "options": [
-                "VOICE",
-                "HAND",
-                "CHAIR",
-                "BOOK"
-            ],
-            "wrongCollocations": [
-                "lift your HAND politely",
-                "put your HAND"
-            ],
-            "contextSentence": "If you know the answer, raise your ___ instead of shouting it out.",
-            "instruction": "Choose the word that fits this classroom action.",
-            "hint": "LIFTING PART OF YOUR BODY IN CLASS TO SHOW YOU WANT TO SPEAK",
-            "explanation": "RAISE YOUR HAND is the classroom expression for signaling you want to answer or ask something. RAISE can also combine with your voice or a concern, but never with a whole arm gesture like waving.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L3_MASTERY_Q3",
-            "level": 3,
-            "word": "HAND IN",
-            "correctAnswer": "ASSIGNMENT",
-            "options": [
-                "UMBRELLA",
-                "ASSIGNMENT",
-                "TICKET",
-                "BICYCLE"
-            ],
-            "wrongCollocations": [
-                "make in an ASSIGNMENT",
-                "give in an ASSIGNMENT"
-            ],
-            "contextSentence": "Students must hand in their ___ by Friday afternoon, or points will be deducted.",
-            "instruction": "Select the word that completes this school routine.",
-            "hint": "GIVING YOUR COMPLETED WORK TO THE TEACHER BY A CERTAIN DATE",
-            "explanation": "HAND IN AN ASSIGNMENT means to submit your completed work. HAND IN is commonly used for schoolwork and forms, while HAND OUT means the opposite — giving copies to a group of people.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L4_MASTERY_Q1",
-            "level": 4,
-            "word": "CATCH",
-            "correctAnswer": "TRAIN",
-            "options": [
-                "TRAIN",
-                "DINNER",
-                "UMBRELLA",
-                "GUITAR"
-            ],
-            "wrongCollocations": [
-                "take the TRAIN on time",
-                "get the TRAIN quickly"
-            ],
-            "contextSentence": "If we leave now, we should still catch the seven o'clock ___ to the city.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "BOARDING PUBLIC TRANSPORT ON TIME, BEFORE IT LEAVES WITHOUT YOU",
-            "explanation": "CATCH THE TRAIN means to arrive in time to board it. CATCH works for scheduled transport you might otherwise miss — catch a train, catch a flight, catch a bus.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L4_MASTERY_Q2",
-            "level": 4,
-            "word": "MISS",
-            "correctAnswer": "FLIGHT",
-            "options": [
-                "MEAL",
-                "PASSPORT",
-                "FLIGHT",
-                "HOTEL"
-            ],
-            "wrongCollocations": [
-                "lose the FLIGHT",
-                "fail the FLIGHT"
-            ],
-            "contextSentence": "Because of the traffic jam, they nearly missed their ___ to Rome.",
-            "instruction": "Choose the word that completes this travel mishap.",
-            "hint": "WHAT HAPPENS WHEN YOU ARRIVE AT THE AIRPORT TOO LATE",
-            "explanation": "MISS THE FLIGHT means you arrive after it has already departed. MISS is the opposite of CATCH in this sense — you can miss a flight, a bus, or an important meeting.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L4_MASTERY_Q3",
-            "level": 4,
-            "word": "GET ON",
-            "correctAnswer": "BUS",
-            "options": [
-                "BUS",
-                "CAR",
-                "TAXI",
-                "BICYCLE"
-            ],
-            "wrongCollocations": [
-                "get in the BUS",
-                "climb the BUS"
-            ],
-            "contextSentence": "The doors were closing, so she had to run to get on the ___ in time.",
-            "instruction": "Pick the word that fits this kind of vehicle.",
-            "hint": "STEPPING UP AND INSIDE A LARGE VEHICLE YOU SHARE WITH OTHER PASSENGERS",
-            "explanation": "GET ON THE BUS is correct for vehicles you stand and walk into, like buses, trains, or planes. Smaller vehicles you sit down directly into, like a car or taxi, instead use GET IN.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L5_MASTERY_Q1",
-            "level": 5,
-            "word": "TAKE",
-            "correctAnswer": "SHOWER",
-            "options": [
-                "PUZZLE",
-                "SHOWER",
-                "LETTER",
-                "PIANO"
-            ],
-            "wrongCollocations": [
-                "make a SHOWER",
-                "do a SHOWER"
-            ],
-            "contextSentence": "After the gym, he always likes to take a quick ___ before heading home.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "STANDING UNDER RUNNING WATER TO WASH YOUR WHOLE BODY",
-            "explanation": "TAKE A SHOWER is the standard phrase in English. TAKE combines with many daily routines that don't involve creating anything, such as take a nap or take a break.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L5_MASTERY_Q2",
-            "level": 5,
-            "word": "GET",
-            "correctAnswer": "DRESSED",
-            "options": [
-                "COOKED",
-                "DRESSED",
-                "PAINTED",
-                "WASHED"
-            ],
-            "wrongCollocations": [
-                "make DRESSED",
-                "do DRESSED"
-            ],
-            "contextSentence": "We're leaving in ten minutes, so please get ___ as quickly as you can.",
-            "instruction": "Choose the word that completes this morning routine.",
-            "hint": "PUTTING ON YOUR CLOTHES SO YOU'RE READY TO LEAVE THE HOUSE",
-            "explanation": "GET DRESSED means to put on your clothes. GET combines naturally with adjectives describing a change of state — get dressed, get ready, get tired — rather than MAKE or DO.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L5_MASTERY_Q3",
-            "level": 5,
-            "word": "BRUSH",
-            "correctAnswer": "HAIR",
-            "options": [
-                "FLOOR",
-                "HAIR",
-                "WINDOW",
-                "CARPET"
-            ],
-            "wrongCollocations": [
-                "comb your HAIR forcefully with a brush of paint",
-                "wash your HAIR with a brush"
-            ],
-            "contextSentence": "She likes to brush her ___ in front of the mirror before school.",
-            "instruction": "Select the word that fits this grooming action.",
-            "hint": "RUNNING A TOOL WITH BRISTLES THROUGH THE STRANDS ON YOUR HEAD",
-            "explanation": "BRUSH YOUR HAIR is the natural collocation for this grooming habit. BRUSH also pairs with teeth, but the tool and motion for hair is usually described the same way.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L6_MASTERY_Q1",
-            "level": 6,
-            "word": "PAY",
-            "correctAnswer": "CASH",
-            "options": [
-                "CARD",
-                "CHEQUE",
-                "CASH",
-                "COUPON"
-            ],
-            "wrongCollocations": [
-                "pay by CASH",
-                "pay with CASH only"
-            ],
-            "contextSentence": "The small market stall only accepts payment in ___, so bring some notes.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "PAYING WITH PHYSICAL NOTES AND COINS INSTEAD OF A CARD",
-            "explanation": "PAY IN CASH is the fixed way to describe this payment method. English uses IN with CASH, but BY with CARD or CHEQUE — pay by card, pay by cheque.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L6_MASTERY_Q2",
-            "level": 6,
-            "word": "TRY ON",
-            "correctAnswer": "JACKET",
-            "options": [
-                "JACKET",
-                "RECEIPT",
-                "WALLET",
-                "BASKET"
-            ],
-            "wrongCollocations": [
-                "try up a JACKET",
-                "wear on a JACKET"
-            ],
-            "contextSentence": "Before buying it, she asked if she could try on the ___ in a larger size.",
-            "instruction": "Choose the word that completes this shopping routine.",
-            "hint": "PUTTING ON A GARMENT IN THE FITTING ROOM TO CHECK THE FIT",
-            "explanation": "TRY ON A JACKET means to put it on briefly to see if it fits or suits you, without buying it yet. TRY ON is used specifically for clothes and shoes before a purchase.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L6_MASTERY_Q3",
-            "level": 6,
-            "word": "RETURN",
-            "correctAnswer": "ITEM",
-            "options": [
-                "STAFF",
-                "QUEUE",
-                "DISCOUNT",
-                "ITEM"
-            ],
-            "wrongCollocations": [
-                "give back an ITEM to store",
-                "send an ITEM"
-            ],
-            "contextSentence": "If the shoes don't fit, you can return the ___ within thirty days for a full refund.",
-            "instruction": "Pick the word that fits this customer-service scenario.",
-            "hint": "TAKING SOMETHING BACK TO THE SHOP BECAUSE IT'S THE WRONG SIZE OR FAULTY",
-            "explanation": "RETURN AN ITEM means to bring purchased goods back to the store, usually for a refund or exchange. RETURN pairs with things you give back, unlike EXCHANGE, which specifically means swapping for something else.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L7_MASTERY_Q1",
-            "level": 7,
-            "word": "ANSWER",
-            "correctAnswer": "PHONE",
-            "options": [
-                "DOOR",
-                "EMAIL",
-                "PHONE",
-                "LETTER"
-            ],
-            "wrongCollocations": [
-                "pick the PHONE up to reply",
-                "reply the PHONE"
-            ],
-            "contextSentence": "She was in the shower, so she couldn't answer the ___ when it rang.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "PICKING UP THE DEVICE THAT'S RINGING AND SPEAKING TO WHOEVER IS CALLING",
-            "explanation": "ANSWER THE PHONE means to pick it up and respond when it rings. ANSWER also pairs with a question or the door, whenever someone is waiting for a response.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L7_MASTERY_Q2",
-            "level": 7,
-            "word": "SEND",
-            "correctAnswer": "MESSAGE",
-            "options": [
-                "SIGNATURE",
-                "MESSAGE",
-                "STAMP",
-                "ENVELOPE"
-            ],
-            "wrongCollocations": [
-                "do a MESSAGE",
-                "make a MESSAGE"
-            ],
-            "contextSentence": "Instead of calling, just send a quick ___ so I know you arrived safely.",
-            "instruction": "Choose the word that completes this communication method.",
-            "hint": "TYPING A SHORT NOTE ON YOUR PHONE AND DELIVERING IT INSTANTLY",
-            "explanation": "SEND A MESSAGE means to transmit a written note electronically, such as a text or app message. SEND is used when the message reaches someone directly and immediately.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L7_MASTERY_Q3",
-            "level": 7,
-            "word": "LEAVE",
-            "correctAnswer": "MESSAGE",
-            "options": [
-                "NUMBER",
-                "RINGTONE",
-                "MESSAGE",
-                "SIGNAL"
-            ],
-            "wrongCollocations": [
-                "send a MESSAGE on the recorder",
-                "keep a MESSAGE"
-            ],
-            "contextSentence": "No one picked up, so I decided to leave a ___ explaining why I called.",
-            "instruction": "Select the word that fits this phone scenario.",
-            "hint": "RECORDING A SPOKEN NOTE BECAUSE THE PERSON DIDN'T PICK UP",
-            "explanation": "LEAVE A MESSAGE means to record spoken information for someone, typically as voicemail, when they don't answer. Unlike SEND A MESSAGE, this implies the message stays waiting for the other person.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L8_MASTERY_Q1",
-            "level": 8,
-            "word": "WALK",
-            "correctAnswer": "DOG",
-            "options": [
-                "GOLDFISH",
-                "PARROT",
-                "DOG",
-                "HAMSTER"
-            ],
-            "wrongCollocations": [
-                "walk with the DOG on a chair",
-                "run the DOG"
-            ],
-            "contextSentence": "Every evening before dinner, my brother takes turns to walk the ___ around the block.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "TAKING YOUR PET OUTSIDE ON A LEASH FOR SOME EXERCISE",
-            "explanation": "WALK THE DOG describes taking a pet outside for exercise. WALK is also used with people, as in walk a friend home, but not typically with pets that don't move on a leash, like cats.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L8_MASTERY_Q2",
-            "level": 8,
-            "word": "FEED",
-            "correctAnswer": "CAT",
-            "options": [
-                "PLANT",
-                "CAR",
-                "COMPUTER",
-                "CAT"
-            ],
-            "wrongCollocations": [
-                "give food the CAT",
-                "make the CAT eat"
-            ],
-            "contextSentence": "Don't forget to feed the ___ before you leave for work this morning.",
-            "instruction": "Choose the word that completes this pet-care routine.",
-            "hint": "FILLING A PET'S BOWL WITH FOOD AT MEALTIMES",
-            "explanation": "FEED THE CAT is the natural phrase for giving a pet its food. FEED is used broadly for animals and babies, describing the act of giving them something to eat.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L8_MASTERY_Q3",
-            "level": 8,
-            "word": "LOOK AFTER",
-            "correctAnswer": "BROTHER",
-            "options": [
-                "GARDEN",
-                "SUITCASE",
-                "CALENDAR",
-                "BROTHER"
-            ],
-            "wrongCollocations": [
-                "watch after your BROTHER",
-                "guard your BROTHER"
-            ],
-            "contextSentence": "Their mother asked the older sister to look after her little ___ for the afternoon.",
-            "instruction": "Pick the word that fits this family responsibility.",
-            "hint": "TAKING CARE OF A YOUNGER FAMILY MEMBER WHILE THE PARENTS ARE OUT",
-            "explanation": "LOOK AFTER YOUR BROTHER means to supervise and take care of him temporarily. LOOK AFTER is a broad, everyday phrase for caring for people, pets, or even plants while someone else is away.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L9_MASTERY_Q1",
-            "level": 9,
-            "word": "TAKE",
-            "correctAnswer": "PHOTO",
-            "options": [
-                "PHOTO",
-                "PAINTING",
-                "SCULPTURE",
-                "DRAWING"
-            ],
-            "wrongCollocations": [
-                "make a PHOTO",
-                "do a PHOTO"
-            ],
-            "contextSentence": "Could you take a ___ of us in front of the fountain before we leave?",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "USING A CAMERA OR PHONE TO CAPTURE AN IMAGE OF SOMETHING",
-            "explanation": "TAKE A PHOTO is the natural collocation for capturing an image. TAKE pairs with photo, picture, and video, describing the simple act of recording an image with a device.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L9_MASTERY_Q2",
-            "level": 9,
-            "word": "PLAY",
-            "correctAnswer": "GAME",
-            "options": [
-                "GAME",
-                "BOOK",
-                "NOVEL",
-                "MAGAZINE"
-            ],
-            "wrongCollocations": [
-                "do a GAME",
-                "make a GAME to have fun"
-            ],
-            "contextSentence": "On rainy afternoons, the kids like to play a board ___ together at the kitchen table.",
-            "instruction": "Choose the word that completes this leisure activity.",
-            "hint": "TAKING PART IN AN ACTIVITY FOR FUN, OFTEN WITH RULES OR A BOARD",
-            "explanation": "PLAY A GAME is the standard collocation for this kind of fun activity. PLAY is used for games and sports, while activities without rules, like painting or reading, use different verbs.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L9_MASTERY_Q3",
-            "level": 9,
-            "word": "GO FOR",
-            "correctAnswer": "WALK",
-            "options": [
-                "RUN",
-                "JOG",
-                "SWIM",
-                "WALK"
-            ],
-            "wrongCollocations": [
-                "go for a WALK sprinting",
-                "take for a WALK"
-            ],
-            "contextSentence": "Since it was already dark outside, they decided to go for a calm ___ instead of jogging.",
-            "instruction": "Select the word that fits this specific situation.",
-            "hint": "HEADING OUTSIDE TO MOVE AT A CALM, UNHURRIED PACE — NOT A FAST ONE",
-            "explanation": "GO FOR A WALK is the right choice here because the context rules out anything faster. GO FOR pairs with several activities — a walk, a run, a swim — but only the context tells you which one fits.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L10_MASTERY_Q1",
-            "level": 10,
-            "word": "TAKE",
-            "correctAnswer": "MEDICINE",
-            "options": [
-                "BANDAGE",
-                "MEDICINE",
-                "THERMOMETER",
-                "STETHOSCOPE"
-            ],
-            "wrongCollocations": [
-                "eat MEDICINE",
-                "make MEDICINE"
-            ],
-            "contextSentence": "The doctor told him to take the ___ twice a day, after breakfast and dinner.",
-            "instruction": "Find the word that naturally completes the pair.",
-            "hint": "SWALLOWING A PILL OR SYRUP THAT A DOCTOR HAS PRESCRIBED",
-            "explanation": "TAKE MEDICINE is the standard phrase for consuming a prescribed remedy. TAKE is used broadly with medicine, pills, and vitamins, describing the act of consuming them.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L10_MASTERY_Q2",
-            "level": 10,
-            "word": "CATCH",
-            "correctAnswer": "COLD",
-            "options": [
-                "HEADACHE",
-                "COLD",
-                "FEVER",
-                "ALLERGY"
-            ],
-            "wrongCollocations": [
-                "get a COLD from touching",
-                "make a COLD"
-            ],
-            "contextSentence": "She always seems to catch a ___ whenever the seasons change.",
-            "instruction": "Choose the word that completes this common illness.",
-            "hint": "GETTING A MILD ILLNESS, OFTEN WITH A COUGH AND A RUNNY NOSE",
-            "explanation": "CATCH A COLD means to become infected with this common illness. CATCH is used for illnesses you get from others, such as catch a cold or catch the flu, unlike serious diseases you might DEVELOP.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L10_MASTERY_Q3",
-            "level": 10,
-            "word": "GET",
-            "correctAnswer": "REST",
-            "options": [
-                "SPEED",
-                "VOLUME",
-                "REST",
-                "DISTANCE"
-            ],
-            "wrongCollocations": [
-                "make REST",
-                "do some REST"
-            ],
-            "contextSentence": "The doctor advised him to get plenty of ___ and drink lots of water.",
-            "instruction": "Pick the word that completes this piece of advice.",
-            "hint": "SLEEPING OR RELAXING ENOUGH SO YOUR BODY RECOVERS ITS ENERGY",
-            "explanation": "GET SOME REST means to relax or sleep so your body can recover. GET combines with REST the way it does with sleep and energy — describing something you obtain rather than create.",
-            "difficulty": 1
-        }
-    ]
+  "gameType": "collocations",
+  "phase": "mastery",
+  "cefr": "A2",
+  "levels": "1-10",
+  "quests": [
+    {
+      "id": "VOC_COLLOCATIONS_L1_MASTERY_Q1",
+      "level": 1,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🚗",
+      "registerLevel": 1,
+      "word": "HEAVY / SET",
+      "correctAnswer": "heavy traffic",
+      "contextSentence": "We hit ___ ___ on the bridge.",
+      "usageExample": "Did you ___ ___ for six?",
+      "collocations": [
+        "heavy traffic",
+        "set an alarm"
+      ],
+      "evidenceWords": [
+        "heavy",
+        "set"
+      ],
+      "options": [
+        "heavy",
+        "set",
+        "big",
+        "traffic",
+        "an alarm",
+        "put"
+      ],
+      "wrongCollocations": [
+        "big traffic",
+        "put an alarm"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "HEAVY = dense congestion; SET = configure a clock or timer.",
+      "definition": "Natural pairs: heavy traffic and set an alarm.",
+      "explanation": "Traffic congestion takes HEAVY; alarms take SET.",
+      "nuanceDifference": "HEAVY = dense congestion; SET = configure a clock or timer.",
+      "textToSpeak": "heavy traffic, set an alarm"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L1_MASTERY_Q2",
+      "level": 1,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🚌",
+      "registerLevel": 1,
+      "word": "CATCH / MAKE",
+      "correctAnswer": "catch the bus",
+      "contextSentence": "Run fast to ___ ___ before it leaves!",
+      "usageExample": "Please ___ ___ before leaving for school.",
+      "collocations": [
+        "catch the bus",
+        "make your bed"
+      ],
+      "evidenceWords": [
+        "catch",
+        "make"
+      ],
+      "options": [
+        "catch",
+        "make",
+        "take",
+        "the bus",
+        "your bed",
+        "do"
+      ],
+      "wrongCollocations": [
+        "take the bus late",
+        "do your bed"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "CATCH = reach in time; MAKE = arrange or form.",
+      "definition": "Natural pairs: catch the bus and make your bed.",
+      "explanation": "Reaching transit on time takes CATCH; tidying sheets takes MAKE.",
+      "nuanceDifference": "CATCH = reach in time; MAKE = arrange or form.",
+      "textToSpeak": "catch the bus, make your bed"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L1_MASTERY_Q3",
+      "level": 1,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🍽️",
+      "registerLevel": 1,
+      "word": "DO / MAKE",
+      "correctAnswer": "do the dishes",
+      "contextSentence": "I still have to ___ ___ after dinner.",
+      "usageExample": "Careful not to ___ ___ on that form.",
+      "collocations": [
+        "do the dishes",
+        "make a mistake"
+      ],
+      "evidenceWords": [
+        "do",
+        "make"
+      ],
+      "options": [
+        "do",
+        "make",
+        "did",
+        "the dishes",
+        "a mistake",
+        "had"
+      ],
+      "wrongCollocations": [
+        "make the dishes",
+        "do a mistake"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "DO = routine chore; MAKE = produce an error or creation.",
+      "definition": "Natural pairs: do the dishes and make a mistake.",
+      "explanation": "Chores take DO; errors take MAKE.",
+      "nuanceDifference": "DO = routine chore; MAKE = produce an error or creation.",
+      "textToSpeak": "do the dishes, make a mistake"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L2_MASTERY_Q1",
+      "level": 2,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "☕",
+      "registerLevel": 1,
+      "word": "STRONG / BOOK",
+      "correctAnswer": "strong coffee",
+      "contextSentence": "I need ___ ___ to stay awake.",
+      "usageExample": "Should we ___ ___ for tonight?",
+      "collocations": [
+        "strong coffee",
+        "book a table"
+      ],
+      "evidenceWords": [
+        "strong",
+        "book"
+      ],
+      "options": [
+        "strong",
+        "book",
+        "heavy",
+        "coffee",
+        "a table",
+        "lock"
+      ],
+      "wrongCollocations": [
+        "heavy coffee",
+        "lock a table"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "STRONG = rich flavor; BOOK = reserve ahead.",
+      "definition": "Natural pairs: strong coffee and book a table.",
+      "explanation": "Rich drink flavor takes STRONG; reservations take BOOK.",
+      "nuanceDifference": "STRONG = rich flavor; BOOK = reserve ahead.",
+      "textToSpeak": "strong coffee, book a table"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L2_MASTERY_Q2",
+      "level": 2,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🍕",
+      "registerLevel": 1,
+      "word": "PLACE / GRAB",
+      "correctAnswer": "place an order",
+      "contextSentence": "Let's ___ ___ on the delivery app.",
+      "usageExample": "We have ten minutes to ___ ___.",
+      "collocations": [
+        "place an order",
+        "grab a bite"
+      ],
+      "evidenceWords": [
+        "place",
+        "grab"
+      ],
+      "options": [
+        "place",
+        "grab",
+        "do",
+        "an order",
+        "a bite",
+        "catch"
+      ],
+      "wrongCollocations": [
+        "do an order",
+        "catch a bite"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "PLACE = submit an order; GRAB = eat quickly.",
+      "definition": "Natural pairs: place an order and grab a bite.",
+      "explanation": "Ordering takes PLACE; quick snacks take GRAB.",
+      "nuanceDifference": "PLACE = submit an order; GRAB = eat quickly.",
+      "textToSpeak": "place an order, grab a bite"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L2_MASTERY_Q3",
+      "level": 2,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🍳",
+      "registerLevel": 1,
+      "word": "SKIP / MAKE",
+      "correctAnswer": "skip breakfast",
+      "contextSentence": "Never ___ ___ before a long workday.",
+      "usageExample": "Let's ___ ___ for the train ride.",
+      "collocations": [
+        "skip breakfast",
+        "make a sandwich"
+      ],
+      "evidenceWords": [
+        "skip",
+        "make"
+      ],
+      "options": [
+        "skip",
+        "make",
+        "jump",
+        "breakfast",
+        "a sandwich",
+        "do"
+      ],
+      "wrongCollocations": [
+        "jump breakfast",
+        "do a sandwich"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "SKIP = miss intentionally; MAKE = assemble ingredients.",
+      "definition": "Natural pairs: skip breakfast and make a sandwich.",
+      "explanation": "Missing a meal takes SKIP; preparing cold food takes MAKE.",
+      "nuanceDifference": "SKIP = miss intentionally; MAKE = assemble ingredients.",
+      "textToSpeak": "skip breakfast, make a sandwich"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L3_MASTERY_Q1",
+      "level": 3,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "⛈️",
+      "registerLevel": 1,
+      "word": "HEAVY / STRONG",
+      "correctAnswer": "heavy rain",
+      "contextSentence": "Flights paused because of ___ ___.",
+      "usageExample": "Hold your umbrella in this ___ ___.",
+      "collocations": [
+        "heavy rain",
+        "strong wind"
+      ],
+      "evidenceWords": [
+        "heavy",
+        "strong"
+      ],
+      "options": [
+        "heavy",
+        "strong",
+        "big",
+        "rain",
+        "wind",
+        "hard"
+      ],
+      "wrongCollocations": [
+        "big rain",
+        "hard wind"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "HEAVY = rain/snow volume; STRONG = wind force.",
+      "definition": "Natural pairs: heavy rain and strong wind.",
+      "explanation": "Downpours take HEAVY; moving air takes STRONG.",
+      "nuanceDifference": "HEAVY = rain/snow volume; STRONG = wind force.",
+      "textToSpeak": "heavy rain, strong wind"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L3_MASTERY_Q2",
+      "level": 3,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🌫️",
+      "registerLevel": 1,
+      "word": "DENSE / CLEAR",
+      "correctAnswer": "dense fog",
+      "contextSentence": "Slow down—there is ___ ___ ahead.",
+      "usageExample": "We can hike under ___ ___ today.",
+      "collocations": [
+        "dense fog",
+        "clear skies"
+      ],
+      "evidenceWords": [
+        "dense",
+        "clear"
+      ],
+      "options": [
+        "dense",
+        "clear",
+        "fat",
+        "fog",
+        "skies",
+        "clean"
+      ],
+      "wrongCollocations": [
+        "fat fog",
+        "clean skies"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "DENSE = thick mist; CLEAR = cloudless.",
+      "definition": "Natural pairs: dense fog and clear skies.",
+      "explanation": "Low visibility takes DENSE; cloudless weather takes CLEAR.",
+      "nuanceDifference": "DENSE = thick mist; CLEAR = cloudless.",
+      "textToSpeak": "dense fog, clear skies"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L3_MASTERY_Q3",
+      "level": 3,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "❄️",
+      "registerLevel": 1,
+      "word": "BITTERLY / HEAVY",
+      "correctAnswer": "bitterly cold",
+      "contextSentence": "Bundle up—it feels ___ ___ tonight.",
+      "usageExample": "Schools closed after ___ ___ fell.",
+      "collocations": [
+        "bitterly cold",
+        "heavy snow"
+      ],
+      "evidenceWords": [
+        "bitterly",
+        "heavy"
+      ],
+      "options": [
+        "bitterly",
+        "heavy",
+        "sour",
+        "cold",
+        "snow",
+        "strong"
+      ],
+      "wrongCollocations": [
+        "sour cold",
+        "strong snow"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "BITTERLY = freezing; HEAVY = thick snowfall.",
+      "definition": "Natural pairs: bitterly cold and heavy snow.",
+      "explanation": "Freezing air takes BITTERLY; snow volume takes HEAVY.",
+      "nuanceDifference": "BITTERLY = freezing; HEAVY = thick snowfall.",
+      "textToSpeak": "bitterly cold, heavy snow"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L4_MASTERY_Q1",
+      "level": 4,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🤧",
+      "registerLevel": 1,
+      "word": "CATCH / TAKE",
+      "correctAnswer": "catch a cold",
+      "contextSentence": "Wear a scarf or you'll ___ ___.",
+      "usageExample": "Remember to ___ ___ after breakfast.",
+      "collocations": [
+        "catch a cold",
+        "take medicine"
+      ],
+      "evidenceWords": [
+        "catch",
+        "take"
+      ],
+      "options": [
+        "catch",
+        "take",
+        "eat",
+        "a cold",
+        "medicine",
+        "win"
+      ],
+      "wrongCollocations": [
+        "take a cold",
+        "eat medicine"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "CATCH = get sick with; TAKE = swallow medication.",
+      "definition": "Natural pairs: catch a cold and take medicine.",
+      "explanation": "Illnesses are CAUGHT; pills and syrups are TAKEN.",
+      "nuanceDifference": "CATCH = get sick with; TAKE = swallow medication.",
+      "textToSpeak": "catch a cold, take medicine"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L4_MASTERY_Q2",
+      "level": 4,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🏥",
+      "registerLevel": 1,
+      "word": "GET / MAKE",
+      "correctAnswer": "get some rest",
+      "contextSentence": "Go lie down and ___ ___.",
+      "usageExample": "Call the clinic to ___ ___.",
+      "collocations": [
+        "get some rest",
+        "make an appointment"
+      ],
+      "evidenceWords": [
+        "get",
+        "make"
+      ],
+      "options": [
+        "get",
+        "make",
+        "do",
+        "some rest",
+        "an appointment",
+        "take"
+      ],
+      "wrongCollocations": [
+        "do some rest",
+        "take an appointment"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "GET = recover energy; MAKE = schedule.",
+      "definition": "Natural pairs: get some rest and make an appointment.",
+      "explanation": "Recovery takes GET; scheduling visits takes MAKE.",
+      "nuanceDifference": "GET = recover energy; MAKE = schedule.",
+      "textToSpeak": "get some rest, make an appointment"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L4_MASTERY_Q3",
+      "level": 4,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "💧",
+      "registerLevel": 1,
+      "word": "STAY / TAKE",
+      "correctAnswer": "stay hydrated",
+      "contextSentence": "Drink water to ___ ___ in summer.",
+      "usageExample": "Let's ___ ___ for ten minutes.",
+      "collocations": [
+        "stay hydrated",
+        "take a break"
+      ],
+      "evidenceWords": [
+        "stay",
+        "take"
+      ],
+      "options": [
+        "stay",
+        "take",
+        "hold",
+        "hydrated",
+        "a break",
+        "make"
+      ],
+      "wrongCollocations": [
+        "hold hydrated",
+        "make a break"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "STAY = maintain condition; TAKE = pause work.",
+      "definition": "Natural pairs: stay hydrated and take a break.",
+      "explanation": "Physical states take STAY; pauses take TAKE.",
+      "nuanceDifference": "STAY = maintain condition; TAKE = pause work.",
+      "textToSpeak": "stay hydrated, take a break"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L5_MASTERY_Q1",
+      "level": 5,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "💼",
+      "registerLevel": 1,
+      "word": "TAKE / MEET",
+      "correctAnswer": "take notes",
+      "contextSentence": "Please ___ ___ during the client call.",
+      "usageExample": "We worked late to ___ ___.",
+      "collocations": [
+        "take notes",
+        "meet the deadline"
+      ],
+      "evidenceWords": [
+        "take",
+        "meet"
+      ],
+      "options": [
+        "take",
+        "meet",
+        "do",
+        "notes",
+        "the deadline",
+        "touch"
+      ],
+      "wrongCollocations": [
+        "do notes",
+        "touch the deadline"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "TAKE = record points; MEET = finish on time.",
+      "definition": "Natural pairs: take notes and meet the deadline.",
+      "explanation": "Writing points takes TAKE; hitting due dates takes MEET.",
+      "nuanceDifference": "TAKE = record points; MEET = finish on time.",
+      "textToSpeak": "take notes, meet the deadline"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L5_MASTERY_Q2",
+      "level": 5,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "📊",
+      "registerLevel": 1,
+      "word": "GIVE / REACH",
+      "correctAnswer": "give a presentation",
+      "contextSentence": "Sam will ___ ___ at ten o'clock.",
+      "usageExample": "Both teams hope to ___ ___.",
+      "collocations": [
+        "give a presentation",
+        "reach an agreement"
+      ],
+      "evidenceWords": [
+        "give",
+        "reach"
+      ],
+      "options": [
+        "give",
+        "reach",
+        "say",
+        "a presentation",
+        "an agreement",
+        "arrive"
+      ],
+      "wrongCollocations": [
+        "do a presentation",
+        "arrive an agreement"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "GIVE = deliver talk; REACH = finalize jointly.",
+      "definition": "Natural pairs: give a presentation and reach an agreement.",
+      "explanation": "Formal talks take GIVE; mutual outcomes take REACH.",
+      "nuanceDifference": "GIVE = deliver talk; REACH = finalize jointly.",
+      "textToSpeak": "give a presentation, reach an agreement"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L5_MASTERY_Q3",
+      "level": 5,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🗂️",
+      "registerLevel": 1,
+      "word": "SET / MAKE",
+      "correctAnswer": "set a goal",
+      "contextSentence": "First let's ___ ___ for Q3.",
+      "usageExample": "We're starting to ___ ___ now.",
+      "collocations": [
+        "set a goal",
+        "make progress"
+      ],
+      "evidenceWords": [
+        "set",
+        "make"
+      ],
+      "options": [
+        "set",
+        "make",
+        "put",
+        "a goal",
+        "progress",
+        "do"
+      ],
+      "wrongCollocations": [
+        "put a goal",
+        "do progress"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "SET = define target; MAKE = move forward.",
+      "definition": "Natural pairs: set a goal and make progress.",
+      "explanation": "Targets take SET; forward improvement takes MAKE.",
+      "nuanceDifference": "SET = define target; MAKE = move forward.",
+      "textToSpeak": "set a goal, make progress"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L6_MASTERY_Q1",
+      "level": 6,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "📱",
+      "registerLevel": 1,
+      "word": "KEEP / PAY",
+      "correctAnswer": "keep in touch",
+      "contextSentence": "Promise you'll ___ ___ after moving!",
+      "usageExample": "Come ___ ___ next weekend.",
+      "collocations": [
+        "keep in touch",
+        "pay a visit"
+      ],
+      "evidenceWords": [
+        "keep",
+        "pay"
+      ],
+      "options": [
+        "keep",
+        "pay",
+        "hold",
+        "in touch",
+        "a visit",
+        "do"
+      ],
+      "wrongCollocations": [
+        "hold in touch",
+        "do a visit"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "KEEP = maintain contact; PAY = visit.",
+      "definition": "Natural pairs: keep in touch and pay a visit.",
+      "explanation": "Staying connected takes KEEP; visiting takes PAY.",
+      "nuanceDifference": "KEEP = maintain contact; PAY = visit.",
+      "textToSpeak": "keep in touch, pay a visit"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L6_MASTERY_Q2",
+      "level": 6,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🎙️",
+      "registerLevel": 1,
+      "word": "PAY / MAKE",
+      "correctAnswer": "pay attention",
+      "contextSentence": "Drivers must ___ ___ to road signs.",
+      "usageExample": "She rose to ___ ___ cleanly.",
+      "collocations": [
+        "pay attention",
+        "make a point"
+      ],
+      "evidenceWords": [
+        "pay",
+        "make"
+      ],
+      "options": [
+        "pay",
+        "make",
+        "give",
+        "attention",
+        "a point",
+        "say"
+      ],
+      "wrongCollocations": [
+        "give attention",
+        "say a point"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "PAY = focus mind; MAKE = argue clearly.",
+      "definition": "Natural pairs: pay attention and make a point.",
+      "explanation": "Focus takes PAY; stating arguments takes MAKE.",
+      "nuanceDifference": "PAY = focus mind; MAKE = argue clearly.",
+      "textToSpeak": "pay attention, make a point"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L6_MASTERY_Q3",
+      "level": 6,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "📰",
+      "registerLevel": 1,
+      "word": "BREAK / TELL",
+      "correctAnswer": "break the news",
+      "contextSentence": "Let me ___ ___ gently first.",
+      "usageExample": "Promise to ___ ___ right now.",
+      "collocations": [
+        "break the news",
+        "tell the truth"
+      ],
+      "evidenceWords": [
+        "break",
+        "tell"
+      ],
+      "options": [
+        "break",
+        "tell",
+        "open",
+        "the news",
+        "the truth",
+        "say"
+      ],
+      "wrongCollocations": [
+        "open the news",
+        "say the truth"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "BREAK = reveal news; TELL = speak truth.",
+      "definition": "Natural pairs: break the news and tell the truth.",
+      "explanation": "Big announcements take BREAK; honesty takes TELL.",
+      "nuanceDifference": "BREAK = reveal news; TELL = speak truth.",
+      "textToSpeak": "break the news, tell the truth"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L7_MASTERY_Q1",
+      "level": 7,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🧭",
+      "registerLevel": 1,
+      "word": "TAKE / MAKE",
+      "correctAnswer": "take a risk",
+      "contextSentence": "Founders often ___ ___ early on.",
+      "usageExample": "We need to ___ ___ by noon.",
+      "collocations": [
+        "take a risk",
+        "make a decision"
+      ],
+      "evidenceWords": [
+        "take",
+        "make"
+      ],
+      "options": [
+        "take",
+        "make",
+        "do",
+        "a risk",
+        "a decision",
+        "create"
+      ],
+      "wrongCollocations": [
+        "do a risk",
+        "do a decision"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "TAKE = accept risk; MAKE = choose.",
+      "definition": "Natural pairs: take a risk and make a decision.",
+      "explanation": "Boldness takes TAKE; choices take MAKE.",
+      "nuanceDifference": "TAKE = accept risk; MAKE = choose.",
+      "textToSpeak": "take a risk, make a decision"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L7_MASTERY_Q2",
+      "level": 7,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🔄",
+      "registerLevel": 1,
+      "word": "BREAK / MAKE",
+      "correctAnswer": "break a habit",
+      "contextSentence": "It takes time to ___ ___.",
+      "usageExample": "You must ___ ___ each day.",
+      "collocations": [
+        "break a habit",
+        "make an effort"
+      ],
+      "evidenceWords": [
+        "break",
+        "make"
+      ],
+      "options": [
+        "break",
+        "make",
+        "cut",
+        "a habit",
+        "an effort",
+        "do"
+      ],
+      "wrongCollocations": [
+        "cut a habit",
+        "do an effort"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "BREAK = end habit; MAKE = try hard.",
+      "definition": "Natural pairs: break a habit and make an effort.",
+      "explanation": "Stopping routines takes BREAK; trying takes MAKE.",
+      "nuanceDifference": "BREAK = end habit; MAKE = try hard.",
+      "textToSpeak": "break a habit, make an effort"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L7_MASTERY_Q3",
+      "level": 7,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "📘",
+      "registerLevel": 1,
+      "word": "LEARN / TAKE",
+      "correctAnswer": "learn a lesson",
+      "contextSentence": "I hope we ___ ___ from this.",
+      "usageExample": "Leaders ___ ___ when plans fail.",
+      "collocations": [
+        "learn a lesson",
+        "take responsibility"
+      ],
+      "evidenceWords": [
+        "learn",
+        "take"
+      ],
+      "options": [
+        "learn",
+        "take",
+        "study",
+        "a lesson",
+        "responsibility",
+        "make"
+      ],
+      "wrongCollocations": [
+        "study a lesson",
+        "make responsibility"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "LEARN = gain insight; TAKE = own outcome.",
+      "definition": "Natural pairs: learn a lesson and take responsibility.",
+      "explanation": "Gaining wisdom takes LEARN; owning results takes TAKE.",
+      "nuanceDifference": "LEARN = gain insight; TAKE = own outcome.",
+      "textToSpeak": "learn a lesson, take responsibility"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L8_MASTERY_Q1",
+      "level": 8,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "✈️",
+      "registerLevel": 1,
+      "word": "PACK / MISS",
+      "correctAnswer": "pack your suitcase",
+      "contextSentence": "Did you ___ ___ last night?",
+      "usageExample": "Hurry or we'll ___ ___!",
+      "collocations": [
+        "pack your suitcase",
+        "miss our flight"
+      ],
+      "evidenceWords": [
+        "pack",
+        "miss"
+      ],
+      "options": [
+        "pack",
+        "miss",
+        "fill",
+        "your suitcase",
+        "our flight",
+        "lose"
+      ],
+      "wrongCollocations": [
+        "fill your suitcase",
+        "lose our flight"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "PACK = fill bag; MISS = arrive too late.",
+      "definition": "Natural pairs: pack your suitcase and miss our flight.",
+      "explanation": "Luggage takes PACK; delayed rides take MISS.",
+      "nuanceDifference": "PACK = fill bag; MISS = arrive too late.",
+      "textToSpeak": "pack your suitcase, miss our flight"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L8_MASTERY_Q2",
+      "level": 8,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🛂",
+      "registerLevel": 1,
+      "word": "CHECK / BOARD",
+      "correctAnswer": "check in",
+      "contextSentence": "Remember to ___ ___ 24 hours early.",
+      "usageExample": "Gate B4 will ___ ___ shortly.",
+      "collocations": [
+        "check in",
+        "board the plane"
+      ],
+      "evidenceWords": [
+        "check",
+        "board"
+      ],
+      "options": [
+        "check",
+        "board",
+        "sign",
+        "in",
+        "the plane",
+        "enter"
+      ],
+      "wrongCollocations": [
+        "sign in airport",
+        "enter the plane"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "CHECK = register; BOARD = step onto.",
+      "definition": "Natural pairs: check in and board the plane.",
+      "explanation": "Airports take CHECK in; planes take BOARD.",
+      "nuanceDifference": "CHECK = register; BOARD = step onto.",
+      "textToSpeak": "check in, board the plane"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L8_MASTERY_Q3",
+      "level": 8,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🗺️",
+      "registerLevel": 1,
+      "word": "BOOK / MISS",
+      "correctAnswer": "book a room",
+      "contextSentence": "Let's ___ ___ near the station.",
+      "usageExample": "Snow made them ___ ___.",
+      "collocations": [
+        "book a room",
+        "miss their connection"
+      ],
+      "evidenceWords": [
+        "book",
+        "miss"
+      ],
+      "options": [
+        "book",
+        "miss",
+        "close",
+        "a room",
+        "their connection",
+        "lose"
+      ],
+      "wrongCollocations": [
+        "close a room",
+        "lose their connection"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "BOOK = reserve; MISS = arrive late for transfer.",
+      "definition": "Natural pairs: book a room and miss their connection.",
+      "explanation": "Hotels take BOOK; transfers take MISS.",
+      "nuanceDifference": "BOOK = reserve; MISS = arrive late for transfer.",
+      "textToSpeak": "book a room, miss their connection"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L9_MASTERY_Q1",
+      "level": 9,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🙏",
+      "registerLevel": 1,
+      "word": "DEEPLY / BITTERLY",
+      "correctAnswer": "deeply sorry",
+      "contextSentence": "We are ___ ___ for the mix-up.",
+      "usageExample": "I was ___ ___ by the cancelation.",
+      "collocations": [
+        "deeply sorry",
+        "bitterly disappointed"
+      ],
+      "evidenceWords": [
+        "deeply",
+        "bitterly"
+      ],
+      "options": [
+        "deeply",
+        "bitterly",
+        "heavily",
+        "sorry",
+        "disappointed",
+        "sour"
+      ],
+      "wrongCollocations": [
+        "heavily sorry",
+        "sour disappointed"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "DEEPLY = sincere feeling; BITTERLY = sharp letdown.",
+      "definition": "Natural pairs: deeply sorry and bitterly disappointed.",
+      "explanation": "Apologies take DEEPLY; letdowns take BITTERLY.",
+      "nuanceDifference": "DEEPLY = sincere feeling; BITTERLY = sharp letdown.",
+      "textToSpeak": "deeply sorry, bitterly disappointed"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L9_MASTERY_Q2",
+      "level": 9,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "😤",
+      "registerLevel": 1,
+      "word": "STAY / LOSE",
+      "correctAnswer": "stay calm",
+      "contextSentence": "Take a breath and ___ ___.",
+      "usageExample": "Waiters rarely ___ ___ under rush.",
+      "collocations": [
+        "stay calm",
+        "lose patience"
+      ],
+      "evidenceWords": [
+        "stay",
+        "lose"
+      ],
+      "options": [
+        "stay",
+        "lose",
+        "hold",
+        "calm",
+        "patience",
+        "drop"
+      ],
+      "wrongCollocations": [
+        "hold calm",
+        "drop patience"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "STAY = remain composed; LOSE = run out of.",
+      "definition": "Natural pairs: stay calm and lose patience.",
+      "explanation": "Composure takes STAY; impatience takes LOSE.",
+      "nuanceDifference": "STAY = remain composed; LOSE = run out of.",
+      "textToSpeak": "stay calm, lose patience"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L9_MASTERY_Q3",
+      "level": 9,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🏆",
+      "registerLevel": 1,
+      "word": "HIGH / DEEP",
+      "correctAnswer": "high spirits",
+      "contextSentence": "The crew stayed in ___ ___.",
+      "usageExample": "She spoke with ___ ___.",
+      "collocations": [
+        "high spirits",
+        "deep regret"
+      ],
+      "evidenceWords": [
+        "high",
+        "deep"
+      ],
+      "options": [
+        "high",
+        "deep",
+        "tall",
+        "spirits",
+        "regret",
+        "long"
+      ],
+      "wrongCollocations": [
+        "tall spirits",
+        "big regret"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "HIGH = upbeat mood; DEEP = sincere remorse.",
+      "definition": "Natural pairs: high spirits and deep regret.",
+      "explanation": "Morale takes HIGH spirits; heavy remorse takes DEEP regret.",
+      "nuanceDifference": "HIGH = upbeat mood; DEEP = sincere remorse.",
+      "textToSpeak": "high spirits, deep regret"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L10_MASTERY_Q1",
+      "level": 10,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "💳",
+      "registerLevel": 1,
+      "word": "PAY / MAKE",
+      "correctAnswer": "pay in cash",
+      "contextSentence": "Small stalls ask to ___ ___.",
+      "usageExample": "Tap here to ___ ___ safely.",
+      "collocations": [
+        "pay in cash",
+        "make a payment"
+      ],
+      "evidenceWords": [
+        "pay",
+        "make"
+      ],
+      "options": [
+        "pay",
+        "make",
+        "give",
+        "in cash",
+        "a payment",
+        "do"
+      ],
+      "wrongCollocations": [
+        "pay by cash",
+        "do a payment"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "PAY = hand bills; MAKE = send payment.",
+      "definition": "Natural pairs: pay in cash and make a payment.",
+      "explanation": "Physical bills use PAY IN cash; transfers use MAKE a payment.",
+      "nuanceDifference": "PAY = hand bills; MAKE = send payment.",
+      "textToSpeak": "pay in cash, make a payment"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L10_MASTERY_Q2",
+      "level": 10,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🛒",
+      "registerLevel": 1,
+      "word": "COMPARE / SAVE",
+      "correctAnswer": "compare prices",
+      "contextSentence": "Always ___ ___ before buying.",
+      "usageExample": "Meal prep helps you ___ ___.",
+      "collocations": [
+        "compare prices",
+        "save money"
+      ],
+      "evidenceWords": [
+        "compare",
+        "save"
+      ],
+      "options": [
+        "compare",
+        "save",
+        "measure",
+        "prices",
+        "money",
+        "collect"
+      ],
+      "wrongCollocations": [
+        "measure prices",
+        "collect money"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "COMPARE = check options; SAVE = keep funds.",
+      "definition": "Natural pairs: compare prices and save money.",
+      "explanation": "Checking options takes COMPARE; conserving funds takes SAVE.",
+      "nuanceDifference": "COMPARE = check options; SAVE = keep funds.",
+      "textToSpeak": "compare prices, save money"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L10_MASTERY_Q3",
+      "level": 10,
+      "cefr": "A2",
+      "subtype": "collocations",
+      "interactionType": "choice",
+      "difficulty": 1,
+      "topicEmoji": "🎁",
+      "registerLevel": 1,
+      "word": "GET / WASTE",
+      "correctAnswer": "get a discount",
+      "contextSentence": "Students can ___ ___ with ID.",
+      "usageExample": "Don't ___ ___ on unused apps.",
+      "collocations": [
+        "get a discount",
+        "waste money"
+      ],
+      "evidenceWords": [
+        "get",
+        "waste"
+      ],
+      "options": [
+        "get",
+        "waste",
+        "take",
+        "a discount",
+        "money",
+        "drop"
+      ],
+      "wrongCollocations": [
+        "take a discount",
+        "drop money"
+      ],
+      "instruction": "Lock both natural pairs from the shared word pool.",
+      "hint": "GET = receive cut; WASTE = spend carelessly.",
+      "definition": "Natural pairs: get a discount and waste money.",
+      "explanation": "Price cuts take GET; bad spending takes WASTE.",
+      "nuanceDifference": "GET = receive cut; WASTE = spend carelessly.",
+      "textToSpeak": "get a discount, waste money"
+    }
+  ]
 }

@@ -1,0 +1,217 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+
+/// Sentence stage showing the live word slot inside [sentenceWithSlot].
+class CollocationSentenceSlotPreview extends StatelessWidget {
+  final String sentenceWithSlot;
+  final String? testedWord;
+  final Color slotColor;
+  final bool isDark;
+
+  const CollocationSentenceSlotPreview({
+    super.key,
+    required this.sentenceWithSlot,
+    required this.testedWord,
+    required this.slotColor,
+    required this.isDark,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final parts = sentenceWithSlot.split('___');
+    final before = parts.isNotEmpty ? parts.first : sentenceWithSlot;
+    final after = parts.length > 1 ? parts.sublist(1).join('___') : '';
+    final slotLabel = testedWord ?? '   ?   ';
+
+    return Container(
+      padding: EdgeInsets.all(14.r),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.slate950 : AppColors.slate50,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(
+          color: isDark ? AppColors.slate800 : AppColors.slate200,
+        ),
+      ),
+      child: Text.rich(
+        TextSpan(
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 17.sp,
+            height: 1.5,
+            fontWeight: FontWeight.w600,
+            color: isDark ? Colors.white : AppColors.slate900,
+          ),
+          children: [
+            TextSpan(text: before),
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                margin: EdgeInsets.symmetric(horizontal: 4.w),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+                decoration: BoxDecoration(
+                  color: slotColor.withValues(alpha: isDark ? 0.22 : 0.14),
+                  borderRadius: BorderRadius.circular(8.r),
+                  border: Border.all(color: slotColor, width: 1.5),
+                ),
+                child: Text(
+                  slotLabel,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w800,
+                    color: slotColor,
+                  ),
+                ),
+              ),
+            ),
+            TextSpan(text: after),
+          ],
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+}
+
+/// Animated naturalness meter from 0% to 100% for Learn-phase word testing.
+class CollocationNaturalnessGauge extends StatelessWidget {
+  final int score;
+  final bool? lastTestNatural;
+  final Color primaryColor;
+  final bool isDark;
+  final bool reduceMotion;
+
+  const CollocationNaturalnessGauge({
+    super.key,
+    required this.score,
+    required this.lastTestNatural,
+    required this.primaryColor,
+    required this.isDark,
+    required this.reduceMotion,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final gaugeColor = lastTestNatural == true
+        ? AppColors.emerald500
+        : (lastTestNatural == false ? AppColors.amber500 : primaryColor);
+    final label = lastTestNatural == true
+        ? '100% Native Match'
+        : (lastTestNatural == false
+              ? 'Clunky Translation ($score%)'
+              : 'Naturalness Meter');
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: Text(
+                label,
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w700,
+                  color: gaugeColor,
+                ),
+              ),
+            ),
+            Text(
+              '$score%',
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w800,
+                color: gaugeColor,
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 6.h),
+        TweenAnimationBuilder<double>(
+          tween: Tween<double>(begin: 0, end: score / 100.0),
+          duration: reduceMotion
+              ? Duration.zero
+              : const Duration(milliseconds: 300),
+          curve: Curves.easeOutCubic,
+          builder: (context, value, _) {
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(8.r),
+              child: LinearProgressIndicator(
+                value: value.clamp(0.0, 1.0),
+                minHeight: 8.h,
+                backgroundColor: isDark
+                    ? AppColors.slate800
+                    : AppColors.slate200,
+                valueColor: AlwaysStoppedAnimation<Color>(gaugeColor),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+/// Inline callout explaining why a candidate word is natural or clunky.
+class CollocationFeedbackCallout extends StatelessWidget {
+  final String message;
+  final bool isPositive;
+  final bool isDark;
+  final bool reduceMotion;
+
+  const CollocationFeedbackCallout({
+    super.key,
+    required this.message,
+    required this.isPositive,
+    required this.isDark,
+    required this.reduceMotion,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = isPositive ? AppColors.emerald500 : AppColors.amber500;
+    final box = Container(
+      padding: EdgeInsets.all(12.r),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: isDark ? 0.16 : 0.10),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: accent.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            isPositive
+                ? Icons.verified_rounded
+                : Icons.tips_and_updates_rounded,
+            color: accent,
+            size: 18.r,
+          ),
+          SizedBox(width: 8.w),
+          Expanded(
+            child: Text(
+              message,
+              softWrap: true,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 13.sp,
+                height: 1.4,
+                fontWeight: FontWeight.w600,
+                color: isDark ? Colors.white : AppColors.slate800,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (reduceMotion) return box;
+    return box.animate().fadeIn(duration: 180.ms);
+  }
+}

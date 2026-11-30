@@ -1285,15 +1285,15 @@ class GameInstructionService {
       title: "Natural Word Pairs",
       icon: Icons.join_inner_rounded,
       objective:
-          "Find the word that naturally belongs with the anchor, then confirm the complete phrase in a real sentence.",
+          "Lock two natural English word pairs from the shared word pool before time runs out.",
       rules: [
-        "Read the main anchor word",
-        "Drag the matching word to the drop zone",
-        "Review the complete sentence and confirm",
+        "Read the active sentence slot",
+        "Tap both natural partner words to lock it",
+        "Clear both sentences fast to keep your streak",
       ],
-      actionText: "Start Pairing",
+      actionText: "Start Pair Rush",
       tip:
-          "Try not to translate word-for-word. Just trust your ear and choose the pair that sounds right to you.",
+          "Don't translate word-for-word. Pick the two words that sound right together in real conversation.",
     ),
     GameSubtype.contextualUsage: GameBriefing(
       title: "Contextual Usage",

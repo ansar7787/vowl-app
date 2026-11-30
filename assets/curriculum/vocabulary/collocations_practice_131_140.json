@@ -1,695 +1,1388 @@
 {
-    "levels": "131-140",
-    "quests": [
+  "gameType": "collocations",
+  "phase": "practice",
+  "cefr": "C1",
+  "levels": "131-140",
+  "quests": [
+    {
+      "id": "VOC_COLLOCATIONS_L131_PRACTICE_Q1",
+      "level": 131,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L131",
+      "fullPolishedMessage": "PLACEHOLDER_a131q1 PLACEHOLDER_p131q1 and PLACEHOLDER_b131q1 PLACEHOLDER_r131q1.",
+      "hint": "PLACEHOLDER_hint_C1_L131_Q1",
+      "repairs": [
         {
-            "id": "VOC_COLLOCATIONS_L131_PRACTICE_Q1",
-            "level": 131,
-            "word": "STRATEGY",
-            "correctAnswer": "VIABLE",
-            "collocationPair": "STRATEGY VIABLE",
-            "options": [
-                "UNREALISTIC",
-                "IMPRACTICAL",
-                "UNWORKABLE",
-                "VIABLE"
-            ],
-            "wrongCollocations": [
-                "unrealistic strategy that fails immediately",
-                "unworkable strategy on paper only"
-            ],
-            "contextSentence": "After months of testing, the team finally settled on a genuinely ___ strategy.",
-            "conceptTitle": "Collocation Gym: STRATEGY + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "REALISTIC ENOUGH TO ACTUALLY WORK IN PRACTICE, NOT JUST IN THEORY",
-            "explanation": "VIABLE STRATEGY describes a plan that can realistically succeed. UNREALISTIC, IMPRACTICAL, and UNWORKABLE describe the opposite — a plan that sounds good but can't actually be carried out.",
-            "difficulty": 4
+          "flawedPhrase": "PLACEHOLDER_trap1_131q1 PLACEHOLDER_p131q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a131q1 PLACEHOLDER_p131q1",
+          "correctAnchor": "PLACEHOLDER_a131q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a131q1",
+            "PLACEHOLDER_trap1_131q1",
+            "PLACEHOLDER_trap2_131q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_131q1": "PLACEHOLDER_feedback1_L131_Q1",
+            "PLACEHOLDER_trap2_131q1": "PLACEHOLDER_feedback2_L131_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L131_Q1"
         },
         {
-            "id": "VOC_COLLOCATIONS_L131_PRACTICE_Q2",
-            "level": 131,
-            "word": "GROWTH",
-            "correctAnswer": "SUSTAINABLE",
-            "collocationPair": "GROWTH SUSTAINABLE",
-            "options": [
-                "SUSTAINABLE",
-                "UNSUSTAINABLE",
-                "TEMPORARY",
-                "FLEETING"
-            ],
-            "wrongCollocations": [
-                "unsustainable growth that collapses quickly",
-                "fleeting growth over one quarter"
-            ],
-            "contextSentence": "The company prioritized ___ growth over quick, short-term profits.",
-            "conceptTitle": "Collocation Gym: GROWTH + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "EXPANSION THAT CAN CONTINUE STEADILY WITHOUT RUNNING OUT OF RESOURCES OR COLLAPSING",
-            "explanation": "SUSTAINABLE GROWTH describes expansion that can continue without exhausting resources. UNSUSTAINABLE, TEMPORARY, and FLEETING describe the opposite — growth that will inevitably stop or reverse.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L131_PRACTICE_Q3",
-            "level": 131,
-            "word": "MODEL",
-            "correctAnswer": "SCALABLE",
-            "collocationPair": "MODEL SCALABLE",
-            "options": [
-                "SCALABLE",
-                "RIGID",
-                "FIXED",
-                "STATIC"
-            ],
-            "wrongCollocations": [
-                "rigid model that can't grow",
-                "static model stuck at one size"
-            ],
-            "contextSentence": "Investors were impressed by how ___ the startup's business model was.",
-            "conceptTitle": "Collocation Gym: MODEL + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "ABLE TO GROW MUCH BIGGER WITHOUT NEEDING A COMPLETELY DIFFERENT APPROACH",
-            "explanation": "SCALABLE MODEL describes a business approach that can grow larger without major changes. RIGID, FIXED, and STATIC describe the opposite — an approach that can't easily expand or adapt.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L132_PRACTICE_Q1",
-            "level": 132,
-            "word": "LEADERSHIP",
-            "correctAnswer": "DECISIVE",
-            "collocationPair": "LEADERSHIP DECISIVE",
-            "options": [
-                "INDECISIVE",
-                "DECISIVE",
-                "HESITANT",
-                "WAVERING"
-            ],
-            "wrongCollocations": [
-                "indecisive leadership during the crisis",
-                "wavering leadership under pressure"
-            ],
-            "contextSentence": "The company survived the crisis thanks to ___ leadership at the top.",
-            "conceptTitle": "Collocation Gym: LEADERSHIP + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "MAKING CLEAR CHOICES QUICKLY AND STICKING TO THEM, RATHER THAN HESITATING",
-            "explanation": "DECISIVE LEADERSHIP describes leading with clear, confident choices. INDECISIVE, HESITANT, and WAVERING describe the opposite — leadership that struggles to commit to a direction.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L132_PRACTICE_Q2",
-            "level": 132,
-            "word": "CULTURE",
-            "correctAnswer": "TOXIC",
-            "collocationPair": "CULTURE TOXIC",
-            "options": [
-                "HEALTHY",
-                "POSITIVE",
-                "TOXIC",
-                "SUPPORTIVE"
-            ],
-            "wrongCollocations": [
-                "healthy culture that damages morale",
-                "supportive culture full of harassment"
-            ],
-            "contextSentence": "Several employees quit after describing the company's ___ culture in interviews.",
-            "conceptTitle": "Collocation Gym: CULTURE + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "A WORKPLACE ENVIRONMENT THAT IS HARMFUL AND DAMAGING TO THE PEOPLE IN IT",
-            "explanation": "TOXIC CULTURE describes a harmful, damaging workplace environment. HEALTHY, POSITIVE, and SUPPORTIVE describe the opposite — an environment that helps employees thrive rather than suffer.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L132_PRACTICE_Q3",
-            "level": 132,
-            "word": "FEEDBACK",
-            "correctAnswer": "CONSTRUCTIVE",
-            "collocationPair": "FEEDBACK CONSTRUCTIVE",
-            "options": [
-                "DESTRUCTIVE",
-                "CONSTRUCTIVE",
-                "HARMFUL",
-                "DAMAGING"
-            ],
-            "wrongCollocations": [
-                "destructive feedback meant to help",
-                "harmful feedback that builds confidence"
-            ],
-            "contextSentence": "Good managers know how to deliver ___ feedback without discouraging their team.",
-            "conceptTitle": "Collocation Gym: FEEDBACK + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "MEANT TO HELP SOMEONE IMPROVE, NOT TO TEAR THEM DOWN",
-            "explanation": "CONSTRUCTIVE FEEDBACK describes feedback intended to help someone improve. DESTRUCTIVE, HARMFUL, and DAMAGING describe the opposite — feedback that hurts rather than helps.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L133_PRACTICE_Q1",
-            "level": 133,
-            "word": "DATA",
-            "correctAnswer": "ROBUST",
-            "collocationPair": "DATA ROBUST",
-            "options": [
-                "FLIMSY",
-                "SHAKY",
-                "ROBUST",
-                "UNRELIABLE"
-            ],
-            "wrongCollocations": [
-                "flimsy data used for major decisions",
-                "shaky data behind a confident claim"
-            ],
-            "contextSentence": "The policy was based on ___ data collected over more than a decade.",
-            "conceptTitle": "Collocation Gym: DATA + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "RELIABLE ENOUGH TO SUPPORT STRONG CONCLUSIONS, NOT WEAK OR EASILY QUESTIONED",
-            "explanation": "ROBUST DATA describes information reliable enough to support strong conclusions. FLIMSY, SHAKY, and UNRELIABLE describe the opposite — data too weak to be trusted.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L133_PRACTICE_Q2",
-            "level": 133,
-            "word": "CORRELATION",
-            "correctAnswer": "SPURIOUS",
-            "collocationPair": "CORRELATION SPURIOUS",
-            "options": [
-                "GENUINE",
-                "SPURIOUS",
-                "REAL",
-                "TRUE"
-            ],
-            "wrongCollocations": [
-                "genuine correlation that's actually misleading",
-                "real correlation caused by coincidence"
-            ],
-            "contextSentence": "The study revealed what turned out to be a ___ correlation between the two variables.",
-            "conceptTitle": "Collocation Gym: CORRELATION + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "A RELATIONSHIP BETWEEN TWO THINGS THAT LOOKS REAL BUT IS ACTUALLY MISLEADING OR COINCIDENTAL",
-            "explanation": "SPURIOUS CORRELATION is the precise statistical term for a misleading relationship between two things that isn't actually meaningful. GENUINE, REAL, and TRUE describe the opposite — an actual, meaningful relationship.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L133_PRACTICE_Q3",
-            "level": 133,
-            "word": "SAMPLE",
-            "correctAnswer": "REPRESENTATIVE",
-            "collocationPair": "SAMPLE REPRESENTATIVE",
-            "options": [
-                "BIASED",
-                "SKEWED",
-                "REPRESENTATIVE",
-                "LOPSIDED"
-            ],
-            "wrongCollocations": [
-                "biased sample used to guarantee results",
-                "skewed sample favoring one outcome"
-            ],
-            "contextSentence": "Researchers worked hard to ensure their survey used a truly ___ sample.",
-            "conceptTitle": "Collocation Gym: SAMPLE + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "ACCURATELY REFLECTING THE LARGER GROUP IT WAS DRAWN FROM, NOT SKEWED IN ONE DIRECTION",
-            "explanation": "REPRESENTATIVE SAMPLE describes one that accurately reflects the wider population. BIASED, SKEWED, and LOPSIDED describe the opposite — a sample that distorts the true picture of the group.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L134_PRACTICE_Q1",
-            "level": 134,
-            "word": "DIPLOMACY",
-            "correctAnswer": "SHUTTLE",
-            "collocationPair": "DIPLOMACY SHUTTLE",
-            "options": [
-                "QUIET",
-                "SILENT",
-                "PASSIVE",
-                "SHUTTLE"
-            ],
-            "wrongCollocations": [
-                "quiet diplomacy without any travel",
-                "silent diplomacy behind closed doors"
-            ],
-            "contextSentence": "The envoy engaged in weeks of ___ diplomacy between the two capitals.",
-            "conceptTitle": "Collocation Gym: DIPLOMACY + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "REPEATEDLY TRAVELING BACK AND FORTH BETWEEN TWO SIDES TO HELP THEM REACH AN AGREEMENT",
-            "explanation": "SHUTTLE DIPLOMACY is a fixed term for negotiating by repeatedly traveling between parties. QUIET, SILENT, and PASSIVE describe other qualities but don't form this specific fixed diplomatic term.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L134_PRACTICE_Q2",
-            "level": 134,
-            "word": "RELATIONS",
-            "correctAnswer": "STRAINED",
-            "collocationPair": "RELATIONS STRAINED",
-            "options": [
-                "HARMONIOUS",
-                "FRIENDLY",
-                "CORDIAL",
-                "STRAINED"
-            ],
-            "wrongCollocations": [
-                "harmonious relations despite the conflict",
-                "cordial relations amid the dispute"
-            ],
-            "contextSentence": "___ relations between the two nations worsened after the border incident.",
-            "conceptTitle": "Collocation Gym: RELATIONS + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "TENSE AND DIFFICULT BETWEEN TWO COUNTRIES, RATHER THAN FRIENDLY OR WARM",
-            "explanation": "STRAINED RELATIONS describes a tense, difficult relationship between countries. HARMONIOUS, FRIENDLY, and CORDIAL describe the opposite — a warm, cooperative relationship.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L134_PRACTICE_Q3",
-            "level": 134,
-            "word": "TALKS",
-            "correctAnswer": "STALLED",
-            "collocationPair": "TALKS STALLED",
-            "options": [
-                "PROGRESSING",
-                "STALLED",
-                "ADVANCING",
-                "FLOURISHING"
-            ],
-            "wrongCollocations": [
-                "progressing talks that keep moving forward",
-                "flourishing talks near an agreement"
-            ],
-            "contextSentence": "The peace ___ talks remained deadlocked for the third week in a row.",
-            "conceptTitle": "Collocation Gym: TALKS + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "NOT MOVING FORWARD AT ALL, STUCK WITHOUT ANY PROGRESS BEING MADE",
-            "explanation": "STALLED TALKS describes negotiations that have stopped making progress. PROGRESSING, ADVANCING, and FLOURISHING describe the opposite — talks that are moving forward successfully.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L135_PRACTICE_Q1",
-            "level": 135,
-            "word": "COVERAGE",
-            "correctAnswer": "EXTENSIVE",
-            "collocationPair": "COVERAGE EXTENSIVE",
-            "options": [
-                "SPARSE",
-                "MINIMAL",
-                "SCANT",
-                "EXTENSIVE"
-            ],
-            "wrongCollocations": [
-                "sparse coverage across major networks",
-                "scant coverage on every front page"
-            ],
-            "contextSentence": "The scandal received ___ coverage from newspapers around the world.",
-            "conceptTitle": "Collocation Gym: COVERAGE + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "REPORTING THAT GOES INTO GREAT DETAIL ACROSS MANY OUTLETS, NOT JUST A BRIEF MENTION",
-            "explanation": "EXTENSIVE COVERAGE describes detailed reporting across many outlets. SPARSE, MINIMAL, and SCANT describe the opposite — very little reporting on a topic.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L135_PRACTICE_Q2",
-            "level": 135,
-            "word": "OUTRAGE",
-            "correctAnswer": "WIDESPREAD",
-            "collocationPair": "OUTRAGE WIDESPREAD",
-            "options": [
-                "ISOLATED",
-                "WIDESPREAD",
-                "LOCALIZED",
-                "CONTAINED"
-            ],
-            "wrongCollocations": [
-                "isolated outrage from a handful of people",
-                "contained outrage limited to one office"
-            ],
-            "contextSentence": "The decision sparked ___ outrage across the entire country.",
-            "conceptTitle": "Collocation Gym: OUTRAGE + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "ANGER THAT SPREADS FAR AND WIDE AMONG THE PUBLIC, NOT LIMITED TO JUST A FEW PEOPLE",
-            "explanation": "WIDESPREAD OUTRAGE describes anger shared broadly across the public. ISOLATED, LOCALIZED, and CONTAINED describe the opposite — anger limited to a small group or area.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L135_PRACTICE_Q3",
-            "level": 135,
-            "word": "NARRATIVE",
-            "correctAnswer": "MISLEADING",
-            "collocationPair": "NARRATIVE MISLEADING",
-            "options": [
-                "ACCURATE",
-                "MISLEADING",
-                "HONEST",
-                "TRUTHFUL"
-            ],
-            "wrongCollocations": [
-                "accurate narrative designed to deceive",
-                "truthful narrative that distorts the facts"
-            ],
-            "contextSentence": "Fact-checkers found the report pushed a ___ narrative about the vote count.",
-            "conceptTitle": "Collocation Gym: NARRATIVE + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "TELLING A STORY IN A WAY THAT GIVES A FALSE OR DISTORTED IMPRESSION",
-            "explanation": "MISLEADING NARRATIVE describes a story that creates a false impression. ACCURATE, HONEST, and TRUTHFUL describe the opposite — a story that faithfully represents the facts.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L136_PRACTICE_Q1",
-            "level": 136,
-            "word": "ANALYSIS",
-            "correctAnswer": "IN-DEPTH",
-            "collocationPair": "ANALYSIS IN-DEPTH",
-            "options": [
-                "SUPERFICIAL",
-                "IN-DEPTH",
-                "SHALLOW",
-                "CURSORY"
-            ],
-            "wrongCollocations": [
-                "superficial analysis covering every detail",
-                "cursory analysis lasting several months"
-            ],
-            "contextSentence": "The consulting firm was hired to conduct an ___ analysis of the supply chain.",
-            "conceptTitle": "Collocation Gym: ANALYSIS + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "EXAMINING A TOPIC DEEPLY AND THOROUGHLY, NOT JUST SKIMMING THE SURFACE",
-            "explanation": "IN-DEPTH ANALYSIS describes a thorough, detailed examination. SUPERFICIAL, SHALLOW, and CURSORY describe the opposite — a quick, incomplete look that misses important details.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L136_PRACTICE_Q2",
-            "level": 136,
-            "word": "TREND",
-            "correctAnswer": "EMERGING",
-            "collocationPair": "TREND EMERGING",
-            "options": [
-                "DECLINING",
-                "FADING",
-                "EMERGING",
-                "VANISHING"
-            ],
-            "wrongCollocations": [
-                "declining trend that just appeared",
-                "vanishing trend gaining new followers"
-            ],
-            "contextSentence": "Analysts identified remote work as an ___ trend well before the pandemic.",
-            "conceptTitle": "Collocation Gym: TREND + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "A PATTERN THAT IS JUST STARTING TO APPEAR, NOT ONE THAT'S ALREADY FADING AWAY",
-            "explanation": "EMERGING TREND describes a pattern that is just beginning to appear. DECLINING, FADING, and VANISHING describe the opposite — a pattern that is disappearing rather than growing.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L136_PRACTICE_Q3",
-            "level": 136,
-            "word": "OUTLOOK",
-            "correctAnswer": "BLEAK",
-            "collocationPair": "OUTLOOK BLEAK",
-            "options": [
-                "BRIGHT",
-                "PROMISING",
-                "ROSY",
-                "BLEAK"
-            ],
-            "wrongCollocations": [
-                "bright outlook for the struggling industry",
-                "rosy outlook amid the recession"
-            ],
-            "contextSentence": "Economists painted a ___ outlook for the industry over the next five years.",
-            "conceptTitle": "Collocation Gym: OUTLOOK + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "A FUTURE THAT LOOKS DIFFICULT OR DISCOURAGING, NOT HOPEFUL OR PROMISING",
-            "explanation": "BLEAK OUTLOOK describes a discouraging view of the future. BRIGHT, PROMISING, and ROSY describe the opposite — a hopeful, positive view of what's ahead.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L137_PRACTICE_Q1",
-            "level": 137,
-            "word": "PITCH",
-            "correctAnswer": "PERSUASIVE",
-            "collocationPair": "PITCH PERSUASIVE",
-            "options": [
-                "PERSUASIVE",
-                "UNCONVINCING",
-                "WEAK",
-                "FLAT"
-            ],
-            "wrongCollocations": [
-                "unconvincing pitch that won every investor",
-                "flat pitch that secured full funding"
-            ],
-            "contextSentence": "The founders delivered a remarkably ___ pitch to the panel of investors.",
-            "conceptTitle": "Collocation Gym: PITCH + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "CONVINCING ENOUGH TO MAKE INVESTORS WANT TO SAY YES",
-            "explanation": "PERSUASIVE PITCH describes one convincing enough to win support. UNCONVINCING, WEAK, and FLAT describe the opposite — a pitch that fails to win anyone over.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L137_PRACTICE_Q2",
-            "level": 137,
-            "word": "VISUALS",
-            "correctAnswer": "STRIKING",
-            "collocationPair": "VISUALS STRIKING",
-            "options": [
-                "BLAND",
-                "DULL",
-                "DRAB",
-                "STRIKING"
-            ],
-            "wrongCollocations": [
-                "bland visuals everyone remembered",
-                "drab visuals that stunned the audience"
-            ],
-            "contextSentence": "The designer created ___ visuals that made the whole presentation memorable.",
-            "conceptTitle": "Collocation Gym: VISUALS + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "IMAGES OR GRAPHICS THAT GRAB ATTENTION IMMEDIATELY, NOT DULL OR FORGETTABLE",
-            "explanation": "STRIKING VISUALS describes graphics that immediately grab attention. BLAND, DULL, and DRAB describe the opposite — visuals that fail to stand out or engage the audience.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L137_PRACTICE_Q3",
-            "level": 137,
-            "word": "AUDIENCE",
-            "correctAnswer": "CAPTIVATED",
-            "collocationPair": "AUDIENCE CAPTIVATED",
-            "options": [
-                "BORED",
-                "DISINTERESTED",
-                "INDIFFERENT",
-                "CAPTIVATED"
-            ],
-            "wrongCollocations": [
-                "bored audience hanging on every word",
-                "indifferent audience leaning forward in their seats"
-            ],
-            "contextSentence": "By the end of the story, she had a completely ___ audience.",
-            "conceptTitle": "Collocation Gym: AUDIENCE + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "SO INTERESTED AND ENGAGED THAT THEY CAN'T LOOK AWAY, NOT DISTRACTED OR BORED",
-            "explanation": "CAPTIVATED AUDIENCE describes one that is fully engaged and interested. BORED, DISINTERESTED, and INDIFFERENT describe the opposite — an audience that isn't paying attention at all.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L138_PRACTICE_Q1",
-            "level": 138,
-            "word": "CEASEFIRE",
-            "correctAnswer": "FRAGILE",
-            "collocationPair": "CEASEFIRE FRAGILE",
-            "options": [
-                "STABLE",
-                "SOLID",
-                "FRAGILE",
-                "SECURE"
-            ],
-            "wrongCollocations": [
-                "stable ceasefire that no one worries about",
-                "secure ceasefire guaranteed to hold"
-            ],
-            "contextSentence": "Aid workers warned that the ___ ceasefire could collapse at any moment.",
-            "conceptTitle": "Collocation Gym: CEASEFIRE + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "AT RISK OF COLLAPSING AT ANY MOMENT, NOT SOLID OR DEPENDABLE",
-            "explanation": "FRAGILE CEASEFIRE describes a truce that could easily break down. STABLE, SOLID, and SECURE describe the opposite — an agreement that is reliably holding.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L138_PRACTICE_Q2",
-            "level": 138,
-            "word": "ALLIANCE",
-            "correctAnswer": "UNEASY",
-            "collocationPair": "ALLIANCE UNEASY",
-            "options": [
-                "COMFORTABLE",
-                "UNEASY",
-                "STABLE",
-                "SECURE"
-            ],
-            "wrongCollocations": [
-                "comfortable alliance built on deep trust",
-                "secure alliance with no tension"
-            ],
-            "contextSentence": "The two rival parties formed an ___ alliance to pass the bill.",
-            "conceptTitle": "Collocation Gym: ALLIANCE + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "A PARTNERSHIP WHERE BOTH SIDES REMAIN SUSPICIOUS OR UNCOMFORTABLE, EVEN THOUGH THEY'RE COOPERATING",
-            "explanation": "UNEASY ALLIANCE describes a partnership marked by suspicion despite cooperation. COMFORTABLE, STABLE, and SECURE describe the opposite — a partnership built on mutual trust and ease.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L138_PRACTICE_Q3",
-            "level": 138,
-            "word": "TRUCE",
-            "correctAnswer": "TENUOUS",
-            "collocationPair": "TRUCE TENUOUS",
-            "options": [
-                "FIRM",
-                "SOLID",
-                "SECURE",
-                "TENUOUS"
-            ],
-            "wrongCollocations": [
-                "firm truce expected to last for decades",
-                "solid truce that surprised no one"
-            ],
-            "contextSentence": "The two gangs maintained a ___ truce that lasted only a few weeks.",
-            "conceptTitle": "Collocation Gym: TRUCE + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "WEAK AND LIKELY TO BREAK DOWN SOON, NOT DEPENDABLE OR LASTING",
-            "explanation": "TENUOUS TRUCE describes an agreement that is weak and likely to fail. FIRM, SOLID, and SECURE describe the opposite — a truce that is holding strong and dependable.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L139_PRACTICE_Q1",
-            "level": 139,
-            "word": "REASONING",
-            "correctAnswer": "CIRCULAR",
-            "collocationPair": "REASONING CIRCULAR",
-            "options": [
-                "CIRCULAR",
-                "LINEAR",
-                "DIRECT",
-                "STRAIGHTFORWARD"
-            ],
-            "wrongCollocations": [
-                "linear reasoning that assumes its conclusion",
-                "direct reasoning based on itself"
-            ],
-            "contextSentence": "The professor pointed out that the student's essay relied on ___ reasoning.",
-            "conceptTitle": "Collocation Gym: REASONING + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "AN ARGUMENT THAT ASSUMES THE VERY THING IT'S TRYING TO PROVE",
-            "explanation": "CIRCULAR REASONING is a fixed logical term for an argument that assumes its own conclusion. LINEAR, DIRECT, and STRAIGHTFORWARD describe other qualities but don't form this specific fixed logical term.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L139_PRACTICE_Q2",
-            "level": 139,
-            "word": "FALLACY",
-            "correctAnswer": "LOGICAL",
-            "collocationPair": "FALLACY LOGICAL",
-            "options": [
-                "EMOTIONAL",
-                "LOGICAL",
-                "RATIONAL",
-                "PRACTICAL"
-            ],
-            "wrongCollocations": [
-                "emotional fallacy in the structure of an argument",
-                "practical fallacy that breaks logic"
-            ],
-            "contextSentence": "Claiming a product is safe just because it's popular is a classic ___ fallacy.",
-            "conceptTitle": "Collocation Gym: FALLACY + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "A MISTAKE IN THE STRUCTURE OF AN ARGUMENT THAT MAKES IT INVALID",
-            "explanation": "LOGICAL FALLACY is the fixed term for a flaw in the structure of reasoning. EMOTIONAL, RATIONAL, and PRACTICAL describe other qualities but don't form this specific fixed philosophical term.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L139_PRACTICE_Q3",
-            "level": 139,
-            "word": "BIAS",
-            "correctAnswer": "INHERENT",
-            "collocationPair": "BIAS INHERENT",
-            "options": [
-                "OBVIOUS",
-                "CLEAR",
-                "APPARENT",
-                "INHERENT"
-            ],
-            "wrongCollocations": [
-                "obvious bias hidden deep in the system",
-                "apparent bias no one can detect"
-            ],
-            "contextSentence": "Researchers are working to identify ___ bias in the hiring algorithm.",
-            "conceptTitle": "Collocation Gym: BIAS + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "BUILT SO DEEPLY INTO A SYSTEM THAT IT'S HARD TO EVEN NOTICE, RATHER THAN OBVIOUS ON THE SURFACE",
-            "explanation": "INHERENT BIAS describes a fundamental bias built into a system, often invisible at first glance. OBVIOUS, CLEAR, and APPARENT describe bias that is easy to spot, which contradicts the idea of something built deeply into a structure.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L140_PRACTICE_Q1",
-            "level": 140,
-            "word": "EFFORT",
-            "correctAnswer": "CONCERTED",
-            "collocationPair": "EFFORT CONCERTED",
-            "options": [
-                "SEPARATE",
-                "INDIVIDUAL",
-                "ISOLATED",
-                "CONCERTED"
-            ],
-            "wrongCollocations": [
-                "separate effort with no coordination",
-                "isolated effort by one department"
-            ],
-            "contextSentence": "It took a ___ effort from every department to launch the product on time.",
-            "conceptTitle": "Collocation Gym: EFFORT + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "MANY PEOPLE OR GROUPS WORKING TOGETHER TOWARD ONE SHARED GOAL, NOT ACTING SEPARATELY",
-            "explanation": "CONCERTED EFFORT is a fixed term for coordinated action toward a shared goal. SEPARATE, INDIVIDUAL, and ISOLATED describe the opposite — people acting independently rather than together.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L140_PRACTICE_Q2",
-            "level": 140,
-            "word": "SOLUTION",
-            "correctAnswer": "VIABLE",
-            "collocationPair": "SOLUTION VIABLE",
-            "options": [
-                "VIABLE",
-                "UNWORKABLE",
-                "IMPRACTICAL",
-                "UNREALISTIC"
-            ],
-            "wrongCollocations": [
-                "unworkable solution everyone adopted",
-                "impractical solution used successfully worldwide"
-            ],
-            "contextSentence": "After weeks of debate, the committee finally agreed on a ___ solution.",
-            "conceptTitle": "Collocation Gym: SOLUTION + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "REALISTIC ENOUGH TO ACTUALLY WORK, NOT JUST THEORETICALLY POSSIBLE",
-            "explanation": "VIABLE SOLUTION describes one that could realistically be put into practice, just like a VIABLE STRATEGY. UNWORKABLE, IMPRACTICAL, and UNREALISTIC describe the opposite — an idea that sounds good but can't actually succeed.",
-            "difficulty": 4
-        },
-        {
-            "id": "VOC_COLLOCATIONS_L140_PRACTICE_Q3",
-            "level": 140,
-            "word": "DISCOVERY",
-            "correctAnswer": "GROUNDBREAKING",
-            "collocationPair": "DISCOVERY GROUNDBREAKING",
-            "options": [
-                "TRIVIAL",
-                "GROUNDBREAKING",
-                "MINOR",
-                "INSIGNIFICANT"
-            ],
-            "wrongCollocations": [
-                "trivial discovery that changed the entire field",
-                "minor discovery that earned a Nobel Prize"
-            ],
-            "contextSentence": "The team's ___ discovery reshaped how scientists understand the disease.",
-            "conceptTitle": "Collocation Gym: DISCOVERY + ?",
-            "instruction": "Select the word that forms a natural, native collocation.",
-            "hint": "SO IMPORTANT THAT IT CHANGES THE ENTIRE WAY EXPERTS UNDERSTAND A FIELD",
-            "explanation": "GROUNDBREAKING DISCOVERY describes a finding significant enough to transform an entire field. TRIVIAL, MINOR, and INSIGNIFICANT describe the opposite — a finding of little importance or consequence.",
-            "difficulty": 4
+          "flawedPhrase": "PLACEHOLDER_trap3_131q1 PLACEHOLDER_r131q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b131q1 PLACEHOLDER_r131q1",
+          "correctAnchor": "PLACEHOLDER_b131q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b131q1",
+            "PLACEHOLDER_trap3_131q1",
+            "PLACEHOLDER_trap4_131q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_131q1": "PLACEHOLDER_feedback3_L131_Q1",
+            "PLACEHOLDER_trap4_131q1": "PLACEHOLDER_feedback4_L131_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L131_Q1"
         }
-    ]
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L131_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L131_PRACTICE_Q2",
+      "level": 131,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L131",
+      "fullPolishedMessage": "PLACEHOLDER_a131q2 PLACEHOLDER_p131q2 and PLACEHOLDER_b131q2 PLACEHOLDER_r131q2.",
+      "hint": "PLACEHOLDER_hint_C1_L131_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_131q2 PLACEHOLDER_p131q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a131q2 PLACEHOLDER_p131q2",
+          "correctAnchor": "PLACEHOLDER_a131q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a131q2",
+            "PLACEHOLDER_trap1_131q2",
+            "PLACEHOLDER_trap2_131q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_131q2": "PLACEHOLDER_feedback1_L131_Q2",
+            "PLACEHOLDER_trap2_131q2": "PLACEHOLDER_feedback2_L131_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L131_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_131q2 PLACEHOLDER_r131q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b131q2 PLACEHOLDER_r131q2",
+          "correctAnchor": "PLACEHOLDER_b131q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b131q2",
+            "PLACEHOLDER_trap3_131q2",
+            "PLACEHOLDER_trap4_131q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_131q2": "PLACEHOLDER_feedback3_L131_Q2",
+            "PLACEHOLDER_trap4_131q2": "PLACEHOLDER_feedback4_L131_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L131_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L131_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L131_PRACTICE_Q3",
+      "level": 131,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L131",
+      "fullPolishedMessage": "PLACEHOLDER_a131q3 PLACEHOLDER_p131q3 and PLACEHOLDER_b131q3 PLACEHOLDER_r131q3.",
+      "hint": "PLACEHOLDER_hint_C1_L131_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_131q3 PLACEHOLDER_p131q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a131q3 PLACEHOLDER_p131q3",
+          "correctAnchor": "PLACEHOLDER_a131q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a131q3",
+            "PLACEHOLDER_trap1_131q3",
+            "PLACEHOLDER_trap2_131q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_131q3": "PLACEHOLDER_feedback1_L131_Q3",
+            "PLACEHOLDER_trap2_131q3": "PLACEHOLDER_feedback2_L131_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L131_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_131q3 PLACEHOLDER_r131q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b131q3 PLACEHOLDER_r131q3",
+          "correctAnchor": "PLACEHOLDER_b131q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b131q3",
+            "PLACEHOLDER_trap3_131q3",
+            "PLACEHOLDER_trap4_131q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_131q3": "PLACEHOLDER_feedback3_L131_Q3",
+            "PLACEHOLDER_trap4_131q3": "PLACEHOLDER_feedback4_L131_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L131_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L131_Q3"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L132_PRACTICE_Q1",
+      "level": 132,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L132",
+      "fullPolishedMessage": "PLACEHOLDER_a132q1 PLACEHOLDER_p132q1 and PLACEHOLDER_b132q1 PLACEHOLDER_r132q1.",
+      "hint": "PLACEHOLDER_hint_C1_L132_Q1",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_132q1 PLACEHOLDER_p132q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a132q1 PLACEHOLDER_p132q1",
+          "correctAnchor": "PLACEHOLDER_a132q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a132q1",
+            "PLACEHOLDER_trap1_132q1",
+            "PLACEHOLDER_trap2_132q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_132q1": "PLACEHOLDER_feedback1_L132_Q1",
+            "PLACEHOLDER_trap2_132q1": "PLACEHOLDER_feedback2_L132_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L132_Q1"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_132q1 PLACEHOLDER_r132q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b132q1 PLACEHOLDER_r132q1",
+          "correctAnchor": "PLACEHOLDER_b132q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b132q1",
+            "PLACEHOLDER_trap3_132q1",
+            "PLACEHOLDER_trap4_132q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_132q1": "PLACEHOLDER_feedback3_L132_Q1",
+            "PLACEHOLDER_trap4_132q1": "PLACEHOLDER_feedback4_L132_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L132_Q1"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L132_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L132_PRACTICE_Q2",
+      "level": 132,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L132",
+      "fullPolishedMessage": "PLACEHOLDER_a132q2 PLACEHOLDER_p132q2 and PLACEHOLDER_b132q2 PLACEHOLDER_r132q2.",
+      "hint": "PLACEHOLDER_hint_C1_L132_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_132q2 PLACEHOLDER_p132q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a132q2 PLACEHOLDER_p132q2",
+          "correctAnchor": "PLACEHOLDER_a132q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a132q2",
+            "PLACEHOLDER_trap1_132q2",
+            "PLACEHOLDER_trap2_132q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_132q2": "PLACEHOLDER_feedback1_L132_Q2",
+            "PLACEHOLDER_trap2_132q2": "PLACEHOLDER_feedback2_L132_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L132_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_132q2 PLACEHOLDER_r132q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b132q2 PLACEHOLDER_r132q2",
+          "correctAnchor": "PLACEHOLDER_b132q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b132q2",
+            "PLACEHOLDER_trap3_132q2",
+            "PLACEHOLDER_trap4_132q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_132q2": "PLACEHOLDER_feedback3_L132_Q2",
+            "PLACEHOLDER_trap4_132q2": "PLACEHOLDER_feedback4_L132_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L132_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L132_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L132_PRACTICE_Q3",
+      "level": 132,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L132",
+      "fullPolishedMessage": "PLACEHOLDER_a132q3 PLACEHOLDER_p132q3 and PLACEHOLDER_b132q3 PLACEHOLDER_r132q3.",
+      "hint": "PLACEHOLDER_hint_C1_L132_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_132q3 PLACEHOLDER_p132q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a132q3 PLACEHOLDER_p132q3",
+          "correctAnchor": "PLACEHOLDER_a132q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a132q3",
+            "PLACEHOLDER_trap1_132q3",
+            "PLACEHOLDER_trap2_132q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_132q3": "PLACEHOLDER_feedback1_L132_Q3",
+            "PLACEHOLDER_trap2_132q3": "PLACEHOLDER_feedback2_L132_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L132_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_132q3 PLACEHOLDER_r132q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b132q3 PLACEHOLDER_r132q3",
+          "correctAnchor": "PLACEHOLDER_b132q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b132q3",
+            "PLACEHOLDER_trap3_132q3",
+            "PLACEHOLDER_trap4_132q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_132q3": "PLACEHOLDER_feedback3_L132_Q3",
+            "PLACEHOLDER_trap4_132q3": "PLACEHOLDER_feedback4_L132_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L132_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L132_Q3"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L133_PRACTICE_Q1",
+      "level": 133,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L133",
+      "fullPolishedMessage": "PLACEHOLDER_a133q1 PLACEHOLDER_p133q1 and PLACEHOLDER_b133q1 PLACEHOLDER_r133q1.",
+      "hint": "PLACEHOLDER_hint_C1_L133_Q1",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_133q1 PLACEHOLDER_p133q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a133q1 PLACEHOLDER_p133q1",
+          "correctAnchor": "PLACEHOLDER_a133q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a133q1",
+            "PLACEHOLDER_trap1_133q1",
+            "PLACEHOLDER_trap2_133q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_133q1": "PLACEHOLDER_feedback1_L133_Q1",
+            "PLACEHOLDER_trap2_133q1": "PLACEHOLDER_feedback2_L133_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L133_Q1"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_133q1 PLACEHOLDER_r133q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b133q1 PLACEHOLDER_r133q1",
+          "correctAnchor": "PLACEHOLDER_b133q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b133q1",
+            "PLACEHOLDER_trap3_133q1",
+            "PLACEHOLDER_trap4_133q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_133q1": "PLACEHOLDER_feedback3_L133_Q1",
+            "PLACEHOLDER_trap4_133q1": "PLACEHOLDER_feedback4_L133_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L133_Q1"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L133_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L133_PRACTICE_Q2",
+      "level": 133,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L133",
+      "fullPolishedMessage": "PLACEHOLDER_a133q2 PLACEHOLDER_p133q2 and PLACEHOLDER_b133q2 PLACEHOLDER_r133q2.",
+      "hint": "PLACEHOLDER_hint_C1_L133_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_133q2 PLACEHOLDER_p133q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a133q2 PLACEHOLDER_p133q2",
+          "correctAnchor": "PLACEHOLDER_a133q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a133q2",
+            "PLACEHOLDER_trap1_133q2",
+            "PLACEHOLDER_trap2_133q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_133q2": "PLACEHOLDER_feedback1_L133_Q2",
+            "PLACEHOLDER_trap2_133q2": "PLACEHOLDER_feedback2_L133_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L133_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_133q2 PLACEHOLDER_r133q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b133q2 PLACEHOLDER_r133q2",
+          "correctAnchor": "PLACEHOLDER_b133q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b133q2",
+            "PLACEHOLDER_trap3_133q2",
+            "PLACEHOLDER_trap4_133q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_133q2": "PLACEHOLDER_feedback3_L133_Q2",
+            "PLACEHOLDER_trap4_133q2": "PLACEHOLDER_feedback4_L133_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L133_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L133_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L133_PRACTICE_Q3",
+      "level": 133,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L133",
+      "fullPolishedMessage": "PLACEHOLDER_a133q3 PLACEHOLDER_p133q3 and PLACEHOLDER_b133q3 PLACEHOLDER_r133q3.",
+      "hint": "PLACEHOLDER_hint_C1_L133_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_133q3 PLACEHOLDER_p133q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a133q3 PLACEHOLDER_p133q3",
+          "correctAnchor": "PLACEHOLDER_a133q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a133q3",
+            "PLACEHOLDER_trap1_133q3",
+            "PLACEHOLDER_trap2_133q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_133q3": "PLACEHOLDER_feedback1_L133_Q3",
+            "PLACEHOLDER_trap2_133q3": "PLACEHOLDER_feedback2_L133_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L133_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_133q3 PLACEHOLDER_r133q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b133q3 PLACEHOLDER_r133q3",
+          "correctAnchor": "PLACEHOLDER_b133q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b133q3",
+            "PLACEHOLDER_trap3_133q3",
+            "PLACEHOLDER_trap4_133q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_133q3": "PLACEHOLDER_feedback3_L133_Q3",
+            "PLACEHOLDER_trap4_133q3": "PLACEHOLDER_feedback4_L133_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L133_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L133_Q3"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L134_PRACTICE_Q1",
+      "level": 134,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L134",
+      "fullPolishedMessage": "PLACEHOLDER_a134q1 PLACEHOLDER_p134q1 and PLACEHOLDER_b134q1 PLACEHOLDER_r134q1.",
+      "hint": "PLACEHOLDER_hint_C1_L134_Q1",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_134q1 PLACEHOLDER_p134q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a134q1 PLACEHOLDER_p134q1",
+          "correctAnchor": "PLACEHOLDER_a134q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a134q1",
+            "PLACEHOLDER_trap1_134q1",
+            "PLACEHOLDER_trap2_134q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_134q1": "PLACEHOLDER_feedback1_L134_Q1",
+            "PLACEHOLDER_trap2_134q1": "PLACEHOLDER_feedback2_L134_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L134_Q1"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_134q1 PLACEHOLDER_r134q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b134q1 PLACEHOLDER_r134q1",
+          "correctAnchor": "PLACEHOLDER_b134q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b134q1",
+            "PLACEHOLDER_trap3_134q1",
+            "PLACEHOLDER_trap4_134q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_134q1": "PLACEHOLDER_feedback3_L134_Q1",
+            "PLACEHOLDER_trap4_134q1": "PLACEHOLDER_feedback4_L134_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L134_Q1"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L134_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L134_PRACTICE_Q2",
+      "level": 134,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L134",
+      "fullPolishedMessage": "PLACEHOLDER_a134q2 PLACEHOLDER_p134q2 and PLACEHOLDER_b134q2 PLACEHOLDER_r134q2.",
+      "hint": "PLACEHOLDER_hint_C1_L134_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_134q2 PLACEHOLDER_p134q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a134q2 PLACEHOLDER_p134q2",
+          "correctAnchor": "PLACEHOLDER_a134q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a134q2",
+            "PLACEHOLDER_trap1_134q2",
+            "PLACEHOLDER_trap2_134q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_134q2": "PLACEHOLDER_feedback1_L134_Q2",
+            "PLACEHOLDER_trap2_134q2": "PLACEHOLDER_feedback2_L134_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L134_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_134q2 PLACEHOLDER_r134q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b134q2 PLACEHOLDER_r134q2",
+          "correctAnchor": "PLACEHOLDER_b134q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b134q2",
+            "PLACEHOLDER_trap3_134q2",
+            "PLACEHOLDER_trap4_134q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_134q2": "PLACEHOLDER_feedback3_L134_Q2",
+            "PLACEHOLDER_trap4_134q2": "PLACEHOLDER_feedback4_L134_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L134_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L134_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L134_PRACTICE_Q3",
+      "level": 134,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L134",
+      "fullPolishedMessage": "PLACEHOLDER_a134q3 PLACEHOLDER_p134q3 and PLACEHOLDER_b134q3 PLACEHOLDER_r134q3.",
+      "hint": "PLACEHOLDER_hint_C1_L134_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_134q3 PLACEHOLDER_p134q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a134q3 PLACEHOLDER_p134q3",
+          "correctAnchor": "PLACEHOLDER_a134q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a134q3",
+            "PLACEHOLDER_trap1_134q3",
+            "PLACEHOLDER_trap2_134q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_134q3": "PLACEHOLDER_feedback1_L134_Q3",
+            "PLACEHOLDER_trap2_134q3": "PLACEHOLDER_feedback2_L134_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L134_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_134q3 PLACEHOLDER_r134q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b134q3 PLACEHOLDER_r134q3",
+          "correctAnchor": "PLACEHOLDER_b134q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b134q3",
+            "PLACEHOLDER_trap3_134q3",
+            "PLACEHOLDER_trap4_134q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_134q3": "PLACEHOLDER_feedback3_L134_Q3",
+            "PLACEHOLDER_trap4_134q3": "PLACEHOLDER_feedback4_L134_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L134_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L134_Q3"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L135_PRACTICE_Q1",
+      "level": 135,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L135",
+      "fullPolishedMessage": "PLACEHOLDER_a135q1 PLACEHOLDER_p135q1 and PLACEHOLDER_b135q1 PLACEHOLDER_r135q1.",
+      "hint": "PLACEHOLDER_hint_C1_L135_Q1",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_135q1 PLACEHOLDER_p135q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a135q1 PLACEHOLDER_p135q1",
+          "correctAnchor": "PLACEHOLDER_a135q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a135q1",
+            "PLACEHOLDER_trap1_135q1",
+            "PLACEHOLDER_trap2_135q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_135q1": "PLACEHOLDER_feedback1_L135_Q1",
+            "PLACEHOLDER_trap2_135q1": "PLACEHOLDER_feedback2_L135_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L135_Q1"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_135q1 PLACEHOLDER_r135q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b135q1 PLACEHOLDER_r135q1",
+          "correctAnchor": "PLACEHOLDER_b135q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b135q1",
+            "PLACEHOLDER_trap3_135q1",
+            "PLACEHOLDER_trap4_135q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_135q1": "PLACEHOLDER_feedback3_L135_Q1",
+            "PLACEHOLDER_trap4_135q1": "PLACEHOLDER_feedback4_L135_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L135_Q1"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L135_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L135_PRACTICE_Q2",
+      "level": 135,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L135",
+      "fullPolishedMessage": "PLACEHOLDER_a135q2 PLACEHOLDER_p135q2 and PLACEHOLDER_b135q2 PLACEHOLDER_r135q2.",
+      "hint": "PLACEHOLDER_hint_C1_L135_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_135q2 PLACEHOLDER_p135q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a135q2 PLACEHOLDER_p135q2",
+          "correctAnchor": "PLACEHOLDER_a135q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a135q2",
+            "PLACEHOLDER_trap1_135q2",
+            "PLACEHOLDER_trap2_135q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_135q2": "PLACEHOLDER_feedback1_L135_Q2",
+            "PLACEHOLDER_trap2_135q2": "PLACEHOLDER_feedback2_L135_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L135_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_135q2 PLACEHOLDER_r135q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b135q2 PLACEHOLDER_r135q2",
+          "correctAnchor": "PLACEHOLDER_b135q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b135q2",
+            "PLACEHOLDER_trap3_135q2",
+            "PLACEHOLDER_trap4_135q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_135q2": "PLACEHOLDER_feedback3_L135_Q2",
+            "PLACEHOLDER_trap4_135q2": "PLACEHOLDER_feedback4_L135_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L135_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L135_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L135_PRACTICE_Q3",
+      "level": 135,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L135",
+      "fullPolishedMessage": "PLACEHOLDER_a135q3 PLACEHOLDER_p135q3 and PLACEHOLDER_b135q3 PLACEHOLDER_r135q3.",
+      "hint": "PLACEHOLDER_hint_C1_L135_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_135q3 PLACEHOLDER_p135q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a135q3 PLACEHOLDER_p135q3",
+          "correctAnchor": "PLACEHOLDER_a135q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a135q3",
+            "PLACEHOLDER_trap1_135q3",
+            "PLACEHOLDER_trap2_135q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_135q3": "PLACEHOLDER_feedback1_L135_Q3",
+            "PLACEHOLDER_trap2_135q3": "PLACEHOLDER_feedback2_L135_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L135_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_135q3 PLACEHOLDER_r135q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b135q3 PLACEHOLDER_r135q3",
+          "correctAnchor": "PLACEHOLDER_b135q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b135q3",
+            "PLACEHOLDER_trap3_135q3",
+            "PLACEHOLDER_trap4_135q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_135q3": "PLACEHOLDER_feedback3_L135_Q3",
+            "PLACEHOLDER_trap4_135q3": "PLACEHOLDER_feedback4_L135_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L135_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L135_Q3"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L136_PRACTICE_Q1",
+      "level": 136,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L136",
+      "fullPolishedMessage": "PLACEHOLDER_a136q1 PLACEHOLDER_p136q1 and PLACEHOLDER_b136q1 PLACEHOLDER_r136q1.",
+      "hint": "PLACEHOLDER_hint_C1_L136_Q1",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_136q1 PLACEHOLDER_p136q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a136q1 PLACEHOLDER_p136q1",
+          "correctAnchor": "PLACEHOLDER_a136q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a136q1",
+            "PLACEHOLDER_trap1_136q1",
+            "PLACEHOLDER_trap2_136q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_136q1": "PLACEHOLDER_feedback1_L136_Q1",
+            "PLACEHOLDER_trap2_136q1": "PLACEHOLDER_feedback2_L136_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L136_Q1"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_136q1 PLACEHOLDER_r136q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b136q1 PLACEHOLDER_r136q1",
+          "correctAnchor": "PLACEHOLDER_b136q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b136q1",
+            "PLACEHOLDER_trap3_136q1",
+            "PLACEHOLDER_trap4_136q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_136q1": "PLACEHOLDER_feedback3_L136_Q1",
+            "PLACEHOLDER_trap4_136q1": "PLACEHOLDER_feedback4_L136_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L136_Q1"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L136_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L136_PRACTICE_Q2",
+      "level": 136,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L136",
+      "fullPolishedMessage": "PLACEHOLDER_a136q2 PLACEHOLDER_p136q2 and PLACEHOLDER_b136q2 PLACEHOLDER_r136q2.",
+      "hint": "PLACEHOLDER_hint_C1_L136_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_136q2 PLACEHOLDER_p136q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a136q2 PLACEHOLDER_p136q2",
+          "correctAnchor": "PLACEHOLDER_a136q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a136q2",
+            "PLACEHOLDER_trap1_136q2",
+            "PLACEHOLDER_trap2_136q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_136q2": "PLACEHOLDER_feedback1_L136_Q2",
+            "PLACEHOLDER_trap2_136q2": "PLACEHOLDER_feedback2_L136_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L136_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_136q2 PLACEHOLDER_r136q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b136q2 PLACEHOLDER_r136q2",
+          "correctAnchor": "PLACEHOLDER_b136q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b136q2",
+            "PLACEHOLDER_trap3_136q2",
+            "PLACEHOLDER_trap4_136q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_136q2": "PLACEHOLDER_feedback3_L136_Q2",
+            "PLACEHOLDER_trap4_136q2": "PLACEHOLDER_feedback4_L136_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L136_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L136_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L136_PRACTICE_Q3",
+      "level": 136,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L136",
+      "fullPolishedMessage": "PLACEHOLDER_a136q3 PLACEHOLDER_p136q3 and PLACEHOLDER_b136q3 PLACEHOLDER_r136q3.",
+      "hint": "PLACEHOLDER_hint_C1_L136_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_136q3 PLACEHOLDER_p136q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a136q3 PLACEHOLDER_p136q3",
+          "correctAnchor": "PLACEHOLDER_a136q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a136q3",
+            "PLACEHOLDER_trap1_136q3",
+            "PLACEHOLDER_trap2_136q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_136q3": "PLACEHOLDER_feedback1_L136_Q3",
+            "PLACEHOLDER_trap2_136q3": "PLACEHOLDER_feedback2_L136_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L136_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_136q3 PLACEHOLDER_r136q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b136q3 PLACEHOLDER_r136q3",
+          "correctAnchor": "PLACEHOLDER_b136q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b136q3",
+            "PLACEHOLDER_trap3_136q3",
+            "PLACEHOLDER_trap4_136q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_136q3": "PLACEHOLDER_feedback3_L136_Q3",
+            "PLACEHOLDER_trap4_136q3": "PLACEHOLDER_feedback4_L136_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L136_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L136_Q3"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L137_PRACTICE_Q1",
+      "level": 137,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L137",
+      "fullPolishedMessage": "PLACEHOLDER_a137q1 PLACEHOLDER_p137q1 and PLACEHOLDER_b137q1 PLACEHOLDER_r137q1.",
+      "hint": "PLACEHOLDER_hint_C1_L137_Q1",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_137q1 PLACEHOLDER_p137q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a137q1 PLACEHOLDER_p137q1",
+          "correctAnchor": "PLACEHOLDER_a137q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a137q1",
+            "PLACEHOLDER_trap1_137q1",
+            "PLACEHOLDER_trap2_137q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_137q1": "PLACEHOLDER_feedback1_L137_Q1",
+            "PLACEHOLDER_trap2_137q1": "PLACEHOLDER_feedback2_L137_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L137_Q1"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_137q1 PLACEHOLDER_r137q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b137q1 PLACEHOLDER_r137q1",
+          "correctAnchor": "PLACEHOLDER_b137q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b137q1",
+            "PLACEHOLDER_trap3_137q1",
+            "PLACEHOLDER_trap4_137q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_137q1": "PLACEHOLDER_feedback3_L137_Q1",
+            "PLACEHOLDER_trap4_137q1": "PLACEHOLDER_feedback4_L137_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L137_Q1"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L137_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L137_PRACTICE_Q2",
+      "level": 137,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L137",
+      "fullPolishedMessage": "PLACEHOLDER_a137q2 PLACEHOLDER_p137q2 and PLACEHOLDER_b137q2 PLACEHOLDER_r137q2.",
+      "hint": "PLACEHOLDER_hint_C1_L137_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_137q2 PLACEHOLDER_p137q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a137q2 PLACEHOLDER_p137q2",
+          "correctAnchor": "PLACEHOLDER_a137q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a137q2",
+            "PLACEHOLDER_trap1_137q2",
+            "PLACEHOLDER_trap2_137q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_137q2": "PLACEHOLDER_feedback1_L137_Q2",
+            "PLACEHOLDER_trap2_137q2": "PLACEHOLDER_feedback2_L137_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L137_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_137q2 PLACEHOLDER_r137q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b137q2 PLACEHOLDER_r137q2",
+          "correctAnchor": "PLACEHOLDER_b137q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b137q2",
+            "PLACEHOLDER_trap3_137q2",
+            "PLACEHOLDER_trap4_137q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_137q2": "PLACEHOLDER_feedback3_L137_Q2",
+            "PLACEHOLDER_trap4_137q2": "PLACEHOLDER_feedback4_L137_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L137_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L137_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L137_PRACTICE_Q3",
+      "level": 137,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L137",
+      "fullPolishedMessage": "PLACEHOLDER_a137q3 PLACEHOLDER_p137q3 and PLACEHOLDER_b137q3 PLACEHOLDER_r137q3.",
+      "hint": "PLACEHOLDER_hint_C1_L137_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_137q3 PLACEHOLDER_p137q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a137q3 PLACEHOLDER_p137q3",
+          "correctAnchor": "PLACEHOLDER_a137q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a137q3",
+            "PLACEHOLDER_trap1_137q3",
+            "PLACEHOLDER_trap2_137q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_137q3": "PLACEHOLDER_feedback1_L137_Q3",
+            "PLACEHOLDER_trap2_137q3": "PLACEHOLDER_feedback2_L137_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L137_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_137q3 PLACEHOLDER_r137q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b137q3 PLACEHOLDER_r137q3",
+          "correctAnchor": "PLACEHOLDER_b137q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b137q3",
+            "PLACEHOLDER_trap3_137q3",
+            "PLACEHOLDER_trap4_137q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_137q3": "PLACEHOLDER_feedback3_L137_Q3",
+            "PLACEHOLDER_trap4_137q3": "PLACEHOLDER_feedback4_L137_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L137_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L137_Q3"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L138_PRACTICE_Q1",
+      "level": 138,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L138",
+      "fullPolishedMessage": "PLACEHOLDER_a138q1 PLACEHOLDER_p138q1 and PLACEHOLDER_b138q1 PLACEHOLDER_r138q1.",
+      "hint": "PLACEHOLDER_hint_C1_L138_Q1",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_138q1 PLACEHOLDER_p138q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a138q1 PLACEHOLDER_p138q1",
+          "correctAnchor": "PLACEHOLDER_a138q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a138q1",
+            "PLACEHOLDER_trap1_138q1",
+            "PLACEHOLDER_trap2_138q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_138q1": "PLACEHOLDER_feedback1_L138_Q1",
+            "PLACEHOLDER_trap2_138q1": "PLACEHOLDER_feedback2_L138_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L138_Q1"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_138q1 PLACEHOLDER_r138q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b138q1 PLACEHOLDER_r138q1",
+          "correctAnchor": "PLACEHOLDER_b138q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b138q1",
+            "PLACEHOLDER_trap3_138q1",
+            "PLACEHOLDER_trap4_138q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_138q1": "PLACEHOLDER_feedback3_L138_Q1",
+            "PLACEHOLDER_trap4_138q1": "PLACEHOLDER_feedback4_L138_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L138_Q1"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L138_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L138_PRACTICE_Q2",
+      "level": 138,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L138",
+      "fullPolishedMessage": "PLACEHOLDER_a138q2 PLACEHOLDER_p138q2 and PLACEHOLDER_b138q2 PLACEHOLDER_r138q2.",
+      "hint": "PLACEHOLDER_hint_C1_L138_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_138q2 PLACEHOLDER_p138q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a138q2 PLACEHOLDER_p138q2",
+          "correctAnchor": "PLACEHOLDER_a138q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a138q2",
+            "PLACEHOLDER_trap1_138q2",
+            "PLACEHOLDER_trap2_138q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_138q2": "PLACEHOLDER_feedback1_L138_Q2",
+            "PLACEHOLDER_trap2_138q2": "PLACEHOLDER_feedback2_L138_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L138_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_138q2 PLACEHOLDER_r138q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b138q2 PLACEHOLDER_r138q2",
+          "correctAnchor": "PLACEHOLDER_b138q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b138q2",
+            "PLACEHOLDER_trap3_138q2",
+            "PLACEHOLDER_trap4_138q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_138q2": "PLACEHOLDER_feedback3_L138_Q2",
+            "PLACEHOLDER_trap4_138q2": "PLACEHOLDER_feedback4_L138_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L138_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L138_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L138_PRACTICE_Q3",
+      "level": 138,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L138",
+      "fullPolishedMessage": "PLACEHOLDER_a138q3 PLACEHOLDER_p138q3 and PLACEHOLDER_b138q3 PLACEHOLDER_r138q3.",
+      "hint": "PLACEHOLDER_hint_C1_L138_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_138q3 PLACEHOLDER_p138q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a138q3 PLACEHOLDER_p138q3",
+          "correctAnchor": "PLACEHOLDER_a138q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a138q3",
+            "PLACEHOLDER_trap1_138q3",
+            "PLACEHOLDER_trap2_138q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_138q3": "PLACEHOLDER_feedback1_L138_Q3",
+            "PLACEHOLDER_trap2_138q3": "PLACEHOLDER_feedback2_L138_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L138_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_138q3 PLACEHOLDER_r138q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b138q3 PLACEHOLDER_r138q3",
+          "correctAnchor": "PLACEHOLDER_b138q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b138q3",
+            "PLACEHOLDER_trap3_138q3",
+            "PLACEHOLDER_trap4_138q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_138q3": "PLACEHOLDER_feedback3_L138_Q3",
+            "PLACEHOLDER_trap4_138q3": "PLACEHOLDER_feedback4_L138_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L138_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L138_Q3"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L139_PRACTICE_Q1",
+      "level": 139,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L139",
+      "fullPolishedMessage": "PLACEHOLDER_a139q1 PLACEHOLDER_p139q1 and PLACEHOLDER_b139q1 PLACEHOLDER_r139q1.",
+      "hint": "PLACEHOLDER_hint_C1_L139_Q1",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_139q1 PLACEHOLDER_p139q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a139q1 PLACEHOLDER_p139q1",
+          "correctAnchor": "PLACEHOLDER_a139q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a139q1",
+            "PLACEHOLDER_trap1_139q1",
+            "PLACEHOLDER_trap2_139q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_139q1": "PLACEHOLDER_feedback1_L139_Q1",
+            "PLACEHOLDER_trap2_139q1": "PLACEHOLDER_feedback2_L139_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L139_Q1"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_139q1 PLACEHOLDER_r139q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b139q1 PLACEHOLDER_r139q1",
+          "correctAnchor": "PLACEHOLDER_b139q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b139q1",
+            "PLACEHOLDER_trap3_139q1",
+            "PLACEHOLDER_trap4_139q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_139q1": "PLACEHOLDER_feedback3_L139_Q1",
+            "PLACEHOLDER_trap4_139q1": "PLACEHOLDER_feedback4_L139_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L139_Q1"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L139_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L139_PRACTICE_Q2",
+      "level": 139,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L139",
+      "fullPolishedMessage": "PLACEHOLDER_a139q2 PLACEHOLDER_p139q2 and PLACEHOLDER_b139q2 PLACEHOLDER_r139q2.",
+      "hint": "PLACEHOLDER_hint_C1_L139_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_139q2 PLACEHOLDER_p139q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a139q2 PLACEHOLDER_p139q2",
+          "correctAnchor": "PLACEHOLDER_a139q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a139q2",
+            "PLACEHOLDER_trap1_139q2",
+            "PLACEHOLDER_trap2_139q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_139q2": "PLACEHOLDER_feedback1_L139_Q2",
+            "PLACEHOLDER_trap2_139q2": "PLACEHOLDER_feedback2_L139_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L139_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_139q2 PLACEHOLDER_r139q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b139q2 PLACEHOLDER_r139q2",
+          "correctAnchor": "PLACEHOLDER_b139q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b139q2",
+            "PLACEHOLDER_trap3_139q2",
+            "PLACEHOLDER_trap4_139q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_139q2": "PLACEHOLDER_feedback3_L139_Q2",
+            "PLACEHOLDER_trap4_139q2": "PLACEHOLDER_feedback4_L139_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L139_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L139_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L139_PRACTICE_Q3",
+      "level": 139,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L139",
+      "fullPolishedMessage": "PLACEHOLDER_a139q3 PLACEHOLDER_p139q3 and PLACEHOLDER_b139q3 PLACEHOLDER_r139q3.",
+      "hint": "PLACEHOLDER_hint_C1_L139_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_139q3 PLACEHOLDER_p139q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a139q3 PLACEHOLDER_p139q3",
+          "correctAnchor": "PLACEHOLDER_a139q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a139q3",
+            "PLACEHOLDER_trap1_139q3",
+            "PLACEHOLDER_trap2_139q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_139q3": "PLACEHOLDER_feedback1_L139_Q3",
+            "PLACEHOLDER_trap2_139q3": "PLACEHOLDER_feedback2_L139_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L139_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_139q3 PLACEHOLDER_r139q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b139q3 PLACEHOLDER_r139q3",
+          "correctAnchor": "PLACEHOLDER_b139q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b139q3",
+            "PLACEHOLDER_trap3_139q3",
+            "PLACEHOLDER_trap4_139q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_139q3": "PLACEHOLDER_feedback3_L139_Q3",
+            "PLACEHOLDER_trap4_139q3": "PLACEHOLDER_feedback4_L139_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L139_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L139_Q3"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L140_PRACTICE_Q1",
+      "level": 140,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L140",
+      "fullPolishedMessage": "PLACEHOLDER_a140q1 PLACEHOLDER_p140q1 and PLACEHOLDER_b140q1 PLACEHOLDER_r140q1.",
+      "hint": "PLACEHOLDER_hint_C1_L140_Q1",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_140q1 PLACEHOLDER_p140q1",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a140q1 PLACEHOLDER_p140q1",
+          "correctAnchor": "PLACEHOLDER_a140q1",
+          "anchorChoices": [
+            "PLACEHOLDER_a140q1",
+            "PLACEHOLDER_trap1_140q1",
+            "PLACEHOLDER_trap2_140q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_140q1": "PLACEHOLDER_feedback1_L140_Q1",
+            "PLACEHOLDER_trap2_140q1": "PLACEHOLDER_feedback2_L140_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L140_Q1"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_140q1 PLACEHOLDER_r140q1",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b140q1 PLACEHOLDER_r140q1",
+          "correctAnchor": "PLACEHOLDER_b140q1",
+          "anchorChoices": [
+            "PLACEHOLDER_b140q1",
+            "PLACEHOLDER_trap3_140q1",
+            "PLACEHOLDER_trap4_140q1"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_140q1": "PLACEHOLDER_feedback3_L140_Q1",
+            "PLACEHOLDER_trap4_140q1": "PLACEHOLDER_feedback4_L140_Q1"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L140_Q1"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L140_Q1"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L140_PRACTICE_Q2",
+      "level": 140,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L140",
+      "fullPolishedMessage": "PLACEHOLDER_a140q2 PLACEHOLDER_p140q2 and PLACEHOLDER_b140q2 PLACEHOLDER_r140q2.",
+      "hint": "PLACEHOLDER_hint_C1_L140_Q2",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_140q2 PLACEHOLDER_p140q2",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a140q2 PLACEHOLDER_p140q2",
+          "correctAnchor": "PLACEHOLDER_a140q2",
+          "anchorChoices": [
+            "PLACEHOLDER_a140q2",
+            "PLACEHOLDER_trap1_140q2",
+            "PLACEHOLDER_trap2_140q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_140q2": "PLACEHOLDER_feedback1_L140_Q2",
+            "PLACEHOLDER_trap2_140q2": "PLACEHOLDER_feedback2_L140_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L140_Q2"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_140q2 PLACEHOLDER_r140q2",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b140q2 PLACEHOLDER_r140q2",
+          "correctAnchor": "PLACEHOLDER_b140q2",
+          "anchorChoices": [
+            "PLACEHOLDER_b140q2",
+            "PLACEHOLDER_trap3_140q2",
+            "PLACEHOLDER_trap4_140q2"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_140q2": "PLACEHOLDER_feedback3_L140_Q2",
+            "PLACEHOLDER_trap4_140q2": "PLACEHOLDER_feedback4_L140_Q2"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L140_Q2"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L140_Q2"
+    },
+    {
+      "id": "VOC_COLLOCATIONS_L140_PRACTICE_Q3",
+      "level": 140,
+      "cefr": "C1",
+      "topicEmoji": "💬",
+      "senderRole": "PLACEHOLDER_sender_C1_L140",
+      "fullPolishedMessage": "PLACEHOLDER_a140q3 PLACEHOLDER_p140q3 and PLACEHOLDER_b140q3 PLACEHOLDER_r140q3.",
+      "hint": "PLACEHOLDER_hint_C1_L140_Q3",
+      "repairs": [
+        {
+          "flawedPhrase": "PLACEHOLDER_trap1_140q3 PLACEHOLDER_p140q3",
+          "prefixText": "",
+          "suffixText": " and ",
+          "polishedPhrase": "PLACEHOLDER_a140q3 PLACEHOLDER_p140q3",
+          "correctAnchor": "PLACEHOLDER_a140q3",
+          "anchorChoices": [
+            "PLACEHOLDER_a140q3",
+            "PLACEHOLDER_trap1_140q3",
+            "PLACEHOLDER_trap2_140q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap1_140q3": "PLACEHOLDER_feedback1_L140_Q3",
+            "PLACEHOLDER_trap2_140q3": "PLACEHOLDER_feedback2_L140_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule1_L140_Q3"
+        },
+        {
+          "flawedPhrase": "PLACEHOLDER_trap3_140q3 PLACEHOLDER_r140q3",
+          "prefixText": "",
+          "suffixText": ".",
+          "polishedPhrase": "PLACEHOLDER_b140q3 PLACEHOLDER_r140q3",
+          "correctAnchor": "PLACEHOLDER_b140q3",
+          "anchorChoices": [
+            "PLACEHOLDER_b140q3",
+            "PLACEHOLDER_trap3_140q3",
+            "PLACEHOLDER_trap4_140q3"
+          ],
+          "trapFeedback": {
+            "PLACEHOLDER_trap3_140q3": "PLACEHOLDER_feedback3_L140_Q3",
+            "PLACEHOLDER_trap4_140q3": "PLACEHOLDER_feedback4_L140_Q3"
+          },
+          "ruleTip": "PLACEHOLDER_rule2_L140_Q3"
+        }
+      ],
+      "textToSpeak": "PLACEHOLDER_message_L140_Q3"
+    }
+  ]
 }

@@ -1,103 +1,133 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/utils/haptic_service.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/sound_service.dart';
-import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/pages/collocations_learn_screen.dart';
-
-class MockHapticService extends Mock implements HapticService {}
-
-class MockSoundService extends Mock implements SoundService {}
-
-class MockTtsService extends Mock implements TtsService {}
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_glue_lab_card.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_sibling_strip.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late MockHapticService mockHapticService;
-  late MockSoundService mockSoundService;
-  late MockTtsService mockTtsService;
+  const items = [
+    CollocationLearnItem(
+      id: 'L1_Q1',
+      level: 1,
+      cefr: 'A2',
+      topicEmoji: '🚗',
+      sceneLabel: 'Morning Commute',
+      anchor: 'HEAVY',
+      partner: 'TRAFFIC',
+      pair: 'heavy traffic',
+      sentenceWithSlot: 'We got stuck in ___ traffic on the bridge.',
+      naturalnessTests: [
+        CollocationNaturalnessTest(
+          word: 'BIG',
+          isNatural: false,
+          naturalnessScore: 20,
+          feedback: "'Big traffic' is clunky.",
+        ),
+        CollocationNaturalnessTest(
+          word: 'HEAVY',
+          isNatural: true,
+          naturalnessScore: 100,
+          feedback: '100% natural!',
+        ),
+      ],
+      coreRule: 'Use HEAVY for dense traffic and rain.',
+      siblingPairs: [
+        CollocationSiblingPair(pair: 'heavy rain', audioText: 'heavy rain'),
+      ],
+      textToSpeak: 'We got stuck in heavy traffic on the bridge.',
+    ),
+  ];
 
-  setUp(() async {
-    mockHapticService = MockHapticService();
-    mockSoundService = MockSoundService();
-    mockTtsService = MockTtsService();
-
-    when(() => mockHapticService.selection()).thenAnswer((_) async {});
-    when(() => mockHapticService.success()).thenAnswer((_) async {});
-    when(() => mockHapticService.error()).thenAnswer((_) async {});
-
-    when(() => mockSoundService.playCorrect()).thenAnswer((_) async {});
-    when(() => mockSoundService.playWrong()).thenAnswer((_) async {});
-
-    when(() => mockTtsService.stop()).thenAnswer((_) async {});
-    when(
-      () => mockTtsService.speak(
-        any(),
-        rate: any(named: 'rate'),
-        locale: any(named: 'locale'),
-      ),
-    ).thenAnswer((_) async {});
-
-    await di.sl.reset();
-    di.sl.registerSingleton<HapticService>(mockHapticService);
-    di.sl.registerSingleton<SoundService>(mockSoundService);
-    di.sl.registerSingleton<TtsService>(mockTtsService);
-  });
-
-  Widget buildTestableWidget(Widget child) {
+  Widget wrap(Widget child) {
     return ScreenUtilInit(
       designSize: const Size(390, 844),
-      builder: (context, _) => MaterialApp(
-        home: MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
-          child: child,
-        ),
-      ),
+      minTextAdapt: true,
+      builder: (_, _) => MaterialApp(theme: AppTheme.lightTheme, home: child),
     );
   }
 
-  group('CollocationsLearnScreen', () {
-    testWidgets(
-        'renders lexical hub, native usage rule, interactive tryout, and advances',
-        (tester) async {
-      tester.view.physicalSize = const Size(390, 844) * 2.0;
-      tester.view.devicePixelRatio = 2.0;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
-
+  testWidgets(
+    'shows GameShimmerLoading while loading (never CircularProgressIndicator)',
+    (tester) async {
       await tester.pumpWidget(
-        buildTestableWidget(
-          const CollocationsLearnScreen(level: 1),
+        wrap(
+          CollocationsLearnScreen(
+            level: 1,
+            loader: (_) async {
+              await Future<void>.delayed(const Duration(milliseconds: 50));
+              return items;
+            },
+          ),
         ),
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(GameShimmerLoading), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      await tester.pumpAndSettle();
+    },
+  );
 
-      expect(find.byType(CollocationsLearnScreen), findsOneWidget);
-      expect(find.text('NATIVE USAGE RULE'), findsOneWidget);
-      expect(find.text('INTERACTIVE COLLOCATION TRYOUT'), findsOneWidget);
+  testWidgets('shows GameErrorView on load failure and retries cleanly', (
+    tester,
+  ) async {
+    var shouldFail = true;
+    await tester.pumpWidget(
+      wrap(
+        CollocationsLearnScreen(
+          level: 1,
+          loader: (_) async {
+            if (shouldFail) throw Exception('boom');
+            return items;
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(GameErrorView), findsOneWidget);
 
-      // Tap LAUNDRY option chip
-      final laundryChip = find.text('LAUNDRY');
-      expect(laundryChip, findsWidgets);
-      await tester.ensureVisible(laundryChip.first);
-      await tester.tap(laundryChip.first, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 200));
+    shouldFail = false;
+    await tester.tap(find.text('TRY AGAIN'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CollocationGlueLabCard), findsOneWidget);
+  });
 
-      // Advance to next pair
-      final nextButton = find.textContaining('Next Pair');
-      expect(nextButton, findsOneWidget);
-      await tester.ensureVisible(nextButton);
-      await tester.tap(nextButton, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-    });
+  testWidgets('tests clunky vs natural word, unlocks siblings, and completes', (
+    tester,
+  ) async {
+    var completed = false;
+    await tester.pumpWidget(
+      wrap(
+        CollocationsLearnScreen(
+          level: 1,
+          loader: (_) async => items,
+          onPhaseComplete: () => completed = true,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tap clunky word -> stays locked
+    await tester.tap(find.text('BIG'));
+    await tester.pumpAndSettle();
+    expect(find.text('Clunky Translation (20%)'), findsOneWidget);
+    expect(find.byType(CollocationSiblingStrip), findsNothing);
+
+    // Tap natural word -> unlocks 100% Native Match + siblings
+    await tester.tap(find.text('HEAVY'));
+    await tester.pumpAndSettle();
+    expect(find.text('100% Native Match'), findsOneWidget);
+    expect(find.byType(CollocationSiblingStrip), findsOneWidget);
+    expect(find.text('heavy rain'), findsOneWidget);
+
+    // Complete Learn phase
+    await tester.tap(find.text('Start Practice'));
+    await tester.pumpAndSettle();
+    expect(completed, isTrue);
   });
 }
