@@ -4,7 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_practice_item.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clash_passage_view.dart';
 
 /// Guided Contradiction Clash Fixer card:

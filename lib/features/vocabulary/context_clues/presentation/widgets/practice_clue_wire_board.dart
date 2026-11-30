@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_practice_item.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clue_wire_painter.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clue_wire_passage.dart';
 

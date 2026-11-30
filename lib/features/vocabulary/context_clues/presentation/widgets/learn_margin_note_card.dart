@@ -6,7 +6,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
-import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_learn_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_learn_item.dart';
 
 /// Margin deduction card unlocked once the learner highlights clue words.
 class LearnMarginNoteCard extends StatelessWidget {

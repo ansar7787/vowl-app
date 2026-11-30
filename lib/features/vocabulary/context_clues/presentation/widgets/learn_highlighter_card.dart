@@ -4,7 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_learn_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_learn_item.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_margin_note_card.dart';
 
 /// Interactive reading card where learners swipe or tap to highlight clue

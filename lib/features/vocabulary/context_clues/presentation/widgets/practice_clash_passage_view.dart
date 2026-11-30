@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_practice_item.dart';
 
 /// Interactive passage renderer for [PracticeClashFixerCard].
 class PracticeClashPassageView extends StatelessWidget {

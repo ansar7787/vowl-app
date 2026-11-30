@@ -27,6 +27,7 @@ import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_learn_controller.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
@@ -171,6 +172,24 @@ void main() {
       expect(pracCtrl.items.value.length, 3);
       expect(pracCtrl.items.value[0].isClueWire, isTrue);
       expect(pracCtrl.items.value[1].isClueWire, isFalse);
+
+      // Data source throws ContextCluesDataException and controllers expose errorMessage
+      const dataSource = AssetContextCluesPhaseDataSource();
+      await expectLater(
+        () => dataSource.loadLearnItems(
+          1,
+          bundle: _StaticAssetBundle('{invalid json'),
+        ),
+        throwsA(isA<ContextCluesDataException>()),
+      );
+
+      await learnCtrl.loadLevel(1, bundle: _StaticAssetBundle('{invalid json'));
+      expect(learnCtrl.errorMessage.value, isNotNull);
+      expect(learnCtrl.items.value, isEmpty);
+
+      await pracCtrl.loadLevel(99, bundle: _StaticAssetBundle('{"quests":[]}'));
+      expect(pracCtrl.errorMessage.value, isNotNull);
+      expect(pracCtrl.items.value, isEmpty);
 
       learnCtrl.dispose();
       pracCtrl.dispose();

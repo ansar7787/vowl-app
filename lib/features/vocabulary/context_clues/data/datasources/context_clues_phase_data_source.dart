@@ -1,0 +1,118 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_learn_item.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_practice_item.dart';
+
+/// Exception thrown when Context Clues curriculum assets cannot be loaded or parsed.
+class ContextCluesDataException implements Exception {
+  final String message;
+
+  const ContextCluesDataException(this.message);
+
+  @override
+  String toString() => 'ContextCluesDataException: $message';
+}
+
+/// Contract for loading Context Clues Learn and Practice curriculum data.
+abstract class ContextCluesPhaseDataSource {
+  Future<List<ContextCluesLearnItem>> loadLearnItems(
+    int level, {
+    AssetBundle? bundle,
+  });
+
+  Future<List<ContextCluesPracticeItem>> loadPracticeItems(
+    int level, {
+    AssetBundle? bundle,
+  });
+}
+
+/// Asset-backed curriculum loader for Context Clues Learn and Practice phases.
+class AssetContextCluesPhaseDataSource implements ContextCluesPhaseDataSource {
+  const AssetContextCluesPhaseDataSource();
+
+  static String batchPath(String phase, int level) {
+    final batchIndex = ((level - 1) ~/ 10) + 1;
+    final start = (batchIndex - 1) * 10 + 1;
+    final end = batchIndex * 10;
+    return 'assets/curriculum/vocabulary/contextClues_${phase}_${start}_$end.json';
+  }
+
+  /// Parses raw Learn JSON batch string into level-matched items.
+  static List<ContextCluesLearnItem> parseLearnBatch(
+    String rawJson,
+    int targetLevel,
+  ) {
+    final map = jsonDecode(rawJson) as Map<String, dynamic>;
+    final rawQuests = map['quests'] as List<dynamic>? ?? const [];
+    return rawQuests
+        .whereType<Map<String, dynamic>>()
+        .map(ContextCluesLearnItem.fromJson)
+        .where((item) => item.level == targetLevel && item.word.isNotEmpty)
+        .toList();
+  }
+
+  /// Parses raw Practice JSON batch string into level-matched exercises.
+  static List<ContextCluesPracticeItem> parsePracticeBatch(
+    String rawJson,
+    int targetLevel,
+  ) {
+    final map = jsonDecode(rawJson) as Map<String, dynamic>;
+    final rawQuests = map['quests'] as List<dynamic>? ?? const [];
+    return rawQuests
+        .whereType<Map<String, dynamic>>()
+        .map(ContextCluesPracticeItem.fromJson)
+        .where((item) => item.level == targetLevel && item.passage.isNotEmpty)
+        .toList();
+  }
+
+  @override
+  Future<List<ContextCluesLearnItem>> loadLearnItems(
+    int level, {
+    AssetBundle? bundle,
+  }) async {
+    try {
+      final raw = await (bundle ?? rootBundle).loadString(
+        batchPath('learn', level),
+      );
+      final parsed = parseLearnBatch(raw, level);
+      if (parsed.isEmpty) {
+        throw ContextCluesDataException(
+          'No Context Clues Learn exercises were found for level $level.',
+        );
+      }
+      return parsed;
+    } on ContextCluesDataException {
+      rethrow;
+    } catch (_) {
+      throw ContextCluesDataException(
+        'Unable to load Context Clues Learn curriculum for level $level.',
+      );
+    }
+  }
+
+  @override
+  Future<List<ContextCluesPracticeItem>> loadPracticeItems(
+    int level, {
+    AssetBundle? bundle,
+  }) async {
+    try {
+      final raw = await (bundle ?? rootBundle).loadString(
+        batchPath('practice', level),
+      );
+      final parsed = parsePracticeBatch(raw, level);
+      if (parsed.isEmpty) {
+        throw ContextCluesDataException(
+          'No Context Clues Practice exercises were found for level $level.',
+        );
+      }
+      return parsed;
+    } on ContextCluesDataException {
+      rethrow;
+    } catch (_) {
+      throw ContextCluesDataException(
+        'Unable to load Context Clues Practice curriculum for level $level.',
+      );
+    }
+  }
+}

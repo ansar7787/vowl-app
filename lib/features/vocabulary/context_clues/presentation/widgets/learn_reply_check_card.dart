@@ -3,7 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_learn_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_learn_item.dart';
 
 /// Real-life situational reply check unlocked after painting context clues.
 class LearnReplyCheckCard extends StatelessWidget {

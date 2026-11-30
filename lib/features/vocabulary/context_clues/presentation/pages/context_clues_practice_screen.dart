@@ -3,10 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clash_fixer_card.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clue_wire_board.dart';
@@ -16,11 +18,13 @@ import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/prac
 class ContextCluesPracticeScreen extends StatefulWidget {
   final int level;
   final AssetBundle? assetBundle;
+  final ContextCluesPhaseDataSource? dataSource;
 
   const ContextCluesPracticeScreen({
     super.key,
     required this.level,
     this.assetBundle,
+    this.dataSource,
   });
 
   @override
@@ -36,7 +40,14 @@ class _ContextCluesPracticeScreenState
   @override
   void initState() {
     super.initState();
-    _controller = ContextCluesPracticeController();
+    _controller = ContextCluesPracticeController(dataSource: widget.dataSource);
+  }
+
+  void _reloadLevel() {
+    _controller.loadLevel(
+      widget.level,
+      bundle: widget.assetBundle ?? DefaultAssetBundle.of(context),
+    );
   }
 
   @override
@@ -44,10 +55,7 @@ class _ContextCluesPracticeScreenState
     super.didChangeDependencies();
     if (!_didStartLoad) {
       _didStartLoad = true;
-      _controller.loadLevel(
-        widget.level,
-        bundle: widget.assetBundle ?? DefaultAssetBundle.of(context),
-      );
+      _reloadLevel();
     }
   }
 
@@ -85,6 +93,7 @@ class _ContextCluesPracticeScreenState
     return ListenableBuilder(
       listenable: Listenable.merge([
         _controller.isLoading,
+        _controller.errorMessage,
         _controller.items,
         _controller.currentIndex,
         _controller.hintVisible,
@@ -99,6 +108,7 @@ class _ContextCluesPracticeScreenState
       ]),
       builder: (context, _) {
         final loading = _controller.isLoading.value;
+        final errorMsg = _controller.errorMessage.value;
         final items = _controller.items.value;
         final index = _controller.currentIndex.value;
         final item = _controller.currentItem;
@@ -113,6 +123,7 @@ class _ContextCluesPracticeScreenState
           totalExercises: items.isNotEmpty ? items.length : 1,
           isHintAvailable:
               !loading &&
+              errorMsg == null &&
               item != null &&
               !_controller.hintVisible.value &&
               !solved,
@@ -120,11 +131,20 @@ class _ContextCluesPracticeScreenState
             _hapticSelection();
             _controller.toggleHint();
           },
-          isActionEnabled: !loading && solved,
+          isActionEnabled: !loading && errorMsg == null && solved,
           actionLabel: isLast ? 'Enter Mastery' : 'Next Exercise',
           onComplete: _onPrimaryAction,
-          child: loading || item == null
+          child: loading
               ? const GameShimmerLoading(primaryColor: Colors.amber)
+              : errorMsg != null || item == null
+              ? GameErrorView(
+                  message:
+                      errorMsg ??
+                      'Could not load Context Clues Practice exercises.',
+                  primaryColor: Colors.amber,
+                  onRetry: _reloadLevel,
+                  onExit: () => Navigator.of(context).maybePop(),
+                )
               : SingleChildScrollView(
                   padding: EdgeInsets.symmetric(
                     horizontal: 16.w,

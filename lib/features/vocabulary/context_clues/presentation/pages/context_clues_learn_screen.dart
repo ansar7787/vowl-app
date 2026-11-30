@@ -3,11 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_learn_controller.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_highlighter_card.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_reply_check_card.dart';
@@ -17,11 +19,13 @@ import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/lear
 class ContextCluesLearnScreen extends StatefulWidget {
   final int level;
   final AssetBundle? assetBundle;
+  final ContextCluesPhaseDataSource? dataSource;
 
   const ContextCluesLearnScreen({
     super.key,
     required this.level,
     this.assetBundle,
+    this.dataSource,
   });
 
   @override
@@ -38,7 +42,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
   @override
   void initState() {
     super.initState();
-    _controller = ContextCluesLearnController();
+    _controller = ContextCluesLearnController(dataSource: widget.dataSource);
     _controller.isClueUnlocked.addListener(_onClueUnlockChanged);
   }
 
@@ -69,15 +73,19 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
     _wasClueUnlocked = unlocked;
   }
 
+  void _reloadLevel() {
+    _controller.loadLevel(
+      widget.level,
+      bundle: widget.assetBundle ?? DefaultAssetBundle.of(context),
+    );
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_didStartLoad) {
       _didStartLoad = true;
-      _controller.loadLevel(
-        widget.level,
-        bundle: widget.assetBundle ?? DefaultAssetBundle.of(context),
-      );
+      _reloadLevel();
     }
   }
 
@@ -132,6 +140,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
     return ListenableBuilder(
       listenable: Listenable.merge([
         _controller.isLoading,
+        _controller.errorMessage,
         _controller.items,
         _controller.currentIndex,
         _controller.paintedIndices,
@@ -143,12 +152,14 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
       ]),
       builder: (context, _) {
         final loading = _controller.isLoading.value;
+        final errorMsg = _controller.errorMessage.value;
         final items = _controller.items.value;
         final index = _controller.currentIndex.value;
         final item = _controller.currentItem;
         final isLast = items.isNotEmpty && index >= items.length - 1;
         final canProceed =
             !loading &&
+            errorMsg == null &&
             item != null &&
             _controller.isClueUnlocked.value &&
             (item.replyOptions.isEmpty || _controller.isReplyCorrect.value);
@@ -161,9 +172,9 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
           level: widget.level,
           isActionEnabled: canProceed,
           actionLabel: isLast ? 'Start Practice' : 'Next Word',
-          onPrevious: index > 0 ? _onPrevious : null,
+          onPrevious: index > 0 && errorMsg == null ? _onPrevious : null,
           onDisabledActionTap: () {
-            if (item == null) return;
+            if (item == null || errorMsg != null) return;
             if (!_controller.isClueUnlocked.value) {
               _controller.nudgeMessage.value =
                   'Highlight the clue words (or tap Show Clue) first.';
@@ -173,8 +184,17 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
             }
           },
           onComplete: _onContinue,
-          child: loading || item == null
+          child: loading
               ? const GameShimmerLoading(primaryColor: AppColors.indigo500)
+              : errorMsg != null || item == null
+              ? GameErrorView(
+                  message:
+                      errorMsg ??
+                      'Could not load Context Clues Learn exercises.',
+                  primaryColor: AppColors.indigo500,
+                  onRetry: _reloadLevel,
+                  onExit: () => Navigator.of(context).maybePop(),
+                )
               : SingleChildScrollView(
                   controller: _scrollController,
                   padding: EdgeInsets.symmetric(

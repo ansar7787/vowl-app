@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
@@ -24,13 +25,21 @@ class _MockHapticService extends Mock implements HapticService {}
 class _DelayedAssetBundle extends CachingAssetBundle {
   final String payload;
   final Duration delay;
+  bool shouldFail;
 
-  _DelayedAssetBundle({required this.payload, this.delay = Duration.zero});
+  _DelayedAssetBundle({
+    required this.payload,
+    this.delay = Duration.zero,
+    this.shouldFail = false,
+  });
 
   @override
   Future<String> loadString(String key, {bool cache = true}) async {
     if (delay > Duration.zero) {
       await Future<void>.delayed(delay);
+    }
+    if (shouldFail) {
+      throw StateError('Simulated asset failure');
     }
     return payload;
   }
@@ -234,6 +243,29 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Leo gets his money back'), findsOneWidget);
+    });
+
+    testWidgets('shows GameErrorView on load failure and retries cleanly', (
+      tester,
+    ) async {
+      final raw = File(
+        'assets/curriculum/vocabulary/contextClues_practice_1_10.json',
+      ).readAsStringSync();
+      final bundle = _DelayedAssetBundle(payload: raw, shouldFail: true);
+
+      await tester.pumpWidget(
+        wrapScreen(const ContextCluesPracticeScreen(level: 1), bundle: bundle),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(GameErrorView), findsOneWidget);
+
+      bundle.shouldFail = false;
+      await tester.tap(find.text('TRY AGAIN'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(GameErrorView), findsNothing);
+      expect(find.byType(PracticeClueWireBoard), findsOneWidget);
     });
   });
 }
