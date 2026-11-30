@@ -4,10 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_weak_pair_vault.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_models.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_tts_helper.dart';
 
 export 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_models.dart';
 
@@ -331,6 +331,7 @@ class AntonymPracticeController {
   /// Advances to the next Practice exercise, returning `false` when finished.
   bool advanceExercise() {
     if (_isDisposed) return false;
+    AntonymTtsHelper.stopAll();
     if (currentIndex.value < exercises.value.length - 1) {
       currentIndex.value = currentIndex.value + 1;
       _initCurrentExerciseState();
@@ -341,10 +342,7 @@ class AntonymPracticeController {
   }
 
   void speak(String text) {
-    if (text.trim().isEmpty) return;
-    if (di.sl.isRegistered<TtsService>()) {
-      di.sl<TtsService>().speak(text);
-    }
+    AntonymTtsHelper.speak(text);
   }
 
   void _selectionFeedback() {
@@ -376,6 +374,7 @@ class AntonymPracticeController {
 
   void dispose() {
     _isDisposed = true;
+    AntonymTtsHelper.stopAll();
     isLoading.dispose();
     exercises.dispose();
     currentIndex.dispose();

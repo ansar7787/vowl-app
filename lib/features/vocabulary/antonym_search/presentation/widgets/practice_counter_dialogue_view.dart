@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/antonym_translatable_area.dart';
 
 /// Guided Counter-Dialogue Builder where learners reverse Speaker A's anchors.
 class PracticeCounterDialogueView extends StatelessWidget {
@@ -33,94 +35,88 @@ class PracticeCounterDialogueView extends StatelessWidget {
     this.onSpeakReply,
   });
 
+  String _buildCompletedReplyText() {
+    return exercise.speakerBTemplate.replaceAllMapped(RegExp(r'\{(\d+)\}'), (
+      m,
+    ) {
+      final idx = int.tryParse(m.group(1) ?? '') ?? 0;
+      if (idx >= 0 && idx < placedWords.length && placedWords[idx] != null) {
+        return placedWords[idx]!;
+      }
+      return '';
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final usedSet = placedWords.whereType<String>().toSet();
+    final speakerAText = exercise.speakerALine
+        .replaceAll(RegExp(r'[\[\]]'), '')
+        .trim();
+    final allPlaced =
+        placedWords.isNotEmpty &&
+        placedWords.every((w) => w != null && w.isNotEmpty);
+    final completedReplyText = allPlaced ? _buildCompletedReplyText() : '';
+    final replyAccent = isComplete ? AppColors.emerald500 : AppColors.indigo500;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (exercise.instruction.isNotEmpty) ...[
-          Text(
-            exercise.instruction,
-            softWrap: true,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 14.5.sp,
-              fontWeight: FontWeight.w500,
-              color: isDark ? AppColors.slate300 : AppColors.slate700,
+          AntonymTranslatableArea(
+            textToTranslate: exercise.instruction,
+            primaryColor: AppColors.indigo500,
+            buttonSize: 16,
+            builder: (context, translateAction, translatedBanner) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        exercise.instruction,
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 14.5.sp,
+                          fontWeight: FontWeight.w500,
+                          color: isDark
+                              ? AppColors.slate300
+                              : AppColors.slate700,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 6.w),
+                    TtsSpeakerButtonWidget(
+                      text: exercise.instruction,
+                      color: AppColors.indigo500,
+                      size: 16,
+                    ),
+                    SizedBox(width: 4.w),
+                    translateAction,
+                  ],
+                ),
+                ?translatedBanner,
+              ],
             ),
           ),
           SizedBox(height: 12.h),
         ],
 
         // ── Speaker A Statement Bubble ────────────────────────────────────
-        Container(
-          padding: EdgeInsets.all(14.w),
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.slate900 : Colors.white,
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: AppColors.rose500.withValues(alpha: 0.35),
-              width: 1.2,
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    context.tr(
-                      'antonym_search_ui.practice_speaker_a',
-                      fallback: 'Message',
-                    ),
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.rose500,
-                    ),
-                  ),
-                  const Spacer(),
-                  ScaleButton(
-                    onTap: () => onSpeakLine(
-                      exercise.speakerALine.replaceAll(RegExp(r'[\[\]]'), ''),
-                    ),
-                    child: SizedBox(
-                      width: 36.r,
-                      height: 36.r,
-                      child: Icon(
-                        Icons.volume_up_rounded,
-                        size: 18.r,
-                        color: AppColors.rose500,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 6.h),
-              _buildHighlightedSpeakerA(context, isDark),
-            ],
-          ),
-        ),
-        SizedBox(height: 12.h),
-
-        // ── Speaker B Opposite Reply Builder ──────────────────────────────
-        ShakeableWrapper(
-          shakeCount: shakeCount,
-          offset: 4,
-          duration: const Duration(milliseconds: 220),
-          child: Container(
+        AntonymTranslatableArea(
+          textToTranslate: speakerAText,
+          primaryColor: AppColors.rose500,
+          buttonSize: 17,
+          builder: (context, translateAction, translatedBanner) => Container(
             padding: EdgeInsets.all(14.w),
             decoration: BoxDecoration(
               color: isDark ? AppColors.slate900 : Colors.white,
               borderRadius: BorderRadius.circular(16.r),
               border: Border.all(
-                color: isComplete
-                    ? AppColors.emerald500
-                    : AppColors.indigo500.withValues(alpha: 0.4),
+                color: AppColors.rose500.withValues(alpha: 0.35),
                 width: 1.2,
               ),
             ),
@@ -131,40 +127,102 @@ class PracticeCounterDialogueView extends StatelessWidget {
                   children: [
                     Text(
                       context.tr(
-                        'antonym_search_ui.practice_your_reply',
-                        fallback: 'Your reply',
+                        'antonym_search_ui.practice_speaker_a',
+                        fallback: 'Message',
                       ),
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w600,
-                        color: isComplete
-                            ? AppColors.emerald500
-                            : AppColors.indigo500,
+                        color: AppColors.rose500,
                       ),
                     ),
                     const Spacer(),
-                    if (onSpeakReply != null &&
-                        placedWords.every((w) => w != null && w.isNotEmpty))
-                      ScaleButton(
-                        onTap: onSpeakReply,
-                        child: SizedBox(
-                          width: 36.r,
-                          height: 36.r,
-                          child: Icon(
-                            Icons.volume_up_rounded,
-                            size: 18.r,
-                            color: isComplete
-                                ? AppColors.emerald500
-                                : AppColors.indigo500,
-                          ),
+                    translateAction,
+                    SizedBox(width: 4.w),
+                    ScaleButton(
+                      onTap: () => onSpeakLine(speakerAText),
+                      child: SizedBox(
+                        width: 36.r,
+                        height: 36.r,
+                        child: Icon(
+                          Icons.volume_up_rounded,
+                          size: 18.r,
+                          color: AppColors.rose500,
                         ),
                       ),
+                    ),
                   ],
                 ),
-                SizedBox(height: 8.h),
-                _buildSpeakerBSlots(context, isDark),
+                SizedBox(height: 6.h),
+                _buildHighlightedSpeakerA(context, isDark),
+                ?translatedBanner,
               ],
+            ),
+          ),
+        ),
+        SizedBox(height: 12.h),
+
+        // ── Speaker B Opposite Reply Builder ──────────────────────────────
+        ShakeableWrapper(
+          shakeCount: shakeCount,
+          offset: 4,
+          duration: const Duration(milliseconds: 220),
+          child: AntonymTranslatableArea(
+            textToTranslate: completedReplyText,
+            primaryColor: replyAccent,
+            buttonSize: 17,
+            builder: (context, translateAction, translatedBanner) => Container(
+              padding: EdgeInsets.all(14.w),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.slate900 : Colors.white,
+                borderRadius: BorderRadius.circular(16.r),
+                border: Border.all(
+                  color: isComplete
+                      ? AppColors.emerald500
+                      : AppColors.indigo500.withValues(alpha: 0.4),
+                  width: 1.2,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        context.tr(
+                          'antonym_search_ui.practice_your_reply',
+                          fallback: 'Your reply',
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
+                          color: replyAccent,
+                        ),
+                      ),
+                      const Spacer(),
+                      if (allPlaced) ...[translateAction, SizedBox(width: 4.w)],
+                      if (onSpeakReply != null && allPlaced)
+                        ScaleButton(
+                          onTap: onSpeakReply,
+                          child: SizedBox(
+                            width: 36.r,
+                            height: 36.r,
+                            child: Icon(
+                              Icons.volume_up_rounded,
+                              size: 18.r,
+                              color: replyAccent,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  SizedBox(height: 8.h),
+                  _buildSpeakerBSlots(context, isDark),
+                  ?translatedBanner,
+                ],
+              ),
             ),
           ),
         ),

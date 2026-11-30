@@ -3,9 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_models.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_tts_helper.dart';
 
 export 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_models.dart';
 
@@ -86,6 +86,7 @@ class AntonymLearnController {
   /// Advances to the next opposite pair, returning `false` when finished.
   bool nextPair() {
     if (_isDisposed) return false;
+    AntonymTtsHelper.stopAll();
     if (currentIndex.value < pairs.value.length - 1) {
       currentIndex.value = currentIndex.value + 1;
       _resetCardState();
@@ -98,6 +99,7 @@ class AntonymLearnController {
   /// Steps back to the previous opposite pair.
   void previousPair() {
     if (_isDisposed) return;
+    AntonymTtsHelper.stopAll();
     if (currentIndex.value > 0) {
       currentIndex.value = currentIndex.value - 1;
       _resetCardState();
@@ -105,12 +107,9 @@ class AntonymLearnController {
     }
   }
 
-  /// Speaks [text] on demand using [TtsService] if registered.
+  /// Speaks [text] on demand using [AntonymTtsHelper].
   void speak(String text) {
-    if (text.trim().isEmpty) return;
-    if (di.sl.isRegistered<TtsService>()) {
-      di.sl<TtsService>().speak(text);
-    }
+    AntonymTtsHelper.speak(text);
   }
 
   void _selectionFeedback() {
@@ -124,6 +123,7 @@ class AntonymLearnController {
 
   void dispose() {
     _isDisposed = true;
+    AntonymTtsHelper.stopAll();
     isLoading.dispose();
     pairs.dispose();
     currentIndex.dispose();

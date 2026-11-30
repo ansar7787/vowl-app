@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/antonym_translatable_area.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_reality_panel.dart';
 
 /// Interactive Before/After split-curtain card comparing opposing real-life scenes.
@@ -44,94 +45,119 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.slate900 : Colors.white,
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: isDark ? AppColors.slate800 : AppColors.slate200,
-              width: 1.2,
+        AntonymTranslatableArea(
+          textToTranslate: widget.pair.sceneContext,
+          primaryColor: AppColors.indigo500,
+          buttonSize: 18,
+          builder: (context, translateAction, translatedBanner) => Container(
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.slate900 : Colors.white,
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color: isDark ? AppColors.slate800 : AppColors.slate200,
+                width: 1.2,
+              ),
             ),
-          ),
-          child: Row(
-            children: [
-              Text(widget.pair.topicEmoji, style: TextStyle(fontSize: 20.sp)),
-              SizedBox(width: 10.w),
-              Expanded(
-                child: Column(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 8.w,
-                      runSpacing: 4.h,
-                      children: [
-                        Text(
-                          context.tr(
-                            'antonym_search_ui.learn_scene_label',
-                            fallback: 'Situation',
+                    Text(
+                      widget.pair.topicEmoji,
+                      style: TextStyle(fontSize: 20.sp),
+                    ),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Wrap(
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  spacing: 8.w,
+                                  runSpacing: 4.h,
+                                  children: [
+                                    Text(
+                                      context.tr(
+                                        'antonym_search_ui.learn_scene_label',
+                                        fallback: 'Situation',
+                                      ),
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.indigo500,
+                                      ),
+                                    ),
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8.w,
+                                        vertical: 3.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color:
+                                            (widget.hasExploredOpposite
+                                                    ? AppColors.emerald500
+                                                    : AppColors.amber500)
+                                                .withValues(alpha: 0.12),
+                                        borderRadius: BorderRadius.circular(
+                                          8.r,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        widget.hasExploredOpposite
+                                            ? context.tr(
+                                                'antonym_search_ui.learn_both_explored',
+                                                fallback: 'Both viewed ✓',
+                                              )
+                                            : context.tr(
+                                                'antonym_search_ui.learn_compare_prompt',
+                                                fallback: 'Check opposite →',
+                                              ),
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: 11.5.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: widget.hasExploredOpposite
+                                              ? AppColors.emerald500
+                                              : (isDark
+                                                    ? AppColors.amber200
+                                                    : AppColors.amber900),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(width: 6.w),
+                              translateAction,
+                            ],
                           ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.indigo500,
-                          ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 3.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color:
-                                (widget.hasExploredOpposite
-                                        ? AppColors.emerald500
-                                        : AppColors.amber500)
-                                    .withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(8.r),
-                          ),
-                          child: Text(
-                            widget.hasExploredOpposite
-                                ? context.tr(
-                                    'antonym_search_ui.learn_both_explored',
-                                    fallback: 'Both viewed ✓',
-                                  )
-                                : context.tr(
-                                    'antonym_search_ui.learn_compare_prompt',
-                                    fallback: 'Check opposite →',
-                                  ),
+                          SizedBox(height: 4.h),
+                          Text(
+                            widget.pair.sceneContext,
+                            softWrap: true,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 11.5.sp,
+                              fontSize: 15.sp,
                               fontWeight: FontWeight.w600,
-                              color: widget.hasExploredOpposite
-                                  ? AppColors.emerald500
-                                  : (isDark
-                                        ? AppColors.amber200
-                                        : AppColors.amber900),
+                              color: isDark ? Colors.white : AppColors.slate900,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 4.h),
-                    Text(
-                      widget.pair.sceneContext,
-                      softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w600,
-                        color: isDark ? Colors.white : AppColors.slate900,
+                        ],
                       ),
                     ),
                   ],
                 ),
-              ),
-            ],
+                ?translatedBanner,
+              ],
+            ),
           ),
         ),
         SizedBox(height: 12.h),

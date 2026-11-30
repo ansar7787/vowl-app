@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,6 +12,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_weak_pair_vault.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_mastery_controller.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_tts_helper.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_feedback_summary.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_pair_board_grid.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_solved_pairs_strip.dart';
@@ -60,10 +63,12 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
     initVocabularyGame();
+    unawaited(AntonymTtsHelper.preWarmConfiguredLanguages());
   }
 
   @override
   void dispose() {
+    AntonymTtsHelper.stopAll();
     _controller.dispose();
     disposeVocabularyGame();
     super.dispose();

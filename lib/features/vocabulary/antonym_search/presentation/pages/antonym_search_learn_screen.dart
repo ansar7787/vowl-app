@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +10,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_tts_helper.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_confusable_drawer.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_split_curtain_card.dart';
 
@@ -30,6 +33,7 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
   void initState() {
     super.initState();
     _controller = AntonymLearnController();
+    unawaited(AntonymTtsHelper.preWarmConfiguredLanguages());
   }
 
   @override
@@ -46,6 +50,7 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
 
   @override
   void dispose() {
+    AntonymTtsHelper.stopAll();
     _controller.dispose();
     super.dispose();
   }
@@ -53,6 +58,7 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
   void _onActionPressed() {
     final moved = _controller.nextPair();
     if (!moved) {
+      AntonymTtsHelper.stopAll();
       PhaseProgressRecorder.recordPhaseCompleted(
         context,
         gameType: 'antonymSearch',
@@ -176,6 +182,7 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
                                 confusableNote: pair.confusableNote,
                                 nativeTip: pair.nativeTip,
                                 cefr: pair.cefr,
+                                noteLanguageCode: langCode,
                                 localizedConfusableNote: pair
                                     .localizedConfusableNote(langCode),
                                 localizedNativeTip: pair.localizedNativeTip(

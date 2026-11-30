@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
@@ -344,9 +345,9 @@ class AntonymMasteryController {
 
   /// Stops any active spoken word immediately (e.g. mute, timeout, clear, dispose).
   void stopAudio() {
-    if (di.sl.isRegistered<TtsService>()) {
-      unawaited(di.sl<TtsService>().stop());
-    }
+    try {
+      unawaited(TtsSpeakerButtonWidget.stopAll());
+    } catch (_) {}
     _lastSpeechAt = null;
   }
 

@@ -1,12 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_tts_helper.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/antonym_translatable_area.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/practice_counter_dialogue_view.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/practice_story_reverser_view.dart';
 
@@ -31,6 +36,7 @@ class _AntonymSearchPracticeScreenState
   void initState() {
     super.initState();
     _controller = AntonymPracticeController();
+    unawaited(AntonymTtsHelper.preWarmConfiguredLanguages());
   }
 
   @override
@@ -47,6 +53,7 @@ class _AntonymSearchPracticeScreenState
 
   @override
   void dispose() {
+    AntonymTtsHelper.stopAll();
     _controller.dispose();
     super.dispose();
   }
@@ -72,6 +79,7 @@ class _AntonymSearchPracticeScreenState
   }
 
   void _finishPracticePhase() {
+    AntonymTtsHelper.stopAll();
     PhaseProgressRecorder.recordPhaseCompleted(
       context,
       gameType: 'antonymSearch',
@@ -190,31 +198,68 @@ class _AntonymSearchPracticeScreenState
                         children: [
                           if (_controller.showHint.value &&
                               ex.hint.isNotEmpty) ...[
-                            Container(
-                              padding: EdgeInsets.all(12.w),
-                              decoration: BoxDecoration(
-                                color: AppColors.amber500.withValues(
-                                  alpha: 0.12,
-                                ),
-                                borderRadius: BorderRadius.circular(12.r),
-                                border: Border.all(
-                                  color: AppColors.amber500.withValues(
-                                    alpha: 0.35,
+                            AntonymTranslatableArea(
+                              textToTranslate: ex.hint,
+                              primaryColor: isDark
+                                  ? AppColors.amber400
+                                  : AppColors.amber600,
+                              buttonSize: 17,
+                              builder:
+                                  (
+                                    context,
+                                    translateAction,
+                                    translatedBanner,
+                                  ) => Container(
+                                    padding: EdgeInsets.all(12.w),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.amber500.withValues(
+                                        alpha: 0.12,
+                                      ),
+                                      borderRadius: BorderRadius.circular(12.r),
+                                      border: Border.all(
+                                        color: AppColors.amber500.withValues(
+                                          alpha: 0.35,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                ex.hint,
+                                                softWrap: true,
+                                                style: TextStyle(
+                                                  fontFamily: 'Outfit',
+                                                  fontSize: 13.sp,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: isDark
+                                                      ? AppColors.amber200
+                                                      : AppColors.amber900,
+                                                ),
+                                              ),
+                                            ),
+                                            SizedBox(width: 6.w),
+                                            TtsSpeakerButtonWidget(
+                                              text: ex.hint,
+                                              color: isDark
+                                                  ? AppColors.amber400
+                                                  : AppColors.amber600,
+                                              size: 14,
+                                            ),
+                                            SizedBox(width: 4.w),
+                                            translateAction,
+                                          ],
+                                        ),
+                                        ?translatedBanner,
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ),
-                              child: Text(
-                                ex.hint,
-                                softWrap: true,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 13.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: isDark
-                                      ? AppColors.amber200
-                                      : AppColors.amber900,
-                                ),
-                              ),
                             ),
                             SizedBox(height: 12.h),
                           ],
@@ -287,43 +332,74 @@ class _AntonymSearchPracticeScreenState
                                   : AppColors.rose500;
                               return Padding(
                                 padding: EdgeInsets.only(top: 14.h),
-                                child: Container(
-                                  padding: EdgeInsets.all(14.w),
-                                  decoration: BoxDecoration(
-                                    color: accent.withValues(alpha: 0.12),
-                                    borderRadius: BorderRadius.circular(14.r),
-                                    border: Border.all(
-                                      color: accent.withValues(alpha: 0.35),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Icon(
-                                        ok
-                                            ? Icons.check_circle_rounded
-                                            : Icons.info_outline_rounded,
-                                        color: accent,
-                                        size: 20.r,
-                                      ),
-                                      SizedBox(width: 10.w),
-                                      Expanded(
-                                        child: Text(
-                                          msg,
-                                          softWrap: true,
-                                          style: TextStyle(
-                                            fontFamily: 'Outfit',
-                                            fontSize: 13.5.sp,
-                                            height: 1.4,
-                                            color: isDark
-                                                ? Colors.white
-                                                : AppColors.slate900,
+                                child: AntonymTranslatableArea(
+                                  textToTranslate: msg,
+                                  primaryColor: accent,
+                                  buttonSize: 17,
+                                  builder:
+                                      (
+                                        context,
+                                        translateAction,
+                                        translatedBanner,
+                                      ) => Container(
+                                        padding: EdgeInsets.all(14.w),
+                                        decoration: BoxDecoration(
+                                          color: accent.withValues(alpha: 0.12),
+                                          borderRadius: BorderRadius.circular(
+                                            14.r,
+                                          ),
+                                          border: Border.all(
+                                            color: accent.withValues(
+                                              alpha: 0.35,
+                                            ),
                                           ),
                                         ),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Icon(
+                                                  ok
+                                                      ? Icons
+                                                            .check_circle_rounded
+                                                      : Icons
+                                                            .info_outline_rounded,
+                                                  color: accent,
+                                                  size: 20.r,
+                                                ),
+                                                SizedBox(width: 10.w),
+                                                Expanded(
+                                                  child: Text(
+                                                    msg,
+                                                    softWrap: true,
+                                                    style: TextStyle(
+                                                      fontFamily: 'Outfit',
+                                                      fontSize: 13.5.sp,
+                                                      height: 1.4,
+                                                      color: isDark
+                                                          ? Colors.white
+                                                          : AppColors.slate900,
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 6.w),
+                                                TtsSpeakerButtonWidget(
+                                                  text: msg,
+                                                  color: accent,
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 4.w),
+                                                translateAction,
+                                              ],
+                                            ),
+                                            ?translatedBanner,
+                                          ],
+                                        ),
                                       ),
-                                    ],
-                                  ),
                                 ),
                               );
                             },
