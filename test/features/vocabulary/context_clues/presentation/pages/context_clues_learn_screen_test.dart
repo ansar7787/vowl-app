@@ -1,49 +1,231 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_learn_screen.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_highlighter_card.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_reply_check_card.dart';
+
+class _MockTtsService extends Mock implements TtsService {}
+
+class _MockHapticService extends Mock implements HapticService {}
+
+class _DelayedAssetBundle extends CachingAssetBundle {
+  final String payload;
+  final Duration delay;
+
+  _DelayedAssetBundle({required this.payload, this.delay = Duration.zero});
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async {
+    if (delay > Duration.zero) {
+      await Future<void>.delayed(delay);
+    }
+    return payload;
+  }
+
+  @override
+  Future<ByteData> load(String key) async =>
+      ByteData.sublistView(Uint8List.fromList(utf8.encode(payload)));
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Widget buildTestableWidget(Widget child) {
-    return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      builder: (context, _) => MaterialApp(
-        home: child,
+  late _MockTtsService mockTts;
+  late _MockHapticService mockHaptic;
+
+  setUp(() async {
+    VowlMotion.lowAnimationModeOverride.value = true;
+    await di.sl.reset();
+    mockTts = _MockTtsService();
+    mockHaptic = _MockHapticService();
+    when(
+      () => mockTts.isSpeakingNotifier,
+    ).thenReturn(ValueNotifier<bool>(false));
+    when(() => mockTts.stop()).thenAnswer((_) async {});
+    when(
+      () => mockTts.speak(
+        any(),
+        rate: any(named: 'rate'),
+        locale: any(named: 'locale'),
       ),
+    ).thenAnswer((_) async {});
+    when(() => mockHaptic.selection()).thenAnswer((_) async {});
+    di.sl.registerSingleton<TtsService>(mockTts);
+    di.sl.registerSingleton<HapticService>(mockHaptic);
+  });
+
+  tearDown(() async {
+    VowlMotion.lowAnimationModeOverride.value = false;
+    await di.sl.reset();
+  });
+
+  Widget wrapScreen(Widget child, {AssetBundle? bundle}) {
+    final app = ScreenUtilInit(
+      designSize: const Size(390, 844),
+      minTextAdapt: true,
+      builder: (context, _) =>
+          MaterialApp(theme: AppTheme.lightTheme, home: child),
     );
+    return bundle != null
+        ? DefaultAssetBundle(bundle: bundle, child: app)
+        : app;
   }
 
   group('ContextCluesLearnScreen', () {
     testWidgets(
-        'renders clue archetype header, mystery word, deduced meaning, and case passage',
-        (tester) async {
+      'shows GameShimmerLoading (never CircularProgressIndicator) and loads Swipe Highlighter Card',
+      (tester) async {
+        final raw = File(
+          'assets/curriculum/vocabulary/contextClues_learn_1_10.json',
+        ).readAsStringSync();
+        final bundle = _DelayedAssetBundle(
+          payload: raw,
+          delay: const Duration(milliseconds: 60),
+        );
+
+        await tester.pumpWidget(
+          wrapScreen(const ContextCluesLearnScreen(level: 1), bundle: bundle),
+        );
+
+        expect(find.byType(GameShimmerLoading), findsOneWidget);
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+
+        await tester.pumpAndSettle();
+
+        expect(find.byType(LearnHighlighterCard), findsOneWidget);
+        expect(find.text('Context Clues (1/3)'), findsOneWidget);
+        expect(find.text('Show Clue'), findsOneWidget);
+        expect(find.byType(LearnReplyCheckCard), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'tapping clue words unlocks Margin Note and Live Reply Check, then advances to Practice',
+      (tester) async {
+        final raw = File(
+          'assets/curriculum/vocabulary/contextClues_learn_1_10.json',
+        ).readAsStringSync();
+        final bundle = _DelayedAssetBundle(payload: raw);
+
+        String? navigatedTo;
+        final router = GoRouter(
+          initialLocation: '/learn',
+          routes: [
+            GoRoute(
+              path: '/learn',
+              builder: (_, _) =>
+                  ContextCluesLearnScreen(level: 1, assetBundle: bundle),
+            ),
+            GoRoute(
+              path: '/practice',
+              builder: (_, state) {
+                navigatedTo = state.uri.toString();
+                return const Scaffold(body: Text('Practice Target'));
+              },
+            ),
+          ],
+        );
+
+        await tester.pumpWidget(
+          ScreenUtilInit(
+            designSize: const Size(390, 844),
+            minTextAdapt: true,
+            builder: (context, _) => MaterialApp.router(
+              theme: AppTheme.lightTheme,
+              routerConfig: router,
+            ),
+          ),
+        );
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        await tester.pumpAndSettle();
+
+        // Word 1: tap 2 clue words ('returning', 'money')
+        await tester.ensureVisible(find.text('returning'));
+        await tester.tap(find.text('returning'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('money'));
+        await tester.tap(find.text('money'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('REFUND = money paid back'), findsOneWidget);
+        expect(find.byType(LearnReplyCheckCard), findsOneWidget);
+
+        // Select natural reply
+        await tester.ensureVisible(
+          find.textContaining('return the money to your card today'),
+        );
+        await tester.tap(
+          find.textContaining('return the money to your card today'),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Next Word'));
+        await tester.pumpAndSettle();
+        expect(find.text('Context Clues (2/3)'), findsOneWidget);
+
+        // Word 2: use Show Clue assist + natural reply
+        await tester.tap(find.text('Show Clue'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.textContaining('greet everyone warmly'),
+        );
+        await tester.tap(find.textContaining('greet everyone warmly'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Next Word'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Context Clues (3/3)'), findsOneWidget);
+
+        // Word 3: Show Clue + natural reply + Start Practice
+        await tester.tap(find.text('Show Clue'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.textContaining('wait for a table'));
+        await tester.tap(find.textContaining('wait for a table'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Start Practice'));
+        await tester.pumpAndSettle();
+
+        expect(
+          navigatedTo,
+          '/practice?category=vocabulary&gameType=contextClues&level=1',
+        );
+      },
+    );
+
+    testWidgets('renders Level 11 placeholder batch cleanly without crash', (
+      tester,
+    ) async {
+      final raw = File(
+        'assets/curriculum/vocabulary/contextClues_learn_11_20.json',
+      ).readAsStringSync();
+      final bundle = _DelayedAssetBundle(payload: raw);
+
       await tester.pumpWidget(
-        buildTestableWidget(
-          const ContextCluesLearnScreen(level: 1),
-        ),
+        wrapScreen(const ContextCluesLearnScreen(level: 11), bundle: bundle),
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(find.byType(ContextCluesLearnScreen), findsOneWidget);
-      expect(find.text('CLUE ARCHETYPE: DEFINITION CLUE'), findsOneWidget);
-      expect(find.text('TARGET MYSTERY WORD'), findsOneWidget);
-      expect(find.text('AMAZING'), findsOneWidget);
-      expect(find.text('DEDUCED CORE MEANING'), findsOneWidget);
-      expect(find.text('🎯 Wonderful'), findsOneWidget);
-      expect(find.text('CASE EVIDENCE PASSAGE'), findsOneWidget);
-      expect(find.text('Next Clue Case ➔'), findsOneWidget);
-
-      // Tap next case
-      await tester.tap(find.text('Next Clue Case ➔'));
       await tester.pumpAndSettle();
 
-      // Case 2: ENORMOUS (synonym clue)
-      expect(find.text('ENORMOUS'), findsOneWidget);
-      expect(find.text('🎯 Huge'), findsOneWidget);
-      expect(find.text('CLUE ARCHETYPE: SYNONYM CLUE'), findsOneWidget);
+      expect(find.byType(LearnHighlighterCard), findsOneWidget);
+      expect(find.text('Context Clues (1/3)'), findsOneWidget);
     });
   });
 }

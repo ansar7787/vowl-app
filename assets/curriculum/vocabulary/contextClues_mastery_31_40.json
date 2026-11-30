@@ -1,659 +1,1479 @@
 {
     "gameType": "contextClues",
     "phase": "mastery",
+    "cefr": "A2",
     "batchIndex": 4,
     "levels": "31-40",
     "quests": [
         {
-            "word": "FRUGAL",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L31_Q1",
-            "sentence": "Grandpa was [TARGET] and thrifty, mending old socks instead of buying new ones and reusing jars for years.",
-            "hint": "This word describes someone careful not to waste money.",
-            "options": [
-                "Thrifty",
-                "Wasteful",
-                "Extravagant",
-                "Lavish"
-            ],
-            "explanation": "The word 'and' links [TARGET] to 'thrifty,' and mending socks instead of buying new ones confirms it, so [TARGET] means THRIFTY.",
-            "correctAnswer": "Thrifty",
-            "clueType": "synonym",
-            "evidenceWords": [
-                "and thrifty",
-                "mending old socks"
-            ]
-        },
-        {
-            "word": "RESILIENT",
+            "level": 31,
+            "cefr": "A2",
+            "subtype": "contextClues",
             "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L31_Q2",
-            "sentence": "Unlike the young sapling that snapped in half during the storm, the old oak stayed [TARGET], bending in the wind but springing right back upright.",
-            "hint": "This word describes the ability to recover quickly from hardship.",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 31 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 31_1",
+            "correctAnswer": "STEADY",
             "options": [
-                "Fragile",
-                "Tough",
-                "Brittle",
-                "Delicate"
-            ],
-            "explanation": "The word 'unlike' contrasts [TARGET] with the sapling that 'snapped in half,' so it must mean the opposite, which is TOUGH.",
-            "correctAnswer": "Tough",
-            "clueType": "antonym",
-            "evidenceWords": [
-                "Unlike",
-                "snapped in half",
-                "springing right back"
-            ]
-        },
-        {
-            "word": "GULLIBLE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L31_Q3",
-            "sentence": "His classmates called him [TARGET], which means he believed almost anything anyone told him, even the silliest jokes.",
-            "hint": "This word describes someone who is easily tricked or fooled.",
-            "options": [
-                "Skeptical",
-                "Suspicious",
-                "Easily fooled",
-                "Doubtful"
-            ],
-            "explanation": "The sentence defines [TARGET] as believing 'almost anything anyone told him,' so [TARGET] means EASILY FOOLED.",
-            "correctAnswer": "Easily fooled",
-            "clueType": "definition",
-            "evidenceWords": [
-                "which means",
-                "believed almost anything"
-            ]
-        },
-        {
-            "word": "METHODICAL",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L32_Q1",
-            "sentence": "The scientist was [TARGET]: she labeled every test tube in order, recorded each measurement in the same notebook column, and repeated every step exactly the same way each time.",
-            "hint": "This word describes doing something in a careful, orderly, step-by-step way.",
-            "options": [
-                "Chaotic",
-                "Haphazard",
-                "Disorganized",
-                "Systematic"
-            ],
-            "explanation": "Labeling tubes in order, recording measurements consistently, and repeating steps exactly are all examples of an orderly process, so [TARGET] means SYSTEMATIC.",
-            "correctAnswer": "Systematic",
-            "clueType": "example",
-            "evidenceWords": [
-                "labeled every test tube in order",
-                "same notebook column",
-                "exactly the same way"
-            ]
-        },
-        {
-            "word": "DISCREET",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L32_Q2",
-            "sentence": "When her coworker confided about the surprise promotion, Elena simply nodded, changed the subject at lunch, and never mentioned it again, even to her closest friend — everyone trusted how [TARGET] she was.",
-            "hint": "This word describes being careful not to reveal private information.",
-            "options": [
-                "Tight-lipped",
-                "Gossipy",
-                "Talkative",
-                "Loose-lipped"
-            ],
-            "explanation": "Staying quiet, changing the subject, and never mentioning the secret again all show care about keeping private information, even without a direct clue word, so [TARGET] means TIGHT-LIPPED.",
-            "correctAnswer": "Tight-lipped",
-            "clueType": "inference",
-            "evidenceWords": [
-                "nodded",
-                "changed the subject",
-                "never mentioned it again"
-            ]
-        },
-        {
-            "word": "INDECISIVE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L32_Q3",
-            "sentence": "At the restaurant, Sam was [TARGET] and wishy-washy, changing his order three times before the waiter finally walked away.",
-            "hint": "This word describes someone who has trouble making up their mind.",
-            "options": [
-                "Decisive",
-                "Wishy-washy",
-                "Certain",
-                "Resolute"
-            ],
-            "explanation": "The word 'and' links [TARGET] to 'wishy-washy,' and changing his order three times confirms it, so [TARGET] means WISHY-WASHY.",
-            "correctAnswer": "Wishy-washy",
-            "clueType": "synonym",
-            "evidenceWords": [
-                "and wishy-washy",
-                "changing his order three times"
-            ]
-        },
-        {
-            "word": "ECCENTRIC",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L33_Q1",
-            "sentence": "Unlike his conventional neighbors who kept identical lawns and matching mailboxes, the artist next door was [TARGET], painting his fence purple and collecting antique typewriters he never used.",
-            "hint": "This word describes someone whose behavior is delightfully unusual compared to others.",
-            "options": [
-                "Conventional",
-                "Ordinary",
-                "Quirky",
-                "Typical"
-            ],
-            "explanation": "The word 'unlike' contrasts [TARGET] with 'conventional' neighbors, so it must mean the opposite, which is QUIRKY.",
-            "correctAnswer": "Quirky",
-            "clueType": "antonym",
-            "evidenceWords": [
-                "Unlike",
-                "conventional neighbors",
-                "purple"
-            ]
-        },
-        {
-            "word": "TENTATIVE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L33_Q2",
-            "sentence": "Her plans for the trip were [TARGET], meaning they were not yet certain and could easily change depending on the weather.",
-            "hint": "This word describes something not yet fully decided or settled.",
-            "options": [
-                "Definite",
-                "Fixed",
-                "Final",
-                "Uncertain"
-            ],
-            "explanation": "The sentence defines [TARGET] as 'not yet certain' and able to 'easily change,' so [TARGET] means UNCERTAIN.",
-            "correctAnswer": "Uncertain",
-            "clueType": "definition",
-            "evidenceWords": [
-                "meaning",
-                "not yet certain",
-                "easily change"
-            ]
-        },
-        {
-            "word": "CANDID",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L33_Q3",
-            "sentence": "The reviewer was [TARGET]: she admitted the soup was too salty, said the service was slow, and didn't hide that she probably wouldn't return.",
-            "hint": "This word describes being open and honest, even about unflattering things.",
-            "options": [
-                "Frank",
-                "Evasive",
-                "Diplomatic",
-                "Guarded"
-            ],
-            "explanation": "Admitting the soup was salty, criticizing slow service, and not hiding her true opinion are all examples of honest, open feedback, so [TARGET] means FRANK.",
-            "correctAnswer": "Frank",
-            "clueType": "example",
-            "evidenceWords": [
-                "admitted the soup was too salty",
-                "didn't hide"
-            ]
-        },
-        {
-            "word": "PRUDENT",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L34_Q1",
-            "sentence": "Instead of spending her whole bonus on a new phone, Mia put half into savings, paid off her credit card balance, and kept a small emergency fund untouched — a [TARGET] way to handle unexpected money.",
-            "hint": "This word describes making careful, sound decisions, especially about money.",
-            "options": [
-                "Careless",
-                "Wise",
-                "Reckless",
-                "Wasteful"
-            ],
-            "explanation": "Saving half, paying off debt, and keeping an emergency fund all show careful financial judgment, even without a direct clue word, so [TARGET] means WISE.",
-            "correctAnswer": "Wise",
-            "clueType": "inference",
-            "evidenceWords": [
-                "put half into savings",
-                "paid off her credit card",
-                "emergency fund untouched"
-            ]
-        },
-        {
-            "word": "FORMIDABLE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L34_Q2",
-            "sentence": "The defending champion was [TARGET] and intimidating, having not lost a single match in three years.",
-            "hint": "This word describes an opponent that inspires fear or respect because of their strength.",
-            "options": [
-                "Weak",
-                "Unskilled",
-                "Intimidating",
-                "Harmless"
-            ],
-            "explanation": "The word 'and' links [TARGET] to 'intimidating,' and not losing a match in three years confirms it, so [TARGET] means INTIMIDATING.",
-            "correctAnswer": "Intimidating",
-            "clueType": "synonym",
-            "evidenceWords": [
-                "and intimidating",
-                "not lost a single match"
-            ]
-        },
-        {
-            "word": "MERCIFUL",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L34_Q3",
-            "sentence": "Unlike the previous judge, who handed out the maximum sentence every time, this judge was [TARGET], showing leniency to first-time offenders who showed genuine remorse.",
-            "hint": "This word describes showing kindness or forgiveness instead of harsh punishment.",
-            "options": [
-                "Harsh",
-                "Ruthless",
-                "Severe",
-                "Lenient"
-            ],
-            "explanation": "The word 'unlike' contrasts [TARGET] with a judge who 'handed out the maximum sentence,' so it must mean the opposite, which is LENIENT.",
-            "correctAnswer": "Lenient",
-            "clueType": "antonym",
-            "evidenceWords": [
-                "Unlike",
-                "maximum sentence",
-                "leniency"
-            ]
-        },
-        {
-            "word": "VOLATILE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
-            "id": "VOC_CONTEXTCLUES_L35_Q1",
-            "sentence": "The stock market was [TARGET] that week, meaning prices swung wildly up and down within hours instead of moving steadily.",
-            "hint": "This word describes something that changes suddenly and unpredictably.",
-            "options": [
-                "Unpredictable",
-                "Stable",
                 "Steady",
-                "Consistent"
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The sentence defines [TARGET] as prices that 'swung wildly up and down' instead of moving steadily, so [TARGET] means UNPREDICTABLE.",
-            "correctAnswer": "Unpredictable",
-            "clueType": "definition",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "meaning",
-                "swung wildly",
-                "instead of moving steadily"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 31 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 31 item 1.",
+            "hint": "PLACEHOLDER hint for level 31 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 31 item 1."
         },
         {
-            "word": "RESERVED",
+            "id": "VOC_CONTEXTCLUES_L31_Q2",
+            "level": 31,
+            "cefr": "A2",
+            "subtype": "contextClues",
             "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 31 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 31_2",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 31 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 31 item 2.",
+            "hint": "PLACEHOLDER hint for level 31 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 31 item 2."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L31_Q3",
+            "level": 31,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 31 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 31_3",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 31 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 31 item 3.",
+            "hint": "PLACEHOLDER hint for level 31 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 31 item 3."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L32_Q1",
+            "level": 32,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 32 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 32_1",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 32 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 32 item 1.",
+            "hint": "PLACEHOLDER hint for level 32 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 32 item 1."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L32_Q2",
+            "level": 32,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 32 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 32_2",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 32 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 32 item 2.",
+            "hint": "PLACEHOLDER hint for level 32 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 32 item 2."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L32_Q3",
+            "level": 32,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 32 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 32_3",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 32 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 32 item 3.",
+            "hint": "PLACEHOLDER hint for level 32 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 32 item 3."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L33_Q1",
+            "level": 33,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 33 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 33_1",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 33 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 33 item 1.",
+            "hint": "PLACEHOLDER hint for level 33 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 33 item 1."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L33_Q2",
+            "level": 33,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 33 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 33_2",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 33 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 33 item 2.",
+            "hint": "PLACEHOLDER hint for level 33 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 33 item 2."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L33_Q3",
+            "level": 33,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 33 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 33_3",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 33 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 33 item 3.",
+            "hint": "PLACEHOLDER hint for level 33 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 33 item 3."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L34_Q1",
+            "level": 34,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 34 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 34_1",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 34 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 34 item 1.",
+            "hint": "PLACEHOLDER hint for level 34 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 34 item 1."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L34_Q2",
+            "level": 34,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 34 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 34_2",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 34 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 34 item 2.",
+            "hint": "PLACEHOLDER hint for level 34 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 34 item 2."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L34_Q3",
+            "level": 34,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 34 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 34_3",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 34 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 34 item 3.",
+            "hint": "PLACEHOLDER hint for level 34 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 34 item 3."
+        },
+        {
+            "id": "VOC_CONTEXTCLUES_L35_Q1",
+            "level": 35,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 35 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 35_1",
+            "correctAnswer": "STEADY",
+            "options": [
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
+            ],
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
+            "evidenceWords": [
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 35 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 35 item 1.",
+            "hint": "PLACEHOLDER hint for level 35 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 35 item 1."
+        },
+        {
             "id": "VOC_CONTEXTCLUES_L35_Q2",
-            "sentence": "At the party, Nathan was [TARGET]: he stood quietly near the snack table, answered questions with just a few words, and slipped out early without saying goodbye to most people.",
-            "hint": "This word describes someone who holds back from being talkative or outgoing.",
+            "level": 35,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 35 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 35_2",
+            "correctAnswer": "STEADY",
             "options": [
-                "Outgoing",
-                "Quiet",
-                "Talkative",
-                "Chatty"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "Standing quietly, giving short answers, and leaving without much interaction are all examples of a reserved personality, so [TARGET] means QUIET.",
-            "correctAnswer": "Quiet",
-            "clueType": "example",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "stood quietly",
-                "just a few words",
-                "slipped out early"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 35 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 35 item 2.",
+            "hint": "PLACEHOLDER hint for level 35 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 35 item 2."
         },
         {
-            "word": "COMPASSIONATE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L35_Q3",
-            "sentence": "When she saw the shivering stray outside the store, she immediately took off her own coat to wrap around it, bought it food with her lunch money, and stayed until the shelter arrived — a truly [TARGET] response.",
-            "hint": "This word describes feeling deep sympathy and wanting to help someone or something suffering.",
+            "level": 35,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 35 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 35_3",
+            "correctAnswer": "STEADY",
             "options": [
-                "Indifferent",
-                "Cold-hearted",
-                "Caring",
-                "Unfeeling"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "Giving up her coat, buying food, and staying to help all show deep concern for the suffering animal, even without a direct clue word, so [TARGET] means CARING.",
-            "correctAnswer": "Caring",
-            "clueType": "inference",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "took off her own coat",
-                "bought it food",
-                "stayed until"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 35 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 35 item 3.",
+            "hint": "PLACEHOLDER hint for level 35 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 35 item 3."
         },
         {
-            "word": "TENACIOUS",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L36_Q1",
-            "sentence": "The startup founder was [TARGET] and persistent, pitching her idea to over a hundred investors before finally getting a yes.",
-            "hint": "This word describes holding on firmly to a goal despite setbacks.",
+            "level": 36,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 36 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 36_1",
+            "correctAnswer": "STEADY",
             "options": [
-                "Quitting",
-                "Giving up",
-                "Defeated",
-                "Persistent"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The word 'and' links [TARGET] to 'persistent,' and pitching to over a hundred investors before success confirms it, so [TARGET] means PERSISTENT.",
-            "correctAnswer": "Persistent",
-            "clueType": "synonym",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "and persistent",
-                "over a hundred investors"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 36 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 36 item 1.",
+            "hint": "PLACEHOLDER hint for level 36 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 36 item 1."
         },
         {
-            "word": "INSIGHTFUL",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L36_Q2",
-            "sentence": "Unlike the surface-level comments from most reviewers, her critique was [TARGET], pointing out a plot hole no one else had even noticed.",
-            "hint": "This word describes showing a deep, accurate understanding of something.",
+            "level": 36,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 36 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 36_2",
+            "correctAnswer": "STEADY",
             "options": [
-                "Perceptive",
-                "Shallow",
-                "Superficial",
-                "Vague"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The word 'unlike' contrasts [TARGET] with 'surface-level comments,' so it must mean the opposite, which is PERCEPTIVE.",
-            "correctAnswer": "Perceptive",
-            "clueType": "antonym",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "Unlike",
-                "surface-level comments",
-                "no one else had even noticed"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 36 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 36 item 2.",
+            "hint": "PLACEHOLDER hint for level 36 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 36 item 2."
         },
         {
-            "word": "METICULOUS",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L36_Q3",
-            "sentence": "The lab technician was [TARGET], which means she checked every measurement three times and never let the smallest detail slip past her.",
-            "hint": "This word describes being extremely careful and exact about details.",
+            "level": 36,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 36 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 36_3",
+            "correctAnswer": "STEADY",
             "options": [
-                "Careless",
-                "Precise",
-                "Sloppy",
-                "Messy"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The sentence defines [TARGET] as checking 'every measurement three times' and catching 'the smallest detail,' so [TARGET] means PRECISE.",
-            "correctAnswer": "Precise",
-            "clueType": "definition",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "which means",
-                "checked every measurement three times",
-                "smallest detail"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 36 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 36 item 3.",
+            "hint": "PLACEHOLDER hint for level 36 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 36 item 3."
         },
         {
-            "word": "AMIABLE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L37_Q1",
-            "sentence": "Everyone on the block loved the new mail carrier, who was [TARGET]: she waved at every porch, remembered the kids' names, and always had a friendly word for whoever she passed.",
-            "hint": "This word describes someone pleasant and easy to like.",
+            "level": 37,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 37 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 37_1",
+            "correctAnswer": "STEADY",
             "options": [
-                "Unpleasant",
-                "Hostile",
-                "Likable",
-                "Grouchy"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "Waving at porches, remembering names, and offering friendly words are all examples of a warm, easy-to-like personality, so [TARGET] means LIKABLE.",
-            "correctAnswer": "Likable",
-            "clueType": "example",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "waved at every porch",
-                "remembered the kids' names",
-                "friendly word"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 37 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 37 item 1.",
+            "hint": "PLACEHOLDER hint for level 37 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 37 item 1."
         },
         {
-            "word": "INTUITIVE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L37_Q2",
-            "sentence": "Without studying her opponent's strategy beforehand, the young chess player somehow sensed which move was coming three turns in advance and reacted before her opponent even finished thinking — her instincts were simply [TARGET].",
-            "hint": "This word describes understanding something instantly, without needing to reason it out.",
+            "level": 37,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 37 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 37_2",
+            "correctAnswer": "STEADY",
             "options": [
-                "Learned",
-                "Calculated",
-                "Studied",
-                "Instinctive"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "Sensing moves in advance without studying, and reacting instantly, shows understanding that comes naturally rather than through reasoning, so [TARGET] means INSTINCTIVE.",
-            "correctAnswer": "Instinctive",
-            "clueType": "inference",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "somehow sensed",
-                "three turns in advance",
-                "before her opponent even finished"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 37 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 37 item 2.",
+            "hint": "PLACEHOLDER hint for level 37 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 37 item 2."
         },
         {
-            "word": "DEVOTED",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L37_Q3",
-            "sentence": "The old dog was [TARGET] and loyal, waiting by the front window every single afternoon until his owner came home.",
-            "hint": "This word describes deep, unwavering love or commitment to someone.",
+            "level": 37,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 37 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 37_3",
+            "correctAnswer": "STEADY",
             "options": [
-                "Loyal",
-                "Indifferent",
-                "Distant",
-                "Detached"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The word 'and' links [TARGET] to 'loyal,' and waiting by the window every afternoon confirms it, so [TARGET] means LOYAL.",
-            "correctAnswer": "Loyal",
-            "clueType": "synonym",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "and loyal",
-                "every single afternoon"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 37 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 37 item 3.",
+            "hint": "PLACEHOLDER hint for level 37 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 37 item 3."
         },
         {
-            "word": "SUBSTANTIAL",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L38_Q1",
-            "sentence": "Unlike the tiny snack he'd grabbed that morning, dinner that night was [TARGET], leaving him too full to move from the table.",
-            "hint": "This word describes something sizable, more than a small amount.",
+            "level": 38,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 38 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 38_1",
+            "correctAnswer": "STEADY",
             "options": [
-                "Meager",
-                "Large",
-                "Skimpy",
-                "Tiny"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The word 'unlike' contrasts [TARGET] with the 'tiny snack,' so it must mean the opposite, which is LARGE.",
-            "correctAnswer": "Large",
-            "clueType": "antonym",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "Unlike",
-                "tiny snack",
-                "too full to move"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 38 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 38 item 1.",
+            "hint": "PLACEHOLDER hint for level 38 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 38 item 1."
         },
         {
-            "word": "GREGARIOUS",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L38_Q2",
-            "sentence": "Marcus was [TARGET], which means he genuinely loved being around people and felt energized at every party he attended.",
-            "hint": "This word describes someone who thrives around people and enjoys company.",
+            "level": 38,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 38 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 38_2",
+            "correctAnswer": "STEADY",
             "options": [
-                "Withdrawn",
-                "Antisocial",
-                "Sociable",
-                "Solitary"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The sentence defines [TARGET] as loving 'being around people' and feeling 'energized' at parties, so [TARGET] means SOCIABLE.",
-            "correctAnswer": "Sociable",
-            "clueType": "definition",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "which means",
-                "loved being around people",
-                "energized"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 38 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 38 item 2.",
+            "hint": "PLACEHOLDER hint for level 38 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 38 item 2."
         },
         {
-            "word": "ADEQUATE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L38_Q3",
-            "sentence": "The supplies for the camping trip were [TARGET]: enough water for three days, a first-aid kit that covered common injuries, and just enough food to get everyone home.",
-            "hint": "This word describes having just enough to meet a need, without extra to spare.",
+            "level": 38,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 38 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 38_3",
+            "correctAnswer": "STEADY",
             "options": [
-                "Insufficient",
-                "Lacking",
-                "Scarce",
-                "Sufficient"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "Having enough water, a fitting first-aid kit, and just enough food are all examples of meeting a need exactly, so [TARGET] means SUFFICIENT.",
-            "correctAnswer": "Sufficient",
-            "clueType": "example",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "enough water for three days",
-                "first-aid kit",
-                "just enough food"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 38 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 38 item 3.",
+            "hint": "PLACEHOLDER hint for level 38 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 38 item 3."
         },
         {
-            "word": "INNOVATIVE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L39_Q1",
-            "sentence": "No one had ever combined a water bottle with a built-in phone charger before her design, and within a year every major retailer wanted to carry it — proof of how [TARGET] her idea truly was.",
-            "hint": "This word describes introducing fresh, never-tried-before ideas.",
+            "level": 39,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 39 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 39_1",
+            "correctAnswer": "STEADY",
             "options": [
-                "Original",
-                "Outdated",
-                "Unoriginal",
-                "Old-fashioned"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "Combining two products in a way no one had done before, and stores rushing to carry it, both show a genuinely new and original idea, even without a direct clue word, so [TARGET] means ORIGINAL.",
-            "correctAnswer": "Original",
-            "clueType": "inference",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "had ever combined",
-                "before her design",
-                "every major retailer"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 39 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 39 item 1.",
+            "hint": "PLACEHOLDER hint for level 39 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 39 item 1."
         },
         {
-            "word": "LUCRATIVE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L39_Q2",
-            "sentence": "The consulting contract turned out to be [TARGET] and profitable, earning the small firm more in six months than the previous two years combined.",
-            "hint": "This word describes something that generates a lot of money.",
+            "level": 39,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 39 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 39_2",
+            "correctAnswer": "STEADY",
             "options": [
-                "Costly",
-                "Profitable",
-                "Unprofitable",
-                "Losing"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The word 'and' links [TARGET] to 'profitable,' and earning more in six months than two years confirms it, so [TARGET] means PROFITABLE.",
-            "correctAnswer": "Profitable",
-            "clueType": "synonym",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "and profitable",
-                "more in six months"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 39 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 39 item 2.",
+            "hint": "PLACEHOLDER hint for level 39 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 39 item 2."
         },
         {
-            "word": "WHOLESOME",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L39_Q3",
-            "sentence": "Unlike the violent, cynical shows his older cousin watched, the cartoon Ravi loved was [TARGET], filled with lessons about kindness and sharing.",
-            "hint": "This word describes something good for a person's wellbeing, often morally positive.",
+            "level": 39,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 39 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 39_3",
+            "correctAnswer": "STEADY",
             "options": [
-                "Violent",
-                "Disturbing",
-                "Family-friendly",
-                "Inappropriate"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The word 'unlike' contrasts [TARGET] with 'violent, cynical shows,' so it must mean the opposite, which is FAMILY-FRIENDLY.",
-            "correctAnswer": "Family-friendly",
-            "clueType": "antonym",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "Unlike",
-                "violent, cynical",
-                "kindness and sharing"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 39 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 39 item 3.",
+            "hint": "PLACEHOLDER hint for level 39 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 39 item 3."
         },
         {
-            "word": "BLAND",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L40_Q1",
-            "sentence": "The soup was [TARGET], which means it had almost no flavor at all, even after she added a pinch of salt.",
-            "hint": "This word describes food that lacks flavor or excitement.",
+            "level": 40,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample1",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 40 item 1 uses sample1, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 40_1",
+            "correctAnswer": "STEADY",
             "options": [
-                "Spicy",
-                "Zesty",
-                "Flavorful",
-                "Flavorless"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "The sentence defines [TARGET] as having 'almost no flavor at all,' so [TARGET] means FLAVORLESS.",
-            "correctAnswer": "Flavorless",
-            "clueType": "definition",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "which means",
-                "almost no flavor"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample1 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 40 item 1.",
+            "usageExample": "PLACEHOLDER usage example for level 40 item 1.",
+            "hint": "PLACEHOLDER hint for level 40 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 40 item 1."
         },
         {
-            "word": "REFUNDABLE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L40_Q2",
-            "sentence": "The airline ticket was [TARGET]: when her trip got canceled, she filled out one form online and had the full amount back in her account within a week.",
-            "hint": "This word describes money that can be returned if something is canceled.",
+            "level": 40,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample2",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 40 item 2 uses sample2, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 40_2",
+            "correctAnswer": "STEADY",
             "options": [
-                "Returnable",
-                "Nonrefundable",
-                "Final",
-                "Locked-in"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "Filling out a form and getting the full amount back after cancellation is an example of money that can be returned, so [TARGET] means RETURNABLE.",
-            "correctAnswer": "Returnable",
-            "clueType": "example",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "filled out one form",
-                "full amount back",
-                "within a week"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample2 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 40 item 2.",
+            "usageExample": "PLACEHOLDER usage example for level 40 item 2.",
+            "hint": "PLACEHOLDER hint for level 40 item 2.",
+            "explanation": "PLACEHOLDER explanation for level 40 item 2."
         },
         {
-            "word": "COMPATIBLE",
-            "interactionType": "choice",
-            "instruction": "Analyze the sentence to deduce the hidden word.",
             "id": "VOC_CONTEXTCLUES_L40_Q3",
-            "sentence": "She plugged the new headphones into her old laptop, and without installing anything, the sound played instantly and the volume buttons worked exactly as expected — the two devices were clearly [TARGET].",
-            "hint": "This word describes two things that work well together without conflict.",
+            "level": 40,
+            "cefr": "A2",
+            "subtype": "contextClues",
+            "interactionType": "choice",
+            "difficulty": 1,
+            "instruction": "Read the clues in the sentence and spell the plain-English meaning from the letter rack.",
+            "word": "sample3",
+            "meaningBreakdown": "adj. • A2",
+            "topicEmoji": "📘",
+            "registerLevel": 1,
+            "clueType": "restatement",
+            "sentence": "PLACEHOLDER level 40 item 3 uses sample3, which clearly means a steady idea.",
+            "definition": "PLACEHOLDER definition 40_3",
+            "correctAnswer": "STEADY",
             "options": [
-                "Mismatched",
-                "Well-matched",
-                "Conflicting",
-                "Incompatible"
+                "Steady",
+                "WrongA",
+                "WrongB",
+                "WrongC"
             ],
-            "explanation": "Sound playing instantly and buttons working without installing anything shows the devices worked well together, even without a direct clue word, so [TARGET] means WELL-MATCHED.",
-            "correctAnswer": "Well-matched",
-            "clueType": "inference",
+            "wrongCollocations": [
+                "R",
+                "N",
+                "M",
+                "P"
+            ],
             "evidenceWords": [
-                "without installing anything",
-                "played instantly",
-                "worked exactly as expected"
-            ]
+                "clearly",
+                "steady",
+                "idea"
+            ],
+            "synonyms": [
+                "steady",
+                "clear"
+            ],
+            "antonyms": [
+                "unclear",
+                "vague"
+            ],
+            "collocations": [
+                "sample3 context"
+            ],
+            "nuanceDifference": "PLACEHOLDER nuance for level 40 item 3.",
+            "usageExample": "PLACEHOLDER usage example for level 40 item 3.",
+            "hint": "PLACEHOLDER hint for level 40 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 40 item 3."
         }
     ]
 }

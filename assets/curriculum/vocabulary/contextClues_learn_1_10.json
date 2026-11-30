@@ -1,822 +1,1188 @@
 {
     "gameType": "contextClues",
     "phase": "learn",
+    "cefr": "A2",
     "batchIndex": 1,
     "levels": "1-10",
     "quests": [
         {
             "id": "VOC_CONTEXTCLUES_L1_LEARN_Q1",
             "level": 1,
-            "conceptTitle": "Forensic Clue Strategy: AMAZING (definition)",
-            "word": "AMAZING",
-            "targetMeaning": "Wonderful",
-            "clueType": "definition",
-            "definition": "In this passage, 'AMAZING' translates to 'Wonderful'.",
-            "exampleSentence": "The magician's final trick was AMAZING — meaning it was truly wonderful — and the whole audience jumped up to cheer.",
-            "evidenceWords": [
-                "wonderful",
-                "cheer"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "refund",
+            "partOfSpeech": "noun",
+            "registerTag": "Shopping",
+            "topicEmoji": "🛍️",
+            "contextSentence": "The jacket had a broken zipper, so the store gave Leo a full refund, returning all his money to his card.",
+            "clueWords": [
+                "returning",
+                "all",
+                "his",
+                "money",
+                "to",
+                "his",
+                "card"
             ],
-            "clueSignalExplanation": "Definition clues directly define the mystery word using signal words like 'meaning', 'which is', commas, or em-dashes.",
-            "explanation": "The sentence directly tells you [TARGET] means 'truly wonderful,' and the audience jumping up to cheer confirms it, so [TARGET] means WONDERFUL.",
-            "nativeTip": "Look for punctuation markers like dashes (—) or appositives that restate the word immediately.",
-            "visualAnchor": "📖 DEFINITION CLUE = Direct meaning stated in the sentence",
-            "rawExtra": {
-                "target": "Wonderful",
-                "clueType": "definition",
-                "evidenceWords": [
-                    "wonderful",
-                    "cheer"
-                ]
-            }
+            "clueType": "restatement",
+            "marginRule": "'returning all his money to his card' explains 'refund' right after the comma.",
+            "plainMeaning": "money paid back",
+            "collocations": [
+                "full refund",
+                "ask for a refund",
+                "refund policy"
+            ],
+            "replyPrompt": "A customer says: 'These headphones do not work. Can I get a refund?' Best reply?",
+            "replyOptions": [
+                {
+                    "text": "Of course — with your receipt, we can return the money to your card today.",
+                    "isNatural": true,
+                    "why": "Returning the customer's money matches 'refund'."
+                },
+                {
+                    "text": "Yes, please pay the full price one more time at the counter.",
+                    "isNatural": false,
+                    "why": "A refund gives money back to the buyer; it does not charge again."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L1_LEARN_Q2",
             "level": 1,
-            "conceptTitle": "Forensic Clue Strategy: ENORMOUS (synonym)",
-            "word": "ENORMOUS",
-            "targetMeaning": "Huge",
-            "clueType": "synonym",
-            "definition": "In this passage, 'ENORMOUS' translates to 'Huge'.",
-            "exampleSentence": "The blue whale gliding past our boat was ENORMOUS; it was easily huge enough to be mistaken for a small island.",
-            "evidenceWords": [
-                "huge",
-                "island"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "polite",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "💬",
+            "contextSentence": "Even during the busy lunch rush, Maya stayed polite, saying please, smiling, and thanking the cashier.",
+            "clueWords": [
+                "saying",
+                "please",
+                "smiling",
+                "and",
+                "thanking"
             ],
-            "clueSignalExplanation": "Synonym clues offer an easier, familiar word with nearly the same meaning elsewhere in the context.",
-            "explanation": "The sentence explains the whale was 'huge enough to be mistaken for a small island,' so [TARGET] means HUGE.",
-            "nativeTip": "Watch for connector words like 'also', 'and', 'similarly', or parallel phrasing in the next clause.",
-            "visualAnchor": "🔗 SYNONYM CLUE = Familiar companion word paired nearby",
-            "rawExtra": {
-                "target": "Huge",
-                "clueType": "synonym",
-                "evidenceWords": [
-                    "huge",
-                    "island"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "The examples 'saying please, smiling, and thanking' show respectful behavior.",
+            "plainMeaning": "kind and respectful",
+            "collocations": [
+                "polite smile",
+                "be polite to",
+                "polite request"
+            ],
+            "replyPrompt": "Your coworker is always polite to new guests. What do they do?",
+            "replyOptions": [
+                {
+                    "text": "They greet everyone warmly and listen without interrupting.",
+                    "isNatural": true,
+                    "why": "Warm, respectful manners show what 'polite' means."
+                },
+                {
+                    "text": "They talk loudly on the phone and ignore everyone.",
+                    "isNatural": false,
+                    "why": "Ignoring people is rude, the opposite of polite."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L1_LEARN_Q3",
             "level": 1,
-            "conceptTitle": "Forensic Clue Strategy: DELICIOUS (example)",
-            "word": "DELICIOUS",
-            "targetMeaning": "Tasty",
-            "clueType": "example",
-            "definition": "In this passage, 'DELICIOUS' translates to 'Tasty'.",
-            "exampleSentence": "My grandmother's cooking is so DELICIOUS that people ask for her recipes, beg for extra helpings, and lick their plates clean.",
-            "evidenceWords": [
-                "recipes",
-                "extra helpings",
-                "lick"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "crowded",
+            "partOfSpeech": "adjective",
+            "registerTag": "Travel",
+            "topicEmoji": "🚆",
+            "contextSentence": "The morning train was so crowded that passengers stood shoulder-to-shoulder with no empty seats left.",
+            "clueWords": [
+                "stood",
+                "shoulder-to-shoulder",
+                "no",
+                "empty",
+                "seats"
             ],
-            "clueSignalExplanation": "Example clues illustrate the mystery word through concrete real-world instances or demonstrations.",
-            "explanation": "Asking for recipes, wanting extra helpings, and licking plates clean are all examples of loving how food tastes, so [TARGET] means TASTY.",
-            "nativeTip": "Phrases like 'such as', 'for instance', and 'including' introduce concrete evidence.",
-            "visualAnchor": "💡 EXAMPLE CLUE = Real-world examples reveal the core idea",
-            "rawExtra": {
-                "target": "Tasty",
-                "clueType": "example",
-                "evidenceWords": [
-                    "recipes",
-                    "extra helpings",
-                    "lick"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "'shoulder-to-shoulder' and 'no empty seats' show the space is full of people.",
+            "plainMeaning": "full of people",
+            "collocations": [
+                "crowded train",
+                "crowded street",
+                "get crowded"
+            ],
+            "replyPrompt": "A friend texts: 'The cafe is super crowded right now.' What should you expect?",
+            "replyOptions": [
+                {
+                    "text": "We may have to wait for a table because almost every chair is taken.",
+                    "isNatural": true,
+                    "why": "A crowded place has very little empty space."
+                },
+                {
+                    "text": "We will have the whole quiet room completely to ourselves.",
+                    "isNatural": false,
+                    "why": "An empty room is the opposite of crowded."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L2_LEARN_Q1",
             "level": 2,
-            "conceptTitle": "Forensic Clue Strategy: EXHAUSTED (antonym)",
-            "word": "EXHAUSTED",
-            "targetMeaning": "Tired",
-            "clueType": "antonym",
-            "definition": "In this passage, 'EXHAUSTED' translates to 'Tired'.",
-            "exampleSentence": "Before the race she felt full of energy, but by the finish line she was completely EXHAUSTED.",
-            "evidenceWords": [
-                "but",
-                "full of energy"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "delayed",
+            "partOfSpeech": "adjective",
+            "registerTag": "Travel",
+            "topicEmoji": "✈️",
+            "contextSentence": "Heavy fog closed the runway, so our flight was delayed and took off two hours behind schedule.",
+            "clueWords": [
+                "two",
+                "hours",
+                "behind",
+                "schedule"
             ],
-            "clueSignalExplanation": "Antonym clues tell you what the word is NOT, contrasting it against an opposite concept.",
-            "explanation": "The word 'but' signals a change from feeling 'full of energy' to the opposite feeling by the finish line, so [TARGET] means TIRED.",
-            "nativeTip": "Contrast transition words like 'unlike', 'however', 'although', 'but', and 'instead' signal antonym clues.",
-            "visualAnchor": "⚖️ ANTONYM CLUE = Opposite concept signaled by contrast words",
-            "rawExtra": {
-                "target": "Tired",
-                "clueType": "antonym",
-                "evidenceWords": [
-                    "but",
-                    "full of energy"
-                ]
-            }
+            "clueType": "causeEffect",
+            "marginRule": "'two hours behind schedule' shows the flight happened later than planned.",
+            "plainMeaning": "happening later than planned",
+            "collocations": [
+                "delayed flight",
+                "be delayed by",
+                "slightly delayed"
+            ],
+            "replyPrompt": "The bus app says: 'Route 14 is delayed by 20 minutes.' What does that mean?",
+            "replyOptions": [
+                {
+                    "text": "It will arrive 20 minutes later than the normal timetable.",
+                    "isNatural": true,
+                    "why": "A delay pushes arrival or start time later."
+                },
+                {
+                    "text": "It already left 20 minutes earlier than usual.",
+                    "isNatural": false,
+                    "why": "Leaving early is ahead of schedule, not delayed."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L2_LEARN_Q2",
             "level": 2,
-            "conceptTitle": "Forensic Clue Strategy: FURIOUS (synonym)",
-            "word": "FURIOUS",
-            "targetMeaning": "Angry",
-            "clueType": "synonym",
-            "definition": "In this passage, 'FURIOUS' translates to 'Angry'.",
-            "exampleSentence": "Dad was FURIOUS and angry when he saw the dent in his brand-new car.",
-            "evidenceWords": [
-                "and",
-                "angry"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "confirm",
+            "partOfSpeech": "verb",
+            "registerTag": "Workplace",
+            "topicEmoji": "📅",
+            "contextSentence": "Before printing the invites, please confirm the room number, checking that it is definitely correct.",
+            "clueWords": [
+                "checking",
+                "that",
+                "it",
+                "is",
+                "definitely",
+                "correct"
             ],
-            "clueSignalExplanation": "Synonym clues offer an easier, familiar word with nearly the same meaning elsewhere in the context.",
-            "explanation": "The word 'and' links [TARGET] directly to 'angry,' telling you they mean the same thing, so [TARGET] means ANGRY.",
-            "nativeTip": "Watch for connector words like 'also', 'and', 'similarly', or parallel phrasing in the next clause.",
-            "visualAnchor": "🔗 SYNONYM CLUE = Familiar companion word paired nearby",
-            "rawExtra": {
-                "target": "Angry",
-                "clueType": "synonym",
-                "evidenceWords": [
-                    "and",
-                    "angry"
-                ]
-            }
+            "clueType": "restatement",
+            "marginRule": "'checking that it is definitely correct' restates what 'confirm' means.",
+            "plainMeaning": "make sure something is true or set",
+            "collocations": [
+                "confirm a booking",
+                "please confirm",
+                "confirm details"
+            ],
+            "replyPrompt": "A hotel emails: 'Please confirm your arrival time.' What should you do?",
+            "replyOptions": [
+                {
+                    "text": "Reply with your exact check-in time so they know for sure.",
+                    "isNatural": true,
+                    "why": "Confirming removes doubt and locks in the plan."
+                },
+                {
+                    "text": "Delete the message and guess a new hotel.",
+                    "isNatural": false,
+                    "why": "Deleting ignores the verification request."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L2_LEARN_Q3",
             "level": 2,
-            "conceptTitle": "Forensic Clue Strategy: SPOTLESS (definition)",
-            "word": "SPOTLESS",
-            "targetMeaning": "Clean",
-            "clueType": "definition",
-            "definition": "In this passage, 'SPOTLESS' translates to 'Clean'.",
-            "exampleSentence": "Before the guests arrived, she scrubbed every room until it was SPOTLESS, which means completely clean with not one speck of dirt.",
-            "evidenceWords": [
-                "which means",
-                "clean"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "broken",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "🔧",
+            "contextSentence": "The printer was broken again, jamming every sheet and refusing to turn on when we pressed power.",
+            "clueWords": [
+                "jamming",
+                "every",
+                "sheet",
+                "refusing",
+                "to",
+                "turn",
+                "on"
             ],
-            "clueSignalExplanation": "Definition clues directly define the mystery word using signal words like 'meaning', 'which is', commas, or em-dashes.",
-            "explanation": "The sentence directly defines [TARGET] as 'completely clean with not one speck of dirt,' so [TARGET] means CLEAN.",
-            "nativeTip": "Look for punctuation markers like dashes (—) or appositives that restate the word immediately.",
-            "visualAnchor": "📖 DEFINITION CLUE = Direct meaning stated in the sentence",
-            "rawExtra": {
-                "target": "Clean",
-                "clueType": "definition",
-                "evidenceWords": [
-                    "which means",
-                    "clean"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "Jamming paper and not turning on show the machine is damaged and unusable.",
+            "plainMeaning": "damaged and not working",
+            "collocations": [
+                "broken screen",
+                "broken lock",
+                "get broken"
+            ],
+            "replyPrompt": "A sign on the coffee machine reads: 'Out of order — broken.' What happens if you press Brew?",
+            "replyOptions": [
+                {
+                    "text": "Nothing useful — it needs repair before making coffee.",
+                    "isNatural": true,
+                    "why": "A broken machine cannot do its normal job."
+                },
+                {
+                    "text": "It makes fresh coffee twice as fast.",
+                    "isNatural": false,
+                    "why": "Working faster means healthy, not broken."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L3_LEARN_Q1",
             "level": 3,
-            "conceptTitle": "Forensic Clue Strategy: ANCIENT (example)",
-            "word": "ANCIENT",
-            "targetMeaning": "Old",
-            "clueType": "example",
-            "definition": "In this passage, 'ANCIENT' translates to 'Old'.",
-            "exampleSentence": "The museum case held ANCIENT treasures: a three-thousand-year-old vase, a crumbling stone tablet, and coins minted before written history began.",
-            "evidenceWords": [
-                "three-thousand-year-old",
-                "crumbling",
-                "before written history"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "exhausted",
+            "partOfSpeech": "adjective",
+            "registerTag": "Health",
+            "topicEmoji": "😴",
+            "contextSentence": "Before the hike Sara felt full of energy, but after climbing ten miles she was completely exhausted.",
+            "clueWords": [
+                "but",
+                "after",
+                "climbing",
+                "ten",
+                "miles"
             ],
-            "clueSignalExplanation": "Example clues illustrate the mystery word through concrete real-world instances or demonstrations.",
-            "explanation": "The examples — an item three thousand years old, a crumbling tablet, and coins from before written history — all show extreme age, so [TARGET] means OLD.",
-            "nativeTip": "Phrases like 'such as', 'for instance', and 'including' introduce concrete evidence.",
-            "visualAnchor": "💡 EXAMPLE CLUE = Real-world examples reveal the core idea",
-            "rawExtra": {
-                "target": "Old",
-                "clueType": "example",
-                "evidenceWords": [
-                    "three-thousand-year-old",
-                    "crumbling",
-                    "before written history"
-                ]
-            }
+            "clueType": "contrast",
+            "marginRule": "'but' flips 'full of energy' into the opposite state after a long climb.",
+            "plainMeaning": "very tired",
+            "collocations": [
+                "feel exhausted",
+                "look exhausted",
+                "completely exhausted"
+            ],
+            "replyPrompt": "Your teammate says: 'I worked two night shifts and feel exhausted.' Best reply?",
+            "replyOptions": [
+                {
+                    "text": "Go home and get some deep sleep — we can cover this tomorrow.",
+                    "isNatural": true,
+                    "why": "Rest helps when someone has zero energy left."
+                },
+                {
+                    "text": "Awesome, let's run a marathon before breakfast!",
+                    "isNatural": false,
+                    "why": "Someone who is exhausted needs rest, not heavy exercise."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L3_LEARN_Q2",
             "level": 3,
-            "conceptTitle": "Forensic Clue Strategy: GENEROUS (definition)",
-            "word": "GENEROUS",
-            "targetMeaning": "Giving",
-            "clueType": "definition",
-            "definition": "In this passage, 'GENEROUS' translates to 'Giving'.",
-            "exampleSentence": "My uncle is GENEROUS, which means he is always willing to give and share what he has with others.",
-            "evidenceWords": [
-                "which means",
-                "give and share"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "generous",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "🤝",
+            "contextSentence": "Mr. Chen is a generous neighbor, always sharing fresh fruit from his garden and helping people move.",
+            "clueWords": [
+                "always",
+                "sharing",
+                "fresh",
+                "fruit",
+                "helping"
             ],
-            "clueSignalExplanation": "Definition clues directly define the mystery word using signal words like 'meaning', 'which is', commas, or em-dashes.",
-            "explanation": "The sentence defines [TARGET] as 'always willing to give and share,' so [TARGET] means GIVING.",
-            "nativeTip": "Look for punctuation markers like dashes (—) or appositives that restate the word immediately.",
-            "visualAnchor": "📖 DEFINITION CLUE = Direct meaning stated in the sentence",
-            "rawExtra": {
-                "target": "Giving",
-                "clueType": "definition",
-                "evidenceWords": [
-                    "which means",
-                    "give and share"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "Sharing food and helping neighbors are concrete examples of generosity.",
+            "plainMeaning": "happy to share and give",
+            "collocations": [
+                "generous tip",
+                "generous offer",
+                "be generous with"
+            ],
+            "replyPrompt": "A friend brings extra homemade lunch for the whole office. How would you describe them?",
+            "replyOptions": [
+                {
+                    "text": "That was really generous of them to share with everyone.",
+                    "isNatural": true,
+                    "why": "Willingly giving to others defines 'generous'."
+                },
+                {
+                    "text": "They are hiding snacks so nobody else gets any.",
+                    "isNatural": false,
+                    "why": "Hiding everything is selfish, the opposite of generous."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L3_LEARN_Q3",
             "level": 3,
-            "conceptTitle": "Forensic Clue Strategy: POLITE (synonym)",
-            "word": "POLITE",
-            "targetMeaning": "Respectful",
-            "clueType": "synonym",
-            "definition": "In this passage, 'POLITE' translates to 'Respectful'.",
-            "exampleSentence": "The new student was POLITE and respectful, thanking the teacher and holding the door for classmates.",
-            "evidenceWords": [
-                "and respectful",
-                "thanking"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "silent",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "🤫",
+            "contextSentence": "Normally the hallway buzzes with chatter, yet during the final exam the room turned completely silent.",
+            "clueWords": [
+                "yet",
+                "chatter",
+                "during",
+                "final",
+                "exam"
             ],
-            "clueSignalExplanation": "Synonym clues offer an easier, familiar word with nearly the same meaning elsewhere in the context.",
-            "explanation": "The word 'and' pairs [TARGET] with 'respectful,' and thanking the teacher and holding the door prove it, so [TARGET] means RESPECTFUL.",
-            "nativeTip": "Watch for connector words like 'also', 'and', 'similarly', or parallel phrasing in the next clause.",
-            "visualAnchor": "🔗 SYNONYM CLUE = Familiar companion word paired nearby",
-            "rawExtra": {
-                "target": "Respectful",
-                "clueType": "synonym",
-                "evidenceWords": [
-                    "and respectful",
-                    "thanking"
-                ]
-            }
+            "clueType": "contrast",
+            "marginRule": "'yet' contrasts noisy 'chatter' with zero sound during the exam.",
+            "plainMeaning": "making no sound",
+            "collocations": [
+                "silent room",
+                "stay silent",
+                "silent mode"
+            ],
+            "replyPrompt": "Please put your phone on silent before the concert starts. What does that do?",
+            "replyOptions": [
+                {
+                    "text": "It turns off ringtones so your phone makes no noise.",
+                    "isNatural": true,
+                    "why": "Silent mode stops sound."
+                },
+                {
+                    "text": "It turns your speaker volume up to maximum.",
+                    "isNatural": false,
+                    "why": "Maximum volume is loud, not silent."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L4_LEARN_Q1",
             "level": 4,
-            "conceptTitle": "Forensic Clue Strategy: CAREFUL (antonym)",
-            "word": "CAREFUL",
-            "targetMeaning": "Cautious",
-            "clueType": "antonym",
-            "definition": "In this passage, 'CAREFUL' translates to 'Cautious'.",
-            "exampleSentence": "Most workers rush through their tasks, but the electrician stayed CAREFUL the entire time he worked near the live wires.",
-            "evidenceWords": [
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "patient",
+            "partOfSpeech": "adjective",
+            "registerTag": "Workplace",
+            "topicEmoji": "⏳",
+            "contextSentence": "Other shoppers tapped their feet in frustration, but Elena stayed patient and waited calmly in the slow line.",
+            "clueWords": [
                 "but",
-                "rush",
-                "live wires"
+                "waited",
+                "calmly",
+                "slow",
+                "line"
             ],
-            "clueSignalExplanation": "Antonym clues tell you what the word is NOT, contrasting it against an opposite concept.",
-            "explanation": "The word 'but' contrasts [TARGET] with workers who 'rush,' so it must mean the opposite of rushing near danger, which is CAUTIOUS.",
-            "nativeTip": "Contrast transition words like 'unlike', 'however', 'although', 'but', and 'instead' signal antonym clues.",
-            "visualAnchor": "⚖️ ANTONYM CLUE = Opposite concept signaled by contrast words",
-            "rawExtra": {
-                "target": "Cautious",
-                "clueType": "antonym",
-                "evidenceWords": [
-                    "but",
-                    "rush",
-                    "live wires"
-                ]
-            }
+            "clueType": "contrast",
+            "marginRule": "'but' contrasts frustrated shoppers with Elena waiting calmly.",
+            "plainMeaning": "able to wait calmly without getting angry",
+            "collocations": [
+                "be patient",
+                "patient teacher",
+                "stay patient"
+            ],
+            "replyPrompt": "A new coworker learns slowly, and you are patient with them. How do you act?",
+            "replyOptions": [
+                {
+                    "text": "I explain each step calmly as many times as they need.",
+                    "isNatural": true,
+                    "why": "Calmness without rushing shows patience."
+                },
+                {
+                    "text": "I sigh loudly and tell them to hurry up.",
+                    "isNatural": false,
+                    "why": "Rushing and sighing is impatient."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L4_LEARN_Q2",
             "level": 4,
-            "conceptTitle": "Forensic Clue Strategy: BRAVE (example)",
-            "word": "BRAVE",
-            "targetMeaning": "Courageous",
-            "clueType": "example",
-            "definition": "In this passage, 'BRAVE' translates to 'Courageous'.",
-            "exampleSentence": "The firefighter proved how BRAVE he was: he ran into the burning building, carried out two trapped dogs, and went back a third time for the cat.",
-            "evidenceWords": [
-                "ran into the burning building",
-                "went back a third time"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "nervous",
+            "partOfSpeech": "adjective",
+            "registerTag": "Workplace",
+            "topicEmoji": "😬",
+            "contextSentence": "Before his first speech, Ken felt nervous; his hands shook slightly and he kept checking his notes.",
+            "clueWords": [
+                "hands",
+                "shook",
+                "kept",
+                "checking",
+                "notes"
             ],
-            "clueSignalExplanation": "Example clues illustrate the mystery word through concrete real-world instances or demonstrations.",
-            "explanation": "Running into a burning building three times to rescue animals is a clear example of facing danger fearlessly, so [TARGET] means COURAGEOUS.",
-            "nativeTip": "Phrases like 'such as', 'for instance', and 'including' introduce concrete evidence.",
-            "visualAnchor": "💡 EXAMPLE CLUE = Real-world examples reveal the core idea",
-            "rawExtra": {
-                "target": "Courageous",
-                "clueType": "example",
-                "evidenceWords": [
-                    "ran into the burning building",
-                    "went back a third time"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "Shaking hands and re-checking notes are classic signs of worry before a speech.",
+            "plainMeaning": "worried and uneasy",
+            "collocations": [
+                "feel nervous",
+                "nervous laugh",
+                "nervous about"
+            ],
+            "replyPrompt": "Your friend feels nervous before a driving test. What is normal for them?",
+            "replyOptions": [
+                {
+                    "text": "Their heart beats fast because they worry about making mistakes.",
+                    "isNatural": true,
+                    "why": "Uneasy worry before a test describes feeling nervous."
+                },
+                {
+                    "text": "They fall asleep completely relaxed on the sofa.",
+                    "isNatural": false,
+                    "why": "Total relaxation is the opposite of nervous."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L4_LEARN_Q3",
             "level": 4,
-            "conceptTitle": "Forensic Clue Strategy: HONEST (definition)",
-            "word": "HONEST",
-            "targetMeaning": "Truthful",
-            "clueType": "definition",
-            "definition": "In this passage, 'HONEST' translates to 'Truthful'.",
-            "exampleSentence": "Even though he broke the lamp, my little brother was HONEST, meaning he told the truth right away instead of hiding what happened.",
-            "evidenceWords": [
-                "meaning",
-                "told the truth"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "helpful",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "💡",
+            "contextSentence": "The map at the entrance was very helpful, making it easy for visitors to find every room quickly.",
+            "clueWords": [
+                "making",
+                "it",
+                "easy",
+                "find",
+                "every",
+                "room"
             ],
-            "clueSignalExplanation": "Definition clues directly define the mystery word using signal words like 'meaning', 'which is', commas, or em-dashes.",
-            "explanation": "The sentence defines [TARGET] as telling 'the truth right away instead of hiding,' so [TARGET] means TRUTHFUL.",
-            "nativeTip": "Look for punctuation markers like dashes (—) or appositives that restate the word immediately.",
-            "visualAnchor": "📖 DEFINITION CLUE = Direct meaning stated in the sentence",
-            "rawExtra": {
-                "target": "Truthful",
-                "clueType": "definition",
-                "evidenceWords": [
-                    "meaning",
-                    "told the truth"
-                ]
-            }
+            "clueType": "causeEffect",
+            "marginRule": "'making it easy to find every room' shows the map gave real assistance.",
+            "plainMeaning": "giving useful aid",
+            "collocations": [
+                "helpful tip",
+                "very helpful",
+                "helpful staff"
+            ],
+            "replyPrompt": "A customer leaves a note: 'The guide was super helpful!' What did the guide do?",
+            "replyOptions": [
+                {
+                    "text": "They answered questions clearly and solved the problem fast.",
+                    "isNatural": true,
+                    "why": "Solving problems and assisting others makes someone helpful."
+                },
+                {
+                    "text": "They locked the door and refused to speak.",
+                    "isNatural": false,
+                    "why": "Refusing help is unhelpful."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L5_LEARN_Q1",
             "level": 5,
-            "conceptTitle": "Forensic Clue Strategy: NERVOUS (inference)",
-            "word": "NERVOUS",
-            "targetMeaning": "Anxious",
-            "clueType": "inference",
-            "definition": "In this passage, 'NERVOUS' translates to 'Anxious'.",
-            "exampleSentence": "She felt NERVOUS in the minutes before her driving test, checking her mirrors again and again, wiping her sweaty palms on her jeans, and forgetting what she meant to say.",
-            "evidenceWords": [
-                "sweaty palms",
-                "checking her mirrors"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "popular",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "⭐",
+            "contextSentence": "That corner bakery is so popular that a long line forms outside every morning and muffins sell out by nine.",
+            "clueWords": [
+                "long",
+                "line",
+                "forms",
+                "sell",
+                "out"
             ],
-            "clueSignalExplanation": "Inference clues require detective logic: combine situational details and cause-and-effect to deduce the word.",
-            "explanation": "Sweaty palms and repeatedly checking her mirrors before an important test suggest a worried feeling, even without a direct clue word, so [TARGET] means ANXIOUS.",
-            "nativeTip": "Ask yourself: 'What must be happening here for this sentence to make logical sense?'",
-            "visualAnchor": "🔍 INFERENCE CLUE = Put situational clues together like a puzzle",
-            "rawExtra": {
-                "target": "Anxious",
-                "clueType": "inference",
-                "evidenceWords": [
-                    "sweaty palms",
-                    "checking her mirrors"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "Long lines and selling out early show that many people love the bakery.",
+            "plainMeaning": "liked by many people",
+            "collocations": [
+                "popular choice",
+                "most popular",
+                "become popular"
+            ],
+            "replyPrompt": "Why is Friday night the most popular time at the cinema?",
+            "replyOptions": [
+                {
+                    "text": "Almost everyone wants to watch a movie after the workweek ends.",
+                    "isNatural": true,
+                    "why": "When many people choose something, it is popular."
+                },
+                {
+                    "text": "Because nobody ever visits the theater on Fridays.",
+                    "isNatural": false,
+                    "why": "Zero visitors means unpopular."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L5_LEARN_Q2",
             "level": 5,
-            "conceptTitle": "Forensic Clue Strategy: CROWDED (synonym)",
-            "word": "CROWDED",
-            "targetMeaning": "Packed",
-            "clueType": "synonym",
-            "definition": "In this passage, 'CROWDED' translates to 'Packed'.",
-            "exampleSentence": "The train station was CROWDED and packed during rush hour, so we could barely move through the crowd.",
-            "evidenceWords": [
-                "and packed",
-                "barely move"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "similar",
+            "partOfSpeech": "adjective",
+            "registerTag": "Shopping",
+            "topicEmoji": "👯",
+            "contextSentence": "The two backpacks are not identical, yet they look very similar in size, navy color, and pocket layout.",
+            "clueWords": [
+                "yet",
+                "not",
+                "identical",
+                "size",
+                "pocket",
+                "layout"
             ],
-            "clueSignalExplanation": "Synonym clues offer an easier, familiar word with nearly the same meaning elsewhere in the context.",
-            "explanation": "The word 'and' links [TARGET] to 'packed,' and being unable to move confirms it, so [TARGET] means PACKED.",
-            "nativeTip": "Watch for connector words like 'also', 'and', 'similarly', or parallel phrasing in the next clause.",
-            "visualAnchor": "🔗 SYNONYM CLUE = Familiar companion word paired nearby",
-            "rawExtra": {
-                "target": "Packed",
-                "clueType": "synonym",
-                "evidenceWords": [
-                    "and packed",
-                    "barely move"
-                ]
-            }
+            "clueType": "contrast",
+            "marginRule": "Sharing size, color, and pockets without being identical means nearly the same.",
+            "plainMeaning": "almost the same",
+            "collocations": [
+                "look similar",
+                "similar to",
+                "similar idea"
+            ],
+            "replyPrompt": "Your coat and your sister's coat are similar. What is true?",
+            "replyOptions": [
+                {
+                    "text": "They share the same style and color, with only tiny differences.",
+                    "isNatural": true,
+                    "why": "Sharing main features means similar."
+                },
+                {
+                    "text": "One is a yellow raincoat and the other is a pair of boots.",
+                    "isNatural": false,
+                    "why": "Completely different items are not similar."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L5_LEARN_Q3",
             "level": 5,
-            "conceptTitle": "Forensic Clue Strategy: EXPENSIVE (example)",
-            "word": "EXPENSIVE",
-            "targetMeaning": "Costly",
-            "clueType": "example",
-            "definition": "In this passage, 'EXPENSIVE' translates to 'Costly'.",
-            "exampleSentence": "The handbag was so EXPENSIVE that she had to save for six months, skip her vacation, and sell her old bike just to afford it.",
-            "evidenceWords": [
-                "save for six months",
-                "skip her vacation",
-                "sell her old bike"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "tidy",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "✨",
+            "contextSentence": "Before leaving the office, Priya left her desk tidy, stacking every folder neatly and putting all pens in the cup.",
+            "clueWords": [
+                "stacking",
+                "folder",
+                "neatly",
+                "pens",
+                "in",
+                "cup"
             ],
-            "clueSignalExplanation": "Example clues illustrate the mystery word through concrete real-world instances or demonstrations.",
-            "explanation": "Saving for six months, skipping a vacation, and selling a bike are all examples of sacrifices made for something that costs a lot, so [TARGET] means COSTLY.",
-            "nativeTip": "Phrases like 'such as', 'for instance', and 'including' introduce concrete evidence.",
-            "visualAnchor": "💡 EXAMPLE CLUE = Real-world examples reveal the core idea",
-            "rawExtra": {
-                "target": "Costly",
-                "clueType": "example",
-                "evidenceWords": [
-                    "save for six months",
-                    "skip her vacation",
-                    "sell her old bike"
-                ]
-            }
+            "clueType": "restatement",
+            "marginRule": "Stacking folders neatly and putting pens away restates 'tidy'.",
+            "plainMeaning": "clean and neatly arranged",
+            "collocations": [
+                "keep tidy",
+                "tidy room",
+                "neat and tidy"
+            ],
+            "replyPrompt": "Your roommate asks you to keep the kitchen tidy. What should you do after cooking?",
+            "replyOptions": [
+                {
+                    "text": "Wash your pan, wipe the counter, and put food back in the fridge.",
+                    "isNatural": true,
+                    "why": "Cleaning up and organizing keeps a space tidy."
+                },
+                {
+                    "text": "Leave dirty dishes stacked on every chair.",
+                    "isNatural": false,
+                    "why": "Dirty dishes everywhere is messy, not tidy."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L6_LEARN_Q1",
             "level": 6,
-            "conceptTitle": "Forensic Clue Strategy: RISKY (antonym)",
-            "word": "RISKY",
-            "targetMeaning": "Dangerous",
-            "clueType": "antonym",
-            "definition": "In this passage, 'RISKY' translates to 'Dangerous'.",
-            "exampleSentence": "The old bridge used to be perfectly safe to cross, but after the flood damaged its supports it became RISKY.",
-            "evidenceWords": [
-                "but",
-                "perfectly safe",
-                "flood damaged"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "cancel",
+            "partOfSpeech": "verb",
+            "registerTag": "Workplace",
+            "topicEmoji": "🚫",
+            "contextSentence": "When lightning hit nearby, the coach had to cancel the match, calling off the game completely for the day.",
+            "clueWords": [
+                "calling",
+                "off",
+                "the",
+                "game",
+                "completely"
             ],
-            "clueSignalExplanation": "Antonym clues tell you what the word is NOT, contrasting it against an opposite concept.",
-            "explanation": "The word 'but' shows a change from being 'perfectly safe' to the opposite condition after flood damage, so [TARGET] means DANGEROUS.",
-            "nativeTip": "Contrast transition words like 'unlike', 'however', 'although', 'but', and 'instead' signal antonym clues.",
-            "visualAnchor": "⚖️ ANTONYM CLUE = Opposite concept signaled by contrast words",
-            "rawExtra": {
-                "target": "Dangerous",
-                "clueType": "antonym",
-                "evidenceWords": [
-                    "but",
-                    "perfectly safe",
-                    "flood damaged"
-                ]
-            }
+            "clueType": "restatement",
+            "marginRule": "'calling off the game completely' restates what 'cancel' means.",
+            "plainMeaning": "stop a planned event",
+            "collocations": [
+                "cancel a trip",
+                "cancel an order",
+                "get canceled"
+            ],
+            "replyPrompt": "You receive a text: 'Doctor is ill — we must cancel today's visit.' What happens?",
+            "replyOptions": [
+                {
+                    "text": "Today's appointment will not happen, so we need to book a new day.",
+                    "isNatural": true,
+                    "why": "Canceling ends a scheduled plan."
+                },
+                {
+                    "text": "The appointment starts ten minutes earlier today.",
+                    "isNatural": false,
+                    "why": "Starting earlier means it is still happening."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L6_LEARN_Q2",
             "level": 6,
-            "conceptTitle": "Forensic Clue Strategy: COZY (inference)",
-            "word": "COZY",
-            "targetMeaning": "Comfortable",
-            "clueType": "inference",
-            "definition": "In this passage, 'COZY' translates to 'Comfortable'.",
-            "exampleSentence": "On rainy evenings, we pile on blankets, light a candle, and curl up in our COZY living room with mugs of hot chocolate.",
-            "evidenceWords": [
-                "blankets",
-                "candle",
-                "hot chocolate"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "avoid",
+            "partOfSpeech": "verb",
+            "registerTag": "Travel",
+            "topicEmoji": "🚧",
+            "contextSentence": "To avoid the downtown traffic jam, our driver took a quiet side road and bypassed the highway altogether.",
+            "clueWords": [
+                "took",
+                "quiet",
+                "side",
+                "road",
+                "bypassed"
             ],
-            "clueSignalExplanation": "Inference clues require detective logic: combine situational details and cause-and-effect to deduce the word.",
-            "explanation": "Piling on blankets, lighting a candle, and drinking hot chocolate paint a picture of a warm, pleasant room, even without a direct clue word, so [TARGET] means COMFORTABLE.",
-            "nativeTip": "Ask yourself: 'What must be happening here for this sentence to make logical sense?'",
-            "visualAnchor": "🔍 INFERENCE CLUE = Put situational clues together like a puzzle",
-            "rawExtra": {
-                "target": "Comfortable",
-                "clueType": "inference",
-                "evidenceWords": [
-                    "blankets",
-                    "candle",
-                    "hot chocolate"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "Taking a side road and bypassing the highway show staying away from traffic.",
+            "plainMeaning": "stay away from",
+            "collocations": [
+                "avoid traffic",
+                "avoid mistakes",
+                "try to avoid"
+            ],
+            "replyPrompt": "Why do doctors tell patients to avoid eating heavy meals right before bed?",
+            "replyOptions": [
+                {
+                    "text": "So they stay away from stomach discomfort and sleep better.",
+                    "isNatural": true,
+                    "why": "Staying away from something unwanted is 'avoid'."
+                },
+                {
+                    "text": "So they eat two large dinners at midnight.",
+                    "isNatural": false,
+                    "why": "Eating more is doing it, not avoiding it."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L6_LEARN_Q3",
             "level": 6,
-            "conceptTitle": "Forensic Clue Strategy: THRILLING (definition)",
-            "word": "THRILLING",
-            "targetMeaning": "Exciting",
-            "clueType": "definition",
-            "definition": "In this passage, 'THRILLING' translates to 'Exciting'.",
-            "exampleSentence": "The roller coaster's first drop was THRILLING, which means it was so exciting that everyone on board screamed with joy.",
-            "evidenceWords": [
-                "which means",
-                "exciting"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "notice",
+            "partOfSpeech": "verb",
+            "registerTag": "Daily Life",
+            "topicEmoji": "👀",
+            "contextSentence": "Even in the dim hall, Lena was quick to notice the cracked tile, spotting the hazard before anyone stepped on it.",
+            "clueWords": [
+                "spotting",
+                "the",
+                "hazard",
+                "before"
             ],
-            "clueSignalExplanation": "Definition clues directly define the mystery word using signal words like 'meaning', 'which is', commas, or em-dashes.",
-            "explanation": "The sentence defines [TARGET] as 'so exciting that everyone screamed with joy,' so [TARGET] means EXCITING.",
-            "nativeTip": "Look for punctuation markers like dashes (—) or appositives that restate the word immediately.",
-            "visualAnchor": "📖 DEFINITION CLUE = Direct meaning stated in the sentence",
-            "rawExtra": {
-                "target": "Exciting",
-                "clueType": "definition",
-                "evidenceWords": [
-                    "which means",
-                    "exciting"
-                ]
-            }
+            "clueType": "restatement",
+            "marginRule": "'spotting the hazard' right after the comma explains 'notice'.",
+            "plainMeaning": "see or become aware of",
+            "collocations": [
+                "notice a change",
+                "hardly notice",
+                "first notice"
+            ],
+            "replyPrompt": "Your friend gets a haircut and asks: 'Did you notice anything?' What are they asking?",
+            "replyOptions": [
+                {
+                    "text": "Whether you saw the change right away.",
+                    "isNatural": true,
+                    "why": "Noticing means paying attention and seeing something."
+                },
+                {
+                    "text": "Whether you cut their hair yourself.",
+                    "isNatural": false,
+                    "why": "Seeing a change is not doing the cut."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L7_LEARN_Q1",
             "level": 7,
-            "conceptTitle": "Forensic Clue Strategy: DULL (synonym)",
-            "word": "DULL",
-            "targetMeaning": "Boring",
-            "clueType": "synonym",
-            "definition": "In this passage, 'DULL' translates to 'Boring'.",
-            "exampleSentence": "The lecture was DULL, or boring, and two students in the back row actually fell asleep.",
-            "evidenceWords": [
-                "or boring",
-                "fell asleep"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "flexible",
+            "partOfSpeech": "adjective",
+            "registerTag": "Workplace",
+            "topicEmoji": "🔄",
+            "contextSentence": "Our team lead is very flexible, happily moving Tuesday's call to Wednesday whenever someone has a doctor visit.",
+            "clueWords": [
+                "happily",
+                "moving",
+                "call",
+                "whenever"
             ],
-            "clueSignalExplanation": "Synonym clues offer an easier, familiar word with nearly the same meaning elsewhere in the context.",
-            "explanation": "The word 'or' signals that [TARGET] means the same as 'boring,' and students falling asleep proves it, so [TARGET] means BORING.",
-            "nativeTip": "Watch for connector words like 'also', 'and', 'similarly', or parallel phrasing in the next clause.",
-            "visualAnchor": "🔗 SYNONYM CLUE = Familiar companion word paired nearby",
-            "rawExtra": {
-                "target": "Boring",
-                "clueType": "synonym",
-                "evidenceWords": [
-                    "or boring",
-                    "fell asleep"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "Willingly moving meeting times shows adaptability rather than rigid rules.",
+            "plainMeaning": "easy to adjust or change",
+            "collocations": [
+                "flexible hours",
+                "be flexible",
+                "flexible plan"
+            ],
+            "replyPrompt": "A job ad offers 'flexible working hours.' What is a real example?",
+            "replyOptions": [
+                {
+                    "text": "You can start at 8 AM or 10 AM as long as you finish your work.",
+                    "isNatural": true,
+                    "why": "Adjusting hours around your needs means flexible."
+                },
+                {
+                    "text": "Every worker must sit at their desk from 9:00 sharp with zero exceptions.",
+                    "isNatural": false,
+                    "why": "Zero exceptions is strict/rigid, not flexible."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L7_LEARN_Q2",
             "level": 7,
-            "conceptTitle": "Forensic Clue Strategy: STALE (antonym)",
-            "word": "STALE",
-            "targetMeaning": "Old",
-            "clueType": "antonym",
-            "definition": "In this passage, 'STALE' translates to 'Old'.",
-            "exampleSentence": "Yesterday the bread was soft and fresh, but today it had gone STALE and crumbled apart in my hands.",
-            "evidenceWords": [
-                "but",
-                "soft and fresh",
-                "crumbled"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "schedule",
+            "partOfSpeech": "noun",
+            "registerTag": "Workplace",
+            "topicEmoji": "🗓️",
+            "contextSentence": "Before Monday starts, check your weekly schedule so you know every class time, dentist slot, and team meeting.",
+            "clueWords": [
+                "every",
+                "class",
+                "time",
+                "dentist",
+                "slot",
+                "meeting"
             ],
-            "clueSignalExplanation": "Antonym clues tell you what the word is NOT, contrasting it against an opposite concept.",
-            "explanation": "The word 'but' contrasts [TARGET] with yesterday's 'soft and fresh' bread, so it must mean the opposite, which is OLD.",
-            "nativeTip": "Contrast transition words like 'unlike', 'however', 'although', 'but', and 'instead' signal antonym clues.",
-            "visualAnchor": "⚖️ ANTONYM CLUE = Opposite concept signaled by contrast words",
-            "rawExtra": {
-                "target": "Old",
-                "clueType": "antonym",
-                "evidenceWords": [
-                    "but",
-                    "soft and fresh",
-                    "crumbled"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "Listing class times, appointments, and meetings defines a timetable or plan.",
+            "plainMeaning": "a timed list of plans",
+            "collocations": [
+                "busy schedule",
+                "on schedule",
+                "daily schedule"
+            ],
+            "replyPrompt": "Someone says: 'Let me check my schedule before picking a date.' What are they opening?",
+            "replyOptions": [
+                {
+                    "text": "Their calendar showing when they are busy or free.",
+                    "isNatural": true,
+                    "why": "A calendar or timetable is your schedule."
+                },
+                {
+                    "text": "Their suitcase to pack winter socks.",
+                    "isNatural": false,
+                    "why": "A suitcase holds clothes, not timed plans."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L7_LEARN_Q3",
             "level": 7,
-            "conceptTitle": "Forensic Clue Strategy: CONTEMPORARY (inference)",
-            "word": "CONTEMPORARY",
-            "targetMeaning": "Modern",
-            "clueType": "inference",
-            "definition": "In this passage, 'CONTEMPORARY' translates to 'Modern'.",
-            "exampleSentence": "The new shopping mall has floor-to-ceiling glass walls, motion-sensor lighting, and furniture that looks like it belongs in next year's design magazines — everything about it feels CONTEMPORARY.",
-            "evidenceWords": [
-                "glass walls",
-                "motion-sensor lighting",
-                "design magazines"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "available",
+            "partOfSpeech": "adjective",
+            "registerTag": "Shopping",
+            "topicEmoji": "🟢",
+            "contextSentence": "The blue jacket was sold out online, but the green one was still available in medium and ready to ship.",
+            "clueWords": [
+                "sold",
+                "out",
+                "but",
+                "ready",
+                "to",
+                "ship"
             ],
-            "clueSignalExplanation": "Inference clues require detective logic: combine situational details and cause-and-effect to deduce the word.",
-            "explanation": "Glass walls, motion-sensor lighting, and magazine-worthy design all point to a present-day style, even without a direct clue word, so [TARGET] means MODERN.",
-            "nativeTip": "Ask yourself: 'What must be happening here for this sentence to make logical sense?'",
-            "visualAnchor": "🔍 INFERENCE CLUE = Put situational clues together like a puzzle",
-            "rawExtra": {
-                "target": "Modern",
-                "clueType": "inference",
-                "evidenceWords": [
-                    "glass walls",
-                    "motion-sensor lighting",
-                    "design magazines"
-                ]
-            }
+            "clueType": "contrast",
+            "marginRule": "'but' contrasts 'sold out' with 'ready to ship' right now.",
+            "plainMeaning": "ready to get or use",
+            "collocations": [
+                "still available",
+                "available now",
+                "be available"
+            ],
+            "replyPrompt": "A coworker asks: 'Are you available at 2 PM?' When should you say yes?",
+            "replyOptions": [
+                {
+                    "text": "When your calendar has nothing else booked at 2 PM.",
+                    "isNatural": true,
+                    "why": "Being free at that time means you are available."
+                },
+                {
+                    "text": "When you are already flying on an airplane at 2 PM.",
+                    "isNatural": false,
+                    "why": "Being in another meeting or flight means unavailable."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L8_LEARN_Q1",
             "level": 8,
-            "conceptTitle": "Forensic Clue Strategy: AWKWARD (example)",
-            "word": "AWKWARD",
-            "targetMeaning": "Clumsy",
-            "clueType": "example",
-            "definition": "In this passage, 'AWKWARD' translates to 'Clumsy'.",
-            "exampleSentence": "His AWKWARD greeting included tripping over the doormat, knocking over a vase, and calling the host by the wrong name.",
-            "evidenceWords": [
-                "tripping",
-                "knocking over a vase",
-                "wrong name"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "honest",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "💎",
+            "contextSentence": "Tariq was completely honest about the scratch on the rental bike, telling the clerk the truth even before they inspected it.",
+            "clueWords": [
+                "telling",
+                "the",
+                "truth",
+                "before"
             ],
-            "clueSignalExplanation": "Example clues illustrate the mystery word through concrete real-world instances or demonstrations.",
-            "explanation": "Tripping, knocking over a vase, and using the wrong name are all examples of an uncomfortable, ungraceful moment, so [TARGET] means CLUMSY.",
-            "nativeTip": "Phrases like 'such as', 'for instance', and 'including' introduce concrete evidence.",
-            "visualAnchor": "💡 EXAMPLE CLUE = Real-world examples reveal the core idea",
-            "rawExtra": {
-                "target": "Clumsy",
-                "clueType": "example",
-                "evidenceWords": [
-                    "tripping",
-                    "knocking over a vase",
-                    "wrong name"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "'telling the truth' shows someone does not lie or hide facts.",
+            "plainMeaning": "truthful and sincere",
+            "collocations": [
+                "be honest",
+                "honest mistake",
+                "honest answer"
+            ],
+            "replyPrompt": "A friend asks for your honest opinion on their resume. What should you give?",
+            "replyOptions": [
+                {
+                    "text": "Real, truthful feedback — what looks strong and one part to improve.",
+                    "isNatural": true,
+                    "why": "Sharing the real truth is being honest."
+                },
+                {
+                    "text": "Fake praise even if three dates are spelled wrong.",
+                    "isNatural": false,
+                    "why": "Pretending errors aren't there is not honest."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L8_LEARN_Q2",
             "level": 8,
-            "conceptTitle": "Forensic Clue Strategy: GENTLE (inference)",
-            "word": "GENTLE",
-            "targetMeaning": "Soft",
-            "clueType": "inference",
-            "definition": "In this passage, 'GENTLE' translates to 'Soft'.",
-            "exampleSentence": "As she bandaged the toddler's scraped knee, the nurse moved slowly and spoke in a hushed, soothing voice so nothing would startle him — her GENTLE touch never made him cry.",
-            "evidenceWords": [
-                "slowly",
-                "hushed, soothing voice",
-                "never made him cry"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "careful",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "🧤",
+            "contextSentence": "Carry that glass tray with careful hands, watching every step so nothing slips or cracks.",
+            "clueWords": [
+                "watching",
+                "every",
+                "step",
+                "nothing",
+                "slips"
             ],
-            "clueSignalExplanation": "Inference clues require detective logic: combine situational details and cause-and-effect to deduce the word.",
-            "explanation": "Moving slowly, speaking softly, and never making the toddler cry all suggest a mild, careful touch, even without a stated clue word, so [TARGET] means SOFT.",
-            "nativeTip": "Ask yourself: 'What must be happening here for this sentence to make logical sense?'",
-            "visualAnchor": "🔍 INFERENCE CLUE = Put situational clues together like a puzzle",
-            "rawExtra": {
-                "target": "Soft",
-                "clueType": "inference",
-                "evidenceWords": [
-                    "slowly",
-                    "hushed, soothing voice",
-                    "never made him cry"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "Watching every step so nothing breaks shows slow, alert attention.",
+            "plainMeaning": "paying close attention to avoid mistakes",
+            "collocations": [
+                "be careful",
+                "careful driver",
+                "careful with"
+            ],
+            "replyPrompt": "A road sign says: 'Icy bridge — be careful.' How should you drive?",
+            "replyOptions": [
+                {
+                    "text": "Slow down and keep extra distance from the car ahead.",
+                    "isNatural": true,
+                    "why": "Slowing down avoids accidents and shows care."
+                },
+                {
+                    "text": "Close your eyes and speed up around the curve.",
+                    "isNatural": false,
+                    "why": "Speeding on ice is reckless, the opposite of careful."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L8_LEARN_Q3",
             "level": 8,
-            "conceptTitle": "Forensic Clue Strategy: STRICT (antonym)",
-            "word": "STRICT",
-            "targetMeaning": "Firm",
-            "clueType": "antonym",
-            "definition": "In this passage, 'STRICT' translates to 'Firm'.",
-            "exampleSentence": "Unlike our easygoing art teacher, our math teacher is STRICT about homework and never accepts a single late assignment.",
-            "evidenceWords": [
-                "Unlike",
-                "easygoing",
-                "never accepts"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "brave",
+            "partOfSpeech": "adjective",
+            "registerTag": "Daily Life",
+            "topicEmoji": "🦁",
+            "contextSentence": "Although his voice shook at first, the young firefighter felt brave enough to step into the smoky room and rescue the dog.",
+            "clueWords": [
+                "Although",
+                "step",
+                "into",
+                "smoky",
+                "room",
+                "rescue"
             ],
-            "clueSignalExplanation": "Antonym clues tell you what the word is NOT, contrasting it against an opposite concept.",
-            "explanation": "The word 'unlike' contrasts [TARGET] with the 'easygoing' art teacher, so it must mean the opposite, which is FIRM.",
-            "nativeTip": "Contrast transition words like 'unlike', 'however', 'although', 'but', and 'instead' signal antonym clues.",
-            "visualAnchor": "⚖️ ANTONYM CLUE = Opposite concept signaled by contrast words",
-            "rawExtra": {
-                "target": "Firm",
-                "clueType": "antonym",
-                "evidenceWords": [
-                    "Unlike",
-                    "easygoing",
-                    "never accepts"
-                ]
-            }
+            "clueType": "contrast",
+            "marginRule": "'Although' shows he acted despite fear to rescue someone.",
+            "plainMeaning": "ready to face danger or fear",
+            "collocations": [
+                "brave choice",
+                "be brave",
+                "brave act"
+            ],
+            "replyPrompt": "A child feels scared of swimming, yet jumps in and tries anyway. What are they?",
+            "replyOptions": [
+                {
+                    "text": "Brave — they faced something scary instead of running away.",
+                    "isNatural": true,
+                    "why": "Facing fear takes bravery."
+                },
+                {
+                    "text": "Sleepy — they just want a nap.",
+                    "isNatural": false,
+                    "why": "Jumping in to face fear is courage, not sleepiness."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L9_LEARN_Q1",
             "level": 9,
-            "conceptTitle": "Forensic Clue Strategy: ENTHUSIASTIC (inference)",
-            "word": "ENTHUSIASTIC",
-            "targetMeaning": "Eager",
-            "clueType": "inference",
-            "definition": "In this passage, 'ENTHUSIASTIC' translates to 'Eager'.",
-            "exampleSentence": "The new intern arrived twenty minutes early on her first day, volunteered for every project, and stayed late just to learn more — everyone could tell how ENTHUSIASTIC she was.",
-            "evidenceWords": [
-                "twenty minutes early",
-                "volunteered",
-                "stayed late"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "protect",
+            "partOfSpeech": "verb",
+            "registerTag": "Tech & Safety",
+            "topicEmoji": "🛡️",
+            "contextSentence": "Always wear a helmet and knee pads to protect your head and joints if you fall off the bike.",
+            "clueWords": [
+                "helmet",
+                "knee",
+                "pads",
+                "if",
+                "you",
+                "fall"
             ],
-            "clueSignalExplanation": "Inference clues require detective logic: combine situational details and cause-and-effect to deduce the word.",
-            "explanation": "Arriving early, volunteering for everything, and staying late all show excitement and willingness, so [TARGET] means EAGER.",
-            "nativeTip": "Ask yourself: 'What must be happening here for this sentence to make logical sense?'",
-            "visualAnchor": "🔍 INFERENCE CLUE = Put situational clues together like a puzzle",
-            "rawExtra": {
-                "target": "Eager",
-                "clueType": "inference",
-                "evidenceWords": [
-                    "twenty minutes early",
-                    "volunteered",
-                    "stayed late"
-                ]
-            }
+            "clueType": "causeEffect",
+            "marginRule": "Safety gear prevents injury during a fall — keeping you safe.",
+            "plainMeaning": "keep safe from harm",
+            "collocations": [
+                "protect your data",
+                "protect against",
+                "protect yourself"
+            ],
+            "replyPrompt": "Why do people add a strong password to their bank app?",
+            "replyOptions": [
+                {
+                    "text": "To protect their money from strangers.",
+                    "isNatural": true,
+                    "why": "Passwords guard accounts against theft."
+                },
+                {
+                    "text": "To share their savings with random websites.",
+                    "isNatural": false,
+                    "why": "Sharing openly removes protection."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L9_LEARN_Q2",
             "level": 9,
-            "conceptTitle": "Forensic Clue Strategy: RUDE (antonym)",
-            "word": "RUDE",
-            "targetMeaning": "Impolite",
-            "clueType": "antonym",
-            "definition": "In this passage, 'RUDE' translates to 'Impolite'.",
-            "exampleSentence": "While the other customers waited patiently and spoke kindly to the waiter, he was RUDE, interrupting and snapping his fingers for service.",
-            "evidenceWords": [
-                "While",
-                "patiently",
-                "spoke kindly"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "compare",
+            "partOfSpeech": "verb",
+            "registerTag": "Shopping",
+            "topicEmoji": "⚖️",
+            "contextSentence": "Before buying a laptop, compare three models side by side, looking closely at how their battery life and prices differ.",
+            "clueWords": [
+                "side",
+                "by",
+                "side",
+                "how",
+                "prices",
+                "differ"
             ],
-            "clueSignalExplanation": "Antonym clues tell you what the word is NOT, contrasting it against an opposite concept.",
-            "explanation": "The word 'while' contrasts [TARGET] with other customers who 'waited patiently and spoke kindly,' so it must mean the opposite, which is IMPOLITE.",
-            "nativeTip": "Contrast transition words like 'unlike', 'however', 'although', 'but', and 'instead' signal antonym clues.",
-            "visualAnchor": "⚖️ ANTONYM CLUE = Opposite concept signaled by contrast words",
-            "rawExtra": {
-                "target": "Impolite",
-                "clueType": "antonym",
-                "evidenceWords": [
-                    "While",
-                    "patiently",
-                    "spoke kindly"
-                ]
-            }
+            "clueType": "restatement",
+            "marginRule": "Looking at models side by side to see differences defines 'compare'.",
+            "plainMeaning": "check how things are alike or different",
+            "collocations": [
+                "compare prices",
+                "compare with",
+                "hard to compare"
+            ],
+            "replyPrompt": "Shoppers often compare two flights before booking. What are they checking?",
+            "replyOptions": [
+                {
+                    "text": "Which one costs less, leaves earlier, or includes luggage.",
+                    "isNatural": true,
+                    "why": "Weighing pros and cons side by side is comparing."
+                },
+                {
+                    "text": "Throwing a dart at a map with eyes closed.",
+                    "isNatural": false,
+                    "why": "Picking blindly skips comparison."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L9_LEARN_Q3",
             "level": 9,
-            "conceptTitle": "Forensic Clue Strategy: FIT (example)",
-            "word": "FIT",
-            "targetMeaning": "Healthy",
-            "clueType": "example",
-            "definition": "In this passage, 'FIT' translates to 'Healthy'.",
-            "exampleSentence": "After months of training, the runner could sprint five miles without stopping, climb stairs without getting winded, and lift twice what she used to — she had never felt more FIT.",
-            "evidenceWords": [
-                "sprint five miles",
-                "without getting winded",
-                "lift twice"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "improve",
+            "partOfSpeech": "verb",
+            "registerTag": "Workplace",
+            "topicEmoji": "📈",
+            "contextSentence": "Practicing ten minutes every morning helped Liam improve his speaking, making his pronunciation noticeably clearer.",
+            "clueWords": [
+                "making",
+                "his",
+                "pronunciation",
+                "noticeably",
+                "clearer"
             ],
-            "clueSignalExplanation": "Example clues illustrate the mystery word through concrete real-world instances or demonstrations.",
-            "explanation": "Sprinting five miles, climbing stairs easily, and lifting more weight are all examples of good physical condition, so [TARGET] means HEALTHY.",
-            "nativeTip": "Phrases like 'such as', 'for instance', and 'including' introduce concrete evidence.",
-            "visualAnchor": "💡 EXAMPLE CLUE = Real-world examples reveal the core idea",
-            "rawExtra": {
-                "target": "Healthy",
-                "clueType": "example",
-                "evidenceWords": [
-                    "sprint five miles",
-                    "without getting winded",
-                    "lift twice"
-                ]
-            }
+            "clueType": "causeEffect",
+            "marginRule": "'making his pronunciation clearer' shows getting better over time.",
+            "plainMeaning": "make or become better",
+            "collocations": [
+                "improve skills",
+                "improve fast",
+                "room to improve"
+            ],
+            "replyPrompt": "A cafe wants to improve its morning service. What should it do?",
+            "replyOptions": [
+                {
+                    "text": "Add another barista so customers get drinks in half the time.",
+                    "isNatural": true,
+                    "why": "Making service faster and better is improving."
+                },
+                {
+                    "text": "Turn off the espresso machine and lock the door.",
+                    "isNatural": false,
+                    "why": "Closing down does not make service better."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L10_LEARN_Q1",
             "level": 10,
-            "conceptTitle": "Forensic Clue Strategy: WEALTHY (inference)",
-            "word": "WEALTHY",
-            "targetMeaning": "Rich",
-            "clueType": "inference",
-            "definition": "In this passage, 'WEALTHY' translates to 'Rich'.",
-            "exampleSentence": "The businessman owned three houses, a private jet, and a yacht docked in Monaco — everyone agreed he was WEALTHY.",
-            "evidenceWords": [
-                "three houses",
-                "private jet",
-                "yacht"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "local",
+            "partOfSpeech": "adjective",
+            "registerTag": "Travel",
+            "topicEmoji": "📍",
+            "contextSentence": "Instead of ordering from across the country, we buy honey from a local farm just ten minutes down the road.",
+            "clueWords": [
+                "just",
+                "ten",
+                "minutes",
+                "down",
+                "the",
+                "road"
             ],
-            "clueSignalExplanation": "Inference clues require detective logic: combine situational details and cause-and-effect to deduce the word.",
-            "explanation": "Owning three houses, a jet, and a yacht are all signs of having a lot of money, even without a direct clue word, so [TARGET] means RICH.",
-            "nativeTip": "Ask yourself: 'What must be happening here for this sentence to make logical sense?'",
-            "visualAnchor": "🔍 INFERENCE CLUE = Put situational clues together like a puzzle",
-            "rawExtra": {
-                "target": "Rich",
-                "clueType": "inference",
-                "evidenceWords": [
-                    "three houses",
-                    "private jet",
-                    "yacht"
-                ]
-            }
+            "clueType": "restatement",
+            "marginRule": "'ten minutes down the road' contrasts with 'across the country' to mean close by.",
+            "plainMeaning": "from the nearby area",
+            "collocations": [
+                "local news",
+                "local shop",
+                "local bus"
+            ],
+            "replyPrompt": "A traveler asks: 'Can you recommend a good local spot for lunch?' What do they want?",
+            "replyOptions": [
+                {
+                    "text": "A neighborhood restaurant loved by people who live right here.",
+                    "isNatural": true,
+                    "why": "Neighborhood spots right in the area are local."
+                },
+                {
+                    "text": "A restaurant in another country three flights away.",
+                    "isNatural": false,
+                    "why": "Far away is international/distant, not local."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L10_LEARN_Q2",
             "level": 10,
-            "conceptTitle": "Forensic Clue Strategy: FAMOUS (inference)",
-            "word": "FAMOUS",
-            "targetMeaning": "Well-known",
-            "clueType": "inference",
-            "definition": "In this passage, 'FAMOUS' translates to 'Well-known'.",
-            "exampleSentence": "After her video was shared millions of times overnight, strangers began recognizing the singer on the street and asking for photos wherever she went — she had suddenly become FAMOUS.",
-            "evidenceWords": [
-                "millions of times",
-                "recognizing",
-                "asking for photos"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "urgent",
+            "partOfSpeech": "adjective",
+            "registerTag": "Workplace",
+            "topicEmoji": "🚨",
+            "contextSentence": "Water is leaking onto the server cables — that is an urgent problem that we must fix right this second.",
+            "clueWords": [
+                "must",
+                "fix",
+                "right",
+                "this",
+                "second"
             ],
-            "clueSignalExplanation": "Inference clues require detective logic: combine situational details and cause-and-effect to deduce the word.",
-            "explanation": "Strangers recognizing her and asking for photos after her video spread shows many people now know who she is, so [TARGET] means WELL-KNOWN.",
-            "nativeTip": "Ask yourself: 'What must be happening here for this sentence to make logical sense?'",
-            "visualAnchor": "🔍 INFERENCE CLUE = Put situational clues together like a puzzle",
-            "rawExtra": {
-                "target": "Well-known",
-                "clueType": "inference",
-                "evidenceWords": [
-                    "millions of times",
-                    "recognizing",
-                    "asking for photos"
-                ]
-            }
+            "clueType": "example",
+            "marginRule": "'must fix right this second' shows zero time can be wasted.",
+            "plainMeaning": "needing action right away",
+            "collocations": [
+                "urgent message",
+                "urgent care",
+                "urgent task"
+            ],
+            "replyPrompt": "Your boss marks an email URGENT. When should you read it?",
+            "replyOptions": [
+                {
+                    "text": "Right away before handling routine tasks.",
+                    "isNatural": true,
+                    "why": "Urgent means immediate priority."
+                },
+                {
+                    "text": "Wait two weeks until after vacation.",
+                    "isNatural": false,
+                    "why": "Waiting two weeks ignores urgency."
+                }
+            ]
         },
         {
             "id": "VOC_CONTEXTCLUES_L10_LEARN_Q3",
             "level": 10,
-            "conceptTitle": "Forensic Clue Strategy: NOISY (antonym)",
-            "word": "NOISY",
-            "targetMeaning": "Loud",
-            "clueType": "antonym",
-            "definition": "In this passage, 'NOISY' translates to 'Loud'.",
-            "exampleSentence": "Unlike the quiet library we visited yesterday, the airport terminal was NOISY: announcements blared, suitcases rolled, and babies cried.",
-            "evidenceWords": [
-                "Unlike",
-                "quiet library",
-                "announcements blared"
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "brief",
+            "partOfSpeech": "adjective",
+            "registerTag": "Workplace",
+            "topicEmoji": "⏱️",
+            "contextSentence": "Before everyone starts work, let's hold a brief stand-up meeting that takes only three minutes.",
+            "clueWords": [
+                "takes",
+                "only",
+                "three",
+                "minutes"
             ],
-            "clueSignalExplanation": "Antonym clues tell you what the word is NOT, contrasting it against an opposite concept.",
-            "explanation": "The word 'unlike' contrasts [TARGET] with the 'quiet library,' so it must mean the opposite, which is LOUD.",
-            "nativeTip": "Contrast transition words like 'unlike', 'however', 'although', 'but', and 'instead' signal antonym clues.",
-            "visualAnchor": "⚖️ ANTONYM CLUE = Opposite concept signaled by contrast words",
-            "rawExtra": {
-                "target": "Loud",
-                "clueType": "antonym",
-                "evidenceWords": [
-                    "Unlike",
-                    "quiet library",
-                    "announcements blared"
-                ]
-            }
+            "clueType": "restatement",
+            "marginRule": "'takes only three minutes' tells you the meeting lasts a very short time.",
+            "plainMeaning": "lasting a short time",
+            "collocations": [
+                "brief break",
+                "brief chat",
+                "keep it brief"
+            ],
+            "replyPrompt": "Someone says: 'Can we have a brief chat?' How much time do they need?",
+            "replyOptions": [
+                {
+                    "text": "Just two or three minutes to share one quick update.",
+                    "isNatural": true,
+                    "why": "A brief chat is short and to the point."
+                },
+                {
+                    "text": "A four-hour lecture with sixty slides.",
+                    "isNatural": false,
+                    "why": "Four hours is long, the opposite of brief."
+                }
+            ]
         }
     ]
 }

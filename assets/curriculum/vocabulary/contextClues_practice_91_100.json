@@ -1,968 +1,729 @@
 {
     "gameType": "contextClues",
     "phase": "practice",
+    "cefr": "B2",
     "batchIndex": 10,
     "levels": "91-100",
     "quests": [
         {
-            "id": "VOC_CONTEXTCLUES_L91_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L91_PRAC_Q1",
             "level": 91,
-            "word": "SANGUINE",
-            "targetMeaning": "Optimistic",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 91 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'SANGUINE' in context?",
-                    "options": [
-                        "The word 'and' links [TARGET] to 'optimistic,' and staying certain the trip would turn out great confirms it, so [TARGET] means OPTIMISTIC.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'SANGUINE'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 91",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "optimistic",
-                    "hint": "Recall the target word (10 letters, starts with 'O').",
-                    "feedbackIfWrong": "The correct target word is 'Optimistic'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 91",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 91",
+            "hint": "PLACEHOLDER hint for level 91 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 91 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L91_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L91_PRAC_Q2",
             "level": 91,
-            "word": "TACITURN",
-            "targetMeaning": "Quiet",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'TACITURN' in context?",
-                    "options": [
-                        "The word 'unlike' contrasts [TARGET] with a 'chatty' brother, so it must mean the opposite, which is QUIET.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'TACITURN'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "quiet",
-                    "hint": "Recall the target word (5 letters, starts with 'Q').",
-                    "feedbackIfWrong": "The correct target word is 'Quiet'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 91 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 91.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 91."
+            },
+            "hint": "PLACEHOLDER hint for level 91 clash.",
+            "explanation": "PLACEHOLDER explanation for level 91 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L91_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L91_PRAC_Q3",
             "level": 91,
-            "word": "UNFETTERED",
-            "targetMeaning": "Unrestricted",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 91 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'UNFETTERED' in context?",
-                    "options": [
-                        "The sentence defines [TARGET] as being able to decide 'without anyone else's approval,' so [TARGET] means UNRESTRICTED.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'UNFETTERED'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 91",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "unrestricted",
-                    "hint": "Recall the target word (12 letters, starts with 'U').",
-                    "feedbackIfWrong": "The correct target word is 'Unrestricted'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 91",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 91",
+            "hint": "PLACEHOLDER hint for level 91 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 91 item 3."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L92_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L92_PRAC_Q1",
             "level": 92,
-            "word": "VENERABLE",
-            "targetMeaning": "Highly respected",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 92 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'VENERABLE' in context?",
-                    "options": [
-                        "Fifty years of teaching, mentoring generations, and having a building named after her are all examples of deep, earned respect, so [TARGET] means HIGHLY RESPECTED.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'VENERABLE'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 92",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "highly respected",
-                    "hint": "Recall the target word (16 letters, starts with 'H').",
-                    "feedbackIfWrong": "The correct target word is 'Highly respected'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 92",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 92",
+            "hint": "PLACEHOLDER hint for level 92 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 92 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L92_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L92_PRAC_Q2",
             "level": 92,
-            "word": "WHIMSICAL",
-            "targetMeaning": "Playful",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'WHIMSICAL' in context?",
-                    "options": [
-                        "A teapot birdhouse, a rainbow bridge, and mushroom stepping stones all show a playful, fanciful design, even without a direct clue word, so [TARGET] means PLAYFUL.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'WHIMSICAL'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "playful",
-                    "hint": "Recall the target word (7 letters, starts with 'P').",
-                    "feedbackIfWrong": "The correct target word is 'Playful'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 92 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 92.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 92."
+            },
+            "hint": "PLACEHOLDER hint for level 92 clash.",
+            "explanation": "PLACEHOLDER explanation for level 92 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L92_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L92_PRAC_Q3",
             "level": 92,
-            "word": "YIELD",
-            "targetMeaning": "Give way",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 92 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'YIELD' in context?",
-                    "options": [
-                        "The word 'or' signals that [TARGET] means the same as 'give way,' so [TARGET] means GIVE WAY.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'YIELD'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 92",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "give way",
-                    "hint": "Recall the target word (8 letters, starts with 'G').",
-                    "feedbackIfWrong": "The correct target word is 'Give way'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 92",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 92",
+            "hint": "PLACEHOLDER hint for level 92 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 92 item 3."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L93_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L93_PRAC_Q1",
             "level": 93,
-            "word": "ZENITH",
-            "targetMeaning": "Peak",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 93 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'ZENITH' in context?",
-                    "options": [
-                        "The word 'unlike' contrasts [TARGET] with the 'low point of her career,' so it must mean the opposite, which is PEAK.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'ZENITH'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 93",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "peak",
-                    "hint": "Recall the target word (4 letters, starts with 'P').",
-                    "feedbackIfWrong": "The correct target word is 'Peak'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 93",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 93",
+            "hint": "PLACEHOLDER hint for level 93 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 93 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L93_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L93_PRAC_Q2",
             "level": 93,
-            "word": "ABATE",
-            "targetMeaning": "Weaken",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'ABATE' in context?",
-                    "options": [
-                        "The sentence defines [TARGET] as the wind and rain 'gradually grew weaker,' so [TARGET] means WEAKEN.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'ABATE'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "weaken",
-                    "hint": "Recall the target word (6 letters, starts with 'W').",
-                    "feedbackIfWrong": "The correct target word is 'Weaken'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 93 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 93.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 93."
+            },
+            "hint": "PLACEHOLDER hint for level 93 clash.",
+            "explanation": "PLACEHOLDER explanation for level 93 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L93_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L93_PRAC_Q3",
             "level": 93,
-            "word": "BOLSTER",
-            "targetMeaning": "Strengthen",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 93 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'BOLSTER' in context?",
-                    "options": [
-                        "Adding recommendation letters, a portfolio, and volunteer hours are all examples of making an application stronger, so [TARGET] means STRENGTHEN.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'BOLSTER'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 93",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "strengthen",
-                    "hint": "Recall the target word (10 letters, starts with 'S').",
-                    "feedbackIfWrong": "The correct target word is 'Strengthen'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 93",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 93",
+            "hint": "PLACEHOLDER hint for level 93 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 93 item 3."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L94_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L94_PRAC_Q1",
             "level": 94,
-            "word": "CONCEDE",
-            "targetMeaning": "Admit",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 94 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'CONCEDE' in context?",
-                    "options": [
-                        "Reviewing data repeatedly, finding no error, and stopping her original claim all show reluctantly admitting a point, even without a direct clue word, so [TARGET] means ADMIT.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'CONCEDE'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 94",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "admit",
-                    "hint": "Recall the target word (5 letters, starts with 'A').",
-                    "feedbackIfWrong": "The correct target word is 'Admit'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 94",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 94",
+            "hint": "PLACEHOLDER hint for level 94 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 94 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L94_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L94_PRAC_Q2",
             "level": 94,
-            "word": "DAUNTING",
-            "targetMeaning": "Intimidating",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'DAUNTING' in context?",
-                    "options": [
-                        "The word 'and' links [TARGET] to 'intimidating,' and the paperwork being stacked as high as a desk lamp confirms it, so [TARGET] means INTIMIDATING.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'DAUNTING'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "intimidating",
-                    "hint": "Recall the target word (12 letters, starts with 'I').",
-                    "feedbackIfWrong": "The correct target word is 'Intimidating'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 94 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 94.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 94."
+            },
+            "hint": "PLACEHOLDER hint for level 94 clash.",
+            "explanation": "PLACEHOLDER explanation for level 94 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L94_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L94_PRAC_Q3",
             "level": 94,
-            "word": "ELOQUENT",
-            "targetMeaning": "Well-spoken",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 94 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'ELOQUENT' in context?",
-                    "options": [
-                        "The word 'unlike' contrasts [TARGET] with 'mumbled, stumbling remarks,' so it must mean the opposite, which is WELL-SPOKEN.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'ELOQUENT'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 94",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "well-spoken",
-                    "hint": "Recall the target word (11 letters, starts with 'W').",
-                    "feedbackIfWrong": "The correct target word is 'Well-spoken'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 94",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 94",
+            "hint": "PLACEHOLDER hint for level 94 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 94 item 3."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L95_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L95_PRAC_Q1",
             "level": 95,
-            "word": "INGENUITY",
-            "targetMeaning": "Cleverness",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 95 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'INGENUITY' in context?",
-                    "options": [
-                        "The sentence defines [TARGET] as 'clever, original problem-solving,' so [TARGET] means CLEVERNESS.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'INGENUITY'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 95",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "cleverness",
-                    "hint": "Recall the target word (10 letters, starts with 'C').",
-                    "feedbackIfWrong": "The correct target word is 'Cleverness'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 95",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 95",
+            "hint": "PLACEHOLDER hint for level 95 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 95 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L95_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L95_PRAC_Q2",
             "level": 95,
-            "word": "GRIEVANCE",
-            "targetMeaning": "Complaint",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'GRIEVANCE' in context?",
-                    "options": [
-                        "Unpaid hours, ignored repairs, and canceled breaks are all examples of unfair treatment listed in a formal complaint, so [TARGET] means COMPLAINT.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'GRIEVANCE'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "complaint",
-                    "hint": "Recall the target word (9 letters, starts with 'C').",
-                    "feedbackIfWrong": "The correct target word is 'Complaint'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 95 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 95.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 95."
+            },
+            "hint": "PLACEHOLDER hint for level 95 clash.",
+            "explanation": "PLACEHOLDER explanation for level 95 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L95_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L95_PRAC_Q3",
             "level": 95,
-            "word": "HINDRANCE",
-            "targetMeaning": "Obstacle",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 95 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'HINDRANCE' in context?",
-                    "options": [
-                        "A dog blocking the door, missing keys, and a car that won't start are all things getting in the way, even without a direct clue word, so [TARGET] means OBSTACLE.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'HINDRANCE'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 95",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "obstacle",
-                    "hint": "Recall the target word (8 letters, starts with 'O').",
-                    "feedbackIfWrong": "The correct target word is 'Obstacle'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 95",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 95",
+            "hint": "PLACEHOLDER hint for level 95 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 95 item 3."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L96_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L96_PRAC_Q1",
             "level": 96,
-            "word": "IMMINENT",
-            "targetMeaning": "Close at hand",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 96 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'IMMINENT' in context?",
-                    "options": [
-                        "The word 'and' links [TARGET] to 'close at hand,' and the storm likely hitting within the hour confirms it, so [TARGET] means CLOSE AT HAND.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'IMMINENT'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 96",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "close at hand",
-                    "hint": "Recall the target word (13 letters, starts with 'C').",
-                    "feedbackIfWrong": "The correct target word is 'Close at hand'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 96",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 96",
+            "hint": "PLACEHOLDER hint for level 96 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 96 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L96_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L96_PRAC_Q2",
             "level": 96,
-            "word": "LAMENT",
-            "targetMeaning": "Mourn",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'LAMENT' in context?",
-                    "options": [
-                        "The word 'unlike' contrasts [TARGET] with a sister who 'celebrated... with excitement,' so it must mean the opposite, which is MOURN.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'LAMENT'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "mourn",
-                    "hint": "Recall the target word (5 letters, starts with 'M').",
-                    "feedbackIfWrong": "The correct target word is 'Mourn'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 96 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 96.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 96."
+            },
+            "hint": "PLACEHOLDER hint for level 96 clash.",
+            "explanation": "PLACEHOLDER explanation for level 96 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L96_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L96_PRAC_Q3",
             "level": 96,
-            "word": "NOTORIOUS",
-            "targetMeaning": "Infamous",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 96 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'NOTORIOUS' in context?",
-                    "options": [
-                        "The sentence defines [TARGET] as 'widely known, in a bad way,' so [TARGET] means INFAMOUS.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'NOTORIOUS'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 96",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "infamous",
-                    "hint": "Recall the target word (8 letters, starts with 'I').",
-                    "feedbackIfWrong": "The correct target word is 'Infamous'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 96",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 96",
+            "hint": "PLACEHOLDER hint for level 96 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 96 item 3."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L97_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L97_PRAC_Q1",
             "level": 97,
-            "word": "OPULENT",
-            "targetMeaning": "Luxurious",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 97 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'OPULENT' in context?",
-                    "options": [
-                        "Gold chandeliers, marble floors, and a grand fountain are all examples of rich, luxurious detail, so [TARGET] means LUXURIOUS.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'OPULENT'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 97",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "luxurious",
-                    "hint": "Recall the target word (9 letters, starts with 'L').",
-                    "feedbackIfWrong": "The correct target word is 'Luxurious'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 97",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 97",
+            "hint": "PLACEHOLDER hint for level 97 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 97 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L97_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L97_PRAC_Q2",
             "level": 97,
-            "word": "PROPRIETY",
-            "targetMeaning": "Proper manners",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'PROPRIETY' in context?",
-                    "options": [
-                        "Waiting for the host, using the right fork, and keeping her voice low all show following accepted social behavior, even without a direct clue word, so [TARGET] means PROPER MANNERS.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'PROPRIETY'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "proper manners",
-                    "hint": "Recall the target word (14 letters, starts with 'P').",
-                    "feedbackIfWrong": "The correct target word is 'Proper manners'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 97 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 97.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 97."
+            },
+            "hint": "PLACEHOLDER hint for level 97 clash.",
+            "explanation": "PLACEHOLDER explanation for level 97 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L97_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L97_PRAC_Q3",
             "level": 97,
-            "word": "QUELL",
-            "targetMeaning": "Suppress",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 97 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'QUELL' in context?",
-                    "options": [
-                        "The word 'or' signals that [TARGET] means the same as 'suppress,' so [TARGET] means SUPPRESS.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'QUELL'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 97",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "suppress",
-                    "hint": "Recall the target word (8 letters, starts with 'S').",
-                    "feedbackIfWrong": "The correct target word is 'Suppress'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 97",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 97",
+            "hint": "PLACEHOLDER hint for level 97 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 97 item 3."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L98_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L98_PRAC_Q1",
             "level": 98,
-            "word": "RAMPANT",
-            "targetMeaning": "Unchecked",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 98 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'RAMPANT' in context?",
-                    "options": [
-                        "The word 'unlike' contrasts [TARGET] with 'tightly controlled inflation,' so it must mean the opposite, which is UNCHECKED.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'RAMPANT'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 98",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "unchecked",
-                    "hint": "Recall the target word (9 letters, starts with 'U').",
-                    "feedbackIfWrong": "The correct target word is 'Unchecked'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 98",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 98",
+            "hint": "PLACEHOLDER hint for level 98 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 98 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L98_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L98_PRAC_Q2",
             "level": 98,
-            "word": "SCANT",
-            "targetMeaning": "Barely sufficient",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'SCANT' in context?",
-                    "options": [
-                        "The sentence defines [TARGET] as 'barely enough proof,' so [TARGET] means BARELY SUFFICIENT.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'SCANT'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "barely sufficient",
-                    "hint": "Recall the target word (17 letters, starts with 'B').",
-                    "feedbackIfWrong": "The correct target word is 'Barely sufficient'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 98 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 98.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 98."
+            },
+            "hint": "PLACEHOLDER hint for level 98 clash.",
+            "explanation": "PLACEHOLDER explanation for level 98 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L98_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L98_PRAC_Q3",
             "level": 98,
-            "word": "THWART",
-            "targetMeaning": "Prevent",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 98 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'THWART' in context?",
-                    "options": [
-                        "Spotting the intruder, locking exits, and having police waiting are all examples of stopping a plan from succeeding, so [TARGET] means PREVENT.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'THWART'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 98",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "prevent",
-                    "hint": "Recall the target word (7 letters, starts with 'P').",
-                    "feedbackIfWrong": "The correct target word is 'Prevent'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 98",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 98",
+            "hint": "PLACEHOLDER hint for level 98 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 98 item 3."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L99_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L99_PRAC_Q1",
             "level": 99,
-            "word": "DISGRUNTLED",
-            "targetMeaning": "Dissatisfied",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 99 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'DISGRUNTLED' in context?",
-                    "options": [
-                        "Stopping extra effort, skipping lunch, and leaving without a word after being passed over all show dissatisfaction, even without a direct clue word, so [TARGET] means DISSATISFIED.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'DISGRUNTLED'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 99",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "dissatisfied",
-                    "hint": "Recall the target word (12 letters, starts with 'D').",
-                    "feedbackIfWrong": "The correct target word is 'Dissatisfied'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 99",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 99",
+            "hint": "PLACEHOLDER hint for level 99 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 99 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L99_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L99_PRAC_Q2",
             "level": 99,
-            "word": "EXEMPLIFY",
-            "targetMeaning": "Illustrate",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'EXEMPLIFY' in context?",
-                    "options": [
-                        "The word 'or' signals that [TARGET] means the same as 'illustrate,' so [TARGET] means ILLUSTRATE.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'EXEMPLIFY'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "illustrate",
-                    "hint": "Recall the target word (10 letters, starts with 'I').",
-                    "feedbackIfWrong": "The correct target word is 'Illustrate'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 99 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 99.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 99."
+            },
+            "hint": "PLACEHOLDER hint for level 99 clash.",
+            "explanation": "PLACEHOLDER explanation for level 99 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L99_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L99_PRAC_Q3",
             "level": 99,
-            "word": "FORTIFY",
-            "targetMeaning": "Strengthen",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 99 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'FORTIFY' in context?",
-                    "options": [
-                        "The word 'unlike' contrasts [TARGET] with a fence 'a strong gust could knock down,' so it must mean the opposite, which is STRENGTHEN.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'FORTIFY'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 99",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "strengthen",
-                    "hint": "Recall the target word (10 letters, starts with 'S').",
-                    "feedbackIfWrong": "The correct target word is 'Strengthen'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 99",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 99",
+            "hint": "PLACEHOLDER hint for level 99 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 99 item 3."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L100_PRAC_Q1",
+            "id": "PLACEHOLDER_CC_L100_PRAC_Q1",
             "level": 100,
-            "word": "HAGGLE",
-            "targetMeaning": "Negotiate",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 100 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'HAGGLE' in context?",
-                    "options": [
-                        "The sentence defines [TARGET] as going 'back and forth with sellers... until they agreed,' so [TARGET] means NEGOTIATE.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'HAGGLE'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 100",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "negotiate",
-                    "hint": "Recall the target word (9 letters, starts with 'N').",
-                    "feedbackIfWrong": "The correct target word is 'Negotiate'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 100",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 100",
+            "hint": "PLACEHOLDER hint for level 100 item 1.",
+            "explanation": "PLACEHOLDER explanation for level 100 item 1."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L100_PRAC_Q2",
+            "id": "PLACEHOLDER_CC_L100_PRAC_Q2",
             "level": 100,
-            "word": "RECONFIGURE",
-            "targetMeaning": "Rearrange",
-            "exercises": [
-                {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'RECONFIGURE' in context?",
-                    "options": [
-                        "Moving machines, rerouting the belt, and rewiring the panel are all examples of setting something up in a new way, so [TARGET] means REARRANGE.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'RECONFIGURE'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
-                },
-                {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "rearrange",
-                    "hint": "Recall the target word (9 letters, starts with 'R').",
-                    "feedbackIfWrong": "The correct target word is 'Rearrange'."
-                }
-            ]
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clashFixer",
+            "passage": "PLACEHOLDER level 100 shows mismatch contradicting strong clue inside the sentence.",
+            "wrongWord": "mismatch",
+            "clashingClue": "strong clue",
+            "repairWords": [
+                "accurate",
+                "decoyone",
+                "decoytwo"
+            ],
+            "correctRepair": "accurate",
+            "trapReasons": {
+                "decoyone": "PLACEHOLDER trap reason one for level 100.",
+                "decoytwo": "PLACEHOLDER trap reason two for level 100."
+            },
+            "hint": "PLACEHOLDER hint for level 100 clash.",
+            "explanation": "PLACEHOLDER explanation for level 100 clash."
         },
         {
-            "id": "VOC_CONTEXTCLUES_L100_PRAC_Q3",
+            "id": "PLACEHOLDER_CC_L100_PRAC_Q3",
             "level": 100,
-            "word": "ENCROACH",
-            "targetMeaning": "Intrude",
-            "exercises": [
+            "cefr": "B2",
+            "difficulty": 3,
+            "mode": "clueWire",
+            "passage": "PLACEHOLDER level 100 scenario pairs alpha with clear clue A and beta with clear clue B.",
+            "pairs": [
                 {
-                    "exerciseType": "contextPick",
-                    "interactionType": "choice",
-                    "question": "Which definition best captures the natural usage of 'ENCROACH' in context?",
-                    "options": [
-                        "The hedge creeping over the property line each year and swallowing three feet of the flower bed shows a gradual intrusion, even without a direct clue word, so [TARGET] means INTRUDE.",
-                        "A rare figurative expression with an unrelated meaning.",
-                        "An opposing concept that reverses the sentence intent."
-                    ],
-                    "correctAnswerIndex": 0,
-                    "feedbackPerOption": [
-                        "Correct! That precisely matches the contextual meaning of 'ENCROACH'.",
-                        "Incorrect: This describes an unrelated expression.",
-                        "Incorrect: This reverses the natural meaning."
-                    ]
+                    "word": "alpha",
+                    "clueSpan": "clear clue A",
+                    "meaning": "PLACEHOLDER meaning A 100",
+                    "clueType": "Restatement"
                 },
                 {
-                    "exerciseType": "fillGap",
-                    "interactionType": "typing",
-                    "sentence": "Recall in context: In this exercise, the target term is _____.",
-                    "correctAnswer": "intrude",
-                    "hint": "Recall the target word (7 letters, starts with 'I').",
-                    "feedbackIfWrong": "The correct target word is 'Intrude'."
+                    "word": "beta",
+                    "clueSpan": "clear clue B",
+                    "meaning": "PLACEHOLDER meaning B 100",
+                    "clueType": "Example"
                 }
-            ]
+            ],
+            "decoyMeaning": "PLACEHOLDER decoy 100",
+            "hint": "PLACEHOLDER hint for level 100 item 3.",
+            "explanation": "PLACEHOLDER explanation for level 100 item 3."
         }
     ]
 }

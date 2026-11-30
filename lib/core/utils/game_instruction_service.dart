@@ -1199,17 +1199,17 @@ class GameInstructionService {
     ),
     GameSubtype.contextClues: GameBriefing(
       title: "Context Clues",
-      icon: Icons.search_rounded,
+      icon: Icons.find_in_page_rounded,
       objective:
-          "Use the scanner to investigate the blurred text and deduce the missing word, then highlight the exact evidence that proves your answer.",
+          "Read the sentence carefully, spot the surrounding clues, and spell the plain-English meaning of the highlighted word before time runs out.",
       rules: [
-        "Drag the scanner to reveal text",
-        "Tap the missing word tag",
-        "Highlight the proof in the text",
+        "Spot the target word in real context",
+        "Use nearby clues to figure out its meaning",
+        "Tap tiles in the rack and lock your answer",
       ],
-      actionText: "Investigate Case",
+      actionText: "Start Decoding",
       tip:
-          "Look for synonyms, antonyms, or cause-and-effect relationships hidden in the surrounding words!",
+          "Watch for contrast words like 'but', restatements after commas, or concrete examples nearby!",
     ),
     GameSubtype.phrasalVerbs: GameBriefing(
       title: "Verb Vault",
