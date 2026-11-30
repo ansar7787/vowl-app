@@ -35,6 +35,7 @@ import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_learn_screen.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_mastery_screen.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_practice_screen.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_sentence_card.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
 
@@ -244,6 +245,85 @@ void main() {
         expect(controller.acceptedAnswers, containsAll(['CALM', 'MILD']));
         expect(controller.acceptedAnswers, isNot(contains('LONGWORD')));
         controller.dispose();
+      },
+    );
+
+    test(
+      'PracticeController auto-injects 1 spaced review item when WeakVault has an earlier miss',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        final vault = ContextCluesWeakVault(prefs: prefs);
+        await vault.recordAttempt(
+          word: 'crowded',
+          meaning: 'full of people',
+          clueType: 'Contrast',
+          isCorrect: false,
+        );
+        await vault.recordAttempt(
+          word: 'polite',
+          meaning: 'kind and respectful',
+          clueType: 'Restatement',
+          isCorrect: true,
+        );
+
+        final stats = await vault.loadClueStats();
+        final tip = ContextCluesWeakVault.buildStrategyTip(stats);
+        expect(tip, contains('Strongest: Restatement'));
+        expect(tip, contains('Practice: Contrast'));
+
+        final pracRaw = File(
+          'assets/curriculum/vocabulary/contextClues_practice_1_10.json',
+        ).readAsStringSync();
+        final pracCtrl = ContextCluesPracticeController(vault: vault);
+        await pracCtrl.loadLevel(2, bundle: _StaticAssetBundle(pracRaw));
+
+        expect(pracCtrl.items.value.length, 4);
+        expect(pracCtrl.items.value.last.isReviewFlashback, isTrue);
+        pracCtrl.dispose();
+      },
+    );
+
+    testWidgets(
+      'MasterySentenceCard masks target word in Target-Cloze mode when word == correctAnswer',
+      (tester) async {
+        const clozeQuest = VocabularyQuest(
+          id: 'CLOZE_TEST',
+          type: QuestType.vocabulary,
+          subtype: GameSubtype.contextClues,
+          instruction: 'Fill blank',
+          difficulty: 2,
+          word: 'crowded',
+          contextSentence:
+              'The morning train was so crowded that no seats remained.',
+          definition: 'full of people',
+          correctAnswer: 'CROWDED',
+        );
+
+        await tester.pumpWidget(
+          ScreenUtilInit(
+            designSize: const Size(390, 844),
+            minTextAdapt: true,
+            builder: (_, _) => MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: Scaffold(
+                body: MasterySentenceCard(
+                  quest: clozeQuest,
+                  primaryColor: Colors.indigo,
+                  highlightClues: false,
+                  answerLength: 7,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+
+        expect(find.text('_______'), findsOneWidget);
+        expect(
+          find.text('Fill the 7-letter word meaning "full of people":'),
+          findsOneWidget,
+        );
       },
     );
   });

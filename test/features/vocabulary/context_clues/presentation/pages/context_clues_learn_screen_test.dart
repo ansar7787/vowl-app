@@ -166,6 +166,12 @@ void main() {
         });
         await tester.pumpAndSettle();
 
+        // Tap a supporting helper word ('zipper,') to reveal plain-English gloss
+        await tester.ensureVisible(find.text('zipper,'));
+        await tester.tap(find.text('zipper,'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('metal or plastic teeth'), findsOneWidget);
+
         // Word 1: clue counter updates 0/2 -> 1/2 -> Unlocked
         expect(find.text('0/2 clues'), findsOneWidget);
         await tester.ensureVisible(find.text('returning'));

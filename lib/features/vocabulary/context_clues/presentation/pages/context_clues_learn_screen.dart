@@ -146,6 +146,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
         _controller.paintedIndices,
         _controller.isClueUnlocked,
         _controller.nudgeMessage,
+        _controller.helperGlossMessage,
         _controller.selectedReplyIndex,
         _controller.isReplyCorrect,
         _controller.shakeTick,
@@ -209,6 +210,8 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
                         paintedIndices: _controller.paintedIndices.value,
                         isClueUnlocked: _controller.isClueUnlocked.value,
                         nudgeMessage: _controller.nudgeMessage.value,
+                        helperGlossMessage:
+                            _controller.helperGlossMessage.value,
                         shakeTick: _controller.shakeTick.value,
                         onPaintToken: (tokenIdx) {
                           _hapticSelection();

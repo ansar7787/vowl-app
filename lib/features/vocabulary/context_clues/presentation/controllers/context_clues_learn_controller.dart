@@ -18,6 +18,9 @@ class ContextCluesLearnController {
   final ValueNotifier<Set<int>> paintedIndices = ValueNotifier<Set<int>>({});
   final ValueNotifier<bool> isClueUnlocked = ValueNotifier<bool>(false);
   final ValueNotifier<String?> nudgeMessage = ValueNotifier<String?>(null);
+  final ValueNotifier<String?> helperGlossMessage = ValueNotifier<String?>(
+    null,
+  );
   final ValueNotifier<int?> selectedReplyIndex = ValueNotifier<int?>(null);
   final ValueNotifier<bool> isReplyCorrect = ValueNotifier<bool>(false);
   final ValueNotifier<int> shakeTick = ValueNotifier<int>(0);
@@ -80,6 +83,7 @@ class ContextCluesLearnController {
       final updated = Set<int>.from(paintedIndices.value)..add(index);
       paintedIndices.value = updated;
       nudgeMessage.value = null;
+      helperGlossMessage.value = null;
 
       final totalClues = totalCluesForCurrent;
       final requiredClues = totalClues <= 1
@@ -93,6 +97,13 @@ class ContextCluesLearnController {
         isClueUnlocked.value = true;
       }
     } else if (!token.isTargetWord) {
+      final gloss = item.helperGlosses[token.normalized];
+      if (gloss != null) {
+        helperGlossMessage.value = '${token.display}: $gloss';
+        nudgeMessage.value = null;
+        return;
+      }
+      helperGlossMessage.value = null;
       nudgeMessage.value = _strategyCoachingTip(item.word, item.clueType);
       shakeTick.value++;
     }
@@ -120,6 +131,7 @@ class ContextCluesLearnController {
         .map((t) => t.index)
         .toSet();
     nudgeMessage.value = null;
+    helperGlossMessage.value = null;
     isClueUnlocked.value = true;
   }
 
@@ -156,6 +168,7 @@ class ContextCluesLearnController {
     paintedIndices.value = {};
     isClueUnlocked.value = totalCluesForCurrent == 0;
     nudgeMessage.value = null;
+    helperGlossMessage.value = null;
     selectedReplyIndex.value = null;
     isReplyCorrect.value = false;
   }
@@ -169,6 +182,7 @@ class ContextCluesLearnController {
     paintedIndices.dispose();
     isClueUnlocked.dispose();
     nudgeMessage.dispose();
+    helperGlossMessage.dispose();
     selectedReplyIndex.dispose();
     isReplyCorrect.dispose();
     shakeTick.dispose();

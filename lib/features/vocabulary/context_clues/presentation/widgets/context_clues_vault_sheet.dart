@@ -80,6 +80,42 @@ class ContextCluesVaultSheet extends StatelessWidget {
               ),
               if (clueStats.isNotEmpty) ...[
                 SizedBox(height: 8.h),
+                Builder(
+                  builder: (context) {
+                    final tip = ContextCluesWeakVault.buildStrategyTip(
+                      clueStats,
+                    );
+                    if (tip == null) return const SizedBox.shrink();
+                    return Container(
+                      margin: EdgeInsets.only(bottom: 10.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 8.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: accentColor.withValues(
+                          alpha: isDark ? 0.16 : 0.08,
+                        ),
+                        borderRadius: BorderRadius.circular(10.r),
+                        border: Border.all(
+                          color: accentColor.withValues(alpha: 0.35),
+                        ),
+                      ),
+                      child: Text(
+                        tip,
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                          color: isDark
+                              ? AppColors.slate200
+                              : AppColors.slate800,
+                        ),
+                      ),
+                    );
+                  },
+                ),
                 Text(
                   'Your clue strengths',
                   style: TextStyle(

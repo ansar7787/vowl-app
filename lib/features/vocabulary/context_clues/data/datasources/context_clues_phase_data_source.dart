@@ -25,6 +25,14 @@ abstract class ContextCluesPhaseDataSource {
     int level, {
     AssetBundle? bundle,
   });
+
+  /// Optional spaced-review lookup returning an earlier missed Practice item.
+  Future<ContextCluesPracticeItem?> findPracticeReviewItem(
+    int level, {
+    required Set<String> weakWords,
+    required Set<String> excludeIds,
+    AssetBundle? bundle,
+  });
 }
 
 /// Asset-backed curriculum loader for Context Clues Learn and Practice phases.
@@ -113,6 +121,39 @@ class AssetContextCluesPhaseDataSource implements ContextCluesPhaseDataSource {
       throw ContextCluesDataException(
         'Unable to load Context Clues Practice curriculum for level $level.',
       );
+    }
+  }
+
+  @override
+  Future<ContextCluesPracticeItem?> findPracticeReviewItem(
+    int level, {
+    required Set<String> weakWords,
+    required Set<String> excludeIds,
+    AssetBundle? bundle,
+  }) async {
+    if (weakWords.isEmpty) return null;
+    try {
+      final raw = await (bundle ?? rootBundle).loadString(
+        batchPath('practice', level),
+      );
+      final map = jsonDecode(raw) as Map<String, dynamic>;
+      final rawQuests = map['quests'] as List<dynamic>? ?? const [];
+      for (final entry in rawQuests.whereType<Map<String, dynamic>>()) {
+        final item = ContextCluesPracticeItem.fromJson(entry);
+        if (item.level > level || excludeIds.contains(item.id)) continue;
+        final matchesPair = item.pairs.any(
+          (p) => weakWords.contains(p.word.trim().toLowerCase()),
+        );
+        final matchesRepair = weakWords.contains(
+          item.correctRepair.trim().toLowerCase(),
+        );
+        if (matchesPair || matchesRepair) {
+          return item.asReviewFlashback();
+        }
+      }
+      return null;
+    } catch (_) {
+      return null;
     }
   }
 }

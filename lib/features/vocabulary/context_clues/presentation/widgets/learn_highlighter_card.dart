@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
-import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_learn_item.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_card_header.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_margin_note_card.dart';
 
 /// Interactive reading card where learners swipe or tap to highlight clue
@@ -14,6 +14,7 @@ class LearnHighlighterCard extends StatefulWidget {
   final Set<int> paintedIndices;
   final bool isClueUnlocked;
   final String? nudgeMessage;
+  final String? helperGlossMessage;
   final int shakeTick;
   final ValueChanged<int> onPaintToken;
   final VoidCallback onAssistReveal;
@@ -24,6 +25,7 @@ class LearnHighlighterCard extends StatefulWidget {
     required this.paintedIndices,
     required this.isClueUnlocked,
     required this.nudgeMessage,
+    this.helperGlossMessage,
     required this.shakeTick,
     required this.onPaintToken,
     required this.onAssistReveal,
@@ -95,11 +97,19 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildHeader(),
+            LearnCardHeader(item: widget.item),
             SizedBox(height: 14.h),
             _buildPromptStrip(isDark),
             SizedBox(height: 12.h),
             _buildPassageArea(isDark, reduceMotion),
+            if (widget.helperGlossMessage != null &&
+                !widget.isClueUnlocked) ...[
+              SizedBox(height: 10.h),
+              LearnHelperGlossBanner(
+                message: widget.helperGlossMessage!,
+                isDark: isDark,
+              ),
+            ],
             if (widget.nudgeMessage != null && !widget.isClueUnlocked) ...[
               SizedBox(height: 10.h),
               Text(
@@ -169,48 +179,6 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Flexible(
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-            decoration: BoxDecoration(
-              color: AppColors.indigo500.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10.r),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(widget.item.topicEmoji, style: TextStyle(fontSize: 14.sp)),
-                SizedBox(width: 6.w),
-                Flexible(
-                  child: Text(
-                    '${widget.item.registerTag} • ${widget.item.partOfSpeech}',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.indigo500,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        SizedBox(width: 8.w),
-        TtsSpeakerButtonWidget(
-          text: '${widget.item.word}. ${widget.item.contextSentence}',
-          color: AppColors.indigo500,
-          size: 22.r,
-        ),
-      ],
     );
   }
 
@@ -314,6 +282,10 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
           runSpacing: 8.h,
           children: widget.item.tokens.map((token) {
             final isPainted = widget.paintedIndices.contains(token.index);
+            final hasHelperGloss =
+                !token.isTargetWord &&
+                !token.isClueWord &&
+                widget.item.helperGlosses.containsKey(token.normalized);
 
             Color fill = Colors.transparent;
             Color textColor = isDark ? Colors.white : AppColors.slate900;
@@ -362,6 +334,12 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
                           : FontWeight.w500,
                       color: textColor,
                       height: 1.35,
+                      decoration: hasHelperGloss && !widget.isClueUnlocked
+                          ? TextDecoration.underline
+                          : null,
+                      decorationStyle: hasHelperGloss && !widget.isClueUnlocked
+                          ? TextDecorationStyle.dotted
+                          : null,
                     ),
                   ),
                 ),

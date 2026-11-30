@@ -58,6 +58,8 @@ class ContextCluesLearnItem {
   final String replyPrompt;
   final List<LearnReplyOption> replyOptions;
   final List<LearnSentenceToken> tokens;
+  final Map<String, String> helperGlosses;
+  final String? contextFormat;
 
   const ContextCluesLearnItem({
     required this.id,
@@ -76,7 +78,29 @@ class ContextCluesLearnItem {
     required this.replyPrompt,
     required this.replyOptions,
     required this.tokens,
+    this.helperGlosses = const {},
+    this.contextFormat,
   });
+
+  String get contextLabel {
+    if (contextFormat != null && contextFormat!.trim().isNotEmpty) {
+      return contextFormat!.trim();
+    }
+    switch (registerTag.trim().toLowerCase()) {
+      case 'shopping':
+        return 'Shop chat';
+      case 'travel':
+        return 'Travel notice';
+      case 'work':
+      case 'office':
+      case 'workplace':
+        return 'Work message';
+      case 'daily life':
+        return 'Everyday chat';
+      default:
+        return registerTag;
+    }
+  }
 
   static String normalizeToken(String raw) => raw
       .toLowerCase()
@@ -119,6 +143,17 @@ class ContextCluesLearnItem {
       );
     }
 
+    final rawGlosses =
+        json['helperGlosses'] as Map<String, dynamic>? ?? const {};
+    final parsedGlosses = <String, String>{};
+    rawGlosses.forEach((k, v) {
+      final norm = normalizeToken(k);
+      final val = v.toString().trim();
+      if (norm.isNotEmpty && val.isNotEmpty) {
+        parsedGlosses[norm] = val;
+      }
+    });
+
     return ContextCluesLearnItem(
       id: json['id']?.toString() ?? '',
       level: (json['level'] as num?)?.toInt() ?? 1,
@@ -148,6 +183,8 @@ class ContextCluesLearnItem {
               .toList() ??
           const <LearnReplyOption>[],
       tokens: tokens,
+      helperGlosses: parsedGlosses,
+      contextFormat: json['contextFormat']?.toString(),
     );
   }
 }

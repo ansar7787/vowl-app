@@ -100,6 +100,23 @@ class ContextCluesWeakVault {
     }
   }
 
+  /// Summarizes the learner's strongest and weakest clue strategy in one line.
+  static String? buildStrategyTip(List<ClueTypeAccuracy> stats) {
+    if (stats.isEmpty) return null;
+    final sorted = List<ClueTypeAccuracy>.from(stats)
+      ..sort((a, b) => a.rate.compareTo(b.rate));
+    final weakest = sorted.first;
+    final strongest = sorted.last;
+    if (sorted.length >= 2 && weakest.rate < strongest.rate) {
+      return 'Strongest: ${strongest.clueType} (${(strongest.rate * 100).round()}%) • Practice: ${weakest.clueType} (${(weakest.rate * 100).round()}%)';
+    }
+    final pct = (weakest.rate * 100).round();
+    if (pct < 75) {
+      return 'Keep practicing ${weakest.clueType} clues ($pct%)';
+    }
+    return 'Great control on ${strongest.clueType} clues ($pct%)';
+  }
+
   Future<List<WeakClueEntry>> loadWeakEntries() async {
     final prefs = await _resolvePrefs();
     final raw = prefs?.getString(_entriesKey);

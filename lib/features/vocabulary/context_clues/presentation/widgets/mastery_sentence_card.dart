@@ -26,11 +26,21 @@ class MasterySentenceCard extends StatelessWidget {
       .replaceAll(RegExp(r'^[^a-z0-9-]+|[^a-z0-9-]+$'), '')
       .trim();
 
+  String _sanitizeAlpha(String raw) =>
+      raw.toUpperCase().replaceAll(RegExp(r'[^A-Z]'), '');
+
+  bool get _isClozeMode {
+    final wordAlpha = _sanitizeAlpha(quest.word ?? '');
+    final ansAlpha = _sanitizeAlpha(quest.correctAnswer ?? '');
+    return wordAlpha.isNotEmpty && wordAlpha == ansAlpha;
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final reduceMotion =
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final isCloze = _isClozeMode;
     final sentence = quest.sentence ?? '';
     final targetNorm = _normalize(quest.word ?? '');
     final evidenceSet = (quest.evidenceWords ?? const <String>[])
@@ -199,7 +209,9 @@ class MasterySentenceCard extends StatelessWidget {
                                     : null),
                         ),
                         child: Text(
-                          token,
+                          isTarget && isCloze
+                              ? '_' * (answerLength ?? 6).clamp(4, 8)
+                              : token,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 16.sp,
@@ -225,15 +237,23 @@ class MasterySentenceCard extends StatelessWidget {
                     SizedBox(height: 10.h),
                     Builder(
                       builder: (context) {
-                        final rawClean = (quest.correctAnswer ?? '')
-                            .toUpperCase()
-                            .replaceAll(RegExp(r'[^A-Z]'), '');
+                        final rawClean = _sanitizeAlpha(
+                          quest.correctAnswer ?? '',
+                        );
                         final len =
                             answerLength ??
                             (rawClean.length > 8 ? 8 : rawClean.length);
-                        final promptText = len > 0
-                            ? 'Find the $len-letter synonym for "${quest.word}":'
-                            : 'Spell the meaning of "${quest.word}":';
+                        final String promptText;
+                        if (isCloze) {
+                          final def = quest.definition?.trim() ?? '';
+                          promptText = def.isNotEmpty
+                              ? 'Fill the $len-letter word meaning "$def":'
+                              : 'Fill the $len-letter word that fits the blank:';
+                        } else {
+                          promptText = len > 0
+                              ? 'Find the $len-letter synonym for "${quest.word}":'
+                              : 'Spell the meaning of "${quest.word}":';
+                        }
                         return Text(
                           promptText,
                           softWrap: true,

@@ -44,6 +44,7 @@ class ContextCluesPracticeItem {
   final List<String> repairWords;
   final String correctRepair;
   final Map<String, String> trapReasons;
+  final bool isReviewFlashback;
 
   const ContextCluesPracticeItem({
     required this.id,
@@ -60,7 +61,26 @@ class ContextCluesPracticeItem {
     this.repairWords = const [],
     this.correctRepair = '',
     this.trapReasons = const {},
+    this.isReviewFlashback = false,
   });
+
+  ContextCluesPracticeItem asReviewFlashback() => ContextCluesPracticeItem(
+    id: id,
+    level: level,
+    cefr: cefr,
+    mode: mode,
+    passage: passage,
+    hint: hint,
+    explanation: explanation,
+    pairs: pairs,
+    decoyMeaning: decoyMeaning,
+    wrongWord: wrongWord,
+    clashingClue: clashingClue,
+    repairWords: repairWords,
+    correctRepair: correctRepair,
+    trapReasons: trapReasons,
+    isReviewFlashback: true,
+  );
 
   bool get isClueWire => mode == 'clueWire';
 

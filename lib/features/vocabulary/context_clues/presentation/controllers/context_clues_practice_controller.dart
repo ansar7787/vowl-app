@@ -56,8 +56,26 @@ class ContextCluesPracticeController {
     errorMessage.value = null;
     try {
       final loaded = await _dataSource.loadPracticeItems(level, bundle: bundle);
+      final finalItems = List<ContextCluesPracticeItem>.from(loaded);
+      final weakEntries = await _vault.loadWeakEntries().timeout(
+        const Duration(milliseconds: 250),
+        onTimeout: () => const [],
+      );
+      if (weakEntries.isNotEmpty) {
+        final weakWords = weakEntries.map((e) => e.normalizedKey).toSet();
+        final excludeIds = finalItems.map((e) => e.id).toSet();
+        final reviewItem = await _dataSource.findPracticeReviewItem(
+          level,
+          weakWords: weakWords,
+          excludeIds: excludeIds,
+          bundle: bundle,
+        );
+        if (reviewItem != null) {
+          finalItems.add(reviewItem);
+        }
+      }
       if (_disposed) return;
-      items.value = loaded;
+      items.value = finalItems;
       currentIndex.value = 0;
       _setupCurrentExercise();
     } on ContextCluesDataException catch (e) {
