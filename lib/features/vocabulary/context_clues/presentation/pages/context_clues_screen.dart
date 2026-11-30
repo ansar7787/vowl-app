@@ -9,6 +9,7 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_mastery_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_vault_sheet.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_combo_bar.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_feedback_panel.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_letter_rack.dart';
@@ -54,6 +55,7 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
   void initState() {
     super.initState();
     _controller = ContextCluesMasteryController();
+    _controller.loadVault();
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
     initVocabularyGame();
@@ -79,7 +81,7 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
   void _onLockMeaning(VocabularyQuest quest) {
     if (isAnsweredNotifier.value || !_controller.isGuessComplete) return;
     TtsSpeakerButtonWidget.stopAll();
-    final matched = _controller.evaluateGuess();
+    final matched = _controller.evaluateGuess(quest: quest);
     if (matched) {
       submitCorrectAnswer();
     } else {
@@ -91,8 +93,32 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
     final quest = _lastQuest;
     if (quest == null || isAnsweredNotifier.value) return;
     TtsSpeakerButtonWidget.stopAll();
-    _controller.recordTimeoutOrMistake();
+    _controller.recordTimeoutOrMistake(quest: quest);
     submitWrongAnswer(quest: quest, userAnswer: 'TIMEOUT');
+  }
+
+  void _openVaultSheet(Color accentColor) {
+    hapticService.selection();
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => ListenableBuilder(
+        listenable: Listenable.merge([
+          _controller.weakEntries,
+          _controller.clueStats,
+        ]),
+        builder: (context, _) => ContextCluesVaultSheet(
+          entries: _controller.weakEntries.value,
+          clueStats: _controller.clueStats.value,
+          accentColor: accentColor,
+          onClearVault: () {
+            hapticService.selection();
+            _controller.clearVault();
+          },
+        ),
+      ),
+    );
   }
 
   void _onContinuePressed() {
@@ -157,6 +183,8 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
             _controller.hintIlluminated,
             _controller.streakNotifier,
             _controller.shakeTick,
+            _controller.weakEntries,
+            _controller.clueStats,
           ]),
           builder: (context, _) {
             final isAnswered = isAnsweredNotifier.value;
@@ -203,14 +231,18 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
                           questIndex: questIndex,
                           totalQuests: totalQuests,
                           streak: _controller.streakNotifier.value,
+                          weakWordsCount: _controller.weakEntries.value.length,
                           primaryColor: theme.primaryColor,
                           onTimeUp: _onTimeUp,
+                          onOpenVault: () =>
+                              _openVaultSheet(theme.primaryColor),
                         ),
                         SizedBox(height: 12.h),
                         MasterySentenceCard(
                           quest: quest,
                           primaryColor: theme.primaryColor,
                           highlightClues: _controller.hintIlluminated.value,
+                          answerLength: _controller.answerChars.value.length,
                         ),
                         SizedBox(height: 16.h),
                         MasteryLetterRack(

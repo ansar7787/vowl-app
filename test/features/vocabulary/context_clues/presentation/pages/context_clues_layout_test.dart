@@ -28,6 +28,7 @@ import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_weak_vault.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_learn_controller.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
@@ -194,6 +195,57 @@ void main() {
       learnCtrl.dispose();
       pracCtrl.dispose();
     });
+
+    test(
+      'WeakVault tracks missed words + clue-type stats and accepts equal-length synonyms',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        final vault = ContextCluesWeakVault(prefs: prefs);
+
+        await vault.recordAttempt(
+          word: 'reluctant',
+          meaning: 'unwilling',
+          clueType: 'contrast',
+          isCorrect: false,
+        );
+        final entries = await vault.loadWeakEntries();
+        final stats = await vault.loadClueStats();
+        expect(entries.length, 1);
+        expect(entries.first.word, 'reluctant');
+        expect(entries.first.clueType, 'Contrast');
+        expect(stats.first.clueType, 'Contrast');
+        expect(stats.first.hits, 0);
+
+        await vault.recordAttempt(
+          word: 'reluctant',
+          meaning: 'unwilling',
+          clueType: 'contrast',
+          isCorrect: true,
+        );
+        expect(await vault.loadWeakEntries(), isEmpty);
+        final updatedStats = await vault.loadClueStats();
+        expect(updatedStats.first.attempts, 2);
+        expect(updatedStats.first.hits, 1);
+
+        final controller = ContextCluesMasteryController(vault: vault);
+        const synQuest = VocabularyQuest(
+          id: 'SYN_TEST',
+          type: QuestType.vocabulary,
+          subtype: GameSubtype.contextClues,
+          instruction: 'Decode',
+          difficulty: 1,
+          word: 'peaceful',
+          correctAnswer: 'CALM',
+          synonyms: ['mild', 'longword'],
+          wrongCollocations: ['I', 'D'],
+        );
+        controller.syncQuest(synQuest);
+        expect(controller.acceptedAnswers, containsAll(['CALM', 'MILD']));
+        expect(controller.acceptedAnswers, isNot(contains('LONGWORD')));
+        controller.dispose();
+      },
+    );
   });
 
   group('ContextClues Responsive Layout Tests', () {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_weak_vault.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 /// Crystal-clear real-world sentence card highlighting the target word and
@@ -10,12 +11,14 @@ class MasterySentenceCard extends StatelessWidget {
   final VocabularyQuest quest;
   final Color primaryColor;
   final bool highlightClues;
+  final int? answerLength;
 
   const MasterySentenceCard({
     super.key,
     required this.quest,
     required this.primaryColor,
     required this.highlightClues,
+    this.answerLength,
   });
 
   String _normalize(String raw) => raw
@@ -131,7 +134,9 @@ class MasterySentenceCard extends StatelessWidget {
                         SizedBox(width: 5.w),
                         Expanded(
                           child: Text(
-                            'Clue illuminated',
+                            quest.clueType != null && quest.clueType!.isNotEmpty
+                                ? 'Clue illuminated • ${ContextCluesWeakVault.formatClueType(quest.clueType!)} Clue'
+                                : 'Clue illuminated',
                             softWrap: true,
                             style: TextStyle(
                               fontFamily: 'Outfit',
@@ -218,15 +223,30 @@ class MasterySentenceCard extends StatelessWidget {
                   ),
                   if (quest.word != null && quest.word!.isNotEmpty) ...[
                     SizedBox(height: 10.h),
-                    Text(
-                      'Spell the plain-English meaning of "${quest.word}":',
-                      softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? AppColors.slate300 : AppColors.slate600,
-                      ),
+                    Builder(
+                      builder: (context) {
+                        final rawClean = (quest.correctAnswer ?? '')
+                            .toUpperCase()
+                            .replaceAll(RegExp(r'[^A-Z]'), '');
+                        final len =
+                            answerLength ??
+                            (rawClean.length > 8 ? 8 : rawClean.length);
+                        final promptText = len > 0
+                            ? 'Decode the $len-letter synonym for "${quest.word}" from the clues:'
+                            : 'Spell the plain-English meaning of "${quest.word}":';
+                        return Text(
+                          promptText,
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w700,
+                            color: isDark
+                                ? AppColors.slate300
+                                : AppColors.slate600,
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ],

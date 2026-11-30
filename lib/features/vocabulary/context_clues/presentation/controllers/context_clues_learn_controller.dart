@@ -93,9 +93,22 @@ class ContextCluesLearnController {
         isClueUnlocked.value = true;
       }
     } else if (!token.isTargetWord) {
-      nudgeMessage.value =
-          'Look closely around "${item.word}" for words that explain or contrast it.';
+      nudgeMessage.value = _strategyCoachingTip(item.word, item.clueType);
       shakeTick.value++;
+    }
+  }
+
+  String _strategyCoachingTip(String word, String clueType) {
+    switch (clueType.trim().toLowerCase()) {
+      case 'contrast':
+        return 'Contrast clue: scan around "$word" for opposites or shift words like "but", "instead", or "although".';
+      case 'causeeffect':
+      case 'cause_effect':
+        return 'Cause & effect clue: look for what happened because of "$word" (reasons or results).';
+      case 'example':
+        return 'Example clue: look for concrete actions or examples connected to "$word".';
+      default:
+        return 'Restatement clue: look closely around "$word" for words that directly explain it.';
     }
   }
 

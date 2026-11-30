@@ -2,17 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 
-/// Top arcade HUD combining [SpeedChallengeTimer], quest counter, and live combo streak.
+/// Top arcade HUD combining [SpeedChallengeTimer], quest counter, combo streak,
+/// and optional missed-word review vault trigger.
 class MasteryComboBar extends StatelessWidget {
   final GlobalKey<SpeedChallengeTimerState>? timerKey;
   final int level;
   final int questIndex;
   final int totalQuests;
   final int streak;
+  final int weakWordsCount;
   final Color primaryColor;
   final VoidCallback onTimeUp;
+  final VoidCallback? onOpenVault;
 
   const MasteryComboBar({
     super.key,
@@ -21,8 +25,10 @@ class MasteryComboBar extends StatelessWidget {
     required this.questIndex,
     required this.totalQuests,
     required this.streak,
+    this.weakWordsCount = 0,
     required this.primaryColor,
     required this.onTimeUp,
+    this.onOpenVault,
   });
 
   @override
@@ -54,15 +60,18 @@ class MasteryComboBar extends StatelessWidget {
             color: hasFire ? AppColors.amber500 : primaryColor,
           ),
           SizedBox(width: 4.w),
-          Text(
-            streak > 0 ? '${streak}x Streak' : 'Level $level',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w800,
-              color: hasFire
-                  ? (isDark ? AppColors.amber200 : AppColors.amber900)
-                  : (isDark ? AppColors.slate200 : AppColors.slate800),
+          Flexible(
+            child: Text(
+              streak > 0 ? '${streak}x Streak' : 'Level $level',
+              softWrap: true,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w800,
+                color: hasFire
+                    ? (isDark ? AppColors.amber200 : AppColors.amber900)
+                    : (isDark ? AppColors.slate200 : AppColors.slate800),
+              ),
             ),
           ),
         ],
@@ -88,15 +97,66 @@ class MasteryComboBar extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  'Trial ${questIndex + 1} of $totalQuests',
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.5.sp,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? AppColors.slate300 : AppColors.slate600,
-                  ),
+                child: Wrap(
+                  spacing: 8.w,
+                  runSpacing: 4.h,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      'Trial ${questIndex + 1} of $totalQuests',
+                      softWrap: true,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 12.5.sp,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? AppColors.slate300 : AppColors.slate600,
+                      ),
+                    ),
+                    if (weakWordsCount > 0 && onOpenVault != null)
+                      ScaleButton(
+                        debounceDuration: const Duration(milliseconds: 140),
+                        onTap: onOpenVault,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8.w,
+                            vertical: 4.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.indigo500.withValues(
+                              alpha: isDark ? 0.2 : 0.12,
+                            ),
+                            borderRadius: BorderRadius.circular(10.r),
+                            border: Border.all(
+                              color: AppColors.indigo500.withValues(
+                                alpha: 0.45,
+                              ),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.bookmarks_rounded,
+                                size: 13.r,
+                                color: AppColors.indigo500,
+                              ),
+                              SizedBox(width: 4.w),
+                              Text(
+                                'Vault ($weakWordsCount)',
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 11.5.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: isDark
+                                      ? AppColors.indigo400
+                                      : AppColors.indigo600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
               SizedBox(width: 8.w),

@@ -29,6 +29,7 @@ import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_mastery_screen.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_vault_sheet.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_combo_bar.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_feedback_panel.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_letter_rack.dart';
@@ -435,6 +436,53 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(seconds: 1));
         expect(find.byType(MasteryLetterRack), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'wrong guess populates Vault badge and tapping opens ContextCluesVaultSheet',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(buildApp());
+        await tester.pump();
+
+        final rackFinder = find.byType(MasteryLetterRack);
+        for (final ch in ['L', 'M', 'S', 'T', 'P', 'A']) {
+          final tile = find.descendant(of: rackFinder, matching: find.text(ch));
+          await tester.ensureVisible(tile.first);
+          await tester.tap(tile.first);
+          await tester.pump(const Duration(milliseconds: 150));
+        }
+
+        await tester.ensureVisible(find.text('Lock Meaning'));
+        await tester.tap(find.text('Lock Meaning'));
+        await tester.pump();
+
+        // Simulate restart / next load so the board is active and scrolled to top
+        when(
+          () => mockVocabularyBloc.state,
+        ).thenReturn(const VocabularyLoading());
+        streamController.add(const VocabularyLoading());
+        await tester.pump();
+
+        when(() => mockVocabularyBloc.state).thenReturn(initialLoaded);
+        streamController.add(initialLoaded);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+
+        expect(find.text('Vault (1)'), findsOneWidget);
+        await tester.ensureVisible(find.text('Vault (1)'));
+        await tester.tap(find.text('Vault (1)'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ContextCluesVaultSheet), findsOneWidget);
+        expect(find.text('Clue Review Vault'), findsOneWidget);
       },
     );
   });

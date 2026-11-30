@@ -1,11 +1,18 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_weak_vault.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 /// Manages Letter Rack tile selection, duplicate-letter index tracking,
-/// hint reveal, and combo streak state for Context Clues Mastery.
+/// accepted synonyms, hint reveal, combo streak, and weak-word vault state.
 class ContextCluesMasteryController {
+  final ContextCluesWeakVault _vault;
+
+  ContextCluesMasteryController({ContextCluesWeakVault? vault})
+    : _vault = vault ?? const ContextCluesWeakVault();
+
   final ValueNotifier<List<String>> answerChars = ValueNotifier<List<String>>(
     const [],
   );
@@ -18,8 +25,31 @@ class ContextCluesMasteryController {
   final ValueNotifier<bool> hintIlluminated = ValueNotifier<bool>(false);
   final ValueNotifier<int> streakNotifier = ValueNotifier<int>(0);
   final ValueNotifier<int> shakeTick = ValueNotifier<int>(0);
+  final ValueNotifier<List<WeakClueEntry>> weakEntries =
+      ValueNotifier<List<WeakClueEntry>>(const []);
+  final ValueNotifier<List<ClueTypeAccuracy>> clueStats =
+      ValueNotifier<List<ClueTypeAccuracy>>(const []);
 
   String? _activeQuestId;
+  Set<String> _acceptedAnswers = const {};
+  bool _disposed = false;
+
+  List<String> get acceptedAnswers => _acceptedAnswers.toList(growable: false);
+
+  Future<void> loadVault() async {
+    final loadedEntries = await _vault.loadWeakEntries();
+    final loadedStats = await _vault.loadClueStats();
+    if (_disposed) return;
+    weakEntries.value = loadedEntries;
+    clueStats.value = loadedStats;
+  }
+
+  Future<void> clearVault() async {
+    await _vault.clearVault();
+    if (_disposed) return;
+    weakEntries.value = const [];
+    clueStats.value = const [];
+  }
 
   String get currentGuess {
     final rack = rackLetters.value;
@@ -78,6 +108,15 @@ class ContextCluesMasteryController {
     rackLetters.value = rack;
     placedRackIndices.value = List<int?>.filled(chars.length, null);
     hintIlluminated.value = false;
+
+    final accepted = <String>{sanitized};
+    for (final syn in quest.synonyms ?? const <String>[]) {
+      final cleanSyn = syn.toUpperCase().replaceAll(RegExp(r'[^A-Z]'), '');
+      if (cleanSyn.length == sanitized.length && cleanSyn.isNotEmpty) {
+        accepted.add(cleanSyn);
+      }
+    }
+    _acceptedAnswers = accepted;
   }
 
   String _sanitizeAnswer(String raw) {
@@ -141,22 +180,42 @@ class ContextCluesMasteryController {
     placedRackIndices.value = slots;
   }
 
-  bool evaluateGuess() {
+  bool evaluateGuess({VocabularyQuest? quest}) {
     if (!isGuessComplete) return false;
     final expected = answerChars.value.join();
-    final matched = currentGuess == expected;
+    final matched =
+        currentGuess == expected || _acceptedAnswers.contains(currentGuess);
     if (matched) {
       streakNotifier.value++;
     } else {
       streakNotifier.value = 0;
       shakeTick.value++;
     }
+    if (quest != null) {
+      unawaited(_recordAttempt(quest, isCorrect: matched));
+    }
     return matched;
   }
 
-  void recordTimeoutOrMistake() {
+  void recordTimeoutOrMistake({VocabularyQuest? quest}) {
     streakNotifier.value = 0;
     shakeTick.value++;
+    if (quest != null) {
+      unawaited(_recordAttempt(quest, isCorrect: false));
+    }
+  }
+
+  Future<void> _recordAttempt(
+    VocabularyQuest quest, {
+    required bool isCorrect,
+  }) async {
+    await _vault.recordAttempt(
+      word: quest.word ?? '',
+      meaning: quest.definition ?? quest.correctAnswer ?? '',
+      clueType: quest.clueType ?? 'Context',
+      isCorrect: isCorrect,
+    );
+    await loadVault();
   }
 
   void resetForRetry() {
@@ -176,11 +235,14 @@ class ContextCluesMasteryController {
   }
 
   void dispose() {
+    _disposed = true;
     answerChars.dispose();
     rackLetters.dispose();
     placedRackIndices.dispose();
     hintIlluminated.dispose();
     streakNotifier.dispose();
     shakeTick.dispose();
+    weakEntries.dispose();
+    clueStats.dispose();
   }
 }

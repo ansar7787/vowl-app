@@ -1,16 +1,22 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_weak_vault.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_practice_item.dart';
 
 /// Manages Visual Clue Wire and Context Clash Fixer UI state in Practice.
 class ContextCluesPracticeController {
   final ContextCluesPhaseDataSource _dataSource;
+  final ContextCluesWeakVault _vault;
 
-  ContextCluesPracticeController({ContextCluesPhaseDataSource? dataSource})
-    : _dataSource = dataSource ?? const AssetContextCluesPhaseDataSource();
+  ContextCluesPracticeController({
+    ContextCluesPhaseDataSource? dataSource,
+    ContextCluesWeakVault? vault,
+  }) : _dataSource = dataSource ?? const AssetContextCluesPhaseDataSource(),
+       _vault = vault ?? const ContextCluesWeakVault();
 
   final ValueNotifier<bool> isLoading = ValueNotifier<bool>(true);
   final ValueNotifier<String?> errorMessage = ValueNotifier<String?>(null);
@@ -105,6 +111,14 @@ class ContextCluesPracticeController {
       next[leftIdx] = rightIndex;
       connectedWires.value = next;
       activeLeftPin.value = null;
+      unawaited(
+        _vault.recordAttempt(
+          word: item.pairs[leftIdx].word,
+          meaning: item.pairs[leftIdx].meaning,
+          clueType: item.pairs[leftIdx].clueType,
+          isCorrect: true,
+        ),
+      );
 
       if (next.length >= item.pairs.length) {
         isExerciseSolved.value = true;
@@ -116,6 +130,14 @@ class ContextCluesPracticeController {
     } else {
       activeLeftPin.value = null;
       shakeTick.value++;
+      unawaited(
+        _vault.recordAttempt(
+          word: item.pairs[leftIdx].word,
+          meaning: item.pairs[leftIdx].meaning,
+          clueType: item.pairs[leftIdx].clueType,
+          isCorrect: false,
+        ),
+      );
       feedbackMessage.value =
           'Not "$pickedMeaning" — look closely at "${item.pairs[leftIdx].clueSpan}".';
     }
@@ -148,8 +170,24 @@ class ContextCluesPracticeController {
     if (word.toLowerCase() == item.correctRepair.toLowerCase()) {
       isExerciseSolved.value = true;
       feedbackMessage.value = item.explanation;
+      unawaited(
+        _vault.recordAttempt(
+          word: item.correctRepair,
+          meaning: item.clashingClue,
+          clueType: 'Contrast',
+          isCorrect: true,
+        ),
+      );
     } else {
       shakeTick.value++;
+      unawaited(
+        _vault.recordAttempt(
+          word: item.correctRepair,
+          meaning: item.clashingClue,
+          clueType: 'Contrast',
+          isCorrect: false,
+        ),
+      );
       feedbackMessage.value =
           item.trapReasons[word] ??
           '"$word" still contradicts "${item.clashingClue}". Try another fit.';

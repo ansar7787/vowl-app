@@ -1,0 +1,213 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_weak_vault.dart';
+
+/// Modal bottom sheet showing missed context-clue words and clue-strategy accuracy.
+class ContextCluesVaultSheet extends StatelessWidget {
+  final List<WeakClueEntry> entries;
+  final List<ClueTypeAccuracy> clueStats;
+  final Color accentColor;
+  final VoidCallback onClearVault;
+
+  const ContextCluesVaultSheet({
+    super.key,
+    required this.entries,
+    required this.clueStats,
+    required this.accentColor,
+    required this.onClearVault,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bg = isDark ? AppColors.slate900 : Colors.white;
+
+    return SafeArea(
+      top: false,
+      child: Container(
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 20.h),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Center(
+                child: Container(
+                  width: 40.w,
+                  height: 4.h,
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.slate700 : AppColors.slate300,
+                    borderRadius: BorderRadius.circular(2.r),
+                  ),
+                ),
+              ),
+              SizedBox(height: 14.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Clue Review Vault',
+                      softWrap: true,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? Colors.white : AppColors.slate900,
+                      ),
+                    ),
+                  ),
+                  if (entries.isNotEmpty || clueStats.isNotEmpty)
+                    TextButton(
+                      onPressed: onClearVault,
+                      child: Text(
+                        'Clear',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.rose500,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              if (clueStats.isNotEmpty) ...[
+                SizedBox(height: 8.h),
+                Text(
+                  'CLUE STRATEGY ACCURACY',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.9,
+                    color: isDark ? AppColors.slate400 : AppColors.slate600,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                Wrap(
+                  spacing: 8.w,
+                  runSpacing: 8.h,
+                  children: clueStats.map((s) {
+                    final pct = (s.rate * 100).round();
+                    final tone = pct >= 75
+                        ? AppColors.emerald500
+                        : (pct >= 50 ? AppColors.amber500 : AppColors.rose500);
+                    return Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 6.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: tone.withValues(alpha: isDark ? 0.18 : 0.1),
+                        borderRadius: BorderRadius.circular(10.r),
+                        border: Border.all(color: tone.withValues(alpha: 0.4)),
+                      ),
+                      child: Text(
+                        '${s.clueType}: $pct% (${s.hits}/${s.attempts})',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? Colors.white : tone,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+              SizedBox(height: 14.h),
+              Text(
+                'WORDS TO RE-CHECK',
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.9,
+                  color: isDark ? AppColors.slate400 : AppColors.slate600,
+                ),
+              ),
+              SizedBox(height: 8.h),
+              if (entries.isEmpty)
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  child: Text(
+                    'No missed words right now—keep decoding from context!',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.5.sp,
+                      color: isDark ? AppColors.slate400 : AppColors.slate600,
+                    ),
+                  ),
+                )
+              else
+                ...entries.map(
+                  (entry) => Container(
+                    margin: EdgeInsets.only(bottom: 10.h),
+                    padding: EdgeInsets.all(12.r),
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.slate800 : AppColors.slate50,
+                      borderRadius: BorderRadius.circular(14.r),
+                      border: Border.all(
+                        color: isDark ? AppColors.slate700 : AppColors.slate200,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${entry.word} • ${entry.clueType}',
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: isDark
+                                      ? Colors.white
+                                      : AppColors.slate900,
+                                ),
+                              ),
+                              if (entry.meaning.isNotEmpty) ...[
+                                SizedBox(height: 3.h),
+                                Text(
+                                  entry.meaning,
+                                  softWrap: true,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 12.5.sp,
+                                    fontWeight: FontWeight.w600,
+                                    color: isDark
+                                        ? AppColors.slate300
+                                        : AppColors.slate700,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        TtsSpeakerButtonWidget(
+                          text: entry.word,
+                          color: accentColor,
+                          size: 20.r,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
