@@ -8,6 +8,7 @@ import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_weak_pair_vault.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_feedback_summary.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_pair_board_grid.dart';
@@ -90,8 +91,10 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
     submitWrongAnswer(quest: quest, userAnswer: 'TIME_UP');
   }
 
-  Future<void> _openWeakVaultSheet() async {
+  Future<void> _openWeakVaultSheet(Color primaryColor) async {
     onGamePaused();
+    _controller.stopAudio();
+    const vault = AntonymWeakPairVault();
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -102,12 +105,16 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
         valueListenable: _controller.weakPairs,
         builder: (context, entries, _) => MasteryWeakVaultSheet(
           entries: entries,
+          vault: vault,
+          isTileVoiceEnabled: _controller.isTileVoiceEnabled.value,
+          primaryColor: primaryColor,
           onSpeakPair: _controller.speak,
           onDismissPair: (l, r) => _controller.dismissWeakPair(l, r),
         ),
       ),
     );
     if (mounted) {
+      await _controller.refreshWeakPairs();
       onGameResumed();
     }
   }
@@ -288,7 +295,9 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                                           _controller.toggleTileVoice,
                                       weakPairsCount:
                                           _controller.weakPairs.value.length,
-                                      onOpenVault: _openWeakVaultSheet,
+                                      onOpenVault: () => _openWeakVaultSheet(
+                                        theme.primaryColor,
+                                      ),
                                     ),
                               ),
                               SizedBox(height: isCompact ? 10.h : 14.h),

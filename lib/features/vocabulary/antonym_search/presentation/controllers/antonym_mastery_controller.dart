@@ -6,57 +6,21 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_weak_pair_vault.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_context_cue_helper.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
-/// Immutable representation of a matched opposite word pair with optional sense cue.
-@immutable
-class OppositePair {
-  final String left;
-  final String right;
-  final String leftCue;
-  final String rightCue;
-
-  const OppositePair({
-    required this.left,
-    required this.right,
-    this.leftCue = '',
-    this.rightCue = '',
-  });
-}
-
-/// Provides disambiguation sense tags for polysemous opposite pairs.
-class AntonymContextCueHelper {
-  static const Map<String, (String, String)> _pairCues = {
-    'HEAVY|LIGHT': ('weight', 'weight'),
-    'DARK|LIGHT': ('brightness', 'brightness'),
-    'EASY|HARD': ('task', 'task'),
-    'HARD|SOFT': ('texture', 'texture'),
-    'FAIR|STORMY': ('weather', 'weather'),
-    'FAIR|UNFAIR': ('rules', 'rules'),
-    'DULL|SHARP': ('edge', 'edge'),
-    'CLEAR|CONFUSING': ('meaning', 'meaning'),
-    'COOL|WARM': ('temp', 'temp'),
-    'COLD|HOT': ('temp', 'temp'),
-  };
-
-  /// Returns `(leftCue, rightCue)` when [left] / [right] is polysemous.
-  static (String, String) cuesFor(String left, String right) {
-    final l = left.trim().toUpperCase();
-    final r = right.trim().toUpperCase();
-    final sorted = [l, r]..sort();
-    final key = '${sorted[0]}|${sorted[1]}';
-    final entry = _pairCues[key];
-    if (entry == null) return ('', '');
-    return l == sorted[0] ? entry : (entry.$2, entry.$1);
-  }
-}
+export 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_context_cue_helper.dart';
 
 /// Controller driving the Mastery Speed Pair Board with O(1) lookup, SFX, TTS & Vault.
 class AntonymMasteryController {
   final AntonymWeakPairVault _weakPairVault;
+  final bool _lockOnMismatch;
 
-  AntonymMasteryController({AntonymWeakPairVault? weakPairVault})
-    : _weakPairVault = weakPairVault ?? const AntonymWeakPairVault();
+  AntonymMasteryController({
+    AntonymWeakPairVault? weakPairVault,
+    bool lockOnMismatch = true,
+  }) : _weakPairVault = weakPairVault ?? const AntonymWeakPairVault(),
+       _lockOnMismatch = lockOnMismatch;
 
   final ValueNotifier<List<String>> boardWords = ValueNotifier<List<String>>(
     const [],
@@ -91,6 +55,7 @@ class AntonymMasteryController {
   String? _loadedQuestKey;
   bool _boardLocked = false;
   bool _isDisposed = false;
+  DateTime? _lastSpeechAt;
   Timer? _flashTimer;
   final Random _random = Random();
 
@@ -202,6 +167,9 @@ class AntonymMasteryController {
   void toggleTileVoice() {
     if (_isDisposed) return;
     isTileVoiceEnabled.value = !isTileVoiceEnabled.value;
+    if (!isTileVoiceEnabled.value) {
+      stopAudio();
+    }
     _selectionHaptic();
     if (di.sl.isRegistered<SoundService>()) {
       di.sl<SoundService>().playClick();
@@ -291,6 +259,7 @@ class AntonymMasteryController {
       if (solvedPairs.value.length >= totalPairsCount.value &&
           totalPairsCount.value > 0) {
         _boardLocked = true;
+        stopAudio();
         onBoardCleared();
       } else if (di.sl.isRegistered<SoundService>()) {
         di.sl<SoundService>().playCorrect(comboStep: comboStreak.value);
@@ -302,7 +271,7 @@ class AntonymMasteryController {
       statusBanner.value =
           '"$currentSelected" and "$normalized" are not opposites.';
       mismatchFlashWords.value = {currentSelected, normalized};
-      _boardLocked = true;
+      _boardLocked = _lockOnMismatch;
 
       if (expectedOpposite != null) {
         unawaited(_recordMismatchInVault(currentSelected, expectedOpposite));
@@ -337,6 +306,7 @@ class AntonymMasteryController {
   void lockOnTimeout() {
     _boardLocked = true;
     selectedWord.value = null;
+    stopAudio();
   }
 
   /// Highlights the first unsolved opposite pair in amber when Hint is tapped.
@@ -357,12 +327,27 @@ class AntonymMasteryController {
     }
   }
 
-  /// Speaks [text] on demand via [TtsService].
+  /// Speaks [text] immediately, interrupting any active rapid-tap utterance.
   void speak(String text) {
     if (text.trim().isEmpty) return;
     if (di.sl.isRegistered<TtsService>()) {
-      di.sl<TtsService>().speak(text);
+      final tts = di.sl<TtsService>();
+      final now = DateTime.now();
+      if (_lastSpeechAt != null &&
+          now.difference(_lastSpeechAt!).inMilliseconds < 1500) {
+        unawaited(tts.stop());
+      }
+      _lastSpeechAt = now;
+      unawaited(tts.speak(text));
     }
+  }
+
+  /// Stops any active spoken word immediately (e.g. mute, timeout, clear, dispose).
+  void stopAudio() {
+    if (di.sl.isRegistered<TtsService>()) {
+      unawaited(di.sl<TtsService>().stop());
+    }
+    _lastSpeechAt = null;
   }
 
   void _selectionHaptic() {
@@ -374,6 +359,7 @@ class AntonymMasteryController {
   void dispose() {
     _isDisposed = true;
     _flashTimer?.cancel();
+    stopAudio();
     boardWords.dispose();
     boardCues.dispose();
     solvedPairs.dispose();

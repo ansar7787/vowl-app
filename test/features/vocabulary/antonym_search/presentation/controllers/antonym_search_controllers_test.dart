@@ -473,6 +473,7 @@ void main() {
         SharedPreferences.setMockInitialValues({});
         await di.sl.reset();
         final mockTts = _MockTtsService();
+        when(() => mockTts.stop()).thenAnswer((_) async {});
         when(() => mockTts.speak(any())).thenAnswer((_) async {});
         di.sl.registerSingleton<TtsService>(mockTts);
         addTearDown(() async => di.sl.reset());
@@ -495,7 +496,7 @@ void main() {
         );
         mastery.loadQuest(quest);
 
-        // Selecting speaks tile and wrong match records GENEROUS|STINGY into vault
+        // Selecting speaks tile and rapid second tap interrupts prior TTS
         mastery.onTileTapped(
           'GENEROUS',
           onBoardCleared: () {},
@@ -510,8 +511,9 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 20));
         expect(mastery.weakPairs.value, hasLength(1));
 
-        // Muting voice disables tap TTS, and matching the missed pair removes it
+        // Muting voice stops active speech and disables tap TTS; matching clears vault
         mastery.toggleTileVoice();
+        verify(() => mockTts.stop()).called(1);
         expect(mastery.isTileVoiceEnabled.value, isFalse);
         mastery.loadQuest(quest, forceReset: true);
         await Future<void>.delayed(const Duration(milliseconds: 20));

@@ -28,6 +28,7 @@ import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
+import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_weak_pair_vault.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/pages/antonym_search_mastery_screen.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_feedback_summary.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -374,6 +375,42 @@ void main() {
       expect(find.text('Review 1'), findsOneWidget);
       verify(() => mockTtsService.speak('GENEROUS')).called(1);
     });
+
+    testWidgets(
+      'Missed Pairs Review sheet opens Active Drill mini-blitz and clears pairs',
+      (tester) async {
+        final prefs = await SharedPreferences.getInstance();
+        await AntonymWeakPairVault(
+          prefs: prefs,
+        ).recordMissedPair('GENEROUS', 'STINGY');
+
+        await pumpMastery(tester);
+        expect(find.text('Review 1'), findsOneWidget);
+
+        await tester.tap(find.text('Review 1'));
+        await tester.pumpAndSettle();
+        expect(find.text('Missed Pairs'), findsOneWidget);
+        expect(find.text('Practice these'), findsOneWidget);
+
+        await tester.tap(find.text('Practice these'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Tap each word and its opposite to clear it'),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.text('GENEROUS').last);
+        await tester.pump(const Duration(milliseconds: 50));
+        await tester.tap(find.text('STINGY').last);
+        await tester.pump(const Duration(milliseconds: 250));
+
+        expect(find.text('Nice work! All pairs cleared.'), findsOneWidget);
+        expect(find.text('Back to game'), findsOneWidget);
+        await tester.tap(find.text('Back to game'));
+        await tester.pumpAndSettle();
+        expect(find.text('Missed Pairs'), findsNothing);
+      },
+    );
 
     testWidgets('Level 101 expands board to 8 tiles (4 pairs)', (tester) async {
       const loaded101 = VocabularyLoaded(
