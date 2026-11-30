@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 /// Expandable nuance drawer highlighting close-cousin traps and native speaker tips.
 class LearnConfusableDrawer extends StatelessWidget {
@@ -58,7 +59,11 @@ class LearnConfusableDrawer extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Don't confuse with: $confusableWord",
+                              context.tr(
+                                'antonym_search_ui.learn_confusable_title',
+                                args: [confusableWord],
+                                fallback: "Don't confuse with: $confusableWord",
+                              ),
                               softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
@@ -71,7 +76,10 @@ class LearnConfusableDrawer extends StatelessWidget {
                             ),
                             if (!isExpanded)
                               Text(
-                                'Tap to see the exact difference',
+                                context.tr(
+                                  'antonym_search_ui.learn_confusable_tap_hint',
+                                  fallback: 'Tap to see the exact difference',
+                                ),
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 11.sp,

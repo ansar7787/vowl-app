@@ -1,15 +1,21 @@
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_models.dart';
 
 export 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_models.dart';
 
 /// Controller managing guided Practice exercises with localized [ValueNotifier] state.
 class AntonymPracticeController {
+  final AntonymPhaseDataSource _dataSource;
+
+  AntonymPracticeController({AntonymPhaseDataSource? dataSource})
+    : _dataSource = dataSource ?? const AssetAntonymPhaseDataSource();
+
   final ValueNotifier<bool> isLoading = ValueNotifier<bool>(true);
   final ValueNotifier<List<PracticeExerciseItem>> exercises =
       ValueNotifier<List<PracticeExerciseItem>>(const []);
@@ -41,49 +47,19 @@ class AntonymPracticeController {
   static List<PracticeExerciseItem> parseBatchForLevel(
     String rawJson,
     int targetLevel,
-  ) {
-    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
-    final quests = decoded['quests'] as List<dynamic>? ?? const [];
-    final all = <PracticeExerciseItem>[];
-    final matched = <PracticeExerciseItem>[];
+  ) => AssetAntonymPhaseDataSource.parsePracticeBatch(rawJson, targetLevel);
 
-    for (final q in quests.whereType<Map<String, dynamic>>()) {
-      final lvl = (q['level'] as num?)?.toInt() ?? 1;
-      final items = (q['exercises'] as List<dynamic>? ?? const [])
-          .whereType<Map<String, dynamic>>()
-          .map(PracticeExerciseItem.fromJson)
-          .toList();
-      all.addAll(items);
-      if (lvl == targetLevel) {
-        matched.addAll(items);
-      }
-    }
-    return matched.isNotEmpty ? matched : all;
-  }
-
-  /// Loads Practice exercises for [level] with resilient fallback.
+  /// Loads Practice exercises for [level] via [_dataSource] with resilient fallback.
   Future<void> loadLevel(int level, {AssetBundle? bundle}) async {
-    final batchIndex = ((level - 1) ~/ 10) + 1;
-    final start = (batchIndex - 1) * 10 + 1;
-    final end = batchIndex * 10;
-    final path =
-        'assets/curriculum/vocabulary/antonymSearch_practice_${start}_$end.json';
-
-    try {
-      final raw = await (bundle ?? rootBundle).loadString(path);
-      final loaded = parseBatchForLevel(raw, level);
-      if (_isDisposed) return;
-      exercises.value = loaded.isNotEmpty ? loaded : _fallbackExercises();
-    } catch (_) {
-      if (_isDisposed) return;
-      exercises.value = _fallbackExercises();
-    } finally {
-      if (!_isDisposed) {
-        currentIndex.value = 0;
-        _initCurrentExerciseState();
-        isLoading.value = false;
-      }
-    }
+    final loaded = await _dataSource.loadPracticeExercises(
+      level,
+      bundle: bundle,
+    );
+    if (_isDisposed) return;
+    exercises.value = loaded;
+    currentIndex.value = 0;
+    _initCurrentExerciseState();
+    isLoading.value = false;
   }
 
   PracticeExerciseItem? get currentExercise {
@@ -123,7 +99,16 @@ class AntonymPracticeController {
   void toggleHint() {
     if (_isDisposed) return;
     showHint.value = !showHint.value;
-    _selectionHaptic();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
+    }
+    if (di.sl.isRegistered<SoundService>()) {
+      if (showHint.value) {
+        di.sl<SoundService>().playHint();
+      } else {
+        di.sl<SoundService>().playClick();
+      }
+    }
   }
 
   // ── Story Reverser Actions ──────────────────────────────────────────────
@@ -132,7 +117,7 @@ class AntonymPracticeController {
     if (_isDisposed || solvedSlots.value.containsKey(slotId)) return;
     activeSlotId.value = slotId;
     feedbackMessage.value = null;
-    _selectionHaptic();
+    _selectionFeedback();
   }
 
   void pickStoryReplacement(String option) {
@@ -165,19 +150,19 @@ class AntonymPracticeController {
         feedbackMessage.value = ex.explanation.isNotEmpty
             ? ex.explanation
             : 'Great work reversing the story meaning!';
-        _successHaptic();
+        _successFeedback(comboStep: updated.length);
       } else {
         feedbackIsSuccess.value = true;
         feedbackMessage.value =
             'Nice! "$expected" flipped that piece. Keep going!';
-        _selectionHaptic();
+        _successFeedback(comboStep: updated.length);
       }
     } else {
       storyShakeCount.value = storyShakeCount.value + 1;
       feedbackIsSuccess.value = false;
       feedbackMessage.value =
           '"$option" does not reverse that word in context. Try another opposite!';
-      _errorHaptic();
+      _softWrongFeedback();
     }
   }
 
@@ -214,7 +199,7 @@ class AntonymPracticeController {
     }
     activeDialogueSlot.value = slotIndex;
     feedbackMessage.value = null;
-    _selectionHaptic();
+    _selectionFeedback();
   }
 
   void tapPoolWord(String word) {
@@ -245,7 +230,7 @@ class AntonymPracticeController {
     final nextEmpty = current.indexWhere((w) => w == null);
     activeDialogueSlot.value = nextEmpty == -1 ? null : nextEmpty;
     feedbackMessage.value = null;
-    _selectionHaptic();
+    _selectionFeedback();
   }
 
   void clearDialogueSlot(int slotIndex) {
@@ -257,7 +242,7 @@ class AntonymPracticeController {
     placedWords.value = current;
     activeDialogueSlot.value = slotIndex;
     feedbackMessage.value = null;
-    _selectionHaptic();
+    _selectionFeedback();
   }
 
   String buildCompletedDialogueText(PracticeExerciseItem ex) {
@@ -301,7 +286,7 @@ class AntonymPracticeController {
       feedbackMessage.value = ex.explanation.isNotEmpty
           ? ex.explanation
           : 'Spot-on opposite reply!';
-      _successHaptic();
+      _successFeedback(comboStep: ex.correctSequence.length);
     } else {
       final nextEmpty = current.indexWhere((w) => w == null);
       activeDialogueSlot.value = nextEmpty == -1 ? null : nextEmpty;
@@ -310,7 +295,7 @@ class AntonymPracticeController {
       feedbackMessage.value = newLocked.isNotEmpty
           ? 'Correct slots stayed locked! Fix the remaining slot.'
           : 'Check the highlighted words above and pick their exact opposites.';
-      _errorHaptic();
+      _softWrongFeedback();
     }
   }
 
@@ -320,7 +305,7 @@ class AntonymPracticeController {
     if (currentIndex.value < exercises.value.length - 1) {
       currentIndex.value = currentIndex.value + 1;
       _initCurrentExerciseState();
-      _selectionHaptic();
+      _selectionFeedback();
       return true;
     }
     return false;
@@ -333,46 +318,32 @@ class AntonymPracticeController {
     }
   }
 
-  void _selectionHaptic() {
+  void _selectionFeedback() {
     if (di.sl.isRegistered<HapticService>()) {
       di.sl<HapticService>().selection();
     }
+    if (di.sl.isRegistered<SoundService>()) {
+      di.sl<SoundService>().playClick();
+    }
   }
 
-  void _successHaptic() {
+  void _successFeedback({int comboStep = 1}) {
     if (di.sl.isRegistered<HapticService>()) {
       di.sl<HapticService>().success();
     }
-  }
-
-  void _errorHaptic() {
-    if (di.sl.isRegistered<HapticService>()) {
-      di.sl<HapticService>().error();
+    if (di.sl.isRegistered<SoundService>()) {
+      di.sl<SoundService>().playCorrect(comboStep: comboStep);
     }
   }
 
-  List<PracticeExerciseItem> _fallbackExercises() => const [
-    PracticeExerciseItem(
-      mechanic: 'storyReverser',
-      storyTitle: 'Flip this 1★ dinner review into a 5★ review',
-      segments: [
-        StorySegment(text: 'The host seemed '),
-        StorySegment(text: 'stingy', isSlot: true, slotId: 's1'),
-        StorySegment(text: ' with bread, and seated us way over '),
-        StorySegment(text: 'there', isSlot: true, slotId: 's2'),
-        StorySegment(text: '.'),
-      ],
-      slotOptions: {
-        's1': ['generous', 'frugal', 'careful'],
-        's2': ['here', 'away', 'outside'],
-      },
-      correctAnswers: {'s1': 'generous', 's2': 'here'},
-      hint:
-          "Opposite of 'stingy' is 'generous'; opposite of 'there' is 'here'.",
-      explanation:
-          "'Generous' and 'here' flip the review from cold and distant to warm and close.",
-    ),
-  ];
+  void _softWrongFeedback() {
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().error();
+    }
+    if (di.sl.isRegistered<SoundService>()) {
+      di.sl<SoundService>().playSoftWrong();
+    }
+  }
 
   void dispose() {
     _isDisposed = true;

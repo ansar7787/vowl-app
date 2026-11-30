@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_mastery_controller.dart';
 
 /// Audio-enabled solved pairs summary rendered inside [GameFeedbackCard].
@@ -23,7 +24,10 @@ class MasteryFeedbackSummary extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'TAP A PAIR TO HEAR IT ALOUD',
+          context.tr(
+            'antonym_search_ui.mastery_tap_pair_hear',
+            fallback: 'TAP A PAIR TO HEAR IT ALOUD',
+          ),
           style: TextStyle(
             fontFamily: 'Outfit',
             fontSize: 10.5.sp,

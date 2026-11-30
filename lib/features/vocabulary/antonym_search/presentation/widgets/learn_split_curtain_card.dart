@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_reality_panel.dart';
 
@@ -67,7 +68,10 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                       runSpacing: 4.h,
                       children: [
                         Text(
-                          'REAL-LIFE SCENE',
+                          context.tr(
+                            'antonym_search_ui.learn_scene_label',
+                            fallback: 'REAL-LIFE SCENE',
+                          ),
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 10.sp,
@@ -91,8 +95,14 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                           ),
                           child: Text(
                             widget.hasExploredOpposite
-                                ? 'BOTH SIDES EXPLORED ✓'
-                                : 'COMPARE OPPOSITE →',
+                                ? context.tr(
+                                    'antonym_search_ui.learn_both_explored',
+                                    fallback: 'BOTH SIDES EXPLORED ✓',
+                                  )
+                                : context.tr(
+                                    'antonym_search_ui.learn_compare_prompt',
+                                    fallback: 'COMPARE OPPOSITE →',
+                                  ),
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 9.5.sp,
@@ -212,7 +222,10 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                           ignoring: !showOpposite,
                           child: LearnRealityPanel(
                             side: right,
-                            badgeText: 'OPPOSITE REALITY',
+                            badgeText: context.tr(
+                              'antonym_search_ui.learn_opposite_badge',
+                              fallback: 'OPPOSITE REALITY',
+                            ),
                             accent: AppColors.rose500,
                             isDark: isDark,
                             onSpeakWord: () => widget.onSpeak(right.word),
@@ -233,7 +246,10 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                               ),
                               child: LearnRealityPanel(
                                 side: left,
-                                badgeText: 'BASE WORD',
+                                badgeText: context.tr(
+                                  'antonym_search_ui.learn_base_badge',
+                                  fallback: 'BASE WORD',
+                                ),
                                 accent: AppColors.emerald500,
                                 isDark: isDark,
                                 onSpeakWord: () => widget.onSpeak(left.word),
@@ -297,7 +313,11 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
         ),
         SizedBox(height: 8.h),
         Text(
-          'Drag the curtain across or tap a word above to reverse the scene',
+          context.tr(
+            'antonym_search_ui.learn_drag_hint',
+            fallback:
+                'Drag the curtain across or tap a word above to reverse the scene',
+          ),
           textAlign: TextAlign.center,
           softWrap: true,
           style: TextStyle(

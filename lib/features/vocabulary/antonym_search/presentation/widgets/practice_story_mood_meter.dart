@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 /// Animated mood reversal progress meter shown at the top of Story Reverser.
 class PracticeStoryMoodMeter extends StatelessWidget {
@@ -68,7 +69,11 @@ class PracticeStoryMoodMeter extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Text(
-                  '$percent% FLIPPED',
+                  context.tr(
+                    'antonym_search_ui.practice_percent_flipped',
+                    args: ['$percent'],
+                    fallback: '$percent% FLIPPED',
+                  ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 10.5.sp,

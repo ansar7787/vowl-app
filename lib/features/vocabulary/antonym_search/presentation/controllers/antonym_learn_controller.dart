@@ -1,86 +1,21 @@
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_phase_data_source.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_models.dart';
 
-/// Immutable representation of one pole in an antonym split-curtain scene.
-@immutable
-class LearnSideData {
-  final String word;
-  final String ipa;
-  final String partOfSpeech;
-  final String headline;
-  final String sentence;
-  final String outcome;
+export 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_models.dart';
 
-  const LearnSideData({
-    required this.word,
-    required this.ipa,
-    required this.partOfSpeech,
-    required this.headline,
-    required this.sentence,
-    required this.outcome,
-  });
-
-  factory LearnSideData.fromJson(Map<String, dynamic> json) => LearnSideData(
-    word: (json['word'] as String? ?? '').trim(),
-    ipa: (json['ipa'] as String? ?? '').trim(),
-    partOfSpeech: (json['partOfSpeech'] as String? ?? '').trim(),
-    headline: (json['headline'] as String? ?? '').trim(),
-    sentence: (json['sentence'] as String? ?? '').trim(),
-    outcome: (json['outcome'] as String? ?? '').trim(),
-  );
-}
-
-/// Immutable Learn phase quest item powering the Split-Curtain Wipe Card.
-@immutable
-class AntonymLearnPair {
-  final String id;
-  final int level;
-  final String cefr;
-  final String topicEmoji;
-  final String sceneContext;
-  final LearnSideData leftSide;
-  final LearnSideData rightSide;
-  final String confusableWord;
-  final String confusableNote;
-  final String nativeTip;
-
-  const AntonymLearnPair({
-    required this.id,
-    required this.level,
-    required this.cefr,
-    required this.topicEmoji,
-    required this.sceneContext,
-    required this.leftSide,
-    required this.rightSide,
-    required this.confusableWord,
-    required this.confusableNote,
-    required this.nativeTip,
-  });
-
-  factory AntonymLearnPair.fromJson(Map<String, dynamic> json) {
-    final leftJson = json['leftSide'] as Map<String, dynamic>? ?? const {};
-    final rightJson = json['rightSide'] as Map<String, dynamic>? ?? const {};
-    return AntonymLearnPair(
-      id: json['id'] as String? ?? '',
-      level: (json['level'] as num?)?.toInt() ?? 1,
-      cefr: json['cefr'] as String? ?? 'A2',
-      topicEmoji: json['topicEmoji'] as String? ?? '🔄',
-      sceneContext: json['sceneContext'] as String? ?? 'Real-Life Contrast',
-      leftSide: LearnSideData.fromJson(leftJson),
-      rightSide: LearnSideData.fromJson(rightJson),
-      confusableWord: json['confusableWord'] as String? ?? '',
-      confusableNote: json['confusableNote'] as String? ?? '',
-      nativeTip: json['nativeTip'] as String? ?? '',
-    );
-  }
-}
-
-/// Controller managing Learn phase loading, curtain wipe position, trap peeks, and TTS.
+/// Controller managing Learn phase loading, curtain wipe position, SFX, and TTS.
 class AntonymLearnController {
+  final AntonymPhaseDataSource _dataSource;
+
+  AntonymLearnController({AntonymPhaseDataSource? dataSource})
+    : _dataSource = dataSource ?? const AssetAntonymPhaseDataSource();
+
   final ValueNotifier<bool> isLoading = ValueNotifier<bool>(true);
   final ValueNotifier<List<AntonymLearnPair>> pairs =
       ValueNotifier<List<AntonymLearnPair>>(const []);
@@ -97,41 +32,16 @@ class AntonymLearnController {
   static List<AntonymLearnPair> parseBatchForLevel(
     String rawJson,
     int targetLevel,
-  ) {
-    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
-    final rawList = decoded['quests'] as List<dynamic>? ?? const [];
-    final all = rawList
-        .whereType<Map<String, dynamic>>()
-        .map(AntonymLearnPair.fromJson)
-        .where((p) => p.leftSide.word.isNotEmpty && p.rightSide.word.isNotEmpty)
-        .toList();
-    final matched = all.where((p) => p.level == targetLevel).toList();
-    return matched.isNotEmpty ? matched : all;
-  }
+  ) => AssetAntonymPhaseDataSource.parseLearnBatch(rawJson, targetLevel);
 
-  /// Loads Learn pairs for [level] from local curriculum JSON with safe fallback.
+  /// Loads Learn pairs for [level] via [_dataSource] with resilient fallback.
   Future<void> loadLevel(int level, {AssetBundle? bundle}) async {
-    final batchIndex = ((level - 1) ~/ 10) + 1;
-    final start = (batchIndex - 1) * 10 + 1;
-    final end = batchIndex * 10;
-    final path =
-        'assets/curriculum/vocabulary/antonymSearch_learn_${start}_$end.json';
-
-    try {
-      final raw = await (bundle ?? rootBundle).loadString(path);
-      final loaded = parseBatchForLevel(raw, level);
-      if (_isDisposed) return;
-      pairs.value = loaded.isNotEmpty ? loaded : _fallbackPairs(level);
-    } catch (_) {
-      if (_isDisposed) return;
-      pairs.value = _fallbackPairs(level);
-    } finally {
-      if (!_isDisposed) {
-        currentIndex.value = 0;
-        _resetCardState();
-        isLoading.value = false;
-      }
-    }
+    final loaded = await _dataSource.loadLearnPairs(level, bundle: bundle);
+    if (_isDisposed) return;
+    pairs.value = loaded;
+    currentIndex.value = 0;
+    _resetCardState();
+    isLoading.value = false;
   }
 
   void _resetCardState() {
@@ -157,7 +67,7 @@ class AntonymLearnController {
     if (showOpposite) {
       hasExploredOpposite.value = true;
     }
-    _selectionHaptic();
+    _selectionFeedback();
   }
 
   /// Releases drag gesture and snaps to the nearest pole.
@@ -170,7 +80,7 @@ class AntonymLearnController {
   void toggleConfusable() {
     if (_isDisposed) return;
     showConfusable.value = !showConfusable.value;
-    _selectionHaptic();
+    _selectionFeedback();
   }
 
   /// Advances to the next opposite pair, returning `false` when finished.
@@ -179,7 +89,7 @@ class AntonymLearnController {
     if (currentIndex.value < pairs.value.length - 1) {
       currentIndex.value = currentIndex.value + 1;
       _resetCardState();
-      _selectionHaptic();
+      _selectionFeedback();
       return true;
     }
     return false;
@@ -191,7 +101,7 @@ class AntonymLearnController {
     if (currentIndex.value > 0) {
       currentIndex.value = currentIndex.value - 1;
       _resetCardState();
-      _selectionHaptic();
+      _selectionFeedback();
     }
   }
 
@@ -203,42 +113,14 @@ class AntonymLearnController {
     }
   }
 
-  void _selectionHaptic() {
+  void _selectionFeedback() {
     if (di.sl.isRegistered<HapticService>()) {
       di.sl<HapticService>().selection();
     }
+    if (di.sl.isRegistered<SoundService>()) {
+      di.sl<SoundService>().playClick();
+    }
   }
-
-  List<AntonymLearnPair> _fallbackPairs(int level) => [
-    AntonymLearnPair(
-      id: 'FALLBACK_LEARN_L${level}_1',
-      level: level,
-      cefr: 'A2',
-      topicEmoji: '🎁',
-      sceneContext: 'Splitting the Dinner Bill',
-      leftSide: const LearnSideData(
-        word: 'Generous',
-        ipa: '/ˈdʒɛnərəs/',
-        partOfSpeech: 'adjective',
-        headline: 'Gives freely without keeping score',
-        sentence: "Maya was generous enough to cover everyone's coffee.",
-        outcome: 'Warm, welcoming, happy to share',
-      ),
-      rightSide: const LearnSideData(
-        word: 'Stingy',
-        ipa: '/ˈstɪndʒi/',
-        partOfSpeech: 'adjective',
-        headline: 'Unwilling to share or spend',
-        sentence: 'Her neighbor was too stingy to leave even a small tip.',
-        outcome: 'Tight-fisted, refuses to share',
-      ),
-      confusableWord: 'Frugal',
-      confusableNote:
-          "'Frugal' means smart with money (positive); 'stingy' means unwilling to share with others (negative).",
-      nativeTip:
-          "Opposite pairs often carry opposite social feelings: 'generous' praises, while 'stingy' criticizes.",
-    ),
-  ];
 
   void dispose() {
     _isDisposed = true;

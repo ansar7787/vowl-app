@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/practice_counter_dialogue_view.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/practice_story_reverser_view.dart';
@@ -115,27 +116,50 @@ class _AntonymSearchPracticeScreenState
             final String actionLabel;
             final bool actionEnabled;
             if (ex == null) {
-              actionLabel = 'Enter Mastery Phase';
+              actionLabel = context.tr(
+                'antonym_search_ui.practice_cta_enter_mastery',
+                fallback: 'Enter Mastery Phase',
+              );
               actionEnabled = true;
             } else if (isComplete) {
               actionLabel = isLast
-                  ? 'Enter Mastery Phase'
-                  : 'Next Opposite Exercise';
+                  ? context.tr(
+                      'antonym_search_ui.practice_cta_enter_mastery',
+                      fallback: 'Enter Mastery Phase',
+                    )
+                  : context.tr(
+                      'antonym_search_ui.practice_cta_next_exercise',
+                      fallback: 'Next Opposite Exercise',
+                    );
               actionEnabled = true;
             } else if (ex.isStoryReverser) {
               final remaining =
                   ex.correctAnswers.length -
                   _controller.solvedSlots.value.length;
-              actionLabel =
-                  'Flip $remaining Highlighted ${remaining == 1 ? 'Word' : 'Words'} Above';
+              actionLabel = remaining == 1
+                  ? context.tr(
+                      'antonym_search_ui.practice_cta_flip_remaining_one',
+                      fallback: 'Flip 1 Highlighted Word Above',
+                    )
+                  : context.tr(
+                      'antonym_search_ui.practice_cta_flip_remaining_many',
+                      args: ['$remaining'],
+                      fallback: 'Flip $remaining Highlighted Words Above',
+                    );
               actionEnabled = false;
             } else {
-              actionLabel = 'Check Opposite Reply';
+              actionLabel = context.tr(
+                'antonym_search_ui.practice_cta_check_reply',
+                fallback: 'Check Opposite Reply',
+              );
               actionEnabled = _controller.canCheckDialogue;
             }
 
             return PracticePhaseScaffold(
-              title: 'Contrast Workshop',
+              title: context.tr(
+                'antonym_search_ui.practice_title',
+                fallback: 'Contrast Workshop',
+              ),
               gameType: 'antonymSearch',
               level: widget.level,
               currentExerciseIndex: index,
@@ -148,8 +172,13 @@ class _AntonymSearchPracticeScreenState
               isActionEnabled: actionEnabled,
               onComplete: _onPrimaryAction,
               child: ex == null
-                  ? const Center(
-                      child: Text('No practice exercises available.'),
+                  ? Center(
+                      child: Text(
+                        context.tr(
+                          'antonym_search_ui.practice_empty',
+                          fallback: 'No practice exercises available.',
+                        ),
+                      ),
                     )
                   : SingleChildScrollView(
                       padding: EdgeInsets.symmetric(

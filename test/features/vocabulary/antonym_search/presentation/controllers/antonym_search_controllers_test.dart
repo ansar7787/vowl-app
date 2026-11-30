@@ -1,13 +1,61 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/sound_service.dart';
+import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
 import 'package:vowl/features/vocabulary/data/models/vocabulary_quest_model.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
+
+class _MockSoundService extends Mock implements SoundService {}
+
+class _FakeDataSource implements AntonymPhaseDataSource {
+  @override
+  Future<List<AntonymLearnPair>> loadLearnPairs(
+    int level, {
+    AssetBundle? bundle,
+  }) async => const [
+    AntonymLearnPair(
+      id: 'CUSTOM_1',
+      level: 1,
+      cefr: 'A2',
+      topicEmoji: '🔆',
+      sceneContext: 'Injected Source',
+      leftSide: LearnSideData(
+        word: 'Bright',
+        ipa: '/braɪt/',
+        partOfSpeech: 'adjective',
+        headline: 'Full of light',
+        sentence: 'The room is bright.',
+        outcome: 'Clear visibility',
+      ),
+      rightSide: LearnSideData(
+        word: 'Dim',
+        ipa: '/dɪm/',
+        partOfSpeech: 'adjective',
+        headline: 'Low light',
+        sentence: 'The hallway is dim.',
+        outcome: 'Hard to see',
+      ),
+      confusableWord: '',
+      confusableNote: '',
+      nativeTip: '',
+    ),
+  ];
+
+  @override
+  Future<List<PracticeExerciseItem>> loadPracticeExercises(
+    int level, {
+    AssetBundle? bundle,
+  }) async => const [];
+}
 
 void main() {
   group('Antonym Search Curriculum JSON Integrity (60 files, A2-C2)', () {
@@ -306,5 +354,71 @@ void main() {
       expect(controller.comboStreak.value, equals(0));
       expect(controller.shakeCount.value, equals(1));
     });
+  });
+
+  group('Clean Architecture DataSource & SoundService SFX', () {
+    late _MockSoundService mockSound;
+
+    setUp(() async {
+      await di.sl.reset();
+      mockSound = _MockSoundService();
+      when(() => mockSound.playClick()).thenAnswer((_) async {});
+      when(() => mockSound.playHint()).thenAnswer((_) async {});
+      when(
+        () => mockSound.playCorrect(comboStep: any(named: 'comboStep')),
+      ).thenAnswer((_) async {});
+      when(() => mockSound.playSoftWrong()).thenAnswer((_) async {});
+      di.sl.registerSingleton<SoundService>(mockSound);
+    });
+
+    tearDown(() async {
+      await di.sl.reset();
+    });
+
+    test(
+      'injects custom AntonymPhaseDataSource and triggers Learn SFX',
+      () async {
+        final learnController = AntonymLearnController(
+          dataSource: _FakeDataSource(),
+        );
+        await learnController.loadLevel(1);
+        expect(
+          learnController.pairs.value.single.leftSide.word,
+          equals('Bright'),
+        );
+
+        learnController.snapCurtain(showOpposite: true);
+        verify(() => mockSound.playClick()).called(1);
+        learnController.dispose();
+      },
+    );
+
+    test(
+      'triggers Practice SFX for hint, correct pick, and soft wrong',
+      () async {
+        final raw = File(
+          'assets/curriculum/vocabulary/antonymSearch_practice_1_10.json',
+        ).readAsStringSync();
+        final parsed = AssetAntonymPhaseDataSource.parsePracticeBatch(raw, 1);
+
+        final practiceController = AntonymPracticeController(
+          dataSource: _FakeDataSource(),
+        );
+        practiceController.exercises.value = parsed;
+        practiceController.currentIndex.value = 0;
+        practiceController.activeSlotId.value = 's1';
+
+        practiceController.toggleHint();
+        verify(() => mockSound.playHint()).called(1);
+
+        practiceController.pickStoryReplacement('frugal');
+        verify(() => mockSound.playSoftWrong()).called(1);
+
+        practiceController.pickStoryReplacement('generous');
+        verify(() => mockSound.playCorrect(comboStep: 1)).called(1);
+
+        practiceController.dispose();
+      },
+    );
   });
 }

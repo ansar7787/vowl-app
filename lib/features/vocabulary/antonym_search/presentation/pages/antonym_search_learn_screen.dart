@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_confusable_drawer.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_split_curtain_card.dart';
@@ -92,15 +93,37 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
 
             return LearnPhaseScaffold(
               title: pairs.isEmpty
-                  ? 'Split Reality'
-                  : 'Split Reality (${index + 1}/${pairs.length})',
+                  ? context.tr(
+                      'antonym_search_ui.learn_title_empty',
+                      fallback: 'Split Reality',
+                    )
+                  : context.tr(
+                      'antonym_search_ui.learn_title_progress',
+                      args: ['${index + 1}', '${pairs.length}'],
+                      fallback: 'Split Reality (${index + 1}/${pairs.length})',
+                    ),
               gameType: 'antonymSearch',
               level: widget.level,
               onPrevious: index > 0 ? _controller.previousPair : null,
               onComplete: _onActionPressed,
-              actionLabel: isLast ? 'Start Practice' : 'Next Opposite Pair',
+              actionLabel: isLast
+                  ? context.tr(
+                      'antonym_search_ui.learn_cta_start_practice',
+                      fallback: 'Start Practice',
+                    )
+                  : context.tr(
+                      'antonym_search_ui.learn_cta_next_pair',
+                      fallback: 'Next Opposite Pair',
+                    ),
               child: pair == null
-                  ? const Center(child: Text('No learn content available.'))
+                  ? Center(
+                      child: Text(
+                        context.tr(
+                          'antonym_search_ui.learn_empty',
+                          fallback: 'No learn content available.',
+                        ),
+                      ),
+                    )
                   : SingleChildScrollView(
                       padding: EdgeInsets.symmetric(
                         horizontal: 16.w,
@@ -214,7 +237,11 @@ class _LearnPairHeaderStrip extends StatelessWidget {
               ),
             ),
             child: Text(
-              'LEVEL · $cefr',
+              context.tr(
+                'antonym_search_ui.learn_level_cefr',
+                args: [cefr],
+                fallback: 'LEVEL · $cefr',
+              ),
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 10.5.sp,

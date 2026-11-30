@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_mastery_controller.dart';
 
 /// Top HUD strip showing combo multiplier, pair progress, and solved pairs.
@@ -41,7 +42,11 @@ class MasterySolvedPairsStrip extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Text(
-                'PAIRS ${solvedPairs.length}/$totalPairs',
+                context.tr(
+                  'antonym_search_ui.mastery_pairs_progress',
+                  args: ['${solvedPairs.length}', '$totalPairs'],
+                  fallback: 'PAIRS ${solvedPairs.length}/$totalPairs',
+                ),
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
@@ -79,7 +84,18 @@ class MasterySolvedPairsStrip extends StatelessWidget {
                       SizedBox(width: 4.w),
                       Flexible(
                         child: Text(
-                          'STREAK $comboStreak${multiplier > 1 ? ' (${multiplier}x)' : ''}',
+                          multiplier > 1
+                              ? context.tr(
+                                  'antonym_search_ui.mastery_streak_multiplier',
+                                  args: ['$comboStreak', '$multiplier'],
+                                  fallback:
+                                      'STREAK $comboStreak (${multiplier}x)',
+                                )
+                              : context.tr(
+                                  'antonym_search_ui.mastery_streak',
+                                  args: ['$comboStreak'],
+                                  fallback: 'STREAK $comboStreak',
+                                ),
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',

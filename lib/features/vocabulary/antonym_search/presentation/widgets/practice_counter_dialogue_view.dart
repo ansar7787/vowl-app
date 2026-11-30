@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
 
 /// Guided Counter-Dialogue Builder where learners reverse Speaker A's anchors.
@@ -71,7 +72,10 @@ class PracticeCounterDialogueView extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'SPEAKER A',
+                    context.tr(
+                      'antonym_search_ui.practice_speaker_a',
+                      fallback: 'SPEAKER A',
+                    ),
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 10.sp,
@@ -127,7 +131,10 @@ class PracticeCounterDialogueView extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'YOUR OPPOSITE REPLY',
+                      context.tr(
+                        'antonym_search_ui.practice_your_reply',
+                        fallback: 'YOUR OPPOSITE REPLY',
+                      ),
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 10.sp,
@@ -168,7 +175,11 @@ class PracticeCounterDialogueView extends StatelessWidget {
         // ── Shared Word Pool ──────────────────────────────────────────────
         if (!isComplete) ...[
           Text(
-            'TAP A WORD TO FILL THE HIGHLIGHTED BLANK (TAP ANY SLOT TO SWITCH)',
+            context.tr(
+              'antonym_search_ui.practice_tap_word_fill',
+              fallback:
+                  'TAP A WORD TO FILL THE HIGHLIGHTED BLANK (TAP ANY SLOT TO SWITCH)',
+            ),
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',

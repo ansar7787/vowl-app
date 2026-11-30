@@ -172,6 +172,13 @@ void main() {
     when(() => mockHaptic.light()).thenAnswer((_) async {});
     when(() => mockSound.stopTts()).thenAnswer((_) async {});
     when(() => mockSound.stopAudio()).thenAnswer((_) async {});
+    when(() => mockSound.playClick()).thenAnswer((_) async {});
+    when(() => mockSound.playHint()).thenAnswer((_) async {});
+    when(
+      () => mockSound.playCorrect(comboStep: any(named: 'comboStep')),
+    ).thenAnswer((_) async {});
+    when(() => mockSound.playSoftWrong()).thenAnswer((_) async {});
+    when(() => mockSound.playWrong()).thenAnswer((_) async {});
     when(
       () => mockTts.isSpeakingNotifier,
     ).thenReturn(ValueNotifier<bool>(false));

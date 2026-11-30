@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
@@ -145,6 +146,9 @@ class AntonymMasteryController {
       selectedWord.value = normalized;
       statusBanner.value = null;
       _selectionHaptic();
+      if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playClick();
+      }
       return;
     }
 
@@ -152,6 +156,9 @@ class AntonymMasteryController {
     if (currentSelected == normalized) {
       selectedWord.value = null;
       _selectionHaptic();
+      if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playClick();
+      }
       return;
     }
 
@@ -190,6 +197,8 @@ class AntonymMasteryController {
           totalPairsCount.value > 0) {
         _boardLocked = true;
         onBoardCleared();
+      } else if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playCorrect(comboStep: comboStreak.value);
       }
     } else {
       // Mismatch
@@ -228,6 +237,9 @@ class AntonymMasteryController {
         selectedWord.value = pair.left;
         statusBanner.value = 'Hint: Pair ${pair.left} with ${pair.right}!';
         _selectionHaptic();
+        if (di.sl.isRegistered<SoundService>()) {
+          di.sl<SoundService>().playHint();
+        }
         return;
       }
     }

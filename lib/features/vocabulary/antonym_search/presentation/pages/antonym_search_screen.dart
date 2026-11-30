@@ -7,6 +7,7 @@ import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_feedback_summary.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_pair_board_grid.dart';
@@ -42,7 +43,10 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
   int get level => widget.level;
 
   @override
-  String getCompletionTitle(BuildContext context) => 'LEVEL COMPLETE!';
+  String getCompletionTitle(BuildContext context) => context.tr(
+    'antonym_search_ui.mastery_completion_title',
+    fallback: 'LEVEL COMPLETE!',
+  );
 
   late final AntonymMasteryController _controller;
   VocabularyQuest? _lastQuest;
@@ -206,8 +210,17 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                                     ),
                                     child: Text(
                                       hasSelected
-                                          ? 'Find the exact opposite of "$selected"'
-                                          : 'Tap two words on the board that mean the exact opposite',
+                                          ? context.tr(
+                                              'antonym_search_ui.mastery_target_prompt',
+                                              args: [selected],
+                                              fallback:
+                                                  'Find the exact opposite of "$selected"',
+                                            )
+                                          : context.tr(
+                                              'antonym_search_ui.mastery_default_banner',
+                                              fallback:
+                                                  'Tap two words on the board that mean the exact opposite',
+                                            ),
                                       textAlign: TextAlign.center,
                                       softWrap: true,
                                       style: TextStyle(

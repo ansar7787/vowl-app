@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/practice_story_mood_meter.dart';
 
@@ -185,7 +186,10 @@ class PracticeStoryReverserView extends StatelessWidget {
                         ),
                         SizedBox(width: 8.w),
                         Text(
-                          'Hear Reversed Story',
+                          context.tr(
+                            'antonym_search_ui.practice_hear_reversed',
+                            fallback: 'Hear Reversed Story',
+                          ),
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 13.sp,
@@ -233,7 +237,10 @@ class PracticeStoryReverserView extends StatelessWidget {
                       runSpacing: 4.h,
                       children: [
                         Text(
-                          'FLIP',
+                          context.tr(
+                            'antonym_search_ui.practice_flip_label',
+                            fallback: 'FLIP',
+                          ),
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 10.5.sp,
@@ -271,7 +278,10 @@ class PracticeStoryReverserView extends StatelessWidget {
                               : AppColors.indigo600,
                         ),
                         Text(
-                          'Pick its opposite below',
+                          context.tr(
+                            'antonym_search_ui.practice_pick_opposite_below',
+                            fallback: 'Pick its opposite below',
+                          ),
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
@@ -287,7 +297,11 @@ class PracticeStoryReverserView extends StatelessWidget {
                   )
                 else
                   Text(
-                    'PICK THE EXACT OPPOSITE TO FLIP THE HIGHLIGHTED WORD',
+                    context.tr(
+                      'antonym_search_ui.practice_pick_opposite_default',
+                      fallback:
+                          'PICK THE EXACT OPPOSITE TO FLIP THE HIGHLIGHTED WORD',
+                    ),
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
