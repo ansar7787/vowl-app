@@ -103,6 +103,27 @@ class MasterySolvedPairsStrip extends StatelessWidget {
                 ),
           ],
         ),
+        if (totalPairs > 0) ...[
+          SizedBox(height: 8.h),
+          Row(
+            children: List.generate(totalPairs, (i) {
+              final filled = i < solvedPairs.length;
+              return Expanded(
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  margin: EdgeInsets.only(right: i < totalPairs - 1 ? 6.w : 0),
+                  height: 6.h,
+                  decoration: BoxDecoration(
+                    color: filled
+                        ? AppColors.emerald500
+                        : (isDark ? AppColors.slate800 : AppColors.slate200),
+                    borderRadius: BorderRadius.circular(999.r),
+                  ),
+                ),
+              );
+            }),
+          ),
+        ],
         if (solvedPairs.isNotEmpty) ...[
           SizedBox(height: 8.h),
           Wrap(

@@ -156,7 +156,7 @@ class _BoardWordTile extends StatelessWidget {
         onTap: isSolved ? null : onTap,
         child: AnimatedOpacity(
           duration: const Duration(milliseconds: 180),
-          opacity: isSolved ? 0.45 : 1.0,
+          opacity: isSolved ? 0.38 : 1.0,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 130),
             constraints: BoxConstraints(minHeight: isCompact ? 50.h : 60.h),
@@ -171,18 +171,28 @@ class _BoardWordTile extends StatelessWidget {
                 color: border,
                 width:
                     (isSelected || isHinted || isMatchFlash || isMismatchFlash)
-                    ? 2.2
-                    : 1.3,
+                    ? 2.4
+                    : 1.4,
               ),
               boxShadow: isSelected
                   ? [
                       BoxShadow(
-                        color: primaryColor.withValues(alpha: 0.2),
-                        blurRadius: 10,
+                        color: primaryColor.withValues(alpha: 0.24),
+                        blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
                     ]
-                  : null,
+                  : (!isSolved
+                        ? [
+                            BoxShadow(
+                              color: Colors.black.withValues(
+                                alpha: isDark ? 0.22 : 0.05,
+                              ),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                          ]
+                        : null),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -193,6 +203,9 @@ class _BoardWordTile extends StatelessWidget {
                     size: 16.r,
                     color: AppColors.emerald500,
                   ),
+                  SizedBox(width: 4.w),
+                ] else if (isSelected) ...[
+                  Icon(Icons.link_rounded, size: 15.r, color: primaryColor),
                   SizedBox(width: 4.w),
                 ] else if (isHinted) ...[
                   Icon(
@@ -212,6 +225,9 @@ class _BoardWordTile extends StatelessWidget {
                       fontSize: isCompact ? 14.sp : 15.5.sp,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.5,
+                      decoration: isSolved
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
                       color: fg,
                     ),
                   ),

@@ -101,6 +101,7 @@ class _AntonymSearchPracticeScreenState
             _controller.exercises,
             _controller.currentIndex,
             _controller.isExerciseComplete,
+            _controller.solvedSlots,
             _controller.placedWords,
             _controller.showHint,
           ]),
@@ -122,7 +123,11 @@ class _AntonymSearchPracticeScreenState
                   : 'Next Opposite Exercise';
               actionEnabled = true;
             } else if (ex.isStoryReverser) {
-              actionLabel = 'Flip All Highlighted Words Above';
+              final remaining =
+                  ex.correctAnswers.length -
+                  _controller.solvedSlots.value.length;
+              actionLabel =
+                  'Flip $remaining Highlighted ${remaining == 1 ? 'Word' : 'Words'} Above';
               actionEnabled = false;
             } else {
               actionLabel = 'Check Opposite Reply';
@@ -211,6 +216,7 @@ class _AntonymSearchPracticeScreenState
                           else
                             ListenableBuilder(
                               listenable: Listenable.merge([
+                                _controller.activeDialogueSlot,
                                 _controller.lockedDialogueIndices,
                                 _controller.dialogueShakeCount,
                               ]),
@@ -218,14 +224,22 @@ class _AntonymSearchPracticeScreenState
                                   PracticeCounterDialogueView(
                                     exercise: ex,
                                     placedWords: _controller.placedWords.value,
+                                    activeSlotIndex:
+                                        _controller.activeDialogueSlot.value,
                                     lockedIndices:
                                         _controller.lockedDialogueIndices.value,
                                     shakeCount:
                                         _controller.dialogueShakeCount.value,
                                     isComplete: isComplete,
                                     onTapPoolWord: _controller.tapPoolWord,
-                                    onClearSlot: _controller.clearDialogueSlot,
+                                    onSelectSlot:
+                                        _controller.selectDialogueSlot,
                                     onSpeakLine: _controller.speak,
+                                    onSpeakReply: () => _controller.speak(
+                                      _controller.buildCompletedDialogueText(
+                                        ex,
+                                      ),
+                                    ),
                                   ),
                             ),
                           ListenableBuilder(

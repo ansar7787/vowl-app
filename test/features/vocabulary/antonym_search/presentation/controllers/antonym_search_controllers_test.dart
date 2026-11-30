@@ -182,8 +182,36 @@ void main() {
       expect(controller.dialogueShakeCount.value, equals(1));
 
       controller.tapPoolWord('here');
+      expect(
+        controller.buildCompletedDialogueText(parsed[1]),
+        contains('here'),
+      );
       controller.checkDialogueAnswer();
       expect(controller.isExerciseComplete.value, isTrue);
+
+      // Verify out-of-order slot selection helper
+      controller.advanceExercise();
+      expect(controller.currentIndex.value, equals(2));
+    });
+
+    test('supports focusing a specific dialogue slot out of order', () {
+      final raw = File(
+        'assets/curriculum/vocabulary/antonymSearch_practice_1_10.json',
+      ).readAsStringSync();
+      final parsed = AntonymPracticeController.parseBatchForLevel(raw, 1);
+      controller.exercises.value = parsed;
+      controller.currentIndex.value = 1;
+      controller.placedWords.value = [null, null];
+      controller.activeDialogueSlot.value = 0;
+
+      controller.selectDialogueSlot(1);
+      expect(controller.activeDialogueSlot.value, equals(1));
+      controller.tapPoolWord('here');
+      expect(controller.placedWords.value, equals([null, 'here']));
+
+      controller.selectDialogueSlot(1);
+      expect(controller.placedWords.value, equals([null, null]));
+      expect(controller.activeDialogueSlot.value, equals(1));
     });
   });
 
@@ -200,7 +228,7 @@ void main() {
       correctAnswer: 'STINGY',
       synonyms: ['GENEROUS', 'HERE', 'RIGHT'],
       antonyms: ['STINGY', 'THERE', 'LEFT'],
-      options: ['NEARBY', 'STINGY', 'FRUGAL', 'POLITE'],
+      options: ['KIND', 'STINGY', 'FRUGAL', 'POLITE'],
     );
 
     setUp(() {

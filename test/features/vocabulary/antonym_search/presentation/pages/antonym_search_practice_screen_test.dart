@@ -103,6 +103,8 @@ void main() {
 
         expect(find.text('Contrast Workshop'), findsOneWidget);
         expect(find.text('0% FLIPPED'), findsOneWidget);
+        expect(find.text('Flip 2 Highlighted Words Above'), findsOneWidget);
+        expect(find.text('STINGY'), findsOneWidget);
       },
     );
 
@@ -166,6 +168,7 @@ void main() {
         await tester.tap(find.text('generous'));
         await tester.pumpAndSettle();
         expect(find.text('50% FLIPPED'), findsOneWidget);
+        expect(find.text('Flip 1 Highlighted Word Above'), findsOneWidget);
 
         await tester.tap(find.text('here'));
         await tester.pumpAndSettle();

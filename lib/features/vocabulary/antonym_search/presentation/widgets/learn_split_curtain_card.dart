@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_reality_panel.dart';
@@ -8,6 +9,7 @@ import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/lea
 class LearnSplitCurtainCard extends StatefulWidget {
   final AntonymLearnPair pair;
   final double curtainFraction;
+  final bool hasExploredOpposite;
   final ValueChanged<double> onDragUpdateFraction;
   final VoidCallback onDragEnd;
   final ValueChanged<bool> onSnapSide;
@@ -17,6 +19,7 @@ class LearnSplitCurtainCard extends StatefulWidget {
     super.key,
     required this.pair,
     required this.curtainFraction,
+    this.hasExploredOpposite = false,
     required this.onDragUpdateFraction,
     required this.onDragEnd,
     required this.onSnapSide,
@@ -57,17 +60,55 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'REAL-LIFE SCENE',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.0,
-                        color: AppColors.indigo500,
-                      ),
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 6.w,
+                      runSpacing: 4.h,
+                      children: [
+                        Text(
+                          'REAL-LIFE SCENE',
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 10.sp,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.0,
+                            color: AppColors.indigo500,
+                          ),
+                        ),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 7.w,
+                            vertical: 2.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color:
+                                (widget.hasExploredOpposite
+                                        ? AppColors.emerald500
+                                        : AppColors.amber500)
+                                    .withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(6.r),
+                          ),
+                          child: Text(
+                            widget.hasExploredOpposite
+                                ? 'BOTH SIDES EXPLORED ✓'
+                                : 'COMPARE OPPOSITE →',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 9.5.sp,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.5,
+                              color: widget.hasExploredOpposite
+                                  ? AppColors.emerald500
+                                  : (isDark
+                                        ? AppColors.amber200
+                                        : AppColors.amber900),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    SizedBox(height: 2.h),
+                    SizedBox(height: 3.h),
                     Text(
                       widget.pair.sceneContext,
                       softWrap: true,
@@ -97,11 +138,29 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.w),
-              child: Icon(
-                Icons.compare_arrows_rounded,
-                size: 20.r,
-                color: isDark ? AppColors.slate400 : AppColors.slate500,
+              padding: EdgeInsets.symmetric(horizontal: 6.w),
+              child: Semantics(
+                button: true,
+                label: 'Flip between ${left.word} and ${right.word}',
+                child: ScaleButton(
+                  onTap: () => widget.onSnapSide(!showOpposite),
+                  child: Container(
+                    width: 40.r,
+                    height: 40.r,
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.slate900 : Colors.white,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: isDark ? AppColors.slate700 : AppColors.slate300,
+                      ),
+                    ),
+                    child: Icon(
+                      Icons.compare_arrows_rounded,
+                      size: 20.r,
+                      color: AppColors.indigo500,
+                    ),
+                  ),
+                ),
               ),
             ),
             Expanded(

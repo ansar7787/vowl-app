@@ -99,7 +99,7 @@ void main() {
     correctAnswer: 'STINGY',
     synonyms: ['GENEROUS', 'HERE', 'RIGHT'],
     antonyms: ['STINGY', 'THERE', 'LEFT'],
-    options: ['NEARBY', 'STINGY', 'FRUGAL', 'POLITE'],
+    options: ['KIND', 'STINGY', 'FRUGAL', 'POLITE'],
     definition: "'Generous' gives freely; 'stingy' refuses to share.",
     usageExample: 'She was generous with tips, unlike her stingy neighbor.',
     hint: 'Pair GENEROUS with STINGY!',
@@ -322,9 +322,18 @@ void main() {
       expect(find.text('GENEROUS'), findsOneWidget);
       expect(find.text('STINGY'), findsOneWidget);
 
-      // Clear all 3 pairs
+      // Tapping first tile updates live tactical target banner
+      await tester.tap(find.text('GENEROUS'));
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(
+        find.text('Find the exact opposite of "GENEROUS"'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('STINGY'));
+      await tester.pump(const Duration(milliseconds: 220));
+
+      // Clear remaining 2 pairs
       for (final p in const [
-        ['GENEROUS', 'STINGY'],
         ['HERE', 'THERE'],
         ['RIGHT', 'LEFT'],
       ]) {

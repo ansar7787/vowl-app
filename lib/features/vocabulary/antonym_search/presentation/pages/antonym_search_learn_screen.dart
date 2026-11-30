@@ -109,12 +109,25 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          ValueListenableBuilder<double>(
-                            valueListenable: _controller.curtainFraction,
-                            builder: (context, fraction, _) {
+                          _LearnPairHeaderStrip(
+                            totalPairs: pairs.length,
+                            currentIndex: index,
+                            cefr: pair.cefr,
+                            isDark: isDark,
+                          ),
+                          SizedBox(height: 10.h),
+                          ListenableBuilder(
+                            listenable: Listenable.merge([
+                              _controller.curtainFraction,
+                              _controller.hasExploredOpposite,
+                            ]),
+                            builder: (context, _) {
                               return LearnSplitCurtainCard(
                                 pair: pair,
-                                curtainFraction: fraction,
+                                curtainFraction:
+                                    _controller.curtainFraction.value,
+                                hasExploredOpposite:
+                                    _controller.hasExploredOpposite.value,
                                 onDragUpdateFraction: _controller.updateCurtain,
                                 onDragEnd: _controller.releaseCurtainDrag,
                                 onSnapSide: (opp) =>
@@ -144,6 +157,74 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
           },
         );
       },
+    );
+  }
+}
+
+class _LearnPairHeaderStrip extends StatelessWidget {
+  final int totalPairs;
+  final int currentIndex;
+  final String cefr;
+  final bool isDark;
+
+  const _LearnPairHeaderStrip({
+    required this.totalPairs,
+    required this.currentIndex,
+    required this.cefr,
+    required this.isDark,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 8.w,
+      runSpacing: 6.h,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: List.generate(totalPairs, (i) {
+            final isActive = i == currentIndex;
+            final isDone = i < currentIndex;
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              margin: EdgeInsets.only(right: 6.w),
+              width: isActive ? 22.w : 8.w,
+              height: 8.h,
+              decoration: BoxDecoration(
+                color: isActive
+                    ? AppColors.indigo500
+                    : (isDone
+                          ? AppColors.emerald500
+                          : (isDark ? AppColors.slate700 : AppColors.slate300)),
+                borderRadius: BorderRadius.circular(999.r),
+              ),
+            );
+          }),
+        ),
+        if (cefr.isNotEmpty)
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+            decoration: BoxDecoration(
+              color: AppColors.indigo500.withValues(alpha: isDark ? 0.2 : 0.1),
+              borderRadius: BorderRadius.circular(8.r),
+              border: Border.all(
+                color: AppColors.indigo500.withValues(alpha: 0.3),
+              ),
+            ),
+            child: Text(
+              'LEVEL · $cefr',
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 10.5.sp,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.8,
+                color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

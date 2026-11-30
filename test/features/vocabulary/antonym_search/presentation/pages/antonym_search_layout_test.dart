@@ -112,7 +112,7 @@ void main() {
     correctAnswer: 'STINGY',
     synonyms: ['GENEROUS', 'HERE', 'RIGHT'],
     antonyms: ['STINGY', 'THERE', 'LEFT'],
-    options: ['NEARBY', 'STINGY', 'FRUGAL', 'POLITE'],
+    options: ['KIND', 'STINGY', 'FRUGAL', 'POLITE'],
     definition: "'Generous' gives freely; 'stingy' refuses to share.",
   );
 

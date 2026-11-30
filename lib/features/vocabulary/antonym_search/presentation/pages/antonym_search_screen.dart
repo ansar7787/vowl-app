@@ -174,36 +174,57 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                               ),
                               SizedBox(height: isCompact ? 8.h : 12.h),
 
-                              // ── Challenge Banner ────────────────────────
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 14.w,
-                                  vertical: isCompact ? 8.h : 10.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: isDark
-                                      ? AppColors.slate900
-                                      : Colors.white,
-                                  borderRadius: BorderRadius.circular(14.r),
-                                  border: Border.all(
-                                    color: theme.primaryColor.withValues(
-                                      alpha: 0.35,
+                              // ── Live Tactical Challenge Banner ──────────
+                              ValueListenableBuilder<String?>(
+                                valueListenable: _controller.selectedWord,
+                                builder: (context, selected, _) {
+                                  final hasSelected =
+                                      selected != null && selected.isNotEmpty;
+                                  return AnimatedContainer(
+                                    duration: const Duration(milliseconds: 160),
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 14.w,
+                                      vertical: isCompact ? 8.h : 10.h,
                                     ),
-                                  ),
-                                ),
-                                child: Text(
-                                  'Tap two words on the board that mean the exact opposite',
-                                  textAlign: TextAlign.center,
-                                  softWrap: true,
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: isCompact ? 12.5.sp : 13.5.sp,
-                                    fontWeight: FontWeight.w700,
-                                    color: isDark
-                                        ? Colors.white
-                                        : AppColors.slate900,
-                                  ),
-                                ),
+                                    decoration: BoxDecoration(
+                                      color: hasSelected
+                                          ? theme.primaryColor.withValues(
+                                              alpha: isDark ? 0.2 : 0.1,
+                                            )
+                                          : (isDark
+                                                ? AppColors.slate900
+                                                : Colors.white),
+                                      borderRadius: BorderRadius.circular(14.r),
+                                      border: Border.all(
+                                        color: hasSelected
+                                            ? theme.primaryColor
+                                            : theme.primaryColor.withValues(
+                                                alpha: 0.35,
+                                              ),
+                                        width: hasSelected ? 1.8 : 1.2,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      hasSelected
+                                          ? 'Find the exact opposite of "$selected"'
+                                          : 'Tap two words on the board that mean the exact opposite',
+                                      textAlign: TextAlign.center,
+                                      softWrap: true,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: isCompact ? 12.5.sp : 13.5.sp,
+                                        fontWeight: FontWeight.w700,
+                                        color: hasSelected
+                                            ? (isDark
+                                                  ? Colors.white
+                                                  : theme.primaryColor)
+                                            : (isDark
+                                                  ? Colors.white
+                                                  : AppColors.slate900),
+                                      ),
+                                    ),
+                                  );
+                                },
                               ),
                               SizedBox(height: isCompact ? 8.h : 12.h),
 

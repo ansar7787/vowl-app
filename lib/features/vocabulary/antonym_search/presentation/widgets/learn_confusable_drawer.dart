@@ -54,17 +54,38 @@ class LearnConfusableDrawer extends StatelessWidget {
                       ),
                       SizedBox(width: 8.w),
                       Expanded(
-                        child: Text(
-                          "Don't confuse with: $confusableWord",
-                          softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 13.5.sp,
-                            fontWeight: FontWeight.w700,
-                            color: isDark
-                                ? AppColors.amber200
-                                : AppColors.amber900,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Don't confuse with: $confusableWord",
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 13.5.sp,
+                                fontWeight: FontWeight.w700,
+                                color: isDark
+                                    ? AppColors.amber200
+                                    : AppColors.amber900,
+                              ),
+                            ),
+                            if (!isExpanded)
+                              Text(
+                                'Tap to see the exact difference',
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 11.sp,
+                                  fontWeight: FontWeight.w500,
+                                  color: isDark
+                                      ? AppColors.amber200.withValues(
+                                          alpha: 0.78,
+                                        )
+                                      : AppColors.amber900.withValues(
+                                          alpha: 0.72,
+                                        ),
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                       Icon(

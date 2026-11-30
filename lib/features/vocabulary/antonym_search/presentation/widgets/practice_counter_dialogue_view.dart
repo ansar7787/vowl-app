@@ -9,23 +9,27 @@ import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers
 class PracticeCounterDialogueView extends StatelessWidget {
   final PracticeExerciseItem exercise;
   final List<String?> placedWords;
+  final int? activeSlotIndex;
   final Set<int> lockedIndices;
   final int shakeCount;
   final bool isComplete;
   final ValueChanged<String> onTapPoolWord;
-  final ValueChanged<int> onClearSlot;
+  final ValueChanged<int> onSelectSlot;
   final ValueChanged<String> onSpeakLine;
+  final VoidCallback? onSpeakReply;
 
   const PracticeCounterDialogueView({
     super.key,
     required this.exercise,
     required this.placedWords,
+    this.activeSlotIndex,
     required this.lockedIndices,
     required this.shakeCount,
     required this.isComplete,
     required this.onTapPoolWord,
-    required this.onClearSlot,
+    required this.onSelectSlot,
     required this.onSpeakLine,
+    this.onSpeakReply,
   });
 
   @override
@@ -120,17 +124,38 @@ class PracticeCounterDialogueView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'YOUR OPPOSITE REPLY',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.0,
-                    color: isComplete
-                        ? AppColors.emerald500
-                        : AppColors.indigo500,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      'YOUR OPPOSITE REPLY',
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.0,
+                        color: isComplete
+                            ? AppColors.emerald500
+                            : AppColors.indigo500,
+                      ),
+                    ),
+                    const Spacer(),
+                    if (onSpeakReply != null &&
+                        placedWords.every((w) => w != null && w.isNotEmpty))
+                      ScaleButton(
+                        onTap: onSpeakReply,
+                        child: SizedBox(
+                          width: 36.r,
+                          height: 36.r,
+                          child: Icon(
+                            Icons.volume_up_rounded,
+                            size: 18.r,
+                            color: isComplete
+                                ? AppColors.emerald500
+                                : AppColors.indigo500,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
                 SizedBox(height: 8.h),
                 _buildSpeakerBSlots(context, isDark),
@@ -143,7 +168,7 @@ class PracticeCounterDialogueView extends StatelessWidget {
         // ── Shared Word Pool ──────────────────────────────────────────────
         if (!isComplete) ...[
           Text(
-            'TAP OPPOSITES IN ORDER TO FILL THE REPLY (TAP A SLOT TO SWAP)',
+            'TAP A WORD TO FILL THE HIGHLIGHTED BLANK (TAP ANY SLOT TO SWITCH)',
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
@@ -269,6 +294,7 @@ class PracticeCounterDialogueView extends StatelessWidget {
       final idx = int.tryParse(match.group(1) ?? '') ?? 0;
       final word = idx < placedWords.length ? placedWords[idx] : null;
       final isLocked = lockedIndices.contains(idx);
+      final isFocused = !isComplete && !isLocked && activeSlotIndex == idx;
 
       spans.add(
         WidgetSpan(
@@ -276,10 +302,11 @@ class PracticeCounterDialogueView extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 2.h),
             child: ScaleButton(
-              onTap: (word != null && !isLocked && !isComplete)
-                  ? () => onClearSlot(idx)
+              onTap: (!isLocked && !isComplete)
+                  ? () => onSelectSlot(idx)
                   : null,
-              child: Container(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 160),
                 constraints: BoxConstraints(minWidth: 74.w, minHeight: 36.h),
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
                 decoration: BoxDecoration(
@@ -287,23 +314,25 @@ class PracticeCounterDialogueView extends StatelessWidget {
                       ? AppColors.emerald500.withValues(alpha: 0.16)
                       : (word != null
                             ? AppColors.indigo500.withValues(alpha: 0.15)
-                            : (isDark
-                                  ? AppColors.slate800
-                                  : AppColors.slate100)),
+                            : (isFocused
+                                  ? AppColors.indigo500.withValues(alpha: 0.1)
+                                  : (isDark
+                                        ? AppColors.slate800
+                                        : AppColors.slate100))),
                   borderRadius: BorderRadius.circular(10.r),
                   border: Border.all(
                     color: isLocked || isComplete
                         ? AppColors.emerald500
-                        : (word != null
+                        : (word != null || isFocused
                               ? AppColors.indigo500
                               : (isDark
                                     ? AppColors.slate700
                                     : AppColors.slate300)),
-                    width: 1.5,
+                    width: isFocused ? 2.2 : 1.5,
                   ),
                 ),
                 child: Text(
-                  word ?? '_____',
+                  word ?? '#${idx + 1}',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
@@ -311,7 +340,7 @@ class PracticeCounterDialogueView extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                     color: isLocked || isComplete
                         ? AppColors.emerald500
-                        : (word != null
+                        : (word != null || isFocused
                               ? AppColors.indigo500
                               : (isDark
                                     ? AppColors.slate400

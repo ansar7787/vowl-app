@@ -4,93 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_models.dart';
 
-/// Single segment inside a Story Sentiment Reverser sentence.
-@immutable
-class StorySegment {
-  final String text;
-  final bool isSlot;
-  final String? slotId;
-
-  const StorySegment({required this.text, this.isSlot = false, this.slotId});
-
-  factory StorySegment.fromJson(Map<String, dynamic> json) => StorySegment(
-    text: json['text'] as String? ?? '',
-    isSlot: json['isSlot'] as bool? ?? false,
-    slotId: json['slotId'] as String?,
-  );
-}
-
-/// Guided Practice exercise item supporting Story Reverser and Counter-Dialogue.
-@immutable
-class PracticeExerciseItem {
-  final String mechanic;
-  final String storyTitle;
-  final List<StorySegment> segments;
-  final Map<String, List<String>> slotOptions;
-  final Map<String, String> correctAnswers;
-  final String instruction;
-  final String speakerALine;
-  final String speakerBTemplate;
-  final List<String> wordPool;
-  final List<String> correctSequence;
-  final String hint;
-  final String explanation;
-
-  const PracticeExerciseItem({
-    required this.mechanic,
-    this.storyTitle = '',
-    this.segments = const [],
-    this.slotOptions = const {},
-    this.correctAnswers = const {},
-    this.instruction = '',
-    this.speakerALine = '',
-    this.speakerBTemplate = '',
-    this.wordPool = const [],
-    this.correctSequence = const [],
-    this.hint = '',
-    this.explanation = '',
-  });
-
-  bool get isStoryReverser => mechanic == 'storyReverser';
-
-  factory PracticeExerciseItem.fromJson(Map<String, dynamic> json) {
-    final rawSlots = json['slotOptions'] as Map<String, dynamic>? ?? const {};
-    final parsedSlots = <String, List<String>>{
-      for (final e in rawSlots.entries)
-        e.key: (e.value as List<dynamic>? ?? const [])
-            .map((v) => v.toString())
-            .toList(),
-    };
-    final rawCorrect =
-        json['correctAnswers'] as Map<String, dynamic>? ?? const {};
-    final parsedCorrect = <String, String>{
-      for (final e in rawCorrect.entries) e.key: e.value.toString(),
-    };
-
-    return PracticeExerciseItem(
-      mechanic: json['mechanic'] as String? ?? 'storyReverser',
-      storyTitle: json['storyTitle'] as String? ?? '',
-      segments: (json['segments'] as List<dynamic>? ?? const [])
-          .whereType<Map<String, dynamic>>()
-          .map(StorySegment.fromJson)
-          .toList(),
-      slotOptions: parsedSlots,
-      correctAnswers: parsedCorrect,
-      instruction: json['instruction'] as String? ?? '',
-      speakerALine: json['speakerALine'] as String? ?? '',
-      speakerBTemplate: json['speakerBTemplate'] as String? ?? '',
-      wordPool: (json['wordPool'] as List<dynamic>? ?? const [])
-          .map((e) => e.toString())
-          .toList(),
-      correctSequence: (json['correctSequence'] as List<dynamic>? ?? const [])
-          .map((e) => e.toString())
-          .toList(),
-      hint: json['hint'] as String? ?? '',
-      explanation: json['explanation'] as String? ?? '',
-    );
-  }
-}
+export 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_models.dart';
 
 /// Controller managing guided Practice exercises with localized [ValueNotifier] state.
 class AntonymPracticeController {
@@ -113,6 +29,7 @@ class AntonymPracticeController {
   final ValueNotifier<List<String?>> placedWords = ValueNotifier<List<String?>>(
     const [],
   );
+  final ValueNotifier<int?> activeDialogueSlot = ValueNotifier<int?>(null);
   final ValueNotifier<Set<int>> lockedDialogueIndices = ValueNotifier<Set<int>>(
     const {},
   );
@@ -191,6 +108,7 @@ class AntonymPracticeController {
           .map((s) => s.slotId!)
           .firstOrNull;
       activeSlotId.value = firstSlot;
+      activeDialogueSlot.value = null;
     } else {
       placedWords.value = List<String?>.filled(
         ex.correctSequence.length,
@@ -198,6 +116,7 @@ class AntonymPracticeController {
         growable: false,
       );
       lockedDialogueIndices.value = const {};
+      activeDialogueSlot.value = ex.correctSequence.isNotEmpty ? 0 : null;
     }
   }
 
@@ -282,20 +201,49 @@ class AntonymPracticeController {
     return placedWords.value.every((w) => w != null && w.isNotEmpty);
   }
 
+  /// Focuses an empty unlocked slot, or clears + focuses a filled unlocked slot.
+  void selectDialogueSlot(int slotIndex) {
+    if (_isDisposed || isExerciseComplete.value) return;
+    if (lockedDialogueIndices.value.contains(slotIndex)) return;
+    final current = List<String?>.from(placedWords.value);
+    if (slotIndex < 0 || slotIndex >= current.length) return;
+
+    if (current[slotIndex] != null) {
+      current[slotIndex] = null;
+      placedWords.value = current;
+    }
+    activeDialogueSlot.value = slotIndex;
+    feedbackMessage.value = null;
+    _selectionHaptic();
+  }
+
   void tapPoolWord(String word) {
     final ex = currentExercise;
     if (_isDisposed || ex == null || ex.isStoryReverser) return;
     if (isExerciseComplete.value) return;
 
     final current = List<String?>.from(placedWords.value);
-    // Avoid duplicates if already placed in an unlocked slot.
     if (current.contains(word)) return;
 
-    final emptyIdx = current.indexWhere((w) => w == null);
-    if (emptyIdx == -1) return;
+    final locked = lockedDialogueIndices.value;
+    final focused = activeDialogueSlot.value;
+    int targetIdx = -1;
+    if (focused != null &&
+        focused >= 0 &&
+        focused < current.length &&
+        !locked.contains(focused) &&
+        current[focused] == null) {
+      targetIdx = focused;
+    } else {
+      targetIdx = current.indexWhere((w) => w == null);
+    }
+    if (targetIdx == -1) return;
 
-    current[emptyIdx] = word;
+    current[targetIdx] = word;
     placedWords.value = current;
+
+    final nextEmpty = current.indexWhere((w) => w == null);
+    activeDialogueSlot.value = nextEmpty == -1 ? null : nextEmpty;
     feedbackMessage.value = null;
     _selectionHaptic();
   }
@@ -307,8 +255,20 @@ class AntonymPracticeController {
     if (slotIndex < 0 || slotIndex >= current.length) return;
     current[slotIndex] = null;
     placedWords.value = current;
+    activeDialogueSlot.value = slotIndex;
     feedbackMessage.value = null;
     _selectionHaptic();
+  }
+
+  String buildCompletedDialogueText(PracticeExerciseItem ex) {
+    final words = placedWords.value;
+    return ex.speakerBTemplate.replaceAllMapped(RegExp(r'\{(\d+)\}'), (m) {
+      final idx = int.tryParse(m.group(1) ?? '') ?? 0;
+      if (idx >= 0 && idx < words.length && words[idx] != null) {
+        return words[idx]!;
+      }
+      return '';
+    });
   }
 
   void checkDialogueAnswer() {
@@ -335,6 +295,7 @@ class AntonymPracticeController {
     placedWords.value = current;
 
     if (!hasMismatch) {
+      activeDialogueSlot.value = null;
       isExerciseComplete.value = true;
       feedbackIsSuccess.value = true;
       feedbackMessage.value = ex.explanation.isNotEmpty
@@ -342,6 +303,8 @@ class AntonymPracticeController {
           : 'Spot-on opposite reply!';
       _successHaptic();
     } else {
+      final nextEmpty = current.indexWhere((w) => w == null);
+      activeDialogueSlot.value = nextEmpty == -1 ? null : nextEmpty;
       dialogueShakeCount.value = dialogueShakeCount.value + 1;
       feedbackIsSuccess.value = false;
       feedbackMessage.value = newLocked.isNotEmpty
@@ -424,6 +387,7 @@ class AntonymPracticeController {
     solvedSlots.dispose();
     storyShakeCount.dispose();
     placedWords.dispose();
+    activeDialogueSlot.dispose();
     lockedDialogueIndices.dispose();
     dialogueShakeCount.dispose();
   }

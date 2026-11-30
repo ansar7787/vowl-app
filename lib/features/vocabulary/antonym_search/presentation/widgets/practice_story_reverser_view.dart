@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/practice_story_mood_meter.dart';
 
 /// Guided Story Sentiment Reverser mini-game for Antonym Search Practice.
 class PracticeStoryReverserView extends StatelessWidget {
@@ -35,97 +36,24 @@ class PracticeStoryReverserView extends StatelessWidget {
     final progress = totalSlots > 0
         ? (solvedSlots.length / totalSlots).clamp(0.0, 1.0)
         : 0.0;
-    final percent = (progress * 100).round();
     final activeOptions = activeSlotId != null
         ? (exercise.slotOptions[activeSlotId!] ?? const <String>[])
         : const <String>[];
-
-    final moodColor = Color.lerp(
-      AppColors.rose500,
-      AppColors.emerald500,
-      progress,
-    )!;
+    final activeOriginalWord = activeSlotId == null
+        ? ''
+        : (exercise.segments
+                  .where((s) => s.isSlot && s.slotId == activeSlotId)
+                  .map((s) => s.text)
+                  .firstOrNull ??
+              '');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // ── Mood Reversal Meter ───────────────────────────────────────────
-        Container(
-          padding: EdgeInsets.all(14.w),
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.slate900 : Colors.white,
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: moodColor.withValues(alpha: 0.35),
-              width: 1.5,
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    isComplete
-                        ? Icons.sentiment_very_satisfied_rounded
-                        : Icons.auto_fix_high_rounded,
-                    color: moodColor,
-                    size: 20.r,
-                  ),
-                  SizedBox(width: 8.w),
-                  Expanded(
-                    child: Text(
-                      exercise.storyTitle,
-                      softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 13.5.sp,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white : AppColors.slate900,
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 8.w),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: moodColor.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(10.r),
-                    ),
-                    child: Text(
-                      '$percent% FLIPPED',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 10.5.sp,
-                        fontWeight: FontWeight.w800,
-                        color: moodColor,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 10.h),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(6.r),
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween<double>(end: progress),
-                  duration: const Duration(milliseconds: 260),
-                  curve: Curves.easeOutCubic,
-                  builder: (context, val, _) => LinearProgressIndicator(
-                    value: val,
-                    minHeight: 7.h,
-                    backgroundColor: isDark
-                        ? AppColors.slate800
-                        : AppColors.slate200,
-                    valueColor: AlwaysStoppedAnimation<Color>(moodColor),
-                  ),
-                ),
-              ),
-            ],
-          ),
+        PracticeStoryMoodMeter(
+          title: exercise.storyTitle,
+          progress: progress,
+          isComplete: isComplete,
         ),
         SizedBox(height: 14.h),
 
@@ -199,21 +127,34 @@ class PracticeStoryReverserView extends StatelessWidget {
                             width: isActive ? 2 : 1.3,
                           ),
                         ),
-                        child: Text(
-                          isSolved ? solvedWord : seg.text,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 15.sp,
-                            fontWeight: FontWeight.w800,
-                            decoration: isSolved
-                                ? TextDecoration.none
-                                : TextDecoration.underline,
-                            color: isSolved
-                                ? AppColors.emerald500
-                                : (isActive
-                                      ? AppColors.indigo500
-                                      : AppColors.rose500),
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (isSolved) ...[
+                              Icon(
+                                Icons.check_rounded,
+                                size: 15.r,
+                                color: AppColors.emerald500,
+                              ),
+                              SizedBox(width: 4.w),
+                            ],
+                            Text(
+                              isSolved ? solvedWord : seg.text,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 15.sp,
+                                fontWeight: FontWeight.w800,
+                                decoration: isSolved
+                                    ? TextDecoration.none
+                                    : TextDecoration.underline,
+                                color: isSolved
+                                    ? AppColors.emerald500
+                                    : (isActive
+                                          ? AppColors.indigo500
+                                          : AppColors.rose500),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -271,17 +212,91 @@ class PracticeStoryReverserView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'PICK THE EXACT OPPOSITE TO FLIP THE HIGHLIGHTED WORD',
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.9,
-                    color: isDark ? AppColors.slate400 : AppColors.slate600,
+                if (activeOriginalWord.isNotEmpty)
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 8.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.indigo500.withValues(
+                        alpha: isDark ? 0.16 : 0.08,
+                      ),
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(
+                        color: AppColors.indigo500.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 6.w,
+                      runSpacing: 4.h,
+                      children: [
+                        Text(
+                          'FLIP',
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 10.5.sp,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.8,
+                            color: isDark
+                                ? AppColors.indigo400
+                                : AppColors.indigo600,
+                          ),
+                        ),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8.w,
+                            vertical: 2.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.rose500.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(6.r),
+                          ),
+                          child: Text(
+                            activeOriginalWord.toUpperCase(),
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.rose500,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 15.r,
+                          color: isDark
+                              ? AppColors.indigo400
+                              : AppColors.indigo600,
+                        ),
+                        Text(
+                          'Pick its opposite below',
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 12.5.sp,
+                            fontWeight: FontWeight.w600,
+                            color: isDark
+                                ? AppColors.slate200
+                                : AppColors.slate800,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  Text(
+                    'PICK THE EXACT OPPOSITE TO FLIP THE HIGHLIGHTED WORD',
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.9,
+                      color: isDark ? AppColors.slate400 : AppColors.slate600,
+                    ),
                   ),
-                ),
                 SizedBox(height: 10.h),
                 Wrap(
                   spacing: 10.w,

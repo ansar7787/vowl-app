@@ -84,11 +84,20 @@ class LearnRealityPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
+      constraints: BoxConstraints(minHeight: 244.h),
       padding: EdgeInsets.all(18.w),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            accent.withValues(alpha: isDark ? 0.14 : 0.08),
+            isDark ? AppColors.slate900 : Colors.white,
+          ],
+        ),
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: accent.withValues(alpha: 0.4), width: 1.5),
+        border: Border.all(color: accent.withValues(alpha: 0.45), width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,15 +211,11 @@ class LearnRealityPanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text(
-                    '"${side.sentence}"',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 14.sp,
-                      height: 1.4,
-                      color: isDark ? AppColors.slate200 : AppColors.slate800,
-                    ),
+                  child: _buildHighlightedSentence(
+                    sentence: side.sentence,
+                    targetWord: side.word,
+                    accent: accent,
+                    isDark: isDark,
                   ),
                 ),
                 SizedBox(width: 8.w),
@@ -253,6 +258,70 @@ class LearnRealityPanel extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+
+  Widget _buildHighlightedSentence({
+    required String sentence,
+    required String targetWord,
+    required Color accent,
+    required bool isDark,
+  }) {
+    final trimmed = targetWord.trim();
+    if (trimmed.isEmpty) {
+      return Text(
+        '"$sentence"',
+        softWrap: true,
+        style: TextStyle(
+          fontFamily: 'Outfit',
+          fontSize: 14.sp,
+          height: 1.45,
+          color: isDark ? AppColors.slate200 : AppColors.slate800,
+        ),
+      );
+    }
+
+    final regex = RegExp(
+      '\\b${RegExp.escape(trimmed)}\\b',
+      caseSensitive: false,
+    );
+    final spans = <InlineSpan>[const TextSpan(text: '"')];
+    var cursor = 0;
+
+    for (final match in regex.allMatches(sentence)) {
+      if (match.start > cursor) {
+        spans.add(TextSpan(text: sentence.substring(cursor, match.start)));
+      }
+      spans.add(
+        TextSpan(
+          text: match.group(0),
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: accent,
+            decoration: TextDecoration.underline,
+            decorationColor: accent.withValues(alpha: 0.6),
+          ),
+        ),
+      );
+      cursor = match.end;
+    }
+
+    if (cursor < sentence.length) {
+      spans.add(TextSpan(text: sentence.substring(cursor)));
+    }
+    spans.add(const TextSpan(text: '"'));
+
+    return Text.rich(
+      TextSpan(
+        style: TextStyle(
+          fontFamily: 'Outfit',
+          fontSize: 14.sp,
+          height: 1.45,
+          color: isDark ? AppColors.slate200 : AppColors.slate800,
+        ),
+        children: spans,
+      ),
+      softWrap: true,
     );
   }
 }
