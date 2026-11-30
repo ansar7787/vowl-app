@@ -140,6 +140,7 @@ class _MasteryWeakDrillViewState extends State<MasteryWeakDrillView> {
             onPressed: widget.onFinished,
             style: FilledButton.styleFrom(
               minimumSize: Size(double.infinity, 48.h),
+              backgroundColor: widget.primaryColor,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),
