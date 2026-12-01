@@ -6,7 +6,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
-/// Supplemental TTS pair & trap summary rendered inside Mastery's GameFeedbackCard.
+/// Supplemental completed sentence & trap summary inside Mastery's feedback card.
 class CollocationMasteryFeedback extends StatelessWidget {
   final VocabularyQuest quest;
   final Color primaryColor;
@@ -17,6 +17,18 @@ class CollocationMasteryFeedback extends StatelessWidget {
     required this.primaryColor,
   });
 
+  String _fillSentence(String raw, String fullPair) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return fullPair;
+    if (trimmed.contains('___ ___')) {
+      return trimmed.replaceFirst('___ ___', fullPair);
+    }
+    if (trimmed.contains('___')) {
+      return trimmed.replaceFirst('___', fullPair);
+    }
+    return trimmed;
+  }
+
   @override
   Widget build(BuildContext context) {
     final pairs = CollocationsMasteryController.extractTargetPairs(quest);
@@ -24,52 +36,26 @@ class CollocationMasteryFeedback extends StatelessWidget {
     if (pairs.isEmpty && traps.isEmpty) return const SizedBox.shrink();
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final rawSentences = [
+      quest.contextSentence ?? '',
+      quest.usageExample ?? '',
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (pairs.isNotEmpty)
-          Wrap(
-            spacing: 8.w,
-            runSpacing: 8.h,
-            children: pairs.map((pair) {
-              return Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : AppColors.slate100,
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: primaryColor.withValues(alpha: 0.35),
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TtsSpeakerButtonWidget(
-                      text: pair.fullPair,
-                      color: primaryColor,
-                      size: 32.r,
-                    ),
-                    SizedBox(width: 6.w),
-                    Flexible(
-                      child: Text(
-                        pair.fullPair,
-                        softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w700,
-                          color: isDark ? Colors.white : AppColors.slate900,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            }).toList(),
+        for (int i = 0; i < pairs.length; i++) ...[
+          _CompletedSentenceRow(
+            sentence: _fillSentence(
+              i < rawSentences.length ? rawSentences[i] : '',
+              pairs[i].fullPair,
+            ),
+            highlightPair: pairs[i].fullPair,
+            primaryColor: primaryColor,
+            isDark: isDark,
           ),
+          if (i < pairs.length - 1) SizedBox(height: 6.h),
+        ],
         if (traps.isNotEmpty) ...[
           SizedBox(height: 8.h),
           Wrap(
@@ -111,6 +97,75 @@ class CollocationMasteryFeedback extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+class _CompletedSentenceRow extends StatelessWidget {
+  final String sentence;
+  final String highlightPair;
+  final Color primaryColor;
+  final bool isDark;
+
+  const _CompletedSentenceRow({
+    required this.sentence,
+    required this.highlightPair,
+    required this.primaryColor,
+    required this.isDark,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final idx = sentence.toLowerCase().indexOf(highlightPair.toLowerCase());
+    final baseStyle = TextStyle(
+      fontFamily: 'Outfit',
+      fontSize: 13.sp,
+      height: 1.35,
+      fontWeight: FontWeight.w600,
+      color: isDark ? Colors.white : AppColors.slate900,
+    );
+
+    final textWidget = idx < 0
+        ? Text(sentence, softWrap: true, style: baseStyle)
+        : Text.rich(
+            TextSpan(
+              style: baseStyle,
+              children: [
+                TextSpan(text: sentence.substring(0, idx)),
+                TextSpan(
+                  text: sentence.substring(idx, idx + highlightPair.length),
+                  style: baseStyle.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: primaryColor,
+                  ),
+                ),
+                TextSpan(text: sentence.substring(idx + highlightPair.length)),
+              ],
+            ),
+            softWrap: true,
+          );
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
+      decoration: BoxDecoration(
+        color: isDark
+            ? Colors.white.withValues(alpha: 0.08)
+            : AppColors.slate100,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: primaryColor.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          TtsSpeakerButtonWidget(
+            text: sentence,
+            color: primaryColor,
+            size: 32.r,
+          ),
+          SizedBox(width: 8.w),
+          Expanded(child: textWidget),
+        ],
+      ),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_message_polish_parts.dart';
 
@@ -159,8 +160,19 @@ class CollocationMessagePolishCard extends StatelessWidget {
                     ),
                     child: Text(
                       isDrillComplete
-                          ? 'Polished ✓'
-                          : '${repairedSlots.length}/${item.repairs.length} Fixed',
+                          ? context.tr(
+                              'collocations_ui.polished_done',
+                              fallback: 'Polished ✓',
+                            )
+                          : context.tr(
+                              'collocations_ui.fixed_count',
+                              args: [
+                                '${repairedSlots.length}',
+                                '${item.repairs.length}',
+                              ],
+                              fallback:
+                                  '${repairedSlots.length}/${item.repairs.length} Fixed',
+                            ),
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 11.sp,
@@ -262,7 +274,11 @@ class CollocationMessagePolishCard extends StatelessWidget {
                                 child: Text(
                                   repairedSlots.contains(i)
                                       ? item.repairs[i].polishedPhrase
-                                      : 'Fix Spot ${i + 1}',
+                                      : context.tr(
+                                          'collocations_ui.fix_spot',
+                                          args: ['${i + 1}'],
+                                          fallback: 'Fix Spot ${i + 1}',
+                                        ),
                                   softWrap: true,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
@@ -340,7 +356,11 @@ class CollocationMessagePolishCard extends StatelessWidget {
                     debounceDuration: const Duration(milliseconds: 120),
                     onTap: onSpeakFullMessage,
                     child: Text(
-                      'Message polished! Tap to hear the natural phrasing.',
+                      context.tr(
+                        'collocations_ui.message_polished_hint',
+                        fallback:
+                            'Message polished! Tap to hear the natural phrasing.',
+                      ),
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',

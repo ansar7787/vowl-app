@@ -6,9 +6,11 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_learn_controller.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_glue_lab_card.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_sibling_strip.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_tricky_pairs_banner.dart';
 
 /// Learn phase screen for Collocations: "Two-Word Glue Lab".
 class CollocationsLearnScreen extends StatefulWidget {
@@ -89,13 +91,29 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
         final unlocked = _controller.isUnlocked.value;
 
         final actionLabel = list.isEmpty
-            ? 'Continue'
+            ? context.tr('collocations_ui.continue', fallback: 'Continue')
             : (idx < list.length - 1
-                  ? 'Next Pair (${idx + 1}/${list.length})'
-                  : 'Start Practice');
+                  ? context.tr(
+                      'collocations_ui.next_pair',
+                      args: ['${idx + 1}', '${list.length}'],
+                      fallback: 'Next Pair (${idx + 1}/${list.length})',
+                    )
+                  : context.tr(
+                      'collocations_ui.start_practice',
+                      fallback: 'Start Practice',
+                    ));
 
         return LearnPhaseScaffold(
-          title: item != null ? 'Glue Lab: ${item.pair}' : 'Collocation Lab',
+          title: item != null
+              ? context.tr(
+                  'collocations_ui.glue_lab_title',
+                  args: [item.pair],
+                  fallback: 'Glue Lab: ${item.pair}',
+                )
+              : context.tr(
+                  'collocations_ui.collocation_lab',
+                  fallback: 'Collocation Lab',
+                ),
           gameType: 'collocations',
           level: widget.level,
           actionLabel: actionLabel,
@@ -124,12 +142,15 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
                       _controller.naturalnessScore,
                       _controller.feedbackMessage,
                       _controller.lastTestNatural,
+                      _controller.alternativePairs,
                       _controller.testedWords,
                       _controller.shakeCount,
                       _controller.showLockedNudge,
                       _controller.activeAudioLabel,
+                      _controller.trickyPairs,
                     ]),
                     builder: (context, _) {
+                      final trickyPairs = _controller.trickyPairs.value;
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -146,12 +167,15 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
                                 _controller.naturalnessScore.value,
                             feedbackMessage: _controller.feedbackMessage.value,
                             lastTestNatural: _controller.lastTestNatural.value,
+                            alternativePairs:
+                                _controller.alternativePairs.value,
                             isUnlocked: unlocked,
                             testedWords: _controller.testedWords.value,
                             shakeCount: _controller.shakeCount.value,
                             showLockedNudge: _controller.showLockedNudge.value,
                             primaryColor: primaryColor,
                             onTestCandidate: _controller.testCandidate,
+                            onSpeakAlternative: _controller.speakText,
                           ),
                           if (unlocked) ...[
                             SizedBox(height: 12.h),
@@ -162,6 +186,16 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
                                   _controller.activeAudioLabel.value,
                               primaryColor: primaryColor,
                               onSpeakSibling: _controller.speakText,
+                            ),
+                          ],
+                          if (trickyPairs.isNotEmpty) ...[
+                            SizedBox(height: 12.h),
+                            CollocationTrickyPairsBanner(
+                              pairs: trickyPairs,
+                              activeAudioLabel:
+                                  _controller.activeAudioLabel.value,
+                              onSpeakPair: _controller.speakText,
+                              onDismissPair: _controller.dismissTrickyPair,
                             ),
                           ],
                           SizedBox(height: 16.h),

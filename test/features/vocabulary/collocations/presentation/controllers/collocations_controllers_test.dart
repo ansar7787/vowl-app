@@ -3,7 +3,9 @@ import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/features/vocabulary/collocations/data/collocation_mistake_vault.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_learn_controller.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_mastery_controller.dart';
@@ -13,6 +15,10 @@ import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
 
   const learnSample = CollocationLearnItem(
     id: 'L1_Q1',
@@ -146,11 +152,36 @@ void main() {
         final learnItems = await CollocationsCurriculumLoader.loadLearnItems(1);
         expect(learnItems.length, 3);
         expect(learnItems.first.cefr, 'A2');
+        expect(learnItems.first.register, 'Everyday');
+        expect(
+          learnItems.first.naturalnessTests.first.alternativePairs,
+          isNotEmpty,
+        );
+
+        final workLearn = await CollocationsCurriculumLoader.loadLearnItems(5);
+        expect(workLearn.first.register, 'Workplace');
+        final travelLearn = await CollocationsCurriculumLoader.loadLearnItems(
+          8,
+        );
+        expect(travelLearn.first.register, 'Travel');
 
         final practiceItems =
             await CollocationsCurriculumLoader.loadPracticeItems(1);
         expect(practiceItems.length, 3);
         expect(practiceItems.first.repairs.length, 2);
+
+        final practiceL5 = await CollocationsCurriculumLoader.loadPracticeItems(
+          5,
+        );
+        expect(practiceL5.first.repairs[1].correctAnchor, 'deadline');
+        final practiceL6 = await CollocationsCurriculumLoader.loadPracticeItems(
+          6,
+        );
+        expect(practiceL6.first.repairs[0].correctAnchor, 'in touch');
+        final practiceL7 = await CollocationsCurriculumLoader.loadPracticeItems(
+          7,
+        );
+        expect(practiceL7[1].repairs[0].correctAnchor, 'habit');
 
         final masteryRaw = await rootBundle.loadString(
           'assets/curriculum/vocabulary/collocations_mastery_1_10.json',
@@ -329,6 +360,7 @@ void main() {
       );
       expect(controller.sentence2Locked.value, isTrue);
       expect(controller.comboStreak.value, 2);
+      expect(controller.bestStreak.value, 2);
       expect(controller.sessionXpBonus.value, 30);
       expect(allLocked, isTrue);
       expect(mismatchCount, 0);
@@ -336,49 +368,102 @@ void main() {
       controller.dispose();
     });
 
-    test('mismatch resets combo, hint eliminates trap, and fallback works', () {
-      final controller = CollocationsMasteryController(random: Random(1));
-      controller.loadQuest(masteryQuest);
+    test(
+      'mismatch delays 220ms for shake, preserves bestStreak, and eliminates hint trap',
+      () async {
+        final controller = CollocationsMasteryController(random: Random(1));
+        controller.loadQuest(masteryQuest);
 
-      controller.activateHint(masteryQuest);
-      expect(controller.eliminatedHintTiles.value.length, 1);
-      expect(controller.statusBanner.value, masteryQuest.nuanceDifference);
+        // Build streak x1 first so bestStreak = 1
+        controller.onTileTapped(
+          'heavy',
+          quest: masteryQuest,
+          onAllLocked: () {},
+          onMismatch: (_) {},
+        );
+        controller.onTileTapped(
+          'traffic',
+          quest: masteryQuest,
+          onAllLocked: () {},
+          onMismatch: (_) {},
+        );
+        expect(controller.bestStreak.value, 1);
 
-      String? capturedAttempt;
-      controller.onTileTapped(
-        'heavy',
-        quest: masteryQuest,
-        onAllLocked: () {},
-        onMismatch: (a) => capturedAttempt = a,
-      );
-      controller.onTileTapped(
-        'an alarm',
-        quest: masteryQuest,
-        onAllLocked: () {},
-        onMismatch: (a) => capturedAttempt = a,
-      );
-      expect(capturedAttempt, 'heavy + an alarm');
-      expect(controller.shakeCount.value, 1);
-      expect(controller.comboStreak.value, 0);
+        controller.activateHint(masteryQuest);
+        expect(controller.eliminatedHintTiles.value.length, 1);
+        expect(controller.statusBanner.value, masteryQuest.nuanceDifference);
 
-      const fallbackQuest = VocabularyQuest(
-        id: 'FALLBACK',
-        type: QuestType.vocabulary,
-        subtype: GameSubtype.collocations,
-        instruction: 'Pair words',
-        difficulty: 1,
-        word: 'MAKE',
-        correctAnswer: 'make coffee',
-        collocations: ['make coffee'],
-      );
-      final extracted = CollocationsMasteryController.extractTargetPairs(
-        fallbackQuest,
-      );
-      expect(extracted.length, 1);
-      expect(extracted.first.anchor, 'make');
-      expect(extracted.first.partner, 'coffee');
+        final remainingTrap = [
+          'big',
+          'put',
+        ].firstWhere((t) => !controller.eliminatedHintTiles.value.contains(t));
 
-      controller.dispose();
-    });
+        String? capturedAttempt;
+        controller.onTileTapped(
+          'set',
+          quest: masteryQuest,
+          onAllLocked: () {},
+          onMismatch: (a) => capturedAttempt = a,
+        );
+        controller.onTileTapped(
+          remainingTrap,
+          quest: masteryQuest,
+          onAllLocked: () {},
+          onMismatch: (a) => capturedAttempt = a,
+        );
+        expect(capturedAttempt, isNull);
+        expect(controller.isBoardLocked.value, isTrue);
+        expect(controller.shakeCount.value, 1);
+        expect(controller.comboStreak.value, 0);
+        expect(controller.bestStreak.value, 1);
+
+        await Future<void>.delayed(const Duration(milliseconds: 240));
+        expect(capturedAttempt, 'set + $remainingTrap');
+
+        const fallbackQuest = VocabularyQuest(
+          id: 'FALLBACK',
+          type: QuestType.vocabulary,
+          subtype: GameSubtype.collocations,
+          instruction: 'Pair words',
+          difficulty: 1,
+          word: 'MAKE',
+          correctAnswer: 'make coffee',
+          collocations: ['make coffee'],
+        );
+        final extracted = CollocationsMasteryController.extractTargetPairs(
+          fallbackQuest,
+        );
+        expect(extracted.length, 1);
+        expect(extracted.first.anchor, 'make');
+        expect(extracted.first.partner, 'coffee');
+
+        controller.dispose();
+      },
+    );
+  });
+
+  group('CollocationMistakeVault', () {
+    test(
+      'records deduplicated pairs, caps at 20, and dismisses cleanly',
+      () async {
+        final vault = CollocationMistakeVault();
+        expect(await vault.loadTrickyPairs(), isEmpty);
+
+        await vault.recordMistake('heavy traffic');
+        await vault.recordMistakes(['set an alarm', 'HEAVY TRAFFIC']);
+        var stored = await vault.loadTrickyPairs();
+        expect(stored, ['HEAVY TRAFFIC', 'set an alarm']);
+
+        for (int i = 0; i < 25; i++) {
+          await vault.recordMistake('pair_$i');
+        }
+        stored = await vault.loadTrickyPairs();
+        expect(stored.length, CollocationMistakeVault.maxStoredPairs);
+        expect(stored.first, 'pair_24');
+
+        final afterClear = await vault.clearPair('PAIR_24');
+        expect(afterClear.contains('pair_24'), isFalse);
+      },
+    );
   });
 }

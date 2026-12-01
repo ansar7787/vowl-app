@@ -563,7 +563,7 @@
       "topicEmoji": "💼",
       "senderRole": "Project Lead",
       "fullPolishedMessage": "Let's take notes during the call so we can meet the deadline.",
-      "hint": "Writing meeting points is TAKE notes; hitting due dates is MEET.",
+      "hint": "Writing meeting points is TAKE notes; due dates take MEET a deadline.",
       "repairs": [
         {
           "flawedPhrase": "do notes",
@@ -583,21 +583,21 @@
           "ruleTip": "Capturing key points = TAKE notes."
         },
         {
-          "flawedPhrase": "touch the deadline",
+          "flawedPhrase": "meet the schedule",
           "prefixText": "so we can ",
           "suffixText": ".",
           "polishedPhrase": "meet the deadline",
-          "correctAnchor": "meet",
+          "correctAnchor": "deadline",
           "anchorChoices": [
-            "meet",
-            "touch",
-            "arrive"
+            "deadline",
+            "schedule",
+            "clock"
           ],
           "trapFeedback": {
-            "touch": "You don't physically 'touch' a deadline—you MEET it.",
-            "arrive": "People arrive; projects MEET deadlines."
+            "schedule": "You follow a schedule, but teams MEET a deadline.",
+            "clock": "'Meet the clock' is unnatural; hit a DEADLINE."
           },
-          "ruleTip": "Hitting due dates = MEET a deadline."
+          "ruleTip": "Hitting due dates = meet a DEADLINE (noun swap)."
         }
       ],
       "textToSpeak": "Let's take notes during the call so we can meet the deadline."
@@ -701,24 +701,24 @@
       "topicEmoji": "📱",
       "senderRole": "Farewell Card",
       "fullPolishedMessage": "Please keep in touch and pay a visit whenever you're in town!",
-      "hint": "Staying connected is KEEP; dropping by is PAY a visit.",
+      "hint": "Ongoing contact uses 'IN touch'; dropping by takes PAY a visit.",
       "repairs": [
         {
-          "flawedPhrase": "hold in touch",
+          "flawedPhrase": "keep on touch",
           "prefixText": "Please ",
           "suffixText": " ",
           "polishedPhrase": "keep in touch",
-          "correctAnchor": "keep",
+          "correctAnchor": "in touch",
           "anchorChoices": [
-            "keep",
-            "hold",
-            "save"
+            "in touch",
+            "on touch",
+            "at touch"
           ],
           "trapFeedback": {
-            "hold": "You hold a phone, but you KEEP (or stay) in touch.",
-            "save": "You save contacts, not 'in touch'."
+            "on touch": "Staying connected uses 'keep IN touch', never 'on touch'.",
+            "at touch": "'Keep at touch' is incorrect—say 'keep IN touch'."
           },
-          "ruleTip": "Ongoing contact = KEEP in touch."
+          "ruleTip": "Ongoing contact = keep IN touch (preposition swap)."
         },
         {
           "flawedPhrase": "do a visit",
@@ -885,24 +885,24 @@
       "topicEmoji": "🔄",
       "senderRole": "Habit Reset",
       "fullPolishedMessage": "It's hard to break a habit, so make an effort every morning.",
-      "hint": "Stopping routines takes BREAK; trying hard takes MAKE.",
+      "hint": "Unwanted routines take break a HABIT; trying hard takes MAKE.",
       "repairs": [
         {
-          "flawedPhrase": "cut a habit",
+          "flawedPhrase": "break a routine",
           "prefixText": "It's hard to ",
           "suffixText": ", ",
           "polishedPhrase": "break a habit",
-          "correctAnchor": "break",
+          "correctAnchor": "habit",
           "anchorChoices": [
-            "break",
-            "cut",
-            "kill"
+            "habit",
+            "routine",
+            "plan"
           ],
           "trapFeedback": {
-            "cut": "Habits are BROKEN, not 'cut'.",
-            "kill": "'Kill a habit' sounds unnatural."
+            "routine": "You change a routine, but you BREAK a habit.",
+            "plan": "You cancel a plan, and you BREAK a habit."
           },
-          "ruleTip": "Ending an ingrained routine = BREAK a habit."
+          "ruleTip": "Ending an ingrained urge = break a HABIT (noun swap)."
         },
         {
           "flawedPhrase": "do an effort",

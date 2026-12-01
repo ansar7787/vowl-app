@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 
 /// Tappable inline phrase badge rendered directly inside a Practice message.
@@ -95,7 +96,12 @@ class CollocationQuickSwapBar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'SWAP "${target.flawedPhrase.toUpperCase()}" WITH THE NATURAL WORD',
+              context.tr(
+                'collocations_ui.swap_prompt',
+                args: [target.flawedPhrase.toUpperCase()],
+                fallback:
+                    'SWAP "${target.flawedPhrase.toUpperCase()}" WITH THE NATURAL WORD',
+              ),
               textAlign: TextAlign.center,
               softWrap: true,
               style: TextStyle(

@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_practice_controller.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_message_polish_card.dart';
 
@@ -90,13 +91,23 @@ class _CollocationsPracticeScreenState
         final hintVisible = _controller.hintVisible.value;
 
         final actionLabel = list.isEmpty
-            ? 'Continue'
+            ? context.tr('collocations_ui.continue', fallback: 'Continue')
             : (idx < list.length - 1
-                  ? 'Next Message (${idx + 1}/${list.length})'
-                  : 'Enter Mastery Rush');
+                  ? context.tr(
+                      'collocations_ui.next_message',
+                      args: ['${idx + 1}', '${list.length}'],
+                      fallback: 'Next Message (${idx + 1}/${list.length})',
+                    )
+                  : context.tr(
+                      'collocations_ui.enter_mastery',
+                      fallback: 'Enter Mastery Rush',
+                    ));
 
         return PracticePhaseScaffold(
-          title: 'Message Polish',
+          title: context.tr(
+            'collocations_ui.message_polish',
+            fallback: 'Message Polish',
+          ),
           gameType: 'collocations',
           level: widget.level,
           currentExerciseIndex: idx,

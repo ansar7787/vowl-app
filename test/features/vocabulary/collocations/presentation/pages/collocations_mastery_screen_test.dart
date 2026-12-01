@@ -381,6 +381,14 @@ void main() {
 
       expect(find.byType(GameFeedbackCard), findsOneWidget);
       expect(find.byType(CollocationMasteryFeedback), findsOneWidget);
+      expect(
+        find.text('The product meet expectations on launch day.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Both sides reach compromise after talks.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('VocabularyLoading resets board cleanly for Pause -> Restart', (
@@ -393,6 +401,7 @@ void main() {
       await tester.tap(find.text('traffic'));
       await tester.pump(const Duration(milliseconds: 260));
       expect(find.text('Combo x1'), findsOneWidget);
+      expect(find.text('Best: x1'), findsOneWidget);
 
       when(
         () => mockVocabularyBloc.state,

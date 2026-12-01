@@ -9,20 +9,29 @@ class CollocationNaturalnessTest {
   final bool isNatural;
   final int naturalnessScore;
   final String feedback;
+  final List<String> alternativePairs;
 
   const CollocationNaturalnessTest({
     required this.word,
     required this.isNatural,
     required this.naturalnessScore,
     required this.feedback,
+    this.alternativePairs = const [],
   });
 
   factory CollocationNaturalnessTest.fromJson(Map<String, dynamic> json) {
+    final alts =
+        (json['alternativePairs'] as List<dynamic>?)
+            ?.map((e) => e.toString().trim())
+            .where((s) => s.isNotEmpty)
+            .toList() ??
+        const <String>[];
     return CollocationNaturalnessTest(
       word: (json['word'] ?? '').toString(),
       isNatural: json['isNatural'] as bool? ?? false,
       naturalnessScore: (json['naturalnessScore'] as num?)?.toInt() ?? 0,
       feedback: (json['feedback'] ?? '').toString(),
+      alternativePairs: alts,
     );
   }
 }
@@ -50,6 +59,7 @@ class CollocationLearnItem {
   final String id;
   final int level;
   final String cefr;
+  final String register;
   final String topicEmoji;
   final String sceneLabel;
   final String anchor;
@@ -65,6 +75,7 @@ class CollocationLearnItem {
     required this.id,
     required this.level,
     required this.cefr,
+    this.register = 'Everyday',
     required this.topicEmoji,
     required this.sceneLabel,
     required this.anchor,
@@ -101,6 +112,7 @@ class CollocationLearnItem {
       id: (json['id'] ?? '').toString(),
       level: (json['level'] as num?)?.toInt() ?? 1,
       cefr: (json['cefr'] ?? 'A2').toString(),
+      register: (json['register'] ?? 'Everyday').toString(),
       topicEmoji: (json['topicEmoji'] ?? '🔗').toString(),
       sceneLabel: (json['sceneLabel'] ?? 'Everyday English').toString(),
       anchor: (json['anchor'] ?? '').toString(),

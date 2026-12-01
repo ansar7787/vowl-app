@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/collocations/data/collocation_mistake_vault.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 
 typedef CollocationsPracticeLoader =
@@ -12,12 +14,15 @@ typedef CollocationsPracticeLoader =
 class CollocationsPracticeController {
   final CollocationsPracticeLoader? _loader;
   final AssetBundle? _bundle;
+  final CollocationMistakeVault _mistakeVault;
 
   CollocationsPracticeController({
     CollocationsPracticeLoader? loader,
     AssetBundle? bundle,
+    CollocationMistakeVault? mistakeVault,
   }) : _loader = loader,
-       _bundle = bundle;
+       _bundle = bundle,
+       _mistakeVault = mistakeVault ?? CollocationMistakeVault();
 
   final ValueNotifier<bool> isLoading = ValueNotifier(true);
   final ValueNotifier<String?> errorMessage = ValueNotifier(null);
@@ -119,6 +124,7 @@ class CollocationsPracticeController {
       wrongChoiceTried.value = choice;
       trapFeedback.value = target.feedbackForChoice(choice);
       shakeCount.value = shakeCount.value + 1;
+      unawaited(_mistakeVault.recordMistake(target.polishedPhrase));
       _triggerSelectionHaptic();
     }
   }

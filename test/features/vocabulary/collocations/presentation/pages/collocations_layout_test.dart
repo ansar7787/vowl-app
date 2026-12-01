@@ -8,6 +8,7 @@ import 'package:vowl/features/vocabulary/collocations/presentation/pages/colloca
 import 'package:vowl/features/vocabulary/collocations/presentation/pages/collocations_practice_screen.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_double_lock_board.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_glue_lab_card.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_mastery_feedback.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_message_polish_card.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -138,7 +139,8 @@ void main() {
       (w) =>
           w is CollocationGlueLabCard ||
           w is CollocationMessagePolishCard ||
-          w is CollocationDoubleLockBoard,
+          w is CollocationDoubleLockBoard ||
+          w is CollocationMasteryFeedback,
     );
     final texts = tester.widgetList<Text>(
       find.descendant(of: scopedRoot, matching: find.byType(Text)),
@@ -216,6 +218,27 @@ void main() {
           ),
         );
         expect(find.byType(CollocationDoubleLockBoard), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Mastery feedback renders cleanly at ${size.width}x${size.height} with 1.5x text scale',
+      (tester) async {
+        await checkViewport(
+          tester,
+          logicalSize: size,
+          textScale: 1.5,
+          child: const Scaffold(
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: CollocationMasteryFeedback(
+                quest: longMasteryQuest,
+                primaryColor: Colors.indigo,
+              ),
+            ),
+          ),
+        );
+        expect(find.byType(CollocationMasteryFeedback), findsOneWidget);
       },
     );
   }

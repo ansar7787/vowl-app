@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
-/// Top streak & XP bonus HUD for Double-Lock Pair Rush.
+/// Top combo streak & best streak HUD for Double-Lock Pair Rush.
 class CollocationComboXpHeader extends StatelessWidget {
   final String emoji;
   final int comboStreak;
+  final int bestStreak;
   final int sessionXpBonus;
   final Color primaryColor;
   final bool isDark;
@@ -15,7 +17,8 @@ class CollocationComboXpHeader extends StatelessWidget {
     super.key,
     required this.emoji,
     required this.comboStreak,
-    required this.sessionXpBonus,
+    this.bestStreak = 0,
+    this.sessionXpBonus = 0,
     required this.primaryColor,
     required this.isDark,
     required this.reduceMotion,
@@ -49,7 +52,16 @@ class CollocationComboXpHeader extends StatelessWidget {
               Text(isHot ? '🔥' : emoji, style: TextStyle(fontSize: 13.sp)),
               SizedBox(width: 6.w),
               Text(
-                comboStreak > 0 ? 'Combo x$comboStreak' : 'Pair Rush',
+                comboStreak > 0
+                    ? context.tr(
+                        'collocations_ui.combo_streak',
+                        args: ['$comboStreak'],
+                        fallback: 'Combo x$comboStreak',
+                      )
+                    : context.tr(
+                        'collocations_ui.pair_rush',
+                        fallback: 'Pair Rush',
+                      ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
@@ -62,32 +74,28 @@ class CollocationComboXpHeader extends StatelessWidget {
             ],
           ),
         ),
-        TweenAnimationBuilder<int>(
-          tween: IntTween(begin: 0, end: sessionXpBonus),
-          duration: reduceMotion
-              ? Duration.zero
-              : const Duration(milliseconds: 280),
-          builder: (context, xpValue, _) {
-            return Container(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-              decoration: BoxDecoration(
-                color: AppColors.emerald500.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(
-                  color: AppColors.emerald500.withValues(alpha: 0.35),
-                ),
-              ),
-              child: Text(
-                '+$xpValue Rush Pts',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.emerald500,
-                ),
-              ),
-            );
-          },
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+          decoration: BoxDecoration(
+            color: AppColors.emerald500.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(
+              color: AppColors.emerald500.withValues(alpha: 0.35),
+            ),
+          ),
+          child: Text(
+            context.tr(
+              'collocations_ui.best_streak',
+              args: ['$bestStreak'],
+              fallback: 'Best: x$bestStreak',
+            ),
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w800,
+              color: AppColors.emerald500,
+            ),
+          ),
         ),
       ],
     );

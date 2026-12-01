@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_double_lock_parts.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -19,6 +20,7 @@ class CollocationDoubleLockBoard extends StatelessWidget {
   final bool sentence1Locked;
   final bool sentence2Locked;
   final int comboStreak;
+  final int bestStreak;
   final int sessionXpBonus;
   final bool? flashStatus;
   final int shakeCount;
@@ -39,7 +41,8 @@ class CollocationDoubleLockBoard extends StatelessWidget {
     required this.sentence1Locked,
     required this.sentence2Locked,
     required this.comboStreak,
-    required this.sessionXpBonus,
+    this.bestStreak = 0,
+    this.sessionXpBonus = 0,
     required this.flashStatus,
     required this.shakeCount,
     required this.statusBanner,
@@ -66,6 +69,7 @@ class CollocationDoubleLockBoard extends StatelessWidget {
             CollocationComboXpHeader(
               emoji: quest.topicEmoji ?? '🏆',
               comboStreak: comboStreak,
+              bestStreak: bestStreak,
               sessionXpBonus: sessionXpBonus,
               primaryColor: primaryColor,
               isDark: isDark,
@@ -102,8 +106,17 @@ class CollocationDoubleLockBoard extends StatelessWidget {
             SizedBox(height: isCompact ? 10.h : 14.h),
             Text(
               selectedFirstTile == null
-                  ? 'TAP ANCHOR + PARTNER TO LOCK THE ACTIVE SENTENCE'
-                  : 'SELECTED "$selectedFirstTile" — TAP ITS NATURAL PARTNER',
+                  ? context.tr(
+                      'collocations_ui.mastery_tap_hint',
+                      fallback:
+                          'TAP ANCHOR + PARTNER TO LOCK THE ACTIVE SENTENCE',
+                    )
+                  : context.tr(
+                      'collocations_ui.mastery_selected_hint',
+                      args: [selectedFirstTile!],
+                      fallback:
+                          'SELECTED "$selectedFirstTile" — TAP ITS NATURAL PARTNER',
+                    ),
               textAlign: TextAlign.center,
               softWrap: true,
               style: TextStyle(

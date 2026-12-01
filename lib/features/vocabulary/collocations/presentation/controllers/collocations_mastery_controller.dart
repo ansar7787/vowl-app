@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/collocations/data/collocation_mistake_vault.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 /// Immutable pair extracted from a Mastery quest for Double-Lock Pair Rush.
@@ -22,9 +23,16 @@ class CollocationTargetPair {
 /// Controller for Collocations Mastery phase ("Double-Lock Pair Rush").
 class CollocationsMasteryController {
   final Random _random;
+  final CollocationMistakeVault _mistakeVault;
+  final Duration _mismatchDelay;
 
-  CollocationsMasteryController({Random? random})
-    : _random = random ?? Random();
+  CollocationsMasteryController({
+    Random? random,
+    CollocationMistakeVault? mistakeVault,
+    Duration mismatchDelay = const Duration(milliseconds: 220),
+  }) : _random = random ?? Random(),
+       _mistakeVault = mistakeVault ?? CollocationMistakeVault(),
+       _mismatchDelay = mismatchDelay;
 
   final ValueNotifier<List<String>> poolTiles = ValueNotifier(const []);
   final ValueNotifier<Set<String>> usedTiles = ValueNotifier(const {});
@@ -36,6 +44,7 @@ class CollocationsMasteryController {
   final ValueNotifier<bool> sentence1Locked = ValueNotifier(false);
   final ValueNotifier<bool> sentence2Locked = ValueNotifier(false);
   final ValueNotifier<int> comboStreak = ValueNotifier(0);
+  final ValueNotifier<int> bestStreak = ValueNotifier(0);
   final ValueNotifier<int> sessionXpBonus = ValueNotifier(0);
   final ValueNotifier<bool?> flashStatus = ValueNotifier(null);
   final ValueNotifier<int> shakeCount = ValueNotifier(0);
@@ -45,6 +54,7 @@ class CollocationsMasteryController {
   String? _loadedQuestId;
   List<CollocationTargetPair> _targetPairs = const [];
   Timer? _flashTimer;
+  Timer? _mismatchTimer;
   bool _disposed = false;
 
   List<CollocationTargetPair> get targetPairs => _targetPairs;
@@ -128,6 +138,7 @@ class CollocationsMasteryController {
     uniquePool.shuffle(_random);
 
     _flashTimer?.cancel();
+    _mismatchTimer?.cancel();
     poolTiles.value = uniquePool;
     usedTiles.value = const {};
     eliminatedHintTiles.value = const {};
@@ -144,8 +155,10 @@ class CollocationsMasteryController {
     if (_disposed) return;
     _loadedQuestId = null;
     comboStreak.value = 0;
+    bestStreak.value = 0;
     sessionXpBonus.value = 0;
     _flashTimer?.cancel();
+    _mismatchTimer?.cancel();
     flashStatus.value = null;
     statusBanner.value = null;
     isBoardLocked.value = false;
@@ -189,8 +202,12 @@ class CollocationsMasteryController {
         chosenSet.containsAll(expectedSet)) {
       selectedFirstTile.value = null;
       usedTiles.value = {...usedTiles.value, ...chosenSet};
-      comboStreak.value = comboStreak.value + 1;
-      sessionXpBonus.value = sessionXpBonus.value + (10 * comboStreak.value);
+      final nextStreak = comboStreak.value + 1;
+      comboStreak.value = nextStreak;
+      if (nextStreak > bestStreak.value) {
+        bestStreak.value = nextStreak;
+      }
+      sessionXpBonus.value = sessionXpBonus.value + (10 * nextStreak);
       statusBanner.value = null;
       _triggerFlash(true);
       _speak(target.fullPair);
@@ -220,7 +237,18 @@ class CollocationsMasteryController {
           quest.hint ??
           'Those two words do not form a natural collocation here.';
       _triggerFlash(false);
-      onMismatch('$first + $tile');
+      unawaited(_mistakeVault.recordMistake(target.fullPair));
+      final attempt = '$first + $tile';
+      _mismatchTimer?.cancel();
+      if (_mismatchDelay <= Duration.zero) {
+        onMismatch(attempt);
+      } else {
+        _mismatchTimer = Timer(_mismatchDelay, () {
+          if (!_disposed) {
+            onMismatch(attempt);
+          }
+        });
+      }
     }
   }
 
@@ -251,10 +279,14 @@ class CollocationsMasteryController {
 
   void lockOnTimeout() {
     if (_disposed) return;
+    _mismatchTimer?.cancel();
     selectedFirstTile.value = null;
     comboStreak.value = 0;
     isBoardLocked.value = true;
     _triggerFlash(false);
+    unawaited(
+      _mistakeVault.recordMistakes(_targetPairs.map((p) => p.fullPair)),
+    );
   }
 
   void _triggerFlash(bool isSuccess) {
@@ -277,6 +309,7 @@ class CollocationsMasteryController {
   void dispose() {
     _disposed = true;
     _flashTimer?.cancel();
+    _mismatchTimer?.cancel();
     poolTiles.dispose();
     usedTiles.dispose();
     eliminatedHintTiles.dispose();
@@ -285,6 +318,7 @@ class CollocationsMasteryController {
     sentence1Locked.dispose();
     sentence2Locked.dispose();
     comboStreak.dispose();
+    bestStreak.dispose();
     sessionXpBonus.dispose();
     flashStatus.dispose();
     shakeCount.dispose();

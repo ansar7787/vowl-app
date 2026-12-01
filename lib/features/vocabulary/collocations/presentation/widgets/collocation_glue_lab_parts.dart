@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 /// Sentence stage showing the live word slot inside [sentenceWithSlot].
 class CollocationSentenceSlotPreview extends StatelessWidget {
@@ -99,10 +101,20 @@ class CollocationNaturalnessGauge extends StatelessWidget {
         ? AppColors.emerald500
         : (lastTestNatural == false ? AppColors.amber500 : primaryColor);
     final label = lastTestNatural == true
-        ? '100% Native Match'
+        ? context.tr(
+            'collocations_ui.native_match',
+            fallback: '100% Native Match',
+          )
         : (lastTestNatural == false
-              ? 'Clunky Translation ($score%)'
-              : 'Naturalness Meter');
+              ? context.tr(
+                  'collocations_ui.clunky_translation',
+                  args: ['$score'],
+                  fallback: 'Clunky Translation ($score%)',
+                )
+              : context.tr(
+                  'collocations_ui.naturalness_meter',
+                  fallback: 'Naturalness Meter',
+                ));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -165,6 +177,9 @@ class CollocationFeedbackCallout extends StatelessWidget {
   final bool isPositive;
   final bool isDark;
   final bool reduceMotion;
+  final String? testedWord;
+  final List<String> alternativePairs;
+  final ValueChanged<String>? onSpeakAlternative;
 
   const CollocationFeedbackCallout({
     super.key,
@@ -172,11 +187,19 @@ class CollocationFeedbackCallout extends StatelessWidget {
     required this.isPositive,
     required this.isDark,
     required this.reduceMotion,
+    this.testedWord,
+    this.alternativePairs = const [],
+    this.onSpeakAlternative,
   });
 
   @override
   Widget build(BuildContext context) {
     final accent = isPositive ? AppColors.emerald500 : AppColors.amber500;
+    final showAlternatives =
+        !isPositive &&
+        alternativePairs.isNotEmpty &&
+        (testedWord?.trim().isNotEmpty ?? false);
+
     final box = Container(
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
@@ -184,30 +207,104 @@ class CollocationFeedbackCallout extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: accent.withValues(alpha: 0.45)),
       ),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            isPositive
-                ? Icons.verified_rounded
-                : Icons.tips_and_updates_rounded,
-            color: accent,
-            size: 18.r,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                isPositive
+                    ? Icons.verified_rounded
+                    : Icons.tips_and_updates_rounded,
+                color: accent,
+                size: 18.r,
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Text(
+                  message,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.sp,
+                    height: 1.4,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white : AppColors.slate800,
+                  ),
+                ),
+              ),
+            ],
           ),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              message,
+          if (showAlternatives) ...[
+            SizedBox(height: 8.h),
+            Text(
+              context.tr(
+                'collocations_ui.pairs_instead_with',
+                args: [testedWord!],
+                fallback: 'Instead, $testedWord pairs with:',
+              ),
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                height: 1.4,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white : AppColors.slate800,
+                fontSize: 11.5.sp,
+                fontWeight: FontWeight.w800,
+                color: isDark ? AppColors.amber400 : AppColors.amber900,
               ),
             ),
-          ),
+            SizedBox(height: 6.h),
+            Wrap(
+              spacing: 6.w,
+              runSpacing: 6.h,
+              children: alternativePairs.map((pair) {
+                return Semantics(
+                  button: onSpeakAlternative != null,
+                  label: 'Hear alternative pair $pair',
+                  child: ScaleButton(
+                    debounceDuration: const Duration(milliseconds: 120),
+                    onTap: onSpeakAlternative != null
+                        ? () => onSpeakAlternative!(pair)
+                        : null,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 5.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? AppColors.slate900
+                            : Colors.white.withValues(alpha: 0.85),
+                        borderRadius: BorderRadius.circular(10.r),
+                        border: Border.all(
+                          color: accent.withValues(alpha: 0.5),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.volume_up_rounded,
+                            size: 14.r,
+                            color: accent,
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            pair,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? Colors.white : AppColors.slate900,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
         ],
       ),
     );

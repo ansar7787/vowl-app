@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/collocations/data/collocation_mistake_vault.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 
 typedef CollocationsLearnLoader =
@@ -13,12 +14,15 @@ typedef CollocationsLearnLoader =
 class CollocationsLearnController {
   final CollocationsLearnLoader? _loader;
   final AssetBundle? _bundle;
+  final CollocationMistakeVault _mistakeVault;
 
   CollocationsLearnController({
     CollocationsLearnLoader? loader,
     AssetBundle? bundle,
+    CollocationMistakeVault? mistakeVault,
   }) : _loader = loader,
-       _bundle = bundle;
+       _bundle = bundle,
+       _mistakeVault = mistakeVault ?? CollocationMistakeVault();
 
   final ValueNotifier<bool> isLoading = ValueNotifier(true);
   final ValueNotifier<String?> errorMessage = ValueNotifier(null);
@@ -31,11 +35,13 @@ class CollocationsLearnController {
   final ValueNotifier<int> naturalnessScore = ValueNotifier(0);
   final ValueNotifier<String?> feedbackMessage = ValueNotifier(null);
   final ValueNotifier<bool?> lastTestNatural = ValueNotifier(null);
+  final ValueNotifier<List<String>> alternativePairs = ValueNotifier(const []);
   final ValueNotifier<bool> isUnlocked = ValueNotifier(false);
   final ValueNotifier<Set<String>> testedWords = ValueNotifier(const {});
   final ValueNotifier<int> shakeCount = ValueNotifier(0);
   final ValueNotifier<bool> showLockedNudge = ValueNotifier(false);
   final ValueNotifier<String?> activeAudioLabel = ValueNotifier(null);
+  final ValueNotifier<List<String>> trickyPairs = ValueNotifier(const []);
 
   Timer? _nudgeTimer;
   Timer? _audioHighlightTimer;
@@ -67,6 +73,7 @@ class CollocationsLearnController {
         items.value = loaded;
         currentIndex.value = 0;
         _resetCardState();
+        unawaited(_loadTrickyPairs());
       }
     } catch (_) {
       if (_disposed) return;
@@ -79,6 +86,13 @@ class CollocationsLearnController {
     }
   }
 
+  Future<void> _loadTrickyPairs() async {
+    final storedTricky = await _mistakeVault.loadTrickyPairs();
+    if (!_disposed) {
+      trickyPairs.value = storedTricky;
+    }
+  }
+
   void testCandidate(CollocationNaturalnessTest candidate) {
     final item = currentItem;
     if (_disposed || item == null) return;
@@ -87,6 +101,9 @@ class CollocationsLearnController {
     naturalnessScore.value = candidate.naturalnessScore.clamp(0, 100);
     feedbackMessage.value = candidate.feedback;
     lastTestNatural.value = candidate.isNatural;
+    alternativePairs.value = candidate.isNatural
+        ? const []
+        : candidate.alternativePairs;
     showLockedNudge.value = false;
     testedWords.value = {...testedWords.value, candidate.word};
 
@@ -140,6 +157,15 @@ class CollocationsLearnController {
     _resetCardState();
   }
 
+  /// Dismisses a reviewed tricky pair from both UI state and local vault.
+  Future<void> dismissTrickyPair(String pair) async {
+    if (_disposed) return;
+    final remaining = await _mistakeVault.clearPair(pair);
+    if (!_disposed) {
+      trickyPairs.value = remaining;
+    }
+  }
+
   void _resetCardState() {
     _nudgeTimer?.cancel();
     _audioHighlightTimer?.cancel();
@@ -147,6 +173,7 @@ class CollocationsLearnController {
     naturalnessScore.value = 0;
     feedbackMessage.value = null;
     lastTestNatural.value = null;
+    alternativePairs.value = const [];
     isUnlocked.value = false;
     testedWords.value = const {};
     showLockedNudge.value = false;
@@ -181,10 +208,12 @@ class CollocationsLearnController {
     naturalnessScore.dispose();
     feedbackMessage.dispose();
     lastTestNatural.dispose();
+    alternativePairs.dispose();
     isUnlocked.dispose();
     testedWords.dispose();
     shakeCount.dispose();
     showLockedNudge.dispose();
     activeAudioLabel.dispose();
+    trickyPairs.dispose();
   }
 }

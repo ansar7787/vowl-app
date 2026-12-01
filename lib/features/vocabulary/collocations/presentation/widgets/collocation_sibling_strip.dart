@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 
 /// Core rule card + clickable TTS sibling pair chips shown once a Learn pair unlocks.
@@ -53,7 +54,10 @@ class CollocationSiblingStrip extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'WHY THIS PATTERN WORKS',
+                        context.tr(
+                          'collocations_ui.why_pattern_works',
+                          fallback: 'WHY THIS PATTERN WORKS',
+                        ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 11.sp,
@@ -97,7 +101,10 @@ class CollocationSiblingStrip extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'TAP TO HEAR SIMILAR NATURAL PAIRS',
+                  context.tr(
+                    'collocations_ui.tap_hear_siblings',
+                    fallback: 'TAP TO HEAR SIMILAR NATURAL PAIRS',
+                  ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 11.sp,

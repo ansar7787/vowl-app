@@ -1,22 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/features/vocabulary/collocations/data/collocation_mistake_vault.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/pages/collocations_learn_screen.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_glue_lab_card.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_sibling_strip.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_tricky_pairs_banner.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
 
   const items = [
     CollocationLearnItem(
       id: 'L1_Q1',
       level: 1,
       cefr: 'A2',
+      register: 'Workplace',
       topicEmoji: '🚗',
       sceneLabel: 'Morning Commute',
       anchor: 'HEAVY',
@@ -29,6 +37,7 @@ void main() {
           isNatural: false,
           naturalnessScore: 20,
           feedback: "'Big traffic' is clunky.",
+          alternativePairs: ['big city', 'big deal'],
         ),
         CollocationNaturalnessTest(
           word: 'HEAVY',
@@ -150,10 +159,13 @@ void main() {
       findsOneWidget,
     );
 
-    // Tap clunky word -> stays locked
+    // Tap clunky word -> stays locked & shows alternative pairs
     await tester.tap(find.text('BIG'));
     await tester.pumpAndSettle();
+    expect(find.text('Workplace'), findsOneWidget);
     expect(find.text('Clunky Translation (20%)'), findsOneWidget);
+    expect(find.text('Instead, BIG pairs with:'), findsOneWidget);
+    expect(find.text('big city'), findsOneWidget);
     expect(find.byType(CollocationSiblingStrip), findsNothing);
 
     // Tap natural word -> unlocks 100% Native Match + siblings
@@ -182,5 +194,30 @@ void main() {
     await tester.tap(find.text('Start Practice'));
     await tester.pumpAndSettle();
     expect(completed, isTrue);
+  });
+
+  testWidgets('surfaces and dismisses missed tricky pairs from local vault', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      CollocationMistakeVault.storageKey: ['make a decision'],
+    });
+    await tester.pumpWidget(
+      wrap(CollocationsLearnScreen(level: 1, loader: (_) async => items)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CollocationTrickyPairsBanner), findsOneWidget);
+    expect(find.text('make a decision'), findsOneWidget);
+
+    final dismissFinder = find.descendant(
+      of: find.byType(CollocationTrickyPairsBanner),
+      matching: find.byIcon(Icons.close_rounded),
+    );
+    await tester.ensureVisible(dismissFinder);
+    await tester.pumpAndSettle();
+    await tester.tap(dismissFinder);
+    await tester.pumpAndSettle();
+    expect(find.byType(CollocationTrickyPairsBanner), findsNothing);
   });
 }

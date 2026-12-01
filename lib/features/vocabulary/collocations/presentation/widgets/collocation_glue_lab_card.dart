@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_glue_lab_parts.dart';
 
@@ -14,12 +15,14 @@ class CollocationGlueLabCard extends StatelessWidget {
   final int naturalnessScore;
   final String? feedbackMessage;
   final bool? lastTestNatural;
+  final List<String> alternativePairs;
   final bool isUnlocked;
   final Set<String> testedWords;
   final int shakeCount;
   final bool showLockedNudge;
   final Color primaryColor;
   final ValueChanged<CollocationNaturalnessTest> onTestCandidate;
+  final ValueChanged<String>? onSpeakAlternative;
 
   const CollocationGlueLabCard({
     super.key,
@@ -28,12 +31,14 @@ class CollocationGlueLabCard extends StatelessWidget {
     required this.naturalnessScore,
     required this.feedbackMessage,
     required this.lastTestNatural,
+    this.alternativePairs = const [],
     required this.isUnlocked,
     required this.testedWords,
     required this.shakeCount,
     required this.showLockedNudge,
     required this.primaryColor,
     required this.onTestCandidate,
+    this.onSpeakAlternative,
   });
 
   @override
@@ -115,6 +120,30 @@ class CollocationGlueLabCard extends StatelessWidget {
                         ),
                       ),
                     ),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.emerald500.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Text(
+                        context.tr(
+                          'collocations_ui.register_${item.register.toLowerCase()}',
+                          fallback: item.register,
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w700,
+                          color: isDark
+                              ? AppColors.emerald400
+                              : AppColors.emerald600,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -151,7 +180,10 @@ class CollocationGlueLabCard extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Text(
-            'TAP A WORD TO TEST HOW NATURAL IT SOUNDS',
+            context.tr(
+              'collocations_ui.tap_word_to_test',
+              fallback: 'TAP A WORD TO TEST HOW NATURAL IT SOUNDS',
+            ),
             textAlign: TextAlign.center,
             softWrap: true,
             style: TextStyle(
@@ -279,11 +311,18 @@ class CollocationGlueLabCard extends StatelessWidget {
             SizedBox(height: 14.h),
             CollocationFeedbackCallout(
               message: showLockedNudge
-                  ? 'Test the word keys above to lock the 100% natural match first!'
+                  ? context.tr(
+                      'collocations_ui.locked_nudge',
+                      fallback:
+                          'Test the word keys above to lock the 100% natural match first!',
+                    )
                   : feedbackMessage!,
               isPositive: lastTestNatural == true && !showLockedNudge,
               isDark: isDark,
               reduceMotion: reduceMotion,
+              testedWord: showLockedNudge ? null : testedWord,
+              alternativePairs: showLockedNudge ? const [] : alternativePairs,
+              onSpeakAlternative: onSpeakAlternative,
             ),
           ],
         ],

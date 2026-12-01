@@ -180,6 +180,7 @@ class _CollocationsScreenState extends State<CollocationsScreen>
                                   _controller.sentence1Locked,
                                   _controller.sentence2Locked,
                                   _controller.comboStreak,
+                                  _controller.bestStreak,
                                   _controller.sessionXpBonus,
                                   _controller.flashStatus,
                                   _controller.shakeCount,
@@ -202,6 +203,7 @@ class _CollocationsScreenState extends State<CollocationsScreen>
                                     sentence2Locked:
                                         _controller.sentence2Locked.value,
                                     comboStreak: _controller.comboStreak.value,
+                                    bestStreak: _controller.bestStreak.value,
                                     sessionXpBonus:
                                         _controller.sessionXpBonus.value,
                                     flashStatus: _controller.flashStatus.value,
