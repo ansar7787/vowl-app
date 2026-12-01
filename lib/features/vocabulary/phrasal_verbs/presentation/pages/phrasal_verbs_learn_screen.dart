@@ -156,12 +156,29 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
     }
 
     final item = items[currentIndex.clamp(0, items.length - 1)];
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Padding(
+            padding: EdgeInsets.only(bottom: 10.h),
+            child: Text(
+              'Tap particles to see meanings shift, then test word order below.',
+              textAlign: TextAlign.center,
+              softWrap: true,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
+                color: isDark
+                    ? const Color(0xFF94A3B8)
+                    : const Color(0xFF64748B),
+              ),
+            ),
+          ),
           ValueListenableBuilder<int>(
             valueListenable: _controller.selectedParticleIndex,
             builder: (context, selectedParticleIdx, _) {

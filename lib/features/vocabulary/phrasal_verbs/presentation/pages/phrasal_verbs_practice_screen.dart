@@ -156,6 +156,11 @@ class _PhrasalVerbsPracticeScreenState
 
     final ex = exercises[currentIndex.clamp(0, exercises.length - 1)];
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final String modeBadge = switch (ex) {
+      ActionDominoExercise _ => '⚡ ACTION DOMINO',
+      SplitOrStickExercise _ => '🔀 SPLIT OR STICK',
+      DailyPairExercise _ => '🔄 DAILY PAIR',
+    };
 
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -169,6 +174,49 @@ class _PhrasalVerbsPracticeScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Padding(
+                  padding: EdgeInsets.only(bottom: 10.h),
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8.w,
+                    runSpacing: 6.h,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 4.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: primaryColor.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
+                        child: Text(
+                          modeBadge,
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.6,
+                            color: primaryColor,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '${currentIndex + 1} of ${exercises.length}',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
+                          color: isDark
+                              ? AppColors.slate300
+                              : AppColors.slate600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 // Hint Banner (toggled via PracticePhaseScaffold AppBar bulb)
                 ValueListenableBuilder<bool>(
                   valueListenable: _controller.hintVisible,

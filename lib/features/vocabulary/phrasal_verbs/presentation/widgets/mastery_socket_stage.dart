@@ -48,38 +48,34 @@ class MasterySocketStage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Formal clue + Combo Streak HUD
-        Row(
+        // Beat indicator + Combo Streak HUD
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8.w,
+          runSpacing: 6.h,
           children: [
-            Text(quest.topicEmoji ?? '🎯', style: TextStyle(fontSize: 22.sp)),
-            SizedBox(width: 8.w),
-            if (formalClue != null && formalClue.isNotEmpty)
-              Flexible(
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 5.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: primaryColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(10.r),
-                  ),
-                  child: Text(
-                    'Clue: ≈ $formalClue',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
-                      color: primaryColor,
-                    ),
-                  ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+              decoration: BoxDecoration(
+                color: primaryColor.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: Text(
+                'BEAT 1/2 • PARTICLE SNAP',
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.7,
+                  color: primaryColor,
                 ),
               ),
-            const Spacer(),
+            ),
             if (comboStreak >= 2)
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
                   color: AppColors.amber500.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(10.r),
@@ -103,6 +99,38 @@ class MasterySocketStage extends StatelessWidget {
           ],
         ),
 
+        if (formalClue != null && formalClue.isNotEmpty) ...[
+          SizedBox(height: 8.h),
+          Row(
+            children: [
+              Text(quest.topicEmoji ?? '🎯', style: TextStyle(fontSize: 20.sp)),
+              SizedBox(width: 8.w),
+              Flexible(
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 5.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: primaryColor.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(10.r),
+                  ),
+                  child: Text(
+                    'Clue: ≈ $formalClue',
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w700,
+                      color: primaryColor,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+
         SizedBox(height: 12.h),
 
         // Drop Socket Card
@@ -113,9 +141,6 @@ class MasterySocketStage extends StatelessWidget {
           builder: (context, candidateData, _) {
             final isHovering = candidateData.isNotEmpty;
             final slotText = selectedParticle ?? '?';
-            final filledSentence = sentence.contains('___')
-                ? sentence.replaceFirst('___', '[ $slotText ]')
-                : sentence;
 
             return AnimatedContainer(
               duration: const Duration(milliseconds: 180),
@@ -135,17 +160,11 @@ class MasterySocketStage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    filledSentence,
-                    textAlign: TextAlign.center,
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                      height: 1.45,
-                      color: isDark ? Colors.white : AppColors.slate900,
-                    ),
+                  _buildHighlightedSentence(
+                    sentence: sentence,
+                    slotText: slotText,
+                    isDark: isDark,
+                    accent: isHovering ? AppColors.emerald500 : primaryColor,
                   ),
                   SizedBox(height: 14.h),
                   Center(
@@ -202,79 +221,133 @@ class MasterySocketStage extends StatelessWidget {
 
         SizedBox(height: 12.h),
 
-        // 4 Draggable + Tappable Particle Keys (>=48dp height, wrap-safe)
-        Wrap(
-          spacing: 10.w,
-          runSpacing: 10.h,
-          alignment: WrapAlignment.center,
-          children: options.map((opt) {
-            final upperOpt = opt.toUpperCase();
-            final isPicked = selectedParticle?.toUpperCase() == upperOpt;
-            final isHintGlow = hintUsed && !isAnswered && upperOpt == correct;
-            final isWrongPicked = isAnswered && isCorrect == false && isPicked;
+        // 4 Draggable + Tappable Particle Keys (>=48dp height, symmetrical 2x2)
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final spacing = 10.w;
+            final tileWidth = ((constraints.maxWidth - spacing) / 2).clamp(
+              110.0,
+              260.0,
+            );
+            return Wrap(
+              spacing: spacing,
+              runSpacing: 10.h,
+              alignment: WrapAlignment.center,
+              children: options.map((opt) {
+                final upperOpt = opt.toUpperCase();
+                final isPicked = selectedParticle?.toUpperCase() == upperOpt;
+                final isHintGlow =
+                    hintUsed && !isAnswered && upperOpt == correct;
+                final isWrongPicked =
+                    isAnswered && isCorrect == false && isPicked;
 
-            final Color bg;
-            final Color border;
-            final Color fg;
-            if (isWrongPicked) {
-              bg = AppColors.rose500;
-              border = AppColors.rose500;
-              fg = Colors.white;
-            } else if (isHintGlow) {
-              bg = AppColors.emerald500.withValues(alpha: 0.14);
-              border = AppColors.emerald500;
-              fg = isDark ? Colors.white : AppColors.slate900;
-            } else {
-              bg = isDark ? AppColors.slate900 : Colors.white;
-              border = primaryColor.withValues(alpha: 0.35);
-              fg = isDark ? Colors.white : AppColors.slate900;
-            }
+                final Color bg;
+                final Color border;
+                final Color fg;
+                if (isWrongPicked) {
+                  bg = AppColors.rose500;
+                  border = AppColors.rose500;
+                  fg = Colors.white;
+                } else if (isHintGlow) {
+                  bg = AppColors.emerald500.withValues(alpha: 0.14);
+                  border = AppColors.emerald500;
+                  fg = isDark ? Colors.white : AppColors.slate900;
+                } else {
+                  bg = isDark ? AppColors.slate900 : Colors.white;
+                  border = primaryColor.withValues(alpha: 0.35);
+                  fg = isDark ? Colors.white : AppColors.slate900;
+                }
 
-            final chip = ScaleButton(
-              debounceDuration: const Duration(milliseconds: 180),
-              onTap: isAnswered ? null : () => onParticleSubmit(opt),
-              child: Container(
-                constraints: BoxConstraints(minWidth: 132.w, minHeight: 52.h),
-                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-                decoration: BoxDecoration(
-                  color: bg,
-                  borderRadius: BorderRadius.circular(14.r),
-                  border: Border.all(
-                    color: border,
-                    width: isHintGlow ? 2 : 1.4,
-                  ),
-                ),
-                child: Center(
-                  widthFactor: 1,
-                  child: Text(
-                    upperOpt,
-                    textAlign: TextAlign.center,
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w800,
-                      color: fg,
-                      letterSpacing: 0.6,
+                final chip = ScaleButton(
+                  debounceDuration: const Duration(milliseconds: 180),
+                  onTap: isAnswered ? null : () => onParticleSubmit(opt),
+                  child: Container(
+                    width: tileWidth,
+                    constraints: BoxConstraints(minHeight: 54.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 12.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: bg,
+                      borderRadius: BorderRadius.circular(14.r),
+                      border: Border.all(
+                        color: border,
+                        width: isHintGlow ? 2 : 1.4,
+                      ),
+                    ),
+                    child: Center(
+                      child: Text(
+                        upperOpt,
+                        textAlign: TextAlign.center,
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 15.sp,
+                          fontWeight: FontWeight.w800,
+                          color: fg,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-            );
+                );
 
-            if (isAnswered) return chip;
-            return Draggable<String>(
-              data: opt,
-              feedback: Material(
-                color: Colors.transparent,
-                child: Opacity(opacity: 0.9, child: chip),
-              ),
-              childWhenDragging: Opacity(opacity: 0.35, child: chip),
-              child: chip,
+                if (isAnswered) return chip;
+                return Draggable<String>(
+                  data: opt,
+                  feedback: Material(
+                    color: Colors.transparent,
+                    child: SizedBox(
+                      width: tileWidth,
+                      child: Opacity(opacity: 0.92, child: chip),
+                    ),
+                  ),
+                  childWhenDragging: Opacity(opacity: 0.35, child: chip),
+                  child: chip,
+                );
+              }).toList(),
             );
-          }).toList(),
+          },
         ),
       ],
+    );
+  }
+
+  Widget _buildHighlightedSentence({
+    required String sentence,
+    required String slotText,
+    required bool isDark,
+    required Color accent,
+  }) {
+    final baseStyle = TextStyle(
+      fontFamily: 'Outfit',
+      fontSize: 16.sp,
+      fontWeight: FontWeight.w600,
+      height: 1.45,
+      color: isDark ? Colors.white : AppColors.slate900,
+    );
+    final idx = sentence.indexOf('___');
+    if (idx < 0) {
+      return Text(sentence, textAlign: TextAlign.center, style: baseStyle);
+    }
+    return Text.rich(
+      TextSpan(
+        style: baseStyle,
+        children: [
+          TextSpan(text: sentence.substring(0, idx)),
+          TextSpan(
+            text: '[ $slotText ]',
+            style: baseStyle.copyWith(
+              color: accent,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          TextSpan(text: sentence.substring(idx + 3)),
+        ],
+      ),
+      textAlign: TextAlign.center,
+      softWrap: true,
     );
   }
 }

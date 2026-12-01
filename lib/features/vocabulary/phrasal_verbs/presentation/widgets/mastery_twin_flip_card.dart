@@ -47,6 +47,29 @@ class MasteryTwinFlipCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Padding(
+            padding: EdgeInsets.only(bottom: 10.h),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: primaryColor.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Text(
+                  'BEAT 2/2 • TWIN FLIP',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 10.5.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.6,
+                    color: primaryColor,
+                  ),
+                ),
+              ),
+            ),
+          ),
           Row(
             children: [
               Container(
@@ -134,8 +157,11 @@ class MasteryTwinFlipCard extends StatelessWidget {
 
           SizedBox(height: 12.h),
 
-          ...options.map((choice) {
+          ...options.asMap().entries.map((entry) {
+            final idx = entry.key;
+            final choice = entry.value;
             final isPicked = selectedChoice == choice;
+            final keycap = String.fromCharCode(65 + idx);
             return Padding(
               padding: EdgeInsets.only(bottom: 10.h),
               child: ScaleButton(
@@ -145,10 +171,10 @@ class MasteryTwinFlipCard extends StatelessWidget {
                     : () => onSelectChoice(choice),
                 child: Container(
                   width: double.infinity,
-                  constraints: BoxConstraints(minHeight: 52.h),
+                  constraints: BoxConstraints(minHeight: 54.h),
                   padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 14.h,
+                    horizontal: 14.w,
+                    vertical: 12.h,
                   ),
                   decoration: BoxDecoration(
                     color: isPicked
@@ -162,18 +188,44 @@ class MasteryTwinFlipCard extends StatelessWidget {
                       width: 1.4,
                     ),
                   ),
-                  child: Text(
-                    choice,
-                    textAlign: TextAlign.center,
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w700,
-                      color: isPicked
-                          ? Colors.white
-                          : (isDark ? Colors.white : AppColors.slate900),
-                    ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 28.w,
+                        height: 28.w,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: isPicked
+                              ? Colors.white.withValues(alpha: 0.22)
+                              : primaryColor.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                        child: Text(
+                          keycap,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w800,
+                            color: isPicked ? Colors.white : primaryColor,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 12.w),
+                      Expanded(
+                        child: Text(
+                          choice,
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w700,
+                            color: isPicked
+                                ? Colors.white
+                                : (isDark ? Colors.white : AppColors.slate900),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

@@ -51,7 +51,21 @@ class PracticeDailyPairView extends StatelessWidget {
           isDark: isDark,
           onSelect: (p) => onSelectStep(1, p),
         ),
-        SizedBox(height: 12.h),
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: 6.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.south_rounded,
+                size: 18.r,
+                color: step1Choice == exercise.step1Target
+                    ? AppColors.emerald500
+                    : primaryColor.withValues(alpha: 0.7),
+              ),
+            ],
+          ),
+        ),
         _PairStepCard(
           stepNumber: 2,
           cue: exercise.step2Cue,

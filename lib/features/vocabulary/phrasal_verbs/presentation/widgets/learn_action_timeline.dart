@@ -50,6 +50,21 @@ class LearnActionTimeline extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // Top level + grammar pills
+          Wrap(
+            spacing: 6.w,
+            runSpacing: 4.h,
+            children: [
+              _buildPill(item.cefr, primaryColor, isDark),
+              _buildPill(
+                item.separable ? 'Separable' : 'Inseparable',
+                item.separable ? AppColors.emerald500 : AppColors.indigo500,
+                isDark,
+              ),
+            ],
+          ),
+          SizedBox(height: 10.h),
+
           // Top header: Emoji + Target Word + Formal Equivalent + TTS Speak
           Row(
             children: [
@@ -201,20 +216,13 @@ class LearnActionTimeline extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: _TimelineNode(
-                          emoji: active.beforeEmoji,
-                          label: active.beforeLabel,
-                          isDark: isDark,
+                        child: _buildNode(
+                          active.beforeEmoji,
+                          active.beforeLabel,
+                          isDark,
                         ),
                       ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 6.w),
-                        child: Icon(
-                          Icons.arrow_forward_rounded,
-                          size: 18.r,
-                          color: primaryColor,
-                        ),
-                      ),
+                      _buildArrow(),
                       Flexible(
                         flex: 2,
                         child: Container(
@@ -250,19 +258,12 @@ class LearnActionTimeline extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 6.w),
-                        child: Icon(
-                          Icons.arrow_forward_rounded,
-                          size: 18.r,
-                          color: primaryColor,
-                        ),
-                      ),
+                      _buildArrow(),
                       Expanded(
-                        child: _TimelineNode(
-                          emoji: active.afterEmoji,
-                          label: active.afterLabel,
-                          isDark: isDark,
+                        child: _buildNode(
+                          active.afterEmoji,
+                          active.afterLabel,
+                          isDark,
                         ),
                       ),
                     ],
@@ -279,16 +280,45 @@ class LearnActionTimeline extends StatelessWidget {
                       height: 1.35,
                     ),
                   ),
-                  SizedBox(height: 6.h),
-                  Text(
-                    '"${active.example}"',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontStyle: FontStyle.italic,
-                      color: isDark ? AppColors.slate300 : AppColors.slate600,
-                      height: 1.35,
+                  SizedBox(height: 8.h),
+                  ScaleButton(
+                    debounceDuration: const Duration(milliseconds: 180),
+                    onTap: () => onSpeak(active.example),
+                    child: Container(
+                      constraints: BoxConstraints(minHeight: 48.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 8.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark ? AppColors.slate900 : Colors.white,
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.play_circle_outline_rounded,
+                            size: 16.r,
+                            color: primaryColor,
+                          ),
+                          SizedBox(width: 8.w),
+                          Expanded(
+                            child: Text(
+                              '"${active.example}"',
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 13.sp,
+                                fontStyle: FontStyle.italic,
+                                color: isDark
+                                    ? AppColors.slate200
+                                    : AppColors.slate700,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -299,22 +329,36 @@ class LearnActionTimeline extends StatelessWidget {
       ),
     );
   }
-}
 
-class _TimelineNode extends StatelessWidget {
-  final String emoji;
-  final String label;
-  final bool isDark;
+  Widget _buildArrow() => Padding(
+    padding: EdgeInsets.symmetric(horizontal: 6.w),
+    child: Icon(Icons.arrow_forward_rounded, size: 18.r, color: primaryColor),
+  );
 
-  const _TimelineNode({
-    required this.emoji,
-    required this.label,
-    required this.isDark,
-  });
+  Widget _buildPill(String label, Color color, bool isDark) => Container(
+    padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 3.h),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: isDark ? 0.2 : 0.12),
+      borderRadius: BorderRadius.circular(8.r),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(
+        fontFamily: 'Outfit',
+        fontSize: 11.sp,
+        fontWeight: FontWeight.w800,
+        color: color,
+      ),
+    ),
+  );
 
-  @override
-  Widget build(BuildContext context) {
-    return Column(
+  Widget _buildNode(String emoji, String label, bool isDark) => Container(
+    padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
+    decoration: BoxDecoration(
+      color: isDark ? AppColors.slate900 : Colors.white,
+      borderRadius: BorderRadius.circular(12.r),
+    ),
+    child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(emoji, style: TextStyle(fontSize: 20.sp)),
@@ -331,6 +375,6 @@ class _TimelineNode extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
+    ),
+  );
 }
