@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
@@ -23,15 +25,20 @@ class ContextCluesVaultSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.slate900 : Colors.white;
+    final mediaQuery = MediaQuery.of(context);
+    final bottomInset = mediaQuery.viewPadding.bottom > 0
+        ? mediaQuery.viewPadding.bottom
+        : mediaQuery.padding.bottom;
+    final bottomPadding = math.max(20.0, 20.h) + bottomInset;
 
-    return SafeArea(
-      top: false,
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: mediaQuery.size.height * 0.85),
       child: Container(
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
-        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 20.h),
+        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, bottomPadding),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -37,6 +37,7 @@ import 'package:vowl/features/vocabulary/context_clues/presentation/pages/contex
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_mastery_screen.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_practice_screen.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_translatable_area.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_vault_sheet.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_sentence_card.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
@@ -599,6 +600,156 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Hola mundo'), findsOneWidget);
         verify(() => mockTts.preWarm(locale: 'es-ES')).called(1);
+      },
+    );
+
+    testWidgets(
+      'bottom buttons and ContextCluesVaultSheet stay clear of 48dp 3-button nav and 24dp gesture bar',
+      (tester) async {
+        final learnRaw = File(
+          'assets/curriculum/vocabulary/contextClues_learn_1_10.json',
+        ).readAsStringSync();
+        final pracRaw = File(
+          'assets/curriculum/vocabulary/contextClues_practice_1_10.json',
+        ).readAsStringSync();
+
+        for (final navBottom in [48.0, 24.0]) {
+          tester.view.physicalSize = const Size(360, 640);
+          tester.view.devicePixelRatio = 1.0;
+          tester.view.viewPadding = FakeViewPadding(bottom: navBottom);
+          tester.view.padding = FakeViewPadding(bottom: navBottom);
+          addTearDown(() {
+            tester.view.resetPhysicalSize();
+            tester.view.resetDevicePixelRatio();
+            tester.view.resetViewPadding();
+            tester.view.resetPadding();
+          });
+
+          // Learn bottom CTA clears system nav bar
+          await tester.pumpWidget(
+            ScreenUtilInit(
+              designSize: const Size(390, 844),
+              minTextAdapt: true,
+              builder: (_, _) => MaterialApp(
+                theme: AppTheme.lightTheme,
+                home: ContextCluesLearnScreen(
+                  level: 1,
+                  assetBundle: _StaticAssetBundle(learnRaw),
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final learnCtaRect = tester.getRect(
+            find.widgetWithText(ElevatedButton, 'Next Word'),
+          );
+          expect(learnCtaRect.bottom, lessThanOrEqualTo(640.0 - navBottom));
+
+          // Practice bottom CTA clears system nav bar
+          await tester.pumpWidget(
+            ScreenUtilInit(
+              designSize: const Size(390, 844),
+              minTextAdapt: true,
+              builder: (_, _) => MaterialApp(
+                theme: AppTheme.lightTheme,
+                home: ContextCluesPracticeScreen(
+                  level: 1,
+                  assetBundle: _StaticAssetBundle(pracRaw),
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final practiceCtaRect = tester.getRect(
+            find.widgetWithText(ElevatedButton, 'Next Exercise'),
+          );
+          expect(practiceCtaRect.bottom, lessThanOrEqualTo(640.0 - navBottom));
+
+          // Mastery action row clears system nav bar
+          await tester.pumpWidget(
+            MultiBlocProvider(
+              providers: [
+                BlocProvider<VocabularyBloc>.value(value: mockVocabularyBloc),
+                BlocProvider<AuthBloc>.value(value: mockAuthBloc),
+                BlocProvider<EconomyBloc>.value(value: mockEconomyBloc),
+              ],
+              child: ScreenUtilInit(
+                designSize: const Size(390, 844),
+                minTextAdapt: true,
+                builder: (_, _) => MaterialApp(
+                  key: ValueKey<String>('mastery_$navBottom'),
+                  theme: AppTheme.lightTheme,
+                  home: const ContextCluesMasteryScreen(level: 8),
+                ),
+              ),
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(seconds: 1));
+          await tester.ensureVisible(find.text('Check Answer'));
+          await tester.pump();
+          final masteryCtaRect = tester.getRect(find.text('Check Answer'));
+          expect(masteryCtaRect.bottom, lessThanOrEqualTo(640.0 - navBottom));
+
+          // ContextCluesVaultSheet extends background to bottom edge while keeping items above nav bar
+          await tester.pumpWidget(
+            ScreenUtilInit(
+              designSize: const Size(390, 844),
+              minTextAdapt: true,
+              builder: (_, _) => MaterialApp(
+                key: ValueKey<String>('vault_$navBottom'),
+                theme: AppTheme.lightTheme,
+                home: Scaffold(
+                  body: Builder(
+                    builder: (ctx) => Center(
+                      child: ElevatedButton(
+                        onPressed: () => showModalBottomSheet<void>(
+                          context: ctx,
+                          useRootNavigator: true,
+                          useSafeArea: true,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (_) => ContextCluesVaultSheet(
+                            entries: const [
+                              WeakClueEntry(
+                                word: 'reluctant',
+                                meaning: 'unwilling',
+                                clueType: 'Contrast',
+                                missCount: 1,
+                              ),
+                            ],
+                            clueStats: const [
+                              ClueTypeAccuracy(
+                                clueType: 'Contrast',
+                                attempts: 2,
+                                hits: 1,
+                              ),
+                            ],
+                            accentColor: Colors.indigo,
+                            onClearVault: () {},
+                          ),
+                        ),
+                        child: const Text('Open Vault'),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.tap(find.text('Open Vault'));
+          await tester.pumpAndSettle();
+
+          final sheetRect = tester.getRect(find.byType(ContextCluesVaultSheet));
+          expect(sheetRect.bottom, 640.0);
+          final entryRect = tester.getRect(find.text('reluctant • Contrast'));
+          expect(entryRect.bottom, lessThanOrEqualTo(640.0 - navBottom));
+
+          Navigator.of(
+            tester.element(find.byType(ContextCluesVaultSheet)),
+          ).pop();
+          await tester.pumpAndSettle();
+        }
       },
     );
   });

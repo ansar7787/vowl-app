@@ -224,22 +224,29 @@ class MasteryLetterRack extends StatelessWidget {
           SizedBox(height: 14.h),
           Row(
             children: [
-              SizedBox(
-                height: 48.h,
+              ConstrainedBox(
+                constraints: BoxConstraints(minHeight: 48.h),
                 child: OutlinedButton(
                   onPressed: (!isAnswered && hasAnyPlaced) ? onClear : null,
                   style: OutlinedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(horizontal: 14.w),
+                    minimumSize: Size(0, 48.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 14.w,
+                      vertical: 10.h,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14.r),
                     ),
                   ),
-                  child: Text(
-                    'Clear',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'Clear',
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
@@ -249,14 +256,17 @@ class MasteryLetterRack extends StatelessWidget {
                 Semantics(
                   button: true,
                   label: 'Backspace',
-                  child: SizedBox(
-                    height: 48.h,
-                    width: 48.w,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: 48.h,
+                      minWidth: 48.w,
+                    ),
                     child: OutlinedButton(
                       onPressed: (!isAnswered && hasAnyPlaced)
                           ? onBackspace
                           : null,
                       style: OutlinedButton.styleFrom(
+                        minimumSize: Size(48.w, 48.h),
                         padding: EdgeInsets.zero,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14.r),
@@ -269,30 +279,33 @@ class MasteryLetterRack extends StatelessWidget {
               ],
               SizedBox(width: 10.w),
               Expanded(
-                child: SizedBox(
-                  height: 48.h,
-                  child: ScaleButton(
-                    debounceDuration: const Duration(milliseconds: 200),
-                    onTap: (!isAnswered && isComplete) ? onLockMeaning : null,
-                    child: Container(
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: (!isAnswered && isComplete)
-                            ? primaryColor
-                            : (isDark
-                                  ? AppColors.slate800
-                                  : AppColors.slate200),
-                        borderRadius: BorderRadius.circular(14.r),
-                        boxShadow: (!isAnswered && isComplete)
-                            ? [
-                                BoxShadow(
-                                  color: primaryColor.withValues(alpha: 0.35),
-                                  blurRadius: 12,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ]
-                            : null,
-                      ),
+                child: ScaleButton(
+                  debounceDuration: const Duration(milliseconds: 200),
+                  onTap: (!isAnswered && isComplete) ? onLockMeaning : null,
+                  child: Container(
+                    constraints: BoxConstraints(minHeight: 48.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 10.h,
+                    ),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: (!isAnswered && isComplete)
+                          ? primaryColor
+                          : (isDark ? AppColors.slate800 : AppColors.slate200),
+                      borderRadius: BorderRadius.circular(14.r),
+                      boxShadow: (!isAnswered && isComplete)
+                          ? [
+                              BoxShadow(
+                                color: primaryColor.withValues(alpha: 0.35),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
                       child: Text(
                         'Check Answer',
                         style: TextStyle(
