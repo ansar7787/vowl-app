@@ -1,518 +1,1269 @@
 {
-    "gameType": "phrasalVerbs",
-    "phase": "mastery",
-    "batchIndex": 13,
-    "levels": "121-130",
-    "quests": [
-        {
-            "id": "VOC_PHRASALVERBS_L121_Q1",
-            "instruction": "Select the correct particle to complete the phrasal verb.",
-            "word": "WEIGH",
-            "hint": "This means contributing an opinion to a discussion, especially one carrying some authority or weight.",
-            "explanation": "'Weigh in (on something)' means to contribute an opinion to a discussion, often from a position of some authority or expertise, even outside your usual area.",
-            "interactionType": "choice",
-            "correctAnswer": "IN",
-            "options": [
-                "UP",
-                "IN",
-                "ON",
-                "OVER"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of adding your weight to one side of a debate, as if tipping a scale.",
-            "contextSentence": "Even though it wasn't her department, the CEO decided to weigh ___ on the marketing debate."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L121_Q2",
-            "instruction": "Choose the particle that best completes the sentence — a casual, spontaneous cousin of the phrase above.",
-            "word": "CHIME",
-            "hint": "This means adding a comment to a conversation, often spontaneously and informally.",
-            "explanation": "'Chime in' means to add a comment to a conversation, often spontaneously and informally, similar to 'weigh in' but with a more casual, less deliberate tone.",
-            "interactionType": "choice",
-            "correctAnswer": "IN",
-            "options": [
-                "UP",
-                "ON",
-                "OVER",
-                "IN"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of a bell chiming in to join others, adding a voice to the mix.",
-            "contextSentence": "Whenever the topic of politics comes up, my uncle always chimes ___ with his opinion."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L121_Q3",
-            "instruction": "Choose the phrase that fits the meaning in this context — read carefully, since the sentence rules out one option through simple logic.",
-            "word": "WEIGH",
-            "hint": "This means contributing thoughtfully after waiting for the right, considered moment, not interrupting or casually joining in.",
-            "explanation": "The clue 'waited for a pause' rules out 'cut in' (which means interrupting) and suggests a deliberate, considered contribution — better matched by 'weighed in,' especially given her authority as the most experienced engineer, rather than the more casual 'chimed in.'",
-            "interactionType": "choice",
-            "correctAnswer": "WEIGHED IN",
-            "options": [
-                "WEIGHED IN",
-                "CHIMED IN",
-                "CUT IN",
-                "BROUGHT UP"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase describes a deliberate, weighty contribution to a discussion.",
-            "contextSentence": "As the most experienced engineer in the room, she waited for a pause before ___ with her concerns."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L122_Q1",
-            "instruction": "Select the correct particle to complete the phrasal verb.",
-            "word": "BUY",
-            "hint": "This means genuinely accepting or believing in an idea, not literally purchasing anything.",
-            "explanation": "'Buy into (something)' means to genuinely accept or believe in an idea, plan, or philosophy, sometimes used slightly critically to suggest accepting it a little too readily.",
-            "interactionType": "choice",
-            "correctAnswer": "INTO",
-            "options": [
-                "IN",
-                "UP",
-                "INTO",
-                "ON"
-            ],
-            "literalVsFigurative": "Figurative: no money changes hands — the phrase compares genuine belief in an idea to investing in it.",
-            "contextSentence": "Not everyone on the team buys ___ the new strategy yet."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L122_Q2",
-            "instruction": "Choose the correct particle to complete the phrasal verb — this version shows belief growing after seeing evidence.",
-            "word": "BUY",
-            "hint": "This means gradually coming to genuinely believe in something, especially after seeing proof.",
-            "explanation": "This reinforces 'buy into' describing skeptics gradually accepting an idea once presented with results, a natural pattern for genuine persuasion based on evidence.",
-            "interactionType": "choice",
-            "correctAnswer": "INTO",
-            "options": [
-                "IN",
-                "INTO",
-                "UP",
-                "ON"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase compares developing genuine belief to investing trust in an idea.",
-            "contextSentence": "After seeing the results, even the skeptics started to buy ___ the new approach."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L122_Q3",
-            "instruction": "Choose the correct particle to complete the phrasal verb in this negative sentence.",
-            "word": "BUY",
-            "hint": "This means rejecting a claim you find unconvincing.",
-            "explanation": "This reinforces 'buy into' in the negative — 'don't buy into' — expressing skepticism toward a specific claim about money and happiness.",
-            "interactionType": "choice",
-            "correctAnswer": "INTO",
-            "options": [
-                "IN",
-                "UP",
-                "ON",
-                "INTO"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase describes declining to accept an idea as true.",
-            "contextSentence": "I don't buy ___ the idea that money alone makes people happy."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L123_Q1",
-            "instruction": "Select the correct particle to complete the phrasal verb.",
-            "word": "HAMMER",
-            "hint": "This means reaching an agreement after long, difficult negotiation.",
-            "explanation": "'Hammer out (something)' means to reach an agreement after extended, often difficult negotiation, evoking the image of shaping something through repeated, forceful effort.",
-            "interactionType": "choice",
-            "correctAnswer": "OUT",
-            "options": [
-                "UP",
-                "OVER",
-                "OUT",
-                "THROUGH"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of a blacksmith shaping raw metal through repeated, forceful blows into its final form.",
-            "contextSentence": "After twelve hours of talks, the two sides finally hammered ___ an agreement."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L123_Q2",
-            "instruction": "Choose the phrase that fits the meaning in this context — this suits building a full agreement from scratch, not polishing small remaining details.",
-            "word": "HAMMER",
-            "hint": "This means negotiating a completely new agreement from the ground up, not just finalizing small remaining points.",
-            "explanation": "'Hammer out' fits negotiating major terms from scratch, such as building an entire merger agreement. 'Iron out' would suit smoothing over a few small remaining details, not constructing a full deal 'from nothing.'",
-            "interactionType": "choice",
-            "correctAnswer": "HAMMERED OUT",
-            "options": [
-                "HAMMERED OUT",
-                "IRONED OUT",
-                "SORTED OUT",
-                "WORKED OUT"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase compares building a full agreement through sustained, difficult effort to forging metal.",
-            "contextSentence": "The lawyers spent all week trying to ___ the terms of the merger from nothing."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L123_Q3",
-            "instruction": "Choose the correct particle to complete the phrasal verb.",
-            "word": "HAMMER",
-            "hint": "This means finally reaching a compromise after a long, effortful process.",
-            "explanation": "This reinforces 'hammer out' describing a lengthy committee process that eventually produced an acceptable compromise for everyone involved.",
-            "interactionType": "choice",
-            "correctAnswer": "OUT",
-            "options": [
-                "UP",
-                "OVER",
-                "THROUGH",
-                "OUT"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase compares reaching a hard-won compromise to shaping something through sustained effort.",
-            "contextSentence": "It took months, but the committee eventually hammered ___ a compromise everyone could accept."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L124_Q1",
-            "instruction": "Select the correct particle to complete the phrasal verb.",
-            "word": "DRUM",
-            "hint": "This means actively generating support or interest through effort and promotion.",
-            "explanation": "'Drum up (something)' means to actively generate support, interest, or business, typically through deliberate promotional effort, such as organizing an event.",
-            "interactionType": "choice",
-            "correctAnswer": "UP",
-            "options": [
-                "OUT",
-                "UP",
-                "ON",
-                "OVER"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of drumming loudly to attract a crowd's attention.",
-            "contextSentence": "The charity organized a bake sale to drum ___ support for the new shelter."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L124_Q2",
-            "instruction": "Choose the phrase that fits the meaning in this context — this suits active promotional effort, not a gradual, natural increase.",
-            "word": "DRUM",
-            "hint": "This means actively generating clients through deliberate effort, not a slow, natural increase over time.",
-            "explanation": "'Drum up' fits actively generating clients through effort like networking and cold calls. 'Build up' would suggest a more gradual, natural increase rather than a deliberate promotional campaign.",
-            "interactionType": "choice",
-            "correctAnswer": "DRUMMED UP",
-            "options": [
-                "DRUMMED UP",
-                "BUILT UP",
-                "BROUGHT ABOUT",
-                "SET UP"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase compares generating clients through active effort to drumming to attract a crowd.",
-            "contextSentence": "Through months of active networking and cold calls, she managed to ___ enough clients to launch her business."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L124_Q3",
-            "instruction": "Choose the correct particle to complete the phrasal verb.",
-            "word": "DRUM",
-            "hint": "This means generating excitement through a deliberate promotional effort.",
-            "explanation": "This reinforces 'drum up' describing a band's social media campaign, a deliberate effort to generate excitement before a tour.",
-            "interactionType": "choice",
-            "correctAnswer": "UP",
-            "options": [
-                "OUT",
-                "ON",
-                "UP",
-                "OVER"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase compares generating excitement to drumming loudly for attention.",
-            "contextSentence": "The band drummed ___ excitement for their tour through a clever social media campaign."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L125_Q1",
-            "instruction": "Select the correct particle to complete the phrasal verb.",
-            "word": "ROLL",
-            "hint": "This means officially launching or introducing something new, especially to a wide audience.",
-            "explanation": "'Roll out (something)' means to officially launch or introduce something new, often to a broad audience, such as a software update reaching all users.",
-            "interactionType": "choice",
-            "correctAnswer": "OUT",
-            "options": [
-                "UP",
-                "OUT",
-                "ON",
-                "OVER"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of unrolling a long carpet, gradually revealing the whole thing to everyone.",
-            "contextSentence": "The company plans to roll ___ the new software update next month."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L125_Q2",
-            "instruction": "Choose the correct particle to complete the phrasal verb — this is the opposite process from launching something.",
-            "word": "PHASE",
-            "hint": "This means gradually discontinuing something over time, the opposite of launching it.",
-            "explanation": "'Phase out (something)' means to gradually discontinue it over time, rather than stopping it abruptly. It forms a natural opposite pair with 'roll out,' which introduces something new.",
-            "interactionType": "choice",
-            "correctAnswer": "OUT",
-            "options": [
-                "DOWN",
-                "AWAY",
-                "IN",
-                "OUT"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of something disappearing gradually across successive stages, or phases.",
-            "contextSentence": "Older models will be phased ___ over the next two years."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L125_Q3",
-            "instruction": "Choose the correct particle to complete the phrasal verb — this describes something being discontinued, the opposite of what's being introduced elsewhere in the sentence.",
-            "word": "PHASE",
-            "hint": "This means the older, outdated version being gradually discontinued, opposite to the new version being introduced.",
-            "explanation": "This reinforces 'phase out' inside a sentence that also mentions something new being introduced — a nice contrast, since 'roll out' would fit the new packaging half, while 'phase out' fits the old packaging's gradual disappearance.",
-            "interactionType": "choice",
-            "correctAnswer": "OUT",
-            "options": [
-                "DOWN",
-                "AWAY",
-                "OUT",
-                "IN"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase describes something gradually disappearing over successive stages.",
-            "contextSentence": "While the new eco-friendly packaging is being introduced everywhere, the outdated plastic version is finally being phased ___."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L126_Q1",
-            "instruction": "Select the correct particle to complete the phrasal verb — this means finalizing the last remaining details of a project.",
-            "word": "TIE",
-            "hint": "This means finalizing the last remaining details of a project or plan.",
-            "explanation": "'Tie up (loose ends)' means to finalize the last remaining small details of a project, so nothing is left unfinished before moving on or taking a break.",
-            "interactionType": "choice",
-            "correctAnswer": "UP",
-            "options": [
-                "UP",
-                "OUT",
-                "OVER",
-                "DOWN"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of securely tying the last loose strings of a package before it's complete.",
-            "contextSentence": "Before the holidays, we need to tie ___ a few loose ends on this project."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L126_Q2",
-            "instruction": "Choose the correct particle to complete the phrasal verb — a different sense: being busy and unavailable.",
-            "word": "TIE",
-            "hint": "This means being busy and unavailable, often used in the passive: 'tied up.'",
-            "explanation": "'Tied up' can also mean being busy and unavailable, quite different from finalizing a project's final details. The same phrase carries two genuinely different everyday meanings.",
-            "interactionType": "choice",
-            "correctAnswer": "UP",
-            "options": [
-                "OUT",
-                "UP",
-                "OVER",
-                "DOWN"
-            ],
-            "literalVsFigurative": "Figurative: no one is literally restrained — the phrase compares being unavailable to being bound and unable to move freely.",
-            "contextSentence": "I'm sorry, I can't talk right now — I'm tied ___ in back-to-back meetings all afternoon."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L126_Q3",
-            "instruction": "Choose the correct particle to complete the phrasal verb — notice how this sentence could reasonably suggest either meaning you've just learned.",
-            "word": "TIE",
-            "hint": "This fits both the 'busy' sense and the 'finalizing details' sense — here, the ongoing nature of the work points toward being occupied.",
-            "explanation": "This sentence works with either sense of 'tied up' you've just learned: she could be busy with budget work, or finalizing its last details. The mention of still 'hoping to wrap it up' suggests she's currently occupied by ongoing work, though a listener would often just ask which sense was meant.",
-            "interactionType": "choice",
-            "correctAnswer": "UP",
-            "options": [
-                "OUT",
-                "OVER",
-                "DOWN",
-                "UP"
-            ],
-            "literalVsFigurative": "Figurative, as before — the same phrase can describe either being occupied or completing final details, depending on context.",
-            "contextSentence": "She's been tied ___ with the final budget details all week, but she's hoping to wrap it all up by Friday."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L127_Q1",
-            "instruction": "Select the correct particle to complete the phrasal verb.",
-            "word": "FLESH",
-            "hint": "This means adding detail to a rough or basic idea to make it more complete.",
-            "explanation": "'Flesh out (something)' means to add detail to a rough or skeletal plan, developing it into something fuller and more complete.",
-            "interactionType": "choice",
-            "correctAnswer": "OUT",
-            "options": [
-                "OUT",
-                "UP",
-                "OVER",
-                "IN"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of adding flesh to a bare skeleton to create a complete body.",
-            "contextSentence": "The initial proposal was solid, but we need to flesh ___ the implementation details."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L127_Q2",
-            "instruction": "Choose the correct particle to complete the phrasal verb — this means explaining something with total clarity, leaving nothing vague.",
-            "word": "SPELL",
-            "hint": "This means explaining something in complete, explicit detail, leaving no room for confusion.",
-            "explanation": "'Spell out (something)' means to explain it so explicitly and clearly that there's no ambiguity left, often used for contracts, instructions, or rules.",
-            "interactionType": "choice",
-            "correctAnswer": "OUT",
-            "options": [
-                "UP",
-                "OVER",
-                "OUT",
-                "DOWN"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of spelling a word letter by letter, leaving nothing implied or assumed.",
-            "contextSentence": "The contract spells ___ exactly what happens if either party breaks the agreement."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L127_Q3",
-            "instruction": "Choose the phrase that fits the meaning in this context — this suits leaving nothing open to interpretation, not adding detail to a rough idea or reviewing existing material.",
-            "word": "SPELL",
-            "hint": "This means explaining every step so explicitly that no interpretation is required.",
-            "explanation": "'Spells out' fits explicit, unambiguous explanation, matching 'nothing open to interpretation.' 'Fleshes out' would suggest developing a rough idea further, and 'goes over' would suggest simply reviewing existing material.",
-            "interactionType": "choice",
-            "correctAnswer": "SPELLS OUT",
-            "options": [
-                "FLESHES OUT",
-                "GOES OVER",
-                "IRONS OUT",
-                "SPELLS OUT"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase describes explicit, step-by-step clarity that leaves nothing ambiguous.",
-            "contextSentence": "Rather than leaving anything open to interpretation, the manual ___ each step in painstaking detail."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L128_Q1",
-            "instruction": "Select the correct phrase to complete the sentence.",
-            "word": "BOIL",
-            "hint": "This means a complicated situation being reduced to one essential core point.",
-            "explanation": "'Boil down to (something)' means that, after considering all the complexity, a situation essentially comes down to one core issue, like comparing cost against quality.",
-            "interactionType": "choice",
-            "correctAnswer": "DOWN TO",
-            "options": [
-                "OVER TO",
-                "DOWN TO",
-                "UP TO",
-                "OUT TO"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of boiling a liquid until only its essential, concentrated substance remains.",
-            "contextSentence": "After all the analysis, the decision really boils ___ cost versus quality."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L128_Q2",
-            "instruction": "Choose the correct phrase to complete the sentence.",
-            "word": "BOIL",
-            "hint": "This means a complicated topic reducing to one simple underlying principle.",
-            "explanation": "This reinforces 'boil down to' describing how something as complex as budgeting ultimately reduces to one simple underlying principle.",
-            "interactionType": "choice",
-            "correctAnswer": "DOWN TO",
-            "options": [
-                "OVER TO",
-                "UP TO",
-                "DOWN TO",
-                "OUT TO"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase describes a complex topic reduced to its essential core.",
-            "contextSentence": "No matter how complicated it sounds, most budgeting boils ___ spending less than you earn."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L128_Q3",
-            "instruction": "Choose the correct phrase to complete the sentence.",
-            "word": "BOIL",
-            "hint": "This means a complex argument reducing to one central disagreement.",
-            "explanation": "This reinforces 'boil down to' describing how a complicated argument, once examined, often comes down to one simple underlying disagreement.",
-            "interactionType": "choice",
-            "correctAnswer": "DOWN TO",
-            "options": [
-                "DOWN TO",
-                "OVER TO",
-                "UP TO",
-                "OUT TO"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase describes a complex disagreement reduced to its essential core.",
-            "contextSentence": "Their whole argument boils ___ one simple disagreement about priorities."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L129_Q1",
-            "instruction": "Select the correct particle to complete the phrasal verb.",
-            "word": "STEM",
-            "hint": "This means originating from a particular cause, often a deep or underlying one.",
-            "explanation": "'Stem from (something)' means to originate from a particular cause, often a deeper or underlying one, commonly used for emotional or psychological patterns.",
-            "interactionType": "choice",
-            "correctAnswer": "FROM",
-            "options": [
-                "OUT OF",
-                "FROM",
-                "WITH",
-                "THROUGH"
-            ],
-            "literalVsFigurative": "Figurative, borrowing the image of a plant's stem growing directly out of its root, the true source.",
-            "contextSentence": "Many of his fears stem ___ a difficult childhood experience."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L129_Q2",
-            "instruction": "Choose the correct particle to complete the phrasal verb.",
-            "word": "STEM",
-            "hint": "This means a disagreement originating from a much simpler cause than it might first appear.",
-            "explanation": "This reinforces 'stem from' describing how a disagreement often traces back to a simple, underlying miscommunication rather than something more serious.",
-            "interactionType": "choice",
-            "correctAnswer": "FROM",
-            "options": [
-                "OUT OF",
-                "WITH",
-                "THROUGH",
-                "FROM"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase describes an underlying root cause behind a visible problem.",
-            "contextSentence": "The disagreement seems to stem ___ a simple miscommunication earlier in the week."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L129_Q3",
-            "instruction": "Choose the correct particle to complete the phrasal verb in this more formal, academic sentence.",
-            "word": "STEM",
-            "hint": "This means a social problem originating from a deeper structural cause.",
-            "explanation": "This reinforces 'stem from' in a more formal, academic register, common in sociology and other social sciences when discussing underlying causes of social issues.",
-            "interactionType": "choice",
-            "correctAnswer": "FROM",
-            "options": [
-                "FROM",
-                "OUT OF",
-                "WITH",
-                "THROUGH"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase compares an underlying structural cause to the root a visible problem grows from.",
-            "contextSentence": "Sociologists argue that much of the tension stems ___ economic inequality rather than cultural differences."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L130_Q1",
-            "instruction": "Choose the phrase that fits the meaning in this context — a review of the contribution cluster from earlier in this file.",
-            "word": "CHIME",
-            "hint": "This means suddenly and spontaneously adding a comment, not interrupting someone mid-sentence or deliberately weighing in with authority.",
-            "explanation": "This revisits the WEIGH IN / CHIME IN / CUT IN cluster from earlier in this file. The word 'suddenly' suggests a spontaneous contribution, better matched by 'chimed in' than the more deliberate 'weighed in.' 'Cut in' would require interrupting existing speech, but the room was silent beforehand.",
-            "interactionType": "choice",
-            "correctAnswer": "CHIMED IN",
-            "options": [
-                "WEIGHED IN",
-                "CUT IN",
-                "CHIMED IN",
-                "BROUGHT UP"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase describes a spontaneous voice joining a previously silent room.",
-            "contextSentence": "Nobody wanted to be the first to speak in the tense meeting, until the quietest analyst suddenly ___ with a bold prediction."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L130_Q2",
-            "instruction": "Choose the phrase that fits the meaning in this context — a review of the launch/discontinue pair from earlier in this file.",
-            "word": "ROLL",
-            "hint": "This means officially launching something new, not discontinuing it or simply setting it up internally.",
-            "explanation": "This revisits ROLL OUT vs PHASE OUT from earlier in this file. 'Ready to roll out' fits launching an ambitious new product, the opposite process from 'phase out,' which describes gradual discontinuation.",
-            "interactionType": "choice",
-            "correctAnswer": "ROLL OUT",
-            "options": [
-                "ROLL OUT",
-                "PHASE OUT",
-                "SET UP",
-                "BRING ABOUT"
-            ],
-            "literalVsFigurative": "Figurative, as before — the phrase describes officially introducing something new to a wide audience.",
-            "contextSentence": "After years of testing, the company is finally ready to ___ its most ambitious product yet."
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L130_Q3",
-            "instruction": "Which phrase correctly completes the sentence — a fitting idiom for finally facing something difficult you've been avoiding.",
-            "word": "BITE",
-            "hint": "This means finally deciding to face something unpleasant that you've been putting off.",
-            "explanation": "'Bite the bullet' means to finally face something difficult or unpleasant that you've been avoiding, accepting the discomfort because it's necessary. It's a fitting phrase for this stage of the curriculum, where abstract, professional decision-making has been a central theme.",
-            "interactionType": "choice",
-            "correctAnswer": "THE BULLET",
-            "options": [
-                "THE DUST",
-                "THE HOOK",
-                "THE BULLET",
-                "THE BULLET POINT"
-            ],
-            "literalVsFigurative": "Fully figurative, drawn from an old belief that soldiers bit down on a bullet to endure pain during surgery without anesthesia.",
-            "contextSentence": "She'd been avoiding the difficult conversation for weeks, but she finally decided to bite ___ and tell him the truth."
-        }
-    ]
+  "gameType": "phrasalVerbs",
+  "phase": "mastery",
+  "batchIndex": 13,
+  "levels": "121-130",
+  "cefr": "C1",
+  "quests": [
+    {
+      "id": "VOC_PHRASALVERBS_L121_Q1",
+      "level": 121,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_121_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_121_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_121_1",
+        "PLACEHOLDER_DIST1_121_1",
+        "PLACEHOLDER_DIST2_121_1",
+        "PLACEHOLDER_DIST3_121_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_121_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_121_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_121_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_121_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_121_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_121_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_121_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_121_1\nFigurative: PLACEHOLDER_FIG_121_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_121_1",
+        "PLACEHOLDER_SIB2_121_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_121_1",
+      "explanation": "PLACEHOLDER_EXPL_121_1",
+      "textToSpeak": "PLACEHOLDER_TTS_121_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L121_Q2",
+      "level": 121,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_121_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_121_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_121_2",
+        "PLACEHOLDER_DIST1_121_2",
+        "PLACEHOLDER_DIST2_121_2",
+        "PLACEHOLDER_DIST3_121_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_121_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_121_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_121_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_121_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_121_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_121_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_121_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_121_2\nFigurative: PLACEHOLDER_FIG_121_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_121_2",
+        "PLACEHOLDER_SIB2_121_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_121_2",
+      "explanation": "PLACEHOLDER_EXPL_121_2",
+      "textToSpeak": "PLACEHOLDER_TTS_121_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L121_Q3",
+      "level": 121,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_121_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_121_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_121_3",
+        "PLACEHOLDER_DIST1_121_3",
+        "PLACEHOLDER_DIST2_121_3",
+        "PLACEHOLDER_DIST3_121_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_121_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_121_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_121_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_121_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_121_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_121_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_121_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_121_3\nFigurative: PLACEHOLDER_FIG_121_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_121_3",
+        "PLACEHOLDER_SIB2_121_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_121_3",
+      "explanation": "PLACEHOLDER_EXPL_121_3",
+      "textToSpeak": "PLACEHOLDER_TTS_121_3"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L122_Q1",
+      "level": 122,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_122_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_122_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_122_1",
+        "PLACEHOLDER_DIST1_122_1",
+        "PLACEHOLDER_DIST2_122_1",
+        "PLACEHOLDER_DIST3_122_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_122_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_122_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_122_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_122_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_122_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_122_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_122_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_122_1\nFigurative: PLACEHOLDER_FIG_122_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_122_1",
+        "PLACEHOLDER_SIB2_122_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_122_1",
+      "explanation": "PLACEHOLDER_EXPL_122_1",
+      "textToSpeak": "PLACEHOLDER_TTS_122_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L122_Q2",
+      "level": 122,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_122_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_122_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_122_2",
+        "PLACEHOLDER_DIST1_122_2",
+        "PLACEHOLDER_DIST2_122_2",
+        "PLACEHOLDER_DIST3_122_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_122_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_122_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_122_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_122_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_122_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_122_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_122_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_122_2\nFigurative: PLACEHOLDER_FIG_122_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_122_2",
+        "PLACEHOLDER_SIB2_122_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_122_2",
+      "explanation": "PLACEHOLDER_EXPL_122_2",
+      "textToSpeak": "PLACEHOLDER_TTS_122_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L122_Q3",
+      "level": 122,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_122_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_122_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_122_3",
+        "PLACEHOLDER_DIST1_122_3",
+        "PLACEHOLDER_DIST2_122_3",
+        "PLACEHOLDER_DIST3_122_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_122_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_122_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_122_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_122_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_122_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_122_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_122_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_122_3\nFigurative: PLACEHOLDER_FIG_122_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_122_3",
+        "PLACEHOLDER_SIB2_122_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_122_3",
+      "explanation": "PLACEHOLDER_EXPL_122_3",
+      "textToSpeak": "PLACEHOLDER_TTS_122_3"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L123_Q1",
+      "level": 123,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_123_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_123_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_123_1",
+        "PLACEHOLDER_DIST1_123_1",
+        "PLACEHOLDER_DIST2_123_1",
+        "PLACEHOLDER_DIST3_123_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_123_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_123_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_123_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_123_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_123_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_123_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_123_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_123_1\nFigurative: PLACEHOLDER_FIG_123_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_123_1",
+        "PLACEHOLDER_SIB2_123_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_123_1",
+      "explanation": "PLACEHOLDER_EXPL_123_1",
+      "textToSpeak": "PLACEHOLDER_TTS_123_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L123_Q2",
+      "level": 123,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_123_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_123_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_123_2",
+        "PLACEHOLDER_DIST1_123_2",
+        "PLACEHOLDER_DIST2_123_2",
+        "PLACEHOLDER_DIST3_123_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_123_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_123_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_123_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_123_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_123_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_123_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_123_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_123_2\nFigurative: PLACEHOLDER_FIG_123_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_123_2",
+        "PLACEHOLDER_SIB2_123_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_123_2",
+      "explanation": "PLACEHOLDER_EXPL_123_2",
+      "textToSpeak": "PLACEHOLDER_TTS_123_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L123_Q3",
+      "level": 123,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_123_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_123_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_123_3",
+        "PLACEHOLDER_DIST1_123_3",
+        "PLACEHOLDER_DIST2_123_3",
+        "PLACEHOLDER_DIST3_123_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_123_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_123_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_123_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_123_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_123_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_123_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_123_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_123_3\nFigurative: PLACEHOLDER_FIG_123_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_123_3",
+        "PLACEHOLDER_SIB2_123_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_123_3",
+      "explanation": "PLACEHOLDER_EXPL_123_3",
+      "textToSpeak": "PLACEHOLDER_TTS_123_3"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L124_Q1",
+      "level": 124,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_124_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_124_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_124_1",
+        "PLACEHOLDER_DIST1_124_1",
+        "PLACEHOLDER_DIST2_124_1",
+        "PLACEHOLDER_DIST3_124_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_124_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_124_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_124_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_124_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_124_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_124_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_124_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_124_1\nFigurative: PLACEHOLDER_FIG_124_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_124_1",
+        "PLACEHOLDER_SIB2_124_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_124_1",
+      "explanation": "PLACEHOLDER_EXPL_124_1",
+      "textToSpeak": "PLACEHOLDER_TTS_124_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L124_Q2",
+      "level": 124,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_124_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_124_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_124_2",
+        "PLACEHOLDER_DIST1_124_2",
+        "PLACEHOLDER_DIST2_124_2",
+        "PLACEHOLDER_DIST3_124_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_124_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_124_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_124_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_124_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_124_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_124_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_124_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_124_2\nFigurative: PLACEHOLDER_FIG_124_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_124_2",
+        "PLACEHOLDER_SIB2_124_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_124_2",
+      "explanation": "PLACEHOLDER_EXPL_124_2",
+      "textToSpeak": "PLACEHOLDER_TTS_124_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L124_Q3",
+      "level": 124,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_124_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_124_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_124_3",
+        "PLACEHOLDER_DIST1_124_3",
+        "PLACEHOLDER_DIST2_124_3",
+        "PLACEHOLDER_DIST3_124_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_124_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_124_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_124_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_124_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_124_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_124_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_124_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_124_3\nFigurative: PLACEHOLDER_FIG_124_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_124_3",
+        "PLACEHOLDER_SIB2_124_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_124_3",
+      "explanation": "PLACEHOLDER_EXPL_124_3",
+      "textToSpeak": "PLACEHOLDER_TTS_124_3"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L125_Q1",
+      "level": 125,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_125_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_125_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_125_1",
+        "PLACEHOLDER_DIST1_125_1",
+        "PLACEHOLDER_DIST2_125_1",
+        "PLACEHOLDER_DIST3_125_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_125_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_125_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_125_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_125_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_125_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_125_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_125_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_125_1\nFigurative: PLACEHOLDER_FIG_125_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_125_1",
+        "PLACEHOLDER_SIB2_125_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_125_1",
+      "explanation": "PLACEHOLDER_EXPL_125_1",
+      "textToSpeak": "PLACEHOLDER_TTS_125_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L125_Q2",
+      "level": 125,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_125_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_125_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_125_2",
+        "PLACEHOLDER_DIST1_125_2",
+        "PLACEHOLDER_DIST2_125_2",
+        "PLACEHOLDER_DIST3_125_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_125_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_125_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_125_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_125_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_125_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_125_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_125_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_125_2\nFigurative: PLACEHOLDER_FIG_125_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_125_2",
+        "PLACEHOLDER_SIB2_125_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_125_2",
+      "explanation": "PLACEHOLDER_EXPL_125_2",
+      "textToSpeak": "PLACEHOLDER_TTS_125_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L125_Q3",
+      "level": 125,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_125_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_125_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_125_3",
+        "PLACEHOLDER_DIST1_125_3",
+        "PLACEHOLDER_DIST2_125_3",
+        "PLACEHOLDER_DIST3_125_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_125_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_125_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_125_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_125_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_125_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_125_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_125_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_125_3\nFigurative: PLACEHOLDER_FIG_125_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_125_3",
+        "PLACEHOLDER_SIB2_125_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_125_3",
+      "explanation": "PLACEHOLDER_EXPL_125_3",
+      "textToSpeak": "PLACEHOLDER_TTS_125_3"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L126_Q1",
+      "level": 126,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_126_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_126_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_126_1",
+        "PLACEHOLDER_DIST1_126_1",
+        "PLACEHOLDER_DIST2_126_1",
+        "PLACEHOLDER_DIST3_126_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_126_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_126_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_126_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_126_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_126_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_126_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_126_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_126_1\nFigurative: PLACEHOLDER_FIG_126_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_126_1",
+        "PLACEHOLDER_SIB2_126_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_126_1",
+      "explanation": "PLACEHOLDER_EXPL_126_1",
+      "textToSpeak": "PLACEHOLDER_TTS_126_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L126_Q2",
+      "level": 126,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_126_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_126_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_126_2",
+        "PLACEHOLDER_DIST1_126_2",
+        "PLACEHOLDER_DIST2_126_2",
+        "PLACEHOLDER_DIST3_126_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_126_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_126_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_126_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_126_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_126_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_126_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_126_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_126_2\nFigurative: PLACEHOLDER_FIG_126_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_126_2",
+        "PLACEHOLDER_SIB2_126_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_126_2",
+      "explanation": "PLACEHOLDER_EXPL_126_2",
+      "textToSpeak": "PLACEHOLDER_TTS_126_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L126_Q3",
+      "level": 126,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_126_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_126_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_126_3",
+        "PLACEHOLDER_DIST1_126_3",
+        "PLACEHOLDER_DIST2_126_3",
+        "PLACEHOLDER_DIST3_126_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_126_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_126_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_126_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_126_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_126_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_126_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_126_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_126_3\nFigurative: PLACEHOLDER_FIG_126_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_126_3",
+        "PLACEHOLDER_SIB2_126_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_126_3",
+      "explanation": "PLACEHOLDER_EXPL_126_3",
+      "textToSpeak": "PLACEHOLDER_TTS_126_3"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L127_Q1",
+      "level": 127,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_127_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_127_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_127_1",
+        "PLACEHOLDER_DIST1_127_1",
+        "PLACEHOLDER_DIST2_127_1",
+        "PLACEHOLDER_DIST3_127_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_127_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_127_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_127_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_127_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_127_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_127_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_127_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_127_1\nFigurative: PLACEHOLDER_FIG_127_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_127_1",
+        "PLACEHOLDER_SIB2_127_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_127_1",
+      "explanation": "PLACEHOLDER_EXPL_127_1",
+      "textToSpeak": "PLACEHOLDER_TTS_127_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L127_Q2",
+      "level": 127,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_127_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_127_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_127_2",
+        "PLACEHOLDER_DIST1_127_2",
+        "PLACEHOLDER_DIST2_127_2",
+        "PLACEHOLDER_DIST3_127_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_127_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_127_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_127_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_127_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_127_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_127_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_127_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_127_2\nFigurative: PLACEHOLDER_FIG_127_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_127_2",
+        "PLACEHOLDER_SIB2_127_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_127_2",
+      "explanation": "PLACEHOLDER_EXPL_127_2",
+      "textToSpeak": "PLACEHOLDER_TTS_127_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L127_Q3",
+      "level": 127,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_127_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_127_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_127_3",
+        "PLACEHOLDER_DIST1_127_3",
+        "PLACEHOLDER_DIST2_127_3",
+        "PLACEHOLDER_DIST3_127_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_127_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_127_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_127_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_127_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_127_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_127_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_127_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_127_3\nFigurative: PLACEHOLDER_FIG_127_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_127_3",
+        "PLACEHOLDER_SIB2_127_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_127_3",
+      "explanation": "PLACEHOLDER_EXPL_127_3",
+      "textToSpeak": "PLACEHOLDER_TTS_127_3"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L128_Q1",
+      "level": 128,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_128_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_128_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_128_1",
+        "PLACEHOLDER_DIST1_128_1",
+        "PLACEHOLDER_DIST2_128_1",
+        "PLACEHOLDER_DIST3_128_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_128_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_128_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_128_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_128_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_128_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_128_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_128_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_128_1\nFigurative: PLACEHOLDER_FIG_128_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_128_1",
+        "PLACEHOLDER_SIB2_128_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_128_1",
+      "explanation": "PLACEHOLDER_EXPL_128_1",
+      "textToSpeak": "PLACEHOLDER_TTS_128_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L128_Q2",
+      "level": 128,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_128_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_128_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_128_2",
+        "PLACEHOLDER_DIST1_128_2",
+        "PLACEHOLDER_DIST2_128_2",
+        "PLACEHOLDER_DIST3_128_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_128_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_128_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_128_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_128_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_128_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_128_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_128_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_128_2\nFigurative: PLACEHOLDER_FIG_128_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_128_2",
+        "PLACEHOLDER_SIB2_128_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_128_2",
+      "explanation": "PLACEHOLDER_EXPL_128_2",
+      "textToSpeak": "PLACEHOLDER_TTS_128_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L128_Q3",
+      "level": 128,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_128_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_128_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_128_3",
+        "PLACEHOLDER_DIST1_128_3",
+        "PLACEHOLDER_DIST2_128_3",
+        "PLACEHOLDER_DIST3_128_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_128_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_128_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_128_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_128_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_128_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_128_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_128_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_128_3\nFigurative: PLACEHOLDER_FIG_128_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_128_3",
+        "PLACEHOLDER_SIB2_128_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_128_3",
+      "explanation": "PLACEHOLDER_EXPL_128_3",
+      "textToSpeak": "PLACEHOLDER_TTS_128_3"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L129_Q1",
+      "level": 129,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_129_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_129_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_129_1",
+        "PLACEHOLDER_DIST1_129_1",
+        "PLACEHOLDER_DIST2_129_1",
+        "PLACEHOLDER_DIST3_129_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_129_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_129_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_129_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_129_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_129_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_129_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_129_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_129_1\nFigurative: PLACEHOLDER_FIG_129_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_129_1",
+        "PLACEHOLDER_SIB2_129_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_129_1",
+      "explanation": "PLACEHOLDER_EXPL_129_1",
+      "textToSpeak": "PLACEHOLDER_TTS_129_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L129_Q2",
+      "level": 129,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_129_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_129_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_129_2",
+        "PLACEHOLDER_DIST1_129_2",
+        "PLACEHOLDER_DIST2_129_2",
+        "PLACEHOLDER_DIST3_129_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_129_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_129_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_129_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_129_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_129_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_129_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_129_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_129_2\nFigurative: PLACEHOLDER_FIG_129_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_129_2",
+        "PLACEHOLDER_SIB2_129_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_129_2",
+      "explanation": "PLACEHOLDER_EXPL_129_2",
+      "textToSpeak": "PLACEHOLDER_TTS_129_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L129_Q3",
+      "level": 129,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_129_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_129_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_129_3",
+        "PLACEHOLDER_DIST1_129_3",
+        "PLACEHOLDER_DIST2_129_3",
+        "PLACEHOLDER_DIST3_129_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_129_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_129_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_129_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_129_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_129_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_129_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_129_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_129_3\nFigurative: PLACEHOLDER_FIG_129_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_129_3",
+        "PLACEHOLDER_SIB2_129_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_129_3",
+      "explanation": "PLACEHOLDER_EXPL_129_3",
+      "textToSpeak": "PLACEHOLDER_TTS_129_3"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L130_Q1",
+      "level": 130,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_130_1",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_130_1",
+      "options": [
+        "PLACEHOLDER_PARTICLE_130_1",
+        "PLACEHOLDER_DIST1_130_1",
+        "PLACEHOLDER_DIST2_130_1",
+        "PLACEHOLDER_DIST3_130_1"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_130_1",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_130_1"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_130_1 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_130_1",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_130_1"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_130_1"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_130_1"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_130_1\nFigurative: PLACEHOLDER_FIG_130_1",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_130_1",
+        "PLACEHOLDER_SIB2_130_1"
+      ],
+      "hint": "PLACEHOLDER_HINT_130_1",
+      "explanation": "PLACEHOLDER_EXPL_130_1",
+      "textToSpeak": "PLACEHOLDER_TTS_130_1"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L130_Q2",
+      "level": 130,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_130_2",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_130_2",
+      "options": [
+        "PLACEHOLDER_PARTICLE_130_2",
+        "PLACEHOLDER_DIST1_130_2",
+        "PLACEHOLDER_DIST2_130_2",
+        "PLACEHOLDER_DIST3_130_2"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_130_2",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_130_2"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_130_2 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_130_2",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_130_2"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_130_2"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_130_2"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_130_2\nFigurative: PLACEHOLDER_FIG_130_2",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_130_2",
+        "PLACEHOLDER_SIB2_130_2"
+      ],
+      "hint": "PLACEHOLDER_HINT_130_2",
+      "explanation": "PLACEHOLDER_EXPL_130_2",
+      "textToSpeak": "PLACEHOLDER_TTS_130_2"
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L130_Q3",
+      "level": 130,
+      "cefr": "C1",
+      "subtype": "phrasalVerbs",
+      "difficulty": 4,
+      "topicEmoji": "🎯",
+      "registerLevel": 2,
+      "instruction": "Snap the matching particle into the verb socket.",
+      "word": "PLACEHOLDER_VERB_130_3",
+      "correctAnswer": "PLACEHOLDER_PARTICLE_130_3",
+      "options": [
+        "PLACEHOLDER_PARTICLE_130_3",
+        "PLACEHOLDER_DIST1_130_3",
+        "PLACEHOLDER_DIST2_130_3",
+        "PLACEHOLDER_DIST3_130_3"
+      ],
+      "correctAnswerIndex": 0,
+      "definition": "PLACEHOLDER_DEF_130_3",
+      "synonyms": [
+        "PLACEHOLDER_FORMAL_130_3"
+      ],
+      "contextSentence": "PLACEHOLDER_CONTEXT_130_3 ___.",
+      "usageExample": "PLACEHOLDER_USAGE_130_3",
+      "collocations": [
+        "PLACEHOLDER_VALID_TWIN_130_3"
+      ],
+      "wrongCollocations": [
+        "PLACEHOLDER_TRAP_TWIN_130_3"
+      ],
+      "antonyms": [
+        "PLACEHOLDER_OPP_130_3"
+      ],
+      "literalVsFigurative": "Literal: PLACEHOLDER_LIT_130_3\nFigurative: PLACEHOLDER_FIG_130_3",
+      "relatedWords": [
+        "PLACEHOLDER_SIB1_130_3",
+        "PLACEHOLDER_SIB2_130_3"
+      ],
+      "hint": "PLACEHOLDER_HINT_130_3",
+      "explanation": "PLACEHOLDER_EXPL_130_3",
+      "textToSpeak": "PLACEHOLDER_TTS_130_3"
+    }
+  ]
 }

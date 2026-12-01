@@ -1,111 +1,208 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/pages/phrasal_verbs_practice_screen.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_action_domino_view.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_daily_pair_view.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_split_or_stick_view.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Widget buildTestableWidget(Widget child) {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  const sampleExercises = <PhrasalPracticeExercise>[
+    ActionDominoExercise(
+      id: 'P1',
+      level: 1,
+      cefr: 'A2',
+      word: 'WAKE UP',
+      hint: 'Rise into awareness.',
+      triggerEmoji: '⏰',
+      trigger: 'Alarm rings at 6 AM.',
+      outcome: 'You open your eyes.',
+      verb: 'WAKE',
+      candidates: [
+        DominoCandidate(
+          particle: 'OUT',
+          phrase: 'WAKE OUT',
+          isCorrect: false,
+          feedback: 'Not natural English.',
+        ),
+        DominoCandidate(
+          particle: 'UP',
+          phrase: 'WAKE UP',
+          isCorrect: true,
+          feedback: 'Exact match!',
+        ),
+      ],
+      textToSpeak: 'Wake up.',
+    ),
+    SplitOrStickExercise(
+      id: 'P2',
+      level: 1,
+      cefr: 'A2',
+      word: 'TURN ON',
+      hint: 'Full nouns work in both tracks.',
+      pill: 'the lamp',
+      isPronoun: false,
+      sentencePrefix: 'Please',
+      verb: 'turn',
+      particle: 'on',
+      sentenceSuffix: 'now.',
+      validTracks: {'split', 'together'},
+      splitFeedback: 'Split works!',
+      togetherFeedback: 'Together works!',
+    ),
+    DailyPairExercise(
+      id: 'P3',
+      level: 1,
+      cefr: 'A2',
+      word: 'WAKE UP / GET UP',
+      hint: 'UP for both steps.',
+      title: 'Morning Routine',
+      step1Cue: 'Eyes open in bed:',
+      step1Verb: 'WAKE',
+      step1Target: 'UP',
+      step1Options: ['UP', 'OFF'],
+      step2Cue: 'Stand up out of bed:',
+      step2Verb: 'GET',
+      step2Target: 'UP',
+      step2Options: ['UP', 'IN'],
+      explanation: 'Wake up then get up!',
+    ),
+  ];
+
+  Widget wrap(WidgetTester tester, Widget child) {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      builder: (context, _) => MaterialApp(
-        home: child,
-      ),
+      designSize: const Size(390, 844),
+      minTextAdapt: true,
+      builder: (_, _) => MaterialApp(theme: AppTheme.lightTheme, home: child),
     );
   }
 
-  group('PhrasalVerbsPracticeScreen', () {
-    testWidgets(
-        'renders particle selection, validates choices, advances through scenario and typing exercises',
-        (tester) async {
+  testWidgets('renders GameShimmerLoading while loading', (tester) async {
+    await tester.pumpWidget(
+      wrap(
+        tester,
+        PhrasalVerbsPracticeScreen(
+          level: 1,
+          loader: (_) async {
+            await Future<void>.delayed(const Duration(milliseconds: 50));
+            return sampleExercises;
+          },
+        ),
+      ),
+    );
+    expect(find.byType(GameShimmerLoading), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('renders GameErrorView on error and recovers on retry', (
+    tester,
+  ) async {
+    var fail = true;
+    await tester.pumpWidget(
+      wrap(
+        tester,
+        PhrasalVerbsPracticeScreen(
+          level: 1,
+          loader: (_) async {
+            if (fail) throw Exception('err');
+            return sampleExercises;
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(GameErrorView), findsOneWidget);
+
+    fail = false;
+    await tester.ensureVisible(find.text('TRY AGAIN'));
+    await tester.tap(find.text('TRY AGAIN'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PracticeActionDominoView), findsOneWidget);
+  });
+
+  testWidgets(
+    'plays Domino, 2/2 Split-or-Stick, Daily Pair, AppBar Hint, and completes',
+    (tester) async {
+      var completed = false;
       await tester.pumpWidget(
-        buildTestableWidget(
-          const PhrasalVerbsPracticeScreen(level: 1),
+        wrap(
+          tester,
+          PhrasalVerbsPracticeScreen(
+            level: 1,
+            loader: (_) async => sampleExercises,
+            onCompleted: () => completed = true,
+          ),
         ),
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(find.byType(PhrasalVerbsPracticeScreen), findsOneWidget);
-      expect(find.text('PARTICLE SELECTION'), findsOneWidget);
-      expect(
-        find.textContaining("Slot the correct particle for the verb 'WAKE'"),
-        findsOneWidget,
-      );
-
-      // Select option 'UP'
-      final optionFinder = find.text('UP');
-      await tester.ensureVisible(optionFinder);
-      await tester.pumpAndSettle();
-      await tester.tap(optionFinder);
       await tester.pumpAndSettle();
 
-      // Tap Check Particle
-      final checkFinder = find.text('Check Particle');
-      await tester.ensureVisible(checkFinder);
+      // AppBar Hint button toggles hint banner
+      await tester.tap(find.byTooltip('Hint'));
       await tester.pumpAndSettle();
-      await tester.tap(checkFinder);
+      expect(find.text('Rise into awareness.'), findsOneWidget);
+
+      // 1. Domino wrong then right
+      await tester.ensureVisible(find.text('WAKE OUT'));
+      await tester.tap(find.text('WAKE OUT'));
       await tester.pumpAndSettle();
+      expect(find.text('Not natural English.'), findsOneWidget);
 
-      expect(
-        find.textContaining('perfectly completes the context'),
-        findsOneWidget,
-      );
-      expect(find.text('Next Exercise'), findsOneWidget);
-
-      // Tap Next Exercise
-      final nextFinder = find.text('Next Exercise');
-      await tester.ensureVisible(nextFinder);
+      await tester.ensureVisible(find.text('WAKE UP'));
+      await tester.tap(find.text('WAKE UP'));
       await tester.pumpAndSettle();
-      await tester.tap(nextFinder);
-      await tester.pumpAndSettle();
+      expect(find.text('Exact match!'), findsOneWidget);
 
-      // Exercise 2: Scenario Meaning
-      expect(find.text('PARTICLE SELECTION'), findsOneWidget);
-      expect(
-        find.textContaining("Which particle transforms 'GET' into"),
-        findsOneWidget,
-      );
-
-      // Select 'UP' option again
-      final option2Finder = find.text('UP');
-      await tester.ensureVisible(option2Finder);
-      await tester.pumpAndSettle();
-      await tester.tap(option2Finder);
-      await tester.pumpAndSettle();
-
-      await tester.ensureVisible(find.text('Check Particle'));
-      await tester.tap(find.text('Check Particle'));
-      await tester.pumpAndSettle();
-
-      expect(
-        find.textContaining('means to physically rise out of bed'),
-        findsOneWidget,
-      );
-
-      // Tap Next Exercise to Exercise 3 (typing)
-      await tester.ensureVisible(find.text('Next Exercise'));
       await tester.tap(find.text('Next Exercise'));
       await tester.pumpAndSettle();
 
-      // Exercise 3: Gap-Fill Recall
-      expect(find.text('GAP-FILL RECALL'), findsOneWidget);
-      final textInputFinder = find.byType(TextField);
-      expect(textInputFinder, findsOneWidget);
+      // 2. Split-or-Stick requires 2/2 for nouns
+      expect(find.byType(PracticeSplitOrStickView), findsOneWidget);
+      await tester.ensureVisible(find.text('TRACK A • SPLIT'));
+      await tester.tap(find.text('TRACK A • SPLIT'));
+      await tester.pumpAndSettle();
+      expect(find.text('Split works!'), findsOneWidget);
+      // Still locked until Track B is also tapped
+      await tester.tap(find.text('Complete Above'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PracticeSplitOrStickView), findsOneWidget);
 
-      await tester.enterText(textInputFinder, 'on');
+      await tester.ensureVisible(find.text('TRACK B • TOGETHER'));
+      await tester.tap(find.text('TRACK B • TOGETHER'));
+      await tester.pumpAndSettle();
+      expect(find.text('Together works!'), findsOneWidget);
+
+      await tester.tap(find.text('Next Exercise'));
       await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.text('Check Particle'));
-      await tester.tap(find.text('Check Particle'));
+      // 3. Daily Pair
+      expect(find.byType(PracticeDailyPairView), findsOneWidget);
+      await tester.ensureVisible(find.text('UP').first);
+      await tester.tap(find.text('UP').first);
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('UP').last);
+      await tester.tap(find.text('UP').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Wake up then get up!'), findsOneWidget);
 
-      expect(
-        find.textContaining("is the exact particle needed"),
-        findsOneWidget,
-      );
-      expect(find.text('Enter Vault Mastery Arena 🏆'), findsOneWidget);
-    });
-  });
+      await tester.tap(find.text('Enter Mastery'));
+      await tester.pumpAndSettle();
+      expect(completed, isTrue);
+    },
+  );
 }

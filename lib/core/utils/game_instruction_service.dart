@@ -1212,18 +1212,18 @@ class GameInstructionService {
           "Watch for contrast words like 'but', restatements after commas, or concrete examples nearby!",
     ),
     GameSubtype.phrasalVerbs: GameBriefing(
-      title: "Verb Vault",
-      icon: Icons.vpn_key_rounded,
+      title: "Phrasal Verbs",
+      icon: Icons.call_split_rounded,
       objective:
-          "Phrasal verbs are tricky combinations like 'turn up' or 'break down'. Read the clue, choose the missing word to crack the vault, and then speak the full sentence aloud.",
+          "Read the everyday situation, snap the matching particle onto the verb socket before time runs out, and nail the quick twin check.",
       rules: [
-        "Read the vault's clue",
-        "Choose the missing word",
-        "Speak the full sentence",
+        "Check the clue and sentence",
+        "Drag or tap the right particle",
+        "Pass the quick twin flip",
       ],
-      actionText: "Crack Vault",
+      actionText: "Start Round",
       tip:
-          "The second word changes everything! 'Turn up' (increase) means something totally different than 'turn down' (refuse).",
+          "One small particle flips everything! 'Put on' means wear, while 'put off' means delay — and pronouns like 'it' sit right in the middle.",
     ),
     GameSubtype.idioms: GameBriefing(
       title: "Emojify",

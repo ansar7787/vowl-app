@@ -1,758 +1,2049 @@
 {
-    "gameType": "phrasalVerbs",
-    "phase": "learn",
-    "batchIndex": 1,
-    "levels": "1-10",
-    "quests": [
+  "gameType": "phrasalVerbs",
+  "phase": "learn",
+  "batchIndex": 1,
+  "levels": "1-10",
+  "cefr": "A2",
+  "quests": [
+    {
+      "id": "VOC_PHRASALVERBS_L1_LEARN_Q1",
+      "level": 1,
+      "cefr": "A2",
+      "topicEmoji": "⏰",
+      "verb": "WAKE",
+      "targetParticle": "UP",
+      "word": "WAKE UP",
+      "pronunciationTip": "wake UP — stress the particle",
+      "formalEquivalent": "awaken",
+      "separable": true,
+      "timelineParticles": [
         {
-            "id": "VOC_PHRASALVERBS_L1_LEARN_Q1",
-            "level": 1,
-            "verb": "WAKE",
-            "particle": "UP",
-            "word": "WAKE UP",
-            "conceptTitle": "Phrasal Anatomy: WAKE UP",
-            "definition": "'Wake up' means to stop sleeping and become conscious. It's different from 'get up,' which means to physically leave the bed — you can wake up and still stay lying down for a few minutes.",
-            "exampleSentence": "My alarm rang at six, but I didn't wake UP until the second alarm at seven.",
-            "example": "My alarm rang at six, but I didn't wake UP until the second alarm at seven.",
-            "particleInsight": "The particle 'UP' combines with the verb 'WAKE' to specialize or transform its action.",
-            "literalVsFigurative": "This is a literal physical process: your brain moves from sleep to alertness. There's no hidden or figurative sense here.",
-            "nativeTip": "This is about becoming conscious after sleep, not getting out of bed yet.",
-            "visualAnchor": "🗝️ WAKE + UP ➔ WAKE UP",
-            "rawExtra": {
-                "verb": "WAKE",
-                "particle": "UP",
-                "options": [
-                    "OUT",
-                    "UP",
-                    "ON",
-                    "OVER"
-                ]
-            }
+          "particle": "UP",
+          "phrase": "WAKE UP",
+          "isTarget": true,
+          "beforeEmoji": "😴",
+          "beforeLabel": "Asleep",
+          "afterEmoji": "👀",
+          "afterLabel": "Alert",
+          "meaning": "Stop sleeping and become alert.",
+          "example": "My alarm woke me up at six.",
+          "textToSpeak": "Wake up. My alarm woke me up at six."
         },
         {
-            "id": "VOC_PHRASALVERBS_L1_LEARN_Q2",
-            "level": 1,
-            "verb": "GET",
-            "particle": "UP",
-            "word": "GET UP",
-            "conceptTitle": "Phrasal Anatomy: GET UP",
-            "definition": "'Get up' means to rise from a lying or sitting position, most often out of bed. Compare it with 'wake up': you can wake up and still lie there, but getting up means your body actually moves.",
-            "exampleSentence": "It was a cold morning, so I didn't want to get UP and leave my warm bed.",
-            "example": "It was a cold morning, so I didn't want to get UP and leave my warm bed.",
-            "particleInsight": "The particle 'UP' combines with the verb 'GET' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: your body physically rises. There's no figurative shift in meaning here — the phrase describes the real action of standing up.",
-            "nativeTip": "Think about the next step after waking up — leaving the bed itself.",
-            "visualAnchor": "🗝️ GET + UP ➔ GET UP",
-            "rawExtra": {
-                "verb": "GET",
-                "particle": "UP",
-                "options": [
-                    "OVER",
-                    "AWAY",
-                    "ON",
-                    "UP"
-                ]
-            }
+          "particle": "OUT",
+          "phrase": "WAKE OUT",
+          "isTarget": false,
+          "beforeEmoji": "🤔",
+          "beforeLabel": "Unclear",
+          "afterEmoji": "🚫",
+          "afterLabel": "Unnatural",
+          "meaning": "Not a standard everyday phrasal verb.",
+          "example": "Say 'wake up' instead of 'wake out'.",
+          "textToSpeak": "Say wake up instead."
         },
         {
-            "id": "VOC_PHRASALVERBS_L1_LEARN_Q3",
-            "level": 1,
-            "verb": "PUT",
-            "particle": "ON",
-            "word": "PUT ON",
-            "conceptTitle": "Phrasal Anatomy: PUT ON",
-            "definition": "'Put on' means to place a piece of clothing onto your body. It's the opposite of 'take off.' Notice the particle changes the whole meaning: 'put on' (dress) versus 'put down' (place an object) versus 'put away' (store something).",
-            "exampleSentence": "It's freezing outside, so put ON your coat before you leave the house.",
-            "example": "It's freezing outside, so put ON your coat before you leave the house.",
-            "particleInsight": "The particle 'ON' combines with the verb 'PUT' to specialize or transform its action.",
-            "literalVsFigurative": "Mostly literal — you're physically placing clothing on your body — though English also extends 'put on' to things like makeup or perfume, which aren't literally 'clothing.'",
-            "nativeTip": "This describes covering your body with something you're going to wear.",
-            "visualAnchor": "🗝️ PUT + ON ➔ PUT ON",
-            "rawExtra": {
-                "verb": "PUT",
-                "particle": "ON",
-                "options": [
-                    "ON",
-                    "IN",
-                    "OVER",
-                    "AWAY"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L2_LEARN_Q1",
-            "level": 2,
-            "verb": "TURN",
-            "particle": "ON",
-            "word": "TURN ON",
-            "conceptTitle": "Phrasal Anatomy: TURN ON",
-            "definition": "'Turn on' means to activate a device or switch so it starts working. The verb 'turn' originally referred to physically rotating an old-style dial or knob, and English kept the phrase even for buttons and touchscreens.",
-            "exampleSentence": "It's getting dark in here — could you turn ON the lamp by the sofa?",
-            "example": "It's getting dark in here — could you turn ON the lamp by the sofa?",
-            "particleInsight": "The particle 'ON' combines with the verb 'TURN' to specialize or transform its action.",
-            "literalVsFigurative": "Slightly idiomatic: most modern switches don't actually turn or rotate, but the expression survives from when dials and knobs were common.",
-            "nativeTip": "You want the lamp to start working, not stop.",
-            "visualAnchor": "🗝️ TURN + ON ➔ TURN ON",
-            "rawExtra": {
-                "verb": "TURN",
-                "particle": "ON",
-                "options": [
-                    "UP",
-                    "IN",
-                    "ON",
-                    "DOWN"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L2_LEARN_Q2",
-            "level": 2,
-            "verb": "TURN",
-            "particle": "OFF",
-            "word": "TURN OFF",
-            "conceptTitle": "Phrasal Anatomy: TURN OFF",
-            "definition": "'Turn off' is the direct opposite of 'turn on' — it means to deactivate or stop a device from running. Learners often mix up 'turn off' with 'shut down,' which is used more specifically for computers finishing their shutdown process.",
-            "exampleSentence": "The movie is over, so let's turn OFF the TV and go to bed.",
-            "example": "The movie is over, so let's turn OFF the TV and go to bed.",
-            "particleInsight": "The particle 'OFF' combines with the verb 'TURN' to specialize or transform its action.",
-            "literalVsFigurative": "Like 'turn on,' this comes from the old idea of rotating a dial, though it's now used for any kind of switch or button.",
-            "nativeTip": "The opposite action from switching a device on.",
-            "visualAnchor": "🗝️ TURN + OFF ➔ TURN OFF",
-            "rawExtra": {
-                "verb": "TURN",
-                "particle": "OFF",
-                "options": [
-                    "DOWN",
-                    "OFF",
-                    "OUT",
-                    "AWAY"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L2_LEARN_Q3",
-            "level": 2,
-            "verb": "SIT",
-            "particle": "DOWN",
-            "word": "SIT DOWN",
-            "conceptTitle": "Phrasal Anatomy: SIT DOWN",
-            "definition": "'Sit down' describes the movement of lowering your body onto a chair or seat. It's often used as a polite instruction, as in 'Please sit down,' when inviting someone to take a seat.",
-            "exampleSentence": "The waiter showed us to our table and asked us to sit DOWN while he brought the menus.",
-            "example": "The waiter showed us to our table and asked us to sit DOWN while he brought the menus.",
-            "particleInsight": "The particle 'DOWN' combines with the verb 'SIT' to specialize or transform its action.",
-            "literalVsFigurative": "This is fully literal — it describes the physical action of lowering your body. No figurative meaning applies.",
-            "nativeTip": "This is about moving your body from standing to a seated position.",
-            "visualAnchor": "🗝️ SIT + DOWN ➔ SIT DOWN",
-            "rawExtra": {
-                "verb": "SIT",
-                "particle": "DOWN",
-                "options": [
-                    "DOWN",
-                    "OUT",
-                    "BACK",
-                    "OVER"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L3_LEARN_Q1",
-            "level": 3,
-            "verb": "COME",
-            "particle": "IN",
-            "word": "COME IN",
-            "conceptTitle": "Phrasal Anatomy: COME IN",
-            "definition": "'Come in' means to enter a room or building, often used as an invitation when someone knocks on a door. It contrasts with 'go in,' which describes the same action from the speaker's own point of view rather than an invitation to someone else.",
-            "exampleSentence": "There was a knock at the door, and I called out, 'Come IN, it's open!'",
-            "example": "There was a knock at the door, and I called out, 'Come IN, it's open!'",
-            "particleInsight": "The particle 'IN' combines with the verb 'COME' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: it describes physically entering a space. The word 'come' rather than 'go' shows the action is toward the speaker's location.",
-            "nativeTip": "Someone is outside a door, and you want to invite them into the room.",
-            "visualAnchor": "🗝️ COME + IN ➔ COME IN",
-            "rawExtra": {
-                "verb": "COME",
-                "particle": "IN",
-                "options": [
-                    "OVER",
-                    "UP",
-                    "ON",
-                    "IN"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L3_LEARN_Q2",
-            "level": 3,
-            "verb": "GO",
-            "particle": "OUT",
-            "word": "GO OUT",
-            "conceptTitle": "Phrasal Anatomy: GO OUT",
-            "definition": "'Go out' means to leave your home for a social or leisure activity, such as dinner, a party, or a walk. It's commonly used when talking about evening plans or weekend activities.",
-            "exampleSentence": "We've been inside all week, so let's go OUT for dinner tonight.",
-            "example": "We've been inside all week, so let's go OUT for dinner tonight.",
-            "particleInsight": "The particle 'OUT' combines with the verb 'GO' to specialize or transform its action.",
-            "literalVsFigurative": "Literal at its core — you physically leave the house — but it also carries a social connotation, implying you're going somewhere to enjoy yourself rather than just running an errand.",
-            "nativeTip": "This describes leaving home to do something social or fun.",
-            "visualAnchor": "🗝️ GO + OUT ➔ GO OUT",
-            "rawExtra": {
-                "verb": "GO",
-                "particle": "OUT",
-                "options": [
-                    "AWAY",
-                    "OFF",
-                    "OUT",
-                    "BY"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L3_LEARN_Q3",
-            "level": 3,
-            "verb": "STAND",
-            "particle": "UP",
-            "word": "STAND UP",
-            "conceptTitle": "Phrasal Anatomy: STAND UP",
-            "definition": "'Stand up' means to rise to a standing position from sitting or lying down. It's frequently used in classrooms, courtrooms, and ceremonies as an instruction, such as 'Please stand up for the national anthem.'",
-            "exampleSentence": "When the judge entered the courtroom, everyone had to stand UP.",
-            "example": "When the judge entered the courtroom, everyone had to stand UP.",
-            "particleInsight": "The particle 'UP' combines with the verb 'STAND' to specialize or transform its action.",
-            "literalVsFigurative": "This is a literal description of the body moving from a seated to an upright position — no figurative use is intended here.",
-            "nativeTip": "This is the opposite movement from sitting down.",
-            "visualAnchor": "🗝️ STAND + UP ➔ STAND UP",
-            "rawExtra": {
-                "verb": "STAND",
-                "particle": "UP",
-                "options": [
-                    "UP",
-                    "OUT",
-                    "OVER",
-                    "BACK"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L4_LEARN_Q1",
-            "level": 4,
-            "verb": "TAKE",
-            "particle": "OFF",
-            "word": "TAKE OFF",
-            "conceptTitle": "Phrasal Anatomy: TAKE OFF",
-            "definition": "'Take off' means to remove something, especially clothing. It's the reverse of 'put on.' The same phrase also means 'to leave the ground' when talking about planes, so context decides which meaning is intended.",
-            "exampleSentence": "As soon as she walked into the warm house, she took OFF her heavy coat.",
-            "example": "As soon as she walked into the warm house, she took OFF her heavy coat.",
-            "particleInsight": "The particle 'OFF' combines with the verb 'TAKE' to specialize or transform its action.",
-            "literalVsFigurative": "Literal here: you're physically removing an item of clothing from your body. (Note: with airplanes, 'take off' becomes closer to a fixed idiom meaning 'leave the ground.')",
-            "nativeTip": "This is what you do with a jacket when you come indoors and feel warm.",
-            "visualAnchor": "🗝️ TAKE + OFF ➔ TAKE OFF",
-            "rawExtra": {
-                "verb": "TAKE",
-                "particle": "OFF",
-                "options": [
-                    "AWAY",
-                    "OFF",
-                    "OUT",
-                    "DOWN"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L4_LEARN_Q2",
-            "level": 4,
-            "verb": "TRY",
-            "particle": "ON",
-            "word": "TRY ON",
-            "conceptTitle": "Phrasal Anatomy: TRY ON",
-            "definition": "'Try on' means to put on a piece of clothing temporarily to see if it fits or looks good, usually in a shop's fitting room. It's specific to clothes, shoes, and accessories — you wouldn't use it for food, for example.",
-            "exampleSentence": "Before buying the shoes, she wanted to try ON a couple of sizes to find the right fit.",
-            "example": "Before buying the shoes, she wanted to try ON a couple of sizes to find the right fit.",
-            "particleInsight": "The particle 'ON' combines with the verb 'TRY' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: you're physically wearing the item for a short time to test it, without committing to buying it.",
-            "nativeTip": "In a clothing store, this is what you do before deciding to buy something.",
-            "visualAnchor": "🗝️ TRY + ON ➔ TRY ON",
-            "rawExtra": {
-                "verb": "TRY",
-                "particle": "ON",
-                "options": [
-                    "OUT",
-                    "OVER",
-                    "UP",
-                    "ON"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L4_LEARN_Q3",
-            "level": 4,
-            "verb": "PUT",
-            "particle": "Put it on",
-            "word": "PUT Put it on",
-            "conceptTitle": "Phrasal Anatomy: PUT Put it on",
-            "definition": "'Put on' is a separable phrasal verb: with a full noun, you can say 'put on your hat' or 'put your hat on,' but with a pronoun like 'it,' the particle must come after the pronoun — 'put it on,' never 'put on it.'",
-            "exampleSentence": "Here's your scarf — Put it on before you catch a cold.",
-            "example": "Here's your scarf — Put it on before you catch a cold.",
-            "particleInsight": "The particle 'Put it on' combines with the verb 'PUT' to specialize or transform its action.",
-            "literalVsFigurative": "This question is about grammar rather than literal versus figurative meaning: the phrase keeps its literal sense of dressing, but the word order changes depending on whether the object is a noun or a pronoun.",
-            "nativeTip": "'Put on' is separable, so a pronoun object usually goes between the verb and the particle.",
-            "visualAnchor": "🗝️ PUT + Put it on ➔ PUT Put it on",
-            "rawExtra": {
-                "verb": "PUT",
-                "particle": "Put it on",
-                "options": [
-                    "Put on it",
-                    "Put on that",
-                    "Put it on",
-                    "On put it"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L5_LEARN_Q1",
-            "level": 5,
-            "verb": "GET",
-            "particle": "ON",
-            "word": "GET ON",
-            "conceptTitle": "Phrasal Anatomy: GET ON",
-            "definition": "'Get on' is used for boarding larger vehicles such as buses, trains, planes, and bicycles — anything you can walk onto or sit up in. It contrasts with 'get in,' which is used for smaller vehicles like cars and taxis.",
-            "exampleSentence": "Hurry up — we need to get ON the train before the doors close!",
-            "example": "Hurry up — we need to get ON the train before the doors close!",
-            "particleInsight": "The particle 'ON' combines with the verb 'GET' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: it describes physically boarding a vehicle. The choice of 'on' versus 'in' depends on the size and shape of the vehicle, not the action itself.",
-            "nativeTip": "This is used for boarding vehicles you can stand up and walk around in, like buses or trains.",
-            "visualAnchor": "🗝️ GET + ON ➔ GET ON",
-            "rawExtra": {
-                "verb": "GET",
-                "particle": "ON",
-                "options": [
-                    "IN",
-                    "ON",
-                    "OVER",
-                    "UP"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L5_LEARN_Q2",
-            "level": 5,
-            "verb": "GET",
-            "particle": "OFF",
-            "word": "GET OFF",
-            "conceptTitle": "Phrasal Anatomy: GET OFF",
-            "definition": "'Get off' means to leave or exit a vehicle you 'get on,' such as a bus, train, or bicycle. Remember the pairing: get on/get off for larger vehicles, and get in/get out for cars and taxis.",
-            "exampleSentence": "This is our stop — we need to get OFF at the next station.",
-            "example": "This is our stop — we need to get OFF at the next station.",
-            "particleInsight": "The particle 'OFF' combines with the verb 'GET' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: it describes the physical act of leaving a vehicle you were riding on top of or inside of, in the 'get on' sense.",
-            "nativeTip": "This is the reverse action of boarding a bus or train.",
-            "visualAnchor": "🗝️ GET + OFF ➔ GET OFF",
-            "rawExtra": {
-                "verb": "GET",
-                "particle": "OFF",
-                "options": [
-                    "OFF",
-                    "OUT",
-                    "DOWN",
-                    "AWAY"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L5_LEARN_Q3",
-            "level": 5,
-            "verb": "GET",
-            "particle": "IN",
-            "word": "GET IN",
-            "conceptTitle": "Phrasal Anatomy: GET IN",
-            "definition": "'Get in' is used for vehicles you climb into rather than onto, especially cars and taxis. Its opposite is 'get out (of),' as in 'get out of the car.' Mixing up 'get in' and 'get on' is one of the most common learner errors.",
-            "exampleSentence": "It's raining hard, so just get IN the car and I'll drive you home.",
-            "example": "It's raining hard, so just get IN the car and I'll drive you home.",
-            "particleInsight": "The particle 'IN' combines with the verb 'GET' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: you're physically climbing into an enclosed vehicle. The particle choice reflects vehicle size, not a different meaning.",
-            "nativeTip": "This is used for smaller vehicles, like cars or taxis, rather than buses or trains.",
-            "visualAnchor": "🗝️ GET + IN ➔ GET IN",
-            "rawExtra": {
-                "verb": "GET",
-                "particle": "IN",
-                "options": [
-                    "ON",
-                    "UP",
-                    "IN",
-                    "OVER"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L6_LEARN_Q1",
-            "level": 6,
-            "verb": "HOLD",
-            "particle": "ON",
-            "word": "HOLD ON",
-            "conceptTitle": "Phrasal Anatomy: HOLD ON",
-            "definition": "'Hold on' means to wait for a short time, often used on the phone while someone checks information or gets someone else. It comes from the literal idea of holding the phone line rather than hanging up.",
-            "exampleSentence": "'Hold ON a second,' she said, 'let me check if he's available.'",
-            "example": "'Hold ON a second,' she said, 'let me check if he's available.'",
-            "particleInsight": "The particle 'ON' combines with the verb 'HOLD' to specialize or transform its action.",
-            "literalVsFigurative": "Slightly idiomatic: originally it meant physically holding the phone connection, but now it's used generally to mean 'wait,' even in situations that have nothing to do with phones.",
-            "nativeTip": "You want someone to wait a moment, often while you check something.",
-            "visualAnchor": "🗝️ HOLD + ON ➔ HOLD ON",
-            "rawExtra": {
-                "verb": "HOLD",
-                "particle": "ON",
-                "options": [
-                    "UP",
-                    "OUT",
-                    "BACK",
-                    "ON"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L6_LEARN_Q2",
-            "level": 6,
-            "verb": "HANG",
-            "particle": "UP",
-            "word": "HANG UP",
-            "conceptTitle": "Phrasal Anatomy: HANG UP",
-            "definition": "'Hang up' means to end a phone call. The phrase comes from old telephones, where you literally hung the receiver back on its hook — the expression stuck even though modern phones don't have hooks.",
-            "exampleSentence": "He was so angry during the call that he hung UP without saying goodbye.",
-            "example": "He was so angry during the call that he hung UP without saying goodbye.",
-            "particleInsight": "The particle 'UP' combines with the verb 'HANG' to specialize or transform its action.",
-            "literalVsFigurative": "Idiomatic: almost no one hangs a phone on a hook anymore, but the phrase still means 'end the call,' showing how expressions can outlive the technology that inspired them.",
-            "nativeTip": "This describes ending a phone call by putting the receiver back in place.",
-            "visualAnchor": "🗝️ HANG + UP ➔ HANG UP",
-            "rawExtra": {
-                "verb": "HANG",
-                "particle": "UP",
-                "options": [
-                    "UP",
-                    "OFF",
-                    "OUT",
-                    "DOWN"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L6_LEARN_Q3",
-            "level": 6,
-            "verb": "CALL",
-            "particle": "BACK",
-            "word": "CALL BACK",
-            "conceptTitle": "Phrasal Anatomy: CALL BACK",
-            "definition": "'Call back' means to return a phone call, usually because you missed it or couldn't talk at the time. It's a common polite phrase in both personal and professional messages, such as voicemails.",
-            "exampleSentence": "I missed her call this morning, so I'll call her BACK during my lunch break.",
-            "example": "I missed her call this morning, so I'll call her BACK during my lunch break.",
-            "particleInsight": "The particle 'BACK' combines with the verb 'CALL' to specialize or transform its action.",
-            "literalVsFigurative": "The 'back' here signals a return action — calling in response to an earlier call — which is a pattern also seen in 'write back' and 'text back.'",
-            "nativeTip": "This means returning someone's call after they contacted you first.",
-            "visualAnchor": "🗝️ CALL + BACK ➔ CALL BACK",
-            "rawExtra": {
-                "verb": "CALL",
-                "particle": "BACK",
-                "options": [
-                    "AGAIN",
-                    "BACK",
-                    "OVER",
-                    "ROUND"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L7_LEARN_Q1",
-            "level": 7,
-            "verb": "PICK",
-            "particle": "UP",
-            "word": "PICK UP",
-            "conceptTitle": "Phrasal Anatomy: PICK UP",
-            "definition": "'Pick up' means to lift an object using your hands, usually from the ground or a surface. It's one of the most frequent phrasal verbs in everyday English and also extends to meanings like 'pick someone up' in a car.",
-            "exampleSentence": "She bent down to pick UP the phone she'd dropped on the floor.",
-            "example": "She bent down to pick UP the phone she'd dropped on the floor.",
-            "particleInsight": "The particle 'UP' combines with the verb 'PICK' to specialize or transform its action.",
-            "literalVsFigurative": "Literal here: your hand physically lifts an object. (In other contexts, 'pick up' can be figurative, such as 'pick up a language' meaning to learn it gradually.)",
-            "nativeTip": "This describes lifting something from a lower surface, like the floor or a table.",
-            "visualAnchor": "🗝️ PICK + UP ➔ PICK UP",
-            "rawExtra": {
-                "verb": "PICK",
-                "particle": "UP",
-                "options": [
-                    "OUT",
-                    "OVER",
-                    "UP",
-                    "ON"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L7_LEARN_Q2",
-            "level": 7,
-            "verb": "PUT",
-            "particle": "DOWN",
-            "word": "PUT DOWN",
-            "conceptTitle": "Phrasal Anatomy: PUT DOWN",
-            "definition": "'Put down' means to place an object onto a surface after holding or carrying it. It's the natural opposite of 'pick up' and is often used in instructions, like asking someone to set an item aside.",
-            "exampleSentence": "Could you put DOWN that heavy box for a second and help me with the door?",
-            "example": "Could you put DOWN that heavy box for a second and help me with the door?",
-            "particleInsight": "The particle 'DOWN' combines with the verb 'PUT' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: it describes the physical motion of lowering an object from your hands onto a surface.",
-            "nativeTip": "This is the opposite of lifting something up — placing it onto a surface.",
-            "visualAnchor": "🗝️ PUT + DOWN ➔ PUT DOWN",
-            "rawExtra": {
-                "verb": "PUT",
-                "particle": "DOWN",
-                "options": [
-                    "AWAY",
-                    "OFF",
-                    "BACK",
-                    "DOWN"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L7_LEARN_Q3",
-            "level": 7,
-            "verb": "GIVE",
-            "particle": "BACK",
-            "word": "GIVE BACK",
-            "conceptTitle": "Phrasal Anatomy: GIVE BACK",
-            "definition": "'Give back' means to return something you borrowed to its original owner. Unlike 'give up,' which means to quit or stop trying, 'give back' always involves returning an object, favor, or benefit to someone.",
-            "exampleSentence": "Don't forget to give BACK my umbrella — you borrowed it last week.",
-            "example": "Don't forget to give BACK my umbrella — you borrowed it last week.",
-            "particleInsight": "The particle 'BACK' combines with the verb 'GIVE' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: an object physically changes hands and returns to its original owner. There's no hidden meaning to work out here.",
-            "nativeTip": "This means returning something that belongs to someone else.",
-            "visualAnchor": "🗝️ GIVE + BACK ➔ GIVE BACK",
-            "rawExtra": {
-                "verb": "GIVE",
-                "particle": "BACK",
-                "options": [
-                    "AWAY",
-                    "BACK",
-                    "OVER",
-                    "UP"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L8_LEARN_Q1",
-            "level": 8,
-            "verb": "PLUG",
-            "particle": "IN",
-            "word": "PLUG IN",
-            "conceptTitle": "Phrasal Anatomy: PLUG IN",
-            "definition": "'Plug in' means to connect an electrical device to a power outlet using its cord or plug. It's specific to electrical connections — you wouldn't use it for something like a water pipe.",
-            "exampleSentence": "The laptop battery is almost dead — can you plug IN the charger?",
-            "example": "The laptop battery is almost dead — can you plug IN the charger?",
-            "particleInsight": "The particle 'IN' combines with the verb 'PLUG' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: the plug is physically inserted into the socket. The meaning matches the action exactly, with no figurative extension.",
-            "nativeTip": "This is about connecting a device to a power source using its cord.",
-            "visualAnchor": "🗝️ PLUG + IN ➔ PLUG IN",
-            "rawExtra": {
-                "verb": "PLUG",
-                "particle": "IN",
-                "options": [
-                    "IN",
-                    "ON",
-                    "UP",
-                    "INTO"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L8_LEARN_Q2",
-            "level": 8,
-            "verb": "LOG",
-            "particle": "IN",
-            "word": "LOG IN",
-            "conceptTitle": "Phrasal Anatomy: LOG IN",
-            "definition": "'Log in' means to access a computer system, website, or app by entering your username and password. It's the digital equivalent of 'entering' a system, and it's always paired with 'log out' for leaving it.",
-            "exampleSentence": "You'll need to log IN with your email and password before you can see your messages.",
-            "example": "You'll need to log IN with your email and password before you can see your messages.",
-            "particleInsight": "The particle 'IN' combines with the verb 'LOG' to specialize or transform its action.",
-            "literalVsFigurative": "Idiomatic in origin: 'log' once referred to a written record (a ship's logbook), so 'logging in' meant recording your entry — a meaning most users no longer think about.",
-            "nativeTip": "This is what you do to access an account using a username and password.",
-            "visualAnchor": "🗝️ LOG + IN ➔ LOG IN",
-            "rawExtra": {
-                "verb": "LOG",
-                "particle": "IN",
-                "options": [
-                    "ON",
-                    "UP",
-                    "INTO",
-                    "IN"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L8_LEARN_Q3",
-            "level": 8,
-            "verb": "LOG",
-            "particle": "OUT",
-            "word": "LOG OUT",
-            "conceptTitle": "Phrasal Anatomy: LOG OUT",
-            "definition": "'Log out' means to exit a computer system, account, or app safely, ending your active session. It's the direct opposite of 'log in,' and it's important on shared computers to prevent others from accessing your account.",
-            "exampleSentence": "Always remember to log OUT of your account when you're using a public computer.",
-            "example": "Always remember to log OUT of your account when you're using a public computer.",
-            "particleInsight": "The particle 'OUT' combines with the verb 'LOG' to specialize or transform its action.",
-            "literalVsFigurative": "Idiomatic, like 'log in' — it no longer refers to an actual written log, but the pairing 'log in / log out' has become a fixed digital-age expression.",
-            "nativeTip": "This is the action you take when you're finished using an account and want to leave it securely.",
-            "visualAnchor": "🗝️ LOG + OUT ➔ LOG OUT",
-            "rawExtra": {
-                "verb": "LOG",
-                "particle": "OUT",
-                "options": [
-                    "OFF",
-                    "AWAY",
-                    "OUT",
-                    "DOWN"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L9_LEARN_Q1",
-            "level": 9,
-            "verb": "CLEAN",
-            "particle": "UP",
-            "word": "CLEAN UP",
-            "conceptTitle": "Phrasal Anatomy: CLEAN UP",
-            "definition": "'Clean up' means to tidy a space, removing mess or dirt until it looks organized. It's often used for rooms, kitchens, or after an activity like cooking or a party.",
-            "exampleSentence": "The kids need to clean UP their room before dinner.",
-            "example": "The kids need to clean UP their room before dinner.",
-            "particleInsight": "The particle 'UP' combines with the verb 'CLEAN' to specialize or transform its action.",
-            "literalVsFigurative": "Mostly literal — you're physically removing mess — though the 'up' also suggests completing the job thoroughly, similar to how 'up' adds a sense of finishing in verbs like 'finish up' or 'wrap up.'",
-            "nativeTip": "This means tidying a messy space so it looks neat again.",
-            "visualAnchor": "🗝️ CLEAN + UP ➔ CLEAN UP",
-            "rawExtra": {
-                "verb": "CLEAN",
-                "particle": "UP",
-                "options": [
-                    "UP",
-                    "OUT",
-                    "OFF",
-                    "AWAY"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L9_LEARN_Q2",
-            "level": 9,
-            "verb": "THROW",
-            "particle": "AWAY",
-            "word": "THROW AWAY",
-            "conceptTitle": "Phrasal Anatomy: THROW AWAY",
-            "definition": "'Throw away' means to discard something you no longer need or want, usually by putting it in the trash. It's commonly used for rubbish, old items, or anything being disposed of.",
-            "exampleSentence": "This milk has gone bad — you should throw it AWAY.",
-            "example": "This milk has gone bad — you should throw it AWAY.",
-            "particleInsight": "The particle 'AWAY' combines with the verb 'THROW' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: an object is physically thrown into a bin or discarded, matching the phrase's meaning directly.",
-            "nativeTip": "This means putting something you no longer want into the trash.",
-            "visualAnchor": "🗝️ THROW + AWAY ➔ THROW AWAY",
-            "rawExtra": {
-                "verb": "THROW",
-                "particle": "AWAY",
-                "options": [
-                    "OUT",
-                    "AWAY",
-                    "OFF",
-                    "DOWN"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L9_LEARN_Q3",
-            "level": 9,
-            "verb": "FILL",
-            "particle": "IN",
-            "word": "FILL IN",
-            "conceptTitle": "Phrasal Anatomy: FILL IN",
-            "definition": "'Fill in' (used mainly in British English, alongside American 'fill out') means to complete a form or document by writing information in the required spaces. It extends the literal sense of 'filling' empty space with something concrete.",
-            "exampleSentence": "Please fill IN this form with your name, address, and phone number.",
-            "example": "Please fill IN this form with your name, address, and phone number.",
-            "particleInsight": "The particle 'IN' combines with the verb 'FILL' to specialize or transform its action.",
-            "literalVsFigurative": "Slightly extended from the literal sense of 'filling' an empty container — here you're filling empty blanks on a form with written information rather than a physical substance.",
-            "nativeTip": "This is what you do with a form, adding your details into the blank spaces.",
-            "visualAnchor": "🗝️ FILL + IN ➔ FILL IN",
-            "rawExtra": {
-                "verb": "FILL",
-                "particle": "IN",
-                "options": [
-                    "UP",
-                    "OVER",
-                    "ON",
-                    "IN"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L10_LEARN_Q1",
-            "level": 10,
-            "verb": "GET",
-            "particle": "UP",
-            "word": "GET UP",
-            "conceptTitle": "Phrasal Anatomy: GET UP",
-            "definition": "This reviews 'get up' from Level 1, but now in the past tense: 'got up.' The particle itself never changes with tense — only the verb 'get' changes to 'got' — which is an important pattern to notice across all phrasal verbs.",
-            "exampleSentence": "I felt terrible this morning, so I got UP much later than usual.",
-            "example": "I felt terrible this morning, so I got UP much later than usual.",
-            "particleInsight": "The particle 'UP' combines with the verb 'GET' to specialize or transform its action.",
-            "literalVsFigurative": "Literal, as before: it still describes physically rising from bed. What's new here is recognizing that the particle stays fixed while the verb form changes with tense.",
-            "nativeTip": "Think back to the phrasal verb for leaving your bed — now put it in the past.",
-            "visualAnchor": "🗝️ GET + UP ➔ GET UP",
-            "rawExtra": {
-                "verb": "GET",
-                "particle": "UP",
-                "options": [
-                    "OVER",
-                    "AWAY",
-                    "UP",
-                    "ON"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L10_LEARN_Q2",
-            "level": 10,
-            "verb": "TURN",
-            "particle": "OFF",
-            "word": "TURN OFF",
-            "conceptTitle": "Phrasal Anatomy: TURN OFF",
-            "definition": "This revisits 'turn off' from Level 2 in a new context — an oven instead of a light. The meaning doesn't change: you're still deactivating a device. Recognizing the same phrasal verb across different devices helps confirm you've truly learned it, not just memorized one example.",
-            "exampleSentence": "The cake is done, so please turn OFF the oven before it overheats.",
-            "example": "The cake is done, so please turn OFF the oven before it overheats.",
-            "particleInsight": "The particle 'OFF' combines with the verb 'TURN' to specialize or transform its action.",
-            "literalVsFigurative": "Idiomatic in origin, like with the lamp example, but now applied to a different device — a good sign that you understand the general rule rather than one fixed sentence.",
-            "nativeTip": "This is the same phrasal verb from Level 2, now used with a kitchen appliance instead of a lamp.",
-            "visualAnchor": "🗝️ TURN + OFF ➔ TURN OFF",
-            "rawExtra": {
-                "verb": "TURN",
-                "particle": "OFF",
-                "options": [
-                    "DOWN",
-                    "OFF",
-                    "OUT",
-                    "UP"
-                ]
-            }
-        },
-        {
-            "id": "VOC_PHRASALVERBS_L10_LEARN_Q3",
-            "level": 10,
-            "verb": "COME",
-            "particle": "BACK",
-            "word": "COME BACK",
-            "conceptTitle": "Phrasal Anatomy: COME BACK",
-            "definition": "'Come back' means to return to a place, especially one connected to the speaker. It pairs naturally with 'go' phrases you've already learned: you 'go out,' and later you 'come back.' Together they describe a full round trip.",
-            "exampleSentence": "Don't worry, I'll come BACK before it gets dark.",
-            "example": "Don't worry, I'll come BACK before it gets dark.",
-            "particleInsight": "The particle 'BACK' combines with the verb 'COME' to specialize or transform its action.",
-            "literalVsFigurative": "Literal: it describes the physical act of returning to a location. The word 'come' (rather than 'go') shows the movement is toward the speaker's own place.",
-            "nativeTip": "This describes returning to a place after being away.",
-            "visualAnchor": "🗝️ COME + BACK ➔ COME BACK",
-            "rawExtra": {
-                "verb": "COME",
-                "particle": "BACK",
-                "options": [
-                    "BACK",
-                    "OVER",
-                    "AGAIN",
-                    "ROUND"
-                ]
-            }
+          "particle": "OVER",
+          "phrase": "WAKE OVER",
+          "isTarget": false,
+          "beforeEmoji": "🤔",
+          "beforeLabel": "Unclear",
+          "afterEmoji": "🚫",
+          "afterLabel": "Unnatural",
+          "meaning": "Not used for waking from sleep.",
+          "example": "Use 'wake up' for ending sleep.",
+          "textToSpeak": "Use wake up for ending sleep."
         }
-    ]
+      ],
+      "physicalVsIdiom": {
+        "physical": "Opening your eyes and coming out of sleep.",
+        "idiom": "Realizing the truth about a situation ('wake up to the facts')."
+      },
+      "splitDemo": {
+        "nounLabel": "your brother",
+        "pronounLabel": "him",
+        "nounSplit": "Wake your brother up at seven.",
+        "nounTogether": "Wake up your brother at seven.",
+        "pronounValid": "Wake him up at seven.",
+        "pronounInvalid": "Wake up him at seven.",
+        "rule": "Short pronouns like 'him' or 'me' must go between 'wake' and 'up'."
+      },
+      "commonMistake": {
+        "wrong": "I woke up and stood right from bed.",
+        "right": "I woke up at 7, then got up at 7:10.",
+        "why": "'Wake up' is becoming conscious; 'get up' is leaving the bed."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L1_LEARN_Q2",
+      "level": 1,
+      "cefr": "A2",
+      "topicEmoji": "🛏️",
+      "verb": "GET",
+      "targetParticle": "UP",
+      "word": "GET UP",
+      "pronunciationTip": "get UP — stress the particle",
+      "formalEquivalent": "rise",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "UP",
+          "phrase": "GET UP",
+          "isTarget": true,
+          "beforeEmoji": "🛌",
+          "beforeLabel": "In bed",
+          "afterEmoji": "🧍",
+          "afterLabel": "Standing",
+          "meaning": "Leave your bed or rise to your feet.",
+          "example": "I usually get up at seven on weekdays.",
+          "textToSpeak": "Get up. I usually get up at seven on weekdays."
+        },
+        {
+          "particle": "OVER",
+          "phrase": "GET OVER",
+          "isTarget": false,
+          "beforeEmoji": "🌧️",
+          "beforeLabel": "Sad/Sick",
+          "afterEmoji": "🌤️",
+          "afterLabel": "Recovered",
+          "meaning": "Recover from an illness or upset.",
+          "example": "It took a week to get over the flu.",
+          "textToSpeak": "Get over. It took a week to get over the flu."
+        },
+        {
+          "particle": "ON",
+          "phrase": "GET ON",
+          "isTarget": false,
+          "beforeEmoji": "🚏",
+          "beforeLabel": "At stop",
+          "afterEmoji": "🚌",
+          "afterLabel": "Aboard",
+          "meaning": "Board a bus, train, or plane.",
+          "example": "Let's get on the train before it leaves.",
+          "textToSpeak": "Get on. Let's get on the train before it leaves."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Rising physically from a bed or chair.",
+        "idiom": "Organizing an outfit or team ('all dressed up')."
+      },
+      "splitDemo": {
+        "nounLabel": "earlier",
+        "pronounLabel": "now",
+        "nounSplit": "I get up earlier on Mondays.",
+        "nounTogether": "I get up earlier on Mondays.",
+        "pronounValid": "Let's get up now.",
+        "pronounInvalid": "Let's get now up.",
+        "rule": "'Get up' (leave bed) stays together — no object goes in the middle."
+      },
+      "commonMistake": {
+        "wrong": "I wake up out of bed at seven.",
+        "right": "I get up out of bed at seven.",
+        "why": "Use 'get up' for physically leaving your bed."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L1_LEARN_Q3",
+      "level": 1,
+      "cefr": "A2",
+      "topicEmoji": "🧥",
+      "verb": "PUT",
+      "targetParticle": "ON",
+      "word": "PUT ON",
+      "pronunciationTip": "put ON — stress the particle",
+      "formalEquivalent": "wear",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "ON",
+          "phrase": "PUT ON",
+          "isTarget": true,
+          "beforeEmoji": "🥶",
+          "beforeLabel": "Cold",
+          "afterEmoji": "🧥",
+          "afterLabel": "Wearing coat",
+          "meaning": "Place clothing or accessories onto your body.",
+          "example": "Put your jacket on before going outside.",
+          "textToSpeak": "Put on. Put your jacket on before going outside."
+        },
+        {
+          "particle": "OFF",
+          "phrase": "PUT OFF",
+          "isTarget": false,
+          "beforeEmoji": "📅",
+          "beforeLabel": "Today",
+          "afterEmoji": "🗓️",
+          "afterLabel": "Next week",
+          "meaning": "Postpone something to a later time.",
+          "example": "We had to put off the meeting until Friday.",
+          "textToSpeak": "Put off. We had to put off the meeting until Friday."
+        },
+        {
+          "particle": "AWAY",
+          "phrase": "PUT AWAY",
+          "isTarget": false,
+          "beforeEmoji": "🧸",
+          "beforeLabel": "Messy",
+          "afterEmoji": "📦",
+          "afterLabel": "Stored",
+          "meaning": "Return something to its proper storage spot.",
+          "example": "Please put your shoes away in the closet.",
+          "textToSpeak": "Put away. Please put your shoes away in the closet."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Placing clothes, shoes, or glasses onto your body.",
+        "idiom": "Staging a show or pretending ('put on a brave face')."
+      },
+      "splitDemo": {
+        "nounLabel": "your coat",
+        "pronounLabel": "it",
+        "nounSplit": "Put your coat on now.",
+        "nounTogether": "Put on your coat now.",
+        "pronounValid": "Put it on before leaving.",
+        "pronounInvalid": "Put on it before leaving.",
+        "rule": "Nouns can split or follow, but 'it' must sit between 'put' and 'on'."
+      },
+      "commonMistake": {
+        "wrong": "Your coat is here — put on it.",
+        "right": "Your coat is here — put it on.",
+        "why": "Never place a pronoun like 'it' after 'put on'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L2_LEARN_Q1",
+      "level": 2,
+      "cefr": "A2",
+      "topicEmoji": "💡",
+      "verb": "TURN",
+      "targetParticle": "ON",
+      "word": "TURN ON",
+      "pronunciationTip": "turn ON — stress ON",
+      "formalEquivalent": "activate",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "ON",
+          "phrase": "TURN ON",
+          "isTarget": true,
+          "beforeEmoji": "🌑",
+          "beforeLabel": "Dark room",
+          "afterEmoji": "💡",
+          "afterLabel": "Lit up",
+          "meaning": "Start a light, machine, or device.",
+          "example": "Could you turn on the kitchen light?",
+          "textToSpeak": "Turn on. Could you turn on the kitchen light?"
+        },
+        {
+          "particle": "OFF",
+          "phrase": "TURN OFF",
+          "isTarget": false,
+          "beforeEmoji": "💡",
+          "beforeLabel": "Running",
+          "afterEmoji": "🌑",
+          "afterLabel": "Stopped",
+          "meaning": "Stop a light or device from running.",
+          "example": "Turn off the stove when dinner is ready.",
+          "textToSpeak": "Turn off. Turn off the stove when dinner is ready."
+        },
+        {
+          "particle": "DOWN",
+          "phrase": "TURN DOWN",
+          "isTarget": false,
+          "beforeEmoji": "🔊",
+          "beforeLabel": "Loud",
+          "afterEmoji": "🔉",
+          "afterLabel": "Quiet / Refused",
+          "meaning": "Lower volume or refuse an offer.",
+          "example": "Please turn down the music a little.",
+          "textToSpeak": "Turn down. Please turn down the music a little."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Rotating a dial or pressing a switch to power something.",
+        "idiom": "Suddenly becoming hostile ('the crowd turned on him')."
+      },
+      "splitDemo": {
+        "nounLabel": "the lamp",
+        "pronounLabel": "it",
+        "nounSplit": "Turn the lamp on, please.",
+        "nounTogether": "Turn on the lamp, please.",
+        "pronounValid": "Turn it on, please.",
+        "pronounInvalid": "Turn on it, please.",
+        "rule": "Say 'turn it on' — never 'turn on it'."
+      },
+      "commonMistake": {
+        "wrong": "Can you open the light?",
+        "right": "Can you turn on the light?",
+        "why": "In English, lights and TVs are turned on, not opened."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L2_LEARN_Q2",
+      "level": 2,
+      "cefr": "A2",
+      "topicEmoji": "📺",
+      "verb": "TURN",
+      "targetParticle": "OFF",
+      "word": "TURN OFF",
+      "pronunciationTip": "turn OFF — stress OFF",
+      "formalEquivalent": "deactivate",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "OFF",
+          "phrase": "TURN OFF",
+          "isTarget": true,
+          "beforeEmoji": "📺",
+          "beforeLabel": "TV running",
+          "afterEmoji": "🔇",
+          "afterLabel": "Powered off",
+          "meaning": "Switch off a device so it stops running.",
+          "example": "Let's turn off the TV and go to sleep.",
+          "textToSpeak": "Turn off. Let's turn off the TV and go to sleep."
+        },
+        {
+          "particle": "ON",
+          "phrase": "TURN ON",
+          "isTarget": false,
+          "beforeEmoji": "🌑",
+          "beforeLabel": "Off",
+          "afterEmoji": "📺",
+          "afterLabel": "Running",
+          "meaning": "Start a device so it works.",
+          "example": "Turn on the fan — it's warm in here.",
+          "textToSpeak": "Turn on. Turn on the fan — it's warm in here."
+        },
+        {
+          "particle": "UP",
+          "phrase": "TURN UP",
+          "isTarget": false,
+          "beforeEmoji": "🔉",
+          "beforeLabel": "Quiet",
+          "afterEmoji": "🔊",
+          "afterLabel": "Louder",
+          "meaning": "Increase volume or arrive unexpectedly.",
+          "example": "Turn up the radio — I love this song!",
+          "textToSpeak": "Turn up. Turn up the radio — I love this song!"
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Switching off power or water.",
+        "idiom": "Making someone lose interest ('that rude comment turned me off')."
+      },
+      "splitDemo": {
+        "nounLabel": "the TV",
+        "pronounLabel": "it",
+        "nounSplit": "Turn the TV off before bed.",
+        "nounTogether": "Turn off the TV before bed.",
+        "pronounValid": "Turn it off before bed.",
+        "pronounInvalid": "Turn off it before bed.",
+        "rule": "Pronouns like 'it' or 'them' always split 'turn' and 'off'."
+      },
+      "commonMistake": {
+        "wrong": "Please close the TV now.",
+        "right": "Please turn off the TV now.",
+        "why": "Use 'turn off' for electronics instead of 'close'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L2_LEARN_Q3",
+      "level": 2,
+      "cefr": "A2",
+      "topicEmoji": "🪑",
+      "verb": "SIT",
+      "targetParticle": "DOWN",
+      "word": "SIT DOWN",
+      "pronunciationTip": "sit DOWN — stress DOWN",
+      "formalEquivalent": "be seated",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "DOWN",
+          "phrase": "SIT DOWN",
+          "isTarget": true,
+          "beforeEmoji": "🧍",
+          "beforeLabel": "Standing",
+          "afterEmoji": "🪑",
+          "afterLabel": "Seated",
+          "meaning": "Lower your body onto a chair or bench.",
+          "example": "Please sit down while I grab the menu.",
+          "textToSpeak": "Sit down. Please sit down while I grab the menu."
+        },
+        {
+          "particle": "UP",
+          "phrase": "SIT UP",
+          "isTarget": false,
+          "beforeEmoji": "🛌",
+          "beforeLabel": "Lying flat",
+          "afterEmoji": "🛋️",
+          "afterLabel": "Upright",
+          "meaning": "Move from lying flat to sitting upright.",
+          "example": "The patient was finally able to sit up.",
+          "textToSpeak": "Sit up. The patient was finally able to sit up."
+        },
+        {
+          "particle": "BACK",
+          "phrase": "SIT BACK",
+          "isTarget": false,
+          "beforeEmoji": "😰",
+          "beforeLabel": "Tense",
+          "afterEmoji": "😌",
+          "afterLabel": "Relaxed",
+          "meaning": "Lean back and watch without interfering.",
+          "example": "Sit back and enjoy the show.",
+          "textToSpeak": "Sit back. Sit back and enjoy the show."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Lowering yourself onto a seat.",
+        "idiom": "Having a serious talk ('sit down and discuss the budget')."
+      },
+      "splitDemo": {
+        "nounLabel": "here",
+        "pronounLabel": "now",
+        "nounSplit": "Please sit down here.",
+        "nounTogether": "Please sit down here.",
+        "pronounValid": "Sit down and relax.",
+        "pronounInvalid": "Sit relax down.",
+        "rule": "'Sit down' has no direct object — keep both words together."
+      },
+      "commonMistake": {
+        "wrong": "Sit down yourself on the sofa.",
+        "right": "Sit down on the sofa.",
+        "why": "Do not add 'yourself' after 'sit down'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L3_LEARN_Q1",
+      "level": 3,
+      "cefr": "A2",
+      "topicEmoji": "🚪",
+      "verb": "COME",
+      "targetParticle": "IN",
+      "word": "COME IN",
+      "pronunciationTip": "come IN — stress IN",
+      "formalEquivalent": "enter",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "IN",
+          "phrase": "COME IN",
+          "isTarget": true,
+          "beforeEmoji": "🚪",
+          "beforeLabel": "At door",
+          "afterEmoji": "🏠",
+          "afterLabel": "Inside room",
+          "meaning": "Enter a room toward the speaker.",
+          "example": "Come in — the door is unlocked!",
+          "textToSpeak": "Come in. Come in — the door is unlocked!"
+        },
+        {
+          "particle": "OUT",
+          "phrase": "COME OUT",
+          "isTarget": false,
+          "beforeEmoji": "☁️",
+          "beforeLabel": "Hidden",
+          "afterEmoji": "☀️",
+          "afterLabel": "Visible",
+          "meaning": "Appear or be released to the public.",
+          "example": "Her new book comes out next month.",
+          "textToSpeak": "Come out. Her new book comes out next month."
+        },
+        {
+          "particle": "OVER",
+          "phrase": "COME OVER",
+          "isTarget": false,
+          "beforeEmoji": "🏡",
+          "beforeLabel": "At home",
+          "afterEmoji": "👋",
+          "afterLabel": "Visiting",
+          "meaning": "Visit someone's home casually.",
+          "example": "Why don't you come over for coffee?",
+          "textToSpeak": "Come over. Why don't you come over for coffee?"
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Walking from outside into a room where someone is.",
+        "idiom": "Finishing at a rank ('she came in second place')."
+      },
+      "splitDemo": {
+        "nounLabel": "inside",
+        "pronounLabel": "now",
+        "nounSplit": "Come in out of the rain.",
+        "nounTogether": "Come in out of the rain.",
+        "pronounValid": "Please come in now.",
+        "pronounInvalid": "Please come now in.",
+        "rule": "'Come in' stays together when inviting someone inside."
+      },
+      "commonMistake": {
+        "wrong": "Go in! (when you are inside)",
+        "right": "Come in! (when you are inside)",
+        "why": "Use 'come in' when inviting someone toward you."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L3_LEARN_Q2",
+      "level": 3,
+      "cefr": "A2",
+      "topicEmoji": "🍽️",
+      "verb": "GO",
+      "targetParticle": "OUT",
+      "word": "GO OUT",
+      "pronunciationTip": "go OUT — stress OUT",
+      "formalEquivalent": "leave home",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "OUT",
+          "phrase": "GO OUT",
+          "isTarget": true,
+          "beforeEmoji": "🏠",
+          "beforeLabel": "Indoors",
+          "afterEmoji": "🎉",
+          "afterLabel": "Dining/Social",
+          "meaning": "Leave home for fun, dinner, or social plans.",
+          "example": "Let's go out for dinner tonight.",
+          "textToSpeak": "Go out. Let's go out for dinner tonight."
+        },
+        {
+          "particle": "ON",
+          "phrase": "GO ON",
+          "isTarget": false,
+          "beforeEmoji": "⏸️",
+          "beforeLabel": "Paused",
+          "afterEmoji": "▶️",
+          "afterLabel": "Continuing",
+          "meaning": "Continue happening or speaking.",
+          "example": "Please go on — I'm listening.",
+          "textToSpeak": "Go on. Please go on — I'm listening."
+        },
+        {
+          "particle": "BACK",
+          "phrase": "GO BACK",
+          "isTarget": false,
+          "beforeEmoji": "📍",
+          "beforeLabel": "Away",
+          "afterEmoji": "🔙",
+          "afterLabel": "Returned",
+          "meaning": "Return to a place you left earlier.",
+          "example": "I forgot my keys and had to go back.",
+          "textToSpeak": "Go back. I forgot my keys and had to go back."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Stepping outside your front door.",
+        "idiom": "Extinguishing naturally ('the campfire went out') or dating."
+      },
+      "splitDemo": {
+        "nounLabel": "tonight",
+        "pronounLabel": "often",
+        "nounSplit": "We rarely go out on Tuesdays.",
+        "nounTogether": "We rarely go out on Tuesdays.",
+        "pronounValid": "Let's go out tonight.",
+        "pronounInvalid": "Let's go tonight out.",
+        "rule": "'Go out' stays together as a single unit."
+      },
+      "commonMistake": {
+        "wrong": "Let's go outside for dinner (restaurant date).",
+        "right": "Let's go out for dinner tonight.",
+        "why": "'Go out' implies social plans away from home."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L3_LEARN_Q3",
+      "level": 3,
+      "cefr": "A2",
+      "topicEmoji": "🧍",
+      "verb": "STAND",
+      "targetParticle": "UP",
+      "word": "STAND UP",
+      "pronunciationTip": "stand UP — stress UP",
+      "formalEquivalent": "arise",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "UP",
+          "phrase": "STAND UP",
+          "isTarget": true,
+          "beforeEmoji": "🪑",
+          "beforeLabel": "Seated",
+          "afterEmoji": "🧍",
+          "afterLabel": "On feet",
+          "meaning": "Rise onto your feet from sitting or lying.",
+          "example": "Everyone stood up when the judge entered.",
+          "textToSpeak": "Stand up. Everyone stood up when the judge entered."
+        },
+        {
+          "particle": "OUT",
+          "phrase": "STAND OUT",
+          "isTarget": false,
+          "beforeEmoji": "👥",
+          "beforeLabel": "Blending in",
+          "afterEmoji": "🌟",
+          "afterLabel": "Noticeable",
+          "meaning": "Be clearly better or easier to notice.",
+          "example": "Her bright red coat made her stand out.",
+          "textToSpeak": "Stand out. Her bright red coat made her stand out."
+        },
+        {
+          "particle": "BY",
+          "phrase": "STAND BY",
+          "isTarget": false,
+          "beforeEmoji": "⏳",
+          "beforeLabel": "Active",
+          "afterEmoji": "🛟",
+          "afterLabel": "Ready",
+          "meaning": "Wait ready to help or support someone.",
+          "example": "True friends stand by you in tough times.",
+          "textToSpeak": "Stand by. True friends stand by you in tough times."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Rising straight onto your feet.",
+        "idiom": "Defending someone or yourself ('stand up for your rights')."
+      },
+      "splitDemo": {
+        "nounLabel": "straight",
+        "pronounLabel": "quickly",
+        "nounSplit": "Stand up straight for the photo.",
+        "nounTogether": "Stand up straight for the photo.",
+        "pronounValid": "Stand up quickly.",
+        "pronounInvalid": "Stand quickly up.",
+        "rule": "'Stand up' cannot be split by an object."
+      },
+      "commonMistake": {
+        "wrong": "Stand up yourself when called.",
+        "right": "Stand up when your name is called.",
+        "why": "Never put 'yourself' after 'stand up'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L4_LEARN_Q1",
+      "level": 4,
+      "cefr": "A2",
+      "topicEmoji": "📦",
+      "verb": "PICK",
+      "targetParticle": "UP",
+      "word": "PICK UP",
+      "pronunciationTip": "pick UP — stress UP",
+      "formalEquivalent": "collect",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "UP",
+          "phrase": "PICK UP",
+          "isTarget": true,
+          "beforeEmoji": "🔑",
+          "beforeLabel": "On floor",
+          "afterEmoji": "🤲",
+          "afterLabel": "In hand",
+          "meaning": "Lift something or collect someone by car.",
+          "example": "I'll pick you up from the station at five.",
+          "textToSpeak": "Pick up. I'll pick you up from the station at five."
+        },
+        {
+          "particle": "OUT",
+          "phrase": "PICK OUT",
+          "isTarget": false,
+          "beforeEmoji": "🛍️",
+          "beforeLabel": "Many choices",
+          "afterEmoji": "☝️",
+          "afterLabel": "Chosen",
+          "meaning": "Choose one item carefully from a group.",
+          "example": "Help me pick out a birthday gift for Mom.",
+          "textToSpeak": "Pick out. Help me pick out a birthday gift for Mom."
+        },
+        {
+          "particle": "ON",
+          "phrase": "PICK ON",
+          "isTarget": false,
+          "beforeEmoji": "😐",
+          "beforeLabel": "Calm",
+          "afterEmoji": "😢",
+          "afterLabel": "Teased",
+          "meaning": "Tease or treat someone unfairly.",
+          "example": "Older kids shouldn't pick on younger ones.",
+          "textToSpeak": "Pick on. Older kids shouldn't pick on younger ones."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Lifting an item off the ground with your hand.",
+        "idiom": "Learning a skill casually ('pick up Spanish') or picking up a passenger."
+      },
+      "splitDemo": {
+        "nounLabel": "the parcel",
+        "pronounLabel": "it",
+        "nounSplit": "Pick the parcel up on your way home.",
+        "nounTogether": "Pick up the parcel on your way home.",
+        "pronounValid": "Pick it up on your way home.",
+        "pronounInvalid": "Pick up it on your way home.",
+        "rule": "With 'me', 'you', or 'it', always split: 'pick you up' / 'pick it up'."
+      },
+      "commonMistake": {
+        "wrong": "I'll pick up you at the airport.",
+        "right": "I'll pick you up at the airport.",
+        "why": "Pronouns like 'you' always go in the middle of 'pick up'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L4_LEARN_Q2",
+      "level": 4,
+      "cefr": "A2",
+      "topicEmoji": "🗄️",
+      "verb": "PUT",
+      "targetParticle": "AWAY",
+      "word": "PUT AWAY",
+      "pronunciationTip": "put AWAY — stress AWAY",
+      "formalEquivalent": "store",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "AWAY",
+          "phrase": "PUT AWAY",
+          "isTarget": true,
+          "beforeEmoji": "📚",
+          "beforeLabel": "On desk",
+          "afterEmoji": "🗄️",
+          "afterLabel": "In drawer",
+          "meaning": "Return something to where it belongs.",
+          "example": "Put your books away before dinner.",
+          "textToSpeak": "Put away. Put your books away before dinner."
+        },
+        {
+          "particle": "ON",
+          "phrase": "PUT ON",
+          "isTarget": false,
+          "beforeEmoji": "🧥",
+          "beforeLabel": "In hand",
+          "afterEmoji": "🧥",
+          "afterLabel": "Wearing",
+          "meaning": "Dress yourself in clothes or shoes.",
+          "example": "Put on a warm scarf — it's windy.",
+          "textToSpeak": "Put on. Put on a warm scarf — it's windy."
+        },
+        {
+          "particle": "OUT",
+          "phrase": "PUT OUT",
+          "isTarget": false,
+          "beforeEmoji": "🔥",
+          "beforeLabel": "Burning",
+          "afterEmoji": "💨",
+          "afterLabel": "Extinguished",
+          "meaning": "Extinguish a fire, candle, or cigarette.",
+          "example": "Always put out candles before sleeping.",
+          "textToSpeak": "Put out. Always put out candles before sleeping."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Moving items out of sight into a drawer or shelf.",
+        "idiom": "Saving money regularly ('put away a little every month')."
+      },
+      "splitDemo": {
+        "nounLabel": "your tools",
+        "pronounLabel": "them",
+        "nounSplit": "Put your tools away after fixing the bike.",
+        "nounTogether": "Put away your tools after fixing the bike.",
+        "pronounValid": "Put them away when you finish.",
+        "pronounInvalid": "Put away them when you finish.",
+        "rule": "Pronouns like 'them' split 'put' and 'away'."
+      },
+      "commonMistake": {
+        "wrong": "Put away them before guests arrive.",
+        "right": "Put them away before guests arrive.",
+        "why": "Place 'them' between 'put' and 'away'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L4_LEARN_Q3",
+      "level": 4,
+      "cefr": "A2",
+      "topicEmoji": "🗑️",
+      "verb": "THROW",
+      "targetParticle": "AWAY",
+      "word": "THROW AWAY",
+      "pronunciationTip": "throw AWAY — stress AWAY",
+      "formalEquivalent": "discard",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "AWAY",
+          "phrase": "THROW AWAY",
+          "isTarget": true,
+          "beforeEmoji": "🥛",
+          "beforeLabel": "Expired",
+          "afterEmoji": "🗑️",
+          "afterLabel": "In bin",
+          "meaning": "Put unwanted trash into the bin.",
+          "example": "Don't throw that receipt away — we need it.",
+          "textToSpeak": "Throw away. Don't throw that receipt away — we need it."
+        },
+        {
+          "particle": "UP",
+          "phrase": "THROW UP",
+          "isTarget": false,
+          "beforeEmoji": "🤢",
+          "beforeLabel": "Sick",
+          "afterEmoji": "🤮",
+          "afterLabel": "Vomit",
+          "meaning": "Vomit when unwell.",
+          "example": "The bumpy boat ride made him throw up.",
+          "textToSpeak": "Throw up. The bumpy boat ride made him throw up."
+        },
+        {
+          "particle": "BACK",
+          "phrase": "THROW BACK",
+          "isTarget": false,
+          "beforeEmoji": "🏀",
+          "beforeLabel": "Caught",
+          "afterEmoji": "↩️",
+          "afterLabel": "Returned",
+          "meaning": "Toss something back to the sender.",
+          "example": "Throw the ball back to your brother.",
+          "textToSpeak": "Throw back. Throw the ball back to your brother."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Tossing something unwanted out into the trash.",
+        "idiom": "Wasting a chance or money ('don't throw away this opportunity')."
+      },
+      "splitDemo": {
+        "nounLabel": "old receipts",
+        "pronounLabel": "them",
+        "nounSplit": "Throw old receipts away every month.",
+        "nounTogether": "Throw away old receipts every month.",
+        "pronounValid": "Don't throw them away yet.",
+        "pronounInvalid": "Don't throw away them yet.",
+        "rule": "Pronouns like 'them' or 'it' go between 'throw' and 'away'."
+      },
+      "commonMistake": {
+        "wrong": "This milk is sour; throw away it.",
+        "right": "This milk is sour; throw it away.",
+        "why": "Always put 'it' between 'throw' and 'away'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L5_LEARN_Q1",
+      "level": 5,
+      "cefr": "A2",
+      "topicEmoji": "👟",
+      "verb": "TAKE",
+      "targetParticle": "OFF",
+      "word": "TAKE OFF",
+      "pronunciationTip": "take OFF — stress OFF",
+      "formalEquivalent": "remove",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "OFF",
+          "phrase": "TAKE OFF",
+          "isTarget": true,
+          "beforeEmoji": "👟",
+          "beforeLabel": "Wearing",
+          "afterEmoji": "🧦",
+          "afterLabel": "Removed",
+          "meaning": "Remove clothing, or when a plane leaves the ground.",
+          "example": "Please take your muddy shoes off at the door.",
+          "textToSpeak": "Take off. Please take your muddy shoes off at the door."
+        },
+        {
+          "particle": "UP",
+          "phrase": "TAKE UP",
+          "isTarget": false,
+          "beforeEmoji": "🎯",
+          "beforeLabel": "Idle",
+          "afterEmoji": "🎸",
+          "afterLabel": "New hobby",
+          "meaning": "Start a new hobby or occupy space/time.",
+          "example": "She decided to take up painting this year.",
+          "textToSpeak": "Take up. She decided to take up painting this year."
+        },
+        {
+          "particle": "OVER",
+          "phrase": "TAKE OVER",
+          "isTarget": false,
+          "beforeEmoji": "👤",
+          "beforeLabel": "Assistant",
+          "afterEmoji": "💼",
+          "afterLabel": "In charge",
+          "meaning": "Assume control of a job or company.",
+          "example": "Maya will take over as team lead next Monday.",
+          "textToSpeak": "Take over. Maya will take over as team lead next Monday."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Removing clothes from your body or a plane lifting off.",
+        "idiom": "Succeeding rapidly ('her bakery really took off!')."
+      },
+      "splitDemo": {
+        "nounLabel": "your boots",
+        "pronounLabel": "them",
+        "nounSplit": "Take your boots off in the hallway.",
+        "nounTogether": "Take off your boots in the hallway.",
+        "pronounValid": "Take them off before stepping on the rug.",
+        "pronounInvalid": "Take off them before stepping on the rug.",
+        "rule": "Pronouns ('it', 'them') split 'take' and 'off' when removing clothes."
+      },
+      "commonMistake": {
+        "wrong": "It's warm inside; take off it.",
+        "right": "It's warm inside; take it off.",
+        "why": "Place 'it' between 'take' and 'off'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L5_LEARN_Q2",
+      "level": 5,
+      "cefr": "A2",
+      "topicEmoji": "🏨",
+      "verb": "CHECK",
+      "targetParticle": "IN",
+      "word": "CHECK IN",
+      "pronunciationTip": "check IN — stress IN",
+      "formalEquivalent": "register",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "IN",
+          "phrase": "CHECK IN",
+          "isTarget": true,
+          "beforeEmoji": "🧳",
+          "beforeLabel": "Arrived",
+          "afterEmoji": "🔑",
+          "afterLabel": "Room key",
+          "meaning": "Register at a hotel desk or airport counter.",
+          "example": "We can check in at the hotel after 2 PM.",
+          "textToSpeak": "Check in. We can check in at the hotel after 2 PM."
+        },
+        {
+          "particle": "OUT",
+          "phrase": "CHECK OUT",
+          "isTarget": false,
+          "beforeEmoji": "🔑",
+          "beforeLabel": "Stay ended",
+          "afterEmoji": "🚕",
+          "afterLabel": "Leaving",
+          "meaning": "Pay and return keys when leaving a hotel.",
+          "example": "Guests must check out before 11 AM.",
+          "textToSpeak": "Check out. Guests must check out before 11 AM."
+        },
+        {
+          "particle": "UP",
+          "phrase": "CHECK UP",
+          "isTarget": false,
+          "beforeEmoji": "📞",
+          "beforeLabel": "Curious",
+          "afterEmoji": "🩺",
+          "afterLabel": "Verified",
+          "meaning": "Check someone's health or progress ('check up on').",
+          "example": "I called to check up on Grandma.",
+          "textToSpeak": "Check up. I called to check up on Grandma."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Confirming your arrival at a desk or kiosk.",
+        "idiom": "Calling or texting someone to let them know you're safe."
+      },
+      "splitDemo": {
+        "nounLabel": "at the desk",
+        "pronounLabel": "early",
+        "nounSplit": "Let us check in at the desk first.",
+        "nounTogether": "Let us check in at the desk first.",
+        "pronounValid": "We checked in early online.",
+        "pronounInvalid": "We checked early in online.",
+        "rule": "'Check in' (register) stays together — never split it with a place."
+      },
+      "commonMistake": {
+        "wrong": "Let's check the hotel in at three.",
+        "right": "Let's check in at the hotel at three.",
+        "why": "Use 'check in at [place]', never split 'check in' with a hotel."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L5_LEARN_Q3",
+      "level": 5,
+      "cefr": "A2",
+      "topicEmoji": "🛎️",
+      "verb": "CHECK",
+      "targetParticle": "OUT",
+      "word": "CHECK OUT",
+      "pronunciationTip": "check OUT — stress OUT",
+      "formalEquivalent": "depart",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "OUT",
+          "phrase": "CHECK OUT",
+          "isTarget": true,
+          "beforeEmoji": "🏨",
+          "beforeLabel": "Hotel stay",
+          "afterEmoji": "🧾",
+          "afterLabel": "Bill paid",
+          "meaning": "Return keys when leaving a hotel, or inspect something.",
+          "example": "We need to check out before noon.",
+          "textToSpeak": "Check out. We need to check out before noon."
+        },
+        {
+          "particle": "IN",
+          "phrase": "CHECK IN",
+          "isTarget": false,
+          "beforeEmoji": "🧳",
+          "beforeLabel": "Arrived",
+          "afterEmoji": "🔑",
+          "afterLabel": "Registered",
+          "meaning": "Register upon arriving at a hotel or flight.",
+          "example": "Did you check in online yet?",
+          "textToSpeak": "Check in. Did you check in online yet?"
+        },
+        {
+          "particle": "OVER",
+          "phrase": "CHECK OVER",
+          "isTarget": false,
+          "beforeEmoji": "📄",
+          "beforeLabel": "Draft",
+          "afterEmoji": "🔍",
+          "afterLabel": "Reviewed",
+          "meaning": "Inspect something quickly for mistakes.",
+          "example": "Could you check over my resume?",
+          "textToSpeak": "Check over. Could you check over my resume?"
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Completing your stay and leaving a hotel or store.",
+        "idiom": "Looking at something interesting ('check out that sunset!')."
+      },
+      "splitDemo": {
+        "nounLabel": "at noon",
+        "pronounLabel": "today",
+        "nounSplit": "We check out at noon today.",
+        "nounTogether": "We check out at noon today.",
+        "pronounValid": "We checked out early today.",
+        "pronounInvalid": "We checked early out today.",
+        "rule": "For leaving a hotel, 'check out' stays together with no middle object."
+      },
+      "commonMistake": {
+        "wrong": "We have to check in when leaving the hotel.",
+        "right": "We have to check out when leaving the hotel.",
+        "why": "'Check in' is arriving; 'check out' is departing."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L6_LEARN_Q1",
+      "level": 6,
+      "cefr": "A2",
+      "topicEmoji": "📅",
+      "verb": "PUT",
+      "targetParticle": "OFF",
+      "word": "PUT OFF",
+      "pronunciationTip": "put OFF — stress OFF",
+      "formalEquivalent": "postpone",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "OFF",
+          "phrase": "PUT OFF",
+          "isTarget": true,
+          "beforeEmoji": "📅",
+          "beforeLabel": "Today",
+          "afterEmoji": "🗓️",
+          "afterLabel": "Next week",
+          "meaning": "Delay an event or task until a later time.",
+          "example": "Stop putting off your dentist appointment.",
+          "textToSpeak": "Put off. Stop putting off your dentist appointment."
+        },
+        {
+          "particle": "ON",
+          "phrase": "PUT ON",
+          "isTarget": false,
+          "beforeEmoji": "🧥",
+          "beforeLabel": "Holding coat",
+          "afterEmoji": "🧥",
+          "afterLabel": "Wearing",
+          "meaning": "Dress in clothing or accessories.",
+          "example": "Put on a sweater if you feel chilly.",
+          "textToSpeak": "Put on. Put on a sweater if you feel chilly."
+        },
+        {
+          "particle": "UP",
+          "phrase": "PUT UP",
+          "isTarget": false,
+          "beforeEmoji": "😫",
+          "beforeLabel": "Bothered",
+          "afterEmoji": "😤",
+          "afterLabel": "Tolerating",
+          "meaning": "Tolerate something annoying ('put up with').",
+          "example": "I can't put up with that noise anymore.",
+          "textToSpeak": "Put up. I can't put up with that noise anymore."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Pushing an item further away on a calendar.",
+        "idiom": "Making someone lose enthusiasm ('the high price put buyers off')."
+      },
+      "splitDemo": {
+        "nounLabel": "the call",
+        "pronounLabel": "it",
+        "nounSplit": "Don't put the call off until Friday.",
+        "nounTogether": "Don't put off the call until Friday.",
+        "pronounValid": "Don't put it off any longer.",
+        "pronounInvalid": "Don't put off it any longer.",
+        "rule": "Pronouns like 'it' must go between 'put' and 'off'."
+      },
+      "commonMistake": {
+        "wrong": "We are busy, so let's put off it.",
+        "right": "We are busy, so let's put it off.",
+        "why": "Always split with pronouns: 'put it off'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L6_LEARN_Q2",
+      "level": 6,
+      "cefr": "A2",
+      "topicEmoji": "🌧️",
+      "verb": "CALL",
+      "targetParticle": "OFF",
+      "word": "CALL OFF",
+      "pronunciationTip": "call OFF — stress OFF",
+      "formalEquivalent": "cancel",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "OFF",
+          "phrase": "CALL OFF",
+          "isTarget": true,
+          "beforeEmoji": "⚽",
+          "beforeLabel": "Scheduled",
+          "afterEmoji": "❌",
+          "afterLabel": "Canceled",
+          "meaning": "Cancel an event or plan completely.",
+          "example": "Heavy rain forced them to call off the match.",
+          "textToSpeak": "Call off. Heavy rain forced them to call off the match."
+        },
+        {
+          "particle": "BACK",
+          "phrase": "CALL BACK",
+          "isTarget": false,
+          "beforeEmoji": "📵",
+          "beforeLabel": "Missed call",
+          "afterEmoji": "📞",
+          "afterLabel": "Returned call",
+          "meaning": "Return someone's phone call later.",
+          "example": "I'm in a meeting — I'll call you back.",
+          "textToSpeak": "Call back. I'm in a meeting — I'll call you back."
+        },
+        {
+          "particle": "IN",
+          "phrase": "CALL IN",
+          "isTarget": false,
+          "beforeEmoji": "🤒",
+          "beforeLabel": "Sick",
+          "afterEmoji": "🏢",
+          "afterLabel": "Notified work",
+          "meaning": "Phone your workplace to report an absence.",
+          "example": "Sam had to call in sick this morning.",
+          "textToSpeak": "Call in. Sam had to call in sick this morning."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Shouting to stop dogs or workers from continuing.",
+        "idiom": "Canceling a wedding, strike, or game altogether."
+      },
+      "splitDemo": {
+        "nounLabel": "the picnic",
+        "pronounLabel": "it",
+        "nounSplit": "They called the picnic off due to storms.",
+        "nounTogether": "They called off the picnic due to storms.",
+        "pronounValid": "They had to call it off.",
+        "pronounInvalid": "They had to call off it.",
+        "rule": "'Put off' = delay; 'call off' = cancel completely. Pronouns split both!"
+      },
+      "commonMistake": {
+        "wrong": "They canceled the game — called it out.",
+        "right": "They canceled the game — called it off.",
+        "why": "Use 'call off' to cancel an event completely."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L6_LEARN_Q3",
+      "level": 6,
+      "cefr": "A2",
+      "topicEmoji": "📝",
+      "verb": "FILL",
+      "targetParticle": "IN",
+      "word": "FILL IN",
+      "pronunciationTip": "fill IN — stress IN",
+      "formalEquivalent": "complete form",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "IN",
+          "phrase": "FILL IN",
+          "isTarget": true,
+          "beforeEmoji": "📄",
+          "beforeLabel": "Blank boxes",
+          "afterEmoji": "✍️",
+          "afterLabel": "Completed",
+          "meaning": "Write required details on a form or cover for a colleague.",
+          "example": "Please fill in your address at the top.",
+          "textToSpeak": "Fill in. Please fill in your address at the top."
+        },
+        {
+          "particle": "UP",
+          "phrase": "FILL UP",
+          "isTarget": false,
+          "beforeEmoji": "⛽",
+          "beforeLabel": "Empty tank",
+          "afterEmoji": "🚗",
+          "afterLabel": "Full tank",
+          "meaning": "Make a container or gas tank completely full.",
+          "example": "Let's fill up the car before the highway.",
+          "textToSpeak": "Fill up. Let's fill up the car before the highway."
+        },
+        {
+          "particle": "OUT",
+          "phrase": "FILL OUT",
+          "isTarget": false,
+          "beforeEmoji": "📋",
+          "beforeLabel": "Blank form",
+          "afterEmoji": "✅",
+          "afterLabel": "Finished",
+          "meaning": "Complete an entire multi-page application.",
+          "example": "Fill out this form and sign the bottom.",
+          "textToSpeak": "Fill out. Fill out this form and sign the bottom."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Writing inside empty lines or boxes on paper.",
+        "idiom": "Updating someone on news they missed ('fill me in on the meeting')."
+      },
+      "splitDemo": {
+        "nounLabel": "the form",
+        "pronounLabel": "it",
+        "nounSplit": "Fill the form in with black ink.",
+        "nounTogether": "Fill in the form with black ink.",
+        "pronounValid": "Fill it in and hand it back.",
+        "pronounInvalid": "Fill in it and hand it back.",
+        "rule": "Pronouns like 'it' sit between 'fill' and 'in'."
+      },
+      "commonMistake": {
+        "wrong": "Write inside the blank — fill up this form.",
+        "right": "Complete every blank — fill in this form.",
+        "why": "'Fill up' is for liquids/tanks; 'fill in' is for blanks and forms."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L7_LEARN_Q1",
+      "level": 7,
+      "cefr": "A2",
+      "topicEmoji": "🔍",
+      "verb": "LOOK",
+      "targetParticle": "UP",
+      "word": "LOOK UP",
+      "pronunciationTip": "look UP — stress UP",
+      "formalEquivalent": "research",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "UP",
+          "phrase": "LOOK UP",
+          "isTarget": true,
+          "beforeEmoji": "❓",
+          "beforeLabel": "Unknown word",
+          "afterEmoji": "📖",
+          "afterLabel": "Found answer",
+          "meaning": "Search for information in a dictionary or online.",
+          "example": "If you don't know the word, look it up.",
+          "textToSpeak": "Look up. If you don't know the word, look it up."
+        },
+        {
+          "particle": "AFTER",
+          "phrase": "LOOK AFTER",
+          "isTarget": false,
+          "beforeEmoji": "🐾",
+          "beforeLabel": "Needs care",
+          "afterEmoji": "❤️",
+          "afterLabel": "Cared for",
+          "meaning": "Take care of a child, pet, or plant.",
+          "example": "Can you look after my cat this weekend?",
+          "textToSpeak": "Look after. Can you look after my cat this weekend?"
+        },
+        {
+          "particle": "FOR",
+          "phrase": "LOOK FOR",
+          "isTarget": false,
+          "beforeEmoji": "🔑",
+          "beforeLabel": "Lost",
+          "afterEmoji": "👀",
+          "afterLabel": "Searching",
+          "meaning": "Try to find something that is lost.",
+          "example": "I'm looking for my car keys.",
+          "textToSpeak": "Look for. I'm looking for my car keys."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Raising your eyes upward.",
+        "idiom": "Checking a reference source (dictionary, map, train time) or things improving."
+      },
+      "splitDemo": {
+        "nounLabel": "the address",
+        "pronounLabel": "it",
+        "nounSplit": "Look the address up on your phone.",
+        "nounTogether": "Look up the address on your phone.",
+        "pronounValid": "Look it up before we drive.",
+        "pronounInvalid": "Look up it before we drive.",
+        "rule": "Pronouns like 'it' split 'look' and 'up'."
+      },
+      "commonMistake": {
+        "wrong": "I looked for the zip code in Google.",
+        "right": "I looked up the zip code online.",
+        "why": "Use 'look up' for facts/words, and 'look for' for lost objects."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L7_LEARN_Q2",
+      "level": 7,
+      "cefr": "A2",
+      "topicEmoji": "💡",
+      "verb": "FIND",
+      "targetParticle": "OUT",
+      "word": "FIND OUT",
+      "pronunciationTip": "find OUT — stress OUT",
+      "formalEquivalent": "discover",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "OUT",
+          "phrase": "FIND OUT",
+          "isTarget": true,
+          "beforeEmoji": "🕵️",
+          "beforeLabel": "Mystery",
+          "afterEmoji": "💡",
+          "afterLabel": "Discovered",
+          "meaning": "Learn a piece of hidden or new information.",
+          "example": "How did you find out about the surprise party?",
+          "textToSpeak": "Find out. How did you find out about the surprise party?"
+        },
+        {
+          "particle": "IN",
+          "phrase": "FIND IN",
+          "isTarget": false,
+          "beforeEmoji": "🤔",
+          "beforeLabel": "Unclear",
+          "afterEmoji": "🚫",
+          "afterLabel": "Unnatural",
+          "meaning": "Not a standard English phrasal verb.",
+          "example": "Use 'find out' to mean discover.",
+          "textToSpeak": "Use find out to mean discover."
+        },
+        {
+          "particle": "UP",
+          "phrase": "FIND UP",
+          "isTarget": false,
+          "beforeEmoji": "🤔",
+          "beforeLabel": "Unclear",
+          "afterEmoji": "🚫",
+          "afterLabel": "Unnatural",
+          "meaning": "Not a standard English phrasal verb.",
+          "example": "Use 'find out' when discovering facts.",
+          "textToSpeak": "Use find out when discovering facts."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Uncovering something that was previously hidden.",
+        "idiom": "Catching someone in a lie ('don't lie — you will be found out')."
+      },
+      "splitDemo": {
+        "nounLabel": "the truth",
+        "pronounLabel": "it",
+        "nounSplit": "We'll find the truth out soon.",
+        "nounTogether": "We'll find out the truth soon.",
+        "pronounValid": "We'll find it out eventually.",
+        "pronounInvalid": "We'll find out it eventually.",
+        "rule": "Use 'find out' for facts/answers — never 'find' alone for learning news."
+      },
+      "commonMistake": {
+        "wrong": "Let me know when you find the train time.",
+        "right": "Let me know when you find out the train time.",
+        "why": "'Find' locates objects; 'find out' discovers facts or information."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L7_LEARN_Q3",
+      "level": 7,
+      "cefr": "A2",
+      "topicEmoji": "✍️",
+      "verb": "WRITE",
+      "targetParticle": "DOWN",
+      "word": "WRITE DOWN",
+      "pronunciationTip": "write DOWN — stress DOWN",
+      "formalEquivalent": "record",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "DOWN",
+          "phrase": "WRITE DOWN",
+          "isTarget": true,
+          "beforeEmoji": "💭",
+          "beforeLabel": "In memory",
+          "afterEmoji": "📓",
+          "afterLabel": "On paper",
+          "meaning": "Record notes on paper so you don't forget.",
+          "example": "Write down the gate number before boarding.",
+          "textToSpeak": "Write down. Write down the gate number before boarding."
+        },
+        {
+          "particle": "OFF",
+          "phrase": "WRITE OFF",
+          "isTarget": false,
+          "beforeEmoji": "🚗",
+          "beforeLabel": "Damaged",
+          "afterEmoji": "📉",
+          "afterLabel": "Written off",
+          "meaning": "Cancel a debt or declare a vehicle wrecked.",
+          "example": "The insurer had to write off the old car.",
+          "textToSpeak": "Write off. The insurer had to write off the old car."
+        },
+        {
+          "particle": "BACK",
+          "phrase": "WRITE BACK",
+          "isTarget": false,
+          "beforeEmoji": "✉️",
+          "beforeLabel": "Received mail",
+          "afterEmoji": "↩️",
+          "afterLabel": "Replied",
+          "meaning": "Reply to a letter or email.",
+          "example": "Please write back as soon as you can.",
+          "textToSpeak": "Write back. Please write back as soon as you can."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Putting pen downward onto a page.",
+        "idiom": "Making a quick written note of a name, number, or idea."
+      },
+      "splitDemo": {
+        "nounLabel": "the password",
+        "pronounLabel": "it",
+        "nounSplit": "Write the password down safely.",
+        "nounTogether": "Write down the password safely.",
+        "pronounValid": "Write it down before you forget.",
+        "pronounInvalid": "Write down it before you forget.",
+        "rule": "Pronouns like 'it' go between 'write' and 'down'."
+      },
+      "commonMistake": {
+        "wrong": "Tell me your number so I can write it.",
+        "right": "Tell me your number so I can write it down.",
+        "why": "Add 'down' when recording notes so you remember them."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L8_LEARN_Q1",
+      "level": 8,
+      "cefr": "A2",
+      "topicEmoji": "🤝",
+      "verb": "GET",
+      "targetParticle": "ALONG",
+      "word": "GET ALONG",
+      "pronunciationTip": "get aLONG — stress LONG",
+      "formalEquivalent": "harmonize",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "ALONG",
+          "phrase": "GET ALONG",
+          "isTarget": true,
+          "beforeEmoji": "👋",
+          "beforeLabel": "Coworkers",
+          "afterEmoji": "🤝",
+          "afterLabel": "Friendly",
+          "meaning": "Have a warm, friendly relationship with someone.",
+          "example": "My new roommate and I get along really well.",
+          "textToSpeak": "Get along. My new roommate and I get along really well."
+        },
+        {
+          "particle": "OVER",
+          "phrase": "GET OVER",
+          "isTarget": false,
+          "beforeEmoji": "💔",
+          "beforeLabel": "Upset",
+          "afterEmoji": "😌",
+          "afterLabel": "Healed",
+          "meaning": "Recover from a disappointment or illness.",
+          "example": "It takes time to get over a bad cold.",
+          "textToSpeak": "Get over. It takes time to get over a bad cold."
+        },
+        {
+          "particle": "AWAY",
+          "phrase": "GET AWAY",
+          "isTarget": false,
+          "beforeEmoji": "🏙️",
+          "beforeLabel": "Stressed",
+          "afterEmoji": "🏖️",
+          "afterLabel": "Escaped",
+          "meaning": "Escape or take a short vacation.",
+          "example": "We're hoping to get away this weekend.",
+          "textToSpeak": "Get away. We're hoping to get away this weekend."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Moving forward smoothly beside someone.",
+        "idiom": "Getting on well without arguing ('get along with your neighbors')."
+      },
+      "splitDemo": {
+        "nounLabel": "with coworkers",
+        "pronounLabel": "well",
+        "nounSplit": "She gets along with coworkers easily.",
+        "nounTogether": "She gets along with coworkers easily.",
+        "pronounValid": "They get along well together.",
+        "pronounInvalid": "They get well along together.",
+        "rule": "'Get along' is inseparable — never put a person between 'get' and 'along'."
+      },
+      "commonMistake": {
+        "wrong": "I get my boss along very well.",
+        "right": "I get along with my boss very well.",
+        "why": "Always use 'get along with [person]'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L8_LEARN_Q2",
+      "level": 8,
+      "cefr": "A2",
+      "topicEmoji": "🐶",
+      "verb": "LOOK",
+      "targetParticle": "AFTER",
+      "word": "LOOK AFTER",
+      "pronunciationTip": "look AFter — stress AF",
+      "formalEquivalent": "care for",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "AFTER",
+          "phrase": "LOOK AFTER",
+          "isTarget": true,
+          "beforeEmoji": "🐶",
+          "beforeLabel": "Needs help",
+          "afterEmoji": "❤️",
+          "afterLabel": "Cared for",
+          "meaning": "Take care of someone or something temporarily.",
+          "example": "Thanks for looking after my plants while I traveled.",
+          "textToSpeak": "Look after. Thanks for looking after my plants while I traveled."
+        },
+        {
+          "particle": "FOR",
+          "phrase": "LOOK FOR",
+          "isTarget": false,
+          "beforeEmoji": "🕶️",
+          "beforeLabel": "Missing",
+          "afterEmoji": "🔎",
+          "afterLabel": "Searching",
+          "meaning": "Search for a lost item.",
+          "example": "Help me look for my sunglasses.",
+          "textToSpeak": "Look for. Help me look for my sunglasses."
+        },
+        {
+          "particle": "INTO",
+          "phrase": "LOOK INTO",
+          "isTarget": false,
+          "beforeEmoji": "🐛",
+          "beforeLabel": "Bug report",
+          "afterEmoji": "🔬",
+          "afterLabel": "Investigating",
+          "meaning": "Investigate a problem or mystery carefully.",
+          "example": "Support will look into the billing error.",
+          "textToSpeak": "Look into. Support will look into the billing error."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Watching behind someone to make sure they stay safe.",
+        "idiom": "Taking responsibility for pets, kids, guests, or health."
+      },
+      "splitDemo": {
+        "nounLabel": "the dog",
+        "pronounLabel": "it",
+        "nounSplit": "I'll look after the dog today.",
+        "nounTogether": "I'll look after the dog today.",
+        "pronounValid": "I'll look after it today.",
+        "pronounInvalid": "I'll look it after today.",
+        "rule": "IMPORTANT: 'Look after' is INSEPARABLE — 'it' ALWAYS comes after 'after'!"
+      },
+      "commonMistake": {
+        "wrong": "Could you look my baby after for an hour?",
+        "right": "Could you look after my baby for an hour?",
+        "why": "'Look after' can NEVER be split, even by a pronoun."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L8_LEARN_Q3",
+      "level": 8,
+      "cefr": "A2",
+      "topicEmoji": "🌱",
+      "verb": "GROW",
+      "targetParticle": "UP",
+      "word": "GROW UP",
+      "pronunciationTip": "grow UP — stress UP",
+      "formalEquivalent": "mature",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "UP",
+          "phrase": "GROW UP",
+          "isTarget": true,
+          "beforeEmoji": "👶",
+          "beforeLabel": "Child",
+          "afterEmoji": "🧑",
+          "afterLabel": "Adult",
+          "meaning": "Become an adult or spend childhood somewhere.",
+          "example": "I grew up in a quiet town by the coast.",
+          "textToSpeak": "Grow up. I grew up in a quiet town by the coast."
+        },
+        {
+          "particle": "OUT",
+          "phrase": "GROW OUT",
+          "isTarget": false,
+          "beforeEmoji": "👕",
+          "beforeLabel": "Fits well",
+          "afterEmoji": "📏",
+          "afterLabel": "Too small",
+          "meaning": "Become too big for clothes or habits ('grow out of').",
+          "example": "Kids grow out of shoes every few months.",
+          "textToSpeak": "Grow out. Kids grow out of shoes every few months."
+        },
+        {
+          "particle": "APART",
+          "phrase": "GROW APART",
+          "isTarget": false,
+          "beforeEmoji": "🧑‍🤝‍🧑",
+          "beforeLabel": "Close",
+          "afterEmoji": "↔️",
+          "afterLabel": "Distant",
+          "meaning": "Slowly become less close as friends.",
+          "example": "After college, we sadly grew apart.",
+          "textToSpeak": "Grow apart. After college, we sadly grew apart."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Growing taller from childhood to adulthood.",
+        "idiom": "Acting maturely ('Oh, grow up and stop complaining!')."
+      },
+      "splitDemo": {
+        "nounLabel": "in Lisbon",
+        "pronounLabel": "fast",
+        "nounSplit": "They grew up in Lisbon.",
+        "nounTogether": "They grew up in Lisbon.",
+        "pronounValid": "Kids grow up so fast.",
+        "pronounInvalid": "Kids grow so fast up.",
+        "rule": "'Grow up' never takes an object between 'grow' and 'up'."
+      },
+      "commonMistake": {
+        "wrong": "I grew in a big city.",
+        "right": "I grew up in a big city.",
+        "why": "Use 'grow up' for spending your childhood somewhere."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L9_LEARN_Q1",
+      "level": 9,
+      "cefr": "A2",
+      "topicEmoji": "📞",
+      "verb": "HANG",
+      "targetParticle": "UP",
+      "word": "HANG UP",
+      "pronunciationTip": "hang UP — stress UP",
+      "formalEquivalent": "end call",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "UP",
+          "phrase": "HANG UP",
+          "isTarget": true,
+          "beforeEmoji": "📱",
+          "beforeLabel": "On call",
+          "afterEmoji": "📵",
+          "afterLabel": "Call ended",
+          "meaning": "End a phone call.",
+          "example": "Please don't hang up — I'm transferring you.",
+          "textToSpeak": "Hang up. Please don't hang up — I'm transferring you."
+        },
+        {
+          "particle": "ON",
+          "phrase": "HANG ON",
+          "isTarget": false,
+          "beforeEmoji": "⏳",
+          "beforeLabel": "Wait",
+          "afterEmoji": "🤝",
+          "afterLabel": "Holding on",
+          "meaning": "Wait briefly ('hang on a second!').",
+          "example": "Hang on — I'll grab a pen!",
+          "textToSpeak": "Hang on. Hang on — I'll grab a pen!"
+        },
+        {
+          "particle": "OUT",
+          "phrase": "HANG OUT",
+          "isTarget": false,
+          "beforeEmoji": "🏠",
+          "beforeLabel": "Free time",
+          "afterEmoji": "☕",
+          "afterLabel": "Relaxing",
+          "meaning": "Spend casual time relaxing with friends.",
+          "example": "Let's hang out at the cafe after class.",
+          "textToSpeak": "Hang out. Let's hang out at the cafe after class."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Placing an old telephone receiver back onto its wall hook.",
+        "idiom": "Ending any mobile or video call."
+      },
+      "splitDemo": {
+        "nounLabel": "the phone",
+        "pronounLabel": "it",
+        "nounSplit": "He hung the phone up without saying bye.",
+        "nounTogether": "He hung up the phone without saying bye.",
+        "pronounValid": "Don't hang it up yet.",
+        "pronounInvalid": "Don't hang up it yet.",
+        "rule": "With 'the phone', you can split or keep together; usually used without an object."
+      },
+      "commonMistake": {
+        "wrong": "I hung down the phone after we talked.",
+        "right": "I hung up the phone after we talked.",
+        "why": "Use 'hang up' (from old wall hooks), never 'hang down'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L9_LEARN_Q2",
+      "level": 9,
+      "cefr": "A2",
+      "topicEmoji": "🔌",
+      "verb": "PLUG",
+      "targetParticle": "IN",
+      "word": "PLUG IN",
+      "pronunciationTip": "plug IN — stress IN",
+      "formalEquivalent": "connect power",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "IN",
+          "phrase": "PLUG IN",
+          "isTarget": true,
+          "beforeEmoji": "🪫",
+          "beforeLabel": "1% battery",
+          "afterEmoji": "🔋",
+          "afterLabel": "Charging",
+          "meaning": "Connect a cable or appliance into a power outlet.",
+          "example": "Plug your laptop in before the meeting starts.",
+          "textToSpeak": "Plug in. Plug your laptop in before the meeting starts."
+        },
+        {
+          "particle": "OUT",
+          "phrase": "PLUG OUT",
+          "isTarget": false,
+          "beforeEmoji": "🤔",
+          "beforeLabel": "Unclear",
+          "afterEmoji": "🚫",
+          "afterLabel": "Unnatural",
+          "meaning": "Use 'unplug' instead of 'plug out'!",
+          "example": "Unplug the toaster when you're done.",
+          "textToSpeak": "Unplug the toaster when you're done."
+        },
+        {
+          "particle": "AWAY",
+          "phrase": "PLUG AWAY",
+          "isTarget": false,
+          "beforeEmoji": "💻",
+          "beforeLabel": "Working",
+          "afterEmoji": "💪",
+          "afterLabel": "Focused",
+          "meaning": "Keep working steadily ('plug away at').",
+          "example": "She plugged away at her essay all afternoon.",
+          "textToSpeak": "Plug away. She plugged away at her essay all afternoon."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Inserting a metal plug into a wall socket.",
+        "idiom": "Connecting into a power source or network."
+      },
+      "splitDemo": {
+        "nounLabel": "the charger",
+        "pronounLabel": "it",
+        "nounSplit": "Plug the charger in by the desk.",
+        "nounTogether": "Plug in the charger by the desk.",
+        "pronounValid": "Plug it in so it charges.",
+        "pronounInvalid": "Plug in it so it charges.",
+        "rule": "Remember: opposite is 'unplug', NOT 'plug out'."
+      },
+      "commonMistake": {
+        "wrong": "My phone is dead — let me plug in it.",
+        "right": "My phone is dead — let me plug it in.",
+        "why": "Put 'it' in the middle ('plug it in'), and use 'unplug' to remove."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L9_LEARN_Q3",
+      "level": 9,
+      "cefr": "A2",
+      "topicEmoji": "🔐",
+      "verb": "LOG",
+      "targetParticle": "OUT",
+      "word": "LOG OUT",
+      "pronunciationTip": "log OUT — stress OUT",
+      "formalEquivalent": "sign out",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "OUT",
+          "phrase": "LOG OUT",
+          "isTarget": true,
+          "beforeEmoji": "💻",
+          "beforeLabel": "Signed in",
+          "afterEmoji": "🔒",
+          "afterLabel": "Account locked",
+          "meaning": "Exit your user account on a shared computer or app.",
+          "example": "Always log out on a library computer.",
+          "textToSpeak": "Log out. Always log out on a library computer."
+        },
+        {
+          "particle": "IN",
+          "phrase": "LOG IN",
+          "isTarget": false,
+          "beforeEmoji": "🔒",
+          "beforeLabel": "Locked",
+          "afterEmoji": "🔓",
+          "afterLabel": "Signed in",
+          "meaning": "Enter your username and password to access an account.",
+          "example": "Log in with your work email first.",
+          "textToSpeak": "Log in. Log in with your work email first."
+        },
+        {
+          "particle": "ON",
+          "phrase": "LOG ON",
+          "isTarget": false,
+          "beforeEmoji": "📴",
+          "beforeLabel": "Offline",
+          "afterEmoji": "🌐",
+          "afterLabel": "Online",
+          "meaning": "Connect to a network or portal.",
+          "example": "Students log on every morning for class.",
+          "textToSpeak": "Log on. Students log on every morning for class."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Recording an exit time in a logbook.",
+        "idiom": "Signing out of a digital account or session."
+      },
+      "splitDemo": {
+        "nounLabel": "of your account",
+        "pronounLabel": "now",
+        "nounSplit": "Log out of your account when finished.",
+        "nounTogether": "Log out of your account when finished.",
+        "pronounValid": "Log out now before leaving.",
+        "pronounInvalid": "Log now out before leaving.",
+        "rule": "'Log out' stays together (often followed by 'of + account')."
+      },
+      "commonMistake": {
+        "wrong": "Please log out your email before leaving.",
+        "right": "Please log out of your email before leaving.",
+        "why": "Always use 'log out of [account]', keeping 'log out' together."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L10_LEARN_Q1",
+      "level": 10,
+      "cefr": "A2",
+      "topicEmoji": "🏳️",
+      "verb": "GIVE",
+      "targetParticle": "UP",
+      "word": "GIVE UP",
+      "pronunciationTip": "give UP — stress UP",
+      "formalEquivalent": "quit",
+      "separable": true,
+      "timelineParticles": [
+        {
+          "particle": "UP",
+          "phrase": "GIVE UP",
+          "isTarget": true,
+          "beforeEmoji": "🧩",
+          "beforeLabel": "Stuck",
+          "afterEmoji": "🏳️",
+          "afterLabel": "Quit trying",
+          "meaning": "Stop trying or quit a habit.",
+          "example": "Don't give up — you're almost at the finish line!",
+          "textToSpeak": "Give up. Don't give up — you're almost at the finish line!"
+        },
+        {
+          "particle": "IN",
+          "phrase": "GIVE IN",
+          "isTarget": false,
+          "beforeEmoji": "⚔️",
+          "beforeLabel": "Resisting",
+          "afterEmoji": "🤝",
+          "afterLabel": "Surrendered",
+          "meaning": "Finally agree after resisting pressure.",
+          "example": "After hours of begging, Dad gave in.",
+          "textToSpeak": "Give in. After hours of begging, Dad gave in."
+        },
+        {
+          "particle": "AWAY",
+          "phrase": "GIVE AWAY",
+          "isTarget": false,
+          "beforeEmoji": "🎁",
+          "beforeLabel": "Keeping",
+          "afterEmoji": "🎉",
+          "afterLabel": "Donated",
+          "meaning": "Donate something for free or reveal a secret.",
+          "example": "They decided to give away their old sofa.",
+          "textToSpeak": "Give away. They decided to give away their old sofa."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Handing something upward to relinquish ownership.",
+        "idiom": "Quitting a tough challenge or breaking a habit like smoking."
+      },
+      "splitDemo": {
+        "nounLabel": "the puzzle",
+        "pronounLabel": "it",
+        "nounSplit": "Don't give the puzzle up yet.",
+        "nounTogether": "Don't give up the puzzle yet.",
+        "pronounValid": "Don't give it up — keep trying!",
+        "pronounInvalid": "Don't give up it — keep trying!",
+        "rule": "Pronouns like 'it' must split 'give' and 'up'."
+      },
+      "commonMistake": {
+        "wrong": "The exam is hard, so give up it? Never!",
+        "right": "The exam is hard, so don't give it up!",
+        "why": "Always say 'give it up', never 'give up it'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L10_LEARN_Q2",
+      "level": 10,
+      "cefr": "A2",
+      "topicEmoji": "🏃",
+      "verb": "KEEP",
+      "targetParticle": "ON",
+      "word": "KEEP ON",
+      "pronunciationTip": "keep ON — stress ON",
+      "formalEquivalent": "persist",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "ON",
+          "phrase": "KEEP ON",
+          "isTarget": true,
+          "beforeEmoji": "🌧️",
+          "beforeLabel": "Obstacles",
+          "afterEmoji": "🏃",
+          "afterLabel": "Persisting",
+          "meaning": "Continue doing something without stopping.",
+          "example": "Even when it rained, they kept on walking.",
+          "textToSpeak": "Keep on. Even when it rained, they kept on walking."
+        },
+        {
+          "particle": "OUT",
+          "phrase": "KEEP OUT",
+          "isTarget": false,
+          "beforeEmoji": "🚧",
+          "beforeLabel": "Outside",
+          "afterEmoji": "⛔",
+          "afterLabel": "Blocked",
+          "meaning": "Stay outside or prevent entry.",
+          "example": "The sign on the gate says 'Keep Out'.",
+          "textToSpeak": "Keep out. The sign on the gate says 'Keep Out'."
+        },
+        {
+          "particle": "UP",
+          "phrase": "KEEP UP",
+          "isTarget": false,
+          "beforeEmoji": "🏃",
+          "beforeLabel": "Fast pace",
+          "afterEmoji": "💨",
+          "afterLabel": "Matching pace",
+          "meaning": "Move at the same speed or stay informed.",
+          "example": "Slow down — I can't keep up with you!",
+          "textToSpeak": "Keep up. Slow down — I can't keep up with you!"
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Staying steady on a single path.",
+        "idiom": "Persisting with an action ('keep on practicing every day')."
+      },
+      "splitDemo": {
+        "nounLabel": "practicing",
+        "pronounLabel": "going",
+        "nounSplit": "Keep on practicing every morning.",
+        "nounTogether": "Keep on practicing every morning.",
+        "pronounValid": "Keep on going — you've got this!",
+        "pronounInvalid": "Keep going on — keep on stays before -ing.",
+        "rule": "Follow 'keep on' directly with an '-ing' verb."
+      },
+      "commonMistake": {
+        "wrong": "Keep on to study every night.",
+        "right": "Keep on studying every night.",
+        "why": "Always use '-ing' after 'keep on', never 'to + verb'."
+      }
+    },
+    {
+      "id": "VOC_PHRASALVERBS_L10_LEARN_Q3",
+      "level": 10,
+      "cefr": "A2",
+      "topicEmoji": "🚀",
+      "verb": "CARRY",
+      "targetParticle": "ON",
+      "word": "CARRY ON",
+      "pronunciationTip": "carry ON — stress ON",
+      "formalEquivalent": "continue",
+      "separable": false,
+      "timelineParticles": [
+        {
+          "particle": "ON",
+          "phrase": "CARRY ON",
+          "isTarget": true,
+          "beforeEmoji": "⏸️",
+          "beforeLabel": "Interrupted",
+          "afterEmoji": "🚀",
+          "afterLabel": "Continuing",
+          "meaning": "Continue what you were doing after a pause.",
+          "example": "Sorry to interrupt — please carry on with your story.",
+          "textToSpeak": "Carry on. Sorry to interrupt — please carry on with your story."
+        },
+        {
+          "particle": "OUT",
+          "phrase": "CARRY OUT",
+          "isTarget": false,
+          "beforeEmoji": "📋",
+          "beforeLabel": "Plan",
+          "afterEmoji": "✅",
+          "afterLabel": "Executed",
+          "meaning": "Perform or complete a plan, test, or order.",
+          "example": "Scientists will carry out three new tests.",
+          "textToSpeak": "Carry out. Scientists will carry out three new tests."
+        },
+        {
+          "particle": "AWAY",
+          "phrase": "CARRY AWAY",
+          "isTarget": false,
+          "beforeEmoji": "🎭",
+          "beforeLabel": "Excited",
+          "afterEmoji": "🤩",
+          "afterLabel": "Over-excited",
+          "meaning": "Get overly excited ('get carried away').",
+          "example": "We got carried away and ordered too much food.",
+          "textToSpeak": "Carried away. We got carried away and ordered too much food."
+        }
+      ],
+      "physicalVsIdiom": {
+        "physical": "Carrying a load onward down a road.",
+        "idiom": "Continuing a task or conversation after an interruption."
+      },
+      "splitDemo": {
+        "nounLabel": "with the meeting",
+        "pronounLabel": "calmly",
+        "nounSplit": "Let's carry on with the meeting.",
+        "nounTogether": "Let's carry on with the meeting.",
+        "pronounValid": "Carry on calmly.",
+        "pronounInvalid": "Carry calmly on.",
+        "rule": "'Carry on' stays together when meaning 'continue'."
+      },
+      "commonMistake": {
+        "wrong": "Carry out with your work after lunch.",
+        "right": "Carry on with your work after lunch.",
+        "why": "'Carry on' = continue; 'carry out' = execute a plan/test."
+      }
+    }
+  ]
 }

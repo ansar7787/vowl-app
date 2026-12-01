@@ -1012,11 +1012,11 @@ class StoryServiceImpl implements StoryService {
     ],
     'phrasalverbs': [
       "",
-      "Great start! You're discovering how adding a simple word completely changes a verb's meaning.",
+      "Great start! You're discovering how adding a simple particle completely changes a verb's meaning.",
       "You're getting the hang of it! Phrasal verbs are the secret to sounding like a native speaker.",
-      "50 levels cleared! Your ability to crack the meaning of these verb vaults is seriously impressive.",
-      "Level 100! You're cracking these tricky verbs like a true native speaker. Keep up the amazing work!",
-      "Level 200! You've completely unlocked the verb vault. Your conversational English is absolutely phenomenal!",
+      "50 levels cleared! Your instinct for pairing verbs, particles, and natural word order is seriously impressive.",
+      "Level 100! You're switching between everyday phrasal verbs like a true native speaker. Keep it going!",
+      "Level 200! You've mastered all 200 levels of phrasal verbs. Your conversational English is phenomenal!",
     ],
     'prefixsuffix': [
       "",
