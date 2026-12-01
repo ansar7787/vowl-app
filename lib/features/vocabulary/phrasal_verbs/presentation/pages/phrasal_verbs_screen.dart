@@ -126,8 +126,20 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
     final theme = LevelThemeHelper.getTheme('vocabulary', level: widget.level);
 
     return BlocConsumer<VocabularyBloc, VocabularyState>(
-      listenWhen: vocabularyListenWhen,
-      listener: onVocabularyStateChanged,
+      listenWhen: (prev, curr) =>
+          vocabularyListenWhen(prev, curr) || curr is VocabularyLoading,
+      listener: (context, state) {
+        if (state is VocabularyLoading) {
+          lastProcessedIndex = -1;
+          isAnsweredNotifier.value = false;
+          isCorrectNotifier.value = null;
+          isFirstStagePassedNotifier.value = false;
+          _controller.onQuestionReset();
+          _controller.comboStreak.value = 0;
+          return;
+        }
+        onVocabularyStateChanged(context, state);
+      },
       builder: (context, state) {
         final isLoaded = state is VocabularyLoaded;
         final quest = isLoaded ? state.currentQuestOrNull : null;

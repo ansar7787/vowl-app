@@ -40,7 +40,10 @@ class MasterySocketStage extends StatelessWidget {
         quest.contextSentence ??
         quest.definition ??
         'Complete the phrasal verb.';
-    final options = quest.options ?? const <String>[];
+    final rawOptions = quest.options ?? const <String>[];
+    final options = rawOptions.isNotEmpty
+        ? rawOptions
+        : (correct.isNotEmpty ? <String>[correct] : const <String>[]);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

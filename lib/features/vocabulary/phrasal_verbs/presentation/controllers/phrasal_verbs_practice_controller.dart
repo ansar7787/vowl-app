@@ -105,6 +105,13 @@ class PhrasalVerbsPracticeController {
 
     if (ex.validTracks.contains(track)) {
       lastRejectedTrack.value = null;
+      if (foundSplitTracks.value.contains(track)) {
+        feedbackIsSuccess.value = true;
+        feedbackMessage.value =
+            'Already unlocked! Now test the other track to complete both.';
+        _hapticSelection();
+        return;
+      }
       final updated = Set<String>.from(foundSplitTracks.value)..add(track);
       foundSplitTracks.value = updated;
       final isDone = updated.length >= ex.validTracks.length;

@@ -361,4 +361,42 @@ void main() {
       expect(find.byType(MasteryFeedbackStrip), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'supports Draggable drop onto socket and resets cleanly on VocabularyLoading',
+    (tester) async {
+      await tester.pumpWidget(buildApp(tester));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      // Drag particle tile UP onto the socket
+      final source = find.text('UP');
+      final target = find.text('WAKE  +  [ ? ]');
+      await tester.ensureVisible(source);
+      await tester.drag(
+        source,
+        tester.getCenter(target) - tester.getCenter(source),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.byType(MasteryTwinFlipCard), findsOneWidget);
+
+      // Pause -> Restart emits VocabularyLoading, then fresh VocabularyLoaded
+      when(
+        () => mockVocabularyBloc.state,
+      ).thenReturn(const VocabularyLoading());
+      streamController.add(const VocabularyLoading());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      when(() => mockVocabularyBloc.state).thenReturn(initialLoaded);
+      streamController.add(initialLoaded);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.byType(MasterySocketStage), findsOneWidget);
+      expect(find.byType(MasteryTwinFlipCard), findsNothing);
+    },
+  );
 }
