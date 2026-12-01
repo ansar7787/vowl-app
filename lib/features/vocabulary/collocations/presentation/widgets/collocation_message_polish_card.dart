@@ -6,11 +6,14 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_message_polish_parts.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_practice_spot_chips.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_recall_spell_bar.dart';
 
-/// Interactive "Native Message Polish" card for the Collocations Practice phase.
+/// Interactive Practice card supporting highlighted swaps, Spot-the-Mistake, and spelling recall.
 class CollocationMessagePolishCard extends StatelessWidget {
   final CollocationPracticeItem item;
   final int? activeRepairIndex;
+  final Set<int> spottedSlots;
   final Set<int> repairedSlots;
   final String? trapFeedback;
   final String? wrongChoiceTried;
@@ -18,14 +21,22 @@ class CollocationMessagePolishCard extends StatelessWidget {
   final bool hintVisible;
   final int shakeCount;
   final bool isDrillComplete;
+  final String recallDraft;
+  final List<String> recallLetterBank;
+  final bool recallFallbackToChoices;
   final ValueChanged<int> onSelectSlot;
   final ValueChanged<String> onChooseAnchor;
   final VoidCallback onSpeakFullMessage;
+  final VoidCallback? onTapNaturalSegment;
+  final ValueChanged<String>? onTapRecallLetter;
+  final VoidCallback? onBackspaceRecall;
+  final VoidCallback? onUseChoiceFallback;
 
   const CollocationMessagePolishCard({
     super.key,
     required this.item,
     required this.activeRepairIndex,
+    this.spottedSlots = const {},
     required this.repairedSlots,
     required this.trapFeedback,
     required this.wrongChoiceTried,
@@ -33,9 +44,16 @@ class CollocationMessagePolishCard extends StatelessWidget {
     required this.hintVisible,
     required this.shakeCount,
     required this.isDrillComplete,
+    this.recallDraft = '',
+    this.recallLetterBank = const [],
+    this.recallFallbackToChoices = false,
     required this.onSelectSlot,
     required this.onChooseAnchor,
     required this.onSpeakFullMessage,
+    this.onTapNaturalSegment,
+    this.onTapRecallLetter,
+    this.onBackspaceRecall,
+    this.onUseChoiceFallback,
   });
 
   @override
@@ -188,130 +206,78 @@ class CollocationMessagePolishCard extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 14.h),
-              Text.rich(
-                TextSpan(
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 16.sp,
-                    height: 1.55,
-                    fontWeight: FontWeight.w500,
-                    color: isDark ? Colors.white : AppColors.slate900,
-                  ),
-                  children: [
-                    for (int i = 0; i < item.repairs.length; i++) ...[
-                      TextSpan(text: item.repairs[i].prefixText),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: CollocationInlinePhraseChip(
-                          label: repairedSlots.contains(i)
-                              ? item.repairs[i].polishedPhrase
-                              : item.repairs[i].flawedPhrase,
-                          isFixed: repairedSlots.contains(i),
-                          isActive: activeRepairIndex == i,
-                          isDark: isDark,
-                          onTap: () => onSelectSlot(i),
-                        ),
-                      ),
-                      TextSpan(text: item.repairs[i].suffixText),
-                    ],
-                  ],
-                ),
+              CollocationInteractiveMessageBody(
+                item: item,
+                activeRepairIndex: activeRepairIndex,
+                spottedSlots: spottedSlots,
+                repairedSlots: repairedSlots,
+                isDark: isDark,
+                onSelectSlot: onSelectSlot,
+                onTapNaturalSegment: onTapNaturalSegment,
               ),
               SizedBox(height: 14.h),
-              Wrap(
-                spacing: 8.w,
-                runSpacing: 8.h,
-                children: [
-                  for (int i = 0; i < item.repairs.length; i++)
-                    Semantics(
-                      button: true,
-                      label:
-                          'Spot ${i + 1}: ${repairedSlots.contains(i) ? item.repairs[i].polishedPhrase : item.repairs[i].flawedPhrase}',
-                      child: ScaleButton(
-                        debounceDuration: const Duration(milliseconds: 120),
-                        onTap: repairedSlots.contains(i)
-                            ? null
-                            : () => onSelectSlot(i),
-                        child: Container(
-                          constraints: BoxConstraints(
-                            minHeight: 48.h,
-                            maxWidth: 260.w,
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12.w,
-                            vertical: 10.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: repairedSlots.contains(i)
-                                ? AppColors.emerald500.withValues(alpha: 0.14)
-                                : activeRepairIndex == i
-                                ? Colors.amber.withValues(alpha: 0.2)
-                                : (isDark
-                                      ? AppColors.slate800
-                                      : AppColors.slate100),
-                            borderRadius: BorderRadius.circular(12.r),
-                            border: Border.all(
-                              color: repairedSlots.contains(i)
-                                  ? AppColors.emerald500
-                                  : activeRepairIndex == i
-                                  ? Colors.amber.shade600
-                                  : Colors.transparent,
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                repairedSlots.contains(i)
-                                    ? Icons.check_circle_rounded
-                                    : Icons.edit_rounded,
-                                size: 15.r,
-                                color: repairedSlots.contains(i)
-                                    ? AppColors.emerald500
-                                    : Colors.amber.shade700,
-                              ),
-                              SizedBox(width: 6.w),
-                              Flexible(
-                                child: Text(
-                                  repairedSlots.contains(i)
-                                      ? item.repairs[i].polishedPhrase
-                                      : context.tr(
-                                          'collocations_ui.fix_spot',
-                                          args: ['${i + 1}'],
-                                          fallback: 'Fix ${i + 1}',
-                                        ),
-                                  softWrap: true,
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 13.sp,
-                                    fontWeight: FontWeight.w600,
-                                    color: repairedSlots.contains(i)
-                                        ? AppColors.emerald500
-                                        : (isDark
-                                              ? Colors.white
-                                              : AppColors.slate900),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
+              CollocationPracticeSpotChips(
+                item: item,
+                activeRepairIndex: activeRepairIndex,
+                spottedSlots: spottedSlots,
+                repairedSlots: repairedSlots,
+                isDark: isDark,
+                onSelectSlot: onSelectSlot,
               ),
             ],
           ),
         ),
         SizedBox(height: 14.h),
         if (activeTarget != null && !isDrillComplete)
-          CollocationQuickSwapBar(
-            target: activeTarget,
-            wrongChoiceTried: wrongChoiceTried,
-            shakeCount: shakeCount,
-            isDark: isDark,
-            onChooseAnchor: onChooseAnchor,
+          (activeTarget.isRecallSlot &&
+                  !recallFallbackToChoices &&
+                  recallLetterBank.isNotEmpty &&
+                  onTapRecallLetter != null &&
+                  onBackspaceRecall != null &&
+                  onUseChoiceFallback != null)
+              ? CollocationRecallSpellBar(
+                  target: activeTarget,
+                  draft: recallDraft,
+                  letterBank: recallLetterBank,
+                  shakeCount: shakeCount,
+                  isDark: isDark,
+                  onTapLetter: onTapRecallLetter!,
+                  onBackspace: onBackspaceRecall!,
+                  onShowChoices: onUseChoiceFallback!,
+                )
+              : CollocationQuickSwapBar(
+                  target: activeTarget,
+                  wrongChoiceTried: wrongChoiceTried,
+                  shakeCount: shakeCount,
+                  isDark: isDark,
+                  onChooseAnchor: onChooseAnchor,
+                )
+        else if (item.spotFirst && activeTarget == null && !isDrillComplete)
+          Container(
+            padding: EdgeInsets.all(14.r),
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.slate900 : Colors.white,
+              borderRadius: BorderRadius.circular(14.r),
+              border: Border.all(
+                color: isDark ? AppColors.slate800 : AppColors.slate200,
+                width: 1.2,
+              ),
+            ),
+            child: Text(
+              context.tr(
+                'collocations_ui.spot_mistake_hint',
+                fallback:
+                    'Tap the awkward phrases in the message above to fix them.',
+              ),
+              textAlign: TextAlign.center,
+              softWrap: true,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 13.5.sp,
+                fontWeight: FontWeight.w600,
+                color: isDark ? AppColors.slate200 : AppColors.slate700,
+              ),
+            ),
           ),
         if (trapFeedback != null) ...[
           SizedBox(height: 12.h),

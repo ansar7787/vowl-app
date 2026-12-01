@@ -242,3 +242,115 @@ class CollocationCoachingBanner extends StatelessWidget {
     return card.animate().fadeIn(duration: 180.ms);
   }
 }
+
+/// Interactive message body supporting highlighted or blind "Spot-the-Mistake" mode.
+class CollocationInteractiveMessageBody extends StatelessWidget {
+  final CollocationPracticeItem item;
+  final int? activeRepairIndex;
+  final Set<int> spottedSlots;
+  final Set<int> repairedSlots;
+  final bool isDark;
+  final ValueChanged<int> onSelectSlot;
+  final VoidCallback? onTapNaturalSegment;
+
+  const CollocationInteractiveMessageBody({
+    super.key,
+    required this.item,
+    required this.activeRepairIndex,
+    required this.spottedSlots,
+    required this.repairedSlots,
+    required this.isDark,
+    required this.onSelectSlot,
+    this.onTapNaturalSegment,
+  });
+
+  List<InlineSpan> _buildPlainSegments({
+    required String chunk,
+    required TextStyle style,
+    required VoidCallback? onTap,
+    Key? firstWordKey,
+  }) {
+    if (chunk.isEmpty) return const [];
+    if (chunk.trim().isEmpty || onTap == null) {
+      return [TextSpan(text: chunk)];
+    }
+    final matches = RegExp(r'\s*\S+\s*').allMatches(chunk).toList();
+    if (matches.isEmpty) return [TextSpan(text: chunk)];
+    return [
+      for (int k = 0; k < matches.length; k++)
+        WidgetSpan(
+          alignment: PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: GestureDetector(
+            key: k == 0 ? firstWordKey : null,
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Text(matches[k].group(0)!, style: style),
+          ),
+        ),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final baseStyle = TextStyle(
+      fontFamily: 'Outfit',
+      fontSize: 16.sp,
+      height: 1.55,
+      fontWeight: FontWeight.w500,
+      color: isDark ? Colors.white : AppColors.slate900,
+    );
+    final spotUnfinished =
+        item.spotFirst &&
+        (spottedSlots.length + repairedSlots.length < item.repairs.length ||
+            spottedSlots.length < item.repairs.length);
+
+    return Text.rich(
+      TextSpan(
+        style: baseStyle,
+        children: [
+          for (int i = 0; i < item.repairs.length; i++) ...[
+            if (spotUnfinished)
+              ..._buildPlainSegments(
+                chunk: item.repairs[i].prefixText,
+                style: baseStyle,
+                onTap: onTapNaturalSegment,
+              )
+            else
+              TextSpan(text: item.repairs[i].prefixText),
+            if (!item.spotFirst ||
+                spottedSlots.contains(i) ||
+                repairedSlots.contains(i))
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: CollocationInlinePhraseChip(
+                  label: repairedSlots.contains(i)
+                      ? item.repairs[i].polishedPhrase
+                      : item.repairs[i].flawedPhrase,
+                  isFixed: repairedSlots.contains(i),
+                  isActive: activeRepairIndex == i,
+                  isDark: isDark,
+                  onTap: () => onSelectSlot(i),
+                ),
+              )
+            else
+              ..._buildPlainSegments(
+                chunk: item.repairs[i].flawedPhrase,
+                style: baseStyle,
+                onTap: () => onSelectSlot(i),
+                firstWordKey: ValueKey('unspotted_spot_$i'),
+              ),
+            if (spotUnfinished)
+              ..._buildPlainSegments(
+                chunk: item.repairs[i].suffixText,
+                style: baseStyle,
+                onTap: onTapNaturalSegment,
+              )
+            else
+              TextSpan(text: item.repairs[i].suffixText),
+          ],
+        ],
+      ),
+    );
+  }
+}

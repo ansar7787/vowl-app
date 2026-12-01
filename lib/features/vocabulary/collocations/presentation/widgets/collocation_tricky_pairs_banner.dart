@@ -3,10 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/collocations/data/collocation_mistake_vault.dart';
 
-/// Dismissible refresher card surfacing collocations missed in Practice or Mastery.
+/// Dismissible refresher card surfacing missed collocations & weak patterns.
 class CollocationTrickyPairsBanner extends StatelessWidget {
   final List<String> pairs;
+  final List<CollocationMistakeEntry> entries;
+  final String? weakPatternFamily;
   final String? activeAudioLabel;
   final ValueChanged<String> onSpeakPair;
   final ValueChanged<String> onDismissPair;
@@ -14,6 +17,8 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
   const CollocationTrickyPairsBanner({
     super.key,
     required this.pairs,
+    this.entries = const [],
+    this.weakPatternFamily,
     required this.activeAudioLabel,
     required this.onSpeakPair,
     required this.onDismissPair,
@@ -21,9 +26,11 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (pairs.isEmpty) return const SizedBox.shrink();
+    final visibleEntries = entries.isNotEmpty
+        ? entries.take(4).toList()
+        : pairs.take(4).map((p) => CollocationMistakeEntry(pair: p)).toList();
+    if (visibleEntries.isEmpty) return const SizedBox.shrink();
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final visiblePairs = pairs.take(4).toList();
 
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -63,7 +70,31 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 4.h),
+          if (weakPatternFamily != null && weakPatternFamily!.isNotEmpty) ...[
+            SizedBox(height: 6.h),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+              decoration: BoxDecoration(
+                color: AppColors.amber500.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: Text(
+                context.tr(
+                  'collocations_ui.weak_pattern_insight',
+                  args: [weakPatternFamily!],
+                  fallback: 'Pattern to watch: $weakPatternFamily',
+                ),
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? AppColors.amber200 : AppColors.amber900,
+                ),
+              ),
+            ),
+          ],
+          SizedBox(height: 6.h),
           Text(
             context.tr(
               'collocations_ui.tricky_pairs_hint',
@@ -81,8 +112,11 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
           Wrap(
             spacing: 8.w,
             runSpacing: 8.h,
-            children: visiblePairs.map((pair) {
-              final isSpeaking = activeAudioLabel == pair;
+            children: visibleEntries.map((entry) {
+              final isSpeaking = activeAudioLabel == entry.pair;
+              final chipText = entry.trap != null
+                  ? '${entry.pair} (not ${entry.trap})'
+                  : entry.pair;
               return Container(
                 decoration: BoxDecoration(
                   color: isSpeaking
@@ -96,44 +130,49 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Semantics(
-                      button: true,
-                      label: 'Hear phrase $pair',
-                      child: ScaleButton(
-                        debounceDuration: const Duration(milliseconds: 120),
-                        onTap: () => onSpeakPair(pair),
-                        child: Padding(
-                          padding: EdgeInsets.fromLTRB(10.w, 8.h, 6.w, 8.h),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                isSpeaking
-                                    ? Icons.graphic_eq_rounded
-                                    : Icons.volume_up_rounded,
-                                size: 15.r,
-                                color: AppColors.amber600,
-                              ),
-                              SizedBox(width: 5.w),
-                              Text(
-                                pair,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 13.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: isDark
-                                      ? Colors.white
-                                      : AppColors.slate900,
+                    Flexible(
+                      child: Semantics(
+                        button: true,
+                        label: 'Hear phrase ${entry.pair}',
+                        child: ScaleButton(
+                          debounceDuration: const Duration(milliseconds: 120),
+                          onTap: () => onSpeakPair(entry.pair),
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(10.w, 8.h, 6.w, 8.h),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  isSpeaking
+                                      ? Icons.graphic_eq_rounded
+                                      : Icons.volume_up_rounded,
+                                  size: 15.r,
+                                  color: AppColors.amber600,
                                 ),
-                              ),
-                            ],
+                                SizedBox(width: 5.w),
+                                Flexible(
+                                  child: Text(
+                                    chipText,
+                                    softWrap: true,
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 13.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: isDark
+                                          ? Colors.white
+                                          : AppColors.slate900,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
                     Semantics(
                       button: true,
-                      label: 'Dismiss tricky pair $pair',
+                      label: 'Dismiss tricky pair ${entry.pair}',
                       child: IconButton(
                         visualDensity: VisualDensity.compact,
                         constraints: BoxConstraints(
@@ -142,7 +181,7 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
                         ),
                         padding: EdgeInsets.zero,
                         iconSize: 16.r,
-                        onPressed: () => onDismissPair(pair),
+                        onPressed: () => onDismissPair(entry.pair),
                         icon: Icon(
                           Icons.close_rounded,
                           color: isDark

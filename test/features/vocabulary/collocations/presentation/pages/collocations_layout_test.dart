@@ -10,6 +10,7 @@ import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collo
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_glue_lab_card.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_mastery_feedback.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_message_polish_card.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_recall_spell_bar.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
@@ -139,6 +140,7 @@ void main() {
       (w) =>
           w is CollocationGlueLabCard ||
           w is CollocationMessagePolishCard ||
+          w is CollocationRecallSpellBar ||
           w is CollocationDoubleLockBoard ||
           w is CollocationMasteryFeedback,
     );
@@ -239,6 +241,33 @@ void main() {
           ),
         );
         expect(find.byType(CollocationMasteryFeedback), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Practice spell recall renders cleanly at ${size.width}x${size.height} with 1.5x text scale',
+      (tester) async {
+        await checkViewport(
+          tester,
+          logicalSize: size,
+          textScale: 1.5,
+          child: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: CollocationRecallSpellBar(
+                target: longPracticeItem.repairs.first,
+                draft: 'm',
+                letterBank: const ['a', 'd', 'e', 'r', 's', 't'],
+                shakeCount: 0,
+                isDark: false,
+                onTapLetter: (_) {},
+                onBackspace: () {},
+                onShowChoices: () {},
+              ),
+            ),
+          ),
+        );
+        expect(find.byType(CollocationRecallSpellBar), findsOneWidget);
       },
     );
   }

@@ -42,9 +42,13 @@ class CollocationsLearnController {
   final ValueNotifier<bool> showLockedNudge = ValueNotifier(false);
   final ValueNotifier<String?> activeAudioLabel = ValueNotifier(null);
   final ValueNotifier<List<String>> trickyPairs = ValueNotifier(const []);
+  final ValueNotifier<List<CollocationMistakeEntry>> trickyEntries =
+      ValueNotifier(const []);
+  final ValueNotifier<String?> weakPatternFamily = ValueNotifier(null);
 
   Timer? _nudgeTimer;
   Timer? _audioHighlightTimer;
+  int _wrongTapsOnCurrentCard = 0;
   bool _disposed = false;
 
   CollocationLearnItem? get currentItem {
@@ -87,9 +91,11 @@ class CollocationsLearnController {
   }
 
   Future<void> _loadTrickyPairs() async {
-    final storedTricky = await _mistakeVault.loadTrickyPairs();
+    final entries = await _mistakeVault.loadEntries();
     if (!_disposed) {
-      trickyPairs.value = storedTricky;
+      trickyEntries.value = entries;
+      trickyPairs.value = List<String>.unmodifiable(entries.map((e) => e.pair));
+      weakPatternFamily.value = CollocationMistakeVault.topWeakFamily(entries);
     }
   }
 
@@ -112,6 +118,15 @@ class CollocationsLearnController {
       _triggerSuccessHaptic();
       speakText(item.textToSpeak.isNotEmpty ? item.textToSpeak : item.pair);
     } else {
+      _wrongTapsOnCurrentCard++;
+      if (_wrongTapsOnCurrentCard >= 2) {
+        unawaited(
+          _mistakeVault.recordDetailedMistake(
+            pair: item.pair,
+            wrongAttempt: candidate.word,
+          ),
+        );
+      }
       shakeCount.value = shakeCount.value + 1;
       _triggerSelectionHaptic();
     }
@@ -160,15 +175,22 @@ class CollocationsLearnController {
   /// Dismisses a reviewed tricky pair from both UI state and local vault.
   Future<void> dismissTrickyPair(String pair) async {
     if (_disposed) return;
-    final remaining = await _mistakeVault.clearPair(pair);
+    final remaining = await _mistakeVault.clearEntry(pair);
     if (!_disposed) {
-      trickyPairs.value = remaining;
+      trickyEntries.value = remaining;
+      trickyPairs.value = List<String>.unmodifiable(
+        remaining.map((e) => e.pair),
+      );
+      weakPatternFamily.value = CollocationMistakeVault.topWeakFamily(
+        remaining,
+      );
     }
   }
 
   void _resetCardState() {
     _nudgeTimer?.cancel();
     _audioHighlightTimer?.cancel();
+    _wrongTapsOnCurrentCard = 0;
     testedWord.value = null;
     naturalnessScore.value = 0;
     feedbackMessage.value = null;
@@ -215,5 +237,7 @@ class CollocationsLearnController {
     showLockedNudge.dispose();
     activeAudioLabel.dispose();
     trickyPairs.dispose();
+    trickyEntries.dispose();
+    weakPatternFamily.dispose();
   }
 }

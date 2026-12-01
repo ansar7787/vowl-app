@@ -148,9 +148,12 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
                       _controller.showLockedNudge,
                       _controller.activeAudioLabel,
                       _controller.trickyPairs,
+                      _controller.trickyEntries,
+                      _controller.weakPatternFamily,
                     ]),
                     builder: (context, _) {
                       final trickyPairs = _controller.trickyPairs.value;
+                      final trickyEntries = _controller.trickyEntries.value;
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -192,6 +195,9 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
                             SizedBox(height: 12.h),
                             CollocationTrickyPairsBanner(
                               pairs: trickyPairs,
+                              entries: trickyEntries,
+                              weakPatternFamily:
+                                  _controller.weakPatternFamily.value,
                               activeAudioLabel:
                                   _controller.activeAudioLabel.value,
                               onSpeakPair: _controller.speakText,

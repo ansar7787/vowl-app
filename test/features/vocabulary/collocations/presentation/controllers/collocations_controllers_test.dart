@@ -444,25 +444,177 @@ void main() {
 
   group('CollocationMistakeVault', () {
     test(
-      'records deduplicated pairs, caps at 20, and dismisses cleanly',
+      'records deduplicated pairs, infers pattern family, and graduates on 2 clean recalls',
       () async {
         final vault = CollocationMistakeVault();
         expect(await vault.loadTrickyPairs(), isEmpty);
 
-        await vault.recordMistake('heavy traffic');
-        await vault.recordMistakes(['set an alarm', 'HEAVY TRAFFIC']);
-        var stored = await vault.loadTrickyPairs();
-        expect(stored, ['HEAVY TRAFFIC', 'set an alarm']);
+        await vault.recordDetailedMistake(
+          pair: 'make a decision',
+          wrongAttempt: 'did a decision',
+        );
+        await vault.recordDetailedMistake(
+          pair: 'do the dishes',
+          wrongAttempt: 'make the dishes',
+        );
+        var entries = await vault.loadEntries();
+        expect(entries.length, 2);
+        expect(entries.first.trap, 'make the dishes');
+        expect(entries.first.family, 'make vs do');
+        expect(CollocationMistakeVault.topWeakFamily(entries), 'make vs do');
 
+        // 1st clean recall keeps entry with streak=1; 2nd clean recall graduates it
+        await vault.recordCleanRecall('do the dishes');
+        entries = await vault.loadEntries();
+        expect(entries.length, 2);
+        expect(entries.first.streak, 1);
+
+        await vault.recordCleanRecall('do the dishes');
+        entries = await vault.loadEntries();
+        expect(entries.length, 1);
+        expect(entries.first.pair, 'make a decision');
+
+        await vault.recordMistakes(['set an alarm', 'heavy traffic']);
         for (int i = 0; i < 25; i++) {
           await vault.recordMistake('pair_$i');
         }
-        stored = await vault.loadTrickyPairs();
+        final stored = await vault.loadTrickyPairs();
         expect(stored.length, CollocationMistakeVault.maxStoredPairs);
         expect(stored.first, 'pair_24');
 
         final afterClear = await vault.clearPair('PAIR_24');
         expect(afterClear.contains('pair_24'), isFalse);
+      },
+    );
+  });
+
+  group('Competitor-Killer Mechanics', () {
+    test(
+      'Practice spotFirst hides errors until tapped, and spell recall completes without MCQ',
+      () async {
+        const spotRecallItem = CollocationPracticeItem(
+          id: 'SPOT_Q3',
+          level: 4,
+          cefr: 'A2',
+          topicEmoji: '💼',
+          senderRole: 'Manager',
+          fullPolishedMessage: 'Please take notes and make progress.',
+          hint: 'Take notes + make progress.',
+          spotFirst: true,
+          repairs: [
+            CollocationRepairTarget(
+              flawedPhrase: 'do notes',
+              prefixText: 'Please ',
+              suffixText: ' and ',
+              polishedPhrase: 'take notes',
+              correctAnchor: 'take',
+              anchorChoices: ['take', 'do', 'write'],
+              trapFeedback: {'do': 'Say TAKE notes.'},
+              ruleTip: 'Meetings take notes.',
+            ),
+            CollocationRepairTarget(
+              flawedPhrase: 'do progress',
+              prefixText: '',
+              suffixText: '.',
+              polishedPhrase: 'make progress',
+              correctAnchor: 'make',
+              anchorChoices: ['make', 'do', 'get'],
+              trapFeedback: {'do': 'Advancement takes MAKE.'},
+              ruleTip: 'MAKE progress.',
+              isRecallSlot: true,
+            ),
+          ],
+          textToSpeak: 'Please take notes and make progress.',
+        );
+
+        final controller = CollocationsPracticeController(
+          loader: (_) async => [spotRecallItem],
+          random: Random(2),
+        );
+        await controller.load(4);
+
+        expect(controller.activeRepairIndex.value, isNull);
+        expect(controller.spottedSlots.value, isEmpty);
+
+        controller.tapNaturalSegment();
+        expect(controller.shakeCount.value, 1);
+        expect(
+          controller.trapFeedback.value,
+          contains('already sounds natural'),
+        );
+
+        controller.selectRepairSlot(0);
+        expect(controller.spottedSlots.value, {0});
+        expect(controller.activeRepairIndex.value, 0);
+        controller.chooseAnchor('take');
+
+        controller.selectRepairSlot(1);
+        expect(controller.recallDraft.value, 'm');
+        expect(controller.recallLetterBank.value, containsAll(['a', 'k', 'e']));
+
+        controller.tapRecallLetter('a');
+        controller.tapRecallLetter('k');
+        controller.tapRecallLetter('e');
+        expect(controller.isDrillComplete.value, isTrue);
+
+        controller.dispose();
+      },
+    );
+
+    test(
+      'Mastery L5-10 loads 8-tile pool and supports solving Sentence 2 before Sentence 1',
+      () async {
+        final raw = await rootBundle.loadString(
+          'assets/curriculum/vocabulary/collocations_mastery_1_10.json',
+        );
+        final decoded = jsonDecode(raw) as Map<String, dynamic>;
+        final quests = decoded['quests'] as List<dynamic>;
+        final l5Json = Map<String, dynamic>.from(quests[12] as Map);
+        final q5 = VocabularyQuestModel.fromJson(
+          l5Json,
+          l5Json['id'] as String,
+        );
+        expect(q5.options?.length, 8);
+
+        final controller = CollocationsMasteryController(random: Random(3));
+        controller.loadQuest(q5);
+        controller.selectSentence(1);
+        expect(controller.activeSentenceIndex.value, 1);
+
+        final p2 = controller.targetPairs[1];
+        var locked = false;
+        controller.onTileTapped(
+          p2.anchor,
+          quest: q5,
+          onAllLocked: () => locked = true,
+          onMismatch: (_) {},
+        );
+        controller.onTileTapped(
+          p2.partner,
+          quest: q5,
+          onAllLocked: () => locked = true,
+          onMismatch: (_) {},
+        );
+        expect(controller.sentence2Locked.value, isTrue);
+        expect(controller.sentence1Locked.value, isFalse);
+        expect(controller.activeSentenceIndex.value, 0);
+        expect(locked, isFalse);
+
+        final p1 = controller.targetPairs[0];
+        controller.onTileTapped(
+          p1.anchor,
+          quest: q5,
+          onAllLocked: () => locked = true,
+          onMismatch: (_) {},
+        );
+        controller.onTileTapped(
+          p1.partner,
+          quest: q5,
+          onAllLocked: () => locked = true,
+          onMismatch: (_) {},
+        );
+        expect(locked, isTrue);
+        controller.dispose();
       },
     );
   });

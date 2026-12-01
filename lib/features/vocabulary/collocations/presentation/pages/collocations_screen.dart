@@ -220,6 +220,8 @@ class _CollocationsScreenState extends State<CollocationsScreen>
                                           onMismatch: (attempt) =>
                                               _handleMismatch(quest, attempt),
                                         ),
+                                    onSelectSentence:
+                                        _controller.selectSentence,
                                   );
                                 },
                               ),

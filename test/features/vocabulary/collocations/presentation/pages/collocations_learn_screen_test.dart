@@ -199,7 +199,10 @@ void main() {
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({
-      CollocationMistakeVault.storageKey: ['make a decision'],
+      CollocationMistakeVault.storageKey: [
+        '{"pair":"make a decision","trap":"did a decision","family":"make vs do","streak":0,"missedCount":1}',
+        '{"pair":"do the dishes","trap":"make the dishes","family":"make vs do","streak":0,"missedCount":1}',
+      ],
     });
     await tester.pumpWidget(
       wrap(CollocationsLearnScreen(level: 1, loader: (_) async => items)),
@@ -207,16 +210,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(CollocationTrickyPairsBanner), findsOneWidget);
-    expect(find.text('make a decision'), findsOneWidget);
+    expect(find.text('Pattern to watch: make vs do'), findsOneWidget);
+    expect(find.text('make a decision (not did a decision)'), findsOneWidget);
 
     final dismissFinder = find.descendant(
       of: find.byType(CollocationTrickyPairsBanner),
       matching: find.byIcon(Icons.close_rounded),
     );
-    await tester.ensureVisible(dismissFinder);
+    await tester.ensureVisible(dismissFinder.first);
     await tester.pumpAndSettle();
-    await tester.tap(dismissFinder);
+    await tester.tap(dismissFinder.first);
     await tester.pumpAndSettle();
-    expect(find.byType(CollocationTrickyPairsBanner), findsNothing);
+    expect(find.text('make a decision (not did a decision)'), findsNothing);
+    expect(find.byType(CollocationTrickyPairsBanner), findsOneWidget);
   });
 }

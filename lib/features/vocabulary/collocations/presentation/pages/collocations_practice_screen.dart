@@ -136,16 +136,21 @@ class _CollocationsPracticeScreenState
                   child: ListenableBuilder(
                     listenable: Listenable.merge([
                       _controller.activeRepairIndex,
+                      _controller.spottedSlots,
                       _controller.repairedSlots,
                       _controller.trapFeedback,
                       _controller.wrongChoiceTried,
                       _controller.ruleTipBanner,
                       _controller.shakeCount,
+                      _controller.recallDraft,
+                      _controller.recallLetterBank,
+                      _controller.recallFallbackToChoices,
                     ]),
                     builder: (context, _) {
                       return CollocationMessagePolishCard(
                         item: item,
                         activeRepairIndex: _controller.activeRepairIndex.value,
+                        spottedSlots: _controller.spottedSlots.value,
                         repairedSlots: _controller.repairedSlots.value,
                         trapFeedback: _controller.trapFeedback.value,
                         wrongChoiceTried: _controller.wrongChoiceTried.value,
@@ -153,9 +158,17 @@ class _CollocationsPracticeScreenState
                         hintVisible: hintVisible,
                         shakeCount: _controller.shakeCount.value,
                         isDrillComplete: complete,
+                        recallDraft: _controller.recallDraft.value,
+                        recallLetterBank: _controller.recallLetterBank.value,
+                        recallFallbackToChoices:
+                            _controller.recallFallbackToChoices.value,
                         onSelectSlot: _controller.selectRepairSlot,
                         onChooseAnchor: _controller.chooseAnchor,
                         onSpeakFullMessage: _controller.speakFullMessage,
+                        onTapNaturalSegment: _controller.tapNaturalSegment,
+                        onTapRecallLetter: _controller.tapRecallLetter,
+                        onBackspaceRecall: _controller.backspaceRecallLetter,
+                        onUseChoiceFallback: _controller.switchToChoices,
                       );
                     },
                   ),

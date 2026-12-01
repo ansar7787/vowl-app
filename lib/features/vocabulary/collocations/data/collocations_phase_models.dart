@@ -138,6 +138,7 @@ class CollocationRepairTarget {
   final List<String> anchorChoices;
   final Map<String, String> trapFeedback;
   final String ruleTip;
+  final bool isRecallSlot;
 
   const CollocationRepairTarget({
     required this.flawedPhrase,
@@ -148,6 +149,7 @@ class CollocationRepairTarget {
     required this.anchorChoices,
     required this.trapFeedback,
     required this.ruleTip,
+    this.isRecallSlot = false,
   });
 
   factory CollocationRepairTarget.fromJson(Map<String, dynamic> json) {
@@ -169,6 +171,7 @@ class CollocationRepairTarget {
           const <String>[],
       trapFeedback: feedbackMap,
       ruleTip: (json['ruleTip'] ?? '').toString(),
+      isRecallSlot: json['isRecallSlot'] as bool? ?? false,
     );
   }
 
@@ -191,6 +194,7 @@ class CollocationPracticeItem {
   final String hint;
   final List<CollocationRepairTarget> repairs;
   final String textToSpeak;
+  final bool spotFirst;
 
   const CollocationPracticeItem({
     required this.id,
@@ -202,6 +206,7 @@ class CollocationPracticeItem {
     required this.hint,
     required this.repairs,
     required this.textToSpeak,
+    this.spotFirst = false,
   });
 
   factory CollocationPracticeItem.fromJson(Map<String, dynamic> json) {
@@ -215,9 +220,10 @@ class CollocationPracticeItem {
             .toList() ??
         const <CollocationRepairTarget>[];
 
+    final parsedLevel = (json['level'] as num?)?.toInt() ?? 1;
     return CollocationPracticeItem(
       id: (json['id'] ?? '').toString(),
-      level: (json['level'] as num?)?.toInt() ?? 1,
+      level: parsedLevel,
       cefr: (json['cefr'] ?? 'A2').toString(),
       topicEmoji: (json['topicEmoji'] ?? '💬').toString(),
       senderRole: (json['senderRole'] ?? 'Colleague').toString(),
@@ -226,6 +232,7 @@ class CollocationPracticeItem {
       repairs: repairs,
       textToSpeak: (json['textToSpeak'] ?? json['fullPolishedMessage'] ?? '')
           .toString(),
+      spotFirst: json['spotFirst'] as bool? ?? (parsedLevel >= 4),
     );
   }
 }

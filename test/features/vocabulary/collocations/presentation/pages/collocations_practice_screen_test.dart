@@ -7,6 +7,7 @@ import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/pages/collocations_practice_screen.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_message_polish_card.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_recall_spell_bar.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -152,6 +153,78 @@ void main() {
       await tester.tap(find.text('Start Challenge'));
       await tester.pumpAndSettle();
       expect(completed, isTrue);
+    },
+  );
+
+  testWidgets(
+    'spotFirst hides highlights until tapped and spell recall bar switches to choices',
+    (tester) async {
+      const advancedItem = CollocationPracticeItem(
+        id: 'P4_Q3',
+        level: 4,
+        cefr: 'A2',
+        topicEmoji: '🤒',
+        senderRole: 'Doctor',
+        fullPolishedMessage: 'I caught a cold so take medicine.',
+        hint: 'Use CATCH + TAKE.',
+        spotFirst: true,
+        repairs: [
+          CollocationRepairTarget(
+            flawedPhrase: 'took a cold',
+            prefixText: 'I ',
+            suffixText: ' so ',
+            polishedPhrase: 'caught a cold',
+            correctAnchor: 'caught',
+            anchorChoices: ['caught', 'took', 'won'],
+            trapFeedback: {'took': 'Illnesses are CAUGHT.'},
+            ruleTip: 'CATCH a cold.',
+          ),
+          CollocationRepairTarget(
+            flawedPhrase: 'eat medicine',
+            prefixText: '',
+            suffixText: '.',
+            polishedPhrase: 'take medicine',
+            correctAnchor: 'take',
+            anchorChoices: ['take', 'eat', 'drink'],
+            trapFeedback: {'eat': 'Say TAKE medicine.'},
+            ruleTip: 'TAKE medicine.',
+            isRecallSlot: true,
+          ),
+        ],
+        textToSpeak: 'I caught a cold so take medicine.',
+      );
+
+      await pumpPractice(
+        tester,
+        CollocationsPracticeScreen(
+          level: 4,
+          loader: (_) async => [advancedItem],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Find 1'), findsOneWidget);
+      expect(
+        find.text('Tap the awkward phrases in the message above to fix them.'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byKey(const ValueKey('unspotted_spot_0')));
+      await tester.pumpAndSettle();
+      expect(find.text('caught'), findsOneWidget);
+      await tester.tap(find.text('caught'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('unspotted_spot_1')));
+      await tester.pumpAndSettle();
+      expect(find.byType(CollocationRecallSpellBar), findsOneWidget);
+
+      await tester.tap(find.text('Need a hint? Show choices'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CollocationRecallSpellBar), findsNothing);
+      await tester.tap(find.text('take'));
+      await tester.pumpAndSettle();
+      expect(find.text('All fixed ✓'), findsOneWidget);
     },
   );
 }

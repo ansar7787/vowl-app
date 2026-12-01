@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -10,19 +12,22 @@ import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_mo
 typedef CollocationsPracticeLoader =
     Future<List<CollocationPracticeItem>> Function(int level);
 
-/// Controller managing state and interactions for the Collocations Practice phase.
+/// Controller managing interactions, spot-first mode, and recall for Practice.
 class CollocationsPracticeController {
   final CollocationsPracticeLoader? _loader;
   final AssetBundle? _bundle;
   final CollocationMistakeVault _mistakeVault;
+  final Random _random;
 
   CollocationsPracticeController({
     CollocationsPracticeLoader? loader,
     AssetBundle? bundle,
     CollocationMistakeVault? mistakeVault,
+    Random? random,
   }) : _loader = loader,
        _bundle = bundle,
-       _mistakeVault = mistakeVault ?? CollocationMistakeVault();
+       _mistakeVault = mistakeVault ?? CollocationMistakeVault(),
+       _random = random ?? Random();
 
   final ValueNotifier<bool> isLoading = ValueNotifier(true);
   final ValueNotifier<String?> errorMessage = ValueNotifier(null);
@@ -32,6 +37,7 @@ class CollocationsPracticeController {
   final ValueNotifier<int> currentIndex = ValueNotifier(0);
 
   final ValueNotifier<int?> activeRepairIndex = ValueNotifier(0);
+  final ValueNotifier<Set<int>> spottedSlots = ValueNotifier(const {});
   final ValueNotifier<Set<int>> repairedSlots = ValueNotifier(const {});
   final ValueNotifier<String?> trapFeedback = ValueNotifier(null);
   final ValueNotifier<String?> wrongChoiceTried = ValueNotifier(null);
@@ -39,7 +45,11 @@ class CollocationsPracticeController {
   final ValueNotifier<bool> hintVisible = ValueNotifier(false);
   final ValueNotifier<int> shakeCount = ValueNotifier(0);
   final ValueNotifier<bool> isDrillComplete = ValueNotifier(false);
+  final ValueNotifier<String> recallDraft = ValueNotifier('');
+  final ValueNotifier<List<String>> recallLetterBank = ValueNotifier(const []);
+  final ValueNotifier<bool> recallFallbackToChoices = ValueNotifier(false);
 
+  bool _missedCurrentSlot = false;
   bool _disposed = false;
 
   CollocationPracticeItem? get currentItem {
@@ -85,9 +95,73 @@ class CollocationsPracticeController {
     if (_disposed || item == null) return;
     if (index < 0 || index >= item.repairs.length) return;
     if (repairedSlots.value.contains(index)) return;
+    spottedSlots.value = {...spottedSlots.value, index};
     activeRepairIndex.value = index;
     trapFeedback.value = null;
     wrongChoiceTried.value = null;
+    _missedCurrentSlot = false;
+    recallFallbackToChoices.value = false;
+    _configureRecallForActiveSlot();
+    _triggerSelectionHaptic();
+  }
+
+  void tapNaturalSegment() {
+    final item = currentItem;
+    if (_disposed || item == null || !item.spotFirst || isDrillComplete.value) {
+      return;
+    }
+    trapFeedback.value =
+        'That part already sounds natural—tap a phrase that feels off.';
+    shakeCount.value = shakeCount.value + 1;
+    _triggerSelectionHaptic();
+  }
+
+  void tapRecallLetter(String letter) {
+    final item = currentItem;
+    final slotIdx = activeRepairIndex.value;
+    if (_disposed || item == null || slotIdx == null) return;
+    if (repairedSlots.value.contains(slotIdx)) return;
+
+    final target = item.repairs[slotIdx];
+    final cleanAnchor = target.correctAnchor.trim();
+    if (recallDraft.value.length >= cleanAnchor.length) return;
+
+    final nextDraft = '${recallDraft.value}$letter';
+    recallDraft.value = nextDraft;
+    _triggerSelectionHaptic();
+
+    if (nextDraft.length == cleanAnchor.length) {
+      if (nextDraft.toLowerCase() == cleanAnchor.toLowerCase()) {
+        chooseAnchor(target.correctAnchor);
+      } else {
+        _missedCurrentSlot = true;
+        wrongChoiceTried.value = nextDraft;
+        trapFeedback.value =
+            "Not '$nextDraft' — try again or tap 'Show choices'.";
+        shakeCount.value = shakeCount.value + 1;
+        unawaited(
+          _mistakeVault.recordDetailedMistake(
+            pair: target.polishedPhrase,
+            wrongAttempt: nextDraft,
+          ),
+        );
+        recallDraft.value = cleanAnchor.substring(0, 1).toLowerCase();
+      }
+    }
+  }
+
+  void backspaceRecallLetter() {
+    if (_disposed || recallDraft.value.length <= 1) return;
+    recallDraft.value = recallDraft.value.substring(
+      0,
+      recallDraft.value.length - 1,
+    );
+  }
+
+  void switchToChoices() {
+    if (_disposed) return;
+    recallFallbackToChoices.value = true;
+    trapFeedback.value = null;
   }
 
   void chooseAnchor(String choice) {
@@ -105,33 +179,69 @@ class CollocationsPracticeController {
     if (isMatch) {
       final updated = {...repairedSlots.value, slotIdx};
       repairedSlots.value = updated;
+      spottedSlots.value = {...spottedSlots.value, slotIdx};
       trapFeedback.value = null;
       wrongChoiceTried.value = null;
       ruleTipBanner.value = target.ruleTip;
+      if (!_missedCurrentSlot) {
+        unawaited(_mistakeVault.recordCleanRecall(target.polishedPhrase));
+      }
+      _missedCurrentSlot = false;
       _triggerSuccessHaptic();
       _speak(target.polishedPhrase);
 
       int? nextSlot;
-      for (int i = 0; i < item.repairs.length; i++) {
-        if (!updated.contains(i)) {
-          nextSlot = i;
-          break;
+      if (!item.spotFirst) {
+        for (int i = 0; i < item.repairs.length; i++) {
+          if (!updated.contains(i)) {
+            nextSlot = i;
+            break;
+          }
+        }
+      } else {
+        for (final i in spottedSlots.value) {
+          if (!updated.contains(i)) {
+            nextSlot = i;
+            break;
+          }
         }
       }
       activeRepairIndex.value = nextSlot;
+      recallFallbackToChoices.value = false;
+      _configureRecallForActiveSlot();
       isDrillComplete.value = updated.length >= item.repairs.length;
     } else {
+      _missedCurrentSlot = true;
       wrongChoiceTried.value = choice;
       trapFeedback.value = target.feedbackForChoice(choice);
       shakeCount.value = shakeCount.value + 1;
-      unawaited(_mistakeVault.recordMistake(target.polishedPhrase));
+      unawaited(
+        _mistakeVault.recordDetailedMistake(
+          pair: target.polishedPhrase,
+          wrongAttempt: choice,
+        ),
+      );
       _triggerSelectionHaptic();
     }
   }
 
   void revealHint() {
-    if (_disposed || hintVisible.value) return;
+    final item = currentItem;
+    if (_disposed) return;
     hintVisible.value = true;
+    if (item != null && item.spotFirst) {
+      final allSpots = {for (int i = 0; i < item.repairs.length; i++) i};
+      spottedSlots.value = allSpots;
+      if (activeRepairIndex.value == null) {
+        for (int i = 0; i < item.repairs.length; i++) {
+          if (!repairedSlots.value.contains(i)) {
+            activeRepairIndex.value = i;
+            break;
+          }
+        }
+        _configureRecallForActiveSlot();
+      }
+    }
     _triggerSelectionHaptic();
   }
 
@@ -155,15 +265,53 @@ class CollocationsPracticeController {
 
   void _resetDrillState() {
     final item = currentItem;
-    activeRepairIndex.value = (item != null && item.repairs.isNotEmpty)
-        ? 0
-        : null;
+    final allSpots = item == null
+        ? const <int>{}
+        : (item.spotFirst
+              ? const <int>{}
+              : {for (int i = 0; i < item.repairs.length; i++) i});
+    spottedSlots.value = allSpots;
+    activeRepairIndex.value =
+        (item != null && !item.spotFirst && item.repairs.isNotEmpty) ? 0 : null;
     repairedSlots.value = const {};
     trapFeedback.value = null;
     wrongChoiceTried.value = null;
     ruleTipBanner.value = null;
     hintVisible.value = false;
     isDrillComplete.value = false;
+    _missedCurrentSlot = false;
+    recallFallbackToChoices.value = false;
+    _configureRecallForActiveSlot();
+  }
+
+  void _configureRecallForActiveSlot() {
+    final item = currentItem;
+    final idx = activeRepairIndex.value;
+    if (item == null || idx == null || idx < 0 || idx >= item.repairs.length) {
+      recallDraft.value = '';
+      recallLetterBank.value = const [];
+      return;
+    }
+    final target = item.repairs[idx];
+    final anchor = target.correctAnchor.trim();
+    if (!target.isRecallSlot ||
+        recallFallbackToChoices.value ||
+        !RegExp(r'^[a-zA-Z]{3,10}$').hasMatch(anchor)) {
+      recallDraft.value = '';
+      recallLetterBank.value = const [];
+      return;
+    }
+
+    final lower = anchor.toLowerCase();
+    recallDraft.value = lower.substring(0, 1);
+    final bank = lower.substring(1).split('');
+    const extras = ['r', 's', 't', 'n', 'a', 'e', 'o', 'l'];
+    for (final ch in extras) {
+      if (bank.length >= lower.length + 2) break;
+      if (!bank.contains(ch)) bank.add(ch);
+    }
+    bank.shuffle(_random);
+    recallLetterBank.value = List<String>.unmodifiable(bank);
   }
 
   void _speak(String text) {
@@ -198,6 +346,7 @@ class CollocationsPracticeController {
     items.dispose();
     currentIndex.dispose();
     activeRepairIndex.dispose();
+    spottedSlots.dispose();
     repairedSlots.dispose();
     trapFeedback.dispose();
     wrongChoiceTried.dispose();
@@ -205,5 +354,8 @@ class CollocationsPracticeController {
     hintVisible.dispose();
     shakeCount.dispose();
     isDrillComplete.dispose();
+    recallDraft.dispose();
+    recallLetterBank.dispose();
+    recallFallbackToChoices.dispose();
   }
 }

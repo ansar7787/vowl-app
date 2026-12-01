@@ -55,6 +55,7 @@ class CollocationsMasteryController {
   List<CollocationTargetPair> _targetPairs = const [];
   Timer? _flashTimer;
   Timer? _mismatchTimer;
+  bool _hadMismatchInQuest = false;
   bool _disposed = false;
 
   List<CollocationTargetPair> get targetPairs => _targetPairs;
@@ -139,6 +140,7 @@ class CollocationsMasteryController {
 
     _flashTimer?.cancel();
     _mismatchTimer?.cancel();
+    _hadMismatchInQuest = false;
     poolTiles.value = uniquePool;
     usedTiles.value = const {};
     eliminatedHintTiles.value = const {};
@@ -162,6 +164,19 @@ class CollocationsMasteryController {
     flashStatus.value = null;
     statusBanner.value = null;
     isBoardLocked.value = false;
+  }
+
+  void selectSentence(int index) {
+    if (_disposed || isBoardLocked.value) return;
+    if (index == 0 && !sentence1Locked.value) {
+      activeSentenceIndex.value = 0;
+      selectedFirstTile.value = null;
+    } else if (index == 1 &&
+        !sentence2Locked.value &&
+        _targetPairs.length > 1) {
+      activeSentenceIndex.value = 1;
+      selectedFirstTile.value = null;
+    }
   }
 
   void onTileTapped(
@@ -212,22 +227,25 @@ class CollocationsMasteryController {
       _triggerFlash(true);
       _speak(target.fullPair);
 
-      if (idx == 0) {
-        sentence1Locked.value = true;
-        if (_targetPairs.length > 1) {
-          activeSentenceIndex.value = 1;
-        } else {
-          activeSentenceIndex.value = 2;
-          isBoardLocked.value = true;
-          onAllLocked();
-        }
-      } else {
-        sentence2Locked.value = true;
+      final nextLocked1 = sentence1Locked.value || idx == 0;
+      final nextLocked2 = sentence2Locked.value || idx == 1;
+      sentence1Locked.value = nextLocked1;
+      sentence2Locked.value = nextLocked2;
+
+      if (nextLocked1 && (_targetPairs.length <= 1 || nextLocked2)) {
         activeSentenceIndex.value = 2;
         isBoardLocked.value = true;
+        if (!_hadMismatchInQuest) {
+          for (final p in _targetPairs) {
+            unawaited(_mistakeVault.recordCleanRecall(p.fullPair));
+          }
+        }
         onAllLocked();
+      } else {
+        activeSentenceIndex.value = nextLocked1 ? 1 : 0;
       }
     } else {
+      _hadMismatchInQuest = true;
       selectedFirstTile.value = null;
       comboStreak.value = 0;
       shakeCount.value = shakeCount.value + 1;
@@ -237,8 +255,13 @@ class CollocationsMasteryController {
           quest.hint ??
           'Those two words don\'t go together here.';
       _triggerFlash(false);
-      unawaited(_mistakeVault.recordMistake(target.fullPair));
       final attempt = '$first + $tile';
+      unawaited(
+        _mistakeVault.recordDetailedMistake(
+          pair: target.fullPair,
+          wrongAttempt: attempt,
+        ),
+      );
       _mismatchTimer?.cancel();
       if (_mismatchDelay <= Duration.zero) {
         onMismatch(attempt);

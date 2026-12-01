@@ -28,6 +28,7 @@ class CollocationDoubleLockBoard extends StatelessWidget {
   final Color primaryColor;
   final bool isCompact;
   final ValueChanged<String> onTapTile;
+  final ValueChanged<int>? onSelectSentence;
 
   const CollocationDoubleLockBoard({
     super.key,
@@ -49,6 +50,7 @@ class CollocationDoubleLockBoard extends StatelessWidget {
     required this.primaryColor,
     required this.isCompact,
     required this.onTapTile,
+    this.onSelectSentence,
   });
 
   @override
@@ -76,31 +78,41 @@ class CollocationDoubleLockBoard extends StatelessWidget {
               reduceMotion: reduceMotion,
             ),
             SizedBox(height: isCompact ? 8.h : 12.h),
-            CollocationFusionSentenceCard(
-              indexLabel: '1',
-              rawSentence: sentence1,
-              isActive: activeSentenceIndex == 0,
-              isLocked: sentence1Locked,
-              lockedPair: pair1?.fullPair ?? '',
-              selectedFirstTile: activeSentenceIndex == 0
-                  ? selectedFirstTile
+            GestureDetector(
+              onTap: (!sentence1Locked && onSelectSentence != null)
+                  ? () => onSelectSentence!(0)
                   : null,
-              primaryColor: primaryColor,
-              isDark: isDark,
-            ),
-            if (pair2 != null && sentence2.isNotEmpty) ...[
-              SizedBox(height: isCompact ? 8.h : 10.h),
-              CollocationFusionSentenceCard(
-                indexLabel: '2',
-                rawSentence: sentence2,
-                isActive: activeSentenceIndex == 1,
-                isLocked: sentence2Locked,
-                lockedPair: pair2.fullPair,
-                selectedFirstTile: activeSentenceIndex == 1
+              child: CollocationFusionSentenceCard(
+                indexLabel: '1',
+                rawSentence: sentence1,
+                isActive: activeSentenceIndex == 0,
+                isLocked: sentence1Locked,
+                lockedPair: pair1?.fullPair ?? '',
+                selectedFirstTile: activeSentenceIndex == 0
                     ? selectedFirstTile
                     : null,
                 primaryColor: primaryColor,
                 isDark: isDark,
+              ),
+            ),
+            if (pair2 != null && sentence2.isNotEmpty) ...[
+              SizedBox(height: isCompact ? 8.h : 10.h),
+              GestureDetector(
+                onTap: (!sentence2Locked && onSelectSentence != null)
+                    ? () => onSelectSentence!(1)
+                    : null,
+                child: CollocationFusionSentenceCard(
+                  indexLabel: '2',
+                  rawSentence: sentence2,
+                  isActive: activeSentenceIndex == 1,
+                  isLocked: sentence2Locked,
+                  lockedPair: pair2.fullPair,
+                  selectedFirstTile: activeSentenceIndex == 1
+                      ? selectedFirstTile
+                      : null,
+                  primaryColor: primaryColor,
+                  isDark: isDark,
+                ),
               ),
             ],
             SizedBox(height: isCompact ? 10.h : 14.h),
