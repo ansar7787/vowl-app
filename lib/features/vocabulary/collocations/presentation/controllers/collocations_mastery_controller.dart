@@ -259,7 +259,7 @@ class CollocationsMasteryController {
       unawaited(
         _mistakeVault.recordDetailedMistake(
           pair: target.fullPair,
-          wrongAttempt: attempt,
+          wrongAttempt: '$first $tile',
         ),
       );
       _mismatchTimer?.cancel();

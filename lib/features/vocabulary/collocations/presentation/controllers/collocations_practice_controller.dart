@@ -162,6 +162,7 @@ class CollocationsPracticeController {
     if (_disposed) return;
     recallFallbackToChoices.value = true;
     trapFeedback.value = null;
+    wrongChoiceTried.value = null;
   }
 
   void chooseAnchor(String choice) {
@@ -215,10 +216,14 @@ class CollocationsPracticeController {
       wrongChoiceTried.value = choice;
       trapFeedback.value = target.feedbackForChoice(choice);
       shakeCount.value = shakeCount.value + 1;
+      final recordedTrap =
+          target.flawedPhrase.toLowerCase().contains(choice.toLowerCase())
+          ? target.flawedPhrase
+          : choice;
       unawaited(
         _mistakeVault.recordDetailedMistake(
           pair: target.polishedPhrase,
-          wrongAttempt: choice,
+          wrongAttempt: recordedTrap,
         ),
       );
       _triggerSelectionHaptic();
