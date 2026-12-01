@@ -126,14 +126,22 @@ class CollocationGlueLabCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 14.h),
           CollocationSentenceSlotPreview(
             sentenceWithSlot: item.sentenceWithSlot,
             testedWord: testedWord,
             slotColor: slotColor,
             isDark: isDark,
           ),
-          SizedBox(height: 16.h),
+          if (isUnlocked) ...[
+            SizedBox(height: 10.h),
+            CollocationUnlockedBondPill(
+              pair: item.pair,
+              isDark: isDark,
+              reduceMotion: reduceMotion,
+            ),
+          ],
+          SizedBox(height: 14.h),
           CollocationNaturalnessGauge(
             score: naturalnessScore,
             lastTestNatural: lastTestNatural,
@@ -212,8 +220,17 @@ class CollocationGlueLabCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(14.r),
                               border: Border.all(
                                 color: border,
-                                width: isCurrent ? 2.0 : 1.4,
+                                width: isCurrent ? 2.0 : 1.5,
                               ),
+                              boxShadow: isCurrent
+                                  ? const []
+                                  : [
+                                      BoxShadow(
+                                        color: border.withValues(alpha: 0.45),
+                                        offset: const Offset(0, 3),
+                                        blurRadius: 0,
+                                      ),
+                                    ],
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,

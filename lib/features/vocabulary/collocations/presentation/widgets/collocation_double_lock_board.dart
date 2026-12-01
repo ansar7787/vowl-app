@@ -179,7 +179,7 @@ class CollocationDoubleLockBoard extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(14.r),
                                   border: Border.all(
                                     color: border,
-                                    width: isSelected ? 2.2 : 1.4,
+                                    width: isSelected ? 2.2 : 1.5,
                                   ),
                                   boxShadow: isSelected
                                       ? [
@@ -187,10 +187,20 @@ class CollocationDoubleLockBoard extends StatelessWidget {
                                             color: primaryColor.withValues(
                                               alpha: 0.28,
                                             ),
-                                            blurRadius: 10,
+                                            blurRadius: 8,
                                           ),
                                         ]
-                                      : const [],
+                                      : (isUsed || isHintEliminated)
+                                      ? const []
+                                      : [
+                                          BoxShadow(
+                                            color: border.withValues(
+                                              alpha: 0.55,
+                                            ),
+                                            offset: const Offset(0, 3),
+                                            blurRadius: 0,
+                                          ),
+                                        ],
                                 ),
                                 child: Center(
                                   child: Text(

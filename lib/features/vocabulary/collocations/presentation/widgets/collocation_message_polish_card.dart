@@ -93,13 +93,18 @@ class CollocationMessagePolishCard extends StatelessWidget {
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
             color: isDark ? AppColors.slate900 : Colors.white,
-            borderRadius: BorderRadius.circular(20.r),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(6.r),
+              topRight: Radius.circular(20.r),
+              bottomLeft: Radius.circular(20.r),
+              bottomRight: Radius.circular(20.r),
+            ),
             border: Border.all(
               color:
                   (isDrillComplete
                           ? AppColors.emerald500
                           : Colors.amber.shade600)
-                      .withValues(alpha: 0.4),
+                      .withValues(alpha: 0.45),
               width: 1.5,
             ),
             boxShadow: [

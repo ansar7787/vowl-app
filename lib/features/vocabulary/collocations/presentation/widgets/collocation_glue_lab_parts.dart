@@ -215,3 +215,59 @@ class CollocationFeedbackCallout extends StatelessWidget {
     return box.animate().fadeIn(duration: 180.ms);
   }
 }
+
+/// Compact pill celebrating the locked two-word collocation bond.
+class CollocationUnlockedBondPill extends StatelessWidget {
+  final String pair;
+  final bool isDark;
+  final bool reduceMotion;
+
+  const CollocationUnlockedBondPill({
+    super.key,
+    required this.pair,
+    required this.isDark,
+    required this.reduceMotion,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final pill = Center(
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
+        decoration: BoxDecoration(
+          color: AppColors.emerald500.withValues(alpha: isDark ? 0.2 : 0.12),
+          borderRadius: BorderRadius.circular(999.r),
+          border: Border.all(
+            color: AppColors.emerald500.withValues(alpha: 0.55),
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.link_rounded, color: AppColors.emerald500, size: 16.r),
+            SizedBox(width: 6.w),
+            Flexible(
+              child: Text(
+                pair,
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w800,
+                  color: isDark ? AppColors.emerald400 : AppColors.emerald600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (reduceMotion) return pill;
+    return pill.animate().scale(
+      begin: const Offset(0.92, 0.92),
+      end: const Offset(1.0, 1.0),
+      duration: 220.ms,
+      curve: Curves.easeOutBack,
+    );
+  }
+}

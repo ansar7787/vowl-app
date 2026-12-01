@@ -119,6 +119,8 @@ class CollocationFusionSentenceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     final splitToken = rawSentence.contains('___ ___') ? '___ ___' : '___';
     final parts = rawSentence.split(splitToken);
     final before = parts.isNotEmpty ? parts.first : rawSentence;
@@ -133,93 +135,115 @@ class CollocationFusionSentenceCard extends StatelessWidget {
         ? AppColors.emerald500.withValues(alpha: isDark ? 0.14 : 0.08)
         : (isDark ? AppColors.slate900 : Colors.white);
 
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      padding: EdgeInsets.all(14.r),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: border,
-          width: isActive || isLocked ? 1.8 : 1.2,
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            width: 26.r,
-            height: 26.r,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: border.withValues(alpha: 0.18),
-              shape: BoxShape.circle,
-            ),
-            child: isLocked
-                ? Icon(
-                    Icons.check_rounded,
-                    size: 16.r,
-                    color: AppColors.emerald500,
-                  )
-                : Text(
-                    indexLabel,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w800,
-                      color: isActive ? primaryColor : AppColors.slate500,
-                    ),
-                  ),
+    return AnimatedScale(
+      scale: isLocked ? 1.0 : (isActive ? 1.01 : 0.99),
+      duration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 180),
+      curve: Curves.easeOutCubic,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: EdgeInsets.all(14.r),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(
+            color: border,
+            width: isActive || isLocked ? 1.8 : 1.2,
           ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Text.rich(
-              TextSpan(
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 14.5.sp,
-                  height: 1.45,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white : AppColors.slate900,
-                ),
-                children: [
-                  TextSpan(text: before),
-                  WidgetSpan(
-                    alignment: PlaceholderAlignment.middle,
-                    child: Container(
-                      margin: EdgeInsets.symmetric(horizontal: 3.w),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 2.h,
+          boxShadow: isActive
+              ? [
+                  BoxShadow(
+                    color: primaryColor.withValues(alpha: 0.14),
+                    blurRadius: 10,
+                    offset: const Offset(0, 3),
+                  ),
+                ]
+              : const [],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: 28.r,
+              height: 28.r,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: isLocked
+                    ? AppColors.emerald500.withValues(alpha: 0.22)
+                    : (isActive
+                          ? primaryColor.withValues(alpha: 0.22)
+                          : border.withValues(alpha: 0.18)),
+                shape: BoxShape.circle,
+              ),
+              child: isLocked
+                  ? Icon(
+                      Icons.check_rounded,
+                      size: 16.r,
+                      color: AppColors.emerald500,
+                    )
+                  : Text(
+                      indexLabel,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w800,
+                        color: isActive ? primaryColor : AppColors.slate500,
                       ),
-                      decoration: BoxDecoration(
-                        color: border.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(8.r),
-                        border: Border.all(color: border),
-                      ),
-                      child: Text(
-                        isLocked
-                            ? lockedPair
-                            : (selectedFirstTile != null
-                                  ? '$selectedFirstTile + ?'
-                                  : '___ + ___'),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.5.sp,
-                          fontWeight: FontWeight.w800,
-                          color: isLocked
-                              ? AppColors.emerald500
-                              : (isActive ? primaryColor : AppColors.slate500),
+                    ),
+            ),
+            SizedBox(width: 10.w),
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 14.5.sp,
+                    height: 1.45,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white : AppColors.slate900,
+                  ),
+                  children: [
+                    TextSpan(text: before),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Container(
+                        margin: EdgeInsets.symmetric(horizontal: 3.w),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8.w,
+                          vertical: 2.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: border.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(8.r),
+                          border: Border.all(color: border),
+                        ),
+                        child: Text(
+                          isLocked
+                              ? lockedPair
+                              : (selectedFirstTile != null
+                                    ? '$selectedFirstTile + ?'
+                                    : '___ + ___'),
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.5.sp,
+                            fontWeight: FontWeight.w800,
+                            color: isLocked
+                                ? AppColors.emerald500
+                                : (isActive
+                                      ? primaryColor
+                                      : AppColors.slate500),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  TextSpan(text: after),
-                ],
+                    TextSpan(text: after),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

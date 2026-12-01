@@ -143,6 +143,19 @@ class CollocationQuickSwapBar extends StatelessWidget {
                                     : AppColors.slate300),
                           width: 1.5,
                         ),
+                        boxShadow: isWrong
+                            ? const []
+                            : [
+                                BoxShadow(
+                                  color:
+                                      (isDark
+                                              ? AppColors.slate700
+                                              : AppColors.slate300)
+                                          .withValues(alpha: 0.65),
+                                  offset: const Offset(0, 3),
+                                  blurRadius: 0,
+                                ),
+                              ],
                       ),
                       child: Text(
                         choice,
