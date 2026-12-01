@@ -179,7 +179,9 @@ class CollocationMessagePolishCard extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                         color: isDrillComplete
                             ? AppColors.emerald500
-                            : Colors.amber.shade700,
+                            : (isDark
+                                  ? Colors.amber.shade200
+                                  : Colors.amber.shade900),
                       ),
                     ),
                   ),

@@ -57,7 +57,7 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.amber600,
+                    color: isDark ? AppColors.amber400 : AppColors.amber900,
                   ),
                 ),
               ),
