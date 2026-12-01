@@ -106,6 +106,7 @@ class CollocationComboXpHeader extends StatelessWidget {
 /// Target sentence card with inline fusion slot for Double-Lock Pair Rush.
 class CollocationFusionSentenceCard extends StatelessWidget {
   final String indexLabel;
+  final Object? resetKey;
   final String rawSentence;
   final bool isActive;
   final bool isLocked;
@@ -117,6 +118,7 @@ class CollocationFusionSentenceCard extends StatelessWidget {
   const CollocationFusionSentenceCard({
     super.key,
     required this.indexLabel,
+    this.resetKey,
     required this.rawSentence,
     required this.isActive,
     required this.isLocked,
@@ -175,7 +177,8 @@ class CollocationFusionSentenceCard extends StatelessWidget {
         ),
         child: CollocationTranslatableArea(
           textToTranslate: sentenceForTranslation,
-          primaryColor: isLocked ? AppColors.emerald500 : primaryColor,
+          resetKey: resetKey,
+          primaryColor: isLocked ? AppColors.emerald600 : primaryColor,
           buttonSize: 17,
           bannerMargin: EdgeInsets.only(top: 10.h),
           builder: (context, translateAction, translatedBanner) {

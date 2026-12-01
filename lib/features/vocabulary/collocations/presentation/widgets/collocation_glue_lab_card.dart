@@ -82,7 +82,8 @@ class CollocationGlueLabCard extends StatelessWidget {
         children: [
           CollocationTranslatableArea(
             textToTranslate: sentenceForTranslation,
-            primaryColor: isUnlocked ? AppColors.emerald500 : primaryColor,
+            resetKey: item.id,
+            primaryColor: isUnlocked ? AppColors.emerald600 : primaryColor,
             bannerMargin: EdgeInsets.only(top: 10.h),
             builder: (context, translateAction, translatedBanner) {
               return Column(

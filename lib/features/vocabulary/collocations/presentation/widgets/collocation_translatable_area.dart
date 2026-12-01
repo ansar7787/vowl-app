@@ -15,6 +15,7 @@ typedef CollocationTranslationRunner =
 /// with budget-device pre-warming, and 1-tap toggle back to English.
 class CollocationTranslatableArea extends StatefulWidget {
   final String textToTranslate;
+  final Object? resetKey;
   final Color primaryColor;
   final double buttonSize;
   final EdgeInsetsGeometry? bannerMargin;
@@ -29,6 +30,7 @@ class CollocationTranslatableArea extends StatefulWidget {
   const CollocationTranslatableArea({
     super.key,
     required this.textToTranslate,
+    this.resetKey,
     required this.primaryColor,
     this.buttonSize = 18,
     this.bannerMargin,
@@ -50,7 +52,10 @@ class _CollocationTranslatableAreaState
   @override
   void didUpdateWidget(covariant CollocationTranslatableArea oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.textToTranslate.trim() != widget.textToTranslate.trim()) {
+    final shouldReset = (widget.resetKey != null || oldWidget.resetKey != null)
+        ? oldWidget.resetKey != widget.resetKey
+        : oldWidget.textToTranslate.trim() != widget.textToTranslate.trim();
+    if (shouldReset) {
       _translatedText = null;
       _targetLocale = null;
       _showTranslated = false;
@@ -59,10 +64,15 @@ class _CollocationTranslatableAreaState
 
   void _applyTranslation(
     String expectedSource,
+    Object? expectedResetKey,
     String translated, [
     String? langCode,
   ]) {
-    if (!mounted || expectedSource != widget.textToTranslate.trim()) return;
+    if (!mounted) return;
+    final stillValid = (widget.resetKey != null || expectedResetKey != null)
+        ? widget.resetKey == expectedResetKey
+        : expectedSource == widget.textToTranslate.trim();
+    if (!stillValid) return;
     final cleanCode = langCode?.trim();
     if (cleanCode != null && cleanCode.isNotEmpty) {
       CollocationsTtsHelper.preWarm(locale: cleanCode);
@@ -88,12 +98,20 @@ class _CollocationTranslatableAreaState
     });
   }
 
-  Future<void> _runOverrideTranslation(String cleanSource) async {
+  Future<void> _runOverrideTranslation(
+    String cleanSource,
+    Object? resetKey,
+  ) async {
     final runner = widget.translationRunnerOverride;
     if (runner == null) return;
     final result = await runner(cleanSource);
     if (result != null) {
-      _applyTranslation(cleanSource, result.text, result.languageCode);
+      _applyTranslation(
+        cleanSource,
+        resetKey,
+        result.text,
+        result.languageCode,
+      );
     }
   }
 
@@ -113,7 +131,8 @@ class _CollocationTranslatableAreaState
             ).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
             child: widget.translationRunnerOverride != null
                 ? IconButton(
-                    onPressed: () => _runOverrideTranslation(cleanSource),
+                    onPressed: () =>
+                        _runOverrideTranslation(cleanSource, widget.resetKey),
                     icon: Icon(
                       Icons.translate_rounded,
                       size: widget.buttonSize.r,
@@ -127,17 +146,29 @@ class _CollocationTranslatableAreaState
                     padding: EdgeInsets.all(2.r),
                   )
                 : TranslateButtonWidget(
-                    key: ValueKey<String>(cleanSource),
+                    key: ValueKey<String>(
+                      widget.resetKey != null
+                          ? '${widget.resetKey}'
+                          : cleanSource,
+                    ),
                     originalText: cleanSource,
                     iconSize: widget.buttonSize,
                     iconColor: isDark
                         ? AppColors.slate300
                         : widget.primaryColor,
                     padding: EdgeInsets.all(2.r),
-                    onTranslationComplete: (translated) =>
-                        _applyTranslation(cleanSource, translated),
+                    onTranslationComplete: (translated) => _applyTranslation(
+                      cleanSource,
+                      widget.resetKey,
+                      translated,
+                    ),
                     onTranslationWithLanguage: (translated, code) =>
-                        _applyTranslation(cleanSource, translated, code),
+                        _applyTranslation(
+                          cleanSource,
+                          widget.resetKey,
+                          translated,
+                          code,
+                        ),
                   ),
           )
         : Semantics(

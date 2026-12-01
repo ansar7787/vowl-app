@@ -302,6 +302,7 @@ class CollocationsMasteryController {
   void lockOnTimeout() {
     if (_disposed) return;
     _mismatchTimer?.cancel();
+    CollocationsTtsHelper.stopAll();
     selectedFirstTile.value = null;
     comboStreak.value = 0;
     isBoardLocked.value = true;

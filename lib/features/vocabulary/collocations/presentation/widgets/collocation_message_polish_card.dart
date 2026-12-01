@@ -124,9 +124,10 @@ class CollocationMessagePolishCard extends StatelessWidget {
           ),
           child: CollocationTranslatableArea(
             textToTranslate: messageForTranslation,
+            resetKey: item.id,
             primaryColor: isDrillComplete
-                ? AppColors.emerald500
-                : Colors.amber.shade700,
+                ? AppColors.emerald600
+                : (isDark ? AppColors.amber400 : AppColors.amber900),
             buttonSize: 17,
             bannerMargin: EdgeInsets.only(top: 12.h),
             builder: (context, translateAction, translatedBanner) {

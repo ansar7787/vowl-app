@@ -84,6 +84,7 @@ class CollocationDoubleLockBoard extends StatelessWidget {
                   : null,
               child: CollocationFusionSentenceCard(
                 indexLabel: '1',
+                resetKey: quest.id,
                 rawSentence: sentence1,
                 isActive: activeSentenceIndex == 0,
                 isLocked: sentence1Locked,
@@ -103,6 +104,7 @@ class CollocationDoubleLockBoard extends StatelessWidget {
                     : null,
                 child: CollocationFusionSentenceCard(
                   indexLabel: '2',
+                  resetKey: quest.id,
                   rawSentence: sentence2,
                   isActive: activeSentenceIndex == 1,
                   isLocked: sentence2Locked,

@@ -211,7 +211,7 @@ class CollocationFeedbackCallout extends StatelessWidget {
           CollocationTranslatableArea(
             textToTranslate: message,
             primaryColor: isPositive
-                ? AppColors.emerald500
+                ? AppColors.emerald600
                 : (isDark ? AppColors.amber400 : AppColors.amber900),
             buttonSize: 17,
             bannerMargin: EdgeInsets.only(top: 8.h),

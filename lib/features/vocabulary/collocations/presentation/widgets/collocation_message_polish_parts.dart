@@ -214,7 +214,7 @@ class CollocationCoachingBanner extends StatelessWidget {
       ),
       child: CollocationTranslatableArea(
         textToTranslate: text,
-        primaryColor: color,
+        primaryColor: isPositive ? AppColors.emerald600 : color,
         buttonSize: 17,
         bannerMargin: EdgeInsets.only(top: 8.h),
         builder: (context, translateAction, translatedBanner) {

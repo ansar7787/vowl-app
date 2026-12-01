@@ -189,6 +189,75 @@ void main() {
         expect(find.byIcon(Icons.translate_rounded), findsOneWidget);
       },
     );
+
+    testWidgets(
+      'CollocationTranslatableArea preserves translation across intra-card text updates when resetKey matches',
+      (tester) async {
+        var resetId = 'CARD_1';
+        var draftText = 'We got stuck in ... traffic.';
+
+        await tester.pumpWidget(
+          wrapScreen(
+            Scaffold(
+              body: StatefulBuilder(
+                builder: (context, setState) => Column(
+                  children: [
+                    CollocationTranslatableArea(
+                      textToTranslate: draftText,
+                      resetKey: resetId,
+                      primaryColor: AppColors.indigo500,
+                      translationRunnerOverride: (src) async => (
+                        text: 'Nos quedamos en tráfico.',
+                        languageCode: 'es',
+                      ),
+                      builder: (context, action, banner) => Column(
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(child: Text(draftText)),
+                              action,
+                            ],
+                          ),
+                          ?banner,
+                        ],
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => setState(
+                        () => draftText = 'We got stuck in heavy traffic.',
+                      ),
+                      child: const Text('Fill Word'),
+                    ),
+                    TextButton(
+                      onPressed: () => setState(() {
+                        resetId = 'CARD_2';
+                        draftText = 'Did you set an alarm?';
+                      }),
+                      child: const Text('Advance Quest'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.byIcon(Icons.translate_rounded));
+        await tester.pumpAndSettle();
+        expect(find.text('Nos quedamos en tráfico.'), findsOneWidget);
+
+        // Intra-card fill preserves existing translation (no ad/repeat prompt)
+        await tester.tap(find.text('Fill Word'));
+        await tester.pumpAndSettle();
+        expect(find.text('Nos quedamos en tráfico.'), findsOneWidget);
+
+        // Moving to a new card resets cleanly
+        await tester.tap(find.text('Advance Quest'));
+        await tester.pumpAndSettle();
+        expect(find.text('Nos quedamos en tráfico.'), findsNothing);
+        expect(find.byIcon(Icons.translate_rounded), findsOneWidget);
+      },
+    );
   });
 
   group('Learn, Practice & Mastery integration', () {
