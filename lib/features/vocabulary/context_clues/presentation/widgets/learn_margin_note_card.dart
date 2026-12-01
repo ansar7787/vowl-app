@@ -5,9 +5,9 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_weak_vault.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_learn_item.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_tts_helper.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_translatable_area.dart';
 
 /// Margin deduction card unlocked once the learner highlights clue words.
@@ -113,9 +113,7 @@ class LearnMarginNoteCard extends StatelessWidget {
                           if (di.sl.isRegistered<HapticService>()) {
                             di.sl<HapticService>().selection();
                           }
-                          if (di.sl.isRegistered<TtsService>()) {
-                            di.sl<TtsService>().speak(phrase);
-                          }
+                          ContextCluesTtsHelper.speak(phrase);
                         },
                         child: ConstrainedBox(
                           constraints: BoxConstraints(minHeight: 44.h),

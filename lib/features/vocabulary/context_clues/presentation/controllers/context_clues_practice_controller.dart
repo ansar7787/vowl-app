@@ -57,10 +57,7 @@ class ContextCluesPracticeController {
     try {
       final loaded = await _dataSource.loadPracticeItems(level, bundle: bundle);
       final finalItems = List<ContextCluesPracticeItem>.from(loaded);
-      final weakEntries = await _vault.loadWeakEntries().timeout(
-        const Duration(milliseconds: 250),
-        onTimeout: () => const [],
-      );
+      final weakEntries = await _vault.loadWeakEntries();
       if (weakEntries.isNotEmpty) {
         final weakWords = weakEntries.map((e) => e.normalizedKey).toSet();
         final excludeIds = finalItems.map((e) => e.id).toSet();

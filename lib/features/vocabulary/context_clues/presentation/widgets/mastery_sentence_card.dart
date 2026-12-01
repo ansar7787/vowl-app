@@ -52,6 +52,18 @@ class MasterySentenceCard extends StatelessWidget {
         .split(RegExp(r'\s+'))
         .where((w) => w.isNotEmpty)
         .toList();
+    final speechText = isCloze && targetNorm.isNotEmpty
+        ? tokens
+              .map(
+                (t) => _normalize(t) == targetNorm
+                    ? t.replaceFirst(
+                        RegExp(RegExp.escape(targetNorm), caseSensitive: false),
+                        'blank',
+                      )
+                    : t,
+              )
+              .join(' ')
+        : sentence;
 
     return Container(
       width: double.infinity,
@@ -126,7 +138,7 @@ class MasterySentenceCard extends StatelessWidget {
                       ),
                       SizedBox(width: 8.w),
                       TtsSpeakerButtonWidget(
-                        text: sentence,
+                        text: speechText,
                         color: primaryColor,
                         size: 20.r,
                       ),

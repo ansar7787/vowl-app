@@ -327,6 +327,13 @@ void main() {
           find.text('Fill the 7-letter word meaning "full of people":'),
           findsOneWidget,
         );
+        final ttsButton = tester.widget<TtsSpeakerButtonWidget>(
+          find.byType(TtsSpeakerButtonWidget),
+        );
+        expect(
+          ttsButton.text,
+          'The morning train was so blank that no seats remained.',
+        );
       },
     );
   });
