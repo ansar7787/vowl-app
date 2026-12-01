@@ -12,6 +12,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/network/network_info.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/ad_service.dart';
@@ -35,6 +36,7 @@ import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_learn_screen.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_mastery_screen.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/pages/context_clues_practice_screen.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_translatable_area.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_sentence_card.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
@@ -406,7 +408,22 @@ void main() {
       when(
         () => mockTts.isSpeakingNotifier,
       ).thenReturn(ValueNotifier<bool>(false));
+      when(() => mockTts.isSpeaking).thenReturn(false);
+      when(() => mockTts.engineStatus).thenReturn(TtsEngineStatus.ready);
       when(() => mockTts.stop()).thenAnswer((_) async {});
+      when(
+        () => mockTts.preWarm(
+          locale: any(named: 'locale'),
+          preset: any(named: 'preset'),
+        ),
+      ).thenAnswer((_) async {});
+      when(
+        () => mockTts.speak(
+          any(),
+          rate: any(named: 'rate'),
+          locale: any(named: 'locale'),
+        ),
+      ).thenAnswer((_) async {});
       when(() => mockNet.isConnected).thenAnswer((_) async => true);
       when(() => mockLocale.currentLocale).thenReturn(const Locale('en'));
 
@@ -525,5 +542,64 @@ void main() {
         },
       );
     }
+
+    testWidgets(
+      'ContextCluesTranslatableArea translates, speaks native audio with pre-warm, and toggles back to English',
+      (tester) async {
+        final mockTts = di.sl<TtsService>() as _MockTtsService;
+        await tester.pumpWidget(
+          ScreenUtilInit(
+            designSize: const Size(390, 844),
+            minTextAdapt: true,
+            builder: (_, _) => MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: Scaffold(
+                body: ContextCluesTranslatableArea(
+                  textToTranslate: 'Hello world',
+                  primaryColor: Colors.indigo,
+                  translationRunnerOverride: (_) async =>
+                      (text: 'Hola mundo', languageCode: 'es-ES'),
+                  builder: (_, translateAction, translatedBanner) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [translateAction, ?translatedBanner],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byIcon(Icons.translate_rounded));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Hola mundo'), findsOneWidget);
+        expect(find.text('EN'), findsOneWidget);
+        expect(find.text('Original (EN)'), findsOneWidget);
+        verify(() => mockTts.preWarm(locale: 'es-ES')).called(1);
+
+        await tester.tap(find.byType(TtsSpeakerButtonWidget));
+        await tester.pump();
+        verify(
+          () => mockTts.speak(
+            'Hola mundo',
+            rate: any(named: 'rate'),
+            locale: 'es-ES',
+          ),
+        ).called(1);
+
+        await tester.tap(find.text('Original (EN)'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Hola mundo'), findsNothing);
+        expect(find.text('Translated'), findsOneWidget);
+        verify(() => mockTts.preWarm()).called(1);
+
+        await tester.tap(find.text('Translated'));
+        await tester.pumpAndSettle();
+        expect(find.text('Hola mundo'), findsOneWidget);
+        verify(() => mockTts.preWarm(locale: 'es-ES')).called(1);
+      },
+    );
   });
 }

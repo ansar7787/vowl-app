@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,9 +8,9 @@ import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_tim
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_mastery_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_tts_helper.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_vault_sheet.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_combo_bar.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/mastery_feedback_panel.dart';
@@ -56,6 +58,7 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
     super.initState();
     _controller = ContextCluesMasteryController();
     _controller.loadVault();
+    unawaited(ContextCluesTtsHelper.preWarmConfiguredLanguages());
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
     initVocabularyGame();
@@ -63,6 +66,7 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
 
   @override
   void dispose() {
+    ContextCluesTtsHelper.stopAll();
     _controller.dispose();
     disposeVocabularyGame();
     super.dispose();
@@ -80,7 +84,7 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
 
   void _onLockMeaning(VocabularyQuest quest) {
     if (isAnsweredNotifier.value || !_controller.isGuessComplete) return;
-    TtsSpeakerButtonWidget.stopAll();
+    ContextCluesTtsHelper.stopAll();
     final matched = _controller.evaluateGuess(quest: quest);
     if (matched) {
       submitCorrectAnswer();
@@ -92,7 +96,7 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
   void _onTimeUp() {
     final quest = _lastQuest;
     if (quest == null || isAnsweredNotifier.value) return;
-    TtsSpeakerButtonWidget.stopAll();
+    ContextCluesTtsHelper.stopAll();
     _controller.recordTimeoutOrMistake(quest: quest);
     submitWrongAnswer(quest: quest, userAnswer: 'TIMEOUT');
   }
@@ -122,7 +126,7 @@ class _ContextCluesScreenState extends State<ContextCluesScreen>
   }
 
   void _onContinuePressed() {
-    TtsSpeakerButtonWidget.stopAll();
+    ContextCluesTtsHelper.stopAll();
     final currentState = context.read<VocabularyBloc>().state;
     if (currentState is VocabularyLoaded &&
         !currentState.isFinalFailure &&

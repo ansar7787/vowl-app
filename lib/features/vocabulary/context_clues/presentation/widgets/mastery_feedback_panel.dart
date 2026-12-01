@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_translatable_area.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 /// Supplemental feedback content showing only non-duplicated nuance,
@@ -46,39 +48,88 @@ class MasteryFeedbackPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (nuance != null && nuance.isNotEmpty) ...[
-            Text(
-              'How to use it',
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w700,
-                color: accentColor,
-              ),
-            ),
-            SizedBox(height: 6.h),
-            Text(
-              nuance,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w500,
-                color: isDark ? AppColors.slate200 : AppColors.slate800,
-                height: 1.4,
+            ContextCluesTranslatableArea(
+              textToTranslate: nuance,
+              primaryColor: accentColor,
+              buttonSize: 16,
+              bannerMargin: EdgeInsets.only(top: 6.h),
+              builder: (context, translateAction, translatedBanner) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          'How to use it',
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
+                            color: accentColor,
+                          ),
+                        ),
+                      ),
+                      translateAction,
+                    ],
+                  ),
+                  SizedBox(height: 6.h),
+                  Text(
+                    nuance,
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w500,
+                      color: isDark ? AppColors.slate200 : AppColors.slate800,
+                      height: 1.4,
+                    ),
+                  ),
+                  ?translatedBanner,
+                ],
               ),
             ),
           ],
           if (usage != null && usage.isNotEmpty) ...[
             SizedBox(height: 8.h),
-            Text(
-              '"$usage"',
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                fontStyle: FontStyle.italic,
-                fontWeight: FontWeight.w600,
-                color: isDark ? AppColors.slate300 : AppColors.slate700,
+            ContextCluesTranslatableArea(
+              textToTranslate: usage,
+              primaryColor: accentColor,
+              buttonSize: 16,
+              bannerMargin: EdgeInsets.only(top: 6.h),
+              builder: (context, translateAction, translatedBanner) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '"$usage"',
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.sp,
+                            fontStyle: FontStyle.italic,
+                            fontWeight: FontWeight.w600,
+                            color: isDark
+                                ? AppColors.slate300
+                                : AppColors.slate700,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 6.w),
+                      translateAction,
+                      SizedBox(width: 4.w),
+                      TtsSpeakerButtonWidget(
+                        text: usage,
+                        color: accentColor,
+                        size: 17.r,
+                      ),
+                    ],
+                  ),
+                  ?translatedBanner,
+                ],
               ),
             ),
           ],

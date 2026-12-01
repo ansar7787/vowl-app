@@ -5,7 +5,9 @@ import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_practice_item.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_translatable_area.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clash_passage_view.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clue_wire_passage.dart';
 
 /// Guided Contradiction Clash Fixer card:
 /// Step 1: Spot the clashing clue inside the passage.
@@ -41,6 +43,9 @@ class PracticeClashFixerCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final reduceMotion =
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final passageText = isSolved
+        ? item.passage.replaceFirst(item.wrongWord, item.correctRepair)
+        : item.passage;
 
     return ShakeableWrapper(
       shakeCount: shakeTick,
@@ -61,136 +66,147 @@ class PracticeClashFixerCard extends StatelessWidget {
                 width: 1.4,
               ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Flexible(
-                      child: Wrap(
-                        spacing: 6.w,
-                        runSpacing: 4.h,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 10.w,
-                              vertical: 4.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.rose500.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Text(
-                              'Fix the sentence',
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.rose500,
-                              ),
-                            ),
-                          ),
-                          if (item.isReviewFlashback)
+            child: ContextCluesTranslatableArea(
+              textToTranslate: passageText,
+              primaryColor: AppColors.indigo500,
+              buttonSize: 18,
+              bannerMargin: EdgeInsets.only(top: 10.h),
+              builder: (context, translateAction, translatedBanner) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(
+                        child: Wrap(
+                          spacing: 6.w,
+                          runSpacing: 4.h,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
                             Container(
                               padding: EdgeInsets.symmetric(
-                                horizontal: 8.w,
+                                horizontal: 10.w,
                                 vertical: 4.h,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.indigo500.withValues(
+                                color: AppColors.rose500.withValues(
                                   alpha: 0.14,
                                 ),
                                 borderRadius: BorderRadius.circular(8.r),
                               ),
                               child: Text(
-                                'Review',
+                                'Fix the sentence',
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 12.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.indigo500,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.rose500,
                                 ),
                               ),
                             ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    TtsSpeakerButtonWidget(
-                      text: isSolved
-                          ? item.passage.replaceFirst(
-                              item.wrongWord,
-                              item.correctRepair,
-                            )
-                          : item.passage,
-                      color: AppColors.indigo500,
-                      size: 20.r,
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10.h),
-                Text(
-                  !clueSpotted
-                      ? '1. Tap the words that show "${item.wrongWord}" does not fit.'
-                      : (isSolved
-                            ? 'Fixed! Now the sentence makes complete sense.'
-                            : '2. Choose a better word to replace "${item.wrongWord}".'),
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? AppColors.slate200 : AppColors.slate700,
-                    height: 1.4,
-                  ),
-                ),
-                SizedBox(height: 12.h),
-                Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.all(12.r),
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.04)
-                        : AppColors.slate50,
-                    borderRadius: BorderRadius.circular(12.r),
-                    border: Border.all(
-                      color: isDark
-                          ? AppColors.slate800
-                          : AppColors.slate200.withValues(alpha: 0.8),
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (!clueSpotted) ...[
-                        Text(
-                          'Tap a phrase in the sentence below',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                            color: isDark
-                                ? AppColors.amber400
-                                : AppColors.amber600,
-                          ),
+                            if (item.isReviewFlashback)
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w,
+                                  vertical: 4.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.indigo500.withValues(
+                                    alpha: 0.14,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                child: Text(
+                                  'Review',
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.indigo500,
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
-                        SizedBox(height: 6.h),
-                      ],
-                      PracticeClashPassageView(
-                        item: item,
-                        clueSpotted: clueSpotted,
-                        isSolved: isSolved,
-                        isDark: isDark,
-                        reduceMotion: reduceMotion,
-                        onSpotClashingClue: onSpotClashingClue,
-                        onTapWrongPassageToken: onTapWrongPassageToken,
+                      ),
+                      SizedBox(width: 8.w),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          translateAction,
+                          SizedBox(width: 6.w),
+                          TtsSpeakerButtonWidget(
+                            text: passageText,
+                            color: AppColors.indigo500,
+                            size: 20.r,
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ),
-              ],
+                  SizedBox(height: 10.h),
+                  Text(
+                    !clueSpotted
+                        ? '1. Tap the words that show "${item.wrongWord}" does not fit.'
+                        : (isSolved
+                              ? 'Fixed! Now the sentence makes complete sense.'
+                              : '2. Choose a better word to replace "${item.wrongWord}".'),
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? AppColors.slate200 : AppColors.slate700,
+                      height: 1.4,
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
+                  Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.all(12.r),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.04)
+                          : AppColors.slate50,
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(
+                        color: isDark
+                            ? AppColors.slate800
+                            : AppColors.slate200.withValues(alpha: 0.8),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (!clueSpotted) ...[
+                          Text(
+                            'Tap a phrase in the sentence below',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
+                              color: isDark
+                                  ? AppColors.amber400
+                                  : AppColors.amber600,
+                            ),
+                          ),
+                          SizedBox(height: 6.h),
+                        ],
+                        PracticeClashPassageView(
+                          item: item,
+                          clueSpotted: clueSpotted,
+                          isSolved: isSolved,
+                          isDark: isDark,
+                          reduceMotion: reduceMotion,
+                          onSpotClashingClue: onSpotClashingClue,
+                          onTapWrongPassageToken: onTapWrongPassageToken,
+                        ),
+                      ],
+                    ),
+                  ),
+                  ?translatedBanner,
+                ],
+              ),
             ),
           ),
           if (clueSpotted) ...[
@@ -289,53 +305,22 @@ class PracticeClashFixerCard extends StatelessWidget {
           ],
           if (hintVisible) ...[
             SizedBox(height: 12.h),
-            _buildBanner(
-              item.hint,
-              AppColors.amber500,
-              Icons.lightbulb_rounded,
-              isDark,
+            ClueWireInfoBanner(
+              text: item.hint,
+              color: AppColors.amber500,
+              icon: Icons.lightbulb_rounded,
+              isDark: isDark,
             ),
           ],
           if (feedbackMessage != null) ...[
             SizedBox(height: 12.h),
-            _buildBanner(
-              feedbackMessage!,
-              isSolved ? AppColors.emerald500 : AppColors.rose500,
-              isSolved ? Icons.check_circle_rounded : Icons.info_rounded,
-              isDark,
+            ClueWireInfoBanner(
+              text: feedbackMessage!,
+              color: isSolved ? AppColors.emerald500 : AppColors.rose500,
+              icon: isSolved ? Icons.check_circle_rounded : Icons.info_rounded,
+              isDark: isDark,
             ),
           ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBanner(String text, Color color, IconData icon, bool isDark) {
-    return Container(
-      padding: EdgeInsets.all(12.r),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: isDark ? 0.15 : 0.09),
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 18.r, color: color),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              text,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white : AppColors.slate900,
-                height: 1.35,
-              ),
-            ),
-          ),
         ],
       ),
     );

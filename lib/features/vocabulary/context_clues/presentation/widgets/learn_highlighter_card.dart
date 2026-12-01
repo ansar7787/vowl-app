@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_learn_item.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/context_clues_translatable_area.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_card_header.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_margin_note_card.dart';
 
@@ -94,89 +95,99 @@ class _LearnHighlighterCardState extends State<LearnHighlighterCard> {
             ),
           ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            LearnCardHeader(item: widget.item),
-            SizedBox(height: 14.h),
-            _buildPromptStrip(isDark),
-            SizedBox(height: 12.h),
-            _buildPassageArea(isDark, reduceMotion),
-            if (widget.helperGlossMessage != null &&
-                !widget.isClueUnlocked) ...[
-              SizedBox(height: 10.h),
-              LearnHelperGlossBanner(
-                message: widget.helperGlossMessage!,
-                isDark: isDark,
+        child: ContextCluesTranslatableArea(
+          textToTranslate: widget.item.contextSentence,
+          primaryColor: AppColors.indigo500,
+          buttonSize: 18,
+          bannerMargin: EdgeInsets.only(top: 10.h),
+          builder: (context, translateAction, translatedBanner) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LearnCardHeader(
+                item: widget.item,
+                translateAction: translateAction,
               ),
-            ],
-            if (widget.nudgeMessage != null && !widget.isClueUnlocked) ...[
-              SizedBox(height: 10.h),
-              Text(
-                widget.nudgeMessage!,
-                softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? AppColors.amber400 : AppColors.amber600,
-                  height: 1.4,
-                ),
-              ),
-            ],
-            if (!widget.isClueUnlocked) ...[
+              SizedBox(height: 14.h),
+              _buildPromptStrip(isDark),
               SizedBox(height: 12.h),
-              Align(
-                alignment: Alignment.centerRight,
-                child: ScaleButton(
-                  debounceDuration: const Duration(milliseconds: 200),
-                  onTap: widget.onAssistReveal,
-                  child: Container(
-                    constraints: BoxConstraints(minHeight: 44.h),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 14.w,
-                      vertical: 8.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.indigo500.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(
-                        color: AppColors.indigo500.withValues(alpha: 0.3),
+              _buildPassageArea(isDark, reduceMotion),
+              ?translatedBanner,
+              if (widget.helperGlossMessage != null &&
+                  !widget.isClueUnlocked) ...[
+                SizedBox(height: 10.h),
+                LearnHelperGlossBanner(
+                  message: widget.helperGlossMessage!,
+                  isDark: isDark,
+                ),
+              ],
+              if (widget.nudgeMessage != null && !widget.isClueUnlocked) ...[
+                SizedBox(height: 10.h),
+                Text(
+                  widget.nudgeMessage!,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? AppColors.amber400 : AppColors.amber600,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+              if (!widget.isClueUnlocked) ...[
+                SizedBox(height: 12.h),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: ScaleButton(
+                    debounceDuration: const Duration(milliseconds: 200),
+                    onTap: widget.onAssistReveal,
+                    child: Container(
+                      constraints: BoxConstraints(minHeight: 44.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 14.w,
+                        vertical: 8.h,
                       ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.auto_fix_high_rounded,
-                          size: 16.r,
-                          color: AppColors.indigo500,
+                      decoration: BoxDecoration(
+                        color: AppColors.indigo500.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color: AppColors.indigo500.withValues(alpha: 0.3),
                         ),
-                        SizedBox(width: 6.w),
-                        Text(
-                          'Show Clue',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w600,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.auto_fix_high_rounded,
+                            size: 16.r,
                             color: AppColors.indigo500,
                           ),
-                        ),
-                      ],
+                          SizedBox(width: 6.w),
+                          Text(
+                            'Show Clue',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.indigo500,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
+              ],
+              if (widget.isClueUnlocked) ...[
+                SizedBox(height: 14.h),
+                LearnMarginNoteCard(
+                  item: widget.item,
+                  isDark: isDark,
+                  reduceMotion: reduceMotion,
+                ),
+              ],
             ],
-            if (widget.isClueUnlocked) ...[
-              SizedBox(height: 14.h),
-              LearnMarginNoteCard(
-                item: widget.item,
-                isDark: isDark,
-                reduceMotion: reduceMotion,
-              ),
-            ],
-          ],
+          ),
         ),
       ),
     );

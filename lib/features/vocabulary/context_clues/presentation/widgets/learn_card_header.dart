@@ -4,11 +4,13 @@ import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_learn_item.dart';
 
-/// Top header row displaying real-world context genre label and passage TTS button.
+/// Top header row displaying real-world context genre label, optional
+/// translation toggle, and passage TTS button.
 class LearnCardHeader extends StatelessWidget {
   final ContextCluesLearnItem item;
+  final Widget? translateAction;
 
-  const LearnCardHeader({super.key, required this.item});
+  const LearnCardHeader({super.key, required this.item, this.translateAction});
 
   @override
   Widget build(BuildContext context) {
@@ -44,10 +46,19 @@ class LearnCardHeader extends StatelessWidget {
           ),
         ),
         SizedBox(width: 8.w),
-        TtsSpeakerButtonWidget(
-          text: '${item.word}. ${item.contextSentence}',
-          color: AppColors.indigo500,
-          size: 22.r,
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (translateAction != null) ...[
+              translateAction!,
+              SizedBox(width: 6.w),
+            ],
+            TtsSpeakerButtonWidget(
+              text: '${item.word}. ${item.contextSentence}',
+              color: AppColors.indigo500,
+              size: 22.r,
+            ),
+          ],
         ),
       ],
     );

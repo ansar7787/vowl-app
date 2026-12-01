@@ -208,6 +208,12 @@ void main() {
     ).thenReturn(ValueNotifier<bool>(false));
     when(() => mockTtsService.stop()).thenAnswer((_) async {});
     when(
+      () => mockTtsService.preWarm(
+        locale: any(named: 'locale'),
+        preset: any(named: 'preset'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
       () => mockTtsService.speak(
         any(),
         rate: any(named: 'rate'),
@@ -277,6 +283,7 @@ void main() {
 
       expect(find.byType(GameShimmerLoading), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsNothing);
+      verify(() => mockTtsService.preWarm()).called(greaterThanOrEqualTo(1));
     });
 
     testWidgets('shows GameErrorView when state is VocabularyError', (

@@ -65,6 +65,12 @@ void main() {
     ).thenReturn(ValueNotifier<bool>(false));
     when(() => mockTts.stop()).thenAnswer((_) async {});
     when(
+      () => mockTts.preWarm(
+        locale: any(named: 'locale'),
+        preset: any(named: 'preset'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
       () => mockTts.speak(
         any(),
         rate: any(named: 'rate'),
@@ -118,6 +124,7 @@ void main() {
         expect(find.text('Context Clues (1/3)'), findsOneWidget);
         expect(find.text('Show Clue'), findsOneWidget);
         expect(find.byType(LearnReplyCheckCard), findsNothing);
+        verify(() => mockTts.preWarm()).called(greaterThanOrEqualTo(1));
       },
     );
 

@@ -67,6 +67,12 @@ void main() {
     ).thenReturn(ValueNotifier<bool>(false));
     when(() => mockTts.stop()).thenAnswer((_) async {});
     when(
+      () => mockTts.preWarm(
+        locale: any(named: 'locale'),
+        preset: any(named: 'preset'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
       () => mockTts.speak(
         any(),
         rate: any(named: 'rate'),
@@ -120,6 +126,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(PracticeClueWireBoard), findsOneWidget);
+        verify(() => mockTts.preWarm()).called(greaterThanOrEqualTo(1));
         final cta = tester.widget<ElevatedButton>(
           find.widgetWithText(ElevatedButton, 'Next Exercise'),
         );

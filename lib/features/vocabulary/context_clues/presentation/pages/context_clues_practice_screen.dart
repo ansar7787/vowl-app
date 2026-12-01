@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -5,11 +7,11 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_practice_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_tts_helper.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clash_fixer_card.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/practice_clue_wire_board.dart';
 
@@ -41,6 +43,7 @@ class _ContextCluesPracticeScreenState
   void initState() {
     super.initState();
     _controller = ContextCluesPracticeController(dataSource: widget.dataSource);
+    unawaited(ContextCluesTtsHelper.preWarmConfiguredLanguages());
   }
 
   void _reloadLevel() {
@@ -61,6 +64,7 @@ class _ContextCluesPracticeScreenState
 
   @override
   void dispose() {
+    ContextCluesTtsHelper.stopAll();
     _controller.dispose();
     super.dispose();
   }
@@ -73,7 +77,7 @@ class _ContextCluesPracticeScreenState
 
   void _onPrimaryAction() {
     _hapticSelection();
-    TtsSpeakerButtonWidget.stopAll();
+    ContextCluesTtsHelper.stopAll();
     final moved = _controller.advance();
     if (!moved) {
       PhaseProgressRecorder.recordPhaseCompleted(

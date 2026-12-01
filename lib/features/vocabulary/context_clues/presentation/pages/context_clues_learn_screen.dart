@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -5,12 +7,12 @@ import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_learn_controller.dart';
+import 'package:vowl/features/vocabulary/context_clues/presentation/controllers/context_clues_tts_helper.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_highlighter_card.dart';
 import 'package:vowl/features/vocabulary/context_clues/presentation/widgets/learn_reply_check_card.dart';
 
@@ -44,6 +46,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
     super.initState();
     _controller = ContextCluesLearnController(dataSource: widget.dataSource);
     _controller.isClueUnlocked.addListener(_onClueUnlockChanged);
+    unawaited(ContextCluesTtsHelper.preWarmConfiguredLanguages());
   }
 
   void _onClueUnlockChanged() {
@@ -91,6 +94,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
 
   @override
   void dispose() {
+    ContextCluesTtsHelper.stopAll();
     _controller.isClueUnlocked.removeListener(_onClueUnlockChanged);
     _scrollController.dispose();
     _controller.dispose();
@@ -105,7 +109,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
 
   void _onContinue() {
     _hapticSelection();
-    TtsSpeakerButtonWidget.stopAll();
+    ContextCluesTtsHelper.stopAll();
     final moved = _controller.nextItem();
     if (moved) {
       if (_scrollController.hasClients) {
@@ -128,7 +132,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
 
   void _onPrevious() {
     _hapticSelection();
-    TtsSpeakerButtonWidget.stopAll();
+    ContextCluesTtsHelper.stopAll();
     _controller.previousItem();
     if (_scrollController.hasClients) {
       _scrollController.jumpTo(0);
