@@ -6,6 +6,7 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/controllers/phrasal_verbs_learn_controller.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_action_timeline.dart';
@@ -165,18 +166,40 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
         children: [
           Padding(
             padding: EdgeInsets.only(bottom: 10.h),
-            child: Text(
-              'Tap particles to see meanings shift, then test word order below.',
-              textAlign: TextAlign.center,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
-                color: isDark
-                    ? const Color(0xFF94A3B8)
-                    : const Color(0xFF64748B),
-              ),
+            child: Column(
+              children: [
+                Row(
+                  children: List.generate(items.length, (i) {
+                    final active = i <= currentIndex;
+                    return Expanded(
+                      child: Container(
+                        height: 4.h,
+                        margin: EdgeInsets.symmetric(horizontal: 2.w),
+                        decoration: BoxDecoration(
+                          color: active
+                              ? primaryColor
+                              : (isDark
+                                    ? AppColors.slate800
+                                    : AppColors.slate200),
+                          borderRadius: BorderRadius.circular(4.r),
+                        ),
+                      ),
+                    );
+                  }),
+                ),
+                SizedBox(height: 8.h),
+                Text(
+                  'Tap particles to see meanings shift, then test word order below.',
+                  textAlign: TextAlign.center,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? AppColors.slate400 : AppColors.slate500,
+                  ),
+                ),
+              ],
             ),
           ),
           ValueListenableBuilder<int>(
@@ -201,6 +224,7 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
                 showIdiom: showIdiom,
                 primaryColor: primaryColor,
                 onToggleMode: _controller.toggleIdiomMode,
+                onSpeak: _controller.speak,
               );
             },
           ),
@@ -218,6 +242,7 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
                     primaryColor: primaryColor,
                     onSelectMode: _controller.setSplitMode,
                     onToggleTrap: _controller.togglePronounTrap,
+                    onSpeak: _controller.speak,
                   );
                 },
               );

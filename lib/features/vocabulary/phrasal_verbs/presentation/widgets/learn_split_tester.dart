@@ -13,6 +13,7 @@ class LearnSplitTester extends StatelessWidget {
   final Color primaryColor;
   final ValueChanged<LearnSplitMode> onSelectMode;
   final VoidCallback onToggleTrap;
+  final ValueChanged<String>? onSpeak;
 
   const LearnSplitTester({
     super.key,
@@ -22,6 +23,7 @@ class LearnSplitTester extends StatelessWidget {
     required this.primaryColor,
     required this.onSelectMode,
     required this.onToggleTrap,
+    this.onSpeak,
   });
 
   @override
@@ -133,15 +135,49 @@ class LearnSplitTester extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '✓ $previewSentence',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white : AppColors.slate900,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '✓ $previewSentence',
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? Colors.white : AppColors.slate900,
+                          ),
+                        ),
+                      ),
+                      if (onSpeak != null) ...[
+                        SizedBox(width: 8.w),
+                        ScaleButton(
+                          debounceDuration: const Duration(milliseconds: 180),
+                          onTap: () => onSpeak!(previewSentence),
+                          child: Semantics(
+                            label: 'Listen to $previewSentence',
+                            button: true,
+                            child: Container(
+                              constraints: BoxConstraints(
+                                minWidth: 48.w,
+                                minHeight: 48.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.emerald500.withValues(
+                                  alpha: 0.14,
+                                ),
+                                borderRadius: BorderRadius.circular(12.r),
+                              ),
+                              child: Icon(
+                                Icons.volume_up_rounded,
+                                size: 20.r,
+                                color: AppColors.emerald500,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                   if (showPronounTrap && demo.pronounInvalid.isNotEmpty) ...[
                     SizedBox(height: 6.h),

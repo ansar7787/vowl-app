@@ -210,34 +210,39 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
                               },
                             ),
                             SizedBox(height: 14.h),
-                            if (!isFirstStagePassedNotifier.value)
-                              MasterySocketStage(
-                                quest: quest,
-                                selectedParticle:
-                                    _controller.selectedParticle.value,
-                                comboStreak: _controller.comboStreak.value,
-                                hintUsed: state.hintUsed,
-                                isAnswered: isAnsweredNotifier.value,
-                                isCorrect: isCorrectNotifier.value,
-                                primaryColor: theme.primaryColor,
-                                onParticleSubmit: (picked) =>
-                                    _handleStage1Submit(picked, quest),
-                              )
-                            else
-                              MasteryTwinFlipCard(
-                                quest: quest,
-                                lockedPhrase:
-                                    '${quest.word ?? ''} ${quest.correctAnswer ?? ''}'
-                                        .trim(),
-                                prompt: _controller.stage2Prompt.value,
-                                options: _controller.stage2Options.value,
-                                selectedChoice:
-                                    _controller.stage2Selected.value,
-                                primaryColor: theme.primaryColor,
-                                onSelectChoice: (choice) =>
-                                    _handleStage2Submit(choice, quest),
-                                onSpeak: _speak,
-                              ),
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 220),
+                              child: !isFirstStagePassedNotifier.value
+                                  ? MasterySocketStage(
+                                      key: ValueKey('stage1_${quest.id}'),
+                                      quest: quest,
+                                      selectedParticle:
+                                          _controller.selectedParticle.value,
+                                      comboStreak:
+                                          _controller.comboStreak.value,
+                                      hintUsed: state.hintUsed,
+                                      isAnswered: isAnsweredNotifier.value,
+                                      isCorrect: isCorrectNotifier.value,
+                                      primaryColor: theme.primaryColor,
+                                      onParticleSubmit: (picked) =>
+                                          _handleStage1Submit(picked, quest),
+                                    )
+                                  : MasteryTwinFlipCard(
+                                      key: ValueKey('stage2_${quest.id}'),
+                                      quest: quest,
+                                      lockedPhrase:
+                                          '${quest.word ?? ''} ${quest.correctAnswer ?? ''}'
+                                              .trim(),
+                                      prompt: _controller.stage2Prompt.value,
+                                      options: _controller.stage2Options.value,
+                                      selectedChoice:
+                                          _controller.stage2Selected.value,
+                                      primaryColor: theme.primaryColor,
+                                      onSelectChoice: (choice) =>
+                                          _handleStage2Submit(choice, quest),
+                                      onSpeak: _speak,
+                                    ),
+                            ),
                           ],
                         ),
                       ),

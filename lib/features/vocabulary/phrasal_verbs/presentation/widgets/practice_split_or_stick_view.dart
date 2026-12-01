@@ -249,16 +249,11 @@ class _RailTrackCard extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 6.h),
-                      Text(
-                        sentence,
-                        softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 14.5.sp,
-                          fontWeight: FontWeight.w600,
-                          color: isDark ? Colors.white : AppColors.slate900,
-                          height: 1.4,
-                        ),
+                      _buildHighlightedTrackSentence(
+                        sentence: sentence,
+                        isFound: isFound,
+                        isDark: isDark,
+                        accent: isFound ? AppColors.emerald500 : primaryColor,
                       ),
                     ],
                   ),
@@ -280,6 +275,45 @@ class _RailTrackCard extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildHighlightedTrackSentence({
+    required String sentence,
+    required bool isFound,
+    required bool isDark,
+    required Color accent,
+  }) {
+    final baseStyle = TextStyle(
+      fontFamily: 'Outfit',
+      fontSize: 14.5.sp,
+      fontWeight: FontWeight.w600,
+      color: isDark ? Colors.white : AppColors.slate900,
+      height: 1.4,
+    );
+    final open = sentence.indexOf('[ ');
+    final close = sentence.indexOf(' ]', open < 0 ? 0 : open);
+    if (open < 0 || close < 0) {
+      return Text(sentence, softWrap: true, style: baseStyle);
+    }
+    final slotEnd = close + 2;
+    return Text.rich(
+      TextSpan(
+        style: baseStyle,
+        children: [
+          TextSpan(text: sentence.substring(0, open)),
+          TextSpan(
+            text: sentence.substring(open, slotEnd),
+            style: baseStyle.copyWith(
+              color: accent,
+              fontWeight: FontWeight.w800,
+              backgroundColor: accent.withValues(alpha: isFound ? 0.14 : 0.08),
+            ),
+          ),
+          TextSpan(text: sentence.substring(slotEnd)),
+        ],
+      ),
+      softWrap: true,
     );
   }
 }

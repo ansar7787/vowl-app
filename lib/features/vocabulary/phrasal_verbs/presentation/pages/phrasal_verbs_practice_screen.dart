@@ -12,6 +12,7 @@ import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/controllers/phrasal_verbs_practice_controller.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_action_domino_view.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_daily_pair_view.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_phase_chrome.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_split_or_stick_view.dart';
 
 /// Practice phase for Phrasal Verbs: Action Domino, Split-or-Stick, and Daily Pair.
@@ -174,48 +175,12 @@ class _PhrasalVerbsPracticeScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Padding(
-                  padding: EdgeInsets.only(bottom: 10.h),
-                  child: Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 8.w,
-                    runSpacing: 6.h,
-                    children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 4.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: primaryColor.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                        child: Text(
-                          modeBadge,
-                          softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.6,
-                            color: primaryColor,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '${currentIndex + 1} of ${exercises.length}',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
-                          color: isDark
-                              ? AppColors.slate300
-                              : AppColors.slate600,
-                        ),
-                      ),
-                    ],
-                  ),
+                PracticeModeHeader(
+                  modeBadge: modeBadge,
+                  currentIndex: currentIndex,
+                  totalCount: exercises.length,
+                  isSolved: isSolved,
+                  primaryColor: primaryColor,
                 ),
                 // Hint Banner (toggled via PracticePhaseScaffold AppBar bulb)
                 ValueListenableBuilder<bool>(
@@ -309,43 +274,11 @@ class _PhrasalVerbsPracticeScreenState
                       return const SizedBox.shrink();
                     }
                     final ok = _controller.feedbackIsSuccess.value ?? false;
-                    final color = ok ? AppColors.emerald500 : AppColors.rose500;
-                    return Container(
-                      margin: EdgeInsets.only(top: 14.h),
-                      padding: EdgeInsets.all(12.w),
-                      decoration: BoxDecoration(
-                        color: color.withValues(alpha: isDark ? 0.14 : 0.08),
-                        borderRadius: BorderRadius.circular(14.r),
-                        border: Border.all(color: color),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            ok
-                                ? Icons.check_circle_rounded
-                                : Icons.info_outline_rounded,
-                            color: color,
-                            size: 20.r,
-                          ),
-                          SizedBox(width: 8.w),
-                          Expanded(
-                            child: Text(
-                              feedback,
-                              softWrap: true,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 13.sp,
-                                fontWeight: FontWeight.w600,
-                                color: isDark
-                                    ? Colors.white
-                                    : AppColors.slate900,
-                                height: 1.35,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    return PracticeCoachingBanner(
+                      feedback: feedback,
+                      isSuccess: ok,
+                      isSolved: isSolved,
+                      onListen: () => _controller.speak(_speakableFor(ex)),
                     );
                   },
                 ),
@@ -357,4 +290,16 @@ class _PhrasalVerbsPracticeScreenState
       ),
     );
   }
+
+  String _speakableFor(PhrasalPracticeExercise ex) => switch (ex) {
+    ActionDominoExercise d => d.textToSpeak.isNotEmpty ? d.textToSpeak : d.word,
+    SplitOrStickExercise s =>
+      s.validTracks.contains('split')
+          ? '${s.sentencePrefix} ${s.verb} ${s.pill} ${s.particle} ${s.sentenceSuffix}'
+                .trim()
+          : '${s.sentencePrefix} ${s.verb} ${s.particle} ${s.pill} ${s.sentenceSuffix}'
+                .trim(),
+    DailyPairExercise p =>
+      '${p.step1Verb} ${p.step1Target}. ${p.step2Verb} ${p.step2Target}.',
+  };
 }

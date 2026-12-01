@@ -12,6 +12,7 @@ class LearnBridgeCard extends StatelessWidget {
   final bool showIdiom;
   final Color primaryColor;
   final ValueChanged<bool> onToggleMode;
+  final ValueChanged<String>? onSpeak;
 
   const LearnBridgeCard({
     super.key,
@@ -20,6 +21,7 @@ class LearnBridgeCard extends StatelessWidget {
     required this.showIdiom,
     required this.primaryColor,
     required this.onToggleMode,
+    this.onSpeak,
   });
 
   @override
@@ -128,14 +130,37 @@ class LearnBridgeCard extends StatelessWidget {
                       ),
                     ),
                   SizedBox(height: 2.h),
-                  Text(
-                    '✓ ${commonMistake.right}',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      color: AppColors.emerald500,
-                      fontWeight: FontWeight.w700,
+                  ScaleButton(
+                    debounceDuration: const Duration(milliseconds: 180),
+                    onTap: onSpeak == null
+                        ? null
+                        : () => onSpeak!(commonMistake.right),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 4.h),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '✓ ${commonMistake.right}',
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 13.sp,
+                                color: AppColors.emerald500,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          if (onSpeak != null) ...[
+                            SizedBox(width: 6.w),
+                            Icon(
+                              Icons.volume_up_rounded,
+                              size: 16.r,
+                              color: AppColors.emerald500,
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
                   ),
                   if (commonMistake.why.isNotEmpty) ...[
