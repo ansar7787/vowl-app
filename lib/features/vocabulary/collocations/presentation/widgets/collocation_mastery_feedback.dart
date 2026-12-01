@@ -67,14 +67,17 @@ class CollocationMasteryFeedback extends StatelessWidget {
                 context.tr('collocations_ui.avoid_traps', fallback: 'Avoid:'),
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.5.sp,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 12.5.sp,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.rose500,
                 ),
               ),
               for (final trap in traps)
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 4.h,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.rose500.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(8.r),
@@ -87,8 +90,8 @@ class CollocationMasteryFeedback extends StatelessWidget {
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.5.sp,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 12.5.sp,
+                      fontWeight: FontWeight.w500,
                       color: isDark ? AppColors.rose500 : AppColors.rose700,
                     ),
                   ),
@@ -119,9 +122,9 @@ class _CompletedSentenceRow extends StatelessWidget {
     final idx = sentence.toLowerCase().indexOf(highlightPair.toLowerCase());
     final baseStyle = TextStyle(
       fontFamily: 'Outfit',
-      fontSize: 13.sp,
-      height: 1.35,
-      fontWeight: FontWeight.w600,
+      fontSize: 14.sp,
+      height: 1.4,
+      fontWeight: FontWeight.w500,
       color: isDark ? Colors.white : AppColors.slate900,
     );
 
@@ -135,7 +138,7 @@ class _CompletedSentenceRow extends StatelessWidget {
                 TextSpan(
                   text: sentence.substring(idx, idx + highlightPair.length),
                   style: baseStyle.copyWith(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: primaryColor,
                   ),
                 ),
@@ -146,7 +149,7 @@ class _CompletedSentenceRow extends StatelessWidget {
           );
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       decoration: BoxDecoration(
         color: isDark
             ? Colors.white.withValues(alpha: 0.08)

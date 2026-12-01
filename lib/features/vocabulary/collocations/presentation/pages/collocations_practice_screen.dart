@@ -96,17 +96,17 @@ class _CollocationsPracticeScreenState
                   ? context.tr(
                       'collocations_ui.next_message',
                       args: ['${idx + 1}', '${list.length}'],
-                      fallback: 'Next Message (${idx + 1}/${list.length})',
+                      fallback: 'Next (${idx + 1}/${list.length})',
                     )
                   : context.tr(
                       'collocations_ui.enter_mastery',
-                      fallback: 'Enter Mastery Rush',
+                      fallback: 'Start Challenge',
                     ));
 
         return PracticePhaseScaffold(
           title: context.tr(
             'collocations_ui.message_polish',
-            fallback: 'Message Polish',
+            fallback: 'Fix the Message',
           ),
           gameType: 'collocations',
           level: widget.level,

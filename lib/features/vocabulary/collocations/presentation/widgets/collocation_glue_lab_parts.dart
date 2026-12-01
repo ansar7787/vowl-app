@@ -40,9 +40,9 @@ class CollocationSentenceSlotPreview extends StatelessWidget {
         TextSpan(
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 17.sp,
+            fontSize: 16.sp,
             height: 1.5,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
             color: isDark ? Colors.white : AppColors.slate900,
           ),
           children: [
@@ -56,14 +56,14 @@ class CollocationSentenceSlotPreview extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: slotColor.withValues(alpha: isDark ? 0.22 : 0.14),
                   borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: slotColor, width: 1.5),
+                  border: Border.all(color: slotColor, width: 1.3),
                 ),
                 child: Text(
                   slotLabel,
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 15.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     color: slotColor,
                   ),
                 ),
@@ -101,19 +101,16 @@ class CollocationNaturalnessGauge extends StatelessWidget {
         ? AppColors.emerald500
         : (lastTestNatural == false ? AppColors.amber500 : primaryColor);
     final label = lastTestNatural == true
-        ? context.tr(
-            'collocations_ui.native_match',
-            fallback: '100% Native Match',
-          )
+        ? context.tr('collocations_ui.native_match', fallback: 'Natural match')
         : (lastTestNatural == false
               ? context.tr(
                   'collocations_ui.clunky_translation',
                   args: ['$score'],
-                  fallback: 'Clunky Translation ($score%)',
+                  fallback: "Doesn't fit ($score%)",
                 )
               : context.tr(
                   'collocations_ui.naturalness_meter',
-                  fallback: 'Naturalness Meter',
+                  fallback: 'How natural it sounds',
                 ));
 
     return Column(
@@ -128,8 +125,8 @@ class CollocationNaturalnessGauge extends StatelessWidget {
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
                   color: gaugeColor,
                 ),
               ),
@@ -138,8 +135,8 @@ class CollocationNaturalnessGauge extends StatelessWidget {
               '$score%',
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w800,
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
                 color: gaugeColor,
               ),
             ),
@@ -227,39 +224,39 @@ class CollocationFeedbackCallout extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    height: 1.4,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white : AppColors.slate800,
+                    fontSize: 14.sp,
+                    height: 1.45,
+                    fontWeight: FontWeight.w500,
+                    color: isDark ? AppColors.slate100 : AppColors.slate800,
                   ),
                 ),
               ),
             ],
           ),
           if (showAlternatives) ...[
-            SizedBox(height: 8.h),
+            SizedBox(height: 10.h),
             Text(
               context.tr(
                 'collocations_ui.pairs_instead_with',
                 args: [testedWord!],
-                fallback: 'Instead, $testedWord pairs with:',
+                fallback: '$testedWord usually goes with:',
               ),
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 11.5.sp,
-                fontWeight: FontWeight.w800,
-                color: isDark ? AppColors.amber400 : AppColors.amber900,
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
+                color: isDark ? AppColors.amber200 : AppColors.amber900,
               ),
             ),
             SizedBox(height: 6.h),
             Wrap(
-              spacing: 6.w,
+              spacing: 8.w,
               runSpacing: 6.h,
               children: alternativePairs.map((pair) {
                 return Semantics(
                   button: onSpeakAlternative != null,
-                  label: 'Hear alternative pair $pair',
+                  label: 'Hear phrase $pair',
                   child: ScaleButton(
                     debounceDuration: const Duration(milliseconds: 120),
                     onTap: onSpeakAlternative != null
@@ -268,15 +265,15 @@ class CollocationFeedbackCallout extends StatelessWidget {
                     child: Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
-                        vertical: 5.h,
+                        vertical: 6.h,
                       ),
                       decoration: BoxDecoration(
                         color: isDark
                             ? AppColors.slate900
-                            : Colors.white.withValues(alpha: 0.85),
+                            : Colors.white.withValues(alpha: 0.9),
                         borderRadius: BorderRadius.circular(10.r),
                         border: Border.all(
-                          color: accent.withValues(alpha: 0.5),
+                          color: accent.withValues(alpha: 0.45),
                         ),
                       ),
                       child: Row(
@@ -284,16 +281,16 @@ class CollocationFeedbackCallout extends StatelessWidget {
                         children: [
                           Icon(
                             Icons.volume_up_rounded,
-                            size: 14.r,
+                            size: 15.r,
                             color: accent,
                           ),
-                          SizedBox(width: 4.w),
+                          SizedBox(width: 5.w),
                           Text(
                             pair,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.w600,
                               color: isDark ? Colors.white : AppColors.slate900,
                             ),
                           ),
@@ -349,8 +346,8 @@ class CollocationUnlockedBondPill extends StatelessWidget {
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w700,
                   color: isDark ? AppColors.emerald400 : AppColors.emerald600,
                 ),
               ),

@@ -1282,18 +1282,18 @@ class GameInstructionService {
           "If the target meaning says 'again', look for 're-'. If it says 'without', look for '-less'.",
     ),
     GameSubtype.collocations: GameBriefing(
-      title: "Natural Word Pairs",
+      title: "Word Pairs",
       icon: Icons.join_inner_rounded,
       objective:
-          "Lock two natural English word pairs from the shared word pool before time runs out.",
+          "Match two everyday word pairs to complete both sentences before time runs out.",
       rules: [
-        "Read the active sentence slot",
-        "Tap both natural partner words to lock it",
-        "Clear both sentences fast to keep your streak",
+        "Read the highlighted sentence",
+        "Tap two words that belong together",
+        "Finish both sentences to keep your streak",
       ],
-      actionText: "Start Pair Rush",
+      actionText: "Start",
       tip:
-          "Don't translate word-for-word. Pick the two words that sound right together in real conversation.",
+          "Avoid translating word for word. Pick the words that sound right together in everyday speech.",
     ),
     GameSubtype.contextualUsage: GameBriefing(
       title: "Contextual Usage",

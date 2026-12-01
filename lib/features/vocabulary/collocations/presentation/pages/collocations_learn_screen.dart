@@ -96,7 +96,7 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
                   ? context.tr(
                       'collocations_ui.next_pair',
                       args: ['${idx + 1}', '${list.length}'],
-                      fallback: 'Next Pair (${idx + 1}/${list.length})',
+                      fallback: 'Next (${idx + 1}/${list.length})',
                     )
                   : context.tr(
                       'collocations_ui.start_practice',
@@ -108,11 +108,11 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
               ? context.tr(
                   'collocations_ui.glue_lab_title',
                   args: [item.pair],
-                  fallback: 'Glue Lab: ${item.pair}',
+                  fallback: 'Word Pairs: ${item.pair}',
                 )
               : context.tr(
                   'collocations_ui.collocation_lab',
-                  fallback: 'Collocation Lab',
+                  fallback: 'Word Pairs',
                 ),
           gameType: 'collocations',
           level: widget.level,

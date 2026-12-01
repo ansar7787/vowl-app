@@ -284,7 +284,7 @@ void main() {
         await tester.tap(finder);
         await tester.pump(const Duration(milliseconds: 260));
       }
-      expect(find.text('Combo x2'), findsOneWidget);
+      expect(find.text('Streak x2'), findsOneWidget);
       await tester.runAsync(() async {
         final s = realBloc.state;
         if (s is! VocabularyLoaded || s.answerStatus != AnswerStatus.correct) {

@@ -26,11 +26,14 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
     final visiblePairs = pairs.take(4).toList();
 
     return Container(
-      padding: EdgeInsets.all(14.r),
+      padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.amber500.withValues(alpha: 0.45)),
+        border: Border.all(
+          color: AppColors.amber500.withValues(alpha: 0.45),
+          width: 1.2,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,14 +50,13 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
                 child: Text(
                   context.tr(
                     'collocations_ui.tricky_pairs_title',
-                    fallback: 'Tricky Pairs To Watch',
+                    fallback: 'Phrases to review',
                   ),
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.amber600,
                   ),
                 ),
@@ -65,12 +67,12 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
           Text(
             context.tr(
               'collocations_ui.tricky_pairs_hint',
-              fallback: 'Tap to hear a missed pair, or dismiss once mastered.',
+              fallback: 'Tap to hear it again, or clear when you know it.',
             ),
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 12.sp,
+              fontSize: 13.sp,
               fontWeight: FontWeight.w500,
               color: isDark ? AppColors.slate300 : AppColors.slate600,
             ),
@@ -86,7 +88,7 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
                   color: isSpeaking
                       ? AppColors.amber500.withValues(alpha: 0.22)
                       : (isDark ? AppColors.slate800 : AppColors.slate100),
-                  borderRadius: BorderRadius.circular(12.r),
+                  borderRadius: BorderRadius.circular(10.r),
                   border: Border.all(
                     color: AppColors.amber500.withValues(alpha: 0.45),
                   ),
@@ -96,7 +98,7 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
                   children: [
                     Semantics(
                       button: true,
-                      label: 'Hear tricky pair $pair',
+                      label: 'Hear phrase $pair',
                       child: ScaleButton(
                         debounceDuration: const Duration(milliseconds: 120),
                         onTap: () => onSpeakPair(pair),
@@ -118,7 +120,7 @@ class CollocationTrickyPairsBanner extends StatelessWidget {
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 13.sp,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   color: isDark
                                       ? Colors.white
                                       : AppColors.slate900,

@@ -235,7 +235,7 @@ class CollocationsMasteryController {
       statusBanner.value =
           quest.nuanceDifference ??
           quest.hint ??
-          'Those two words do not form a natural collocation here.';
+          'Those two words don\'t go together here.';
       _triggerFlash(false);
       unawaited(_mistakeVault.recordMistake(target.fullPair));
       final attempt = '$first + $tile';

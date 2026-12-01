@@ -34,15 +34,15 @@ class CollocationComboXpHeader extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
           decoration: BoxDecoration(
             color: (isHot ? Colors.amber.shade600 : primaryColor).withValues(
-              alpha: 0.16,
+              alpha: 0.14,
             ),
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: BorderRadius.circular(8.r),
             border: Border.all(
               color: (isHot ? Colors.amber.shade600 : primaryColor).withValues(
-                alpha: 0.45,
+                alpha: 0.4,
               ),
             ),
           ),
@@ -56,16 +56,16 @@ class CollocationComboXpHeader extends StatelessWidget {
                     ? context.tr(
                         'collocations_ui.combo_streak',
                         args: ['$comboStreak'],
-                        fallback: 'Combo x$comboStreak',
+                        fallback: 'Streak x$comboStreak',
                       )
                     : context.tr(
                         'collocations_ui.pair_rush',
-                        fallback: 'Pair Rush',
+                        fallback: 'Word Match',
                       ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: isHot
                       ? (isDark ? Colors.amber.shade200 : Colors.amber.shade900)
                       : primaryColor,
@@ -75,10 +75,10 @@ class CollocationComboXpHeader extends StatelessWidget {
           ),
         ),
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
           decoration: BoxDecoration(
             color: AppColors.emerald500.withValues(alpha: 0.14),
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: BorderRadius.circular(8.r),
             border: Border.all(
               color: AppColors.emerald500.withValues(alpha: 0.35),
             ),
@@ -87,13 +87,13 @@ class CollocationComboXpHeader extends StatelessWidget {
             context.tr(
               'collocations_ui.best_streak',
               args: ['$bestStreak'],
-              fallback: 'Best: x$bestStreak',
+              fallback: 'Best x$bestStreak',
             ),
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 12.sp,
-              fontWeight: FontWeight.w800,
-              color: AppColors.emerald500,
+              fontWeight: FontWeight.w600,
+              color: isDark ? AppColors.emerald400 : AppColors.emerald600,
             ),
           ),
         ),
@@ -151,18 +151,18 @@ class CollocationFusionSentenceCard extends StatelessWidget {
       curve: Curves.easeOutCubic,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: EdgeInsets.all(14.r),
+        padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
             color: border,
-            width: isActive || isLocked ? 1.8 : 1.2,
+            width: isActive || isLocked ? 1.5 : 1.2,
           ),
           boxShadow: isActive
               ? [
                   BoxShadow(
-                    color: primaryColor.withValues(alpha: 0.14),
+                    color: primaryColor.withValues(alpha: 0.12),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   ),
@@ -173,8 +173,8 @@ class CollocationFusionSentenceCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              width: 28.r,
-              height: 28.r,
+              width: 26.r,
+              height: 26.r,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: isLocked
@@ -195,7 +195,7 @@ class CollocationFusionSentenceCard extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         color: isActive ? primaryColor : AppColors.slate500,
                       ),
                     ),
@@ -206,9 +206,9 @@ class CollocationFusionSentenceCard extends StatelessWidget {
                 TextSpan(
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 14.5.sp,
-                    height: 1.45,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 15.5.sp,
+                    height: 1.48,
+                    fontWeight: FontWeight.w500,
                     color: isDark ? Colors.white : AppColors.slate900,
                   ),
                   children: [
@@ -234,8 +234,10 @@ class CollocationFusionSentenceCard extends StatelessWidget {
                                     : '___ + ___'),
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 13.5.sp,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 14.5.sp,
+                            fontWeight: isLocked
+                                ? FontWeight.w700
+                                : FontWeight.w600,
                             color: isLocked
                                 ? AppColors.emerald500
                                 : (isActive

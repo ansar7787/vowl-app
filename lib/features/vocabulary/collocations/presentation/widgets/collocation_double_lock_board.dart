@@ -108,25 +108,23 @@ class CollocationDoubleLockBoard extends StatelessWidget {
               selectedFirstTile == null
                   ? context.tr(
                       'collocations_ui.mastery_tap_hint',
-                      fallback:
-                          'TAP ANCHOR + PARTNER TO LOCK THE ACTIVE SENTENCE',
+                      fallback: 'Tap two words that belong together',
                     )
                   : context.tr(
                       'collocations_ui.mastery_selected_hint',
                       args: [selectedFirstTile!],
                       fallback:
-                          'SELECTED "$selectedFirstTile" — TAP ITS NATURAL PARTNER',
+                          'Selected "$selectedFirstTile" — tap its partner',
                     ),
               textAlign: TextAlign.center,
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.7,
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
                 color: selectedFirstTile != null
                     ? primaryColor
-                    : (isDark ? AppColors.slate400 : AppColors.slate500),
+                    : (isDark ? AppColors.slate300 : AppColors.slate600),
               ),
             ),
             SizedBox(height: 8.h),
@@ -182,9 +180,9 @@ class CollocationDoubleLockBoard extends StatelessWidget {
                                   : () => onTapTile(tile),
                               child: AnimatedContainer(
                                 duration: const Duration(milliseconds: 160),
-                                constraints: BoxConstraints(minHeight: 50.h),
+                                constraints: BoxConstraints(minHeight: 48.h),
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: 8.w,
+                                  horizontal: 10.w,
                                   vertical: 10.h,
                                 ),
                                 decoration: BoxDecoration(
@@ -192,13 +190,13 @@ class CollocationDoubleLockBoard extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(14.r),
                                   border: Border.all(
                                     color: border,
-                                    width: isSelected ? 2.2 : 1.5,
+                                    width: isSelected ? 1.8 : 1.3,
                                   ),
                                   boxShadow: isSelected
                                       ? [
                                           BoxShadow(
                                             color: primaryColor.withValues(
-                                              alpha: 0.28,
+                                              alpha: 0.24,
                                             ),
                                             blurRadius: 8,
                                           ),
@@ -208,9 +206,9 @@ class CollocationDoubleLockBoard extends StatelessWidget {
                                       : [
                                           BoxShadow(
                                             color: border.withValues(
-                                              alpha: 0.55,
+                                              alpha: 0.45,
                                             ),
-                                            offset: const Offset(0, 3),
+                                            offset: const Offset(0, 2),
                                             blurRadius: 0,
                                           ),
                                         ],
@@ -222,8 +220,10 @@ class CollocationDoubleLockBoard extends StatelessWidget {
                                     softWrap: true,
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w800,
+                                      fontSize: 15.sp,
+                                      fontWeight: isSelected
+                                          ? FontWeight.w700
+                                          : FontWeight.w600,
                                       decoration: isHintEliminated
                                           ? TextDecoration.lineThrough
                                           : null,
@@ -252,7 +252,7 @@ class CollocationDoubleLockBoard extends StatelessWidget {
             if (statusBanner != null && statusBanner!.isNotEmpty) ...[
               SizedBox(height: 10.h),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
                 decoration: BoxDecoration(
                   color: Colors.amber.withValues(alpha: isDark ? 0.16 : 0.1),
                   borderRadius: BorderRadius.circular(12.r),
@@ -266,8 +266,8 @@ class CollocationDoubleLockBoard extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 12.5.sp,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 13.5.sp,
+                    fontWeight: FontWeight.w500,
                     color: isDark
                         ? Colors.amber.shade200
                         : Colors.amber.shade900,

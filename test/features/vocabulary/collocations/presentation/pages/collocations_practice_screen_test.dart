@@ -141,15 +141,15 @@ void main() {
       // Fix Spot 1
       await tester.tap(find.text('made'));
       await tester.pumpAndSettle();
-      expect(find.text('1/2 Fixed'), findsOneWidget);
+      expect(find.text('1/2 fixed'), findsOneWidget);
 
       // Fix Spot 2
       await tester.tap(find.text('heavy'));
       await tester.pumpAndSettle();
-      expect(find.text('Polished ✓'), findsOneWidget);
+      expect(find.text('All fixed ✓'), findsOneWidget);
 
       // Finish Practice
-      await tester.tap(find.text('Enter Mastery Rush'));
+      await tester.tap(find.text('Start Challenge'));
       await tester.pumpAndSettle();
       expect(completed, isTrue);
     },

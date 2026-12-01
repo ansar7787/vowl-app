@@ -400,8 +400,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 150));
       await tester.tap(find.text('traffic'));
       await tester.pump(const Duration(milliseconds: 260));
-      expect(find.text('Combo x1'), findsOneWidget);
-      expect(find.text('Best: x1'), findsOneWidget);
+      expect(find.text('Streak x1'), findsOneWidget);
+      expect(find.text('Best x1'), findsOneWidget);
 
       when(
         () => mockVocabularyBloc.state,
@@ -414,7 +414,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
 
-      expect(find.text('Pair Rush'), findsOneWidget);
+      expect(find.text('Word Match'), findsOneWidget);
     });
   });
 }

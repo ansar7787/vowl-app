@@ -96,23 +96,23 @@ class CollocationMessagePolishCard extends StatelessWidget {
             color: isDark ? AppColors.slate900 : Colors.white,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(6.r),
-              topRight: Radius.circular(20.r),
-              bottomLeft: Radius.circular(20.r),
-              bottomRight: Radius.circular(20.r),
+              topRight: Radius.circular(16.r),
+              bottomLeft: Radius.circular(16.r),
+              bottomRight: Radius.circular(16.r),
             ),
             border: Border.all(
               color:
                   (isDrillComplete
                           ? AppColors.emerald500
                           : Colors.amber.shade600)
-                      .withValues(alpha: 0.45),
-              width: 1.5,
+                      .withValues(alpha: 0.4),
+              width: isDrillComplete ? 1.5 : 1.2,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.22 : 0.05),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
+                color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.04),
+                blurRadius: 10,
+                offset: const Offset(0, 3),
               ),
             ],
           ),
@@ -132,7 +132,7 @@ class CollocationMessagePolishCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: isDark ? AppColors.slate800 : AppColors.slate100,
-                      borderRadius: BorderRadius.circular(10.r),
+                      borderRadius: BorderRadius.circular(8.r),
                     ),
                     child: Text(
                       '${item.topicEmoji} ${item.senderRole} • ${item.cefr}',
@@ -140,7 +140,7 @@ class CollocationMessagePolishCard extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: isDark ? Colors.white : AppColors.slate800,
                       ),
                     ),
@@ -155,14 +155,14 @@ class CollocationMessagePolishCard extends StatelessWidget {
                           (isDrillComplete
                                   ? AppColors.emerald500
                                   : Colors.amber.shade600)
-                              .withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(10.r),
+                              .withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(8.r),
                     ),
                     child: Text(
                       isDrillComplete
                           ? context.tr(
                               'collocations_ui.polished_done',
-                              fallback: 'Polished ✓',
+                              fallback: 'All fixed ✓',
                             )
                           : context.tr(
                               'collocations_ui.fixed_count',
@@ -171,12 +171,12 @@ class CollocationMessagePolishCard extends StatelessWidget {
                                 '${item.repairs.length}',
                               ],
                               fallback:
-                                  '${repairedSlots.length}/${item.repairs.length} Fixed',
+                                  '${repairedSlots.length}/${item.repairs.length} fixed',
                             ),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
                         color: isDrillComplete
                             ? AppColors.emerald500
                             : Colors.amber.shade700,
@@ -190,8 +190,8 @@ class CollocationMessagePolishCard extends StatelessWidget {
                 TextSpan(
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 16.5.sp,
-                    height: 1.65,
+                    fontSize: 16.sp,
+                    height: 1.55,
                     fontWeight: FontWeight.w500,
                     color: isDark ? Colors.white : AppColors.slate900,
                   ),
@@ -277,13 +277,13 @@ class CollocationMessagePolishCard extends StatelessWidget {
                                       : context.tr(
                                           'collocations_ui.fix_spot',
                                           args: ['${i + 1}'],
-                                          fallback: 'Fix Spot ${i + 1}',
+                                          fallback: 'Fix ${i + 1}',
                                         ),
                                   softWrap: true,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 12.5.sp,
-                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13.sp,
+                                    fontWeight: FontWeight.w600,
                                     color: repairedSlots.contains(i)
                                         ? AppColors.emerald500
                                         : (isDark
@@ -348,7 +348,7 @@ class CollocationMessagePolishCard extends StatelessWidget {
                       ? item.textToSpeak
                       : item.fullPolishedMessage,
                   color: AppColors.emerald500,
-                  size: 40.r,
+                  size: 36.r,
                 ),
                 SizedBox(width: 10.w),
                 Expanded(
@@ -359,13 +359,13 @@ class CollocationMessagePolishCard extends StatelessWidget {
                       context.tr(
                         'collocations_ui.message_polished_hint',
                         fallback:
-                            'Message polished! Tap to hear the natural phrasing.',
+                            'Sounds natural! Tap to hear the full message.',
                       ),
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 13.5.sp,
+                        fontWeight: FontWeight.w600,
                         color: isDark
                             ? AppColors.emerald400
                             : AppColors.emerald600,

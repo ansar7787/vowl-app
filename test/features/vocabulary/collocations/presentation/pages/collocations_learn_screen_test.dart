@@ -150,43 +150,42 @@ void main() {
     await tester.pumpAndSettle();
 
     // Tapping disabled Next shows nudge
-    await tester.tap(find.text('Next Pair (1/2)'));
+    await tester.tap(find.text('Next (1/2)'));
     await tester.pumpAndSettle();
-    expect(
-      find.text(
-        'Test the word keys above to lock the 100% natural match first!',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('Choose the natural word above first.'), findsOneWidget);
 
     // Tap clunky word -> stays locked & shows alternative pairs
+    await tester.ensureVisible(find.text('BIG'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('BIG'));
     await tester.pumpAndSettle();
     expect(find.text('Workplace'), findsOneWidget);
-    expect(find.text('Clunky Translation (20%)'), findsOneWidget);
-    expect(find.text('Instead, BIG pairs with:'), findsOneWidget);
+    expect(find.text("Doesn't fit (20%)"), findsOneWidget);
+    expect(find.text('BIG usually goes with:'), findsOneWidget);
     expect(find.text('big city'), findsOneWidget);
     expect(find.byType(CollocationSiblingStrip), findsNothing);
 
-    // Tap natural word -> unlocks 100% Native Match + siblings
+    // Tap natural word -> unlocks Natural match + siblings
+    await tester.ensureVisible(find.text('HEAVY'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('HEAVY'));
     await tester.pumpAndSettle();
-    expect(find.text('100% Native Match'), findsOneWidget);
+    expect(find.text('Natural match'), findsOneWidget);
     expect(find.byType(CollocationSiblingStrip), findsOneWidget);
     expect(find.text('heavy rain'), findsOneWidget);
 
     // Advance to item 2, test back button, then finish
-    await tester.tap(find.text('Next Pair (1/2)'));
+    await tester.tap(find.text('Next (1/2)'));
     await tester.pumpAndSettle();
-    expect(find.text('Glue Lab: set an alarm'), findsOneWidget);
+    expect(find.text('Word Pairs: set an alarm'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.arrow_back_rounded));
     await tester.pumpAndSettle();
-    expect(find.text('Glue Lab: heavy traffic'), findsOneWidget);
+    expect(find.text('Word Pairs: heavy traffic'), findsOneWidget);
 
     await tester.tap(find.text('HEAVY'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Next Pair (1/2)'));
+    await tester.tap(find.text('Next (1/2)'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('SET'));

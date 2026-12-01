@@ -48,7 +48,7 @@ class CollocationInlinePhraseChip extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 15.sp,
-              fontWeight: FontWeight.w800,
+              fontWeight: isFixed ? FontWeight.w700 : FontWeight.w600,
               color: isFixed
                   ? AppColors.emerald500
                   : (isDark ? Colors.white : AppColors.slate900),
@@ -84,12 +84,13 @@ class CollocationQuickSwapBar extends StatelessWidget {
       offset: 4,
       duration: const Duration(milliseconds: 280),
       child: Container(
-        padding: EdgeInsets.all(14.r),
+        padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
           color: isDark ? AppColors.slate900 : Colors.white,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
             color: isDark ? AppColors.slate800 : AppColors.slate200,
+            width: 1.2,
           ),
         ),
         child: Column(
@@ -98,18 +99,16 @@ class CollocationQuickSwapBar extends StatelessWidget {
             Text(
               context.tr(
                 'collocations_ui.swap_prompt',
-                args: [target.flawedPhrase.toUpperCase()],
-                fallback:
-                    'SWAP "${target.flawedPhrase.toUpperCase()}" WITH THE NATURAL WORD',
+                args: [target.flawedPhrase],
+                fallback: 'Choose the right word for "${target.flawedPhrase}"',
               ),
               textAlign: TextAlign.center,
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.7,
-                color: isDark ? AppColors.slate400 : AppColors.slate500,
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
+                color: isDark ? AppColors.slate300 : AppColors.slate600,
               ),
             ),
             SizedBox(height: 10.h),
@@ -147,7 +146,7 @@ class CollocationQuickSwapBar extends StatelessWidget {
                               : (isDark
                                     ? AppColors.slate700
                                     : AppColors.slate300),
-                          width: 1.5,
+                          width: 1.3,
                         ),
                         boxShadow: isWrong
                             ? const []
@@ -157,8 +156,8 @@ class CollocationQuickSwapBar extends StatelessWidget {
                                       (isDark
                                               ? AppColors.slate700
                                               : AppColors.slate300)
-                                          .withValues(alpha: 0.65),
-                                  offset: const Offset(0, 3),
+                                          .withValues(alpha: 0.55),
+                                  offset: const Offset(0, 2),
                                   blurRadius: 0,
                                 ),
                               ],
@@ -169,7 +168,7 @@ class CollocationQuickSwapBar extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 15.sp,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: isWrong
                               ? AppColors.rose500
                               : (isDark ? Colors.white : AppColors.slate900),
@@ -229,10 +228,10 @@ class CollocationCoachingBanner extends StatelessWidget {
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                height: 1.4,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white : AppColors.slate800,
+                fontSize: 14.sp,
+                height: 1.45,
+                fontWeight: FontWeight.w500,
+                color: isDark ? AppColors.slate100 : AppColors.slate800,
               ),
             ),
           ),

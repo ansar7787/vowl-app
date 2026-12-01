@@ -55,18 +55,18 @@ class CollocationGlueLabCard extends StatelessWidget {
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: (isUnlocked ? AppColors.emerald500 : primaryColor).withValues(
-            alpha: 0.35,
+            alpha: 0.3,
           ),
-          width: 1.5,
+          width: isUnlocked ? 1.5 : 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.22 : 0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
@@ -84,11 +84,11 @@ class CollocationGlueLabCard extends StatelessWidget {
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
-                        vertical: 4.h,
+                        vertical: 5.h,
                       ),
                       decoration: BoxDecoration(
                         color: primaryColor.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(10.r),
+                        borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Text(
                         '${item.topicEmoji} ${item.sceneLabel}',
@@ -96,15 +96,15 @@ class CollocationGlueLabCard extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: isDark ? Colors.white : AppColors.slate900,
                         ),
                       ),
                     ),
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 4.h,
+                        horizontal: 10.w,
+                        vertical: 5.h,
                       ),
                       decoration: BoxDecoration(
                         color: isDark ? AppColors.slate800 : AppColors.slate100,
@@ -114,16 +114,16 @@ class CollocationGlueLabCard extends StatelessWidget {
                         item.cefr,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
                           color: primaryColor,
                         ),
                       ),
                     ),
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 4.h,
+                        horizontal: 10.w,
+                        vertical: 5.h,
                       ),
                       decoration: BoxDecoration(
                         color: AppColors.emerald500.withValues(alpha: 0.12),
@@ -136,8 +136,8 @@ class CollocationGlueLabCard extends StatelessWidget {
                         ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
                           color: isDark
                               ? AppColors.emerald400
                               : AppColors.emerald600,
@@ -151,7 +151,7 @@ class CollocationGlueLabCard extends StatelessWidget {
               TtsSpeakerButtonWidget(
                 text: isUnlocked ? item.textToSpeak : item.pair,
                 color: isUnlocked ? AppColors.emerald500 : primaryColor,
-                size: 40.r,
+                size: 36.r,
               ),
             ],
           ),
@@ -182,16 +182,15 @@ class CollocationGlueLabCard extends StatelessWidget {
           Text(
             context.tr(
               'collocations_ui.tap_word_to_test',
-              fallback: 'TAP A WORD TO TEST HOW NATURAL IT SOUNDS',
+              fallback: 'Tap the word that sounds natural here',
             ),
             textAlign: TextAlign.center,
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.8,
-              color: isDark ? AppColors.slate400 : AppColors.slate500,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
+              color: isDark ? AppColors.slate300 : AppColors.slate600,
             ),
           ),
           SizedBox(height: 10.h),
@@ -252,14 +251,14 @@ class CollocationGlueLabCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(14.r),
                               border: Border.all(
                                 color: border,
-                                width: isCurrent ? 2.0 : 1.5,
+                                width: isCurrent ? 1.8 : 1.3,
                               ),
                               boxShadow: isCurrent
                                   ? const []
                                   : [
                                       BoxShadow(
-                                        color: border.withValues(alpha: 0.45),
-                                        offset: const Offset(0, 3),
+                                        color: border.withValues(alpha: 0.4),
+                                        offset: const Offset(0, 2),
                                         blurRadius: 0,
                                       ),
                                     ],
@@ -291,7 +290,9 @@ class CollocationGlueLabCard extends StatelessWidget {
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
                                       fontSize: 15.sp,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: isCurrent
+                                          ? FontWeight.w700
+                                          : FontWeight.w600,
                                       color: textColor,
                                     ),
                                   ),
@@ -313,8 +314,7 @@ class CollocationGlueLabCard extends StatelessWidget {
               message: showLockedNudge
                   ? context.tr(
                       'collocations_ui.locked_nudge',
-                      fallback:
-                          'Test the word keys above to lock the 100% natural match first!',
+                      fallback: 'Choose the natural word above first.',
                     )
                   : feedbackMessage!,
               isPositive: lastTestNatural == true && !showLockedNudge,
