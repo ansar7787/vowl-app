@@ -6,6 +6,7 @@ import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_translatable_area.dart';
 
 /// Tappable inline phrase badge rendered directly inside a Practice message.
 class CollocationInlinePhraseChip extends StatelessWidget {
@@ -211,31 +212,47 @@ class CollocationCoachingBanner extends StatelessWidget {
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: color.withValues(alpha: 0.45)),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            isPositive
-                ? Icons.check_circle_rounded
-                : Icons.info_outline_rounded,
-            color: color,
-            size: 18.r,
-          ),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              text,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 14.sp,
-                height: 1.45,
-                fontWeight: FontWeight.w500,
-                color: isDark ? AppColors.slate100 : AppColors.slate800,
+      child: CollocationTranslatableArea(
+        textToTranslate: text,
+        primaryColor: color,
+        buttonSize: 17,
+        bannerMargin: EdgeInsets.only(top: 8.h),
+        builder: (context, translateAction, translatedBanner) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    isPositive
+                        ? Icons.check_circle_rounded
+                        : Icons.info_outline_rounded,
+                    color: color,
+                    size: 18.r,
+                  ),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Text(
+                      text,
+                      softWrap: true,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 14.sp,
+                        height: 1.45,
+                        fontWeight: FontWeight.w500,
+                        color: isDark ? AppColors.slate100 : AppColors.slate800,
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 6.w),
+                  translateAction,
+                ],
               ),
-            ),
-          ),
-        ],
+              ?translatedBanner,
+            ],
+          );
+        },
       ),
     );
     if (reduceMotion) return card;

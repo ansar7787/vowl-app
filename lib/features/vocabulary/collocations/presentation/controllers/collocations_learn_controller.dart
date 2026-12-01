@@ -3,9 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocation_mistake_vault.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
 
 typedef CollocationsLearnLoader =
     Future<List<CollocationLearnItem>> Function(int level);
@@ -139,11 +139,7 @@ class CollocationsLearnController {
     _audioHighlightTimer = Timer(const Duration(milliseconds: 1400), () {
       if (!_disposed) activeAudioLabel.value = null;
     });
-    if (di.sl.isRegistered<TtsService>()) {
-      try {
-        di.sl<TtsService>().speak(text);
-      } catch (_) {}
-    }
+    CollocationsTtsHelper.speak(text);
   }
 
   void triggerLockedNudge() {
@@ -158,6 +154,7 @@ class CollocationsLearnController {
 
   void nextOrComplete(VoidCallback onComplete) {
     if (_disposed || !isUnlocked.value) return;
+    CollocationsTtsHelper.stopAll();
     if (currentIndex.value < items.value.length - 1) {
       currentIndex.value = currentIndex.value + 1;
       _resetCardState();
@@ -168,6 +165,7 @@ class CollocationsLearnController {
 
   void previous() {
     if (_disposed || currentIndex.value <= 0) return;
+    CollocationsTtsHelper.stopAll();
     currentIndex.value = currentIndex.value - 1;
     _resetCardState();
   }

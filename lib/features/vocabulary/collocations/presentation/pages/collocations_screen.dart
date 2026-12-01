@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +9,7 @@ import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_mastery_controller.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_double_lock_board.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_mastery_feedback.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -52,10 +55,12 @@ class _CollocationsScreenState extends State<CollocationsScreen>
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
     initVocabularyGame();
+    unawaited(CollocationsTtsHelper.preWarmConfiguredLanguages());
   }
 
   @override
   void dispose() {
+    CollocationsTtsHelper.stopAll();
     _controller.dispose();
     disposeVocabularyGame();
     super.dispose();
@@ -63,6 +68,7 @@ class _CollocationsScreenState extends State<CollocationsScreen>
 
   @override
   void onQuestionReset() {
+    CollocationsTtsHelper.stopAll();
     if (_lastQuest != null) {
       _controller.loadQuest(_lastQuest!, forceReset: true);
     }
@@ -132,7 +138,10 @@ class _CollocationsScreenState extends State<CollocationsScreen>
                   : false,
               showConfetti: showConfettiNotifier.value,
               hasStage2: false,
-              onContinue: dispatchNextQuestion,
+              onContinue: () {
+                CollocationsTtsHelper.stopAll();
+                dispatchNextQuestion();
+              },
               onHint: () => _controller.activateHint(quest),
               onPause: onGamePaused,
               onResume: onGameResumed,

@@ -7,6 +7,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_glue_lab_parts.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_translatable_area.dart';
 
 /// Interactive "Two-Word Glue Lab" card for the Collocations Learn phase.
 class CollocationGlueLabCard extends StatelessWidget {
@@ -50,6 +51,12 @@ class CollocationGlueLabCard extends StatelessWidget {
         ? AppColors.emerald500
         : (lastTestNatural == false ? AppColors.rose500 : primaryColor);
 
+    final sentenceForTranslation = isUnlocked && item.textToSpeak.isNotEmpty
+        ? item.textToSpeak
+        : (testedWord != null
+              ? item.sentenceWithSlot.replaceFirst('___', testedWord!)
+              : item.sentenceWithSlot.replaceAll('___', '...'));
+
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(16.r),
@@ -73,94 +80,115 @@ class CollocationGlueLabCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Wrap(
-                  spacing: 8.w,
-                  runSpacing: 6.h,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 5.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: primaryColor.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: Text(
-                        '${item.topicEmoji} ${item.sceneLabel}',
-                        softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                          color: isDark ? Colors.white : AppColors.slate900,
+          CollocationTranslatableArea(
+            textToTranslate: sentenceForTranslation,
+            primaryColor: isUnlocked ? AppColors.emerald500 : primaryColor,
+            bannerMargin: EdgeInsets.only(top: 10.h),
+            builder: (context, translateAction, translatedBanner) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Wrap(
+                          spacing: 8.w,
+                          runSpacing: 6.h,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 5.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: primaryColor.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Text(
+                                '${item.topicEmoji} ${item.sceneLabel}',
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: isDark
+                                      ? Colors.white
+                                      : AppColors.slate900,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 5.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isDark
+                                    ? AppColors.slate800
+                                    : AppColors.slate100,
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Text(
+                                item.cefr,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: primaryColor,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 5.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.emerald500.withValues(
+                                  alpha: 0.12,
+                                ),
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Text(
+                                context.tr(
+                                  'collocations_ui.register_${item.register.toLowerCase()}',
+                                  fallback: item.register,
+                                ),
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: isDark
+                                      ? AppColors.emerald400
+                                      : AppColors.emerald600,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 5.h,
+                      SizedBox(width: 8.w),
+                      translateAction,
+                      SizedBox(width: 6.w),
+                      TtsSpeakerButtonWidget(
+                        text: isUnlocked ? item.textToSpeak : item.pair,
+                        color: isUnlocked ? AppColors.emerald500 : primaryColor,
+                        size: 36.r,
                       ),
-                      decoration: BoxDecoration(
-                        color: isDark ? AppColors.slate800 : AppColors.slate100,
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: Text(
-                        item.cefr,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                          color: primaryColor,
-                        ),
-                      ),
-                    ),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 5.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.emerald500.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: Text(
-                        context.tr(
-                          'collocations_ui.register_${item.register.toLowerCase()}',
-                          fallback: item.register,
-                        ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                          color: isDark
-                              ? AppColors.emerald400
-                              : AppColors.emerald600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(width: 8.w),
-              TtsSpeakerButtonWidget(
-                text: isUnlocked ? item.textToSpeak : item.pair,
-                color: isUnlocked ? AppColors.emerald500 : primaryColor,
-                size: 36.r,
-              ),
-            ],
-          ),
-          SizedBox(height: 14.h),
-          CollocationSentenceSlotPreview(
-            sentenceWithSlot: item.sentenceWithSlot,
-            testedWord: testedWord,
-            slotColor: slotColor,
-            isDark: isDark,
+                    ],
+                  ),
+                  SizedBox(height: 14.h),
+                  CollocationSentenceSlotPreview(
+                    sentenceWithSlot: item.sentenceWithSlot,
+                    testedWord: testedWord,
+                    slotColor: slotColor,
+                    isDark: isDark,
+                  ),
+                  ?translatedBanner,
+                ],
+              );
+            },
           ),
           if (isUnlocked) ...[
             SizedBox(height: 10.h),

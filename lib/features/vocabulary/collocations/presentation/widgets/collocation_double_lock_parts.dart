@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_translatable_area.dart';
 
 /// Top combo streak & best streak HUD for Double-Lock Pair Rush.
 class CollocationComboXpHeader extends StatelessWidget {
@@ -142,6 +143,9 @@ class CollocationFusionSentenceCard extends StatelessWidget {
     final bg = isLocked
         ? AppColors.emerald500.withValues(alpha: isDark ? 0.14 : 0.08)
         : (isDark ? AppColors.slate900 : Colors.white);
+    final sentenceForTranslation = isLocked && lockedPair.trim().isNotEmpty
+        ? '$before$lockedPair$after'
+        : '$before...$after';
 
     return AnimatedScale(
       scale: isLocked ? 1.0 : (isActive ? 1.01 : 0.99),
@@ -169,90 +173,108 @@ class CollocationFusionSentenceCard extends StatelessWidget {
                 ]
               : const [],
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              width: 26.r,
-              height: 26.r,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isLocked
-                    ? AppColors.emerald500.withValues(alpha: 0.22)
-                    : (isActive
-                          ? primaryColor.withValues(alpha: 0.22)
-                          : border.withValues(alpha: 0.18)),
-                shape: BoxShape.circle,
-              ),
-              child: isLocked
-                  ? Icon(
-                      Icons.check_rounded,
-                      size: 16.r,
-                      color: AppColors.emerald500,
-                    )
-                  : Text(
-                      indexLabel,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
-                        color: isActive ? primaryColor : AppColors.slate500,
-                      ),
-                    ),
-            ),
-            SizedBox(width: 10.w),
-            Expanded(
-              child: Text.rich(
-                TextSpan(
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 15.5.sp,
-                    height: 1.48,
-                    fontWeight: FontWeight.w500,
-                    color: isDark ? Colors.white : AppColors.slate900,
-                  ),
+        child: CollocationTranslatableArea(
+          textToTranslate: sentenceForTranslation,
+          primaryColor: isLocked ? AppColors.emerald500 : primaryColor,
+          buttonSize: 17,
+          bannerMargin: EdgeInsets.only(top: 10.h),
+          builder: (context, translateAction, translatedBanner) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    TextSpan(text: before),
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.middle,
-                      child: Container(
-                        margin: EdgeInsets.symmetric(horizontal: 3.w),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 2.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: border.withValues(alpha: 0.16),
-                          borderRadius: BorderRadius.circular(8.r),
-                          border: Border.all(color: border),
-                        ),
-                        child: Text(
-                          isLocked
-                              ? lockedPair
-                              : (selectedFirstTile != null
-                                    ? '$selectedFirstTile + ?'
-                                    : '___ + ___'),
+                    Container(
+                      width: 26.r,
+                      height: 26.r,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: isLocked
+                            ? AppColors.emerald500.withValues(alpha: 0.22)
+                            : (isActive
+                                  ? primaryColor.withValues(alpha: 0.22)
+                                  : border.withValues(alpha: 0.18)),
+                        shape: BoxShape.circle,
+                      ),
+                      child: isLocked
+                          ? Icon(
+                              Icons.check_rounded,
+                              size: 16.r,
+                              color: AppColors.emerald500,
+                            )
+                          : Text(
+                              indexLabel,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w600,
+                                color: isActive
+                                    ? primaryColor
+                                    : AppColors.slate500,
+                              ),
+                            ),
+                    ),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Text.rich(
+                        TextSpan(
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 14.5.sp,
-                            fontWeight: isLocked
-                                ? FontWeight.w700
-                                : FontWeight.w600,
-                            color: isLocked
-                                ? AppColors.emerald500
-                                : (isActive
-                                      ? primaryColor
-                                      : AppColors.slate500),
+                            fontSize: 15.5.sp,
+                            height: 1.48,
+                            fontWeight: FontWeight.w500,
+                            color: isDark ? Colors.white : AppColors.slate900,
                           ),
+                          children: [
+                            TextSpan(text: before),
+                            WidgetSpan(
+                              alignment: PlaceholderAlignment.middle,
+                              child: Container(
+                                margin: EdgeInsets.symmetric(horizontal: 3.w),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w,
+                                  vertical: 2.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: border.withValues(alpha: 0.16),
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  border: Border.all(color: border),
+                                ),
+                                child: Text(
+                                  isLocked
+                                      ? lockedPair
+                                      : (selectedFirstTile != null
+                                            ? '$selectedFirstTile + ?'
+                                            : '___ + ___'),
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 14.5.sp,
+                                    fontWeight: isLocked
+                                        ? FontWeight.w700
+                                        : FontWeight.w600,
+                                    color: isLocked
+                                        ? AppColors.emerald500
+                                        : (isActive
+                                              ? primaryColor
+                                              : AppColors.slate500),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            TextSpan(text: after),
+                          ],
                         ),
                       ),
                     ),
-                    TextSpan(text: after),
+                    SizedBox(width: 6.w),
+                    translateAction,
                   ],
                 ),
-              ),
-            ),
-          ],
+                ?translatedBanner,
+              ],
+            );
+          },
         ),
       ),
     );

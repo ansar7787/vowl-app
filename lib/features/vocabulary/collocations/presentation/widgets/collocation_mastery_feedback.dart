@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_mastery_controller.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_translatable_area.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 /// Supplemental completed sentence & trap summary inside Mastery's feedback card.
@@ -157,17 +158,33 @@ class _CompletedSentenceRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: primaryColor.withValues(alpha: 0.35)),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          TtsSpeakerButtonWidget(
-            text: sentence,
-            color: primaryColor,
-            size: 32.r,
-          ),
-          SizedBox(width: 8.w),
-          Expanded(child: textWidget),
-        ],
+      child: CollocationTranslatableArea(
+        textToTranslate: sentence,
+        primaryColor: primaryColor,
+        buttonSize: 17,
+        bannerMargin: EdgeInsets.only(top: 8.h),
+        builder: (context, translateAction, translatedBanner) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  TtsSpeakerButtonWidget(
+                    text: sentence,
+                    color: primaryColor,
+                    size: 32.r,
+                  ),
+                  SizedBox(width: 8.w),
+                  Expanded(child: textWidget),
+                  SizedBox(width: 6.w),
+                  translateAction,
+                ],
+              ),
+              ?translatedBanner,
+            ],
+          );
+        },
       ),
     );
   }

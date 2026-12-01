@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_translatable_area.dart';
 
 /// Sentence stage showing the live word slot inside [sentenceWithSlot].
 class CollocationSentenceSlotPreview extends StatelessWidget {
@@ -207,31 +208,51 @@ class CollocationFeedbackCallout extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                isPositive
-                    ? Icons.verified_rounded
-                    : Icons.tips_and_updates_rounded,
-                color: accent,
-                size: 18.r,
-              ),
-              SizedBox(width: 8.w),
-              Expanded(
-                child: Text(
-                  message,
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    height: 1.45,
-                    fontWeight: FontWeight.w500,
-                    color: isDark ? AppColors.slate100 : AppColors.slate800,
+          CollocationTranslatableArea(
+            textToTranslate: message,
+            primaryColor: isPositive
+                ? AppColors.emerald500
+                : (isDark ? AppColors.amber400 : AppColors.amber900),
+            buttonSize: 17,
+            bannerMargin: EdgeInsets.only(top: 8.h),
+            builder: (context, translateAction, translatedBanner) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        isPositive
+                            ? Icons.verified_rounded
+                            : Icons.tips_and_updates_rounded,
+                        color: accent,
+                        size: 18.r,
+                      ),
+                      SizedBox(width: 8.w),
+                      Expanded(
+                        child: Text(
+                          message,
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 14.sp,
+                            height: 1.45,
+                            fontWeight: FontWeight.w500,
+                            color: isDark
+                                ? AppColors.slate100
+                                : AppColors.slate800,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 6.w),
+                      translateAction,
+                    ],
                   ),
-                ),
-              ),
-            ],
+                  ?translatedBanner,
+                ],
+              );
+            },
           ),
           if (showAlternatives) ...[
             SizedBox(height: 10.h),

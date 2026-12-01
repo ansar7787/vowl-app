@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_translatable_area.dart';
 
 /// Selector pills showing each repair target's status inside Practice cards.
 class CollocationPracticeSpotChips extends StatelessWidget {
@@ -109,6 +110,73 @@ class CollocationPracticeSpotChips extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Translatable hint banner shown above the Practice message when unlocked.
+class CollocationPracticeHintBanner extends StatelessWidget {
+  final String hint;
+  final bool isDark;
+
+  const CollocationPracticeHintBanner({
+    super.key,
+    required this.hint,
+    required this.isDark,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = isDark ? Colors.amber.shade200 : Colors.amber.shade900;
+    return Container(
+      margin: EdgeInsets.only(bottom: 12.h),
+      padding: EdgeInsets.all(12.r),
+      decoration: BoxDecoration(
+        color: Colors.amber.withValues(alpha: isDark ? 0.18 : 0.12),
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: Colors.amber.withValues(alpha: 0.45)),
+      ),
+      child: CollocationTranslatableArea(
+        textToTranslate: hint,
+        primaryColor: accent,
+        buttonSize: 17,
+        bannerMargin: EdgeInsets.only(top: 8.h),
+        builder: (context, translateAction, translatedBanner) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.lightbulb_rounded,
+                    color: Colors.amber.shade600,
+                    size: 18.r,
+                  ),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Text(
+                      hint,
+                      softWrap: true,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
+                        color: isDark
+                            ? Colors.amber.shade100
+                            : Colors.amber.shade900,
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 6.w),
+                  translateAction,
+                ],
+              ),
+              ?translatedBanner,
+            ],
+          );
+        },
+      ),
     );
   }
 }

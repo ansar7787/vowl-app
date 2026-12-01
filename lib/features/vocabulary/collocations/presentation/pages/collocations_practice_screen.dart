@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +9,7 @@ import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_practice_controller.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_message_polish_card.dart';
 
 /// Practice phase screen for Collocations: "Native Message Polish".
@@ -41,15 +44,18 @@ class _CollocationsPracticeScreenState
       bundle: widget.bundle,
     );
     _controller.load(widget.level);
+    unawaited(CollocationsTtsHelper.preWarmConfiguredLanguages());
   }
 
   @override
   void dispose() {
+    CollocationsTtsHelper.stopAll();
     _controller.dispose();
     super.dispose();
   }
 
   void _navigateToMastery() {
+    CollocationsTtsHelper.stopAll();
     PhaseProgressRecorder.recordPhaseCompleted(
       context,
       gameType: 'collocations',

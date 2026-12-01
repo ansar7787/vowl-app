@@ -5,9 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocation_mistake_vault.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_models.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
 
 typedef CollocationsPracticeLoader =
     Future<List<CollocationPracticeItem>> Function(int level);
@@ -260,6 +260,7 @@ class CollocationsPracticeController {
 
   void nextOrComplete(VoidCallback onComplete) {
     if (_disposed || !isDrillComplete.value) return;
+    CollocationsTtsHelper.stopAll();
     if (currentIndex.value < items.value.length - 1) {
       currentIndex.value = currentIndex.value + 1;
       _resetDrillState();
@@ -320,12 +321,7 @@ class CollocationsPracticeController {
   }
 
   void _speak(String text) {
-    if (text.trim().isEmpty) return;
-    if (di.sl.isRegistered<TtsService>()) {
-      try {
-        di.sl<TtsService>().speak(text);
-      } catch (_) {}
-    }
+    CollocationsTtsHelper.speak(text);
   }
 
   void _triggerSuccessHaptic() {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +10,7 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_learn_controller.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_glue_lab_card.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_sibling_strip.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_tricky_pairs_banner.dart';
@@ -43,15 +46,18 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
       bundle: widget.bundle,
     );
     _controller.load(widget.level);
+    unawaited(CollocationsTtsHelper.preWarmConfiguredLanguages());
   }
 
   @override
   void dispose() {
+    CollocationsTtsHelper.stopAll();
     _controller.dispose();
     super.dispose();
   }
 
   void _navigateToPractice() {
+    CollocationsTtsHelper.stopAll();
     PhaseProgressRecorder.recordPhaseCompleted(
       context,
       gameType: 'collocations',

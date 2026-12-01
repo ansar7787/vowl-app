@@ -8,6 +8,7 @@ import 'package:vowl/features/vocabulary/collocations/data/collocations_phase_mo
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_message_polish_parts.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_practice_spot_chips.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_recall_spell_bar.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_translatable_area.dart';
 
 /// Interactive Practice card supporting highlighted swaps, Spot-the-Mistake, and spelling recall.
 class CollocationMessagePolishCard extends StatelessWidget {
@@ -56,6 +57,26 @@ class CollocationMessagePolishCard extends StatelessWidget {
     this.onUseChoiceFallback,
   });
 
+  String _buildMessageForTranslation() {
+    if (isDrillComplete) {
+      return item.textToSpeak.isNotEmpty
+          ? item.textToSpeak
+          : item.fullPolishedMessage;
+    }
+    if (item.repairs.isEmpty) return item.fullPolishedMessage;
+    final buf = StringBuffer();
+    for (int i = 0; i < item.repairs.length; i++) {
+      final slot = item.repairs[i];
+      buf.write(slot.prefixText);
+      buf.write(
+        repairedSlots.contains(i) ? slot.polishedPhrase : slot.flawedPhrase,
+      );
+      buf.write(slot.suffixText);
+    }
+    final built = buf.toString().trim();
+    return built.isNotEmpty ? built : item.fullPolishedMessage;
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -67,46 +88,13 @@ class CollocationMessagePolishCard extends StatelessWidget {
             activeRepairIndex! < item.repairs.length)
         ? item.repairs[activeRepairIndex!]
         : null;
+    final messageForTranslation = _buildMessageForTranslation();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (hintVisible && item.hint.isNotEmpty) ...[
-          Container(
-            margin: EdgeInsets.only(bottom: 12.h),
-            padding: EdgeInsets.all(12.r),
-            decoration: BoxDecoration(
-              color: Colors.amber.withValues(alpha: isDark ? 0.18 : 0.12),
-              borderRadius: BorderRadius.circular(14.r),
-              border: Border.all(color: Colors.amber.withValues(alpha: 0.45)),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.lightbulb_rounded,
-                  color: Colors.amber.shade600,
-                  size: 18.r,
-                ),
-                SizedBox(width: 8.w),
-                Expanded(
-                  child: Text(
-                    item.hint,
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                      color: isDark
-                          ? Colors.amber.shade100
-                          : Colors.amber.shade900,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+        if (hintVisible && item.hint.isNotEmpty)
+          CollocationPracticeHintBanner(hint: item.hint, isDark: isDark),
         Container(
           width: double.infinity,
           padding: EdgeInsets.all(16.r),
@@ -134,97 +122,120 @@ class CollocationMessagePolishCard extends StatelessWidget {
               ),
             ],
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Wrap(
-                spacing: 8.w,
-                runSpacing: 6.h,
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
+          child: CollocationTranslatableArea(
+            textToTranslate: messageForTranslation,
+            primaryColor: isDrillComplete
+                ? AppColors.emerald500
+                : Colors.amber.shade700,
+            buttonSize: 17,
+            bannerMargin: EdgeInsets.only(top: 12.h),
+            builder: (context, translateAction, translatedBanner) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 5.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isDark ? AppColors.slate800 : AppColors.slate100,
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: Text(
-                      '${item.topicEmoji} ${item.senderRole} • ${item.cefr}',
-                      softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
-                        color: isDark ? Colors.white : AppColors.slate800,
-                      ),
-                    ),
-                  ),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 5.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color:
-                          (isDrillComplete
-                                  ? AppColors.emerald500
-                                  : Colors.amber.shade600)
-                              .withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: Text(
-                      isDrillComplete
-                          ? context.tr(
-                              'collocations_ui.polished_done',
-                              fallback: 'All fixed ✓',
-                            )
-                          : context.tr(
-                              'collocations_ui.fixed_count',
-                              args: [
-                                '${repairedSlots.length}',
-                                '${item.repairs.length}',
-                              ],
-                              fallback:
-                                  '${repairedSlots.length}/${item.repairs.length} fixed',
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Wrap(
+                          spacing: 8.w,
+                          runSpacing: 6.h,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 5.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isDark
+                                    ? AppColors.slate800
+                                    : AppColors.slate100,
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Text(
+                                '${item.topicEmoji} ${item.senderRole} • ${item.cefr}',
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: isDark
+                                      ? Colors.white
+                                      : AppColors.slate800,
+                                ),
+                              ),
                             ),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
-                        color: isDrillComplete
-                            ? AppColors.emerald500
-                            : (isDark
-                                  ? Colors.amber.shade200
-                                  : Colors.amber.shade900),
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 5.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color:
+                                    (isDrillComplete
+                                            ? AppColors.emerald500
+                                            : Colors.amber.shade600)
+                                        .withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Text(
+                                isDrillComplete
+                                    ? context.tr(
+                                        'collocations_ui.polished_done',
+                                        fallback: 'All fixed ✓',
+                                      )
+                                    : context.tr(
+                                        'collocations_ui.fixed_count',
+                                        args: [
+                                          '${repairedSlots.length}',
+                                          '${item.repairs.length}',
+                                        ],
+                                        fallback:
+                                            '${repairedSlots.length}/${item.repairs.length} fixed',
+                                      ),
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: isDrillComplete
+                                      ? AppColors.emerald500
+                                      : (isDark
+                                            ? Colors.amber.shade200
+                                            : Colors.amber.shade900),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
+                      SizedBox(width: 6.w),
+                      translateAction,
+                    ],
+                  ),
+                  SizedBox(height: 14.h),
+                  CollocationInteractiveMessageBody(
+                    item: item,
+                    activeRepairIndex: activeRepairIndex,
+                    spottedSlots: spottedSlots,
+                    repairedSlots: repairedSlots,
+                    isDark: isDark,
+                    onSelectSlot: onSelectSlot,
+                    onTapNaturalSegment: onTapNaturalSegment,
+                  ),
+                  ?translatedBanner,
+                  SizedBox(height: 14.h),
+                  CollocationPracticeSpotChips(
+                    item: item,
+                    activeRepairIndex: activeRepairIndex,
+                    spottedSlots: spottedSlots,
+                    repairedSlots: repairedSlots,
+                    isDark: isDark,
+                    onSelectSlot: onSelectSlot,
                   ),
                 ],
-              ),
-              SizedBox(height: 14.h),
-              CollocationInteractiveMessageBody(
-                item: item,
-                activeRepairIndex: activeRepairIndex,
-                spottedSlots: spottedSlots,
-                repairedSlots: repairedSlots,
-                isDark: isDark,
-                onSelectSlot: onSelectSlot,
-                onTapNaturalSegment: onTapNaturalSegment,
-              ),
-              SizedBox(height: 14.h),
-              CollocationPracticeSpotChips(
-                item: item,
-                activeRepairIndex: activeRepairIndex,
-                spottedSlots: spottedSlots,
-                repairedSlots: repairedSlots,
-                isDark: isDark,
-                onSelectSlot: onSelectSlot,
-              ),
-            ],
+              );
+            },
           ),
         ),
         SizedBox(height: 14.h),

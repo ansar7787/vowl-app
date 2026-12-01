@@ -1,9 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/collocations/data/collocation_mistake_vault.dart';
+import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 /// Immutable pair extracted from a Mastery quest for Double-Lock Pair Rush.
@@ -321,12 +320,7 @@ class CollocationsMasteryController {
   }
 
   void _speak(String text) {
-    if (text.trim().isEmpty) return;
-    if (di.sl.isRegistered<TtsService>()) {
-      try {
-        di.sl<TtsService>().speak(text);
-      } catch (_) {}
-    }
+    CollocationsTtsHelper.speak(text);
   }
 
   void dispose() {
