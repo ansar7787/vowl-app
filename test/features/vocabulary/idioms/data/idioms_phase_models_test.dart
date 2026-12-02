@@ -1,0 +1,218 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
+import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_mastery_controller.dart';
+
+void main() {
+  group('Idiom JSON Models & Curriculum Validation', () {
+    test('parseIdiomsLearnBatch parses level items cleanly', () {
+      const raw = '''
+      {
+        "gameType": "idioms",
+        "phase": "learn",
+        "batchIndex": 1,
+        "levels": "1-10",
+        "cefr": "A2",
+        "difficulty": 1,
+        "quests": [
+          {
+            "id": "L1_Q1",
+            "level": 1,
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "PIECE OF CAKE",
+            "topicTag": "Daily Life",
+            "formulaParts": ["PIECE", "OF", "CAKE"],
+            "literalImage": "A slice of dessert.",
+            "figurativeMeaning": "Very easy.",
+            "plainEnglish": "effortless",
+            "register": "Casual",
+            "origin": "1930s US slang.",
+            "avoidWhen": "Skip in formal reports.",
+            "contextSentence": "The quiz was a piece of cake.",
+            "reactionPrompt": "How was it?",
+            "reactionChoices": ["Very easy", "Difficult"],
+            "reactionAnswer": "Very easy"
+          },
+          {
+            "id": "L2_Q1",
+            "level": 2,
+            "word": "BREAK A LEG"
+          }
+        ]
+      }
+      ''';
+
+      final items = parseIdiomsLearnBatch(raw, 1);
+      expect(items, hasLength(1));
+      expect(items.first.word, 'PIECE OF CAKE');
+      expect(items.first.cefr, 'A2');
+      expect(items.first.formulaParts, ['PIECE', 'OF', 'CAKE']);
+      expect(items.first.reactionAnswer, 'Very easy');
+    });
+
+    test(
+      'parseIdiomsPracticeBatch interleaves drills round-robin across idioms',
+      () {
+        const raw = '''
+      {
+        "quests": [
+          {
+            "id": "P_Q1",
+            "level": 1,
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "PIECE OF CAKE",
+            "exercises": [
+              {"exerciseType": "phraseTumbler", "question": "Q1"},
+              {"exerciseType": "sceneFit", "question": "Q1b"}
+            ]
+          },
+          {
+            "id": "P_Q2",
+            "level": 1,
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "HIT THE SACK",
+            "exercises": [
+              {"exerciseType": "phraseTumbler", "question": "Q2"},
+              {"exerciseType": "sceneFit", "question": "Q2b"}
+            ]
+          }
+        ]
+      }
+      ''';
+
+        final drills = parseIdiomsPracticeBatch(raw, 1);
+        expect(drills.map((d) => d.word).toList(), [
+          'PIECE OF CAKE',
+          'HIT THE SACK',
+          'PIECE OF CAKE',
+          'HIT THE SACK',
+        ]);
+        expect(drills[0].isPhraseTumbler, isTrue);
+        expect(drills[1].isPhraseTumbler, isTrue);
+        expect(drills[2].isPhraseTumbler, isFalse);
+        expect(drills[3].isPhraseTumbler, isFalse);
+      },
+    );
+
+    test(
+      'all 60 idioms JSON files exist with accurate CEFR, difficulty, and Mastery compatibility',
+      () {
+        final dir = Directory('assets/curriculum/vocabulary');
+        if (!dir.existsSync()) return;
+
+        for (var batch = 1; batch <= 20; batch++) {
+          final start = (batch - 1) * 10 + 1;
+          final end = batch * 10;
+          final expectedCefr = start <= 40
+              ? 'A2'
+              : (start <= 80
+                    ? 'B1'
+                    : (start <= 120 ? 'B2' : (start <= 160 ? 'C1' : 'C2')));
+          final expectedDiff = ((start - 1) ~/ 40) + 1;
+
+          for (final phase in ['learn', 'practice', 'mastery']) {
+            final file = File(
+              'assets/curriculum/vocabulary/idioms_${phase}_${start}_$end.json',
+            );
+            expect(file.existsSync(), isTrue, reason: 'Missing ${file.path}');
+
+            final data =
+                jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+            expect(data['cefr'], expectedCefr);
+            expect(data['difficulty'], expectedDiff);
+
+            final quests = data['quests'] as List<dynamic>;
+            expect(quests, hasLength(30));
+
+            if (phase == 'mastery') {
+              for (final q in quests.cast<Map<String, dynamic>>()) {
+                expect(q['cefr'], expectedCefr);
+                expect(q['difficulty'], expectedDiff);
+                expect((q['instruction'] as String).contains('___'), isTrue);
+                final opts = (q['options'] as List<dynamic>).cast<String>();
+                expect(opts.toSet().length, 4);
+                expect(opts.contains(q['correctAnswer']), isTrue);
+              }
+            }
+          }
+        }
+      },
+    );
+  });
+
+  group('IdiomsMasteryController', () {
+    const quest = VocabularyQuest(
+      id: 'Q1',
+      type: QuestType.vocabulary,
+      subtype: GameSubtype.idioms,
+      instruction: 'It will be a ___.',
+      difficulty: 1,
+      word: 'PIECE OF CAKE',
+      options: ['HIT THE ROAD', 'PIECE OF CAKE', 'BREAK THE ICE', 'TIME FLIES'],
+      correctAnswer: 'PIECE OF CAKE',
+      correctAnswerIndex: 1,
+      hint: 'Means effortless.',
+    );
+
+    test(
+      'swipeLeftPass advances past distractor and triggers anti-guess on target',
+      () {
+        final ctrl = IdiomsMasteryController();
+        ctrl.loadQuest(quest);
+
+        var misses = 0;
+        // Card 0 is distractor -> passes cleanly
+        ctrl.swipeLeftPass(quest, onWrongMiss: () => misses++);
+        expect(ctrl.currentCardIndex.value, 1);
+        expect(misses, 0);
+
+        // Card 1 is target -> passing triggers anti-guess miss
+        ctrl.swipeLeftPass(quest, onWrongMiss: () => misses++);
+        expect(misses, 1);
+        expect(ctrl.comboStreak.value, 0);
+        ctrl.dispose();
+      },
+    );
+
+    test(
+      'swipeRightLock increments streak on match and resets on wrong card',
+      () {
+        final ctrl = IdiomsMasteryController();
+        ctrl.loadQuest(quest);
+
+        var locks = 0;
+        var misses = 0;
+        ctrl.swipeLeftPass(quest, onWrongMiss: () => misses++);
+        ctrl.swipeRightLock(
+          quest,
+          onCorrectLock: () => locks++,
+          onWrongMiss: () => misses++,
+        );
+        expect(locks, 1);
+        expect(misses, 0);
+        expect(ctrl.comboStreak.value, 1);
+        expect(ctrl.bestStreak.value, 1);
+
+        ctrl.dispose();
+      },
+    );
+
+    test('activateHint eliminates one wrong card after top card', () {
+      final ctrl = IdiomsMasteryController();
+      ctrl.loadQuest(quest);
+      expect(ctrl.remainingCount(quest), 4);
+
+      ctrl.activateHint(quest);
+      expect(ctrl.showHintBanner.value, isTrue);
+      expect(ctrl.eliminatedIndices.value, contains(2));
+      expect(ctrl.remainingCount(quest), 3);
+      ctrl.dispose();
+    });
+  });
+}

@@ -3,606 +3,1058 @@
   "phase": "mastery",
   "batchIndex": 1,
   "levels": "1-10",
+  "cefr": "A2",
+  "difficulty": 1,
   "quests": [
     {
       "id": "VOC_IDIOMS_L1_MASTERY_Q1",
       "level": 1,
-      "word": "PIECE OF CAKE",
-      "instruction": "Select the idiom that matches the meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🍰😌",
-      "hint": "It's about food, but not about eating.",
+      "word": "PIECE OF CAKE",
+      "clueType": "Daily Life",
+      "instruction": "Coworker: 'Nervous about the software setup?' You: 'Not at all — after the training, it'll be a ___.'",
+      "evidenceWords": [
+        "not at all",
+        "after the training"
+      ],
       "options": [
         "PIECE OF CAKE",
         "SAVE FOR A RAINY DAY",
         "HIT THE ROAD",
         "BREAK THE ICE"
       ],
-      "explanation": "'Piece of cake' describes a task that takes almost no effort. \"Don't stress about the driving test — after all that practice, it'll be a piece of cake.\"",
       "correctAnswer": "PIECE OF CAKE",
-      "origin": "Recorded in American English since the 1930s; the exact reason cake was chosen as the symbol of 'easy' isn't documented, though cake was already linked to something pleasant and effortless to enjoy.",
+      "correctAnswerIndex": 0,
+      "definition": "A task or challenge that feels effortless and very easy to finish.",
       "contextSentence": "Don't stress about the driving test — after all that practice, it'll be a piece of cake.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Piece of cake' describes a task that takes almost no effort."
+      "literalVsFigurative": "Literal: A physical slice of frosted dessert sitting on a plate. | Figurative: A task or challenge that feels effortless and very easy to finish.",
+      "nuanceDifference": "Casual and reassuring — avoid in formal academic or legal writing.",
+      "origin": "Popularized in 1930s American English, linking a pleasant dessert to something effortless.",
+      "synonyms": [
+        "very easy",
+        "effortless"
+      ],
+      "hint": "A cheerful phrase meaning effortless.",
+      "explanation": "'PIECE OF CAKE' means a task or challenge that feels effortless and very easy to finish. Skip in formal essays or legal reports — say 'straightforward' instead.",
+      "textToSpeak": "After the training, it will be a piece of cake."
     },
     {
       "id": "VOC_IDIOMS_L1_MASTERY_Q2",
       "level": 1,
-      "word": "UNDER THE WEATHER",
-      "instruction": "I caught a cold and had to skip the party because I was feeling ___.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🤒🌧️",
-      "hint": "Think about how sailors used to describe seasickness.",
+      "word": "UNDER THE WEATHER",
+      "clueType": "Health & Work",
+      "instruction": "Teammate: 'Coming to lunch?' You: 'I'll pass today — I caught a cold and I'm feeling ___.'",
+      "evidenceWords": [
+        "caught a cold",
+        "pass today"
+      ],
       "options": [
         "UNDER THE WEATHER",
         "ON THE SAME PAGE",
-        "OVER THE MOON",
+        "PIECE OF CAKE",
         "OUT OF THE BLUE"
       ],
-      "explanation": "'Under the weather' means mildly ill. \"I'm a bit under the weather today, so I might leave the meeting early.\"",
       "correctAnswer": "UNDER THE WEATHER",
-      "origin": "Believed to come from sailing: a sick crew member was sent below deck, 'under the weather rail,' away from the storm — though the full nautical story is hard to confirm precisely.",
-      "contextSentence": "I'm a bit under the weather today, so I might leave the meeting early.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Under the weather' means mildly ill."
+      "correctAnswerIndex": 0,
+      "definition": "Feeling mildly sick, tired, or slightly unwell.",
+      "contextSentence": "I'm feeling a bit under the weather today, so I'll work from home.",
+      "literalVsFigurative": "Literal: Standing outdoors in pouring rain beneath dark storm clouds. | Figurative: Feeling mildly sick, tired, or slightly unwell.",
+      "nuanceDifference": "Polite euphemism for mild illness — avoid for serious emergencies.",
+      "origin": "From old sailing days when seasick sailors were sent below deck, away from harsh weather.",
+      "synonyms": [
+        "slightly sick",
+        "unwell"
+      ],
+      "hint": "A polite expression for mild sickness or fatigue.",
+      "explanation": "'UNDER THE WEATHER' means feeling mildly sick, tired, or slightly unwell. Don't use for severe medical emergencies — it strictly means mild illness.",
+      "textToSpeak": "I caught a cold and I'm feeling under the weather."
     },
     {
       "id": "VOC_IDIOMS_L1_MASTERY_Q3",
       "level": 1,
-      "word": "HIT THE SACK",
-      "instruction": "Choose the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🛏️💤",
-      "hint": "DEFINITION: Go to bed for the night.",
+      "word": "HIT THE SACK",
+      "clueType": "Daily Routine",
+      "instruction": "Roommate: 'One more episode?' You: 'No way, my alarm is at 5:30 — I've got to ___.'",
+      "evidenceWords": [
+        "alarm is at 5:30",
+        "no way"
+      ],
       "options": [
         "HIT THE SACK",
         "KEEP AN EYE ON",
         "MAKE UP YOUR MIND",
         "CALL IT A DAY"
       ],
-      "explanation": "'Hit the sack' simply means to go to bed. \"It's almost midnight — I should hit the sack before my flight.\"",
       "correctAnswer": "HIT THE SACK",
-      "origin": "Dates to early 1900s slang, when cheap mattresses were literally cloth sacks stuffed with straw or feathers.",
-      "contextSentence": "It's almost midnight — I should hit the sack before my flight.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Hit the sack' simply means to go to bed."
+      "correctAnswerIndex": 0,
+      "definition": "To go to bed and get some sleep.",
+      "contextSentence": "It's past midnight and I have an early flight, so I'm going to hit the sack.",
+      "literalVsFigurative": "Literal: Punching or slapping a large burlap cloth bag. | Figurative: To go to bed and get some sleep.",
+      "nuanceDifference": "Very casual spoken phrase — avoid in formal emails.",
+      "origin": "Early 1900s slang from when everyday mattresses were cloth sacks stuffed with straw.",
+      "synonyms": [
+        "go to bed",
+        "turn in"
+      ],
+      "hint": "Means going to sleep when exhausted.",
+      "explanation": "'HIT THE SACK' means to go to bed and get some sleep. Avoid in professional emails — say 'call it a night' or 'turn in' in formal settings.",
+      "textToSpeak": "My alarm is at five thirty, so I've got to hit the sack."
     },
     {
       "id": "VOC_IDIOMS_L2_MASTERY_Q1",
       "level": 2,
-      "word": "BREAK A LEG",
-      "instruction": "Which idiom fits this situation?",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🎭🤞",
-      "hint": "A phrase performers say to each other right before a show.",
+      "word": "BREAK A LEG",
+      "clueType": "Encouragement",
+      "instruction": "Stage manager: 'Curtains open in 60 seconds!' You: 'Thanks everyone — ___!'",
+      "evidenceWords": [
+        "curtains open",
+        "stage manager"
+      ],
       "options": [
         "BREAK A LEG",
         "BITE THE BULLET",
         "MISS THE BOAT",
         "OUT OF THE BLUE"
       ],
-      "explanation": "'Break a leg' is a way of wishing a performer good luck. \"Break a leg out there tonight — the whole cast has worked so hard.\"",
       "correctAnswer": "BREAK A LEG",
-      "origin": "A well-known theatre superstition holds that wishing someone 'good luck' directly would jinx them, so performers said the opposite instead. The exact origin remains debated among theatre historians.",
-      "contextSentence": "Break a leg out there tonight — the whole cast has worked so hard.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Break a leg' is a way of wishing a performer good luck."
+      "correctAnswerIndex": 0,
+      "definition": "Good luck! Used right before someone performs or presents.",
+      "contextSentence": "You've rehearsed your keynote all week — go out there and break a leg!",
+      "literalVsFigurative": "Literal: Snapping a bone in someone's lower leg. | Figurative: Good luck! Used right before someone performs or presents.",
+      "nuanceDifference": "Playful good-luck wish before a show or talk — avoid around real injuries.",
+      "origin": "Theater tradition held that saying 'good luck' directly jinxed a show, so actors said the opposite.",
+      "synonyms": [
+        "good luck",
+        "you got this"
+      ],
+      "hint": "A theatrical way to wish someone success.",
+      "explanation": "'BREAK A LEG' means good luck! used right before someone performs or presents. Never use after an injury or for medical situations — only before a performance or big moment.",
+      "textToSpeak": "Curtains open in sixty seconds — break a leg!"
     },
     {
       "id": "VOC_IDIOMS_L2_MASTERY_Q2",
       "level": 2,
-      "word": "ONCE IN A BLUE MOON",
-      "instruction": "We only get snow here ___, so the kids were thrilled.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🌕❄️",
-      "hint": "It's about how rarely something happens, not about color.",
+      "word": "ONCE IN A BLUE MOON",
+      "clueType": "Frequency",
+      "instruction": "Neighbor: 'Do you ever eat fast food?' You: 'Hardly ever — maybe ___ when I'm traveling.'",
+      "evidenceWords": [
+        "hardly ever",
+        "when I'm traveling"
+      ],
       "options": [
         "ONCE IN A BLUE MOON",
         "TAKE A RAIN CHECK",
         "GET COLD FEET",
         "HIT THE NAIL ON THE HEAD"
       ],
-      "explanation": "'Once in a blue moon' describes something that happens very rarely. \"He visits his hometown once in a blue moon, maybe once every few years.\"",
       "correctAnswer": "ONCE IN A BLUE MOON",
-      "origin": "A 'blue moon' refers to a second full moon in one calendar month, an astronomical event that happens only occasionally — which is why it became shorthand for rarity.",
-      "contextSentence": "He visits his hometown once in a blue moon, maybe once every few years.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Once in a blue moon' describes something that happens very rarely."
+      "correctAnswerIndex": 0,
+      "definition": "Something that happens very rarely — almost never.",
+      "contextSentence": "He lives overseas, so we only grab dinner once in a blue moon.",
+      "literalVsFigurative": "Literal: A glowing bright-blue moon hanging in the night sky. | Figurative: Something that happens very rarely — almost never.",
+      "nuanceDifference": "Natural conversational way to say 'very rarely'.",
+      "origin": "A 'blue moon' is the rare second full moon inside a single calendar month.",
+      "synonyms": [
+        "very rarely",
+        "hardly ever"
+      ],
+      "hint": "An expression for something that happens only occasionally.",
+      "explanation": "'ONCE IN A BLUE MOON' means something that happens very rarely — almost never. Don't use for regular routines like 'every Friday' — it strictly means rare events.",
+      "textToSpeak": "I eat fast food maybe once in a blue moon."
     },
     {
       "id": "VOC_IDIOMS_L2_MASTERY_Q3",
       "level": 2,
-      "word": "ON THE SAME PAGE",
-      "instruction": "Select the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "📄🤝",
-      "hint": "DEFINITION: Having the same understanding or opinion as someone else.",
+      "word": "ON THE SAME PAGE",
+      "clueType": "Teamwork",
+      "instruction": "Project lead: 'Why do we need a kickoff meeting?' You: 'So design and engineering start ___.'",
+      "evidenceWords": [
+        "kickoff meeting",
+        "design and engineering"
+      ],
       "options": [
         "ON THE SAME PAGE",
         "SPEAK OF THE DEVIL",
         "GIVE SOMEONE A PIECE OF YOUR MIND",
         "BACK TO SQUARE ONE"
       ],
-      "explanation": "'On the same page' means everyone shares the same understanding. \"Before we launch, let's make sure the whole team is on the same page about the timeline.\"",
       "correctAnswer": "ON THE SAME PAGE",
-      "origin": "A straightforward metaphor from reading: people literally looking at the same page of a document are following along together.",
-      "contextSentence": "Before we launch, let's make sure the whole team is on the same page about the timeline.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'On the same page' means everyone shares the same understanding."
+      "correctAnswerIndex": 0,
+      "definition": "Sharing the exact same understanding, plan, or agreement.",
+      "contextSentence": "Before we email the client, let's make sure we're on the same page about pricing.",
+      "literalVsFigurative": "Literal: Two readers pointing at an identical sheet of printed paper. | Figurative: Sharing the exact same understanding, plan, or agreement.",
+      "nuanceDifference": "Widely accepted in both office meetings and casual plans.",
+      "origin": "Picture a group reading together — nobody can follow along unless everyone is on the same page.",
+      "synonyms": [
+        "aligned",
+        "in agreement"
+      ],
+      "hint": "Means sharing the exact same understanding.",
+      "explanation": "'ON THE SAME PAGE' means sharing the exact same understanding, plan, or agreement. Works great in business AND casual chats; avoid using it for physical book page numbers.",
+      "textToSpeak": "Let's have a kickoff meeting so everyone is on the same page."
     },
     {
       "id": "VOC_IDIOMS_L3_MASTERY_Q1",
       "level": 3,
-      "word": "COST AN ARM AND A LEG",
-      "instruction": "The new laptop looked great, but it cost ___.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "💸🦵",
-      "hint": "It describes a price, and it isn't a compliment.",
+      "word": "COST AN ARM AND A LEG",
+      "clueType": "Money & Shopping",
+      "instruction": "Friend: 'Why didn't you buy the front-row seats?' You: 'Because they ___!'",
+      "evidenceWords": [
+        "front-row seats",
+        "why didn't you buy"
+      ],
       "options": [
         "COST AN ARM AND A LEG",
         "TIME FLIES",
         "SAVE FOR A RAINY DAY",
         "IN THE SAME BOAT"
       ],
-      "explanation": "'Cost an arm and a leg' means something is extremely expensive. \"Renting downtown costs an arm and a leg these days.\"",
       "correctAnswer": "COST AN ARM AND A LEG",
-      "origin": "First appeared in American English in the mid-20th century. A popular story links it to portrait painting, but there's no solid evidence for that — the true origin is uncertain.",
-      "contextSentence": "Renting downtown costs an arm and a leg these days.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Cost an arm and a leg' means something is extremely expensive."
+      "correctAnswerIndex": 0,
+      "definition": "Extremely expensive — costing far more money than expected.",
+      "contextSentence": "Last-minute flight tickets during the holidays cost an arm and a leg.",
+      "literalVsFigurative": "Literal: Paying for groceries by handing over body parts. | Figurative: Extremely expensive — costing far more money than expected.",
+      "nuanceDifference": "Casual exaggeration for high prices — avoid in formal finance docs.",
+      "origin": "Mid-20th-century American slang exaggerating the painful price of something.",
+      "synonyms": [
+        "extremely expensive",
+        "overpriced"
+      ],
+      "hint": "Describes a painfully high price tag.",
+      "explanation": "'COST AN ARM AND A LEG' means extremely expensive — costing far more money than expected. Avoid in formal financial reports — say 'prohibitively expensive' or 'high-cost'.",
+      "textToSpeak": "Front-row seats cost an arm and a leg."
     },
     {
       "id": "VOC_IDIOMS_L3_MASTERY_Q2",
       "level": 3,
-      "word": "SPILL THE BEANS",
-      "instruction": "Choose the idiom that matches the meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🫘🤫",
-      "hint": "DEFINITION: Reveal secret information, often by accident.",
+      "word": "SPILL THE BEANS",
+      "clueType": "Secrets & Gossip",
+      "instruction": "Sibling: 'Mom knows about the surprise party!' You: 'Wait — who ___?!'",
+      "evidenceWords": [
+        "surprise party",
+        "mom knows"
+      ],
       "options": [
         "SPILL THE BEANS",
         "EASIER SAID THAN DONE",
         "MISS THE BOAT",
         "PULL YOURSELF TOGETHER"
       ],
-      "explanation": "'Spill the beans' means to give away a secret. \"Please don't spill the beans about the surprise party!\"",
       "correctAnswer": "SPILL THE BEANS",
-      "origin": "In use in American English since the early 1900s; an older theory connects it to ancient Greek voting with beans, but that link isn't well supported by evidence.",
-      "contextSentence": "Please don't spill the beans about the surprise party!",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Spill the beans' means to give away a secret."
+      "correctAnswerIndex": 0,
+      "definition": "To reveal a secret, often accidentally or too early.",
+      "contextSentence": "We're planning a surprise dinner for Leo on Friday, so don't spill the beans!",
+      "literalVsFigurative": "Literal: Knocking over a jar of dried beans onto the table. | Figurative: To reveal a secret, often accidentally or too early.",
+      "nuanceDifference": "Playful conversational idiom for leaking a secret.",
+      "origin": "Early 1900s American slang — knocking over the beans meant exposing what was hidden inside.",
+      "synonyms": [
+        "give away a secret",
+        "blurt out"
+      ],
+      "hint": "Means accidentally or playfully revealing secret news.",
+      "explanation": "'SPILL THE BEANS' means to reveal a secret, often accidentally or too early. Too playful for confidential legal/HR briefings — use 'disclose' there.",
+      "textToSpeak": "Wait — who spilled the beans about the party?"
     },
     {
       "id": "VOC_IDIOMS_L3_MASTERY_Q3",
       "level": 3,
-      "word": "HIT THE ROAD",
-      "instruction": "Select the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🚗👋",
-      "hint": "DEFINITION: Leave and begin a journey.",
+      "word": "HIT THE ROAD",
+      "clueType": "Travel",
+      "instruction": "Driver: 'Google Maps says 3 hours with zero traffic.' You: 'Awesome, let's ___ now!'",
+      "evidenceWords": [
+        "three hours",
+        "driver"
+      ],
       "options": [
         "HIT THE ROAD",
         "GET COLD FEET",
         "BREAK THE ICE",
         "HIT THE NAIL ON THE HEAD"
       ],
-      "explanation": "'Hit the road' means to set off on a trip or leave a place. \"It's getting late — we should hit the road if we want to beat traffic.\"",
       "correctAnswer": "HIT THE ROAD",
-      "origin": "Emerged in American English in the early 20th century, using 'hit' in the informal sense of 'reach' or 'set out on.'",
-      "contextSentence": "It's getting late — we should hit the road if we want to beat traffic.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Hit the road' means to set off on a trip or leave a place."
+      "correctAnswerIndex": 0,
+      "definition": "To leave a place and start a journey or drive.",
+      "contextSentence": "Traffic builds up after 4 p.m., so we should hit the road early.",
+      "literalVsFigurative": "Literal: Slapping the pavement outside with your hand. | Figurative: To leave a place and start a journey or drive.",
+      "nuanceDifference": "Friendly casual phrase for starting a drive or leaving.",
+      "origin": "Early 1900s American English using 'hit' in the informal sense of 'set out on'.",
+      "synonyms": [
+        "head out",
+        "start the trip"
+      ],
+      "hint": "Means setting off on a journey.",
+      "explanation": "'HIT THE ROAD' means to leave a place and start a journey or drive. Skip in formal departure announcements — say 'depart' or 'head out'.",
+      "textToSpeak": "Everything is packed, so let's hit the road now."
     },
     {
       "id": "VOC_IDIOMS_L4_MASTERY_Q1",
       "level": 4,
-      "word": "BREAK THE ICE",
-      "instruction": "Select the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🧊😊",
-      "hint": "DEFINITION: Do or say something to ease tension in an awkward social moment.",
+      "word": "BREAK THE ICE",
+      "clueType": "Social",
+      "instruction": "Organizer: 'The new interns look shy in the lobby.' You: 'Let's introduce ourselves to ___.'",
+      "evidenceWords": [
+        "new interns",
+        "look shy"
+      ],
       "options": [
         "BREAK THE ICE",
         "CALL IT A DAY",
         "OUT OF THE BLUE",
         "BACK TO SQUARE ONE"
       ],
-      "explanation": "'Break the ice' means to relieve awkwardness, especially when people first meet. \"The host asked everyone to share a fun fact to break the ice.\"",
       "correctAnswer": "BREAK THE ICE",
-      "origin": "Refers to ships historically called 'icebreakers,' which cut a path through frozen water so other ships could follow — the phrase extended to 'clearing a path' in conversation.",
-      "contextSentence": "The host asked everyone to share a fun fact to break the ice.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Break the ice' means to relieve awkwardness, especially when people first meet."
+      "correctAnswerIndex": 0,
+      "definition": "To ease awkward silence when strangers first meet.",
+      "contextSentence": "The host started with a quick two-minute game to break the ice.",
+      "literalVsFigurative": "Literal: Smashing frozen blocks with a hammer. | Figurative: To ease awkward silence when strangers first meet.",
+      "nuanceDifference": "Great for both casual mixers and professional workshops.",
+      "origin": "Named after 'icebreaker' ships that cleared frozen waterways so other boats could follow.",
+      "synonyms": [
+        "ease tension",
+        "warm up the room"
+      ],
+      "hint": "Means helping strangers relax and start chatting.",
+      "explanation": "'BREAK THE ICE' means to ease awkward silence when strangers first meet. Only used for social tension — not for breaking physical objects.",
+      "textToSpeak": "Let's introduce ourselves to break the ice."
     },
     {
       "id": "VOC_IDIOMS_L4_MASTERY_Q2",
       "level": 4,
-      "word": "TIME FLIES",
-      "instruction": "I sat down to answer one email, and suddenly it was 6 p.m. — ___!",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "⏰💨",
-      "hint": "It's a comment people make when they're surprised by how much time has passed.",
+      "word": "TIME FLIES",
+      "clueType": "Time",
+      "instruction": "Colleague: 'Wait, it's already Friday?!' You: 'I know, right? ___ when a launch goes smoothly.'",
+      "evidenceWords": [
+        "already Friday",
+        "goes smoothly"
+      ],
       "options": [
         "TIME FLIES",
         "TAKE A RAIN CHECK",
         "HIT THE SACK",
         "GIVE SOMEONE A PIECE OF YOUR MIND"
       ],
-      "explanation": "'Time flies' is said when time seems to pass unexpectedly fast. \"Time flies when you're having fun — I can't believe the trip is already over.\"",
       "correctAnswer": "TIME FLIES",
-      "origin": "A shortened form of the Latin phrase 'tempus fugit,' which has been quoted in English since at least the 16th century.",
-      "contextSentence": "Time flies when you're having fun — I can't believe the trip is already over.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Time flies' is said when time seems to pass unexpectedly fast."
+      "correctAnswerIndex": 0,
+      "definition": "Hours or years feel like they passed surprisingly fast.",
+      "contextSentence": "We started chatting at noon and suddenly it's 5 p.m. — time flies!",
+      "literalVsFigurative": "Literal: A wall clock sprouting wings and soaring past clouds. | Figurative: Hours or years feel like they passed surprisingly fast.",
+      "nuanceDifference": "Works warmly in almost every spoken or written setting.",
+      "origin": "Shortened from the classic Latin saying 'tempus fugit,' quoted in English since the 1500s.",
+      "synonyms": [
+        "passes quickly",
+        "goes by fast"
+      ],
+      "hint": "Said when you're amazed at how quickly hours or weeks passed.",
+      "explanation": "'TIME FLIES' means hours or years feel like they passed surprisingly fast. Never used when waiting in boredom — only when time goes quickly!",
+      "textToSpeak": "Time flies when a launch goes smoothly."
     },
     {
       "id": "VOC_IDIOMS_L4_MASTERY_Q3",
       "level": 4,
-      "word": "MISS THE BOAT",
-      "instruction": "Choose the idiom that matches the meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🚢😞",
-      "hint": "DEFINITION: Lose an opportunity by acting too late.",
+      "word": "MISS THE BOAT",
+      "clueType": "Opportunities",
+      "instruction": "Buyer: 'The 50% scholarship deadline closed at noon.' You: 'Ugh, I waited too long and ___.'",
+      "evidenceWords": [
+        "deadline closed",
+        "waited too long"
+      ],
       "options": [
         "MISS THE BOAT",
         "BITE THE BULLET",
         "MAKE UP YOUR MIND",
         "SPILL THE BEANS"
       ],
-      "explanation": "'Miss the boat' means to fail to take advantage of a chance in time. \"Early bird tickets sold out — I guess we missed the boat on that discount.\"",
       "correctAnswer": "MISS THE BOAT",
-      "origin": "A literal image turned figurative: someone who arrives at the dock after a ship has already left has, quite simply, missed it.",
-      "contextSentence": "Early bird tickets sold out — I guess we missed the boat on that discount.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Miss the boat' means to fail to take advantage of a chance in time."
+      "correctAnswerIndex": 0,
+      "definition": "To lose a great opportunity by acting too slowly.",
+      "contextSentence": "Early-bird concert passes sold out yesterday — looks like we missed the boat.",
+      "literalVsFigurative": "Literal: Arriving at a pier right as a ferry pulls away. | Figurative: To lose a great opportunity by acting too slowly.",
+      "nuanceDifference": "Common in both casual chats and business talk about timing.",
+      "origin": "Plain dockside image — if you arrive after the ship sails, you've lost the trip.",
+      "synonyms": [
+        "lose the chance",
+        "act too late"
+      ],
+      "hint": "Means failing to act before an opportunity disappears.",
+      "explanation": "'MISS THE BOAT' means to lose a great opportunity by acting too slowly. Use for missed deadlines or deals, not for physically missing a city bus.",
+      "textToSpeak": "I waited too long and missed the boat."
     },
     {
       "id": "VOC_IDIOMS_L5_MASTERY_Q1",
       "level": 5,
-      "word": "BITE THE BULLET",
-      "instruction": "Select the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🦷🔫",
-      "hint": "DEFINITION: Force yourself to do something unpleasant that can't be avoided.",
+      "word": "BITE THE BULLET",
+      "clueType": "Courage & Action",
+      "instruction": "Partner: 'Still putting off that tough email to the landlord?' You: 'No, I'm going to ___ and send it.'",
+      "evidenceWords": [
+        "putting off",
+        "tough email"
+      ],
       "options": [
         "BITE THE BULLET",
         "HIT THE ROAD",
         "ON THE SAME PAGE",
         "KEEP AN EYE ON"
       ],
-      "explanation": "'Bite the bullet' means to accept a difficult or painful situation and get on with it. \"I hate calling customer service, but I'll just bite the bullet and get it done.\"",
       "correctAnswer": "BITE THE BULLET",
-      "origin": "Traditionally linked to battlefield surgery before anesthesia, when a wounded soldier supposedly bit down on a bullet to endure the pain — a vivid story, though historians note the evidence for it is thin.",
-      "contextSentence": "I hate calling customer service, but I'll just bite the bullet and get it done.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Bite the bullet' means to accept a difficult or painful situation and get on with it."
+      "correctAnswerIndex": 0,
+      "definition": "To force yourself to do an unpleasant task you can't avoid.",
+      "contextSentence": "I dread calling customer support, so I'll just bite the bullet and dial now.",
+      "literalVsFigurative": "Literal: Clenching teeth down on a metal round. | Figurative: To force yourself to do an unpleasant task you can't avoid.",
+      "nuanceDifference": "Great for encouragement around tough chores or honest talks.",
+      "origin": "Popularly linked to old battlefield medicine where patients clenched down to endure painful procedures.",
+      "synonyms": [
+        "face it",
+        "get it over with"
+      ],
+      "hint": "Means pushing through something uncomfortable instead of delaying.",
+      "explanation": "'BITE THE BULLET' means to force yourself to do an unpleasant task you can't avoid. Use for unavoidable chores or tough calls — not for fun challenges.",
+      "textToSpeak": "I'm going to bite the bullet and send the email."
     },
     {
       "id": "VOC_IDIOMS_L5_MASTERY_Q2",
       "level": 5,
-      "word": "TAKE A RAIN CHECK",
-      "instruction": "Can I ___ on dinner tonight? I'm exhausted, but I'd love to reschedule.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "☔🎫",
-      "hint": "It's a polite way to say 'not now, but maybe later.'",
+      "word": "TAKE A RAIN CHECK",
+      "clueType": "Plans & Politeness",
+      "instruction": "Friend: 'Grabbing ramen after class?' You: 'Got a huge deadline tonight — can I ___ until Friday?'",
+      "evidenceWords": [
+        "deadline tonight",
+        "until Friday"
+      ],
       "options": [
         "TAKE A RAIN CHECK",
         "SPEAK OF THE DEVIL",
         "HIT THE NAIL ON THE HEAD",
         "OUT OF THE BLUE"
       ],
-      "explanation": "'Take a rain check' means to postpone an invitation to a later time. \"Take a rain check on coffee — how about Thursday instead?\"",
       "correctAnswer": "TAKE A RAIN CHECK",
-      "origin": "Comes from baseball: if a game was rained out, ticket holders received a 'rain check' voucher to attend a future game.",
-      "contextSentence": "Take a rain check on coffee — how about Thursday instead?",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Take a rain check' means to postpone an invitation to a later time."
+      "correctAnswerIndex": 0,
+      "definition": "Politely decline an invitation now while hoping to reschedule later.",
+      "contextSentence": "Thanks for inviting me to coffee — can I take a rain check until Thursday?",
+      "literalVsFigurative": "Literal: Receiving a paper voucher during a downpour. | Figurative: Politely decline an invitation now while hoping to reschedule later.",
+      "nuanceDifference": "Polite refusal that keeps future plans open.",
+      "origin": "From baseball: fans at a rained-out game received a 'rain check' ticket for a future match.",
+      "synonyms": [
+        "reschedule",
+        "maybe next time"
+      ],
+      "hint": "A polite phrase for postponing an invitation.",
+      "explanation": "'TAKE A RAIN CHECK' means politely decline an invitation now while hoping to reschedule later. Only say it if you genuinely want to reschedule — don't use it as a harsh 'never'.",
+      "textToSpeak": "Can I take a rain check until Friday?"
     },
     {
       "id": "VOC_IDIOMS_L5_MASTERY_Q3",
       "level": 5,
-      "word": "GET COLD FEET",
-      "instruction": "Choose the idiom that matches the meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🥶🦶",
-      "hint": "DEFINITION: Become nervous and hesitant about a plan right before doing it.",
+      "word": "GET COLD FEET",
+      "clueType": "Emotions",
+      "instruction": "Buyer: 'Why did he cancel buying the house on closing day?' Agent: 'Classic case of ___.'",
+      "evidenceWords": [
+        "cancel",
+        "closing day"
+      ],
       "options": [
         "GET COLD FEET",
         "SAVE FOR A RAINY DAY",
         "PULL YOURSELF TOGETHER",
         "EASIER SAID THAN DONE"
       ],
-      "explanation": "'Get cold feet' means to lose your nerve at the last moment, often before a big decision. \"He almost backed out of the wedding speech — total cold feet.\"",
       "correctAnswer": "GET COLD FEET",
-      "origin": "Recorded in English since the late 1800s; the image of feet literally going cold from fear or hesitation made the phrase easy to adopt figuratively.",
-      "contextSentence": "He almost backed out of the wedding speech — total cold feet.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Get cold feet' means to lose your nerve at the last moment, often before a big decision."
+      "correctAnswerIndex": 0,
+      "definition": "Suddenly losing confidence or feeling nervous right before a big step.",
+      "contextSentence": "He practiced his speech for weeks, then got cold feet right before walking up.",
+      "literalVsFigurative": "Literal: Stepping onto snow barefoot until your toes freeze. | Figurative: Suddenly losing confidence or feeling nervous right before a big step.",
+      "nuanceDifference": "Describes last-minute fear before a major commitment.",
+      "origin": "Recorded since the late 1800s — fear or hesitation can literally make hands and feet feel chilly.",
+      "synonyms": [
+        "lose nerve",
+        "hesitate"
+      ],
+      "hint": "Means panicking or backing out at the last moment.",
+      "explanation": "'GET COLD FEET' means suddenly losing confidence or feeling nervous right before a big step. Use for big decisions (speaking, moving, proposing), not actual winter temperatures.",
+      "textToSpeak": "He canceled on closing day after getting cold feet."
     },
     {
       "id": "VOC_IDIOMS_L6_MASTERY_Q1",
       "level": 6,
-      "word": "SPEAK OF THE DEVIL",
-      "instruction": "We were just talking about Maya, and then she walked in — ___!",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "😈🚪",
-      "hint": "Said when someone appears right after being mentioned.",
+      "word": "SPEAK OF THE DEVIL",
+      "clueType": "Social",
+      "instruction": "Coworker: 'Has Omar sent the files yet?' *Omar walks in* You: '___! Hey Omar!'",
+      "evidenceWords": [
+        "Omar walks in",
+        "has Omar sent"
+      ],
       "options": [
         "SPEAK OF THE DEVIL",
         "CALL IT A DAY",
         "BREAK THE ICE",
         "IN THE SAME BOAT"
       ],
-      "explanation": "'Speak of the devil' is said when a person shows up right after being mentioned in conversation. \"Speak of the devil — we were just talking about your new job!\"",
       "correctAnswer": "SPEAK OF THE DEVIL",
-      "origin": "Shortened from an older superstition, 'speak of the devil and he shall appear,' warning that naming something dangerous might summon it.",
-      "contextSentence": "Speak of the devil — we were just talking about your new job!",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Speak of the devil' is said when a person shows up right after being mentioned in conversation."
+      "correctAnswerIndex": 0,
+      "definition": "Said playfully when someone walks in right after you mentioned them.",
+      "contextSentence": "Speak of the devil! We were literally just praising your design.",
+      "literalVsFigurative": "Literal: Talking about an imaginary villain in a storybook. | Figurative: Said playfully when someone walks in right after you mentioned them.",
+      "nuanceDifference": "Friendly and teasing — means no harm despite the word 'devil'.",
+      "origin": "Shortened from an old proverb warning that naming something might make it appear.",
+      "synonyms": [
+        "there you are",
+        "we just mentioned you"
+      ],
+      "hint": "Said when someone shows up right after being named.",
+      "explanation": "'SPEAK OF THE DEVIL' means said playfully when someone walks in right after you mentioned them. Lighthearted only — skip in tense arguments or overly formal speeches.",
+      "textToSpeak": "Speak of the devil! Hey Omar, we were just asking about you."
     },
     {
       "id": "VOC_IDIOMS_L6_MASTERY_Q2",
       "level": 6,
-      "word": "HANG IN THERE",
-      "instruction": "Select the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "💪⏳",
-      "hint": "DEFINITION: Keep trying and don't give up, even when things are hard.",
+      "word": "HANG IN THERE",
+      "clueType": "Encouragement",
+      "instruction": "Classmate: 'Three exams left and I'm exhausted.' You: '___ — only two more days until break!'",
+      "evidenceWords": [
+        "exhausted",
+        "two more days"
+      ],
       "options": [
         "HANG IN THERE",
         "HIT THE SACK",
         "GIVE SOMEONE A PIECE OF YOUR MIND",
         "MISS THE BOAT"
       ],
-      "explanation": "'Hang in there' is used to encourage someone going through a tough time. \"I know finals are stressful — just hang in there, you're almost done.\"",
       "correctAnswer": "HANG IN THERE",
-      "origin": "Popularized in the mid-1900s and famously paired with a poster of a cat clinging to a branch, though the phrase itself predates that image.",
-      "contextSentence": "I know finals are stressful — just hang in there, you're almost done.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Hang in there' is used to encourage someone going through a tough time."
+      "correctAnswerIndex": 0,
+      "definition": "Stay strong and don't give up during a tough stretch.",
+      "contextSentence": "Finals week is brutal, but hang in there — Friday is almost here!",
+      "literalVsFigurative": "Literal: Dangling off a tree branch with both hands. | Figurative: Stay strong and don't give up during a tough stretch.",
+      "nuanceDifference": "Warm, empathetic encouragement when someone feels overwhelmed.",
+      "origin": "Popularized in the mid-1900s as an encouraging motto to hold steady through hardship.",
+      "synonyms": [
+        "stay strong",
+        "keep going"
+      ],
+      "hint": "Encouraging words meaning don't quit now.",
+      "explanation": "'HANG IN THERE' means stay strong and don't give up during a tough stretch. Don't use for happy, effortless moments — it's meant for encouragement in stress.",
+      "textToSpeak": "Hang in there — only two more days until break!"
     },
     {
       "id": "VOC_IDIOMS_L6_MASTERY_Q3",
       "level": 6,
-      "word": "MAKE UP YOUR MIND",
-      "instruction": "Choose the idiom that matches the meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🤔✅",
-      "hint": "DEFINITION: Reach a final decision after considering the options.",
+      "word": "MAKE UP YOUR MIND",
+      "clueType": "Decisions",
+      "instruction": "Travel partner: 'Maybe Rome... or maybe Lisbon... or Athens?' You: 'Flight prices jump tonight — ___!'",
+      "evidenceWords": [
+        "maybe Rome... or Lisbon",
+        "prices jump"
+      ],
       "options": [
         "MAKE UP YOUR MIND",
         "OUT OF THE BLUE",
         "BACK TO SQUARE ONE",
         "BITE THE BULLET"
       ],
-      "explanation": "'Make up your mind' means to finally decide. \"You've looked at ten apartments — it's time to make up your mind.\"",
       "correctAnswer": "MAKE UP YOUR MIND",
-      "origin": "A straightforward extension of 'mind' as something that can be mentally arranged or settled, in use since at least the 16th century.",
-      "contextSentence": "You've looked at ten apartments — it's time to make up your mind.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Make up your mind' means to finally decide."
+      "correctAnswerIndex": 0,
+      "definition": "Finally choose one option and stop going back and forth.",
+      "contextSentence": "We've been staring at this menu for twenty minutes — please make up your mind!",
+      "literalVsFigurative": "Literal: Putting cosmetics on a brain. | Figurative: Finally choose one option and stop going back and forth.",
+      "nuanceDifference": "Direct phrase — friendly among friends, can sound firm in urgency.",
+      "origin": "Uses 'mind' as a set of thoughts that needs to be settled into one clear choice.",
+      "synonyms": [
+        "decide",
+        "pick one"
+      ],
+      "hint": "Means choosing firmly after hesitating.",
+      "explanation": "'MAKE UP YOUR MIND' means finally choose one option and stop going back and forth. Can sound impatient if snapped sharply — soften with 'Take your time to...' if needed.",
+      "textToSpeak": "Flight prices jump tonight, so make up your mind!"
     },
     {
       "id": "VOC_IDIOMS_L7_MASTERY_Q1",
       "level": 7,
-      "word": "CALL IT A DAY",
-      "instruction": "Select the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🌇🙌",
-      "hint": "DEFINITION: Decide to stop working on something for now.",
+      "word": "CALL IT A DAY",
+      "clueType": "Work & Rest",
+      "instruction": "Partner: 'We've studied four hours straight and can barely focus.' You: 'Agreed — let's ___.'",
+      "evidenceWords": [
+        "four hours straight",
+        "barely focus"
+      ],
       "options": [
         "CALL IT A DAY",
         "TAKE A RAIN CHECK",
         "SPILL THE BEANS",
         "TIME FLIES"
       ],
-      "explanation": "'Call it a day' means to stop an activity, usually because enough has been done. \"We've painted three rooms already — let's call it a day.\"",
       "correctAnswer": "CALL IT A DAY",
-      "origin": "Originated in early 20th-century American English from the earlier phrase 'call it half a day,' referring to workers stopping early.",
-      "contextSentence": "We've painted three rooms already — let's call it a day.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Call it a day' means to stop an activity, usually because enough has been done."
+      "correctAnswerIndex": 0,
+      "definition": "Stop working on something for now because enough is done.",
+      "contextSentence": "We've painted three rooms and it's 7 p.m. — let's call it a day.",
+      "literalVsFigurative": "Literal: Naming an object 'Tuesday' out loud. | Figurative: Stop working on something for now because enough is done.",
+      "nuanceDifference": "Positive, normal workplace expression for stopping work.",
+      "origin": "Early 20th-century workplace phrase from 'call it half a day' when crews finished early.",
+      "synonyms": [
+        "wrap up",
+        "stop for now"
+      ],
+      "hint": "Means stopping an activity after doing enough.",
+      "explanation": "'CALL IT A DAY' means stop working on something for now because enough is done. Means pausing/stopping work — not literally looking at a calendar.",
+      "textToSpeak": "We've studied four hours straight — let's call it a day."
     },
     {
       "id": "VOC_IDIOMS_L7_MASTERY_Q2",
       "level": 7,
-      "word": "KEEP AN EYE ON",
-      "instruction": "Could you ___ the soup while I answer the door? I don't want it to boil over.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "👀🍲",
-      "hint": "It means to watch something carefully so nothing goes wrong.",
+      "word": "KEEP AN EYE ON",
+      "clueType": "Attention",
+      "instruction": "Chef: 'Step outside for a moment — just ___ the sauce so it doesn't burn.'",
+      "evidenceWords": [
+        "doesn't burn",
+        "sauce"
+      ],
       "options": [
         "KEEP AN EYE ON",
         "BREAK THE ICE",
         "GET COLD FEET",
         "HIT THE NAIL ON THE HEAD"
       ],
-      "explanation": "'Keep an eye on' means to watch or monitor something closely. \"Can you keep an eye on my bag while I grab a coffee?\"",
       "correctAnswer": "KEEP AN EYE ON",
-      "origin": "A literal-sounding phrase that became fixed through everyday use — the eye stands in for attention and supervision.",
-      "contextSentence": "Can you keep an eye on my bag while I grab a coffee?",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Keep an eye on' means to watch or monitor something closely."
+      "correctAnswerIndex": 0,
+      "definition": "Watch or monitor someone or something carefully.",
+      "contextSentence": "Could you keep an eye on the soup while I answer the door?",
+      "literalVsFigurative": "Literal: Placing a physical eyeball onto a suitcase. | Figurative: Watch or monitor someone or something carefully.",
+      "nuanceDifference": "Polite, useful phrase across home and workplace.",
+      "origin": "Everyday figurative shorthand where a single 'eye' stands for your watchful attention.",
+      "synonyms": [
+        "watch over",
+        "monitor"
+      ],
+      "hint": "Means watching something closely to keep it safe.",
+      "explanation": "'KEEP AN EYE ON' means watch or monitor someone or something carefully. Always needs an object after 'on' (e.g., 'on the stove', 'on my bag').",
+      "textToSpeak": "Please keep an eye on the sauce so it doesn't burn."
     },
     {
       "id": "VOC_IDIOMS_L7_MASTERY_Q3",
       "level": 7,
-      "word": "BACK TO SQUARE ONE",
-      "instruction": "Choose the idiom that matches the meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🔁⏮️",
-      "hint": "DEFINITION: Forced to start over from the very beginning.",
+      "word": "BACK TO SQUARE ONE",
+      "clueType": "Setbacks",
+      "instruction": "Designer: 'They scrapped all three layouts we built this week.' You: 'Seriously? We're ___.'",
+      "evidenceWords": [
+        "scrapped all three",
+        "built this week"
+      ],
       "options": [
         "BACK TO SQUARE ONE",
         "ON THE SAME PAGE",
         "MAKE UP YOUR MIND",
         "IN THE SAME BOAT"
       ],
-      "explanation": "'Back to square one' means returning to the starting point after a setback. \"The client rejected the whole design, so we're back to square one.\"",
       "correctAnswer": "BACK TO SQUARE ONE",
-      "origin": "Often linked to early board games or radio football commentary that divided a pitch into numbered squares, though the precise source is debated.",
-      "contextSentence": "The client rejected the whole design, so we're back to square one.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Back to square one' means returning to the starting point after a setback."
+      "correctAnswerIndex": 0,
+      "definition": "Forced to start all over from the very beginning after a setback.",
+      "contextSentence": "The client rejected the whole prototype, so we're back to square one.",
+      "literalVsFigurative": "Literal: Moving a board-game token onto tile #1. | Figurative: Forced to start all over from the very beginning after a setback.",
+      "nuanceDifference": "Expresses frustration at having to restart lost work.",
+      "origin": "From classic board games where a penalty sends your piece straight back to space one.",
+      "synonyms": [
+        "start from scratch",
+        "start over"
+      ],
+      "hint": "Means returning to the starting line after a setback.",
+      "explanation": "'BACK TO SQUARE ONE' means forced to start all over from the very beginning after a setback. Only used after failed progress — not when starting something brand new for the first time.",
+      "textToSpeak": "They scrapped all three layouts, so we're back to square one."
     },
     {
       "id": "VOC_IDIOMS_L8_MASTERY_Q1",
       "level": 8,
-      "word": "GIVE SOMEONE A PIECE OF YOUR MIND",
-      "instruction": "Select the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "😠🗣️",
-      "hint": "DEFINITION: Tell someone firmly and angrily what you think of their behavior.",
+      "word": "GIVE SOMEONE A PIECE OF YOUR MIND",
+      "clueType": "Conflict",
+      "instruction": "Friend: 'The airline lost your bag and refused a refund?!' You: 'Yep, I called and ___.'",
+      "evidenceWords": [
+        "lost your bag",
+        "refused a refund"
+      ],
       "options": [
         "GIVE SOMEONE A PIECE OF YOUR MIND",
         "HIT THE ROAD",
         "MISS THE BOAT",
         "EASIER SAID THAN DONE"
       ],
-      "explanation": "'Give someone a piece of your mind' means to express strong criticism or anger directly to someone. \"After the third late delivery, she called the company to give them a piece of her mind.\"",
       "correctAnswer": "GIVE SOMEONE A PIECE OF YOUR MIND",
-      "origin": "In use since the 1500s, treating opinions as something that can literally be handed over, piece by piece.",
-      "contextSentence": "After the third late delivery, she called the company to give them a piece of her mind.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Give someone a piece of your mind' means to express strong criticism or anger directly to someone."
+      "correctAnswerIndex": 0,
+      "definition": "Tell someone angrily and directly why their behavior upset you.",
+      "contextSentence": "After three late deliveries in a row, she called support to give them a piece of her mind.",
+      "literalVsFigurative": "Literal: Handing someone an actual slice of brain tissue. | Figurative: Tell someone angrily and directly why their behavior upset you.",
+      "nuanceDifference": "Strong emotional idiom — strictly for angry complaints.",
+      "origin": "Used since the 1500s, imagining strong opinions as sharp pieces handed straight to someone.",
+      "synonyms": [
+        "scold",
+        "confront angrily"
+      ],
+      "hint": "Means confronting someone firmly about poor behavior.",
+      "explanation": "'GIVE SOMEONE A PIECE OF YOUR MIND' means tell someone angrily and directly why their behavior upset you. Never means giving gentle praise — it strictly expresses anger or sharp criticism.",
+      "textToSpeak": "I called customer service and gave them a piece of my mind."
     },
     {
       "id": "VOC_IDIOMS_L8_MASTERY_Q2",
       "level": 8,
-      "word": "RUN OUT OF TIME",
-      "instruction": "We had a great plan for the presentation, but we ___ before finishing the last slide.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "⏳🚫",
-      "hint": "It means there wasn't enough time left to finish.",
+      "word": "RUN OUT OF TIME",
+      "clueType": "Time & Deadlines",
+      "instruction": "Speaker: 'Sorry everyone, we have 10 slides left but we've ___ — let's email the rest.'",
+      "evidenceWords": [
+        "10 slides left",
+        "email the rest"
+      ],
       "options": [
         "RUN OUT OF TIME",
         "SAVE FOR A RAINY DAY",
         "PULL YOURSELF TOGETHER",
         "SPEAK OF THE DEVIL"
       ],
-      "explanation": "'Run out of time' means the available time is used up before something is complete. \"We ran out of time during the interview and never got to my questions.\"",
       "correctAnswer": "RUN OUT OF TIME",
-      "origin": "A plain, transparent extension of 'run out of' (a supply), applied to time as something that can be used up.",
-      "contextSentence": "We ran out of time during the interview and never got to my questions.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Run out of time' means the available time is used up before something is complete."
+      "correctAnswerIndex": 0,
+      "definition": "Have zero minutes left before finishing a task.",
+      "contextSentence": "We spent too long on slide two and ran out of time for Q&A.",
+      "literalVsFigurative": "Literal: Sprinting away from a ticking clock. | Figurative: Have zero minutes left before finishing a task.",
+      "nuanceDifference": "Clear, natural, and safe in casual or formal meetings.",
+      "origin": "Extends 'run out of' (like running out of milk or fuel) to minutes as a limited supply.",
+      "synonyms": [
+        "have no time left",
+        "hit the deadline"
+      ],
+      "hint": "Means all available minutes are used up.",
+      "explanation": "'RUN OUT OF TIME' means have zero minutes left before finishing a task. Works in every setting — just remember 'run out of' always needs 'of' before 'time'.",
+      "textToSpeak": "We have ten slides left, but we've run out of time."
     },
     {
       "id": "VOC_IDIOMS_L8_MASTERY_Q3",
       "level": 8,
-      "word": "SAVE FOR A RAINY DAY",
-      "instruction": "Choose the idiom that matches the meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🌧️💰",
-      "hint": "DEFINITION: Set money aside now in case it's needed during hard times later.",
+      "word": "SAVE FOR A RAINY DAY",
+      "clueType": "Money & Planning",
+      "instruction": "Advisor: 'Why keep cash in a separate emergency account?' Client: 'Always smart to ___.'",
+      "evidenceWords": [
+        "emergency account",
+        "separate"
+      ],
       "options": [
         "SAVE FOR A RAINY DAY",
         "BACK TO SQUARE ONE",
         "HIT THE NAIL ON THE HEAD",
         "BREAK THE ICE"
       ],
-      "explanation": "'Save for a rainy day' means to keep money in reserve for future trouble. \"He puts a little from every paycheck aside, just to save for a rainy day.\"",
       "correctAnswer": "SAVE FOR A RAINY DAY",
-      "origin": "Uses 'rainy day' as a symbol of hard or gloomy times, a metaphor for misfortune found in English since at least the 1500s.",
-      "contextSentence": "He puts a little from every paycheck aside, just to save for a rainy day.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Save for a rainy day' means to keep money in reserve for future trouble."
+      "correctAnswerIndex": 0,
+      "definition": "Set money or resources aside now for unexpected trouble later.",
+      "contextSentence": "She puts 10% of every paycheck aside to save for a rainy day.",
+      "literalVsFigurative": "Literal: Hiding coins under a porch until a storm hits. | Figurative: Set money or resources aside now for unexpected trouble later.",
+      "nuanceDifference": "Warm, wise proverb-style idiom for financial caution.",
+      "origin": "Since the 1500s, English has used 'rainy day' as a metaphor for tough, gloomy times.",
+      "synonyms": [
+        "build an emergency fund",
+        "prepare ahead"
+      ],
+      "hint": "Means keeping money aside for unexpected hard times.",
+      "explanation": "'SAVE FOR A RAINY DAY' means set money or resources aside now for unexpected trouble later. Don't use for short-term vacation savings — it specifically means emergency reserves.",
+      "textToSpeak": "It's always smart to save for a rainy day."
     },
     {
       "id": "VOC_IDIOMS_L9_MASTERY_Q1",
       "level": 9,
-      "word": "HIT THE NAIL ON THE HEAD",
-      "instruction": "Select the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🔨🎯",
-      "hint": "DEFINITION: Describe or identify something exactly and accurately.",
+      "word": "HIT THE NAIL ON THE HEAD",
+      "clueType": "Accuracy",
+      "instruction": "Manager: 'So the delay wasn't the servers — it was missing approvals.' Analyst: 'You ___.'",
+      "evidenceWords": [
+        "wasn't the servers",
+        "missing approvals"
+      ],
       "options": [
         "HIT THE NAIL ON THE HEAD",
         "GET COLD FEET",
         "IN THE SAME BOAT",
         "CALL IT A DAY"
       ],
-      "explanation": "'Hit the nail on the head' means to be exactly right about something. \"You hit the nail on the head — the real problem was poor communication, not the budget.\"",
       "correctAnswer": "HIT THE NAIL ON THE HEAD",
-      "origin": "A carpentry image: striking a nail precisely on its head drives it in cleanly, unlike a glancing, inaccurate hit.",
-      "contextSentence": "You hit the nail on the head — the real problem was poor communication, not the budget.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Hit the nail on the head' means to be exactly right about something."
+      "correctAnswerIndex": 0,
+      "definition": "State the exact truth or pinpoint the real root of a problem.",
+      "contextSentence": "You hit the nail on the head — slow onboarding is why users leave, not pricing.",
+      "literalVsFigurative": "Literal: Swinging a hammer squarely onto the flat top of a nail. | Figurative: State the exact truth or pinpoint the real root of a problem.",
+      "nuanceDifference": "Polite and sharp way to agree strongly in meetings or chats.",
+      "origin": "Carpentry metaphor: striking the center of a nail's head drives it straight in with zero wasted effort.",
+      "synonyms": [
+        "be spot on",
+        "get it exactly right"
+      ],
+      "hint": "Means describing the exact truth accurately.",
+      "explanation": "'HIT THE NAIL ON THE HEAD' means state the exact truth or pinpoint the real root of a problem. Positive agreement only — don't use it when someone is guessing wildly.",
+      "textToSpeak": "You hit the nail on the head — it was missing approvals."
     },
     {
       "id": "VOC_IDIOMS_L9_MASTERY_Q2",
       "level": 9,
-      "word": "TAKE IT EASY",
-      "instruction": "After the surgery, the doctor told him to ___ for a couple of weeks.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🛋️😌",
-      "hint": "It's advice to relax and avoid stress or overexertion.",
+      "word": "TAKE IT EASY",
+      "clueType": "Health & Rest",
+      "instruction": "Doctor: 'Your sprained ankle is healing nicely, just ___ on the stairs for a week.'",
+      "evidenceWords": [
+        "sprained ankle",
+        "healing"
+      ],
       "options": [
         "TAKE IT EASY",
         "SPILL THE BEANS",
         "OUT OF THE BLUE",
         "ON THE SAME PAGE"
       ],
-      "explanation": "'Take it easy' means to relax or not push yourself too hard. \"You've been working nonstop — take it easy this weekend.\"",
       "correctAnswer": "TAKE IT EASY",
-      "origin": "A simple, long-established use of 'easy' as a state to move into, dating back to informal English of the 1800s.",
-      "contextSentence": "You've been working nonstop — take it easy this weekend.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Take it easy' means to relax or not push yourself too hard."
+      "correctAnswerIndex": 0,
+      "definition": "Relax, slow down, or avoid stressing yourself.",
+      "contextSentence": "After the marathon, the coach told everyone to take it easy for a week.",
+      "literalVsFigurative": "Literal: Lifting a feather-light parcel gently. | Figurative: Relax, slow down, or avoid stressing yourself.",
+      "nuanceDifference": "Warm advice to rest — also doubles as a friendly goodbye.",
+      "origin": "Informal 1800s English using 'easy' to describe a calm, unhurried pace.",
+      "synonyms": [
+        "relax",
+        "rest up"
+      ],
+      "hint": "Means avoiding strain and relaxing.",
+      "explanation": "'TAKE IT EASY' means relax, slow down, or avoid stressing yourself. Don't say 'Take it easy!' abruptly to someone crying in crisis — it can sound dismissive.",
+      "textToSpeak": "Your ankle is healing, so take it easy for a week."
     },
     {
       "id": "VOC_IDIOMS_L9_MASTERY_Q3",
       "level": 9,
-      "word": "IN THE SAME BOAT",
-      "instruction": "Choose the idiom that matches the meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🚤🤝",
-      "hint": "DEFINITION: Facing the same difficult situation as someone else.",
+      "word": "IN THE SAME BOAT",
+      "clueType": "Empathy",
+      "instruction": "Classmate: 'I didn't finish problem #5 either.' You: 'Phew, looks like we're all ___.'",
+      "evidenceWords": [
+        "either",
+        "didn't finish"
+      ],
       "options": [
         "IN THE SAME BOAT",
         "BITE THE BULLET",
         "HIT THE ROAD",
         "MAKE UP YOUR MIND"
       ],
-      "explanation": "'In the same boat' means sharing the same problem or circumstances as others. \"Don't worry, half the class failed that quiz — we're all in the same boat.\"",
       "correctAnswer": "IN THE SAME BOAT",
-      "origin": "A nautical metaphor: people literally sharing one boat share the same fate if it sinks or survives.",
-      "contextSentence": "Don't worry, half the class failed that quiz — we're all in the same boat.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'In the same boat' means sharing the same problem or circumstances as others."
+      "correctAnswerIndex": 0,
+      "definition": "Facing the exact same tough situation as someone else.",
+      "contextSentence": "Half the team missed the morning train — we're all in the same boat!",
+      "literalVsFigurative": "Literal: Rowing side by side inside one wooden canoe. | Figurative: Facing the exact same tough situation as someone else.",
+      "nuanceDifference": "Warm, reassuring expression when others share your struggle.",
+      "origin": "Nautical image: passengers in one boat share the exact same storm and outcome.",
+      "synonyms": [
+        "in the same fix",
+        "facing it together"
+      ],
+      "hint": "Means experiencing the same tough situation together.",
+      "explanation": "'IN THE SAME BOAT' means facing the exact same tough situation as someone else. Usually used for shared problems or challenges rather than effortless luxury.",
+      "textToSpeak": "Looks like we're all in the same boat on that quiz."
     },
     {
       "id": "VOC_IDIOMS_L10_MASTERY_Q1",
       "level": 10,
-      "word": "OUT OF THE BLUE",
-      "instruction": "Select the idiom with this meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🌌⚡",
-      "hint": "DEFINITION: Happening suddenly and without any warning.",
+      "word": "OUT OF THE BLUE",
+      "clueType": "Surprises",
+      "instruction": "Friend: 'Did you know Aunt Clara was visiting?' You: 'No! She knocked on our door ___.'",
+      "evidenceWords": [
+        "did you know",
+        "no"
+      ],
       "options": [
         "OUT OF THE BLUE",
         "TAKE A RAIN CHECK",
         "HANG IN THERE",
         "SAVE FOR A RAINY DAY"
       ],
-      "explanation": "'Out of the blue' describes something completely unexpected. \"He called me out of the blue after five years of silence.\"",
       "correctAnswer": "OUT OF THE BLUE",
-      "origin": "Likely shortened from 'a bolt out of the blue,' comparing a sudden surprise to lightning striking from a clear sky.",
-      "contextSentence": "He called me out of the blue after five years of silence.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Out of the blue' describes something completely unexpected."
+      "correctAnswerIndex": 0,
+      "definition": "Happening suddenly with zero warning or hint beforehand.",
+      "contextSentence": "After six years of silence, my college roommate called me out of the blue.",
+      "literalVsFigurative": "Literal: Stepping out from behind a bright blue curtain. | Figurative: Happening suddenly with zero warning or hint beforehand.",
+      "nuanceDifference": "Vivid storytelling phrase for sudden surprises.",
+      "origin": "Shortened from 'a bolt out of the blue' — lightning striking suddenly from a clear blue sky.",
+      "synonyms": [
+        "suddenly",
+        "without warning"
+      ],
+      "hint": "Means completely unexpectedly.",
+      "explanation": "'OUT OF THE BLUE' means happening suddenly with zero warning or hint beforehand. Never use for scheduled calendar events — it strictly means unexpected surprises.",
+      "textToSpeak": "She knocked on our door completely out of the blue."
     },
     {
       "id": "VOC_IDIOMS_L10_MASTERY_Q2",
       "level": 10,
-      "word": "PULL YOURSELF TOGETHER",
-      "instruction": "She was in tears before the interview, but she knew she had to ___ before walking in.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🧩😤",
-      "hint": "It means to regain control of your emotions.",
+      "word": "PULL YOURSELF TOGETHER",
+      "clueType": "Composure",
+      "instruction": "Coach: 'Don't panic over one missed shot — take a breath, ___, and play the next ball.'",
+      "evidenceWords": [
+        "don't panic",
+        "take a breath"
+      ],
       "options": [
         "PULL YOURSELF TOGETHER",
         "MISS THE BOAT",
         "GIVE SOMEONE A PIECE OF YOUR MIND",
         "SPEAK OF THE DEVIL"
       ],
-      "explanation": "'Pull yourself together' means to calm down and regain composure, especially after being upset. \"Take a breath and pull yourself together — you've got this.\"",
       "correctAnswer": "PULL YOURSELF TOGETHER",
-      "origin": "In use since the 19th century, imagining scattered emotions as pieces that need to be gathered back into order.",
-      "contextSentence": "Take a breath and pull yourself together — you've got this.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Pull yourself together' means to calm down and regain composure, especially after being upset."
+      "correctAnswerIndex": 0,
+      "definition": "Calm down and regain emotional control after panicking or getting upset.",
+      "contextSentence": "Take a deep breath and pull yourself together before walking into the interview.",
+      "literalVsFigurative": "Literal: Gathering scattered puzzle pieces into one pile. | Figurative: Calm down and regain emotional control after panicking or getting upset.",
+      "nuanceDifference": "Works well as self-talk or firm coaching; soften gently for sensitive moments.",
+      "origin": "19th-century image of gathering scattered emotions back into steady composure.",
+      "synonyms": [
+        "regain composure",
+        "steady yourself"
+      ],
+      "hint": "Means calming down and getting focused again.",
+      "explanation": "'PULL YOURSELF TOGETHER' means calm down and regain emotional control after panicking or getting upset. Can sound harsh if barked at someone in deep grief — gentler as 'Take a breath and...'.",
+      "textToSpeak": "Take a breath and pull yourself together before the next play."
     },
     {
       "id": "VOC_IDIOMS_L10_MASTERY_Q3",
       "level": 10,
-      "word": "EASIER SAID THAN DONE",
-      "instruction": "Choose the idiom that matches the meaning.",
+      "cefr": "A2",
+      "difficulty": 1,
+      "subtype": "idioms",
       "interactionType": "choice",
-      "topicEmoji": "🗣️🧗",
-      "hint": "DEFINITION: Something that sounds simple to suggest but is actually hard to do.",
+      "word": "EASIER SAID THAN DONE",
+      "clueType": "Realism",
+      "instruction": "Friend: 'Just wake up at 5 a.m. every day!' You: 'Haha, ___ when you work late shifts.'",
+      "evidenceWords": [
+        "just wake up",
+        "work late shifts"
+      ],
       "options": [
         "EASIER SAID THAN DONE",
         "BREAK THE ICE",
         "BACK TO SQUARE ONE",
         "HIT THE SACK"
       ],
-      "explanation": "'Easier said than done' points out that an idea is harder to carry out in practice than it is to talk about. \"'Just relax,' she said. Easier said than done when your flight leaves in ten minutes.\"",
       "correctAnswer": "EASIER SAID THAN DONE",
-      "origin": "A centuries-old English proverb, recorded in similar form since at least the 1300s, contrasting speech with action.",
-      "contextSentence": "'Just relax,' she said. Easier said than done when your flight leaves in ten minutes.",
-      "literalVsFigurative": "Literal: Word-for-word meaning | Figurative: 'Easier said than done' points out that an idea is harder to carry out in practice than it is to talk about."
+      "correctAnswerIndex": 0,
+      "definition": "Sounds simple as advice, but is actually very difficult in real life.",
+      "contextSentence": "'Just ignore the noise and sleep,' he said — easier said than done on an overnight flight!",
+      "literalVsFigurative": "Literal: Speaking words effortlessly vs lifting a heavy boulder. | Figurative: Sounds simple as advice, but is actually very difficult in real life.",
+      "nuanceDifference": "Light, realistic reply when advice sounds simpler than real life.",
+      "origin": "Centuries-old English proverb contrasting quick advice with real-world effort.",
+      "synonyms": [
+        "harder in reality",
+        "simple in theory"
+      ],
+      "hint": "Means simple to suggest, hard to actually execute.",
+      "explanation": "'EASIER SAID THAN DONE' means sounds simple as advice, but is actually very difficult in real life. Only used when pushing back gently on oversimplified advice.",
+      "textToSpeak": "Waking up at five a.m. is easier said than done."
     }
   ]
 }

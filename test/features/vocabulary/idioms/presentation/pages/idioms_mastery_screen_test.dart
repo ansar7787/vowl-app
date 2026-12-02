@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,10 +7,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/network/network_info.dart';
-import 'package:vowl/core/presentation/game_mechanics/speaking/speak_to_confirm_overlay.dart';
+import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/game_feedback_card.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/ad_service.dart';
@@ -27,180 +30,186 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/pages/idioms_mastery_screen.dart';
-import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_option_chip.dart';
-import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_origin_card.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_mastery_swipe_deck.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
 
-class MockVocabularyBloc extends MockBloc<VocabularyEvent, VocabularyState>
+class _MockVocabularyBloc extends MockBloc<VocabularyEvent, VocabularyState>
     implements VocabularyBloc {}
 
-class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
+class _MockAuthBloc extends MockBloc<AuthEvent, AuthState>
+    implements AuthBloc {}
 
-class MockEconomyBloc extends MockBloc<EconomyEvent, EconomyState>
+class _MockEconomyBloc extends MockBloc<EconomyEvent, EconomyState>
     implements EconomyBloc {}
 
-class MockHapticService extends Mock implements HapticService {}
+class _MockHapticService extends Mock implements HapticService {}
 
-class MockSoundService extends Mock implements SoundService {}
+class _MockSoundService extends Mock implements SoundService {}
 
-class MockTtsService extends Mock implements TtsService {}
+class _MockTtsService extends Mock implements TtsService {}
 
-class MockAudioRecordingService extends Mock implements AudioRecordingService {}
+class _MockAudioRecordingService extends Mock
+    implements AudioRecordingService {}
 
-class MockSpeechService extends Mock implements SpeechService {}
+class _MockSpeechService extends Mock implements SpeechService {}
 
-class MockLocaleService extends Mock implements LocaleService {}
+class _MockLocaleService extends Mock implements LocaleService {}
 
-class MockAppLogger extends Mock implements AppLogger {}
+class _MockAppLogger extends Mock implements AppLogger {}
 
-class MockAnalyticsService extends Mock implements AnalyticsService {}
+class _MockAnalyticsService extends Mock implements AnalyticsService {}
 
-class MockAdService extends Mock implements AdService {}
+class _MockAdService extends Mock implements AdService {}
 
-class MockNetworkInfo extends Mock implements NetworkInfo {}
+class _MockNetworkInfo extends Mock implements NetworkInfo {}
 
-class FakeVocabularyEvent extends Fake implements VocabularyEvent {}
+class _FakeVocabularyEvent extends Fake implements VocabularyEvent {}
 
-class FakeVocabularyState extends Fake implements VocabularyState {}
+class _FakeVocabularyState extends Fake implements VocabularyState {}
 
-class FakeEconomyEvent extends Fake implements EconomyEvent {}
+class _FakeEconomyEvent extends Fake implements EconomyEvent {}
 
-class FakeEconomyState extends Fake implements EconomyState {}
+class _FakeEconomyState extends Fake implements EconomyState {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  SharedPreferences.setMockInitialValues({
-    'has_seen_briefing_idioms': true,
-  });
 
-  late MockVocabularyBloc mockVocabularyBloc;
-  late MockAuthBloc mockAuthBloc;
-  late MockEconomyBloc mockEconomyBloc;
-  late MockHapticService mockHapticService;
-  late MockSoundService mockSoundService;
-  late MockTtsService mockTtsService;
-  late MockAudioRecordingService mockAudioRecordingService;
-  late MockSpeechService mockSpeechService;
-  late MockLocaleService mockLocaleService;
-  late MockAppLogger mockAppLogger;
-  late MockAnalyticsService mockAnalyticsService;
-  late MockAdService mockAdService;
-  late MockNetworkInfo mockNetworkInfo;
-  late StreamController<VocabularyState> vocabularyStreamController;
+  late _MockVocabularyBloc mockVocabularyBloc;
+  late _MockAuthBloc mockAuthBloc;
+  late _MockEconomyBloc mockEconomyBloc;
+  late _MockHapticService mockHapticService;
+  late _MockSoundService mockSoundService;
+  late _MockTtsService mockTtsService;
+  late _MockAudioRecordingService mockAudioRecorder;
+  late _MockSpeechService mockSpeechService;
+  late _MockLocaleService mockLocaleService;
+  late _MockAppLogger mockAppLogger;
+  late _MockAnalyticsService mockAnalyticsService;
+  late _MockAdService mockAdService;
+  late _MockNetworkInfo mockNetworkInfo;
+  late StreamController<VocabularyState> streamController;
 
-  const testQuest = VocabularyQuest(
-    id: 'VOC_IDIOMS_L1_Q1',
+  const quest1 = VocabularyQuest(
+    id: 'VOC_IDIOMS_L1_MASTERY_Q1',
     type: QuestType.vocabulary,
     subtype: GameSubtype.idioms,
-    word: 'PIECE OF CAKE',
-    correctAnswer: 'PIECE OF CAKE',
-    options: ['PIECE OF CAKE', 'HIT THE ROAD', 'BREAK THE ICE', 'SAVE FOR A RAINY DAY'],
-    instruction: 'Select the idiom that matches the meaning.',
-    hint: "It's about food, but not about eating.",
-    explanation: "'Piece of cake' describes a task that takes almost no effort.",
-    literalVsFigurative:
-        'Literal: A slice of dessert | Figurative: Something effortless to accomplish.',
-    contextSentence: 'Don\'t stress about the test — it\'ll be a piece of cake.',
-    topicEmoji: '🍰😌',
-    origin: 'Recorded in American English since the 1930s.',
+    instruction: "Coworker: 'Worried?' You: 'No, it will be a ___.'",
     difficulty: 1,
+    clueType: 'Daily Life',
+    word: 'PIECE OF CAKE',
+    options: ['HIT THE ROAD', 'PIECE OF CAKE', 'BREAK THE ICE', 'TIME FLIES'],
+    correctAnswer: 'PIECE OF CAKE',
+    correctAnswerIndex: 1,
+    definition: 'Very easy to finish.',
+    explanation: "'Piece of cake' means effortless.",
+    literalVsFigurative: 'Literal: A dessert slice | Figurative: Effortless.',
+    nuanceDifference: 'Casual — avoid in formal reports.',
+    hint: 'A sweet dessert phrase.',
   );
 
-  final testLoadedState = VocabularyLoaded(
-    quests: const [testQuest],
+  const initialLoaded = VocabularyLoaded(
+    quests: [quest1],
     currentIndex: 0,
     livesRemaining: 3,
-    answerStatus: AnswerStatus.unanswered,
     wrongCount: 0,
     hintUsed: false,
-    isFinalFailure: false,
+    hintsAvailable: 2,
+    answerStatus: AnswerStatus.unanswered,
   );
 
   setUpAll(() {
-    registerFallbackValue(FakeVocabularyEvent());
-    registerFallbackValue(FakeVocabularyState());
-    registerFallbackValue(FakeEconomyEvent());
-    registerFallbackValue(FakeEconomyState());
+    registerFallbackValue(_FakeVocabularyEvent());
+    registerFallbackValue(_FakeVocabularyState());
+    registerFallbackValue(_FakeEconomyEvent());
+    registerFallbackValue(_FakeEconomyState());
     registerFallbackValue(const SubmitAnswer(true));
     registerFallbackValue(const SubmitAnswer(false));
-    registerFallbackValue(const NextQuestion());
-    registerFallbackValue(
-      const FetchVocabularyQuests(gameType: GameSubtype.idioms, level: 2),
-    );
+    registerFallbackValue(const VocabularyHintUsed());
   });
 
   setUp(() async {
     VowlMotion.lowAnimationModeOverride.value = true;
+    SharedPreferences.setMockInitialValues({'has_seen_briefing_idioms': true});
+    await di.sl.reset();
 
-    mockVocabularyBloc = MockVocabularyBloc();
-    mockAuthBloc = MockAuthBloc();
-    mockEconomyBloc = MockEconomyBloc();
-    mockHapticService = MockHapticService();
-    mockSoundService = MockSoundService();
-    mockTtsService = MockTtsService();
-    mockAudioRecordingService = MockAudioRecordingService();
-    mockSpeechService = MockSpeechService();
-    mockLocaleService = MockLocaleService();
-    mockAppLogger = MockAppLogger();
-    mockAnalyticsService = MockAnalyticsService();
-    mockAdService = MockAdService();
-    mockNetworkInfo = MockNetworkInfo();
+    mockVocabularyBloc = _MockVocabularyBloc();
+    mockAuthBloc = _MockAuthBloc();
+    mockEconomyBloc = _MockEconomyBloc();
+    mockHapticService = _MockHapticService();
+    mockSoundService = _MockSoundService();
+    mockTtsService = _MockTtsService();
+    mockAudioRecorder = _MockAudioRecordingService();
+    mockSpeechService = _MockSpeechService();
+    mockLocaleService = _MockLocaleService();
+    mockAppLogger = _MockAppLogger();
+    mockAnalyticsService = _MockAnalyticsService();
+    mockAdService = _MockAdService();
+    mockNetworkInfo = _MockNetworkInfo();
+    streamController = StreamController<VocabularyState>.broadcast();
 
-    vocabularyStreamController = StreamController<VocabularyState>.broadcast();
-
-    when(() => mockVocabularyBloc.state).thenReturn(testLoadedState);
-    when(() => mockVocabularyBloc.stream)
-        .thenAnswer((_) => vocabularyStreamController.stream);
+    when(() => mockVocabularyBloc.state).thenReturn(initialLoaded);
+    whenListen(
+      mockVocabularyBloc,
+      streamController.stream,
+      initialState: initialLoaded,
+    );
 
     when(() => mockAuthBloc.state).thenReturn(
       AuthState.authenticated(
         const UserEntity(
-          id: 'test_user_1',
-          email: 'test@vowl.app',
-          displayName: 'Mastery Tester',
+          id: 'u1',
+          email: 'u1@vowl.app',
+          displayName: 'Learner',
+          hintCount: 3,
         ),
       ),
     );
-    when(() => mockAuthBloc.stream).thenAnswer(
-      (_) => Stream.value(
-        AuthState.authenticated(
-          const UserEntity(
-            id: 'test_user_1',
-            email: 'test@vowl.app',
-            displayName: 'Mastery Tester',
-          ),
-        ),
-      ),
-    );
-
+    when(() => mockAuthBloc.stream).thenAnswer((_) => const Stream.empty());
     when(() => mockEconomyBloc.state).thenReturn(const EconomyState());
-    when(() => mockEconomyBloc.stream)
-        .thenAnswer((_) => Stream.value(const EconomyState()));
+    when(() => mockEconomyBloc.stream).thenAnswer((_) => const Stream.empty());
 
     when(() => mockHapticService.selection()).thenAnswer((_) async {});
     when(() => mockHapticService.success()).thenAnswer((_) async {});
     when(() => mockHapticService.error()).thenAnswer((_) async {});
-    when(() => mockSoundService.playCorrect(comboStep: any(named: 'comboStep')))
-        .thenAnswer((_) async {});
+    when(() => mockHapticService.light()).thenAnswer((_) async {});
+    when(() => mockHapticService.heavy()).thenAnswer((_) async {});
+
+    when(() => mockSoundService.playCorrect()).thenAnswer((_) async {});
+    when(
+      () => mockSoundService.playCorrect(comboStep: any(named: 'comboStep')),
+    ).thenAnswer((_) async {});
     when(() => mockSoundService.playWrong()).thenAnswer((_) async {});
+    when(() => mockSoundService.playTts(any())).thenAnswer((_) async {});
     when(() => mockSoundService.stopTts()).thenAnswer((_) async {});
     when(() => mockSoundService.stopAudio()).thenAnswer((_) async {});
+    when(() => mockSoundService.playHint()).thenAnswer((_) async {});
+    when(() => mockSoundService.playClick()).thenAnswer((_) async {});
+    when(() => mockSoundService.playLevelComplete()).thenAnswer((_) async {});
+    when(() => mockSoundService.playFile(any())).thenAnswer((_) async {});
+
+    when(
+      () => mockTtsService.isSpeakingNotifier,
+    ).thenReturn(ValueNotifier<bool>(false));
     when(() => mockTtsService.stop()).thenAnswer((_) async {});
-    when(() => mockTtsService.speak(any())).thenAnswer((_) async {});
+    when(
+      () => mockTtsService.speak(
+        any(),
+        rate: any(named: 'rate'),
+        locale: any(named: 'locale'),
+      ),
+    ).thenAnswer((_) async {});
+
+    when(() => mockAudioRecorder.hasPermission()).thenAnswer((_) async => true);
+    when(() => mockAudioRecorder.isRecording).thenReturn(false);
     when(() => mockSpeechService.isListening).thenReturn(false);
     when(() => mockSpeechService.isPlaying).thenReturn(false);
-    when(() => mockSpeechService.stop()).thenAnswer((_) async {});
-    when(() => mockSpeechService.cancel()).thenAnswer((_) async {});
-    when(() => mockSpeechService.initializeStt()).thenAnswer((_) async => true);
-    when(() => mockAudioRecordingService.isRecording).thenReturn(false);
-    when(() => mockLocaleService.currentLocale).thenReturn(const Locale('en'));
     when(() => mockNetworkInfo.isConnected).thenAnswer((_) async => true);
+    when(() => mockLocaleService.currentLocale).thenReturn(const Locale('en'));
 
-    await di.sl.reset();
     di.sl.registerSingleton<HapticService>(mockHapticService);
     di.sl.registerSingleton<SoundService>(mockSoundService);
     di.sl.registerSingleton<TtsService>(mockTtsService);
-    di.sl.registerSingleton<AudioRecordingService>(mockAudioRecordingService);
+    di.sl.registerSingleton<AudioRecordingService>(mockAudioRecorder);
     di.sl.registerSingleton<SpeechService>(mockSpeechService);
     di.sl.registerSingleton<LocaleService>(mockLocaleService);
     di.sl.registerSingleton<AppLogger>(mockAppLogger);
@@ -210,11 +219,11 @@ void main() {
   });
 
   tearDown(() async {
-    await vocabularyStreamController.close();
+    await streamController.close();
     await di.sl.reset();
   });
 
-  Widget buildTestableWidget(Widget child) {
+  Widget wrap(Widget child) {
     return MultiBlocProvider(
       providers: [
         BlocProvider<VocabularyBloc>.value(value: mockVocabularyBloc),
@@ -222,69 +231,105 @@ void main() {
         BlocProvider<EconomyBloc>.value(value: mockEconomyBloc),
       ],
       child: ScreenUtilInit(
-        designSize: const Size(375, 812),
-        builder: (context, _) => MaterialApp(
-          theme: AppTheme.darkTheme,
-          home: child,
-        ),
+        designSize: const Size(390, 844),
+        minTextAdapt: true,
+        builder: (_, _) => MaterialApp(theme: AppTheme.lightTheme, home: child),
       ),
     );
   }
 
   group('IdiomsMasteryScreen', () {
+    test('IdiomsMasteryScreen is a typedef alias for IdiomsScreen', () {
+      expect(IdiomsMasteryScreen, equals(IdiomsScreen));
+    });
+
     testWidgets(
-        'Stage 1: renders emoji clues and chips, answers correctly, unlocks Stage 2 bonus arena',
-        (tester) async {
-      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
-      tester.view.devicePixelRatio = 2.0;
+      'shows GameShimmerLoading on VocabularyLoading and GameErrorView on VocabularyError',
+      (tester) async {
+        when(
+          () => mockVocabularyBloc.state,
+        ).thenReturn(const VocabularyLoading());
+        await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(find.byType(GameShimmerLoading), findsOneWidget);
 
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
+        const errState = VocabularyError('Unable to load quests');
+        when(() => mockVocabularyBloc.state).thenReturn(errState);
+        streamController.add(errState);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.byType(GameErrorView), findsOneWidget);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
 
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const IdiomsMasteryScreen(level: 2),
-        ),
+    testWidgets(
+      'renders Rapid Idiom Swipe Rush, passes wrong card, and locks right card',
+      (tester) async {
+        await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        expect(find.byType(IdiomsMasterySwipeDeck), findsOneWidget);
+        expect(find.byType(SpeedChallengeTimer), findsOneWidget);
+        expect(find.text('HIT THE ROAD'), findsOneWidget);
+
+        // Tap Pass on wrong card 0 -> advances to PIECE OF CAKE (card 1)
+        await tester.ensureVisible(find.text('Pass'));
+        await tester.tap(find.text('Pass'));
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(find.text('PIECE OF CAKE'), findsOneWidget);
+
+        // Tap Lock In on PIECE OF CAKE -> submits true
+        await tester.ensureVisible(find.text('Lock In'));
+        await tester.tap(find.text('Lock In'));
+        await tester.pump(const Duration(milliseconds: 50));
+        verify(
+          () => mockVocabularyBloc.add(const SubmitAnswer(true)),
+        ).called(1);
+
+        const answeredCorrect = VocabularyLoaded(
+          quests: [quest1],
+          currentIndex: 0,
+          livesRemaining: 3,
+          answerStatus: AnswerStatus.correct,
+        );
+        when(() => mockVocabularyBloc.state).thenReturn(answeredCorrect);
+        streamController.add(answeredCorrect);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 600));
+
+        expect(find.byType(GameFeedbackCard), findsOneWidget);
+        expect(find.textContaining('Usage Note:'), findsOneWidget);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'anti-guess guard submits false when Lock In is tapped on wrong card',
+      (tester) async {
+        await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        // Top card is HIT THE ROAD (wrong) -> Lock In submits false
+        await tester.ensureVisible(find.text('Lock In'));
+        await tester.tap(find.text('Lock In'));
+        await tester.pump(const Duration(milliseconds: 50));
+        verify(
+          () => mockVocabularyBloc.add(const SubmitAnswer(false)),
+        ).called(1);
+      },
+    );
+
+    testWidgets('uses 16s timer at Level 100', (tester) async {
+      await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 100)));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      final timer = tester.widget<SpeedChallengeTimer>(
+        find.byType(SpeedChallengeTimer),
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(find.byType(IdiomsMasteryScreen), findsOneWidget);
-      expect(find.text('PIECE OF CAKE'), findsWidgets);
-
-      // Tap correct IdiomsOptionChip
-      final chipFinder = find.widgetWithText(IdiomsOptionChip, 'PIECE OF CAKE');
-      expect(chipFinder, findsOneWidget);
-      await tester.tap(chipFinder);
-      await tester.pump();
-
-      // Elapse submit timer & scroll animation timers
-      await tester.pump(const Duration(milliseconds: 650));
-      await tester.pump(const Duration(milliseconds: 350));
-      await tester.pump(const Duration(milliseconds: 650));
-
-      // Stage 2 Bonus Arena revealed
-      expect(
-        find.textContaining('BONUS XP ARENA'),
-        findsOneWidget,
-      );
-      expect(find.byType(IdiomsOriginCard), findsOneWidget);
-      expect(find.byType(SpeakToConfirmOverlay), findsOneWidget);
-
-      // Verify penalty-free skip in Mastery mode
-      final overlayFinder = find.byType(SpeakToConfirmOverlay);
-      expect(overlayFinder, findsOneWidget);
-      final overlay = tester.widget<SpeakToConfirmOverlay>(overlayFinder);
-
-      overlay.onSkipped.call();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      // Verifies that SubmitAnswer(true) was dispatched on skip (banking victory with 0 penalty)
-      verify(() => mockVocabularyBloc.add(any(that: isA<SubmitAnswer>()
-          .having((e) => e.isCorrect, 'isCorrect', true)))).called(1);
+      expect(timer.durationSeconds, 16);
     });
   });
 }

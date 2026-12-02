@@ -1,0 +1,277 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_beat_views.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_context_beat.dart';
+
+/// Interactive 3-beat "Metaphor Story Stepper" card for Idioms Learn Phase.
+class IdiomsLearnStepperCard extends StatelessWidget {
+  final IdiomLearnItem item;
+  final int currentIndex;
+  final int totalCount;
+  final int currentBeat;
+  final String? selectedReaction;
+  final bool? reactionCorrect;
+  final int shakeCount;
+  final bool isSpeaking;
+  final bool nudgeReaction;
+  final Color primaryColor;
+  final ValueChanged<int> onBeatTap;
+  final ValueChanged<String> onSpeak;
+  final ValueChanged<String> onSelectReaction;
+
+  const IdiomsLearnStepperCard({
+    super.key,
+    required this.item,
+    required this.currentIndex,
+    required this.totalCount,
+    required this.currentBeat,
+    required this.selectedReaction,
+    required this.reactionCorrect,
+    required this.shakeCount,
+    required this.isSpeaking,
+    required this.nudgeReaction,
+    required this.primaryColor,
+    required this.onBeatTap,
+    required this.onSpeak,
+    required this.onSelectReaction,
+  });
+
+  static const _beatLabels = ['1. Literal', '2. Real Meaning', '3. In Context'];
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final reduceMotion = VowlMotion.shouldReduceMotion(context);
+
+    return SingleChildScrollView(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _buildTopProgressRow(isDark),
+          SizedBox(height: 12.h),
+          _buildHeadlineCard(isDark, reduceMotion),
+          SizedBox(height: 12.h),
+          _buildBeatTabs(isDark),
+          SizedBox(height: 12.h),
+          RepaintBoundary(
+            child: AnimatedSwitcher(
+              duration: reduceMotion ? Duration.zero : VowlMotion.medium,
+              switchInCurve: VowlMotion.entranceCurve,
+              switchOutCurve: VowlMotion.exitCurve,
+              child: KeyedSubtree(
+                key: ValueKey('${item.id}_beat_$currentBeat'),
+                child: switch (currentBeat) {
+                  0 => IdiomsLearnBeat1Literal(
+                    item: item,
+                    primaryColor: primaryColor,
+                    isDark: isDark,
+                  ),
+                  1 => IdiomsLearnBeat2Meaning(
+                    item: item,
+                    primaryColor: primaryColor,
+                    isDark: isDark,
+                  ),
+                  _ => IdiomsLearnBeat3Context(
+                    item: item,
+                    primaryColor: primaryColor,
+                    isDark: isDark,
+                    reduceMotion: reduceMotion,
+                    nudgeReaction: nudgeReaction,
+                    shakeCount: shakeCount,
+                    selectedReaction: selectedReaction,
+                    reactionCorrect: reactionCorrect,
+                    onSpeak: onSpeak,
+                    onSelectReaction: onSelectReaction,
+                  ),
+                },
+              ),
+            ),
+          ),
+          SizedBox(height: 20.h),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTopProgressRow(bool isDark) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Flexible(
+          child: Text(
+            'IDIOM ${currentIndex + 1} OF $totalCount',
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.0,
+              color: primaryColor,
+            ),
+          ),
+        ),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+          decoration: BoxDecoration(
+            color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.1),
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(color: primaryColor.withValues(alpha: 0.3)),
+          ),
+          child: Text(
+            item.topicTag,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 11.sp,
+              fontWeight: FontWeight.w700,
+              color: primaryColor,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildHeadlineCard(bool isDark, bool reduceMotion) {
+    final speakerButton = ScaleButton(
+      onTap: () => onSpeak(item.word),
+      child: Container(
+        constraints: BoxConstraints(minWidth: 48.r, minHeight: 48.r),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: isSpeaking
+              ? primaryColor
+              : primaryColor.withValues(alpha: isDark ? 0.2 : 0.12),
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: primaryColor.withValues(alpha: 0.4)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              isSpeaking ? Icons.graphic_eq_rounded : Icons.volume_up_rounded,
+              size: 20.r,
+              color: isSpeaking ? Colors.white : primaryColor,
+            ),
+            SizedBox(width: 6.w),
+            Text(
+              isSpeaking ? 'Speaking' : 'Hear',
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w700,
+                color: isSpeaking ? Colors.white : primaryColor,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    return Container(
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.slate900 : Colors.white,
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(
+          color: primaryColor.withValues(alpha: isDark ? 0.35 : 0.25),
+          width: 1.5,
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.register,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? AppColors.slate400 : AppColors.slate600,
+                  ),
+                ),
+                SizedBox(height: 4.h),
+                Text(
+                  item.word,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 22.sp,
+                    fontWeight: FontWeight.w800,
+                    height: 1.2,
+                    color: isDark ? Colors.white : AppColors.slate900,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(width: 12.w),
+          (!reduceMotion && isSpeaking)
+              ? speakerButton
+                    .animate(onPlay: (c) => c.repeat(reverse: true))
+                    .scale(
+                      begin: const Offset(1.0, 1.0),
+                      end: const Offset(1.05, 1.05),
+                      duration: 450.ms,
+                    )
+              : speakerButton,
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBeatTabs(bool isDark) {
+    return Row(
+      children: List.generate(_beatLabels.length, (idx) {
+        final active = idx == currentBeat;
+        final visited = idx <= currentBeat;
+        return Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(right: idx < 2 ? 8.w : 0),
+            child: ScaleButton(
+              onTap: () => onBeatTap(idx),
+              child: Container(
+                constraints: BoxConstraints(minHeight: 44.h),
+                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
+                decoration: BoxDecoration(
+                  color: active
+                      ? primaryColor
+                      : (visited
+                            ? primaryColor.withValues(alpha: 0.12)
+                            : (isDark ? AppColors.slate900 : Colors.white)),
+                  borderRadius: BorderRadius.circular(12.r),
+                  border: Border.all(
+                    color: active
+                        ? primaryColor
+                        : (isDark ? AppColors.slate800 : AppColors.slate200),
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    _beatLabels[idx],
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w700,
+                      color: active
+                          ? Colors.white
+                          : (isDark ? AppColors.slate300 : AppColors.slate700),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }),
+    );
+  }
+}

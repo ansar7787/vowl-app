@@ -3,1624 +3,1806 @@
   "phase": "practice",
   "batchIndex": 1,
   "levels": "1-10",
+  "cefr": "A2",
+  "difficulty": 1,
   "quests": [
     {
       "id": "VOC_IDIOMS_L1_PRACTICE_Q1",
       "level": 1,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "PIECE OF CAKE",
-      "conceptTitle": "Idiom Gym: PIECE OF CAKE",
-      "targetKeyword": "PIECE OF CAKE",
+      "conceptTitle": "Idiom Workshop: PIECE OF CAKE",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Piece of cake describes a task that takes almost no effort.\"?",
-          "options": [
-            "PIECE OF CAKE",
-            "SAVE FOR A RAINY DAY",
-            "HIT THE ROAD",
-            "BREAK THE ICE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "PIECE OF CAKE",
+          "question": "Spin the reels to lock the exact idiom:",
+          "sentencePrefix": "Don't worry about setting up the projector — it's a",
+          "sentenceSuffix": ".",
+          "connectorWords": [
+            "of"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "piece",
+                "slice",
+                "bit"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "cake",
+                "pie",
+                "bread"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "PIECE OF CAKE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"PIECE OF CAKE\" matches this exact figurative meaning.",
-            "Not quite. \"SAVE FOR A RAINY DAY\" has a different figurative meaning. Try again!",
-            "Not quite. \"HIT THE ROAD\" has a different figurative meaning. Try again!",
-            "Not quite. \"BREAK THE ICE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "It's about food, but not about eating."
+          "hint": "Think of a soft baked dessert, and never say 'slice'.",
+          "feedbackIfWrong": "English always says 'piece of cake' — never 'slice of cake' or 'piece of pie'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Don't stress about the driving test — after all that practice, it'll be a piece of cake.\", is \"PIECE OF CAKE\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "PIECE OF CAKE",
+          "question": "Tap the message where a native speaker uses 'PIECE OF CAKE' naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "After three weeks of practice, the final presentation was a piece of cake.",
+            "Please cut me a piece of cake for the birthday celebration at 4 p.m.",
+            "Dear Board of Directors, Q4 compliance auditing was a piece of cake."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "After three weeks of practice, the final presentation was a piece of cake.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Describing a smooth presentation after practice is completely natural.",
+            "Wait — that's literal dessert, not the figurative idiom!",
+            "Too informal for a formal board report — use 'straightforward' there."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"PIECE OF CAKE\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "PIECE OF CAKE",
-          "feedbackIfWrong": "The idiom that fits this context is \"PIECE OF CAKE\".",
-          "hint": "It's about food, but not about eating."
+          "hint": "Look for a casual comment about something feeling easy, not actual food."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L1_PRACTICE_Q2",
       "level": 1,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "UNDER THE WEATHER",
-      "conceptTitle": "Idiom Gym: UNDER THE WEATHER",
-      "targetKeyword": "UNDER THE WEATHER",
+      "conceptTitle": "Idiom Workshop: UNDER THE WEATHER",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "I caught a cold and had to skip the party because I was feeling ___.",
-          "options": [
-            "UNDER THE WEATHER",
-            "ON THE SAME PAGE",
-            "OVER THE MOON",
-            "OUT OF THE BLUE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "UNDER THE WEATHER",
+          "question": "Lock the exact phrase for feeling mildly ill:",
+          "sentencePrefix": "I'm feeling a little",
+          "sentenceSuffix": "today, so I'm staying home to rest.",
+          "connectorWords": [
+            "the"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "under",
+                "below",
+                "inside"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "weather",
+                "storm",
+                "clouds"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "UNDER THE WEATHER",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"UNDER THE WEATHER\" matches this exact figurative meaning.",
-            "Not quite. \"ON THE SAME PAGE\" has a different figurative meaning. Try again!",
-            "Not quite. \"OVER THE MOON\" has a different figurative meaning. Try again!",
-            "Not quite. \"OUT OF THE BLUE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "Think about how sailors used to describe seasickness."
+          "hint": "Think of sailors resting below deck away from rough conditions.",
+          "feedbackIfWrong": "The fixed expression is always 'under the weather', never 'below' or 'storm'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"I'm a bit under the weather today, so I might leave the meeting early.\", is \"UNDER THE WEATHER\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "UNDER THE WEATHER",
+          "question": "Tap the message where 'UNDER THE WEATHER' is used naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Hey team, I'm a bit under the weather this morning, so I'll join on video.",
+            "Grab an umbrella before stepping out under the weather right now.",
+            "The patient was rushed to the ER feeling under the weather."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Hey team, I'm a bit under the weather this morning, so I'll join on video.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Perfect! It's the classic polite way to tell coworkers you have a mild cold.",
+            "Literal trap — you don't step outside 'under the weather' for rain.",
+            "Too mild for an ER emergency — save it for everyday colds or fatigue."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"UNDER THE WEATHER\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "UNDER THE WEATHER",
-          "feedbackIfWrong": "The idiom that fits this context is \"UNDER THE WEATHER\".",
-          "hint": "Think about how sailors used to describe seasickness."
+          "hint": "Pick the polite workplace update about a mild illness."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L1_PRACTICE_Q3",
       "level": 1,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "HIT THE SACK",
-      "conceptTitle": "Idiom Gym: HIT THE SACK",
-      "targetKeyword": "HIT THE SACK",
+      "conceptTitle": "Idiom Workshop: HIT THE SACK",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Hit the sack simply means to go to bed.\"?",
-          "options": [
-            "HIT THE SACK",
-            "KEEP AN EYE ON",
-            "MAKE UP YOUR MIND",
-            "CALL IT A DAY"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "HIT THE SACK",
+          "question": "Lock the natural bedtime idiom:",
+          "sentencePrefix": "It's almost 1 a.m. — I really need to",
+          "sentenceSuffix": "before tomorrow's shift.",
+          "connectorWords": [
+            "the"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "hit",
+                "beat",
+                "kick"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "sack",
+                "pillow",
+                "sheet"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "HIT THE SACK",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"HIT THE SACK\" matches this exact figurative meaning.",
-            "Not quite. \"KEEP AN EYE ON\" has a different figurative meaning. Try again!",
-            "Not quite. \"MAKE UP YOUR MIND\" has a different figurative meaning. Try again!",
-            "Not quite. \"CALL IT A DAY\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Go to bed for the night."
+          "hint": "Old mattresses used to be straw-filled cloth bags.",
+          "feedbackIfWrong": "Native speakers say 'hit the sack', never 'beat the pillow'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"It's almost midnight — I should hit the sack before my flight.\", is \"HIT THE SACK\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "HIT THE SACK",
+          "question": "Tap the message where 'HIT THE SACK' fits naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Long drive today! I'm exhausted and about to hit the sack.",
+            "Please hit the sack of potatoes onto the kitchen counter.",
+            "Dear Professor, I must hit the sack prior to submitting my thesis."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Long drive today! I'm exhausted and about to hit the sack.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Natural and casual — ideal when telling friends you're heading to bed.",
+            "Literal trap — that's an actual bag of potatoes.",
+            "Way too slangy for an email to a professor."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"HIT THE SACK\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "HIT THE SACK",
-          "feedbackIfWrong": "The idiom that fits this context is \"HIT THE SACK\".",
-          "hint": "DEFINITION: Go to bed for the night."
+          "hint": "Look for a casual, tired end-of-day message."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L2_PRACTICE_Q1",
       "level": 2,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "BREAK A LEG",
-      "conceptTitle": "Idiom Gym: BREAK A LEG",
-      "targetKeyword": "BREAK A LEG",
+      "conceptTitle": "Idiom Workshop: BREAK A LEG",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Break a leg is a way of wishing a performer good luck.\"?",
-          "options": [
-            "BREAK A LEG",
-            "BITE THE BULLET",
-            "MISS THE BOAT",
-            "OUT OF THE BLUE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "BREAK A LEG",
+          "question": "Spin the reels to build the pre-show wish:",
+          "sentencePrefix": "You're going to nail this concert —",
+          "sentenceSuffix": "out there!",
+          "connectorWords": [
+            "a"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "break",
+                "snap",
+                "twist"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "leg",
+                "arm",
+                "foot"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "BREAK A LEG",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"BREAK A LEG\" matches this exact figurative meaning.",
-            "Not quite. \"BITE THE BULLET\" has a different figurative meaning. Try again!",
-            "Not quite. \"MISS THE BOAT\" has a different figurative meaning. Try again!",
-            "Not quite. \"OUT OF THE BLUE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "A phrase performers say to each other right before a show."
+          "hint": "An old theater superstition wishing performers success.",
+          "feedbackIfWrong": "Only 'break a leg' carries this friendly wish — 'snap' or 'foot' sounds alarming!"
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Break a leg out there tonight — the whole cast has worked so hard.\", is \"BREAK A LEG\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "BREAK A LEG",
+          "question": "Tap the scene where 'BREAK A LEG' works naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "First night on stage tonight! Deep breath — break a leg!",
+            "Careful on those icy stairs outside so you don't break a leg.",
+            "Sorry to hear your cousin is in a cast — break a leg!"
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "First night on stage tonight! Deep breath — break a leg!",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Performers and speakers use this warmly right before going live.",
+            "That's a literal safety warning about ice, not the idiom.",
+            "Ouch — never say this when someone actually got hurt!"
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"BREAK A LEG\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "BREAK A LEG",
-          "feedbackIfWrong": "The idiom that fits this context is \"BREAK A LEG\".",
-          "hint": "A phrase performers say to each other right before a show."
+          "hint": "Pick the encouraging message right before a performance."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L2_PRACTICE_Q2",
       "level": 2,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "ONCE IN A BLUE MOON",
-      "conceptTitle": "Idiom Gym: ONCE IN A BLUE MOON",
-      "targetKeyword": "ONCE IN A BLUE MOON",
+      "conceptTitle": "Idiom Workshop: ONCE IN A BLUE MOON",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "We only get snow here ___, so the kids were thrilled.",
-          "options": [
-            "ONCE IN A BLUE MOON",
-            "TAKE A RAIN CHECK",
-            "GET COLD FEET",
-            "HIT THE NAIL ON THE HEAD"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "ONCE IN A BLUE MOON",
+          "question": "Lock the exact idiom meaning 'very rarely':",
+          "sentencePrefix": "She hates cooking, so she bakes only once in a",
+          "sentenceSuffix": ".",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "blue",
+                "silver",
+                "full"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "moon",
+                "night",
+                "star"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "ONCE IN A BLUE MOON",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"ONCE IN A BLUE MOON\" matches this exact figurative meaning.",
-            "Not quite. \"TAKE A RAIN CHECK\" has a different figurative meaning. Try again!",
-            "Not quite. \"GET COLD FEET\" has a different figurative meaning. Try again!",
-            "Not quite. \"HIT THE NAIL ON THE HEAD\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "It's about how rarely something happens, not about color."
+          "hint": "Refers to an uncommon lunar calendar event.",
+          "feedbackIfWrong": "The fixed phrase is 'once in a blue moon', never 'silver moon' or 'full night'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"He visits his hometown once in a blue moon, maybe once every few years.\", is \"ONCE IN A BLUE MOON\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "ONCE IN A BLUE MOON",
+          "question": "Tap the sentence using 'ONCE IN A BLUE MOON' accurately:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "My cousin lives in Tokyo, so we meet up once in a blue moon.",
+            "I brush my teeth once in a blue moon, every morning and night.",
+            "Look at the telescope — the sky turned once in a blue moon."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "My cousin lives in Tokyo, so we meet up once in a blue moon.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Correct! Meeting rarely because someone lives far away fits perfectly.",
+            "Daily habits are the opposite of rare!",
+            "Grammatically broken — 'once in a blue moon' describes frequency, not color."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"ONCE IN A BLUE MOON\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "ONCE IN A BLUE MOON",
-          "feedbackIfWrong": "The idiom that fits this context is \"ONCE IN A BLUE MOON\".",
-          "hint": "It's about how rarely something happens, not about color."
+          "hint": "Choose the event that happens only every few years."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L2_PRACTICE_Q3",
       "level": 2,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "ON THE SAME PAGE",
-      "conceptTitle": "Idiom Gym: ON THE SAME PAGE",
-      "targetKeyword": "ON THE SAME PAGE",
+      "conceptTitle": "Idiom Workshop: ON THE SAME PAGE",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"On the same page means everyone shares the same understanding.\"?",
-          "options": [
-            "ON THE SAME PAGE",
-            "SPEAK OF THE DEVIL",
-            "GIVE SOMEONE A PIECE OF YOUR MIND",
-            "BACK TO SQUARE ONE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "ON THE SAME PAGE",
+          "question": "Lock the teamwork idiom for shared understanding:",
+          "sentencePrefix": "Let's review the schedule so everyone is on the",
+          "sentenceSuffix": ".",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "same",
+                "right",
+                "first"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "page",
+                "line",
+                "book"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "ON THE SAME PAGE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"ON THE SAME PAGE\" matches this exact figurative meaning.",
-            "Not quite. \"SPEAK OF THE DEVIL\" has a different figurative meaning. Try again!",
-            "Not quite. \"GIVE SOMEONE A PIECE OF YOUR MIND\" has a different figurative meaning. Try again!",
-            "Not quite. \"BACK TO SQUARE ONE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Having the same understanding or opinion as someone else."
+          "hint": "Two teammates looking at identical information together.",
+          "feedbackIfWrong": "Always 'on the same page', never 'same line' or 'first book'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Before we launch, let's make sure the whole team is on the same page about the timeline.\", is \"ON THE SAME PAGE\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "ON THE SAME PAGE",
+          "question": "Tap the message where 'ON THE SAME PAGE' sounds natural:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Let's sync for five minutes so marketing and sales are on the same page.",
+            "Turn to chapter three so our textbooks are on the same page.",
+            "I spilled coffee on the same page of my notebook."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Let's sync for five minutes so marketing and sales are on the same page.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Teams use this constantly to confirm alignment.",
+            "Close to literal — when talking about actual books, just say 'the same page' without 'on'.",
+            "Literal spill — not the idiom."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"ON THE SAME PAGE\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "ON THE SAME PAGE",
-          "feedbackIfWrong": "The idiom that fits this context is \"ON THE SAME PAGE\".",
-          "hint": "DEFINITION: Having the same understanding or opinion as someone else."
+          "hint": "Pick the workplace alignment message."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L3_PRACTICE_Q1",
       "level": 3,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "COST AN ARM AND A LEG",
-      "conceptTitle": "Idiom Gym: COST AN ARM AND A LEG",
-      "targetKeyword": "COST AN ARM AND A LEG",
+      "conceptTitle": "Idiom Workshop: COST AN ARM AND A LEG",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "The new laptop looked great, but it cost ___.",
-          "options": [
-            "COST AN ARM AND A LEG",
-            "TIME FLIES",
-            "SAVE FOR A RAINY DAY",
-            "IN THE SAME BOAT"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "COST AN ARM AND A LEG",
+          "question": "Spin the reels for the idiom meaning 'way too expensive':",
+          "sentencePrefix": "Fixing that vintage car is going to cost an",
+          "sentenceSuffix": ".",
+          "connectorWords": [
+            "and a"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "arm",
+                "hand",
+                "eye"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "leg",
+                "foot",
+                "knee"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "COST AN ARM AND A LEG",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"COST AN ARM AND A LEG\" matches this exact figurative meaning.",
-            "Not quite. \"TIME FLIES\" has a different figurative meaning. Try again!",
-            "Not quite. \"SAVE FOR A RAINY DAY\" has a different figurative meaning. Try again!",
-            "Not quite. \"IN THE SAME BOAT\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "It describes a price, and it isn't a compliment."
+          "hint": "Exaggerates paying with two major limbs.",
+          "feedbackIfWrong": "English pairs 'arm and a leg' — never 'hand and foot' for high prices."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Renting downtown costs an arm and a leg these days.\", is \"COST AN ARM AND A LEG\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "COST AN ARM AND A LEG",
+          "question": "Tap the message using 'COST AN ARM AND A LEG' naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "We loved the neighborhood, but rent there costs an arm and a leg.",
+            "Quarterly infrastructure depreciation cost an arm and a leg in Q2.",
+            "My phone was free — it really cost an arm and a leg!"
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "We loved the neighborhood, but rent there costs an arm and a leg.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Natural and expressive! Rent and travel are classic uses.",
+            "Too casual for an accounting ledger.",
+            "Contradicts itself — free things don't cost an arm and a leg."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"COST AN ARM AND A LEG\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "COST AN ARM AND A LEG",
-          "feedbackIfWrong": "The idiom that fits this context is \"COST AN ARM AND A LEG\".",
-          "hint": "It describes a price, and it isn't a compliment."
+          "hint": "Look for a real complaint about a high price."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L3_PRACTICE_Q2",
       "level": 3,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "SPILL THE BEANS",
-      "conceptTitle": "Idiom Gym: SPILL THE BEANS",
-      "targetKeyword": "SPILL THE BEANS",
+      "conceptTitle": "Idiom Workshop: SPILL THE BEANS",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Spill the beans means to give away a secret.\"?",
-          "options": [
-            "SPILL THE BEANS",
-            "EASIER SAID THAN DONE",
-            "MISS THE BOAT",
-            "PULL YOURSELF TOGETHER"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "SPILL THE BEANS",
+          "question": "Lock the phrase for giving away a secret:",
+          "sentencePrefix": "We haven't announced the move yet, so please don't",
+          "sentenceSuffix": ".",
+          "connectorWords": [
+            "the"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "spill",
+                "pour",
+                "drop"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "beans",
+                "peas",
+                "seeds"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "SPILL THE BEANS",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"SPILL THE BEANS\" matches this exact figurative meaning.",
-            "Not quite. \"EASIER SAID THAN DONE\" has a different figurative meaning. Try again!",
-            "Not quite. \"MISS THE BOAT\" has a different figurative meaning. Try again!",
-            "Not quite. \"PULL YOURSELF TOGETHER\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Reveal secret information, often by accident."
+          "hint": "A playful kitchen image for letting secret info slip out.",
+          "feedbackIfWrong": "Always 'spill the beans' — never 'drop the peas' or 'pour the seeds'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Please don't spill the beans about the surprise party!\", is \"SPILL THE BEANS\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "SPILL THE BEANS",
+          "question": "Tap the message where 'SPILL THE BEANS' is an idiom:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Okay, you look too excited — spill the beans, what's the good news?",
+            "Sweep the floor! You managed to spill the beans all over the pantry.",
+            "Per NDA Section 4, employees shall not spill the beans to competitors."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Okay, you look too excited — spill the beans, what's the good news?",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Great! Asking a friend to share exciting secret news is spot-on.",
+            "Literal trap — that's an actual kitchen mess.",
+            "Way too playful for a legal NDA contract."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"SPILL THE BEANS\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "SPILL THE BEANS",
-          "feedbackIfWrong": "The idiom that fits this context is \"SPILL THE BEANS\".",
-          "hint": "DEFINITION: Reveal secret information, often by accident."
+          "hint": "Pick the playful chat asking someone to share a secret."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L3_PRACTICE_Q3",
       "level": 3,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "HIT THE ROAD",
-      "conceptTitle": "Idiom Gym: HIT THE ROAD",
-      "targetKeyword": "HIT THE ROAD",
+      "conceptTitle": "Idiom Workshop: HIT THE ROAD",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Hit the road means to set off on a trip or leave a place.\"?",
-          "options": [
-            "HIT THE ROAD",
-            "GET COLD FEET",
-            "BREAK THE ICE",
-            "HIT THE NAIL ON THE HEAD"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "HIT THE ROAD",
+          "question": "Spin the reels for the travel departure idiom:",
+          "sentencePrefix": "Bags are packed — let's",
+          "sentenceSuffix": "before rush hour starts.",
+          "connectorWords": [
+            "the"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "hit",
+                "beat",
+                "touch"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "road",
+                "path",
+                "lane"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "HIT THE ROAD",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"HIT THE ROAD\" matches this exact figurative meaning.",
-            "Not quite. \"GET COLD FEET\" has a different figurative meaning. Try again!",
-            "Not quite. \"BREAK THE ICE\" has a different figurative meaning. Try again!",
-            "Not quite. \"HIT THE NAIL ON THE HEAD\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Leave and begin a journey."
+          "hint": "Common phrase when starting a drive or trip.",
+          "feedbackIfWrong": "English always uses 'hit the road', never 'touch the lane'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"It's getting late — we should hit the road if we want to beat traffic.\", is \"HIT THE ROAD\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "HIT THE ROAD",
+          "question": "Tap the message where 'HIT THE ROAD' fits naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Thanks for hosting us! We'd better hit the road before dark.",
+            "The construction crew used heavy hammers to hit the road.",
+            "Flight 402 will hit the road from Gate B12 at 14:30."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Thanks for hosting us! We'd better hit the road before dark.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Natural and warm — classic way to say goodbye before driving home.",
+            "Literal trap — construction work on pavement.",
+            "Airplanes don't hit the road — they depart or take off!"
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"HIT THE ROAD\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "HIT THE ROAD",
-          "feedbackIfWrong": "The idiom that fits this context is \"HIT THE ROAD\".",
-          "hint": "DEFINITION: Leave and begin a journey."
+          "hint": "Pick the goodbye message before starting a drive."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L4_PRACTICE_Q1",
       "level": 4,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "BREAK THE ICE",
-      "conceptTitle": "Idiom Gym: BREAK THE ICE",
-      "targetKeyword": "BREAK THE ICE",
+      "conceptTitle": "Idiom Workshop: BREAK THE ICE",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Break the ice means to relieve awkwardness, especially when people first meet.\"?",
-          "options": [
-            "BREAK THE ICE",
-            "CALL IT A DAY",
-            "OUT OF THE BLUE",
-            "BACK TO SQUARE ONE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "BREAK THE ICE",
+          "question": "Lock the social phrase for easing awkward silence:",
+          "sentencePrefix": "Asking about weekend plans is an easy way to",
+          "sentenceSuffix": ".",
+          "connectorWords": [
+            "the"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "break",
+                "crack",
+                "melt"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "ice",
+                "snow",
+                "frost"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "BREAK THE ICE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"BREAK THE ICE\" matches this exact figurative meaning.",
-            "Not quite. \"CALL IT A DAY\" has a different figurative meaning. Try again!",
-            "Not quite. \"OUT OF THE BLUE\" has a different figurative meaning. Try again!",
-            "Not quite. \"BACK TO SQUARE ONE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Do or say something to ease tension in an awkward social moment."
+          "hint": "Inspired by ships clearing a path through frozen water.",
+          "feedbackIfWrong": "The fixed idiom is 'break the ice' — never 'melt the frost'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"The host asked everyone to share a fun fact to break the ice.\", is \"BREAK THE ICE\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "BREAK THE ICE",
+          "question": "Tap the message where 'BREAK THE ICE' is used naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Nobody knew each other at the workshop, so we shared fun facts to break the ice.",
+            "Use a spoon to break the ice in your lemonade glass.",
+            "She broke the ice with her boss after working together for 15 years."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Nobody knew each other at the workshop, so we shared fun facts to break the ice.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Perfect! Easing first-meeting awkwardness is the exact use.",
+            "Literal trap — physical ice in a drink.",
+            "You don't break the ice with someone you've known closely for 15 years."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"BREAK THE ICE\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "BREAK THE ICE",
-          "feedbackIfWrong": "The idiom that fits this context is \"BREAK THE ICE\".",
-          "hint": "DEFINITION: Do or say something to ease tension in an awkward social moment."
+          "hint": "Pick the scene with strangers meeting for the first time."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L4_PRACTICE_Q2",
       "level": 4,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "TIME FLIES",
-      "conceptTitle": "Idiom Gym: TIME FLIES",
-      "targetKeyword": "TIME FLIES",
+      "conceptTitle": "Idiom Workshop: TIME FLIES",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "I sat down to answer one email, and suddenly it was 6 p.m. — ___!",
-          "options": [
-            "TIME FLIES",
-            "TAKE A RAIN CHECK",
-            "HIT THE SACK",
-            "GIVE SOMEONE A PIECE OF YOUR MIND"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "TIME FLIES",
+          "question": "Lock the classic phrase for fast-moving time:",
+          "sentencePrefix": "",
+          "sentenceSuffix": "when you're caught up in a great book.",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "Time",
+                "Hour",
+                "Clock"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "flies",
+                "runs",
+                "jumps"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "TIME FLIES",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"TIME FLIES\" matches this exact figurative meaning.",
-            "Not quite. \"TAKE A RAIN CHECK\" has a different figurative meaning. Try again!",
-            "Not quite. \"HIT THE SACK\" has a different figurative meaning. Try again!",
-            "Not quite. \"GIVE SOMEONE A PIECE OF YOUR MIND\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "It's a comment people make when they're surprised by how much time has passed."
+          "hint": "Two short words meaning hours disappear quickly.",
+          "feedbackIfWrong": "English always says 'Time flies', never 'Clock jumps' or 'Hour runs'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Time flies when you're having fun — I can't believe the trip is already over.\", is \"TIME FLIES\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "TIME FLIES",
+          "question": "Tap the message where 'TIME FLIES' fits naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Can't believe the summer internship ends tomorrow — time flies!",
+            "I've been stuck in this DMV line for three hours — time flies!",
+            "Look at that alarm clock — time flies out the window."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Can't believe the summer internship ends tomorrow — time flies!",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Looking back and feeling surprised by how fast a season passed.",
+            "Waiting impatiently in a slow line feels the opposite!",
+            "Literal trap — clocks don't actually fly."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"TIME FLIES\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "TIME FLIES",
-          "feedbackIfWrong": "The idiom that fits this context is \"TIME FLIES\".",
-          "hint": "It's a comment people make when they're surprised by how much time has passed."
+          "hint": "Pick the positive reflection on how fast an experience went."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L4_PRACTICE_Q3",
       "level": 4,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "MISS THE BOAT",
-      "conceptTitle": "Idiom Gym: MISS THE BOAT",
-      "targetKeyword": "MISS THE BOAT",
+      "conceptTitle": "Idiom Workshop: MISS THE BOAT",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Miss the boat means to fail to take advantage of a chance in time.\"?",
-          "options": [
-            "MISS THE BOAT",
-            "BITE THE BULLET",
-            "MAKE UP YOUR MIND",
-            "SPILL THE BEANS"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "MISS THE BOAT",
+          "question": "Spin the reels for losing an opportunity:",
+          "sentencePrefix": "Wait any longer to book those cheap flights and you'll",
+          "sentenceSuffix": ".",
+          "connectorWords": [
+            "the"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "miss",
+                "lose",
+                "skip"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "boat",
+                "train",
+                "bus"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "MISS THE BOAT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"MISS THE BOAT\" matches this exact figurative meaning.",
-            "Not quite. \"BITE THE BULLET\" has a different figurative meaning. Try again!",
-            "Not quite. \"MAKE UP YOUR MIND\" has a different figurative meaning. Try again!",
-            "Not quite. \"SPILL THE BEANS\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Lose an opportunity by acting too late."
+          "hint": "Picture watching a ship sail away from the harbor.",
+          "feedbackIfWrong": "English specifically uses 'miss the boat' — never 'lose the bus' for lost chances."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Early bird tickets sold out — I guess we missed the boat on that discount.\", is \"MISS THE BOAT\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "MISS THE BOAT",
+          "question": "Tap the message where 'MISS THE BOAT' is used idiomatically:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "By the time we sent our proposal, they'd hired another agency — we missed the boat.",
+            "Hurry down to Pier 4 or we'll miss the boat to the island.",
+            "She missed the boat because she arrived two weeks early."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "By the time we sent our proposal, they'd hired another agency — we missed the boat.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Exactly right! Losing a business opportunity by acting late.",
+            "Literal trap — catching an actual ferry at a pier.",
+            "Arriving early can't cause you to miss an opportunity!"
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"MISS THE BOAT\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "MISS THE BOAT",
-          "feedbackIfWrong": "The idiom that fits this context is \"MISS THE BOAT\".",
-          "hint": "DEFINITION: Lose an opportunity by acting too late."
+          "hint": "Pick the lost business or deadline chance."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L5_PRACTICE_Q1",
       "level": 5,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "BITE THE BULLET",
-      "conceptTitle": "Idiom Gym: BITE THE BULLET",
-      "targetKeyword": "BITE THE BULLET",
+      "conceptTitle": "Idiom Workshop: BITE THE BULLET",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Bite the bullet means to accept a difficult or painful situation and get on with it.\"?",
-          "options": [
-            "BITE THE BULLET",
-            "HIT THE ROAD",
-            "ON THE SAME PAGE",
-            "KEEP AN EYE ON"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "BITE THE BULLET",
+          "question": "Lock the phrase for tackling an unpleasant task:",
+          "sentencePrefix": "The dentist appointment won't schedule itself — let's",
+          "sentenceSuffix": "and book it.",
+          "connectorWords": [
+            "the"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "bite",
+                "chew",
+                "eat"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "bullet",
+                "metal",
+                "stone"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "BITE THE BULLET",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"BITE THE BULLET\" matches this exact figurative meaning.",
-            "Not quite. \"HIT THE ROAD\" has a different figurative meaning. Try again!",
-            "Not quite. \"ON THE SAME PAGE\" has a different figurative meaning. Try again!",
-            "Not quite. \"KEEP AN EYE ON\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Force yourself to do something unpleasant that can't be avoided."
+          "hint": "Means accepting temporary discomfort to get something done.",
+          "feedbackIfWrong": "Always 'bite the bullet', never 'chew the stone'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"I hate calling customer service, but I'll just bite the bullet and get it done.\", is \"BITE THE BULLET\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "BITE THE BULLET",
+          "question": "Tap the message using 'BITE THE BULLET' naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Nobody likes apologizing first, but I'll bite the bullet and call him.",
+            "I'm going to bite the bullet and go to my favorite ice-cream shop!",
+            "Don't bite the bullet while chewing soft pasta."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Nobody likes apologizing first, but I'll bite the bullet and call him.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Facing an uncomfortable conversation head-on.",
+            "Eating ice cream is fun — this idiom is for dreaded tasks.",
+            "Nonsense literal usage."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"BITE THE BULLET\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "BITE THE BULLET",
-          "feedbackIfWrong": "The idiom that fits this context is \"BITE THE BULLET\".",
-          "hint": "DEFINITION: Force yourself to do something unpleasant that can't be avoided."
+          "hint": "Choose the tough, unavoidable responsibility."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L5_PRACTICE_Q2",
       "level": 5,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "TAKE A RAIN CHECK",
-      "conceptTitle": "Idiom Gym: TAKE A RAIN CHECK",
-      "targetKeyword": "TAKE A RAIN CHECK",
+      "conceptTitle": "Idiom Workshop: TAKE A RAIN CHECK",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Can I ___ on dinner tonight? I'm exhausted, but I'd love to reschedule.",
-          "options": [
-            "TAKE A RAIN CHECK",
-            "SPEAK OF THE DEVIL",
-            "HIT THE NAIL ON THE HEAD",
-            "OUT OF THE BLUE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "TAKE A RAIN CHECK",
+          "question": "Lock the polite rescheduling idiom:",
+          "sentencePrefix": "I'm stuck late at work — can I take a",
+          "sentenceSuffix": "on movie night?",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "rain",
+                "storm",
+                "snow"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "check",
+                "pass",
+                "slip"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "TAKE A RAIN CHECK",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"TAKE A RAIN CHECK\" matches this exact figurative meaning.",
-            "Not quite. \"SPEAK OF THE DEVIL\" has a different figurative meaning. Try again!",
-            "Not quite. \"HIT THE NAIL ON THE HEAD\" has a different figurative meaning. Try again!",
-            "Not quite. \"OUT OF THE BLUE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "It's a polite way to say 'not now, but maybe later.'"
+          "hint": "Originally a baseball voucher for a postponed game.",
+          "feedbackIfWrong": "Always 'take a rain check', never 'storm pass' or 'snow slip'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Take a rain check on coffee — how about Thursday instead?\", is \"TAKE A RAIN CHECK\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "TAKE A RAIN CHECK",
+          "question": "Tap the message using 'TAKE A RAIN CHECK' properly:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Exhausted tonight — could I take a rain check and buy you lunch Friday?",
+            "Before leaving home, take a rain check on your weather app.",
+            "I hate hanging out with you, so let's take a rain check forever."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Exhausted tonight — could I take a rain check and buy you lunch Friday?",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Warm and polite! Rescheduling with a concrete day is classic native usage.",
+            "Literal weather confusion — a rain check isn't a forecast.",
+            "A rain check implies you DO want to reschedule later."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"TAKE A RAIN CHECK\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "TAKE A RAIN CHECK",
-          "feedbackIfWrong": "The idiom that fits this context is \"TAKE A RAIN CHECK\".",
-          "hint": "It's a polite way to say 'not now, but maybe later.'"
+          "hint": "Look for a warm, polite way to reschedule plans."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L5_PRACTICE_Q3",
       "level": 5,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "GET COLD FEET",
-      "conceptTitle": "Idiom Gym: GET COLD FEET",
-      "targetKeyword": "GET COLD FEET",
+      "conceptTitle": "Idiom Workshop: GET COLD FEET",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Get cold feet means to lose your nerve at the last moment, often before a big decision.\"?",
-          "options": [
-            "GET COLD FEET",
-            "SAVE FOR A RAINY DAY",
-            "PULL YOURSELF TOGETHER",
-            "EASIER SAID THAN DONE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "GET COLD FEET",
+          "question": "Lock the phrase for last-minute nerves:",
+          "sentencePrefix": "She wanted to launch her shop, then got",
+          "sentenceSuffix": "right before signing the lease.",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "cold",
+                "icy",
+                "frozen"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "feet",
+                "toes",
+                "hands"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "GET COLD FEET",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"GET COLD FEET\" matches this exact figurative meaning.",
-            "Not quite. \"SAVE FOR A RAINY DAY\" has a different figurative meaning. Try again!",
-            "Not quite. \"PULL YOURSELF TOGETHER\" has a different figurative meaning. Try again!",
-            "Not quite. \"EASIER SAID THAN DONE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Become nervous and hesitant about a plan right before doing it."
+          "hint": "Two short words describing sudden hesitation before a leap.",
+          "feedbackIfWrong": "English always says 'get cold feet' — never 'icy toes' or 'frozen hands'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"He almost backed out of the wedding speech — total cold feet.\", is \"GET COLD FEET\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "GET COLD FEET",
+          "question": "Tap the message where 'GET COLD FEET' is used idiomatically:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Don't worry if you get cold feet before the interview — deep breaths help!",
+            "Put on wool socks so you don't get cold feet on the ski lift.",
+            "He got cold feet because he was super confident and relaxed."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Don't worry if you get cold feet before the interview — deep breaths help!",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Pre-interview nerves are a textbook fit.",
+            "Literal trap — talking about winter socks.",
+            "Contradicts the meaning — cold feet means anxious hesitation."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"GET COLD FEET\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "GET COLD FEET",
-          "feedbackIfWrong": "The idiom that fits this context is \"GET COLD FEET\".",
-          "hint": "DEFINITION: Become nervous and hesitant about a plan right before doing it."
+          "hint": "Pick the reassuring message about big-moment nerves."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L6_PRACTICE_Q1",
       "level": 6,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "SPEAK OF THE DEVIL",
-      "conceptTitle": "Idiom Gym: SPEAK OF THE DEVIL",
-      "targetKeyword": "SPEAK OF THE DEVIL",
+      "conceptTitle": "Idiom Workshop: SPEAK OF THE DEVIL",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "We were just talking about Maya, and then she walked in — ___!",
-          "options": [
-            "SPEAK OF THE DEVIL",
-            "CALL IT A DAY",
-            "BREAK THE ICE",
-            "IN THE SAME BOAT"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "SPEAK OF THE DEVIL",
+          "question": "Spin the reels for the coincidence greeting:",
+          "sentencePrefix": "",
+          "sentenceSuffix": "— we were just talking about your trip!",
+          "connectorWords": [
+            "of the"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "Speak",
+                "Talk",
+                "Chat"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "devil",
+                "ghost",
+                "angel"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "SPEAK OF THE DEVIL",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"SPEAK OF THE DEVIL\" matches this exact figurative meaning.",
-            "Not quite. \"CALL IT A DAY\" has a different figurative meaning. Try again!",
-            "Not quite. \"BREAK THE ICE\" has a different figurative meaning. Try again!",
-            "Not quite. \"IN THE SAME BOAT\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "Said when someone appears right after being mentioned."
+          "hint": "Said when someone enters right as you mention their name.",
+          "feedbackIfWrong": "Always 'Speak of the devil', never 'Talk of the ghost'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Speak of the devil — we were just talking about your new job!\", is \"SPEAK OF THE DEVIL\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "SPEAK OF THE DEVIL",
+          "question": "Tap the moment where 'SPEAK OF THE DEVIL' fits naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Hey Sara! Speak of the devil — I was just telling Mark about your cafe.",
+            "Speak of the devil whenever nobody has mentioned anyone yet.",
+            "Dear Judge, speak of the devil, the witness has entered."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Hey Sara! Speak of the devil — I was just telling Mark about your cafe.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Exact match! Playful greeting when a mentioned friend arrives.",
+            "Only makes sense right after talking about that person.",
+            "Way too informal for a courtroom."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"SPEAK OF THE DEVIL\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "SPEAK OF THE DEVIL",
-          "feedbackIfWrong": "The idiom that fits this context is \"SPEAK OF THE DEVIL\".",
-          "hint": "Said when someone appears right after being mentioned."
+          "hint": "Pick the friendly greeting right after mentioning someone."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L6_PRACTICE_Q2",
       "level": 6,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "HANG IN THERE",
-      "conceptTitle": "Idiom Gym: HANG IN THERE",
-      "targetKeyword": "HANG IN THERE",
+      "conceptTitle": "Idiom Workshop: HANG IN THERE",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Hang in there is used to encourage someone going through a tough time.\"?",
-          "options": [
-            "HANG IN THERE",
-            "HIT THE SACK",
-            "GIVE SOMEONE A PIECE OF YOUR MIND",
-            "MISS THE BOAT"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "HANG IN THERE",
+          "question": "Lock the encouraging phrase for tough times:",
+          "sentencePrefix": "I know moving apartments is exhausting, just",
+          "sentenceSuffix": "!",
+          "connectorWords": [
+            "in"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "hang",
+                "hold",
+                "stay"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "there",
+                "here",
+                "tight"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "HANG IN THERE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"HANG IN THERE\" matches this exact figurative meaning.",
-            "Not quite. \"HIT THE SACK\" has a different figurative meaning. Try again!",
-            "Not quite. \"GIVE SOMEONE A PIECE OF YOUR MIND\" has a different figurative meaning. Try again!",
-            "Not quite. \"MISS THE BOAT\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Keep trying and don't give up, even when things are hard."
+          "hint": "Warm encouragement meaning keep holding on.",
+          "feedbackIfWrong": "The fixed expression is 'hang in there', never 'stay in here'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"I know finals are stressful — just hang in there, you're almost done.\", is \"HANG IN THERE\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "HANG IN THERE",
+          "question": "Tap the message where 'HANG IN THERE' fits best:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "First week at a new job is always intense — hang in there, it gets easier!",
+            "Hang in there on the coat rack by the front door.",
+            "Congrats on winning the lottery — hang in there!"
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "First week at a new job is always intense — hang in there, it gets easier!",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Warm and genuine encouragement for a stressful week.",
+            "Literal confusion with hanging coats.",
+            "Winning a prize doesn't require enduring hardship!"
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"HANG IN THERE\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "HANG IN THERE",
-          "feedbackIfWrong": "The idiom that fits this context is \"HANG IN THERE\".",
-          "hint": "DEFINITION: Keep trying and don't give up, even when things are hard."
+          "hint": "Pick the supportive note during a challenging week."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L6_PRACTICE_Q3",
       "level": 6,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "MAKE UP YOUR MIND",
-      "conceptTitle": "Idiom Gym: MAKE UP YOUR MIND",
-      "targetKeyword": "MAKE UP YOUR MIND",
+      "conceptTitle": "Idiom Workshop: MAKE UP YOUR MIND",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Make up your mind means to finally decide.\"?",
-          "options": [
-            "MAKE UP YOUR MIND",
-            "OUT OF THE BLUE",
-            "BACK TO SQUARE ONE",
-            "BITE THE BULLET"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "MAKE UP YOUR MIND",
+          "question": "Lock the phrase for settling on a choice:",
+          "sentencePrefix": "Both apartments look great, so it's time to make up",
+          "sentenceSuffix": ".",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "your",
+                "the",
+                "one"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "mind",
+                "brain",
+                "head"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "MAKE UP YOUR MIND",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"MAKE UP YOUR MIND\" matches this exact figurative meaning.",
-            "Not quite. \"OUT OF THE BLUE\" has a different figurative meaning. Try again!",
-            "Not quite. \"BACK TO SQUARE ONE\" has a different figurative meaning. Try again!",
-            "Not quite. \"BITE THE BULLET\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Reach a final decision after considering the options."
+          "hint": "Requires matching the possessive pronoun to 'mind'.",
+          "feedbackIfWrong": "Always 'make up [your/my/his] mind', never 'brain' or 'head'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"You've looked at ten apartments — it's time to make up your mind.\", is \"MAKE UP YOUR MIND\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "MAKE UP YOUR MIND",
+          "question": "Tap the message where 'MAKE UP YOUR MIND' fits naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Do you want window or aisle? Make up your mind before seats sell out!",
+            "Use colored pencils to make up your mind for art class.",
+            "She made up her mind instantly by refusing to decide."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Do you want window or aisle? Make up your mind before seats sell out!",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Nudging someone to pick one option.",
+            "Literal misunderstanding of 'make up'.",
+            "Making up your mind means choosing, not refusing to choose."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"MAKE UP YOUR MIND\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "MAKE UP YOUR MIND",
-          "feedbackIfWrong": "The idiom that fits this context is \"MAKE UP YOUR MIND\".",
-          "hint": "DEFINITION: Reach a final decision after considering the options."
+          "hint": "Pick the realistic prompt asking someone to choose."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L7_PRACTICE_Q1",
       "level": 7,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "CALL IT A DAY",
-      "conceptTitle": "Idiom Gym: CALL IT A DAY",
-      "targetKeyword": "CALL IT A DAY",
+      "conceptTitle": "Idiom Workshop: CALL IT A DAY",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Call it a day means to stop an activity, usually because enough has been done.\"?",
-          "options": [
-            "CALL IT A DAY",
-            "TAKE A RAIN CHECK",
-            "SPILL THE BEANS",
-            "TIME FLIES"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "CALL IT A DAY",
+          "question": "Spin the reels to wrap up work for today:",
+          "sentencePrefix": "We've fixed every critical bug — let's",
+          "sentenceSuffix": ".",
+          "connectorWords": [
+            "it a"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "call",
+                "name",
+                "say"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "day",
+                "week",
+                "hour"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "CALL IT A DAY",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"CALL IT A DAY\" matches this exact figurative meaning.",
-            "Not quite. \"TAKE A RAIN CHECK\" has a different figurative meaning. Try again!",
-            "Not quite. \"SPILL THE BEANS\" has a different figurative meaning. Try again!",
-            "Not quite. \"TIME FLIES\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Decide to stop working on something for now."
+          "hint": "Means deciding work is finished for now.",
+          "feedbackIfWrong": "Always 'call it a day', never 'name it a week'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"We've painted three rooms already — let's call it a day.\", is \"CALL IT A DAY\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "CALL IT A DAY",
+          "question": "Tap the message using 'CALL IT A DAY' naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Great progress today, team! Save your files and let's call it a day.",
+            "Wait until midnight so we can call it a day on the calendar.",
+            "We just clocked in at 9:01 a.m. — let's call it a day!"
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Great progress today, team! Save your files and let's call it a day.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Exactly right! Natural end-of-workday wrap-up.",
+            "Literal trap — not about calendar naming.",
+            "Calling it a day at 9:01 a.m. makes no sense unless joking!"
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"CALL IT A DAY\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "CALL IT A DAY",
-          "feedbackIfWrong": "The idiom that fits this context is \"CALL IT A DAY\".",
-          "hint": "DEFINITION: Decide to stop working on something for now."
+          "hint": "Pick the realistic end-of-shift wrap-up."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L7_PRACTICE_Q2",
       "level": 7,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "KEEP AN EYE ON",
-      "conceptTitle": "Idiom Gym: KEEP AN EYE ON",
-      "targetKeyword": "KEEP AN EYE ON",
+      "conceptTitle": "Idiom Workshop: KEEP AN EYE ON",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Could you ___ the soup while I answer the door? I don't want it to boil over.",
-          "options": [
-            "KEEP AN EYE ON",
-            "BREAK THE ICE",
-            "GET COLD FEET",
-            "HIT THE NAIL ON THE HEAD"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "KEEP AN EYE ON",
+          "question": "Spin the reels for watchful supervision:",
+          "sentencePrefix": "Can you keep an",
+          "sentenceSuffix": "the kettle so it doesn't boil over?",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "eye",
+                "ear",
+                "look"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "on",
+                "at",
+                "by"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "KEEP AN EYE ON",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"KEEP AN EYE ON\" matches this exact figurative meaning.",
-            "Not quite. \"BREAK THE ICE\" has a different figurative meaning. Try again!",
-            "Not quite. \"GET COLD FEET\" has a different figurative meaning. Try again!",
-            "Not quite. \"HIT THE NAIL ON THE HEAD\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "It means to watch something carefully so nothing goes wrong."
+          "hint": "Uses one sense organ + preposition 'on'.",
+          "feedbackIfWrong": "Always 'keep an eye on' — never 'eye at' or 'look on'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Can you keep an eye on my bag while I grab a coffee?\", is \"KEEP AN EYE ON\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "KEEP AN EYE ON",
+          "question": "Tap the message where 'KEEP AN EYE ON' fits naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "I'll grab coffee — please keep an eye on my laptop for two minutes.",
+            "Wear sunglasses to keep an eye on bright sunlight.",
+            "Ignore the oven completely and keep an eye on it."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "I'll grab coffee — please keep an eye on my laptop for two minutes.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Natural everyday favor — clear and polite.",
+            "Not how the idiom works — sunglasses shade eyes, not monitor sunbeams.",
+            "You can't ignore something and watch it at the same time!"
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"KEEP AN EYE ON\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "KEEP AN EYE ON",
-          "feedbackIfWrong": "The idiom that fits this context is \"KEEP AN EYE ON\".",
-          "hint": "It means to watch something carefully so nothing goes wrong."
+          "hint": "Pick the favor asking someone to watch something briefly."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L7_PRACTICE_Q3",
       "level": 7,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "BACK TO SQUARE ONE",
-      "conceptTitle": "Idiom Gym: BACK TO SQUARE ONE",
-      "targetKeyword": "BACK TO SQUARE ONE",
+      "conceptTitle": "Idiom Workshop: BACK TO SQUARE ONE",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Back to square one means returning to the starting point after a setback.\"?",
-          "options": [
-            "BACK TO SQUARE ONE",
-            "ON THE SAME PAGE",
-            "MAKE UP YOUR MIND",
-            "IN THE SAME BOAT"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "BACK TO SQUARE ONE",
+          "question": "Lock the setback idiom for starting over:",
+          "sentencePrefix": "Our supplier canceled the order, putting us back to",
+          "sentenceSuffix": ".",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "square",
+                "step",
+                "base"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "one",
+                "zero",
+                "start"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "BACK TO SQUARE ONE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"BACK TO SQUARE ONE\" matches this exact figurative meaning.",
-            "Not quite. \"ON THE SAME PAGE\" has a different figurative meaning. Try again!",
-            "Not quite. \"MAKE UP YOUR MIND\" has a different figurative meaning. Try again!",
-            "Not quite. \"IN THE SAME BOAT\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Forced to start over from the very beginning."
+          "hint": "Picture getting sent to the first tile of a board game.",
+          "feedbackIfWrong": "Always 'back to square one' — never 'square zero' or 'step start'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"The client rejected the whole design, so we're back to square one.\", is \"BACK TO SQUARE ONE\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "BACK TO SQUARE ONE",
+          "question": "Tap the message where 'BACK TO SQUARE ONE' is used accurately:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "The new venue fell through, so we're back to square one on wedding planning.",
+            "We nailed the presentation on our very first try — back to square one!",
+            "Walk straight past the fountain to get back to Square One."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "The new venue fell through, so we're back to square one on wedding planning.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Exact match! Losing progress and restarting from scratch.",
+            "Succeeding on try #1 isn't a setback!",
+            "Sounds like a street address, not the idiom."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"BACK TO SQUARE ONE\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "BACK TO SQUARE ONE",
-          "feedbackIfWrong": "The idiom that fits this context is \"BACK TO SQUARE ONE\".",
-          "hint": "DEFINITION: Forced to start over from the very beginning."
+          "hint": "Pick the setback where plans have to restart."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L8_PRACTICE_Q1",
       "level": 8,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "GIVE SOMEONE A PIECE OF YOUR MIND",
-      "conceptTitle": "Idiom Gym: GIVE SOMEONE A PIECE OF YOUR MIND",
-      "targetKeyword": "GIVE SOMEONE A PIECE OF YOUR MIND",
+      "conceptTitle": "Idiom Workshop: GIVE SOMEONE A PIECE OF YOUR MIND",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Give someone a piece of your mind means to express strong criticism or anger directly to someone.\"?",
-          "options": [
-            "GIVE SOMEONE A PIECE OF YOUR MIND",
-            "HIT THE ROAD",
-            "MISS THE BOAT",
-            "EASIER SAID THAN DONE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "GIVE SOMEONE A PIECE OF YOUR MIND",
+          "question": "Lock the phrase for speaking angrily to someone:",
+          "sentencePrefix": "If they overcharge us again, I'm going to give them a",
+          "sentenceSuffix": "of my mind.",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "piece",
+                "slice",
+                "chunk"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "mind",
+                "head",
+                "voice"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "GIVE SOMEONE A PIECE OF YOUR MIND",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"GIVE SOMEONE A PIECE OF YOUR MIND\" matches this exact figurative meaning.",
-            "Not quite. \"HIT THE ROAD\" has a different figurative meaning. Try again!",
-            "Not quite. \"MISS THE BOAT\" has a different figurative meaning. Try again!",
-            "Not quite. \"EASIER SAID THAN DONE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Tell someone firmly and angrily what you think of their behavior."
+          "hint": "Means telling someone firmly what you think of their mistake.",
+          "feedbackIfWrong": "Always 'a piece of [your] mind' — never 'slice of voice'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"After the third late delivery, she called the company to give them a piece of her mind.\", is \"GIVE SOMEONE A PIECE OF YOUR MIND\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "GIVE SOMEONE A PIECE OF YOUR MIND",
+          "question": "Tap the message where 'GIVE SOMEONE A PIECE OF YOUR MIND' fits:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "He scratched my parked car and drove off — I'd love to give him a piece of my mind.",
+            "She baked cookies to give her helpful neighbor a piece of her mind.",
+            "Thanks for the birthday card! Let me give you a piece of my mind."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "He scratched my parked car and drove off — I'd love to give him a piece of my mind.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Confronting someone over unfair or rude behavior.",
+            "You don't scold someone to thank them!",
+            "Never use this for warm thank-yous — it expresses anger."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"GIVE SOMEONE A PIECE OF YOUR MIND\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "GIVE SOMEONE A PIECE OF YOUR MIND",
-          "feedbackIfWrong": "The idiom that fits this context is \"GIVE SOMEONE A PIECE OF YOUR MIND\".",
-          "hint": "DEFINITION: Tell someone firmly and angrily what you think of their behavior."
+          "hint": "Pick the situation showing real frustration or confrontation."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L8_PRACTICE_Q2",
       "level": 8,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "RUN OUT OF TIME",
-      "conceptTitle": "Idiom Gym: RUN OUT OF TIME",
-      "targetKeyword": "RUN OUT OF TIME",
+      "conceptTitle": "Idiom Workshop: RUN OUT OF TIME",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "We had a great plan for the presentation, but we ___ before finishing the last slide.",
-          "options": [
-            "RUN OUT OF TIME",
-            "SAVE FOR A RAINY DAY",
-            "PULL YOURSELF TOGETHER",
-            "SPEAK OF THE DEVIL"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "RUN OUT OF TIME",
+          "question": "Lock the deadline idiom for zero minutes remaining:",
+          "sentencePrefix": "Talk faster — we're going to",
+          "sentenceSuffix": "before the store closes.",
+          "connectorWords": [
+            "of"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "run out",
+                "walk out",
+                "fall out"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "time",
+                "clock",
+                "day"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "RUN OUT OF TIME",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"RUN OUT OF TIME\" matches this exact figurative meaning.",
-            "Not quite. \"SAVE FOR A RAINY DAY\" has a different figurative meaning. Try again!",
-            "Not quite. \"PULL YOURSELF TOGETHER\" has a different figurative meaning. Try again!",
-            "Not quite. \"SPEAK OF THE DEVIL\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "It means there wasn't enough time left to finish."
+          "hint": "Treats minutes like fuel running empty.",
+          "feedbackIfWrong": "Always 'run out of time', never 'walk out of clock'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"We ran out of time during the interview and never got to my questions.\", is \"RUN OUT OF TIME\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "RUN OUT OF TIME",
+          "question": "Tap the message where 'RUN OUT OF TIME' is used naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Great interview, though we ran out of time before my final question.",
+            "Put on sneakers so you can run out of time around the track.",
+            "We finished two hours early because we ran out of time."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Great interview, though we ran out of time before my final question.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Exact match! Natural description of hitting a meeting end.",
+            "Literal trap — running on a track.",
+            "Finishing early means you had plenty of time left!"
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"RUN OUT OF TIME\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "RUN OUT OF TIME",
-          "feedbackIfWrong": "The idiom that fits this context is \"RUN OUT OF TIME\".",
-          "hint": "It means there wasn't enough time left to finish."
+          "hint": "Pick the meeting or exam ending before everything was covered."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L8_PRACTICE_Q3",
       "level": 8,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "SAVE FOR A RAINY DAY",
-      "conceptTitle": "Idiom Gym: SAVE FOR A RAINY DAY",
-      "targetKeyword": "SAVE FOR A RAINY DAY",
+      "conceptTitle": "Idiom Workshop: SAVE FOR A RAINY DAY",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Save for a rainy day means to keep money in reserve for future trouble.\"?",
-          "options": [
-            "SAVE FOR A RAINY DAY",
-            "BACK TO SQUARE ONE",
-            "HIT THE NAIL ON THE HEAD",
-            "BREAK THE ICE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "SAVE FOR A RAINY DAY",
+          "question": "Spin the reels for emergency savings:",
+          "sentencePrefix": "Transfer part of your bonus into savings for a",
+          "sentenceSuffix": ".",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "rainy",
+                "cloudy",
+                "windy"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "day",
+                "week",
+                "year"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "SAVE FOR A RAINY DAY",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"SAVE FOR A RAINY DAY\" matches this exact figurative meaning.",
-            "Not quite. \"BACK TO SQUARE ONE\" has a different figurative meaning. Try again!",
-            "Not quite. \"HIT THE NAIL ON THE HEAD\" has a different figurative meaning. Try again!",
-            "Not quite. \"BREAK THE ICE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Set money aside now in case it's needed during hard times later."
+          "hint": "A classic weather metaphor for unexpected hardship.",
+          "feedbackIfWrong": "Always 'a rainy day', never 'a windy week' or 'cloudy year'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"He puts a little from every paycheck aside, just to save for a rainy day.\", is \"SAVE FOR A RAINY DAY\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "SAVE FOR A RAINY DAY",
+          "question": "Tap the message where 'SAVE FOR A RAINY DAY' fits naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Smart move keeping three months of rent saved for a rainy day.",
+            "Spend every dollar on party hats to save for a rainy day.",
+            "I'm saving these sunglasses for a rainy day at the beach."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Smart move keeping three months of rent saved for a rainy day.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Building an emergency cushion is the exact meaning.",
+            "Spending everything is the exact opposite of saving!",
+            "Sunglasses aren't for rain or emergencies."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"SAVE FOR A RAINY DAY\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "SAVE FOR A RAINY DAY",
-          "feedbackIfWrong": "The idiom that fits this context is \"SAVE FOR A RAINY DAY\".",
-          "hint": "DEFINITION: Set money aside now in case it's needed during hard times later."
+          "hint": "Pick the smart emergency-savings habit."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L9_PRACTICE_Q1",
       "level": 9,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "HIT THE NAIL ON THE HEAD",
-      "conceptTitle": "Idiom Gym: HIT THE NAIL ON THE HEAD",
-      "targetKeyword": "HIT THE NAIL ON THE HEAD",
+      "conceptTitle": "Idiom Workshop: HIT THE NAIL ON THE HEAD",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Hit the nail on the head means to be exactly right about something.\"?",
-          "options": [
-            "HIT THE NAIL ON THE HEAD",
-            "GET COLD FEET",
-            "IN THE SAME BOAT",
-            "CALL IT A DAY"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "HIT THE NAIL ON THE HEAD",
+          "question": "Spin the reels to praise someone's exact insight:",
+          "sentencePrefix": "That diagnosis hit the nail on the",
+          "sentenceSuffix": "!",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "nail",
+                "hammer",
+                "screw"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "head",
+                "top",
+                "tip"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "HIT THE NAIL ON THE HEAD",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"HIT THE NAIL ON THE HEAD\" matches this exact figurative meaning.",
-            "Not quite. \"GET COLD FEET\" has a different figurative meaning. Try again!",
-            "Not quite. \"IN THE SAME BOAT\" has a different figurative meaning. Try again!",
-            "Not quite. \"CALL IT A DAY\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Describe or identify something exactly and accurately."
+          "hint": "Carpentry precision: hitting the flat center cleanly.",
+          "feedbackIfWrong": "Always 'hit the nail on the head', never 'hammer on the tip'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"You hit the nail on the head — the real problem was poor communication, not the budget.\", is \"HIT THE NAIL ON THE HEAD\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "HIT THE NAIL ON THE HEAD",
+          "question": "Tap the message using 'HIT THE NAIL ON THE HEAD' naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Honestly, Maya hit the nail on the head — our meetings need clearer agendas.",
+            "Ouch! I wasn't paying attention and hit the nail on the head with my thumb.",
+            "He guessed completely wrong — really hit the nail on the head!"
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Honestly, Maya hit the nail on the head — our meetings need clearer agendas.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Exact match! Praising someone for pinpointing the true cause.",
+            "Literal carpentry mishap.",
+            "You only use this when someone is 100% accurate, never wrong."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"HIT THE NAIL ON THE HEAD\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "HIT THE NAIL ON THE HEAD",
-          "feedbackIfWrong": "The idiom that fits this context is \"HIT THE NAIL ON THE HEAD\".",
-          "hint": "DEFINITION: Describe or identify something exactly and accurately."
+          "hint": "Pick the team praise for pinpointing the exact truth."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L9_PRACTICE_Q2",
       "level": 9,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "TAKE IT EASY",
-      "conceptTitle": "Idiom Gym: TAKE IT EASY",
-      "targetKeyword": "TAKE IT EASY",
+      "conceptTitle": "Idiom Workshop: TAKE IT EASY",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "After the surgery, the doctor told him to ___ for a couple of weeks.",
-          "options": [
-            "TAKE IT EASY",
-            "SPILL THE BEANS",
-            "OUT OF THE BLUE",
-            "ON THE SAME PAGE"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "TAKE IT EASY",
+          "question": "Lock the everyday phrase for relaxing:",
+          "sentencePrefix": "You've worked 60 hours this week —",
+          "sentenceSuffix": "this Sunday.",
+          "connectorWords": [
+            "it"
+          ],
+          "reels": [
+            {
+              "choices": [
+                "take",
+                "keep",
+                "make"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "easy",
+                "slow",
+                "calm"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "TAKE IT EASY",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"TAKE IT EASY\" matches this exact figurative meaning.",
-            "Not quite. \"SPILL THE BEANS\" has a different figurative meaning. Try again!",
-            "Not quite. \"OUT OF THE BLUE\" has a different figurative meaning. Try again!",
-            "Not quite. \"ON THE SAME PAGE\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "It's advice to relax and avoid stress or overexertion."
+          "hint": "Two simple words advising rest and calm.",
+          "feedbackIfWrong": "Always 'take it easy', never 'make it calm' or 'keep it slow'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"You've been working nonstop — take it easy this weekend.\", is \"TAKE IT EASY\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "TAKE IT EASY",
+          "question": "Tap the message where 'TAKE IT EASY' fits warmly:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Glad your fever is gone! Just take it easy over the weekend.",
+            "Take it easy on that 300-pound barbell by sprinting faster.",
+            "Dear Board, please take it easy on reviewing our audit findings."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Glad your fever is gone! Just take it easy over the weekend.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Warm and natural recovery advice!",
+            "Sprinting with heavy weight isn't taking it easy.",
+            "Too casual for an official board letter."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"TAKE IT EASY\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "TAKE IT EASY",
-          "feedbackIfWrong": "The idiom that fits this context is \"TAKE IT EASY\".",
-          "hint": "It's advice to relax and avoid stress or overexertion."
+          "hint": "Pick the caring message after recovering from illness."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L9_PRACTICE_Q3",
       "level": 9,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "IN THE SAME BOAT",
-      "conceptTitle": "Idiom Gym: IN THE SAME BOAT",
-      "targetKeyword": "IN THE SAME BOAT",
+      "conceptTitle": "Idiom Workshop: IN THE SAME BOAT",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"In the same boat means sharing the same problem or circumstances as others.\"?",
-          "options": [
-            "IN THE SAME BOAT",
-            "BITE THE BULLET",
-            "HIT THE ROAD",
-            "MAKE UP YOUR MIND"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "IN THE SAME BOAT",
+          "question": "Lock the empathy phrase for shared challenges:",
+          "sentencePrefix": "Don't feel bad about the tough quiz — we're all in the",
+          "sentenceSuffix": ".",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "same",
+                "one",
+                "shared"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "boat",
+                "ship",
+                "raft"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "IN THE SAME BOAT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"IN THE SAME BOAT\" matches this exact figurative meaning.",
-            "Not quite. \"BITE THE BULLET\" has a different figurative meaning. Try again!",
-            "Not quite. \"HIT THE ROAD\" has a different figurative meaning. Try again!",
-            "Not quite. \"MAKE UP YOUR MIND\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Facing the same difficult situation as someone else."
+          "hint": "Nautical metaphor for facing one problem together.",
+          "feedbackIfWrong": "Always 'in the same boat' — never 'same raft' or 'shared ship'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Don't worry, half the class failed that quiz — we're all in the same boat.\", is \"IN THE SAME BOAT\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "IN THE SAME BOAT",
+          "question": "Tap the message using 'IN THE SAME BOAT' naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "First-time parent with zero sleep? Welcome — we're in the same boat!",
+            "I'm rich and relaxed while you're stressed — we're in the same boat!",
+            "Book seats 4A and 4B so we cruise in the same boat."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "First-time parent with zero sleep? Welcome — we're in the same boat!",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Warm and relatable! Shared sleep-deprivation struggle fits perfectly.",
+            "Opposite situations aren't 'the same boat'.",
+            "Literal cruise booking — not the idiom."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"IN THE SAME BOAT\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "IN THE SAME BOAT",
-          "feedbackIfWrong": "The idiom that fits this context is \"IN THE SAME BOAT\".",
-          "hint": "DEFINITION: Facing the same difficult situation as someone else."
+          "hint": "Pick the empathetic message about a shared struggle."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L10_PRACTICE_Q1",
       "level": 10,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "OUT OF THE BLUE",
-      "conceptTitle": "Idiom Gym: OUT OF THE BLUE",
-      "targetKeyword": "OUT OF THE BLUE",
+      "conceptTitle": "Idiom Workshop: OUT OF THE BLUE",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Out of the blue describes something completely unexpected.\"?",
-          "options": [
-            "OUT OF THE BLUE",
-            "TAKE A RAIN CHECK",
-            "HANG IN THERE",
-            "SAVE FOR A RAINY DAY"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "OUT OF THE BLUE",
+          "question": "Spin the reels for sudden, unexpected events:",
+          "sentencePrefix": "She hadn't texted in months, then messaged me out of",
+          "sentenceSuffix": ".",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "the",
+                "a",
+                "my"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "blue",
+                "sky",
+                "clear"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "OUT OF THE BLUE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"OUT OF THE BLUE\" matches this exact figurative meaning.",
-            "Not quite. \"TAKE A RAIN CHECK\" has a different figurative meaning. Try again!",
-            "Not quite. \"HANG IN THERE\" has a different figurative meaning. Try again!",
-            "Not quite. \"SAVE FOR A RAINY DAY\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Happening suddenly and without any warning."
+          "hint": "Short for lightning from a clear blue sky.",
+          "feedbackIfWrong": "Always 'out of the blue', never 'out of a clear'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"He called me out of the blue after five years of silence.\", is \"OUT OF THE BLUE\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "OUT OF THE BLUE",
+          "question": "Tap the message where 'OUT OF THE BLUE' fits naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "My cousin moved back to town completely out of the blue yesterday!",
+            "After months of daily countdowns, New Year's arrived out of the blue.",
+            "Pick the green shirt out of the blue laundry basket."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "My cousin moved back to town completely out of the blue yesterday!",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Spot on! Sudden, unannounced news fits cleanly.",
+            "A scheduled countdown isn't unexpected!",
+            "Literal laundry color — not the idiom."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"OUT OF THE BLUE\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "OUT OF THE BLUE",
-          "feedbackIfWrong": "The idiom that fits this context is \"OUT OF THE BLUE\".",
-          "hint": "DEFINITION: Happening suddenly and without any warning."
+          "hint": "Pick the truly unannounced surprise."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L10_PRACTICE_Q2",
       "level": 10,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "PULL YOURSELF TOGETHER",
-      "conceptTitle": "Idiom Gym: PULL YOURSELF TOGETHER",
-      "targetKeyword": "PULL YOURSELF TOGETHER",
+      "conceptTitle": "Idiom Workshop: PULL YOURSELF TOGETHER",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "She was in tears before the interview, but she knew she had to ___ before walking in.",
-          "options": [
-            "PULL YOURSELF TOGETHER",
-            "MISS THE BOAT",
-            "GIVE SOMEONE A PIECE OF YOUR MIND",
-            "SPEAK OF THE DEVIL"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "PULL YOURSELF TOGETHER",
+          "question": "Lock the phrase for regaining composure:",
+          "sentencePrefix": "Take a glass of water and pull",
+          "sentenceSuffix": "before the call starts.",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "yourself",
+                "you",
+                "myself"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "together",
+                "straight",
+                "steady"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "PULL YOURSELF TOGETHER",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"PULL YOURSELF TOGETHER\" matches this exact figurative meaning.",
-            "Not quite. \"MISS THE BOAT\" has a different figurative meaning. Try again!",
-            "Not quite. \"GIVE SOMEONE A PIECE OF YOUR MIND\" has a different figurative meaning. Try again!",
-            "Not quite. \"SPEAK OF THE DEVIL\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "It means to regain control of your emotions."
+          "hint": "Uses a reflexive pronoun + 'together'.",
+          "feedbackIfWrong": "Always 'pull yourself together', never 'pull you steady'."
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"Take a breath and pull yourself together — you've got this.\", is \"PULL YOURSELF TOGETHER\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "PULL YOURSELF TOGETHER",
+          "question": "Tap the message using 'PULL YOURSELF TOGETHER' appropriately:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Hey, deep breath — pull yourself together, you practiced for this and you're ready.",
+            "Pull yourself together by zipping up your winter jacket.",
+            "She was calm and cheerful, so she had to pull herself together."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Hey, deep breath — pull yourself together, you practiced for this and you're ready.",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Supportive pep talk right before a high-pressure moment!",
+            "Literal trap — zipping a jacket.",
+            "Only needed when someone is shaken or overwhelmed."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"PULL YOURSELF TOGETHER\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "PULL YOURSELF TOGETHER",
-          "feedbackIfWrong": "The idiom that fits this context is \"PULL YOURSELF TOGETHER\".",
-          "hint": "It means to regain control of your emotions."
+          "hint": "Pick the encouraging pep talk to calm nerves."
         }
       ]
     },
     {
       "id": "VOC_IDIOMS_L10_PRACTICE_Q3",
       "level": 10,
+      "cefr": "A2",
+      "difficulty": 1,
       "word": "EASIER SAID THAN DONE",
-      "conceptTitle": "Idiom Gym: EASIER SAID THAN DONE",
-      "targetKeyword": "EASIER SAID THAN DONE",
+      "conceptTitle": "Idiom Workshop: EASIER SAID THAN DONE",
       "exercises": [
         {
-          "exerciseType": "idiomScenario",
-          "interactionType": "choice",
-          "question": "Which idiom means: \"Easier said than done points out that an idea is harder to carry out in practice than it is to talk about.\"?",
-          "options": [
-            "EASIER SAID THAN DONE",
-            "BREAK THE ICE",
-            "BACK TO SQUARE ONE",
-            "HIT THE SACK"
+          "exerciseType": "phraseTumbler",
+          "interactionType": "reelLock",
+          "word": "EASIER SAID THAN DONE",
+          "question": "Lock the proverb for hard-to-follow advice:",
+          "sentencePrefix": "Staying calm during a power outage is easier",
+          "sentenceSuffix": "done.",
+          "connectorWords": [],
+          "reels": [
+            {
+              "choices": [
+                "said",
+                "told",
+                "spoken"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "choices": [
+                "than",
+                "then",
+                "from"
+              ],
+              "correctIndex": 0
+            }
           ],
           "correctAnswer": "EASIER SAID THAN DONE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Excellent! \"EASIER SAID THAN DONE\" matches this exact figurative meaning.",
-            "Not quite. \"BREAK THE ICE\" has a different figurative meaning. Try again!",
-            "Not quite. \"BACK TO SQUARE ONE\" has a different figurative meaning. Try again!",
-            "Not quite. \"HIT THE SACK\" has a different figurative meaning. Try again!"
-          ],
-          "hint": "DEFINITION: Something that sounds simple to suggest but is actually hard to do."
+          "hint": "Contrasts talking ('said') with acting ('done').",
+          "feedbackIfWrong": "Always 'easier said than done' — watch out for 'then' vs 'than'!"
         },
         {
-          "exerciseType": "literalVsFigurative",
-          "interactionType": "choice",
-          "question": "In the sentence: \"'Just relax,' she said. Easier said than done when your flight leaves in ten minutes.\", is \"EASIER SAID THAN DONE\" used literally or figuratively?",
+          "exerciseType": "sceneFit",
+          "interactionType": "sceneSelect",
+          "word": "EASIER SAID THAN DONE",
+          "question": "Tap the message using 'EASIER SAID THAN DONE' naturally:",
           "options": [
-            "Figuratively (metaphorical expression)",
-            "Literally (physical word-for-word meaning)"
+            "Everyone says 'just pack light for two weeks,' which is easier said than done!",
+            "Opening a water bottle is easier said than done — it takes zero effort.",
+            "Please sign the form — easier said than done on line four."
           ],
-          "correctAnswer": "Figuratively (metaphorical expression)",
           "correctAnswerIndex": 0,
+          "correctAnswer": "Everyone says 'just pack light for two weeks,' which is easier said than done!",
           "feedbackPerOption": [
-            "Correct! In English idioms, the figurative meaning carries the real message.",
-            "Not quite. Idioms are almost never used literally in conversation. Try again!"
+            "Exact match! Simple advice that is tricky in reality.",
+            "If it takes zero effort, it's NOT easier said than done!",
+            "Doesn't fit signing a form."
           ],
-          "hint": "Consider whether someone is physically performing the action."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Complete the idiom: \"EASIER SAID THAN DONE\" — Type the full expression below.",
-          "question": "Type the idiom to complete the thought:",
-          "correctAnswer": "EASIER SAID THAN DONE",
-          "feedbackIfWrong": "The idiom that fits this context is \"EASIER SAID THAN DONE\".",
-          "hint": "DEFINITION: Something that sounds simple to suggest but is actually hard to do."
+          "hint": "Pick the realistic pushback against simple-sounding advice."
         }
       ]
     }
