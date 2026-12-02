@@ -8,6 +8,7 @@ import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/prefix_suffix/presentation/widgets/prefix_suffix_discovery_card.dart';
@@ -151,7 +152,7 @@ class _PrefixSuffixLearnScreenState extends State<PrefixSuffixLearnScreen> {
         isLoading: true,
         isActionEnabled: false,
         onComplete: () {},
-        child: const VocabularyPhaseShimmer(),
+        child: const VocabularyPhaseShimmer(primaryColor: AppColors.indigo500),
       );
     }
 

@@ -164,7 +164,7 @@ class _PrefixSuffixPracticeScreenState
         isLoading: true,
         isActionEnabled: false,
         onComplete: () {},
-        child: const VocabularyPhaseShimmer(),
+        child: const VocabularyPhaseShimmer(primaryColor: AppColors.amber500),
       );
     }
 

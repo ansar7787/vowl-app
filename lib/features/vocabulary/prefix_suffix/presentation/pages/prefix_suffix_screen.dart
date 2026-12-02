@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -15,6 +15,7 @@ import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
 import 'package:vowl/features/vocabulary/presentation/layout/vocabulary_base_layout.dart';
 import 'package:vowl/features/vocabulary/presentation/mixins/vocabulary_game_screen_mixin.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/prefix_suffix/presentation/controllers/prefix_suffix_controller.dart';
 import 'package:vowl/features/vocabulary/prefix_suffix/presentation/widgets/prefix_suffix_combo_hud.dart';
 import 'package:vowl/features/vocabulary/prefix_suffix/presentation/widgets/prefix_suffix_precision_slicer.dart';
@@ -226,6 +227,7 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final theme = LevelThemeHelper.getTheme('vocabulary', level: widget.level);
     return BlocConsumer<VocabularyBloc, VocabularyState>(
       listenWhen: vocabularyListenWhen,
       listener: (context, state) {
@@ -259,18 +261,8 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
             (state is VocabularyLoaded ? state.currentQuestOrNull : null) ??
             _currentQuest;
 
-        if (quest == null) {
-          return Scaffold(
-            backgroundColor: isDark
-                ? AppColors.slate900
-                : const Color(0xFFF8FAFC),
-            body: GameShimmerLoading(
-              primaryColor: Theme.of(context).primaryColor,
-            ),
-          );
-        }
-
-        if (state is VocabularyLoaded &&
+        if (quest != null &&
+            state is VocabularyLoaded &&
             state.currentIndex != _lastProcessedIndex) {
           _lastProcessedIndex = state.currentIndex;
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -278,8 +270,10 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
           });
         }
 
-        final word = quest.word ?? 'PREVIEW';
-        final correctCutIndex = _calculateCorrectCutIndex(quest);
+        final word = quest?.word ?? 'PREVIEW';
+        final correctCutIndex = quest != null
+            ? _calculateCorrectCutIndex(quest)
+            : 0;
 
         return ListenableBuilder(
           listenable: Listenable.merge([
@@ -318,50 +312,61 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
                   context.read<VocabularyBloc>().add(const NextQuestion());
                 }
               },
-              onHint: () {
-                dispatchHintUsed();
-                if (di.sl.isRegistered<TtsService>()) {
-                  final w = quest.word ?? '';
-                  if (w.isNotEmpty) di.sl<TtsService>().speak(w);
-                }
-              },
+              onHint: quest == null
+                  ? null
+                  : () {
+                      dispatchHintUsed();
+                      if (di.sl.isRegistered<TtsService>()) {
+                        final w = quest.word ?? '';
+                        if (w.isNotEmpty) di.sl<TtsService>().speak(w);
+                      }
+                    },
               hasStage2: false,
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                child: Column(
-                  children: [
-                    PrefixSuffixComboHud(
-                      timeFraction: _controller.timeFraction,
-                      secondsRemaining: _controller.secondsRemaining,
-                      comboMultiplier: _controller.comboMultiplier,
-                      currentStreak: _controller.streak,
-                    ),
-                    SizedBox(height: 16.h),
-                    Text(
-                      quest.instruction,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.2,
-                        color: isDark ? AppColors.slate50 : AppColors.slate900,
+              child: quest == null
+                  ? VocabularyPhaseShimmer(primaryColor: theme.primaryColor)
+                  : SingleChildScrollView(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 8.h,
+                      ),
+                      child: Column(
+                        children: [
+                          PrefixSuffixComboHud(
+                            timeFraction: _controller.timeFraction,
+                            secondsRemaining: _controller.secondsRemaining,
+                            comboMultiplier: _controller.comboMultiplier,
+                            currentStreak: _controller.streak,
+                          ),
+                          SizedBox(height: 16.h),
+                          Text(
+                            quest.instruction,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.2,
+                              color: isDark
+                                  ? AppColors.slate50
+                                  : AppColors.slate900,
+                            ),
+                          ),
+                          SizedBox(height: 16.h),
+                          PrefixSuffixPrecisionSlicer(
+                            word: word,
+                            correctCutIndex: correctCutIndex,
+                            secondaryCutIndex: _calculateSecondaryCutIndex(
+                              quest,
+                            ),
+                            isSliced: _controller.isSliced,
+                            isWrongCut: _controller.isWrongCut,
+                            isAnswered: isAns,
+                            onSlice: (seam) => _handleSlice(seam, quest),
+                          ),
+                          SizedBox(height: 16.h),
+                        ],
                       ),
                     ),
-                    SizedBox(height: 16.h),
-                    PrefixSuffixPrecisionSlicer(
-                      word: word,
-                      correctCutIndex: correctCutIndex,
-                      secondaryCutIndex: _calculateSecondaryCutIndex(quest),
-                      isSliced: _controller.isSliced,
-                      isWrongCut: _controller.isWrongCut,
-                      isAnswered: isAns,
-                      onSlice: (seam) => _handleSlice(seam, quest),
-                    ),
-                    SizedBox(height: 16.h),
-                  ],
-                ),
-              ),
             );
           },
         );

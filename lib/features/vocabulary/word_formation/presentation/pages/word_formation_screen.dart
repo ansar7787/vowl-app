@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -15,6 +14,7 @@ import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
 import 'package:vowl/features/vocabulary/presentation/layout/vocabulary_base_layout.dart';
 import 'package:vowl/features/vocabulary/presentation/mixins/vocabulary_game_screen_mixin.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/word_formation/data/services/word_formation_mistake_vault.dart';
 import 'package:vowl/features/vocabulary/word_formation/presentation/widgets/word_formation_morph_launcher.dart';
 import 'package:vowl/features/vocabulary/word_formation/presentation/widgets/word_formation_sentence_slot.dart';
@@ -95,7 +95,10 @@ class _WordFormationScreenState extends State<WordFormationScreen>
   void onGameResumed() {
     super.onGameResumed();
     _isPaused = false;
-    if (!isAnswered && _secondsRemaining > 0 && mounted && _activeQuest != null) {
+    if (!isAnswered &&
+        _secondsRemaining > 0 &&
+        mounted &&
+        _activeQuest != null) {
       _startTimer(_activeQuest!, resetSeconds: false);
     }
   }
@@ -104,9 +107,12 @@ class _WordFormationScreenState extends State<WordFormationScreen>
   void onQuestionReset() {
     _countdownTimer?.cancel();
     TtsSpeakerButtonWidget.stopAll();
-    final isRevenge = _activeQuest != null &&
+    final isRevenge =
+        _activeQuest != null &&
         (_missedQuestIds.contains(_activeQuest!.id) ||
-            _dueReviewRoots.contains(_activeQuest!.rootWord ?? _activeQuest!.word ?? ''));
+            _dueReviewRoots.contains(
+              _activeQuest!.rootWord ?? _activeQuest!.word ?? '',
+            ));
     _secondsRemaining = isRevenge ? 8 : _maxTimeSeconds;
     setState(() => _selectedDirection = null);
   }
@@ -114,7 +120,8 @@ class _WordFormationScreenState extends State<WordFormationScreen>
   void _startTimer(VocabularyQuest quest, {bool resetSeconds = true}) {
     _countdownTimer?.cancel();
     final root = quest.rootWord ?? quest.word ?? '';
-    final isRevenge = _missedQuestIds.contains(quest.id) || _dueReviewRoots.contains(root);
+    final isRevenge =
+        _missedQuestIds.contains(quest.id) || _dueReviewRoots.contains(root);
     final timeLimit = isRevenge ? 8 : _maxTimeSeconds;
     if (resetSeconds) _secondsRemaining = timeLimit;
     if (root.isNotEmpty) {
@@ -149,7 +156,9 @@ class _WordFormationScreenState extends State<WordFormationScreen>
 
   String _directionFromIndex(int? index) {
     const dirs = ['north', 'east', 'south', 'west'];
-    return (index != null && index >= 0 && index < dirs.length) ? dirs[index] : 'north';
+    return (index != null && index >= 0 && index < dirs.length)
+        ? dirs[index]
+        : 'north';
   }
 
   void _onDirectionSelected(
@@ -204,10 +213,14 @@ class _WordFormationScreenState extends State<WordFormationScreen>
       margin: EdgeInsets.only(top: 4.h, bottom: 8.h),
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
       decoration: BoxDecoration(
-        color: activeColor.withValues(alpha: isDanger ? 0.12 : (isRevenge ? 0.14 : 0.08)),
+        color: activeColor.withValues(
+          alpha: isDanger ? 0.12 : (isRevenge ? 0.14 : 0.08),
+        ),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: activeColor.withValues(alpha: isDanger ? 0.4 : (isRevenge ? 0.45 : 0.22)),
+          color: activeColor.withValues(
+            alpha: isDanger ? 0.4 : (isRevenge ? 0.45 : 0.22),
+          ),
           width: 1.2,
         ),
       ),
@@ -273,32 +286,34 @@ class _WordFormationScreenState extends State<WordFormationScreen>
           _lastQuest = state.currentQuestOrNull ?? _lastQuest;
         }
 
-        final quest = (state is VocabularyLoaded ? state.currentQuestOrNull : null) ?? _lastQuest;
+        final quest =
+            (state is VocabularyLoaded ? state.currentQuestOrNull : null) ??
+            _lastQuest;
 
-        if (quest == null) {
-          return Scaffold(
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            body: SafeArea(
-              child: GameShimmerLoading(primaryColor: primaryColor),
-            ),
-          );
+        if (quest != null) {
+          _activeQuest = quest;
+          if (state is VocabularyLoaded &&
+              state.currentIndex != _lastProcessedIndex) {
+            _lastProcessedIndex = state.currentIndex;
+            _selectedDirection = null;
+            _startTimer(quest);
+          }
         }
 
-        _activeQuest = quest;
-        if (state is VocabularyLoaded && state.currentIndex != _lastProcessedIndex) {
-          _lastProcessedIndex = state.currentIndex;
-          _selectedDirection = null;
-          _startTimer(quest);
-        }
-
-        final options = quest.options ?? [];
-        final rootWord = quest.rootWord ?? quest.word ?? 'ROOT';
-        final sentence = quest.sentence ?? quest.contextSentence ?? 'Complete the sentence with _______';
-        final targetWord = quest.targetWord ?? quest.correctAnswer ?? '';
-        final correctIndex = quest.correctAnswerIndex;
+        final options = quest?.options ?? [];
+        final rootWord = quest?.rootWord ?? quest?.word ?? 'ROOT';
+        final sentence =
+            quest?.sentence ??
+            quest?.contextSentence ??
+            'Complete the sentence with _______';
+        final targetWord = quest?.targetWord ?? quest?.correctAnswer ?? '';
+        final correctIndex = quest?.correctAnswerIndex;
         final correctDir = _directionFromIndex(correctIndex);
         const roles = ['Noun', 'Adjective', 'Adverb', 'Opposite'];
-        final targetRoleName = (correctIndex != null && correctIndex >= 0 && correctIndex < roles.length)
+        final targetRoleName =
+            (correctIndex != null &&
+                correctIndex >= 0 &&
+                correctIndex < roles.length)
             ? roles[correctIndex]
             : 'Opposite';
 
@@ -317,7 +332,10 @@ class _WordFormationScreenState extends State<WordFormationScreen>
             final isAns = isAnsweredNotifier.value;
             final isCorr = isCorrectNotifier.value;
             final confetti = showConfettiNotifier.value;
-            final isRevenge = _missedQuestIds.contains(quest.id) || _dueReviewRoots.contains(rootWord);
+            final isRevenge =
+                quest != null &&
+                (_missedQuestIds.contains(quest.id) ||
+                    _dueReviewRoots.contains(rootWord));
 
             return VocabularyBaseLayout(
               gameType: widget.gameType,
@@ -327,15 +345,19 @@ class _WordFormationScreenState extends State<WordFormationScreen>
               disablePadding: true,
               isAnswered: isAns,
               isCorrect: isCorr,
-              isFinalFailure: state is VocabularyLoaded ? state.isFinalFailure : false,
+              isFinalFailure: state is VocabularyLoaded
+                  ? state.isFinalFailure
+                  : false,
               showConfetti: confetti,
               onContinue: () {
                 _countdownTimer?.cancel();
                 TtsSpeakerButtonWidget.stopAll();
                 final cur = context.read<VocabularyBloc>().state;
-                final isFinal = cur is VocabularyLoaded && (cur.isFinalFailure || cur.livesRemaining <= 0);
+                final isFinal =
+                    cur is VocabularyLoaded &&
+                    (cur.isFinalFailure || cur.livesRemaining <= 0);
 
-                if (isCorr == false && !isFinal) {
+                if (isCorr == false && !isFinal && quest != null) {
                   isAnsweredNotifier.value = false;
                   isCorrectNotifier.value = null;
                   setState(() => _selectedDirection = null);
@@ -344,57 +366,71 @@ class _WordFormationScreenState extends State<WordFormationScreen>
                   dispatchNextQuestion();
                 }
               },
-              onHint: () {
-                dispatchHintUsed();
-                di.sl<TtsService>().speak(targetWord.isNotEmpty ? targetWord : rootWord);
-              },
-              customHintText: isRevenge ? 'Spaced Review: Focus on the root word!' : null,
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: SingleChildScrollView(
-                        physics: const BouncingScrollPhysics(),
-                        child: Column(
-                          children: [
-                            SizedBox(height: 20.h),
-                            _buildSpeedArenaBar(primaryColor, isRevenge),
-                            SizedBox(height: 16.h),
-                            WordFormationSentenceSlot(
-                              sentence: sentence,
-                              formedWord: isAns && isCorr == true ? targetWord : null,
-                              rootWord: rootWord,
-                              targetRole: targetRoleName,
-                              roleClue: quest.hint,
-                              isAnswered: isAns,
-                              isCorrect: isCorr,
-                              primaryColor: primaryColor,
-                              shakeCount: _shakeCount,
-                            ),
-                            SizedBox(height: 18.h),
-                            WordFormationMorphLauncher(
-                              northWord: northWord,
-                              eastWord: eastWord,
-                              southWord: southWord,
-                              westWord: westWord,
-                              selectedDirection: _selectedDirection,
-                              correctDirection: isAns ? correctDir : null,
-                              isAnswered: isAns,
-                              primaryColor: primaryColor,
-                              comboStreak: _comboStreak,
-                              onDirectionSelected: (dir) => _onDirectionSelected(
-                                dir, quest, options, correctIndex,
+              onHint: quest == null
+                  ? null
+                  : () {
+                      dispatchHintUsed();
+                      di.sl<TtsService>().speak(
+                        targetWord.isNotEmpty ? targetWord : rootWord,
+                      );
+                    },
+              customHintText: isRevenge
+                  ? 'Spaced Review: Focus on the root word!'
+                  : null,
+              child: quest == null
+                  ? VocabularyPhaseShimmer(primaryColor: primaryColor)
+                  : Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: SingleChildScrollView(
+                              physics: const BouncingScrollPhysics(),
+                              child: Column(
+                                children: [
+                                  SizedBox(height: 20.h),
+                                  _buildSpeedArenaBar(primaryColor, isRevenge),
+                                  SizedBox(height: 16.h),
+                                  WordFormationSentenceSlot(
+                                    sentence: sentence,
+                                    formedWord: isAns && isCorr == true
+                                        ? targetWord
+                                        : null,
+                                    rootWord: rootWord,
+                                    targetRole: targetRoleName,
+                                    roleClue: quest.hint,
+                                    isAnswered: isAns,
+                                    isCorrect: isCorr,
+                                    primaryColor: primaryColor,
+                                    shakeCount: _shakeCount,
+                                  ),
+                                  SizedBox(height: 18.h),
+                                  WordFormationMorphLauncher(
+                                    northWord: northWord,
+                                    eastWord: eastWord,
+                                    southWord: southWord,
+                                    westWord: westWord,
+                                    selectedDirection: _selectedDirection,
+                                    correctDirection: isAns ? correctDir : null,
+                                    isAnswered: isAns,
+                                    primaryColor: primaryColor,
+                                    comboStreak: _comboStreak,
+                                    onDirectionSelected: (dir) =>
+                                        _onDirectionSelected(
+                                          dir,
+                                          quest,
+                                          options,
+                                          correctIndex,
+                                        ),
+                                  ),
+                                  SizedBox(height: 16.h),
+                                ],
                               ),
                             ),
-                            SizedBox(height: 16.h),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
             );
           },
         );

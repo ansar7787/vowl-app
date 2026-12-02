@@ -281,7 +281,7 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
         level: widget.level,
         currentExerciseIndex: 0,
         totalExercises: 1,
-        isLoading: _isLoading,
+        isLoading: true,
         isActionEnabled: false,
         onComplete: () {},
         child: VocabularyPhaseShimmer(primaryColor: accentColor),
