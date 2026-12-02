@@ -6,7 +6,7 @@ import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -40,8 +40,9 @@ class _WordFormationLearnScreenState extends State<WordFormationLearnScreen> {
   }
 
   Future<void> _loadQuests() async {
-    final quests =
-        await WordFormationCurriculumService().getLearnQuests(widget.level);
+    final quests = await WordFormationCurriculumService().getLearnQuests(
+      widget.level,
+    );
     if (mounted) {
       setState(() {
         _quests = quests;
@@ -95,8 +96,10 @@ class _WordFormationLearnScreenState extends State<WordFormationLearnScreen> {
         title: 'Word Families',
         gameType: 'wordFormation',
         level: widget.level,
+        isLoading: true,
+        isActionEnabled: false,
         onComplete: _onContinue,
-        child: GameShimmerLoading(primaryColor: primaryColor),
+        child: VocabularyPhaseShimmer(primaryColor: primaryColor),
       );
     }
 

@@ -7,7 +7,7 @@ import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_tim
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -208,7 +208,7 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
                 );
               },
               child: !isLoaded || quest == null
-                  ? GameShimmerLoading(primaryColor: theme.primaryColor)
+                  ? VocabularyPhaseShimmer(primaryColor: theme.primaryColor)
                   : ShakeableWrapper(
                       shakeCount: _controller.shakeCount.value,
                       offset: 4,

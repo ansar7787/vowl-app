@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
@@ -99,9 +99,19 @@ class _AntonymSearchPracticeScreenState
       valueListenable: _controller.isLoading,
       builder: (context, loading, _) {
         if (loading) {
-          return Scaffold(
-            backgroundColor: isDark ? AppColors.slate950 : AppColors.slate50,
-            body: const SafeArea(child: GameShimmerLoading()),
+          return PracticePhaseScaffold(
+            title: context.tr(
+              'antonym_search_ui.practice_title',
+              fallback: 'Practice',
+            ),
+            gameType: 'antonymSearch',
+            level: widget.level,
+            currentExerciseIndex: 0,
+            totalExercises: 1,
+            isLoading: true,
+            isActionEnabled: false,
+            onComplete: () {},
+            child: const VocabularyPhaseShimmer(primaryColor: Colors.amber),
           );
         }
 

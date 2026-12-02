@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -155,17 +155,16 @@ class _PrefixSuffixPracticeScreenState
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return Scaffold(
-        body: Center(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: ShimmerLoading.rounded(
-              width: double.infinity,
-              height: 380.h,
-              borderRadius: 20,
-            ),
-          ),
-        ),
+      return PracticePhaseScaffold(
+        title: 'Word Vault',
+        gameType: 'prefixSuffix',
+        level: widget.level,
+        currentExerciseIndex: 0,
+        totalExercises: 1,
+        isLoading: true,
+        isActionEnabled: false,
+        onComplete: () {},
+        child: const VocabularyPhaseShimmer(),
       );
     }
 

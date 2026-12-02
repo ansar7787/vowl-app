@@ -8,7 +8,7 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_scrollbar.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
@@ -64,8 +64,8 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     try {
       final jsonString = await rootBundle.loadString(batchPath);
       final data = jsonDecode(jsonString) as Map<String, dynamic>;
-      final rawQuests =
-          (data['quests'] as List<dynamic>).cast<Map<String, dynamic>>();
+      final rawQuests = (data['quests'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
 
       final filtered = rawQuests
           .where((q) => (q['level'] as int? ?? widget.level) == widget.level)
@@ -150,7 +150,11 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
             board.targetClusterSize) {
           _hapticService.success();
           if (di.sl.isRegistered<SoundService>()) {
-            try { di.sl<SoundService>().playCorrect(comboStep: _isBoardComplete ? 3 : 1); } catch (_) {}
+            try {
+              di.sl<SoundService>().playCorrect(
+                comboStep: _isBoardComplete ? 3 : 1,
+              );
+            } catch (_) {}
           }
           for (int i = 0; i < board.clusters.length; i++) {
             if ((_placedWords[i]?.length ?? 0) < board.targetClusterSize) {
@@ -163,7 +167,9 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     } else {
       _hapticService.error();
       if (di.sl.isRegistered<SoundService>()) {
-        try { di.sl<SoundService>().playSoftWrong(); } catch (_) {}
+        try {
+          di.sl<SoundService>().playSoftWrong();
+        } catch (_) {}
       }
       final matching = board.clusters.firstWhere(
         (c) => c.words.contains(word),
@@ -221,7 +227,8 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     final board = quest.boards.first;
 
     final clueKey = 'cat${String.fromCharCode(65 + _activeCategoryIndex)}Clue';
-    final clueText = board.clues[clueKey] ??
+    final clueText =
+        board.clues[clueKey] ??
         (board.clues.isNotEmpty
             ? board.clues.values.first
             : 'Look for words sharing a situation or condition.');
@@ -274,18 +281,10 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
         level: widget.level,
         currentExerciseIndex: 0,
         totalExercises: 1,
+        isLoading: _isLoading,
         isActionEnabled: false,
         onComplete: () {},
-        child: Padding(
-          padding: EdgeInsets.all(16.r),
-          child: Column(
-            children: [
-              ShimmerLoading.rounded(height: 110.h, width: double.infinity, borderRadius: 16),
-              SizedBox(height: 14.h),
-              ShimmerLoading.rounded(height: 110.h, width: double.infinity, borderRadius: 16),
-            ],
-          ),
-        ),
+        child: VocabularyPhaseShimmer(primaryColor: accentColor),
       );
     }
 
@@ -371,7 +370,9 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
                   itemCount: _poolWords.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount:
-                        (_poolWords.length == 3 || _poolWords.length >= 5) ? 3 : 2,
+                        (_poolWords.length == 3 || _poolWords.length >= 5)
+                        ? 3
+                        : 2,
                     crossAxisSpacing: 10.w,
                     mainAxisSpacing: 10.h,
                     childAspectRatio: 1.35,

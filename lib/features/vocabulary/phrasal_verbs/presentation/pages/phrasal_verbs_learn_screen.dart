@@ -6,7 +6,7 @@ import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -107,6 +107,7 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
                       title: 'Phrasal Verbs',
                       gameType: 'phrasalVerbs',
                       level: widget.level,
+                      isLoading: isLoading,
                       isActionEnabled: hasItems,
                       actionLabel: isLast ? 'Start Practice' : 'Next Verb',
                       onPrevious: hasItems && currentIndex > 0
@@ -157,7 +158,7 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
     required Color primaryColor,
   }) {
     if (isLoading) {
-      return GameShimmerLoading(primaryColor: primaryColor);
+      return VocabularyPhaseShimmer(primaryColor: primaryColor);
     }
 
     if (errorMessage != null || items.isEmpty) {

@@ -7,7 +7,7 @@ import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -161,11 +161,14 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (_isLoading) {
-      return Scaffold(
-        backgroundColor: isDark ? AppColors.slate950 : AppColors.slate50,
-        body: const SafeArea(
-          child: GameShimmerLoading(primaryColor: AppColors.indigo500),
-        ),
+      return LearnPhaseScaffold(
+        title: 'Word Discovery',
+        gameType: 'flashcards',
+        level: widget.level,
+        isLoading: true,
+        isActionEnabled: false,
+        onComplete: () {},
+        child: const VocabularyPhaseShimmer(primaryColor: AppColors.indigo500),
       );
     }
 
@@ -205,8 +208,8 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
     final actionLabel = !hasFlippedCurrent
         ? 'Flip Card to Continue'
         : (isLast
-            ? (_quests.length > 1 ? 'Compare Words' : 'Start Practice')
-            : 'Next Word');
+              ? (_quests.length > 1 ? 'Compare Words' : 'Start Practice')
+              : 'Next Word');
 
     return LearnPhaseScaffold(
       title: 'Word ${_currentIndex + 1} of ${_quests.length}',

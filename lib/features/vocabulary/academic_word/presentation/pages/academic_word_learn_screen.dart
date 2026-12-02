@@ -6,7 +6,7 @@ import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -185,6 +185,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
           title: 'Study Words',
           gameType: AcademicWordConstants.gameType,
           level: widget.level,
+          isLoading: isLoading,
           actionLabel: actionLabel,
           isActionEnabled: !isLoading && error == null && item != null,
           onPrevious: (!isLoading && index > 0)
@@ -220,7 +221,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
     required Color primaryColor,
   }) {
     if (isLoading) {
-      return GameShimmerLoading(
+      return VocabularyPhaseShimmer(
         key: const Key('academic_learn_shimmer'),
         primaryColor: primaryColor,
       );

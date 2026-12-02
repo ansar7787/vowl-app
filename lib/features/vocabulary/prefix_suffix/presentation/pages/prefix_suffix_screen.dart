@@ -264,15 +264,8 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
             backgroundColor: isDark
                 ? AppColors.slate900
                 : const Color(0xFFF8FAFC),
-            body: Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: ShimmerLoading.rounded(
-                  width: double.infinity,
-                  height: 380.h,
-                  borderRadius: 20,
-                ),
-              ),
+            body: GameShimmerLoading(
+              primaryColor: Theme.of(context).primaryColor,
             ),
           );
         }

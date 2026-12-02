@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -144,17 +144,14 @@ class _PrefixSuffixLearnScreenState extends State<PrefixSuffixLearnScreen> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return Scaffold(
-        body: Center(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: ShimmerLoading.rounded(
-              width: double.infinity,
-              height: 380.h,
-              borderRadius: 20,
-            ),
-          ),
-        ),
+      return LearnPhaseScaffold(
+        title: 'Prefix & Suffix Studio',
+        gameType: 'prefixSuffix',
+        level: widget.level,
+        isLoading: true,
+        isActionEnabled: false,
+        onComplete: () {},
+        child: const VocabularyPhaseShimmer(),
       );
     }
 

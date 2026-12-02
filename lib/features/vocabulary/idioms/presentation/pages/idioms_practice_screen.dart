@@ -5,7 +5,7 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
@@ -106,6 +106,7 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
           totalExercises: _controller.drills.value.isEmpty
               ? 1
               : _controller.drills.value.length,
+          isLoading: isLoading,
           isHintAvailable: _controller.isHintAvailable,
           onHint: _controller.isHintAvailable ? _controller.toggleHint : null,
           actionLabel: context.tr(
@@ -116,7 +117,7 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
           onComplete: () =>
               _controller.handlePrimaryAction(onComplete: _finishPracticePhase),
           child: isLoading
-              ? GameShimmerLoading(primaryColor: theme.primaryColor)
+              ? VocabularyPhaseShimmer(primaryColor: theme.primaryColor)
               : (err != null || drill == null)
               ? GameErrorView(
                   message:

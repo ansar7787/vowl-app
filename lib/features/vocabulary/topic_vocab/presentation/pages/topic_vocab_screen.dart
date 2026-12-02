@@ -7,6 +7,7 @@ import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -204,7 +205,10 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
       if (_currentQuest != null && _controller!.failedAttempts >= 3) {
         _countdownTimer?.cancel();
         _controller?.autoSolve();
-        submitWrongAnswer(quest: _currentQuest!, userAnswer: 'Multiple failed fusions');
+        submitWrongAnswer(
+          quest: _currentQuest!,
+          userAnswer: 'Multiple failed fusions',
+        );
       } else {
         soundService.playSoftWrong();
       }
@@ -234,7 +238,8 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
       listener: (context, state) {
         if (state is VocabularyLoaded) {
           final isNew = state.currentIndex != lastProcessedIndex;
-          final isRetry = !isNew &&
+          final isRetry =
+              !isNew &&
               !state.answerStatus.isAnswered &&
               isAnsweredNotifier.value;
           final isLivesRestored =
@@ -313,8 +318,9 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
               onResume: onGameResumed,
               isAnswered: isAnsweredNotifier.value,
               isCorrect: isCorrectNotifier.value,
-              isFinalFailure:
-                  state is VocabularyLoaded ? state.isFinalFailure : false,
+              isFinalFailure: state is VocabularyLoaded
+                  ? state.isFinalFailure
+                  : false,
               showConfetti: showConfettiNotifier.value,
               onContinue: () {
                 if (state is VocabularyLoaded) {
@@ -325,7 +331,7 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
               },
               onHint: dispatchHintUsed,
               child: quest == null
-                  ? GameShimmerLoading(primaryColor: accentColor)
+                  ? VocabularyPhaseShimmer(primaryColor: accentColor)
                   : Column(
                       children: [
                         TopicFusionTimer(

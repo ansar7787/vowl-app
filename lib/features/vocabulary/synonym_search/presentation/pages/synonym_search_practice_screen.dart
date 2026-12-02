@@ -5,7 +5,7 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -207,14 +207,10 @@ class _SynonymSearchPracticeScreenState
         level: widget.level,
         currentExerciseIndex: 0,
         totalExercises: 1,
+        isLoading: true,
         isActionEnabled: false,
         onComplete: () {},
-        child: Center(
-          child: Padding(
-            padding: EdgeInsets.all(AppSpacing.screen),
-            child: GameShimmerLoading(primaryColor: theme.primaryColor),
-          ),
-        ),
+        child: VocabularyPhaseShimmer(primaryColor: theme.primaryColor),
       );
     }
 

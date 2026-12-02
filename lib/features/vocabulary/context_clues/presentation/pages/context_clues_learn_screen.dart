@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -175,6 +175,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
               : 'Context Clues (${index + 1}/${items.length})',
           gameType: 'contextClues',
           level: widget.level,
+          isLoading: loading,
           isActionEnabled: canProceed,
           actionLabel: isLast ? 'Start Practice' : 'Next Word',
           onPrevious: index > 0 && errorMsg == null ? _onPrevious : null,
@@ -190,7 +191,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
           },
           onComplete: _onContinue,
           child: loading
-              ? const GameShimmerLoading(primaryColor: AppColors.indigo500)
+              ? const VocabularyPhaseShimmer(primaryColor: AppColors.indigo500)
               : errorMsg != null || item == null
               ? GameErrorView(
                   message:

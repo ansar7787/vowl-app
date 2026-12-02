@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -36,8 +36,9 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
   List<TopicLearnQuest> _quests = [];
   bool _isLoading = true;
   late final PageController _pageController;
-  late final HapticService _hapticService =
-      di.sl.isRegistered<HapticService>() ? di.sl<HapticService>() : HapticService();
+  late final HapticService _hapticService = di.sl.isRegistered<HapticService>()
+      ? di.sl<HapticService>()
+      : HapticService();
 
   @override
   void initState() {
@@ -64,11 +65,13 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
   int get _batchEnd => _batchStart + 9;
 
   Future<void> _loadCurriculum() async {
-    final batchPath = 'assets/curriculum/vocabulary/topicVocab_learn_${_batchStart}_$_batchEnd.json';
+    final batchPath =
+        'assets/curriculum/vocabulary/topicVocab_learn_${_batchStart}_$_batchEnd.json';
     try {
       final jsonString = await rootBundle.loadString(batchPath);
       final data = jsonDecode(jsonString) as Map<String, dynamic>;
-      final rawQuests = (data['quests'] as List<dynamic>).cast<Map<String, dynamic>>();
+      final rawQuests = (data['quests'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
 
       final filtered = rawQuests
           .where((q) => (q['level'] as int? ?? widget.level) == widget.level)
@@ -98,16 +101,32 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
         level: widget.level,
         conceptTitle: 'Topic Words • Level ${widget.level}',
         topicEmoji: '🏷️',
-        contrastInsight: 'Compare how these words are used in different situations.',
+        contrastInsight:
+            'Compare how these words are used in different situations.',
         categories: const [
           TopicCategory(
             name: 'Core Words',
             emoji: '🔹',
             description: 'Fundamental vocabulary terms.',
             words: [
-              TopicWordDetail(word: 'Anchor', ipa: '/ˈæŋ.kər/', definition: 'A central, stabilizing concept or object.', collocation: 'firm anchor'),
-              TopicWordDetail(word: 'Pillar', ipa: '/ˈpɪl.ər/', definition: 'A prominent supporting feature.', collocation: 'central pillar'),
-              TopicWordDetail(word: 'Bedrock', ipa: '/ˈbed.rɒk/', definition: 'The solid fundamental foundation.', collocation: 'solid bedrock'),
+              TopicWordDetail(
+                word: 'Anchor',
+                ipa: '/ˈæŋ.kər/',
+                definition: 'A central, stabilizing concept or object.',
+                collocation: 'firm anchor',
+              ),
+              TopicWordDetail(
+                word: 'Pillar',
+                ipa: '/ˈpɪl.ər/',
+                definition: 'A prominent supporting feature.',
+                collocation: 'central pillar',
+              ),
+              TopicWordDetail(
+                word: 'Bedrock',
+                ipa: '/ˈbed.rɒk/',
+                definition: 'The solid fundamental foundation.',
+                collocation: 'solid bedrock',
+              ),
             ],
           ),
           TopicCategory(
@@ -115,9 +134,24 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
             emoji: '🔸',
             description: 'Contextual terms in this topic.',
             words: [
-              TopicWordDetail(word: 'Vortex', ipa: '/ˈvɔː.teks/', definition: 'A whirling mass of fluid or air.', collocation: 'polar vortex'),
-              TopicWordDetail(word: 'Ripple', ipa: '/ˈrɪp.əl/', definition: 'A small wave or series of waves.', collocation: 'ripple effect'),
-              TopicWordDetail(word: 'Current', ipa: '/ˈkʌr.ənt/', definition: 'A body of water moving in a definite direction.', collocation: 'ocean current'),
+              TopicWordDetail(
+                word: 'Vortex',
+                ipa: '/ˈvɔː.teks/',
+                definition: 'A whirling mass of fluid or air.',
+                collocation: 'polar vortex',
+              ),
+              TopicWordDetail(
+                word: 'Ripple',
+                ipa: '/ˈrɪp.əl/',
+                definition: 'A small wave or series of waves.',
+                collocation: 'ripple effect',
+              ),
+              TopicWordDetail(
+                word: 'Current',
+                ipa: '/ˈkʌr.ənt/',
+                definition: 'A body of water moving in a definite direction.',
+                collocation: 'ocean current',
+              ),
             ],
           ),
         ],
@@ -172,20 +206,10 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
         title: 'Topic Vocabulary',
         gameType: 'topicVocab',
         level: widget.level,
+        isLoading: true,
         isActionEnabled: false,
         onComplete: () {},
-        child: Padding(
-          padding: EdgeInsets.all(16.r),
-          child: Column(
-            children: [
-              ShimmerLoading.rounded(height: 70.h, width: double.infinity, borderRadius: 16),
-              SizedBox(height: 16.h),
-              ShimmerLoading.rounded(height: 140.h, width: double.infinity, borderRadius: 16),
-              SizedBox(height: 16.h),
-              ShimmerLoading.rounded(height: 140.h, width: double.infinity, borderRadius: 16),
-            ],
-          ),
-        ),
+        child: VocabularyPhaseShimmer(primaryColor: accentColor),
       );
     }
 
@@ -196,7 +220,9 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
       gameType: 'topicVocab',
       level: widget.level,
       isActionEnabled: true,
-      actionLabel: isLast ? 'Got It! Start Practice' : 'Next Category (${_currentIndex + 1}/${_quests.length})',
+      actionLabel: isLast
+          ? 'Got It! Start Practice'
+          : 'Next Category (${_currentIndex + 1}/${_quests.length})',
       onComplete: _handleNext,
       onPrevious: _currentIndex > 0 ? _handlePrevious : null,
       child: Column(
@@ -220,7 +246,10 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
                       );
                     },
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 4.w,
+                        vertical: 6.h,
+                      ),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 250),
                         width: isActive ? 24.w : 8.w,
@@ -229,8 +258,10 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
                           color: isActive
                               ? accentColor
                               : (isDone
-                                  ? accentColor.withValues(alpha: 0.45)
-                                  : (isDark ? Colors.white24 : Colors.black12)),
+                                    ? accentColor.withValues(alpha: 0.45)
+                                    : (isDark
+                                          ? Colors.white24
+                                          : Colors.black12)),
                           borderRadius: BorderRadius.circular(4.r),
                         ),
                       ),

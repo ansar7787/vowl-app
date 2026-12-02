@@ -4,7 +4,7 @@ import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_learn_controller.dart';
@@ -87,6 +87,7 @@ class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
           title: context.tr('idioms_game.learn_title', fallback: 'Idioms'),
           gameType: 'idioms',
           level: widget.level,
+          isLoading: isLoading,
           actionLabel: context.tr(
             _controller.actionLabelKey,
             fallback: _controller.actionLabel,
@@ -99,7 +100,7 @@ class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
           onComplete: () =>
               _controller.handlePrimaryAction(onComplete: _finishLearnPhase),
           child: isLoading
-              ? GameShimmerLoading(primaryColor: theme.primaryColor)
+              ? VocabularyPhaseShimmer(primaryColor: theme.primaryColor)
               : (err != null || item == null)
               ? GameErrorView(
                   message:

@@ -5,8 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -36,8 +35,11 @@ class _FlashcardsPracticeScreenState extends State<FlashcardsPracticeScreen> {
   int _currentIndex = 0;
 
   // Active Quest Interaction State (ValueNotifiers for 120 FPS leaf rebuilds)
-  late final ValueNotifier<List<String>> _availableChunksNotifier = ValueNotifier([]);
-  late final ValueNotifier<List<String>> _placedChunksNotifier = ValueNotifier([]);
+  late final ValueNotifier<List<String>> _availableChunksNotifier =
+      ValueNotifier([]);
+  late final ValueNotifier<List<String>> _placedChunksNotifier = ValueNotifier(
+    [],
+  );
   List<String> get _availableChunks => _availableChunksNotifier.value;
   List<String> get _placedChunks => _placedChunksNotifier.value;
 
@@ -267,11 +269,16 @@ class _FlashcardsPracticeScreenState extends State<FlashcardsPracticeScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (_isLoading) {
-      return Scaffold(
-        backgroundColor: isDark ? AppColors.slate950 : AppColors.slate50,
-        body: const SafeArea(
-          child: GameShimmerLoading(primaryColor: Colors.amber),
-        ),
+      return PracticePhaseScaffold(
+        title: 'Practice Studio',
+        gameType: 'flashcards',
+        level: widget.level,
+        currentExerciseIndex: 0,
+        totalExercises: 1,
+        isLoading: true,
+        isActionEnabled: false,
+        onComplete: () {},
+        child: const VocabularyPhaseShimmer(primaryColor: Colors.amber),
       );
     }
 
@@ -306,10 +313,8 @@ class _FlashcardsPracticeScreenState extends State<FlashcardsPracticeScreen> {
 
     final rawCollocationOptions =
         quest.rawExtra['collocationOptions'] as List<dynamic>?;
-    final collocationOptions = rawCollocationOptions
-            ?.map((e) => e.toString())
-            .toList() ??
-        const [];
+    final collocationOptions =
+        rawCollocationOptions?.map((e) => e.toString()).toList() ?? const [];
     final correctCollocationIndex =
         (quest.rawExtra['correctCollocationIndex'] as num?)?.toInt() ?? 0;
 

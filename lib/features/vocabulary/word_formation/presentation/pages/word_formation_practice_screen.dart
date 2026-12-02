@@ -6,7 +6,7 @@ import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -63,8 +63,9 @@ class _WordFormationPracticeScreenState
   }
 
   Future<void> _loadQuests() async {
-    final quests =
-        await WordFormationCurriculumService().getPracticeQuests(widget.level);
+    final quests = await WordFormationCurriculumService().getPracticeQuests(
+      widget.level,
+    );
     if (mounted) {
       setState(() {
         _quests = quests;
@@ -162,8 +163,10 @@ class _WordFormationPracticeScreenState
         level: widget.level,
         currentExerciseIndex: 0,
         totalExercises: 3,
+        isLoading: true,
+        isActionEnabled: false,
         onComplete: _onNext,
-        child: GameShimmerLoading(primaryColor: primaryColor),
+        child: VocabularyPhaseShimmer(primaryColor: primaryColor),
       );
     }
 
@@ -266,16 +269,28 @@ class _WordFormationPracticeScreenState
                       SizedBox(height: 12.h),
                       Container(
                         width: double.infinity,
-                        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 14.w,
+                          vertical: 12.h,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.gameCorrect.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(16.r),
-                          border: Border.all(color: AppColors.gameCorrect.withValues(alpha: 0.25), width: 1.2),
+                          border: Border.all(
+                            color: AppColors.gameCorrect.withValues(
+                              alpha: 0.25,
+                            ),
+                            width: 1.2,
+                          ),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(Icons.lightbulb_rounded, color: AppColors.gameCorrect, size: 18.r),
+                            Icon(
+                              Icons.lightbulb_rounded,
+                              color: AppColors.gameCorrect,
+                              size: 18.r,
+                            ),
                             SizedBox(width: 8.w),
                             Expanded(
                               child: Column(
@@ -296,25 +311,40 @@ class _WordFormationPracticeScreenState
                                       const Spacer(),
                                       if (_translatedInsight != null) ...[
                                         GestureDetector(
-                                          onTap: () => setState(() => _showTranslatedInsight = !_showTranslatedInsight),
+                                          onTap: () => setState(
+                                            () => _showTranslatedInsight =
+                                                !_showTranslatedInsight,
+                                          ),
                                           child: Container(
-                                            padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 6.w,
+                                              vertical: 2.h,
+                                            ),
                                             decoration: BoxDecoration(
-                                              color: AppColors.gameCorrect.withValues(alpha: 0.14),
-                                              borderRadius: BorderRadius.circular(6.r),
+                                              color: AppColors.gameCorrect
+                                                  .withValues(alpha: 0.14),
+                                              borderRadius:
+                                                  BorderRadius.circular(6.r),
                                             ),
                                             child: Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                Icon(Icons.undo_rounded, size: 10.r, color: AppColors.gameCorrect),
+                                                Icon(
+                                                  Icons.undo_rounded,
+                                                  size: 10.r,
+                                                  color: AppColors.gameCorrect,
+                                                ),
                                                 SizedBox(width: 3.w),
                                                 Text(
-                                                  _showTranslatedInsight ? 'Original (EN)' : 'Translated',
+                                                  _showTranslatedInsight
+                                                      ? 'Original (EN)'
+                                                      : 'Translated',
                                                   style: TextStyle(
                                                     fontFamily: 'Outfit',
                                                     fontSize: 10.sp,
                                                     fontWeight: FontWeight.w700,
-                                                    color: AppColors.gameCorrect,
+                                                    color:
+                                                        AppColors.gameCorrect,
                                                   ),
                                                 ),
                                               ],
@@ -325,15 +355,17 @@ class _WordFormationPracticeScreenState
                                       ],
                                       TranslateButtonWidget(
                                         originalText: explanation,
-                                        onTranslationComplete: (t) => setState(() {
-                                          _translatedInsight = t;
-                                          _showTranslatedInsight = true;
-                                        }),
-                                        onTranslationWithLanguage: (t, code) => setState(() {
-                                          _translatedInsight = t;
-                                          _insightLanguageCode = code;
-                                          _showTranslatedInsight = true;
-                                        }),
+                                        onTranslationComplete: (t) =>
+                                            setState(() {
+                                              _translatedInsight = t;
+                                              _showTranslatedInsight = true;
+                                            }),
+                                        onTranslationWithLanguage: (t, code) =>
+                                            setState(() {
+                                              _translatedInsight = t;
+                                              _insightLanguageCode = code;
+                                              _showTranslatedInsight = true;
+                                            }),
                                         iconSize: 13.r,
                                         iconColor: AppColors.gameCorrect,
                                         padding: EdgeInsets.all(2.r),
@@ -355,18 +387,26 @@ class _WordFormationPracticeScreenState
                                   SizedBox(height: 4.h),
                                   GestureDetector(
                                     onTap: _translatedInsight != null
-                                        ? () => setState(() => _showTranslatedInsight = !_showTranslatedInsight)
+                                        ? () => setState(
+                                            () => _showTranslatedInsight =
+                                                !_showTranslatedInsight,
+                                          )
                                         : null,
                                     child: Text(
-                                      _showTranslatedInsight && _translatedInsight != null
+                                      _showTranslatedInsight &&
+                                              _translatedInsight != null
                                           ? _translatedInsight!
                                           : explanation,
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
                                         fontSize: 13.sp,
-                                        fontStyle: _showTranslatedInsight ? FontStyle.italic : FontStyle.normal,
+                                        fontStyle: _showTranslatedInsight
+                                            ? FontStyle.italic
+                                            : FontStyle.normal,
                                         fontWeight: FontWeight.w400,
-                                        color: isDark ? Colors.white70 : Colors.black87,
+                                        color: isDark
+                                            ? Colors.white70
+                                            : Colors.black87,
                                         height: 1.35,
                                       ),
                                     ),

@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_practice_controller.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
@@ -118,6 +118,7 @@ class _CollocationsPracticeScreenState
           level: widget.level,
           currentExerciseIndex: idx,
           totalExercises: list.isEmpty ? 1 : list.length,
+          isLoading: loading,
           actionLabel: actionLabel,
           isActionEnabled: !loading && error == null && complete,
           isHintAvailable:
@@ -125,7 +126,7 @@ class _CollocationsPracticeScreenState
           onHint: _controller.revealHint,
           onComplete: () => _controller.nextOrComplete(_navigateToMastery),
           child: loading
-              ? GameShimmerLoading(primaryColor: primaryColor)
+              ? VocabularyPhaseShimmer(primaryColor: primaryColor)
               : error != null || item == null
               ? GameErrorView(
                   message:

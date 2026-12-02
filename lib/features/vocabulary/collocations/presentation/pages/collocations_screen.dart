@@ -7,7 +7,7 @@ import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_double_lock_board.dart';
@@ -159,7 +159,7 @@ class _CollocationsScreenState extends State<CollocationsScreen>
                 );
               },
               child: quest == null
-                  ? GameShimmerLoading(primaryColor: theme.primaryColor)
+                  ? VocabularyPhaseShimmer(primaryColor: theme.primaryColor)
                   : LayoutBuilder(
                       builder: (context, constraints) {
                         final isCompact = constraints.maxHeight < 480;

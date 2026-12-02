@@ -6,7 +6,7 @@ import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_tim
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/academic_word_tts.dart';
@@ -299,7 +299,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
               useScrolling: true,
               disablePadding: true,
               child: quest == null
-                  ? GameShimmerLoading(
+                  ? VocabularyPhaseShimmer(
                       key: const Key('academic_mastery_shimmer'),
                       primaryColor: _cachedTheme.primaryColor,
                     )

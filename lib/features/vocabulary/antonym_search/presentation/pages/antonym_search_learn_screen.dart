@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -79,9 +79,19 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
       valueListenable: _controller.isLoading,
       builder: (context, loading, _) {
         if (loading) {
-          return Scaffold(
-            backgroundColor: isDark ? AppColors.slate950 : AppColors.slate50,
-            body: const SafeArea(child: GameShimmerLoading()),
+          return LearnPhaseScaffold(
+            title: context.tr(
+              'antonym_search_ui.learn_title_empty',
+              fallback: 'Opposites',
+            ),
+            gameType: 'antonymSearch',
+            level: widget.level,
+            isLoading: true,
+            isActionEnabled: false,
+            onComplete: () {},
+            child: const VocabularyPhaseShimmer(
+              primaryColor: AppColors.indigo500,
+            ),
           );
         }
 

@@ -6,7 +6,7 @@ import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
@@ -187,6 +187,7 @@ class _AcademicWordPracticeScreenState
           level: widget.level,
           currentExerciseIndex: idx,
           totalExercises: list.isEmpty ? 1 : list.length,
+          isLoading: isLoading,
           isHintAvailable: !isLoading && ex != null && ex.hint.isNotEmpty,
           onHint: () {
             AcademicWordTts.hapticSelection();
@@ -217,7 +218,7 @@ class _AcademicWordPracticeScreenState
     required Color primaryColor,
   }) {
     if (isLoading) {
-      return GameShimmerLoading(
+      return VocabularyPhaseShimmer(
         key: const Key('academic_practice_shimmer'),
         primaryColor: primaryColor,
       );

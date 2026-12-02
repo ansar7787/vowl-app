@@ -6,7 +6,7 @@ import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -181,7 +181,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen>
                   context.read<VocabularyBloc>().add(const NextQuestion()),
               useScrolling: false,
               child: quest == null
-                  ? GameShimmerLoading(
+                  ? VocabularyPhaseShimmer(
                       primaryColor: Theme.of(context).primaryColor,
                     )
                   : Padding(

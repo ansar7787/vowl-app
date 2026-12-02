@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
@@ -125,6 +125,7 @@ class _ContextCluesPracticeScreenState
           level: widget.level,
           currentExerciseIndex: index,
           totalExercises: items.isNotEmpty ? items.length : 1,
+          isLoading: loading,
           isHintAvailable:
               !loading &&
               errorMsg == null &&
@@ -139,7 +140,7 @@ class _ContextCluesPracticeScreenState
           actionLabel: isLast ? 'Start Quiz' : 'Next Exercise',
           onComplete: _onPrimaryAction,
           child: loading
-              ? const GameShimmerLoading(primaryColor: Colors.amber)
+              ? const VocabularyPhaseShimmer(primaryColor: Colors.amber)
               : errorMsg != null || item == null
               ? GameErrorView(
                   message:

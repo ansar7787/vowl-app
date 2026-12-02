@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_learn_controller.dart';
@@ -122,13 +122,14 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
                 ),
           gameType: 'collocations',
           level: widget.level,
+          isLoading: loading,
           actionLabel: actionLabel,
           isActionEnabled: !loading && error == null && unlocked,
           onPrevious: idx > 0 ? _controller.previous : null,
           onDisabledActionTap: _controller.triggerLockedNudge,
           onComplete: () => _controller.nextOrComplete(_navigateToPractice),
           child: loading
-              ? const GameShimmerLoading(primaryColor: primaryColor)
+              ? const VocabularyPhaseShimmer(primaryColor: primaryColor)
               : error != null || item == null
               ? GameErrorView(
                   message:

@@ -7,7 +7,7 @@ import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -117,6 +117,7 @@ class _PhrasalVerbsPracticeScreenState
                           level: widget.level,
                           currentExerciseIndex: hasData ? currentIndex : 0,
                           totalExercises: hasData ? exercises.length : 1,
+                          isLoading: isLoading,
                           isHintAvailable: hasData,
                           onHint: hasData ? _controller.toggleHint : null,
                           actionLabel: actionLabel,
@@ -152,7 +153,7 @@ class _PhrasalVerbsPracticeScreenState
     required Color primaryColor,
   }) {
     if (isLoading) {
-      return GameShimmerLoading(primaryColor: primaryColor);
+      return VocabularyPhaseShimmer(primaryColor: primaryColor);
     }
 
     if (errorMessage != null || exercises.isEmpty) {
