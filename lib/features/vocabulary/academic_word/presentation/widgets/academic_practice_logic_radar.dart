@@ -62,7 +62,22 @@ class AcademicPracticeLogicRadar extends StatelessWidget {
             color: AcademicWordPalette.primaryText(isDark),
           ),
         ),
-        SizedBox(height: 12.h),
+        SizedBox(height: 8.h),
+        Text(
+          flawSpotted
+              ? '1. FLAW SPOTTED • NOW PICK THE LOGICAL REPAIR BELOW'
+              : '1. TAP THE ONE CONTRADICTORY WORD INSIDE THE REPORT:',
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 10.5.sp,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 0.6,
+            color: flawSpotted
+                ? AcademicWordPalette.validEmerald
+                : AcademicWordPalette.secondaryText(isDark),
+          ),
+        ),
+        SizedBox(height: 10.h),
         Container(
           width: double.infinity,
           padding: EdgeInsets.all(14.r),
@@ -215,17 +230,32 @@ class AcademicPracticeLogicRadar extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14.r),
                   border: Border.all(color: borderColor, width: 1.6),
                 ),
-                child: Center(
-                  child: Text(
-                    opt,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w800,
-                      color: AcademicWordPalette.primaryText(isDark),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        opt,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 15.sp,
+                          fontWeight: FontWeight.w800,
+                          color: AcademicWordPalette.primaryText(isDark),
+                        ),
+                      ),
                     ),
-                  ),
+                    if (hasChecked && isSelected) ...[
+                      SizedBox(width: 6.w),
+                      Icon(
+                        isCorrect
+                            ? Icons.check_circle_rounded
+                            : Icons.cancel_rounded,
+                        size: 18.r,
+                        color: borderColor,
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),

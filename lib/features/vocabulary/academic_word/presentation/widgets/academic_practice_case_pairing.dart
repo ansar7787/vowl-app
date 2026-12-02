@@ -138,6 +138,7 @@ class AcademicPracticeCasePairing extends StatelessWidget {
           scenarioText: exercise.scenarioA,
           assignedWord: assignments['A'],
           expectedWord: exercise.correctMapping['A'],
+          activeChip: activeChip,
           hasChecked: hasChecked,
           primaryColor: primaryColor,
           isDark: isDark,
@@ -150,6 +151,7 @@ class AcademicPracticeCasePairing extends StatelessWidget {
           scenarioText: exercise.scenarioB,
           assignedWord: assignments['B'],
           expectedWord: exercise.correctMapping['B'],
+          activeChip: activeChip,
           hasChecked: hasChecked,
           primaryColor: primaryColor,
           isDark: isDark,
@@ -166,6 +168,7 @@ class _ScenarioDropCard extends StatelessWidget {
   final String scenarioText;
   final String? assignedWord;
   final String? expectedWord;
+  final String? activeChip;
   final bool hasChecked;
   final Color primaryColor;
   final bool isDark;
@@ -177,6 +180,7 @@ class _ScenarioDropCard extends StatelessWidget {
     required this.scenarioText,
     required this.assignedWord,
     required this.expectedWord,
+    required this.activeChip,
     required this.hasChecked,
     required this.primaryColor,
     required this.isDark,
@@ -186,9 +190,12 @@ class _ScenarioDropCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final slotMatches = assignedWord != null && assignedWord == expectedWord;
+    final readyTarget = assignedWord == null && activeChip != null;
     var borderColor = assignedWord != null
         ? primaryColor
-        : AcademicWordPalette.cardBorder(isDark);
+        : (readyTarget
+              ? primaryColor.withValues(alpha: 0.5)
+              : AcademicWordPalette.cardBorder(isDark));
     var bgColor = AcademicWordPalette.cardSurface(isDark);
 
     if (hasChecked) {
@@ -197,6 +204,12 @@ class _ScenarioDropCard extends StatelessWidget {
           : AcademicWordPalette.flawRose;
       bgColor = borderColor.withValues(alpha: isDark ? 0.14 : 0.07);
     }
+
+    final pillText =
+        assignedWord ?? (readyTarget ? 'Place here' : 'Tap to assign');
+    final IconData? pillIcon = hasChecked
+        ? (slotMatches ? Icons.check_circle_rounded : Icons.cancel_rounded)
+        : (assignedWord != null ? Icons.close_rounded : null);
 
     return ScaleButton(
       key: cardKey,
@@ -241,25 +254,46 @@ class _ScenarioDropCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: assignedWord != null
                           ? borderColor.withValues(alpha: isDark ? 0.24 : 0.14)
-                          : AcademicWordPalette.cardSubSurface(isDark),
+                          : (readyTarget
+                                ? primaryColor.withValues(
+                                    alpha: isDark ? 0.14 : 0.08,
+                                  )
+                                : AcademicWordPalette.cardSubSurface(isDark)),
                       borderRadius: BorderRadius.circular(10.r),
                       border: Border.all(
                         color: assignedWord != null
                             ? borderColor
-                            : AcademicWordPalette.cardBorder(isDark),
+                            : (readyTarget
+                                  ? primaryColor.withValues(alpha: 0.5)
+                                  : AcademicWordPalette.cardBorder(isDark)),
                       ),
                     ),
-                    child: Text(
-                      assignedWord ?? 'Tap to assign',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w800,
-                        color: assignedWord != null
-                            ? borderColor
-                            : AcademicWordPalette.secondaryText(isDark),
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            pillText,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w800,
+                              color: assignedWord != null
+                                  ? borderColor
+                                  : (readyTarget
+                                        ? primaryColor
+                                        : AcademicWordPalette.secondaryText(
+                                            isDark,
+                                          )),
+                            ),
+                          ),
+                        ),
+                        if (pillIcon != null) ...[
+                          SizedBox(width: 4.w),
+                          Icon(pillIcon, size: 13.r, color: borderColor),
+                        ],
+                      ],
                     ),
                   ),
                 ),

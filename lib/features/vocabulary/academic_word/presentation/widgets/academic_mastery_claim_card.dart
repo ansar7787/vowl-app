@@ -259,34 +259,39 @@ class AcademicMasteryClaimCard extends StatelessWidget {
       textColor = AcademicWordPalette.secondaryText(isDark);
     }
 
-    return ScaleButton(
-      key: Key('academic_mastery_option_$index'),
-      debounceDuration: const Duration(milliseconds: 120),
-      onTap: (isEliminated || isAnswered) ? null : () => onOptionTap(index),
-      child: AnimatedOpacity(
-        opacity: isEliminated ? 0.32 : 1.0,
-        duration: const Duration(milliseconds: 180),
-        child: Container(
-          constraints: BoxConstraints(
-            minHeight: AcademicWordConstants.minTouchTarget + 8,
-          ),
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
-          decoration: BoxDecoration(
-            color: bgColor,
-            borderRadius: BorderRadius.circular(14.r),
-            border: Border.all(color: borderColor, width: 1.6),
-          ),
-          child: Center(
-            child: Text(
-              word.toUpperCase(),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 14.5.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.4,
-                decoration: isEliminated ? TextDecoration.lineThrough : null,
-                color: textColor,
+    return Semantics(
+      button: true,
+      enabled: !(isEliminated || isAnswered),
+      label: 'Select academic word $word',
+      child: ScaleButton(
+        key: Key('academic_mastery_option_$index'),
+        debounceDuration: const Duration(milliseconds: 120),
+        onTap: (isEliminated || isAnswered) ? null : () => onOptionTap(index),
+        child: AnimatedOpacity(
+          opacity: isEliminated ? 0.32 : 1.0,
+          duration: const Duration(milliseconds: 180),
+          child: Container(
+            constraints: BoxConstraints(
+              minHeight: AcademicWordConstants.minTouchTarget + 8,
+            ),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
+            decoration: BoxDecoration(
+              color: bgColor,
+              borderRadius: BorderRadius.circular(14.r),
+              border: Border.all(color: borderColor, width: 1.6),
+            ),
+            child: Center(
+              child: Text(
+                word.toUpperCase(),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 14.5.sp,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.4,
+                  decoration: isEliminated ? TextDecoration.lineThrough : null,
+                  color: textColor,
+                ),
               ),
             ),
           ),

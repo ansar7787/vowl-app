@@ -6,8 +6,8 @@ import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 
-/// Stage 2 Peer Review Verdict card ("Publish Valid" vs "Flag Flaw") with tap + horizontal swipe.
-class AcademicMasteryReviewPanel extends StatelessWidget {
+/// Stage 2 Peer Review Verdict card ("Publish Valid" vs "Flag Flaw") with tap + interactive swipe.
+class AcademicMasteryReviewPanel extends StatefulWidget {
   final AcademicReviewClaim claim;
   final Color primaryColor;
   final bool isAnswered;
@@ -26,130 +26,197 @@ class AcademicMasteryReviewPanel extends StatelessWidget {
   });
 
   @override
+  State<AcademicMasteryReviewPanel> createState() =>
+      _AcademicMasteryReviewPanelState();
+}
+
+class _AcademicMasteryReviewPanelState
+    extends State<AcademicMasteryReviewPanel> {
+  double _dragDx = 0;
+
+  @override
+  void didUpdateWidget(covariant AcademicMasteryReviewPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.claim != widget.claim ||
+        (!widget.isAnswered && oldWidget.isAnswered)) {
+      _dragDx = 0;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final reduceMotion =
         MediaQuery.disableAnimationsOf(context) ||
         VowlMotion.lowAnimationModeOverride.value;
 
-    final panel = GestureDetector(
-      onHorizontalDragEnd: isAnswered
-          ? null
-          : (details) {
-              final vx = details.primaryVelocity ?? 0;
-              if (vx > 180) {
-                onVerdict(true); // Swipe right -> Publish Valid
-              } else if (vx < -180) {
-                onVerdict(false); // Swipe left -> Flag Flaw
-              }
-            },
-      child: Container(
-        key: const Key('academic_mastery_review_panel'),
-        width: double.infinity,
-        padding: EdgeInsets.all(16.r),
-        decoration: BoxDecoration(
-          color: AcademicWordPalette.cardSurface(isDark),
-          borderRadius: BorderRadius.circular(18.r),
-          border: Border.all(
-            color: primaryColor.withValues(alpha: isDark ? 0.45 : 0.35),
-            width: 1.6,
-          ),
+    final draggingLeft = !widget.isAnswered && _dragDx < -14;
+    final draggingRight = !widget.isAnswered && _dragDx > 14;
+    final activeBorderColor = draggingRight
+        ? AcademicWordPalette.validEmerald
+        : (draggingLeft
+              ? AcademicWordPalette.flawRose
+              : widget.primaryColor.withValues(alpha: isDark ? 0.45 : 0.35));
+
+    final cardContent = Container(
+      key: const Key('academic_mastery_review_panel'),
+      width: double.infinity,
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: AcademicWordPalette.cardSurface(isDark),
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(
+          color: activeBorderColor,
+          width: (draggingLeft || draggingRight) ? 2.2 : 1.6,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.fact_check_rounded, color: primaryColor, size: 18.r),
-                SizedBox(width: 8.w),
-                Expanded(
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.fact_check_rounded,
+                color: widget.primaryColor,
+                size: 18.r,
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Text(
+                  'STEP 2 • PEER REVIEW VERDICT',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8,
+                    color: widget.primaryColor,
+                  ),
+                ),
+              ),
+              if (draggingLeft || draggingRight)
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  decoration: BoxDecoration(
+                    color: activeBorderColor.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
                   child: Text(
-                    'STEP 2 • PEER REVIEW VERDICT',
+                    draggingRight ? 'PUBLISH VALID →' : '← FLAG FLAW',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.sp,
+                      fontSize: 10.sp,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 0.8,
-                      color: primaryColor,
+                      color: activeBorderColor,
                     ),
                   ),
                 ),
-              ],
+            ],
+          ),
+          SizedBox(height: 6.h),
+          Text(
+            'Does this claim use the academic word with accurate grammar and logic?',
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.5.sp,
+              fontWeight: FontWeight.w600,
+              color: AcademicWordPalette.secondaryText(isDark),
             ),
-            SizedBox(height: 6.h),
-            Text(
-              'Does this claim use the academic word with accurate grammar and logic?',
+          ),
+          SizedBox(height: 10.h),
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(14.r),
+            decoration: BoxDecoration(
+              color: AcademicWordPalette.cardSubSurface(isDark),
+              borderRadius: BorderRadius.circular(14.r),
+              border: Border.all(color: AcademicWordPalette.cardBorder(isDark)),
+            ),
+            child: Text(
+              '"${widget.claim.claimSentence}"',
+              key: const Key('academic_mastery_review_sentence'),
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 12.5.sp,
-                fontWeight: FontWeight.w600,
-                color: AcademicWordPalette.secondaryText(isDark),
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w700,
+                height: 1.45,
+                color: AcademicWordPalette.primaryText(isDark),
               ),
             ),
-            SizedBox(height: 10.h),
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(14.r),
-              decoration: BoxDecoration(
-                color: AcademicWordPalette.cardSubSurface(isDark),
-                borderRadius: BorderRadius.circular(14.r),
-                border: Border.all(
-                  color: AcademicWordPalette.cardBorder(isDark),
+          ),
+          SizedBox(height: 14.h),
+          Row(
+            children: [
+              Expanded(
+                child: _VerdictButton(
+                  buttonKey: const Key('academic_mastery_flag_flaw_btn'),
+                  label: 'Flag Flaw',
+                  subtitle: '← Swipe Left',
+                  icon: Icons.flag_rounded,
+                  color: AcademicWordPalette.flawRose,
+                  isSelected: widget.selectedValid == false,
+                  isAnswered: widget.isAnswered,
+                  isCorrect: widget.isCorrect,
+                  isDark: isDark,
+                  onTap: widget.isAnswered
+                      ? null
+                      : () => widget.onVerdict(false),
                 ),
               ),
-              child: Text(
-                '"${claim.claimSentence}"',
-                key: const Key('academic_mastery_review_sentence'),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w700,
-                  height: 1.45,
-                  color: AcademicWordPalette.primaryText(isDark),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: _VerdictButton(
+                  buttonKey: const Key('academic_mastery_publish_valid_btn'),
+                  label: 'Publish Valid',
+                  subtitle: 'Swipe Right →',
+                  icon: Icons.verified_rounded,
+                  color: AcademicWordPalette.validEmerald,
+                  isSelected: widget.selectedValid == true,
+                  isAnswered: widget.isAnswered,
+                  isCorrect: widget.isCorrect,
+                  isDark: isDark,
+                  onTap: widget.isAnswered
+                      ? null
+                      : () => widget.onVerdict(true),
                 ),
               ),
-            ),
-            SizedBox(height: 14.h),
-            Row(
-              children: [
-                Expanded(
-                  child: _VerdictButton(
-                    buttonKey: const Key('academic_mastery_flag_flaw_btn'),
-                    label: 'Flag Flaw',
-                    subtitle: '← Swipe Left',
-                    icon: Icons.flag_rounded,
-                    color: AcademicWordPalette.flawRose,
-                    isSelected: selectedValid == false,
-                    isAnswered: isAnswered,
-                    isCorrect: isCorrect,
-                    isDark: isDark,
-                    onTap: isAnswered ? null : () => onVerdict(false),
-                  ),
-                ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: _VerdictButton(
-                    buttonKey: const Key('academic_mastery_publish_valid_btn'),
-                    label: 'Publish Valid',
-                    subtitle: 'Swipe Right →',
-                    icon: Icons.verified_rounded,
-                    color: AcademicWordPalette.validEmerald,
-                    isSelected: selectedValid == true,
-                    isAnswered: isAnswered,
-                    isCorrect: isCorrect,
-                    isDark: isDark,
-                    onTap: isAnswered ? null : () => onVerdict(true),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
 
-    if (reduceMotion) return panel;
-    return panel
+    final interactive = GestureDetector(
+      onHorizontalDragUpdate: widget.isAnswered
+          ? null
+          : (d) => setState(() {
+              _dragDx = (_dragDx + d.delta.dx).clamp(-64.0, 64.0);
+            }),
+      onHorizontalDragCancel: () => setState(() => _dragDx = 0),
+      onHorizontalDragEnd: widget.isAnswered
+          ? null
+          : (details) {
+              final vx = details.primaryVelocity ?? 0;
+              final dx = _dragDx;
+              setState(() => _dragDx = 0);
+              if (vx > 180 || dx >= 48) {
+                widget.onVerdict(true);
+              } else if (vx < -180 || dx <= -48) {
+                widget.onVerdict(false);
+              }
+            },
+      child: reduceMotion
+          ? cardContent
+          : Transform.translate(
+              offset: Offset(_dragDx * 0.4, 0),
+              child: Transform.rotate(
+                angle: _dragDx * 0.0007,
+                child: cardContent,
+              ),
+            ),
+    );
+
+    if (reduceMotion) return interactive;
+    return interactive
         .animate()
         .fadeIn(duration: 240.ms)
         .slideY(begin: 0.08, end: 0, duration: 240.ms, curve: Curves.easeOut);
@@ -187,50 +254,55 @@ class _VerdictButton extends StatelessWidget {
         ? color.withValues(alpha: isDark ? 0.25 : 0.16)
         : color.withValues(alpha: isDark ? 0.12 : 0.06);
 
-    return ScaleButton(
-      key: buttonKey,
-      debounceDuration: const Duration(milliseconds: 120),
-      onTap: onTap,
-      child: Container(
-        constraints: BoxConstraints(
-          minHeight: AcademicWordConstants.minTouchTarget + 12,
-        ),
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(
-            color: isSelected ? color : color.withValues(alpha: 0.45),
-            width: isSelected ? 2.0 : 1.4,
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: label,
+      child: ScaleButton(
+        key: buttonKey,
+        debounceDuration: const Duration(milliseconds: 120),
+        onTap: onTap,
+        child: Container(
+          constraints: BoxConstraints(
+            minHeight: AcademicWordConstants.minTouchTarget + 12,
           ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: color, size: 22.r),
-            SizedBox(height: 4.h),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w800,
-                color: AcademicWordPalette.primaryText(isDark),
-              ),
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(
+              color: isSelected ? color : color.withValues(alpha: 0.45),
+              width: isSelected ? 2.0 : 1.4,
             ),
-            SizedBox(height: 2.h),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 10.5.sp,
-                fontWeight: FontWeight.w600,
-                color: color,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: color, size: 22.r),
+              SizedBox(height: 4.h),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w800,
+                  color: AcademicWordPalette.primaryText(isDark),
+                ),
               ),
-            ),
-          ],
+              SizedBox(height: 2.h),
+              Text(
+                subtitle,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 10.5.sp,
+                  fontWeight: FontWeight.w600,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

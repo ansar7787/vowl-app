@@ -7,6 +7,7 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -221,6 +222,50 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
       );
     }
 
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context) ||
+        VowlMotion.lowAnimationModeOverride.value;
+
+    final cards = Column(
+      key: ValueKey<String>(item.id),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AcademicLearnLogicStrip(
+          item: item,
+          primaryColor: primaryColor,
+          activeStripSlot: _controller.activeStripSlot.value,
+          speakingSyllable: _controller.speakingSyllable.value,
+          onSlotSelected: (slot) => _handleStripTap(item, slot),
+          onSpeakWord: () {
+            _hapticSelection();
+            _speak(item.word);
+          },
+          onSpeakSyllable: (i) => _handleSyllableTap(item, i),
+        ),
+        SizedBox(height: 12.h),
+        AcademicLearnPrecisionLens(
+          item: item,
+          primaryColor: primaryColor,
+          activeTab: _controller.activeLensTab.value,
+          quickCheckSelected: _controller.quickCheckSelected.value,
+          onTabChanged: (tab) {
+            _hapticSelection();
+            _controller.selectLensTab(tab);
+          },
+          onSpeakSentence: () {
+            _hapticSelection();
+            _speak(item.exampleSentence);
+          },
+          onQuickCheckTap: (optIdx) {
+            _controller.submitQuickCheck(optIdx);
+            _hapticFeedback(
+              optIdx == item.lookalikeContrast.quickCheckAnswerIndex,
+            );
+          },
+        ),
+      ],
+    );
+
     return SingleChildScrollView(
       controller: _scrollController,
       padding: EdgeInsets.symmetric(
@@ -236,39 +281,14 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
             primaryColor: primaryColor,
           ),
           SizedBox(height: 12.h),
-          AcademicLearnLogicStrip(
-            item: item,
-            primaryColor: primaryColor,
-            activeStripSlot: _controller.activeStripSlot.value,
-            speakingSyllable: _controller.speakingSyllable.value,
-            onSlotSelected: (slot) => _handleStripTap(item, slot),
-            onSpeakWord: () {
-              _hapticSelection();
-              _speak(item.word);
-            },
-            onSpeakSyllable: (i) => _handleSyllableTap(item, i),
-          ),
-          SizedBox(height: 12.h),
-          AcademicLearnPrecisionLens(
-            item: item,
-            primaryColor: primaryColor,
-            activeTab: _controller.activeLensTab.value,
-            quickCheckSelected: _controller.quickCheckSelected.value,
-            onTabChanged: (tab) {
-              _hapticSelection();
-              _controller.selectLensTab(tab);
-            },
-            onSpeakSentence: () {
-              _hapticSelection();
-              _speak(item.exampleSentence);
-            },
-            onQuickCheckTap: (optIdx) {
-              _controller.submitQuickCheck(optIdx);
-              _hapticFeedback(
-                optIdx == item.lookalikeContrast.quickCheckAnswerIndex,
-              );
-            },
-          ),
+          reduceMotion
+              ? cards
+              : AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeIn,
+                  child: cards,
+                ),
           SizedBox(height: 16.h),
         ],
       ),

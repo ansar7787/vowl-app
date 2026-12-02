@@ -66,6 +66,7 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
                   primaryColor: primaryColor,
                   isDark: isDark,
                   badgeDone: quickCheckSelected != null,
+                  showPromptDot: quickCheckSelected == null && activeTab != 1,
                   onTap: () => onTabChanged(1),
                 ),
               ),
@@ -150,19 +151,7 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(
-                    '"${item.exampleSentence}"',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.5.sp,
-                      fontWeight: FontWeight.w500,
-                      fontStyle: FontStyle.italic,
-                      height: 1.45,
-                      color: AcademicWordPalette.primaryText(isDark),
-                    ),
-                  ),
-                ),
+                Expanded(child: _buildHighlightedSentence(isDark)),
                 SizedBox(width: 8.w),
                 ScaleButton(
                   key: const Key('academic_learn_speak_sentence_btn'),
@@ -248,6 +237,49 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
       ],
     );
   }
+
+  Widget _buildHighlightedSentence(bool isDark) {
+    final baseStyle = TextStyle(
+      fontFamily: 'Outfit',
+      fontSize: 13.5.sp,
+      fontWeight: FontWeight.w500,
+      fontStyle: FontStyle.italic,
+      height: 1.45,
+      color: AcademicWordPalette.primaryText(isDark),
+    );
+    final quoted = '"${item.exampleSentence}"';
+    final word = item.word.trim();
+    final matches = word.isEmpty
+        ? const <RegExpMatch>[]
+        : RegExp(
+            '\\b${RegExp.escape(word)}\\b',
+            caseSensitive: false,
+          ).allMatches(quoted).toList();
+    if (matches.isEmpty) return Text(quoted, style: baseStyle);
+
+    final spans = <InlineSpan>[];
+    var cursor = 0;
+    for (final m in matches) {
+      if (m.start > cursor) {
+        spans.add(TextSpan(text: quoted.substring(cursor, m.start)));
+      }
+      spans.add(
+        TextSpan(
+          text: quoted.substring(m.start, m.end),
+          style: baseStyle.copyWith(
+            fontWeight: FontWeight.w800,
+            fontStyle: FontStyle.normal,
+            color: primaryColor,
+          ),
+        ),
+      );
+      cursor = m.end;
+    }
+    if (cursor < quoted.length) {
+      spans.add(TextSpan(text: quoted.substring(cursor)));
+    }
+    return Text.rich(TextSpan(style: baseStyle, children: spans));
+  }
 }
 
 class _LensTabButton extends StatelessWidget {
@@ -257,6 +289,7 @@ class _LensTabButton extends StatelessWidget {
   final Color primaryColor;
   final bool isDark;
   final bool badgeDone;
+  final bool showPromptDot;
   final VoidCallback onTap;
 
   const _LensTabButton({
@@ -267,6 +300,7 @@ class _LensTabButton extends StatelessWidget {
     required this.primaryColor,
     required this.isDark,
     this.badgeDone = false,
+    this.showPromptDot = false,
     required this.onTap,
   });
 
@@ -323,6 +357,16 @@ class _LensTabButton extends StatelessWidget {
                 Icons.check_circle_rounded,
                 size: 14.r,
                 color: AppColors.emerald500,
+              ),
+            ] else if (showPromptDot) ...[
+              SizedBox(width: 5.w),
+              Container(
+                width: 7.r,
+                height: 7.r,
+                decoration: const BoxDecoration(
+                  color: AcademicWordPalette.cautionAmber,
+                  shape: BoxShape.circle,
+                ),
               ),
             ],
           ],

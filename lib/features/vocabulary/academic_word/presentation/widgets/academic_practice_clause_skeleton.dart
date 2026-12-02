@@ -121,10 +121,15 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
                   children: List.generate(assembledIndices.length, (pos) {
                     final chunkIndex = assembledIndices[pos];
                     final text = shuffledChunks[chunkIndex];
+                    final isAnchor =
+                        exercise.anchorConnector.isNotEmpty &&
+                        text.toLowerCase() ==
+                            exercise.anchorConnector.toLowerCase();
+                    final canRemove = !(hasChecked && isCorrect);
                     return ScaleButton(
                       key: Key('practice_skeleton_placed_$pos'),
                       debounceDuration: const Duration(milliseconds: 120),
-                      onTap: () => onRemoveAt(pos),
+                      onTap: canRemove ? () => onRemoveAt(pos) : null,
                       child: Container(
                         constraints: BoxConstraints(
                           minHeight: AcademicWordConstants.minTouchTarget,
@@ -134,11 +139,20 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
                           vertical: 10.h,
                         ),
                         decoration: BoxDecoration(
-                          color: primaryColor.withValues(
-                            alpha: isDark ? 0.24 : 0.13,
-                          ),
+                          color: isAnchor
+                              ? AcademicWordPalette.infoIndigo.withValues(
+                                  alpha: isDark ? 0.22 : 0.12,
+                                )
+                              : primaryColor.withValues(
+                                  alpha: isDark ? 0.24 : 0.13,
+                                ),
                           borderRadius: BorderRadius.circular(12.r),
-                          border: Border.all(color: primaryColor, width: 1.3),
+                          border: Border.all(
+                            color: isAnchor
+                                ? AcademicWordPalette.infoIndigo
+                                : primaryColor,
+                            width: 1.3,
+                          ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -149,7 +163,9 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
                                 fontFamily: 'Outfit',
                                 fontSize: 12.sp,
                                 fontWeight: FontWeight.w800,
-                                color: primaryColor,
+                                color: isAnchor
+                                    ? AcademicWordPalette.infoIndigo
+                                    : primaryColor,
                               ),
                             ),
                             Flexible(
@@ -165,6 +181,16 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
                                 ),
                               ),
                             ),
+                            if (canRemove) ...[
+                              SizedBox(width: 6.w),
+                              Icon(
+                                Icons.close_rounded,
+                                size: 14.r,
+                                color: AcademicWordPalette.secondaryText(
+                                  isDark,
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ),
