@@ -10,6 +10,7 @@ class IdiomsMasterySituationCard extends StatelessWidget {
   final VocabularyQuest quest;
   final int comboStreak;
   final bool isCompact;
+  final bool isAnswered;
   final Color primaryColor;
   final ValueChanged<String>? onSpeak;
 
@@ -18,6 +19,7 @@ class IdiomsMasterySituationCard extends StatelessWidget {
     required this.quest,
     required this.comboStreak,
     required this.isCompact,
+    this.isAnswered = false,
     required this.primaryColor,
     this.onSpeak,
   });
@@ -26,9 +28,13 @@ class IdiomsMasterySituationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final clueTag = quest.clueType ?? 'Everyday English';
-    final spoken = (quest.textToSpeak?.trim().isNotEmpty ?? false)
+    final cleanPrompt = quest.instruction
+        .replaceAll(RegExp(r'\b[A-Z][a-z]+:\s*'), '')
+        .replaceAll('___', 'blank');
+    final spoken =
+        (isAnswered && (quest.textToSpeak?.trim().isNotEmpty ?? false))
         ? quest.textToSpeak!
-        : quest.instruction.replaceAll('___', 'blank');
+        : cleanPrompt;
 
     return Container(
       padding: EdgeInsets.all(16.r),

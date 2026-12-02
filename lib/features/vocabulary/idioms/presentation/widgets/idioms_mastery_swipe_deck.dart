@@ -103,6 +103,7 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
           quest: widget.quest,
           comboStreak: widget.comboStreak,
           isCompact: widget.isCompact,
+          isAnswered: widget.isAnswered,
           primaryColor: widget.primaryColor,
           onSpeak: widget.onSpeak,
         ),

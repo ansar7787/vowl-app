@@ -87,7 +87,18 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
                       ),
                     ),
                     ScaleButton(
-                      onTap: () => onSpeak(src.word),
+                      onTap: () {
+                        final idx = selectedIndex;
+                        final textToRead =
+                            (hasChecked &&
+                                isCorrect &&
+                                idx != null &&
+                                idx >= 0 &&
+                                idx < drill.sceneOptions.length)
+                            ? drill.sceneOptions[idx]
+                            : src.word;
+                        onSpeak(textToRead);
+                      },
                       child: Container(
                         constraints: BoxConstraints(
                           minWidth: 44.r,

@@ -331,5 +331,28 @@ void main() {
       );
       expect(timer.durationSeconds, 16);
     });
+
+    testWidgets(
+      'speaker button speaks blanked prompt without spoiling answer before solving',
+      (tester) async {
+        await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        await tester.tap(find.byIcon(Icons.volume_up_rounded));
+        await tester.pump();
+
+        final captured =
+            verify(
+                  () => mockTtsService.speak(
+                    captureAny(),
+                    rate: any(named: 'rate'),
+                    locale: any(named: 'locale'),
+                  ),
+                ).captured.single
+                as String;
+        expect(captured.toLowerCase(), contains('blank'));
+        expect(captured.toLowerCase(), isNot(contains('piece of cake')));
+      },
+    );
   });
 }
