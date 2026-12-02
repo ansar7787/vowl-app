@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_beat_views.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_context_beat.dart';
@@ -165,41 +166,6 @@ class IdiomsLearnStepperCard extends StatelessWidget {
   }
 
   Widget _buildHeadlineCard(bool isDark, bool reduceMotion) {
-    final speakerButton = ScaleButton(
-      onTap: () => onSpeak(item.word),
-      child: Container(
-        constraints: BoxConstraints(minWidth: 48.r, minHeight: 48.r),
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-        decoration: BoxDecoration(
-          color: isSpeaking
-              ? primaryColor
-              : primaryColor.withValues(alpha: isDark ? 0.2 : 0.12),
-          borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: primaryColor.withValues(alpha: 0.4)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isSpeaking ? Icons.graphic_eq_rounded : Icons.volume_up_rounded,
-              size: 20.r,
-              color: isSpeaking ? Colors.white : primaryColor,
-            ),
-            SizedBox(width: 6.w),
-            Text(
-              isSpeaking ? 'Speaking' : 'Hear',
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w700,
-                color: isSpeaking ? Colors.white : primaryColor,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -241,16 +207,59 @@ class IdiomsLearnStepperCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: 12.w),
-          (!reduceMotion && isSpeaking)
-              ? speakerButton
-                    .animate(onPlay: (c) => c.repeat(reverse: true))
-                    .scale(
-                      begin: const Offset(1.0, 1.0),
-                      end: const Offset(1.05, 1.05),
-                      duration: 450.ms,
-                    )
-              : speakerButton,
+          Builder(
+            builder: (context) {
+              final label = isSpeaking
+                  ? context.tr('idioms_game.speaking', fallback: 'Speaking')
+                  : context.tr('idioms_game.hear', fallback: 'Hear');
+              final btn = _buildSpeakerChip(isSpeaking, label);
+              return (!reduceMotion && isSpeaking)
+                  ? btn
+                        .animate(onPlay: (c) => c.repeat(reverse: true))
+                        .scale(
+                          begin: const Offset(1.0, 1.0),
+                          end: const Offset(1.05, 1.05),
+                          duration: 450.ms,
+                        )
+                  : btn;
+            },
+          ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildSpeakerChip(bool speaking, String label) {
+    return ScaleButton(
+      onTap: () => onSpeak(item.word),
+      child: Container(
+        constraints: BoxConstraints(minWidth: 48.r, minHeight: 48.r),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: speaking ? primaryColor : primaryColor.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: primaryColor.withValues(alpha: 0.4)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              speaking ? Icons.graphic_eq_rounded : Icons.volume_up_rounded,
+              size: 20.r,
+              color: speaking ? Colors.white : primaryColor,
+            ),
+            SizedBox(width: 6.w),
+            Text(
+              label,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w700,
+                color: speaking ? Colors.white : primaryColor,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

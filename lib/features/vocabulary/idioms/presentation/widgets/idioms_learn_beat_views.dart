@@ -191,49 +191,67 @@ class IdiomsLearnBeat2Meaning extends StatelessWidget {
               ),
             ),
           ],
-          if (item.avoidWhen.isNotEmpty) ...[
+          if (item.commonMistake.isNotEmpty) ...[
             SizedBox(height: 14.h),
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(12.r),
-              decoration: BoxDecoration(
-                color: AppColors.rose500.withValues(
-                  alpha: isDark ? 0.14 : 0.08,
-                ),
-                borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(
-                  color: AppColors.rose500.withValues(alpha: 0.3),
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.warning_amber_rounded,
-                    size: 18.r,
-                    color: AppColors.rose500,
-                  ),
-                  SizedBox(width: 8.w),
-                  Expanded(
-                    child: Text(
-                      item.avoidWhen,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                        height: 1.35,
-                        color: isDark ? AppColors.red50 : AppColors.red900,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            _calloutBox(
+              icon: Icons.rule_rounded,
+              color: AppColors.amber500,
+              textColor: isDark ? AppColors.amber200 : AppColors.amber900,
+              text: item.commonMistake,
+              isDark: isDark,
+            ),
+          ],
+          if (item.avoidWhen.isNotEmpty) ...[
+            SizedBox(height: 12.h),
+            _calloutBox(
+              icon: Icons.warning_amber_rounded,
+              color: AppColors.rose500,
+              textColor: isDark ? AppColors.red50 : AppColors.red900,
+              text: item.avoidWhen,
+              isDark: isDark,
             ),
           ],
         ],
       ),
     );
   }
+}
+
+Widget _calloutBox({
+  required IconData icon,
+  required Color color,
+  required Color textColor,
+  required String text,
+  required bool isDark,
+}) {
+  return Container(
+    width: double.infinity,
+    padding: EdgeInsets.all(12.r),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: isDark ? 0.14 : 0.08),
+      borderRadius: BorderRadius.circular(12.r),
+      border: Border.all(color: color.withValues(alpha: 0.3)),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 18.r, color: color),
+        SizedBox(width: 8.w),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
+              height: 1.35,
+              color: textColor,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 BoxDecoration _boxDeco(bool isDark) {

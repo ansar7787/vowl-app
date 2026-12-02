@@ -267,7 +267,7 @@ class _IdiomsScreenState extends State<IdiomsScreen>
           if (nuance != null && nuance.isNotEmpty) ...[
             if (literal != null && literal.isNotEmpty) SizedBox(height: 6.h),
             Text(
-              'Usage Note: $nuance',
+              '${context.tr('idioms_game.usage_note', fallback: 'Usage Note')}: $nuance',
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 12.sp,

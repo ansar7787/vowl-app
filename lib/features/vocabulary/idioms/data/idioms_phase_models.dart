@@ -17,6 +17,7 @@ class IdiomLearnItem {
   final String plainEnglish;
   final String register;
   final String origin;
+  final String commonMistake;
   final String avoidWhen;
   final String contextSentence;
   final String reactionPrompt;
@@ -36,6 +37,7 @@ class IdiomLearnItem {
     required this.plainEnglish,
     required this.register,
     required this.origin,
+    this.commonMistake = '',
     required this.avoidWhen,
     required this.contextSentence,
     required this.reactionPrompt,
@@ -78,6 +80,7 @@ class IdiomLearnItem {
       plainEnglish: json['plainEnglish'] as String? ?? '',
       register: json['register'] as String? ?? 'Everyday',
       origin: json['origin'] as String? ?? '',
+      commonMistake: json['commonMistake'] as String? ?? '',
       avoidWhen: json['avoidWhen'] as String? ?? '',
       contextSentence: json['contextSentence'] as String? ?? '',
       reactionPrompt: json['reactionPrompt'] as String? ?? '',

@@ -1,18 +1,15 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
-
-/// Signature for loading a JSON string from an asset path (injectable for tests).
-typedef IdiomAssetLoader = Future<String> Function(String path);
+import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 
 /// Reactive controller for the Idioms Learn Phase ("Metaphor Story Stepper").
 class IdiomsLearnController {
   final int level;
-  final IdiomAssetLoader _assetLoader;
+  final IdiomsRepository _repository;
   final TtsService? _ttsOverride;
   final HapticService? _hapticOverride;
 
@@ -33,10 +30,12 @@ class IdiomsLearnController {
 
   IdiomsLearnController({
     required this.level,
+    IdiomsRepository? repository,
     IdiomAssetLoader? assetLoader,
     TtsService? ttsService,
     HapticService? hapticService,
-  }) : _assetLoader = assetLoader ?? rootBundle.loadString,
+  }) : _repository =
+           repository ?? AssetIdiomsRepository(assetLoader: assetLoader),
        _ttsOverride = ttsService,
        _hapticOverride = hapticService;
 
@@ -81,18 +80,21 @@ class IdiomsLearnController {
     return isLast ? 'Start Practice' : 'Next Idiom';
   }
 
+  String get actionLabelKey {
+    if (currentBeat.value == 0) return 'idioms_game.action_see_meaning';
+    if (currentBeat.value == 1) return 'idioms_game.action_see_context';
+    final isLast = currentIndex.value >= items.value.length - 1;
+    return isLast
+        ? 'idioms_game.action_start_practice'
+        : 'idioms_game.action_next_idiom';
+  }
+
   Future<void> load() async {
     isLoading.value = true;
     errorMessage.value = null;
 
     try {
-      final batchIndex = ((level - 1) ~/ 10) + 1;
-      final startLvl = (batchIndex - 1) * 10 + 1;
-      final endLvl = batchIndex * 10;
-      final path =
-          'assets/curriculum/vocabulary/idioms_learn_${startLvl}_$endLvl.json';
-      final jsonStr = await _assetLoader(path);
-      final parsed = parseIdiomsLearnBatch(jsonStr, level);
+      final parsed = await _repository.loadLearnItems(level);
       if (parsed.isEmpty) {
         errorMessage.value = 'No idioms found for Level $level.';
         items.value = const [];

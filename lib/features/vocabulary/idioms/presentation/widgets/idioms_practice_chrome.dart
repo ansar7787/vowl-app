@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 /// Shared header with segmented progress bar for Idioms Practice drills.
 class IdiomsPracticeHeader extends StatelessWidget {
@@ -189,7 +190,7 @@ class IdiomsPracticeRevealButton extends StatelessWidget {
         onPressed: onRevealAnswer,
         icon: Icon(Icons.visibility_rounded, size: 18.r),
         label: Text(
-          'Show Answer',
+          context.tr('idioms_game.show_answer', fallback: 'Show Answer'),
           style: TextStyle(
             fontFamily: 'Outfit',
             fontSize: 13.sp,

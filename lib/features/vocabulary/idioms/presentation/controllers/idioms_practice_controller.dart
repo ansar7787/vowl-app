@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
+import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 
 /// Prepared runtime copy of a drill with deterministically shuffled choices.
 @immutable
@@ -65,7 +65,7 @@ class PreparedIdiomDrill {
 /// Reactive controller for the Idioms Practice Phase ("Idiom Reel Lock & Native Usage Filter").
 class IdiomsPracticeController {
   final int level;
-  final Future<String> Function(String path) _assetLoader;
+  final IdiomsRepository _repository;
   final HapticService? _hapticOverride;
   final TtsService? _ttsOverride;
   final Random _random;
@@ -88,11 +88,13 @@ class IdiomsPracticeController {
 
   IdiomsPracticeController({
     required this.level,
-    Future<String> Function(String path)? assetLoader,
+    IdiomsRepository? repository,
+    IdiomAssetLoader? assetLoader,
     HapticService? hapticService,
     TtsService? ttsService,
     Random? random,
-  }) : _assetLoader = assetLoader ?? rootBundle.loadString,
+  }) : _repository =
+           repository ?? AssetIdiomsRepository(assetLoader: assetLoader),
        _hapticOverride = hapticService,
        _ttsOverride = ttsService,
        _random = random ?? Random();
@@ -144,18 +146,25 @@ class IdiomsPracticeController {
     return drill.source.isPhraseTumbler ? 'Lock Phrase' : 'Check Usage';
   }
 
+  String get actionLabelKey {
+    final drill = currentDrill;
+    if (drill == null) return 'idioms_game.action_check';
+    if (hasChecked.value && isCorrect.value) {
+      return currentIndex.value >= drills.value.length - 1
+          ? 'idioms_game.action_enter_mastery'
+          : 'idioms_game.action_next_drill';
+    }
+    return drill.source.isPhraseTumbler
+        ? 'idioms_game.action_lock_phrase'
+        : 'idioms_game.action_check_usage';
+  }
+
   Future<void> load() async {
     isLoading.value = true;
     errorMessage.value = null;
 
     try {
-      final batchIndex = ((level - 1) ~/ 10) + 1;
-      final startLvl = (batchIndex - 1) * 10 + 1;
-      final endLvl = batchIndex * 10;
-      final path =
-          'assets/curriculum/vocabulary/idioms_practice_${startLvl}_$endLvl.json';
-      final jsonStr = await _assetLoader(path);
-      final raw = parseIdiomsPracticeBatch(jsonStr, level);
+      final raw = await _repository.loadPracticeDrills(level);
       if (raw.isEmpty) {
         errorMessage.value = 'No practice drills found for Level $level.';
         drills.value = const [];

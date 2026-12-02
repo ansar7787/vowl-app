@@ -5,15 +5,23 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_learn_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_stepper_card.dart';
 
 /// Interactive Learn Phase screen for Idioms: "Metaphor Story Stepper".
 class IdiomsLearnScreen extends StatefulWidget {
   final int level;
+  final IdiomsRepository? repository;
   final IdiomAssetLoader? assetLoader;
 
-  const IdiomsLearnScreen({super.key, required this.level, this.assetLoader});
+  const IdiomsLearnScreen({
+    super.key,
+    required this.level,
+    this.repository,
+    this.assetLoader,
+  });
 
   @override
   State<IdiomsLearnScreen> createState() => _IdiomsLearnScreenState();
@@ -27,6 +35,7 @@ class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
     super.initState();
     _controller = IdiomsLearnController(
       level: widget.level,
+      repository: widget.repository,
       assetLoader: widget.assetLoader,
     );
     _controller.load();
@@ -74,10 +83,16 @@ class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
         final item = _controller.currentItem;
 
         return LearnPhaseScaffold(
-          title: 'Idioms Discovery',
+          title: context.tr(
+            'idioms_game.learn_title',
+            fallback: 'Idioms Discovery',
+          ),
           gameType: 'idioms',
           level: widget.level,
-          actionLabel: _controller.actionLabel,
+          actionLabel: context.tr(
+            _controller.actionLabelKey,
+            fallback: _controller.actionLabel,
+          ),
           isActionEnabled: _controller.isActionEnabled,
           onPrevious: _controller.canGoPrevious
               ? _controller.handlePrevious
@@ -89,7 +104,12 @@ class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
               ? GameShimmerLoading(primaryColor: theme.primaryColor)
               : (err != null || item == null)
               ? GameErrorView(
-                  message: err ?? 'Unable to load idioms.',
+                  message:
+                      err ??
+                      context.tr(
+                        'idioms_game.learn_error',
+                        fallback: 'Unable to load idioms.',
+                      ),
                   primaryColor: theme.primaryColor,
                   onRetry: _controller.load,
                 )

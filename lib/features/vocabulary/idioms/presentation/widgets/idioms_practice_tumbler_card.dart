@@ -21,6 +21,7 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
   final int shakeCount;
   final Color primaryColor;
   final void Function(int reelIndex, int delta) onCycleReel;
+  final ValueChanged<String>? onSpeak;
   final VoidCallback onRevealAnswer;
 
   const IdiomsPracticeTumblerCard({
@@ -37,6 +38,7 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
     required this.shakeCount,
     required this.primaryColor,
     required this.onCycleReel,
+    this.onSpeak,
     required this.onRevealAnswer,
   });
 
@@ -150,6 +152,18 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
         ? ' ${src.connectorWords.join(' ')} '
         : ' ';
     final phrase = selectedWords.join(connector).trim();
+    final suffixText = src.sentenceSuffix.isEmpty
+        ? ''
+        : (src.sentenceSuffix.startsWith('.') ||
+                  src.sentenceSuffix.startsWith('!') ||
+                  src.sentenceSuffix.startsWith(',') ||
+                  src.sentenceSuffix.startsWith('?')
+              ? src.sentenceSuffix
+              : ' ${src.sentenceSuffix}');
+    final fullSentence = [
+      if (src.sentencePrefix.isNotEmpty) src.sentencePrefix,
+      '$phrase$suffixText',
+    ].join(' ').trim();
 
     return Container(
       width: double.infinity,
@@ -161,41 +175,60 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
           color: isDark ? AppColors.slate800 : AppColors.slate200,
         ),
       ),
-      child: RichText(
-        text: TextSpan(
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w500,
-            height: 1.5,
-            color: isDark ? AppColors.slate200 : AppColors.slate800,
-          ),
-          children: [
-            if (src.sentencePrefix.isNotEmpty)
-              TextSpan(text: '${src.sentencePrefix} '),
-            TextSpan(
-              text: phrase,
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                color: hasChecked
-                    ? (isCorrect ? AppColors.emerald500 : AppColors.rose500)
-                    : primaryColor,
-                decoration: TextDecoration.underline,
-                decorationThickness: 2,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: RichText(
+              text: TextSpan(
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w500,
+                  height: 1.5,
+                  color: isDark ? AppColors.slate200 : AppColors.slate800,
+                ),
+                children: [
+                  if (src.sentencePrefix.isNotEmpty)
+                    TextSpan(text: '${src.sentencePrefix} '),
+                  TextSpan(
+                    text: phrase,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: hasChecked
+                          ? (isCorrect
+                                ? AppColors.emerald500
+                                : AppColors.rose500)
+                          : primaryColor,
+                      decoration: TextDecoration.underline,
+                      decorationThickness: 2,
+                    ),
+                  ),
+                  if (suffixText.isNotEmpty) TextSpan(text: suffixText),
+                ],
               ),
             ),
-            if (src.sentenceSuffix.isNotEmpty)
-              TextSpan(
-                text:
-                    src.sentenceSuffix.startsWith('.') ||
-                        src.sentenceSuffix.startsWith('!') ||
-                        src.sentenceSuffix.startsWith(',') ||
-                        src.sentenceSuffix.startsWith('?')
-                    ? src.sentenceSuffix
-                    : ' ${src.sentenceSuffix}',
+          ),
+          if (onSpeak != null) ...[
+            SizedBox(width: 8.w),
+            ScaleButton(
+              onTap: () => onSpeak!(fullSentence),
+              child: Container(
+                constraints: BoxConstraints(minWidth: 40.r, minHeight: 40.r),
+                padding: EdgeInsets.all(8.r),
+                decoration: BoxDecoration(
+                  color: primaryColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Icon(
+                  Icons.volume_up_rounded,
+                  size: 18.r,
+                  color: primaryColor,
+                ),
               ),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }

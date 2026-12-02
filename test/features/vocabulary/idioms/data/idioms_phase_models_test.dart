@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
+import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_mastery_controller.dart';
 
 void main() {
@@ -31,6 +32,7 @@ void main() {
             "plainEnglish": "effortless",
             "register": "Casual",
             "origin": "1930s US slang.",
+            "commonMistake": "Never say 'slice of cake'.",
             "avoidWhen": "Skip in formal reports.",
             "contextSentence": "The quiz was a piece of cake.",
             "reactionPrompt": "How was it?",
@@ -50,6 +52,7 @@ void main() {
       expect(items, hasLength(1));
       expect(items.first.word, 'PIECE OF CAKE');
       expect(items.first.cefr, 'A2');
+      expect(items.first.commonMistake, "Never say 'slice of cake'.");
       expect(items.first.formulaParts, ['PIECE', 'OF', 'CAKE']);
       expect(items.first.reactionAnswer, 'Very easy');
     });
@@ -130,6 +133,13 @@ void main() {
             final quests = data['quests'] as List<dynamic>;
             expect(quests, hasLength(30));
 
+            if (phase == 'learn') {
+              for (final q in quests.cast<Map<String, dynamic>>()) {
+                expect(q['cefr'], expectedCefr);
+                expect(q['difficulty'], expectedDiff);
+                expect((q['commonMistake'] as String?)?.isNotEmpty, isTrue);
+              }
+            }
             if (phase == 'mastery') {
               for (final q in quests.cast<Map<String, dynamic>>()) {
                 expect(q['cefr'], expectedCefr);
@@ -144,6 +154,26 @@ void main() {
         }
       },
     );
+
+    test('AssetIdiomsRepository resolves batch paths cleanly', () async {
+      expect(
+        AssetIdiomsRepository.batchPath(phase: 'learn', level: 105),
+        'assets/curriculum/vocabulary/idioms_learn_101_110.json',
+      );
+      String? capturedPath;
+      final repo = AssetIdiomsRepository(
+        assetLoader: (path) async {
+          capturedPath = path;
+          return '{"quests":[{"id":"Q1","level":12,"word":"TEST"}]}';
+        },
+      );
+      final items = await repo.loadLearnItems(12);
+      expect(
+        capturedPath,
+        'assets/curriculum/vocabulary/idioms_learn_11_20.json',
+      );
+      expect(items, hasLength(1));
+    });
   });
 
   group('IdiomsMasteryController', () {

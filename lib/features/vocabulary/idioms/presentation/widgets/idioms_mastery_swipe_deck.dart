@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_mastery_situation_card.dart';
 
@@ -116,7 +117,10 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
           children: [
             Flexible(
               child: Text(
-                'SWIPE LEFT TO PASS • RIGHT TO LOCK IN',
+                context.tr(
+                  'idioms_game.swipe_guide',
+                  fallback: 'SWIPE LEFT TO PASS • RIGHT TO LOCK IN',
+                ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 11.sp,
@@ -267,7 +271,10 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'DOES THIS IDIOM FIT?',
+                context.tr(
+                  'idioms_game.does_it_fit',
+                  fallback: 'DOES THIS IDIOM FIT?',
+                ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 11.sp,

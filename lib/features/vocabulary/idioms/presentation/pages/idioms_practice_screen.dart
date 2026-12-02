@@ -6,6 +6,8 @@ import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_scene_card.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_tumbler_card.dart';
@@ -13,12 +15,14 @@ import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_prac
 /// Guided Practice Phase screen for Idioms: "Idiom Reel Lock & Native Usage Filter".
 class IdiomsPracticeScreen extends StatefulWidget {
   final int level;
-  final Future<String> Function(String path)? assetLoader;
+  final IdiomsRepository? repository;
+  final IdiomAssetLoader? assetLoader;
   final Random? random;
 
   const IdiomsPracticeScreen({
     super.key,
     required this.level,
+    this.repository,
     this.assetLoader,
     this.random,
   });
@@ -35,6 +39,7 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
     super.initState();
     _controller = IdiomsPracticeController(
       level: widget.level,
+      repository: widget.repository,
       assetLoader: widget.assetLoader,
       random: widget.random,
     );
@@ -85,7 +90,10 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
         final drill = _controller.currentDrill;
 
         return PracticePhaseScaffold(
-          title: 'Idiom Workshop',
+          title: context.tr(
+            'idioms_game.practice_title',
+            fallback: 'Idiom Workshop',
+          ),
           gameType: 'idioms',
           level: widget.level,
           currentExerciseIndex: _controller.currentIndex.value,
@@ -94,7 +102,10 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
               : _controller.drills.value.length,
           isHintAvailable: _controller.isHintAvailable,
           onHint: _controller.isHintAvailable ? _controller.toggleHint : null,
-          actionLabel: _controller.actionLabel,
+          actionLabel: context.tr(
+            _controller.actionLabelKey,
+            fallback: _controller.actionLabel,
+          ),
           isActionEnabled: _controller.isActionEnabled,
           onComplete: () =>
               _controller.handlePrimaryAction(onComplete: _finishPracticePhase),
@@ -102,7 +113,12 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
               ? GameShimmerLoading(primaryColor: theme.primaryColor)
               : (err != null || drill == null)
               ? GameErrorView(
-                  message: err ?? 'Unable to load practice drills.',
+                  message:
+                      err ??
+                      context.tr(
+                        'idioms_game.practice_error',
+                        fallback: 'Unable to load practice drills.',
+                      ),
                   primaryColor: theme.primaryColor,
                   onRetry: _controller.load,
                 )
@@ -120,6 +136,7 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
                   shakeCount: _controller.shakeCount.value,
                   primaryColor: theme.primaryColor,
                   onCycleReel: _controller.cycleReel,
+                  onSpeak: _controller.speak,
                   onRevealAnswer: _controller.revealAnswer,
                 )
               : IdiomsPracticeSceneCard(

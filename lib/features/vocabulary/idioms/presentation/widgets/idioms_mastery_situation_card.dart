@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 /// Situation prompt & hint banner shown above [IdiomsMasterySwipeDeck].
@@ -325,7 +326,7 @@ class IdiomsMasteryActionButtons extends StatelessWidget {
                   SizedBox(width: 6.w),
                   Flexible(
                     child: Text(
-                      'Pass',
+                      context.tr('idioms_game.pass', fallback: 'Pass'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Outfit',
@@ -358,7 +359,7 @@ class IdiomsMasteryActionButtons extends StatelessWidget {
                   SizedBox(width: 6.w),
                   Flexible(
                     child: Text(
-                      'Lock In',
+                      context.tr('idioms_game.lock_in', fallback: 'Lock In'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Outfit',
