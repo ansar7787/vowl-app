@@ -454,6 +454,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
+      expect(find.text('q'), findsOneWidget);
+      expect(find.text('Q'), findsNothing);
       await tester.tap(find.byKey(const Key('arena_key_i')));
       await tester.tap(find.byKey(const Key('arena_key_n')));
       await tester.tap(find.byKey(const Key('arena_key_backspace')));

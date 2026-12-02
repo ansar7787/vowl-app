@@ -19,6 +19,7 @@ class ArenaInAppKeyboard extends StatelessWidget {
   final bool enabled;
   final bool isDark;
   final bool isMidnight;
+  final bool lowercase;
 
   const ArenaInAppKeyboard({
     super.key,
@@ -29,6 +30,7 @@ class ArenaInAppKeyboard extends StatelessWidget {
     this.enabled = true,
     required this.isDark,
     this.isMidnight = false,
+    this.lowercase = false,
   });
 
   static const List<String> _row1 = [
@@ -116,7 +118,7 @@ class ArenaInAppKeyboard extends StatelessWidget {
                     flex: 10,
                     child: _KeyboardLetterKey(
                       key: Key('arena_key_${letter.toLowerCase()}'),
-                      letter: letter,
+                      letter: lowercase ? letter.toLowerCase() : letter,
                       keyBg: keyBg,
                       borderColor: keyBorder,
                       textColor: keyText,
@@ -137,7 +139,7 @@ class ArenaInAppKeyboard extends StatelessWidget {
                   flex: 10,
                   child: _KeyboardLetterKey(
                     key: Key('arena_key_${letter.toLowerCase()}'),
-                    letter: letter,
+                    letter: lowercase ? letter.toLowerCase() : letter,
                     keyBg: keyBg,
                     borderColor: keyBorder,
                     textColor: keyText,
@@ -174,7 +176,7 @@ class ArenaInAppKeyboard extends StatelessWidget {
                   flex: 10,
                   child: _KeyboardLetterKey(
                     key: Key('arena_key_${letter.toLowerCase()}'),
-                    letter: letter,
+                    letter: lowercase ? letter.toLowerCase() : letter,
                     keyBg: keyBg,
                     borderColor: keyBorder,
                     textColor: keyText,

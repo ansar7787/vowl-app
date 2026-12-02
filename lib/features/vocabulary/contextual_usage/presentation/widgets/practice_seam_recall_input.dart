@@ -177,6 +177,7 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
                 canSubmit: hasText,
                 isDark: widget.isDark,
                 isMidnight: isMidnight,
+                lowercase: true,
               ),
             ),
             if (widget.onShowChoices != null) ...[
