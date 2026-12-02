@@ -33,9 +33,10 @@ class LearnBridgeCard extends StatelessWidget {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: isDark ? AppColors.slate800 : AppColors.slate200,
+          width: 1.2,
         ),
       ),
       child: Column(
@@ -45,7 +46,7 @@ class LearnBridgeCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _BridgeTab(
-                  label: 'Physical Meaning',
+                  label: 'Literal Meaning',
                   icon: Icons.pan_tool_alt_rounded,
                   isActive: !showIdiom,
                   activeColor: primaryColor,
@@ -83,7 +84,7 @@ class LearnBridgeCard extends StatelessWidget {
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 13.5.sp,
+                  fontSize: 14.sp,
                   fontWeight: FontWeight.w500,
                   height: 1.4,
                   color: isDark ? Colors.white : AppColors.slate800,
@@ -108,12 +109,11 @@ class LearnBridgeCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'WATCH OUT',
+                    'Watch out',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.8,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
                       color: isDark ? AppColors.amber200 : AppColors.amber900,
                     ),
                   ),
@@ -124,7 +124,7 @@ class LearnBridgeCard extends StatelessWidget {
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 12.5.sp,
+                        fontSize: 13.5.sp,
                         color: AppColors.rose500,
                         fontWeight: FontWeight.w500,
                       ),
@@ -145,9 +145,9 @@ class LearnBridgeCard extends StatelessWidget {
                               softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 13.sp,
+                                fontSize: 14.sp,
                                 color: AppColors.emerald500,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
@@ -170,7 +170,8 @@ class LearnBridgeCard extends StatelessWidget {
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 12.sp,
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w400,
                         color: isDark ? AppColors.slate300 : AppColors.slate700,
                         height: 1.35,
                       ),
@@ -235,8 +236,8 @@ class _BridgeTab extends StatelessWidget {
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
                   color: isActive
                       ? Colors.white
                       : (isDark ? AppColors.slate200 : AppColors.slate700),

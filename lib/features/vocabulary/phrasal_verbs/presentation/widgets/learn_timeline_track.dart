@@ -33,7 +33,7 @@ class LearnTimelineTrack extends StatelessWidget {
           color: isDark
               ? AppColors.slate800.withValues(alpha: 0.7)
               : AppColors.slate50,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
             color: isDark ? AppColors.slate700 : AppColors.slate200,
           ),
@@ -75,8 +75,8 @@ class LearnTimelineTrack extends StatelessWidget {
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
                         color: active.isTarget
                             ? primaryColor
                             : (isDark
@@ -103,9 +103,9 @@ class LearnTimelineTrack extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 color: isDark ? Colors.white : AppColors.slate900,
-                height: 1.35,
+                height: 1.4,
               ),
             ),
             SizedBox(height: 8.h),
@@ -114,16 +114,16 @@ class LearnTimelineTrack extends StatelessWidget {
               onTap: () => onSpeak(active.example),
               child: Container(
                 constraints: BoxConstraints(minHeight: 48.h),
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
                 decoration: BoxDecoration(
                   color: isDark ? AppColors.slate900 : Colors.white,
-                  borderRadius: BorderRadius.circular(10.r),
+                  borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Row(
                   children: [
                     Icon(
                       Icons.play_circle_outline_rounded,
-                      size: 16.r,
+                      size: 18.r,
                       color: primaryColor,
                     ),
                     SizedBox(width: 8.w),
@@ -133,7 +133,8 @@ class LearnTimelineTrack extends StatelessWidget {
                         softWrap: true,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 13.sp,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w400,
                           fontStyle: FontStyle.italic,
                           color: isDark
                               ? AppColors.slate200
@@ -174,8 +175,8 @@ class LearnTimelineTrack extends StatelessWidget {
           softWrap: true,
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 11.5.sp,
-            fontWeight: FontWeight.w600,
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w500,
             color: isDark ? AppColors.slate200 : AppColors.slate700,
           ),
         ),

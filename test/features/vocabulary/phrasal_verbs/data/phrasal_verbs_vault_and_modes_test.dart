@@ -60,13 +60,13 @@ void main() {
     );
 
     await tester.enterText(find.byType(TextField), '  up ');
-    await tester.tap(find.text('Snap Particle'));
+    await tester.tap(find.text('Check answer'));
     await tester.pump(const Duration(milliseconds: 220));
     expect(submitted, 'UP');
   });
 
   testWidgets(
-    'PracticeActionDominoView switches between Timeline and Real Chat',
+    'PracticeActionDominoView switches between Situation and Conversation',
     (tester) async {
       const domino = ActionDominoExercise(
         id: 'D1',
@@ -106,10 +106,10 @@ void main() {
         ),
       );
 
-      expect(find.text('SITUATION'), findsOneWidget);
-      await tester.tap(find.text('Real Chat'));
+      expect(find.text('Situation'), findsAtLeastNWidgets(1));
+      await tester.tap(find.text('Conversation'));
       await tester.pump(const Duration(milliseconds: 220));
-      expect(find.text('YOUR SPOKEN REPLY'), findsOneWidget);
+      expect(find.text('Your reply'), findsOneWidget);
     },
   );
 }

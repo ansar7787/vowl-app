@@ -34,10 +34,10 @@ class LearnActionTimeline extends StatelessWidget {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: primaryColor.withValues(alpha: isDark ? 0.35 : 0.25),
-          width: 1.4,
+          width: 1.2,
         ),
         boxShadow: [
           BoxShadow(
@@ -57,7 +57,7 @@ class LearnActionTimeline extends StatelessWidget {
             children: [
               _buildPill(item.cefr, primaryColor, isDark),
               _buildPill(
-                item.separable ? 'Separable' : 'Inseparable',
+                item.separable ? 'Can split' : 'Keep together',
                 item.separable ? AppColors.emerald500 : AppColors.indigo500,
                 isDark,
               ),
@@ -86,7 +86,7 @@ class LearnActionTimeline extends StatelessWidget {
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 12.sp,
+                        fontSize: 13.sp,
                         fontWeight: FontWeight.w500,
                         color: isDark ? AppColors.slate300 : AppColors.slate600,
                       ),
@@ -109,7 +109,7 @@ class LearnActionTimeline extends StatelessWidget {
                     padding: EdgeInsets.all(10.w),
                     decoration: BoxDecoration(
                       color: primaryColor.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(14.r),
+                      borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: Icon(
                       Icons.volume_up_rounded,
@@ -148,12 +148,12 @@ class LearnActionTimeline extends StatelessWidget {
                     color: isSelected
                         ? badgeColor
                         : badgeColor.withValues(alpha: isDark ? 0.14 : 0.08),
-                    borderRadius: BorderRadius.circular(14.r),
+                    borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
                       color: isSelected
                           ? badgeColor
                           : badgeColor.withValues(alpha: 0.35),
-                      width: 1.4,
+                      width: 1.2,
                     ),
                   ),
                   child: Row(
@@ -165,8 +165,8 @@ class LearnActionTimeline extends StatelessWidget {
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w600,
                             color: isSelected
                                 ? Colors.white
                                 : (isDark
@@ -214,8 +214,8 @@ class LearnActionTimeline extends StatelessWidget {
   }) {
     final baseStyle = TextStyle(
       fontFamily: 'Outfit',
-      fontSize: 20.sp,
-      fontWeight: FontWeight.w700,
+      fontSize: 19.sp,
+      fontWeight: FontWeight.w600,
       color: isDark ? Colors.white : AppColors.slate900,
     );
     final upper = phrase.toUpperCase();
@@ -233,7 +233,7 @@ class LearnActionTimeline extends StatelessWidget {
             text: phrase.substring(idx),
             style: baseStyle.copyWith(
               color: primaryColor,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               decoration: TextDecoration.underline,
               decorationColor: primaryColor.withValues(alpha: 0.45),
             ),
@@ -245,7 +245,7 @@ class LearnActionTimeline extends StatelessWidget {
   }
 
   Widget _buildPill(String label, Color color, bool isDark) => Container(
-    padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 3.h),
+    padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
     decoration: BoxDecoration(
       color: color.withValues(alpha: isDark ? 0.2 : 0.12),
       borderRadius: BorderRadius.circular(8.r),
@@ -254,8 +254,8 @@ class LearnActionTimeline extends StatelessWidget {
       label,
       style: TextStyle(
         fontFamily: 'Outfit',
-        fontSize: 11.sp,
-        fontWeight: FontWeight.w800,
+        fontSize: 12.sp,
+        fontWeight: FontWeight.w600,
         color: color,
       ),
     ),

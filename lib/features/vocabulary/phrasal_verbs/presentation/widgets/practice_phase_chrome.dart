@@ -38,16 +38,15 @@ class PracticeModeHeader extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
                   color: primaryColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10.r),
+                  borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
                   modeBadge,
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: primaryColor,
                   ),
                 ),
@@ -56,8 +55,8 @@ class PracticeModeHeader extends StatelessWidget {
                 '${currentIndex + 1} of $totalCount',
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
                   color: isDark ? AppColors.slate300 : AppColors.slate600,
                 ),
               ),

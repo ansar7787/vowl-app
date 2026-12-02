@@ -53,12 +53,12 @@ class _MasteryBlindRecallInputState extends State<MasteryBlindRecallInput> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Type the missing particle without hints (e.g. UP, OFF, FORWARD TO)',
+            'Type the missing word (e.g. up, off, away)',
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w500,
               color: isDark ? AppColors.slate300 : AppColors.slate600,
             ),
           ),
@@ -72,12 +72,12 @@ class _MasteryBlindRecallInputState extends State<MasteryBlindRecallInput> {
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 16.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.0,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.8,
               color: isDark ? Colors.white : AppColors.slate900,
             ),
             decoration: InputDecoration(
-              hintText: 'Particle...',
+              hintText: 'Type your answer',
               filled: true,
               fillColor: isDark ? AppColors.slate800 : AppColors.slate50,
               contentPadding: EdgeInsets.symmetric(
@@ -121,11 +121,11 @@ class _MasteryBlindRecallInputState extends State<MasteryBlindRecallInput> {
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: Text(
-                      'Snap Particle',
+                      'Check answer',
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 14.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         color: Colors.white,
                       ),
                     ),

@@ -89,7 +89,7 @@ class PhrasalVerbsMasteryController {
     // tests both pronoun placement and opposite-meaning reflexes.
     final preferOpposite = quest.id.endsWith('Q2') || validColloc == null;
     if (preferOpposite && opposite != null && opposite.isNotEmpty) {
-      stage2Prompt.value = 'Twin Flip: Which phrase means the OPPOSITE?';
+      stage2Prompt.value = 'Which phrase has the opposite meaning?';
       stage2CorrectOption.value = opposite;
       final pair = [opposite, phrase]..shuffle(_random);
       stage2Options.value = pair;
@@ -97,7 +97,7 @@ class PhrasalVerbsMasteryController {
     }
 
     if (validColloc != null && trapColloc != null) {
-      stage2Prompt.value = 'Twin Flip: Which natural phrasing is correct?';
+      stage2Prompt.value = 'Which phrasing sounds natural?';
       stage2CorrectOption.value = validColloc;
       final pair = [validColloc, trapColloc]..shuffle(_random);
       stage2Options.value = pair;
@@ -106,7 +106,7 @@ class PhrasalVerbsMasteryController {
 
     final fallbackValid = '$verb it $particle'.trim();
     final fallbackTrap = '$verb $particle it'.trim();
-    stage2Prompt.value = 'Twin Flip: Pick the natural spoken order';
+    stage2Prompt.value = 'Which word order is correct?';
     stage2CorrectOption.value = fallbackValid;
     final pair = [fallbackValid, fallbackTrap]..shuffle(_random);
     stage2Options.value = pair;

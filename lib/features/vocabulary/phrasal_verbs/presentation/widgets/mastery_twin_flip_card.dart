@@ -58,12 +58,11 @@ class MasteryTwinFlipCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Text(
-                  'BEAT 2/2 • TWIN FLIP',
+                  'Step 2 of 2',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.5.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: primaryColor,
                   ),
                 ),
@@ -150,7 +149,7 @@ class MasteryTwinFlipCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 15.5.sp,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               color: isDark ? Colors.white : AppColors.slate900,
             ),
           ),

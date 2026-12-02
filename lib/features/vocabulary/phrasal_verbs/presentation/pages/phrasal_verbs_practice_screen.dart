@@ -158,9 +158,9 @@ class _PhrasalVerbsPracticeScreenState
     final ex = exercises[currentIndex.clamp(0, exercises.length - 1)];
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final String modeBadge = switch (ex) {
-      ActionDominoExercise _ => '⚡ ACTION DOMINO',
-      SplitOrStickExercise _ => '🔀 SPLIT OR STICK',
-      DailyPairExercise _ => '🔄 DAILY PAIR',
+      ActionDominoExercise _ => 'Meaning in context',
+      SplitOrStickExercise _ => 'Word order',
+      DailyPairExercise _ => 'Daily pair',
     };
 
     return SingleChildScrollView(

@@ -36,12 +36,11 @@ class LearnTrickyVaultBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'TRICKY VERBS TO REVIEW (${entries.length})',
+            'Review missed verbs (${entries.length})',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.7,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
               color: isDark ? AppColors.amber200 : AppColors.amber900,
             ),
           ),

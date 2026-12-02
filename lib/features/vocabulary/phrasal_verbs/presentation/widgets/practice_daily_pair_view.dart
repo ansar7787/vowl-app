@@ -35,7 +35,7 @@ class PracticeDailyPairView extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Outfit',
             fontSize: 16.sp,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             color: isDark ? Colors.white : AppColors.slate900,
           ),
         ),
@@ -137,11 +137,11 @@ class _PairStepCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
-                  'BEAT $stepNumber',
+                  'Part $stepNumber',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.5.sp,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: accent,
                   ),
                 ),
@@ -154,7 +154,7 @@ class _PairStepCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 16.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: accent,
                   ),
                 ),
@@ -167,10 +167,10 @@ class _PairStepCard extends StatelessWidget {
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 13.5.sp,
-              fontWeight: FontWeight.w500,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w400,
               color: isDark ? AppColors.slate200 : AppColors.slate800,
-              height: 1.35,
+              height: 1.4,
             ),
           ),
           SizedBox(height: 10.h),
@@ -199,8 +199,8 @@ class _PairStepCard extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 13.5.sp,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w600,
                       color: isPicked
                           ? Colors.white
                           : (isDark ? Colors.white : AppColors.slate900),

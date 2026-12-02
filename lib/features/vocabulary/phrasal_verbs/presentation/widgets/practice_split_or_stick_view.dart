@@ -83,13 +83,13 @@ class PracticeSplitOrStickView extends StatelessWidget {
                   Expanded(
                     child: Text(
                       requiredCount > 1
-                          ? 'Drag or tap ALL valid spots ($foundCount/$requiredCount):'
-                          : 'Drag or tap the valid spot ($foundCount/$requiredCount):',
+                          ? 'Place "${exercise.pill}" in every valid spot ($foundCount/$requiredCount):'
+                          : 'Place "${exercise.pill}" in the right spot ($foundCount/$requiredCount):',
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 13.5.sp,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
                         color: isDark ? Colors.white : AppColors.slate900,
                       ),
                     ),
@@ -102,14 +102,14 @@ class PracticeSplitOrStickView extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: primaryColor.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(10.r),
+                      borderRadius: BorderRadius.circular(8.r),
                     ),
                     child: Text(
-                      exercise.isPronoun ? 'Pronoun' : 'Noun / Phrase',
+                      exercise.isPronoun ? 'Pronoun' : 'Noun phrase',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
                         color: primaryColor,
                       ),
                     ),
@@ -240,9 +240,8 @@ class _RailTrackCard extends StatelessWidget {
                         label,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 10.5.sp,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
                           color: isFound
                               ? AppColors.emerald500
                               : (isRejected ? AppColors.rose500 : primaryColor),

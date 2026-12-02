@@ -95,7 +95,7 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
                     final isLast = hasItems && currentIndex >= items.length - 1;
 
                     return LearnPhaseScaffold(
-                      title: 'Action Timeline',
+                      title: 'Phrasal Verbs',
                       gameType: 'phrasalVerbs',
                       level: widget.level,
                       isActionEnabled: hasItems,
@@ -192,14 +192,14 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  'Tap particles to see meanings shift, then test word order below.',
+                  'Tap a word ending to see how the meaning changes.',
                   textAlign: TextAlign.center,
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? AppColors.slate400 : AppColors.slate500,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w500,
+                    color: isDark ? AppColors.slate300 : AppColors.slate600,
                   ),
                 ),
               ],

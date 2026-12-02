@@ -67,13 +67,12 @@ class MasterySocketStage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Text(
-                'BEAT 1/2 • PARTICLE SNAP',
+                'Step 1 of 2',
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.7,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
                   color: primaryColor,
                 ),
               ),
@@ -83,7 +82,7 @@ class MasterySocketStage extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
                   color: AppColors.amber500.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(10.r),
+                  borderRadius: BorderRadius.circular(8.r),
                   border: Border.all(
                     color: AppColors.amber500.withValues(alpha: 0.5),
                   ),
@@ -93,7 +92,7 @@ class MasterySocketStage extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     color: isDark ? AppColors.amber200 : AppColors.amber900,
                   ),
                 ),
@@ -114,14 +113,14 @@ class MasterySocketStage extends StatelessWidget {
                     color: blindRecallMode
                         ? primaryColor
                         : (isDark ? AppColors.slate800 : AppColors.slate100),
-                    borderRadius: BorderRadius.circular(10.r),
+                    borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
-                    blindRecallMode ? '⌨️ Type Recall' : '⌨️ Try Blind Type',
+                    blindRecallMode ? 'Typing mode' : 'Type answer',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
                       color: blindRecallMode
                           ? Colors.white
                           : (isDark ? AppColors.slate200 : AppColors.slate700),
@@ -146,15 +145,15 @@ class MasterySocketStage extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: primaryColor.withValues(alpha: 0.10),
-                    borderRadius: BorderRadius.circular(10.r),
+                    borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
-                    'Clue: ≈ $formalClue',
+                    'Similar: $formalClue',
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
                       color: primaryColor,
                     ),
                   ),
@@ -249,14 +248,14 @@ class MasterySocketStage extends StatelessWidget {
           )
         else ...[
           Text(
-            'Drag or tap a particle into the socket',
+            'Drag or tap the missing word',
             textAlign: TextAlign.center,
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
-              color: isDark ? AppColors.slate400 : AppColors.slate600,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w500,
+              color: isDark ? AppColors.slate300 : AppColors.slate600,
             ),
           ),
 
@@ -311,10 +310,10 @@ class MasterySocketStage extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: bg,
-                        borderRadius: BorderRadius.circular(14.r),
+                        borderRadius: BorderRadius.circular(12.r),
                         border: Border.all(
                           color: border,
-                          width: isHintGlow ? 2 : 1.4,
+                          width: isHintGlow ? 1.8 : 1.2,
                         ),
                       ),
                       child: Center(
@@ -325,9 +324,9 @@ class MasterySocketStage extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 15.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             color: fg,
-                            letterSpacing: 0.6,
+                            letterSpacing: 0.4,
                           ),
                         ),
                       ),

@@ -42,9 +42,10 @@ class LearnSplitTester extends StatelessWidget {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: isDark ? AppColors.slate800 : AppColors.slate200,
+          width: 1.2,
         ),
       ),
       child: Column(
@@ -60,15 +61,12 @@ class LearnSplitTester extends StatelessWidget {
               SizedBox(width: 8.w),
               Expanded(
                 child: Text(
-                  item.separable
-                      ? 'SEPARABLE: TEST WORD ORDER'
-                      : 'INSEPARABLE: KEEP TOGETHER',
+                  item.separable ? 'Word order' : 'Keep together',
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.5.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.7,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
                     color: primaryColor,
                   ),
                 ),
@@ -143,8 +141,8 @@ class LearnSplitTester extends StatelessWidget {
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 14.5.sp,
+                            fontWeight: FontWeight.w600,
                             color: isDark ? Colors.white : AppColors.slate900,
                           ),
                         ),
@@ -281,8 +279,8 @@ class _ModeChip extends StatelessWidget {
           label,
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 12.5.sp,
-            fontWeight: FontWeight.w700,
+            fontSize: 13.sp,
+            fontWeight: FontWeight.w600,
             color: selected
                 ? Colors.white
                 : (isDark ? AppColors.slate200 : AppColors.slate800),

@@ -112,11 +112,11 @@ class DominoChatScenarioCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${exercise.triggerEmoji} EVERYDAY SITUATION',
+                  '${exercise.triggerEmoji} Situation',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: primaryColor,
                   ),
                 ),
@@ -126,7 +126,8 @@ class DominoChatScenarioCard extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 13.5.sp,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w400,
                     color: isDark ? Colors.white : AppColors.slate900,
                   ),
                 ),
@@ -138,7 +139,7 @@ class DominoChatScenarioCard extends StatelessWidget {
         Align(
           alignment: Alignment.centerRight,
           child: Container(
-            padding: EdgeInsets.all(12.w),
+            padding: EdgeInsets.all(14.w),
             decoration: BoxDecoration(
               color: bridgeColor.withValues(alpha: isDark ? 0.18 : 0.12),
               borderRadius: BorderRadius.only(
@@ -146,17 +147,17 @@ class DominoChatScenarioCard extends StatelessWidget {
                 topRight: Radius.circular(16.r),
                 bottomLeft: Radius.circular(16.r),
               ),
-              border: Border.all(color: bridgeColor, width: 1.4),
+              border: Border.all(color: bridgeColor, width: 1.2),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  'YOUR SPOKEN REPLY',
+                  'Your reply',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: bridgeColor,
                   ),
                 ),
@@ -167,8 +168,8 @@ class DominoChatScenarioCard extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 14.5.sp,
+                    fontWeight: FontWeight.w600,
                     color: isDark ? Colors.white : AppColors.slate900,
                   ),
                 ),

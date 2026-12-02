@@ -54,12 +54,11 @@ class MasteryFeedbackStrip extends StatelessWidget {
         if (siblings.isNotEmpty) ...[
           SizedBox(height: 10.h),
           Text(
-            'OTHER PARTICLES WITH ${quest.word ?? 'THIS VERB'}',
+            'Compare other endings with ${quest.word ?? 'this verb'}',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 10.5.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.7,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
               color: accentColor,
             ),
           ),

@@ -49,7 +49,7 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
           alignment: WrapAlignment.end,
           children: [
             DominoModeTogglePill(
-              label: 'Timeline',
+              label: 'Situation',
               icon: Icons.timeline_rounded,
               active: !_chatMode,
               primaryColor: primaryColor,
@@ -57,7 +57,7 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
               onTap: () => setState(() => _chatMode = false),
             ),
             DominoModeTogglePill(
-              label: 'Real Chat',
+              label: 'Conversation',
               icon: Icons.forum_rounded,
               active: _chatMode,
               primaryColor: primaryColor,
@@ -97,12 +97,11 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'SITUATION',
+                        'Situation',
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 10.5.sp,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
                           color: primaryColor,
                         ),
                       ),
@@ -113,9 +112,9 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 14.5.sp,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: isDark ? Colors.white : AppColors.slate900,
-                          height: 1.35,
+                          height: 1.4,
                         ),
                       ),
                     ],
@@ -151,8 +150,8 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 18.sp,
-                fontWeight: FontWeight.w800,
+                fontSize: 17.sp,
+                fontWeight: FontWeight.w700,
                 color: bridgeColor,
               ),
             ),
@@ -187,12 +186,11 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'RESULT',
+                  'Result',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.5.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: isSolved ? AppColors.emerald500 : AppColors.slate500,
                   ),
                 ),
@@ -202,10 +200,10 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 14.5.sp,
+                    fontWeight: FontWeight.w500,
                     color: isDark ? Colors.white : AppColors.slate900,
-                    height: 1.35,
+                    height: 1.4,
                   ),
                 ),
               ],
@@ -243,10 +241,10 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
                 padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
                 decoration: BoxDecoration(
                   color: bg,
-                  borderRadius: BorderRadius.circular(14.r),
+                  borderRadius: BorderRadius.circular(12.r),
                   border: Border.all(
                     color: isPicked ? bg : primaryColor.withValues(alpha: 0.4),
-                    width: 1.5,
+                    width: 1.2,
                   ),
                 ),
                 child: Text(
@@ -255,7 +253,7 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: fg,
                   ),
                 ),
