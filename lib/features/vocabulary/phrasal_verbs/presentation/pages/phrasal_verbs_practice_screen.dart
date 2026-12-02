@@ -225,6 +225,7 @@ class _PhrasalVerbsPracticeScreenState
                           isSolved: isSolved,
                           primaryColor: primaryColor,
                           onSelectCandidate: _controller.selectDominoCandidate,
+                          onSpeak: _controller.speak,
                         );
                       },
                     ),
@@ -274,11 +275,13 @@ class _PhrasalVerbsPracticeScreenState
                       return const SizedBox.shrink();
                     }
                     final ok = _controller.feedbackIsSuccess.value ?? false;
+                    final phrase = _speakableFor(ex);
                     return PracticeCoachingBanner(
                       feedback: feedback,
                       isSuccess: ok,
                       isSolved: isSolved,
-                      onListen: () => _controller.speak(_speakableFor(ex)),
+                      speakablePhrase: phrase,
+                      onListen: () => _controller.speak(phrase),
                     );
                   },
                 ),

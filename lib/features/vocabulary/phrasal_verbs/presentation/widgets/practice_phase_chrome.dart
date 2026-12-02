@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_speak_check_chip.dart';
 
 /// Top mode badge, step count, and segmented progress bar for Practice.
 class PracticeModeHeader extends StatelessWidget {
@@ -94,6 +95,7 @@ class PracticeCoachingBanner extends StatelessWidget {
   final String feedback;
   final bool isSuccess;
   final bool isSolved;
+  final String? speakablePhrase;
   final VoidCallback? onListen;
 
   const PracticeCoachingBanner({
@@ -101,6 +103,7 @@ class PracticeCoachingBanner extends StatelessWidget {
     required this.feedback,
     required this.isSuccess,
     required this.isSolved,
+    this.speakablePhrase,
     this.onListen,
   });
 
@@ -114,54 +117,69 @@ class PracticeCoachingBanner extends StatelessWidget {
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
         color: color.withValues(alpha: isDark ? 0.14 : 0.08),
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: color),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(
-            isSuccess ? Icons.check_circle_rounded : Icons.info_outline_rounded,
-            color: color,
-            size: 20.r,
-          ),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              feedback,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white : AppColors.slate900,
-                height: 1.35,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                isSuccess
+                    ? Icons.check_circle_rounded
+                    : Icons.info_outline_rounded,
+                color: color,
+                size: 20.r,
               ),
-            ),
-          ),
-          if (isSuccess && isSolved && onListen != null) ...[
-            SizedBox(width: 8.w),
-            ScaleButton(
-              debounceDuration: const Duration(milliseconds: 180),
-              onTap: onListen,
-              child: Semantics(
-                label: 'Listen to solved phrase',
-                button: true,
-                child: Container(
-                  constraints: BoxConstraints(minWidth: 48.w, minHeight: 48.h),
-                  decoration: BoxDecoration(
-                    color: AppColors.emerald500.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Icon(
-                    Icons.volume_up_rounded,
-                    size: 20.r,
-                    color: AppColors.emerald500,
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Text(
+                  feedback,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: isDark ? Colors.white : AppColors.slate900,
+                    height: 1.35,
                   ),
                 ),
               ),
-            ),
-          ],
+              if (isSuccess && isSolved && onListen != null) ...[
+                SizedBox(width: 8.w),
+                ScaleButton(
+                  debounceDuration: const Duration(milliseconds: 180),
+                  onTap: onListen,
+                  child: Semantics(
+                    label: 'Listen to solved phrase',
+                    button: true,
+                    child: Container(
+                      constraints: BoxConstraints(
+                        minWidth: 48.w,
+                        minHeight: 48.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.emerald500.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Icon(
+                        Icons.volume_up_rounded,
+                        size: 20.r,
+                        color: AppColors.emerald500,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          if (isSuccess &&
+              isSolved &&
+              speakablePhrase != null &&
+              speakablePhrase!.isNotEmpty)
+            PracticeSpeakCheckChip(expectedPhrase: speakablePhrase!),
         ],
       ),
     );

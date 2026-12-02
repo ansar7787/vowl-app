@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_vault_store.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_vault_quiz_sheet.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/mastery_blind_recall_input.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_action_domino_view.dart';
 
@@ -89,6 +90,7 @@ void main() {
         textToSpeak: 'Wake up.',
       );
 
+      String? spokenPrompt;
       await tester.pumpWidget(
         ScreenUtilInit(
           designSize: const Size(390, 844),
@@ -100,6 +102,7 @@ void main() {
                 isSolved: false,
                 primaryColor: Colors.indigo,
                 onSelectCandidate: (_) {},
+                onSpeak: (t) => spokenPrompt = t,
               ),
             ),
           ),
@@ -110,6 +113,49 @@ void main() {
       await tester.tap(find.text('Conversation'));
       await tester.pump(const Duration(milliseconds: 220));
       expect(find.text('Your reply'), findsOneWidget);
+
+      await tester.tap(find.text('Listen'));
+      await tester.pump(const Duration(milliseconds: 220));
+      expect(spokenPrompt, 'Wake up.');
+      expect(
+        find.text('Tap to listen, then choose the right ending'),
+        findsOneWidget,
+      );
     },
   );
+
+  testWidgets('LearnVaultQuizSheet validates typed verb and calls onMastered', (
+    tester,
+  ) async {
+    String? mastered;
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(390, 844),
+        builder: (_, _) => MaterialApp(
+          home: Scaffold(
+            body: LearnVaultQuizSheet(
+              entries: const [
+                TrickyVerbEntry(
+                  phrase: 'WAKE UP',
+                  clue: 'awaken',
+                  example: 'Please wake up early.',
+                  level: 1,
+                  misses: 1,
+                ),
+              ],
+              primaryColor: Colors.teal,
+              onSpeak: (_) {},
+              onMastered: (p) => mastered = p,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Please ___ early.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'wake up');
+    await tester.tap(find.text('Check answer'));
+    await tester.pump(const Duration(milliseconds: 220));
+    expect(mastered, 'WAKE UP');
+  });
 }

@@ -250,6 +250,11 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
                                           _handleStage1Submit(picked, quest),
                                       onToggleBlindRecall:
                                           _controller.toggleBlindRecall,
+                                      onListenSentence: () => _speak(
+                                        quest.textToSpeak ??
+                                            quest.usageExample ??
+                                            '${quest.word ?? ''} ${quest.correctAnswer ?? ''}',
+                                      ),
                                     )
                                   : MasteryTwinFlipCard(
                                       key: ValueKey('stage2_${quest.id}'),

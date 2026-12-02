@@ -10,6 +10,7 @@ class LearnTrickyVaultBanner extends StatelessWidget {
   final Color primaryColor;
   final ValueChanged<String> onSpeak;
   final ValueChanged<String> onDismissEntry;
+  final VoidCallback? onStartQuiz;
 
   const LearnTrickyVaultBanner({
     super.key,
@@ -17,6 +18,7 @@ class LearnTrickyVaultBanner extends StatelessWidget {
     required this.primaryColor,
     required this.onSpeak,
     required this.onDismissEntry,
+    this.onStartQuiz,
   });
 
   @override
@@ -35,14 +37,46 @@ class LearnTrickyVaultBanner extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'Review missed verbs (${entries.length})',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
-              color: isDark ? AppColors.amber200 : AppColors.amber900,
-            ),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8.w,
+            runSpacing: 6.h,
+            children: [
+              Text(
+                'Review missed verbs (${entries.length})',
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? AppColors.amber200 : AppColors.amber900,
+                ),
+              ),
+              if (onStartQuiz != null)
+                ScaleButton(
+                  debounceDuration: const Duration(milliseconds: 180),
+                  onTap: onStartQuiz,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 5.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: primaryColor,
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: Text(
+                      'Quick quiz',
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
           SizedBox(height: 8.h),
           Wrap(

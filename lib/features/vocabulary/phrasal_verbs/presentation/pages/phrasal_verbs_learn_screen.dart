@@ -14,6 +14,7 @@ import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/lear
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_bridge_card.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_split_tester.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_tricky_vault_banner.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_vault_quiz_sheet.dart';
 
 /// Learn phase for Phrasal Verbs: Action Timeline & Literal-to-Idiom Bridge.
 class PhrasalVerbsLearnScreen extends StatefulWidget {
@@ -213,6 +214,23 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
                 primaryColor: primaryColor,
                 onSpeak: _controller.speak,
                 onDismissEntry: _controller.dismissTrickyVerb,
+                onStartQuiz: () {
+                  showModalBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(20.r),
+                      ),
+                    ),
+                    builder: (_) => LearnVaultQuizSheet(
+                      entries: tricky,
+                      primaryColor: primaryColor,
+                      onSpeak: _controller.speak,
+                      onMastered: _controller.dismissTrickyVerb,
+                    ),
+                  );
+                },
               );
             },
           ),
