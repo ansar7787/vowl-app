@@ -118,6 +118,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('learn_memory_hook_card')), findsOneWidget);
+    expect(find.text('All 3 explored ✓'), findsOneWidget);
+    expect(find.text('Listen'), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn_scrubber_stop_1')));
     await tester.pump();
     expect(selected, 1);
@@ -200,6 +202,33 @@ void main() {
       await tester.tap(seamPin);
       await tester.pump();
       expect(chosenSeam, 'injure');
+
+      await tester.pumpWidget(
+        wrap(
+          PracticeBucketSorter(
+            buckets: const [
+              ContextBucketRule(id: 'A', word: 'DAMAGE', ruleLabel: 'Objects'),
+              ContextBucketRule(id: 'B', word: 'INJURE', ruleLabel: 'People'),
+            ],
+            sortCards: const [
+              ContextSortCard(
+                id: 'S1',
+                sentence: 'Salt can _____ the bike chain.',
+                correctBucket: 'A',
+                clueWord: 'bike chain',
+                wrongBucketCoach: 'Metal equipment takes damage.',
+              ),
+            ],
+            activeCardIndex: 1,
+            hintActive: false,
+            shakeCount: 0,
+            onBucketSelected: (_) {},
+            isDark: false,
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byKey(const Key('practice_step1_summary')), findsOneWidget);
     },
   );
 

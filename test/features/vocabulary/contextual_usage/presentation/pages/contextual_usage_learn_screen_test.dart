@@ -123,6 +123,9 @@ void main() {
     when(() => mockHaptic.selection()).thenAnswer((_) async {});
     when(() => mockTts.stop()).thenAnswer((_) async {});
     when(() => mockTts.speak(any())).thenAnswer((_) async {});
+    when(
+      () => mockTts.isSpeakingNotifier,
+    ).thenReturn(ValueNotifier<bool>(false));
     di.sl.registerSingleton<HapticService>(mockHaptic);
     di.sl.registerSingleton<TtsService>(mockTts);
   });

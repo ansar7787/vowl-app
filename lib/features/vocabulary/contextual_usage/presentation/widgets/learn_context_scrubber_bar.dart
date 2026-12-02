@@ -30,6 +30,7 @@ class LearnContextScrubberBar extends StatelessWidget {
     if (count == 0) return const SizedBox.shrink();
 
     final progress = count > 1 ? activeIndex / (count - 1) : 1.0;
+    final allDone = visitedIndices.length >= count;
 
     return Container(
       width: double.infinity,
@@ -44,6 +45,44 @@ class LearnContextScrubberBar extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Wrap(
+            spacing: 8.w,
+            runSpacing: 4.h,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                'SLIDE OR TAP SCENES',
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 10.5.sp,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.7,
+                  color: isDark ? AppColors.slate400 : AppColors.slate500,
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                decoration: BoxDecoration(
+                  color: (allDone ? AppColors.emerald500 : AppColors.indigo500)
+                      .withValues(alpha: isDark ? 0.2 : 0.1),
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: Text(
+                  allDone
+                      ? 'All $count explored ✓'
+                      : '${visitedIndices.length}/$count explored',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w700,
+                    color: allDone ? AppColors.emerald500 : AppColors.indigo500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 10.h),
           Row(
             children: List.generate(count, (i) {
               final scene = scenes[i];
@@ -91,49 +130,44 @@ class LearnContextScrubberBar extends StatelessWidget {
                             width: isSelected ? 1.8 : 1.0,
                           ),
                         ),
-                        child: Column(
+                        child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  scene.isTrap
-                                      ? Icons.warning_amber_rounded
-                                      : (isVisited
-                                            ? Icons.check_circle_rounded
-                                            : Icons.circle_outlined),
-                                  size: 14.r,
-                                  color: isSelected || isVisited
-                                      ? accent
+                            Icon(
+                              scene.isTrap
+                                  ? Icons.warning_amber_rounded
+                                  : (isVisited
+                                        ? Icons.check_circle_rounded
+                                        : Icons.circle_outlined),
+                              size: 14.r,
+                              color: isSelected || isVisited
+                                  ? accent
+                                  : (isDark
+                                        ? AppColors.slate400
+                                        : AppColors.slate500),
+                            ),
+                            SizedBox(width: 4.w),
+                            Flexible(
+                              child: Text(
+                                scene.sceneLabel,
+                                textAlign: TextAlign.center,
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 11.5.sp,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w700
+                                      : FontWeight.w600,
+                                  color: isSelected
+                                      ? (isDark
+                                            ? Colors.white
+                                            : AppColors.slate900)
                                       : (isDark
-                                            ? AppColors.slate400
-                                            : AppColors.slate500),
+                                            ? AppColors.slate300
+                                            : AppColors.slate700),
                                 ),
-                                SizedBox(width: 4.w),
-                                Flexible(
-                                  child: Text(
-                                    scene.sceneLabel,
-                                    textAlign: TextAlign.center,
-                                    softWrap: true,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 11.5.sp,
-                                      fontWeight: isSelected
-                                          ? FontWeight.w700
-                                          : FontWeight.w600,
-                                      color: isSelected
-                                          ? (isDark
-                                                ? Colors.white
-                                                : AppColors.slate900)
-                                          : (isDark
-                                                ? AppColors.slate300
-                                                : AppColors.slate700),
-                                    ),
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
                           ],
                         ),
@@ -144,7 +178,7 @@ class LearnContextScrubberBar extends StatelessWidget {
               );
             }),
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 6.h),
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
               trackHeight: 6.h,

@@ -7,7 +7,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 /// Tactile 2-card velocity swipe stack for Mastery.
 ///
 /// Users drag/fling the active context card left toward [leftPole] or right
-/// toward [rightPole], with live tilt physics and directional stamp badges.
+/// toward [rightPole], with live blank-slot preview, tilt physics, and stamps.
 class MasterySwipeStackDeck extends StatefulWidget {
   final String sentence;
   final bool hasNextCard;
@@ -71,20 +71,24 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
       offset: 5.0,
       duration: const Duration(milliseconds: 240),
       child: Stack(
+        clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
           if (widget.hasNextCard)
             Positioned(
-              left: 10.w,
-              right: 10.w,
+              left: 12.w,
+              right: 12.w,
               bottom: -8.h,
               child: Container(
                 height: 36.h,
                 decoration: BoxDecoration(
                   color: widget.isDark
-                      ? AppColors.slate800.withValues(alpha: 0.7)
-                      : AppColors.slate200.withValues(alpha: 0.7),
+                      ? AppColors.slate800.withValues(alpha: 0.75)
+                      : AppColors.slate200.withValues(alpha: 0.8),
                   borderRadius: BorderRadius.circular(18.r),
+                  border: Border.all(
+                    color: widget.primaryColor.withValues(alpha: 0.18),
+                  ),
                 ),
               ),
             ),
@@ -96,6 +100,12 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
                   : (dx / 320.w).clamp(-0.14, 0.14);
               final draggingRight = dx > 18.w;
               final draggingLeft = dx < -18.w;
+              final previewWord = draggingLeft
+                  ? widget.leftPole
+                  : (draggingRight ? widget.rightPole : null);
+              final dragAccent = draggingLeft
+                  ? widget.primaryColor
+                  : AppColors.emerald500;
 
               return GestureDetector(
                     key: Key('mastery_swipe_card_${widget.cardKeyId}'),
@@ -129,21 +139,22 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
                         child: RepaintBoundary(
                           child: Container(
                             width: double.infinity,
-                            constraints: BoxConstraints(minHeight: 168.h),
-                            padding: EdgeInsets.all(18.w),
+                            constraints: BoxConstraints(minHeight: 176.h),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 14.w,
+                              vertical: 18.h,
+                            ),
                             decoration: BoxDecoration(
                               color: widget.isDark
                                   ? AppColors.slate900
                                   : Colors.white,
                               borderRadius: BorderRadius.circular(20.r),
                               border: Border.all(
-                                color: draggingLeft
-                                    ? widget.primaryColor
-                                    : (draggingRight
-                                          ? AppColors.emerald500
-                                          : widget.primaryColor.withValues(
-                                              alpha: 0.35,
-                                            )),
+                                color: (draggingLeft || draggingRight)
+                                    ? dragAccent
+                                    : widget.primaryColor.withValues(
+                                        alpha: 0.35,
+                                      ),
                                 width: (draggingLeft || draggingRight)
                                     ? 2.2
                                     : 1.5,
@@ -162,40 +173,64 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
                               mainAxisSize: MainAxisSize.min,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                if (draggingLeft || draggingRight) ...[
+                                if (previewWord != null) ...[
                                   Container(
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 12.w,
                                       vertical: 4.h,
                                     ),
                                     decoration: BoxDecoration(
-                                      color:
-                                          (draggingLeft
-                                                  ? widget.primaryColor
-                                                  : AppColors.emerald500)
-                                              .withValues(alpha: 0.16),
+                                      color: dragAccent.withValues(alpha: 0.16),
                                       borderRadius: BorderRadius.circular(8.r),
                                     ),
                                     child: Text(
-                                      draggingLeft
-                                          ? widget.leftPole
-                                          : widget.rightPole,
+                                      previewWord,
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w800,
-                                        color: draggingLeft
-                                            ? widget.primaryColor
-                                            : AppColors.emerald500,
+                                        color: dragAccent,
                                       ),
                                     ),
                                   ),
                                   SizedBox(height: 10.h),
                                 ],
-                                Text.rich(
-                                  TextSpan(children: _buildSentenceSpans()),
-                                  textAlign: TextAlign.center,
-                                  softWrap: true,
+                                Row(
+                                  children: [
+                                    Icon(
+                                      Icons.chevron_left_rounded,
+                                      size: 20.r,
+                                      color: draggingLeft
+                                          ? widget.primaryColor
+                                          : (widget.isDark
+                                                ? AppColors.slate600
+                                                : AppColors.slate300),
+                                    ),
+                                    Expanded(
+                                      child: Text.rich(
+                                        TextSpan(
+                                          children: _buildSentenceSpans(
+                                            previewWord: previewWord,
+                                            slotAccent:
+                                                (draggingLeft || draggingRight)
+                                                ? dragAccent
+                                                : widget.primaryColor,
+                                          ),
+                                        ),
+                                        textAlign: TextAlign.center,
+                                        softWrap: true,
+                                      ),
+                                    ),
+                                    Icon(
+                                      Icons.chevron_right_rounded,
+                                      size: 20.r,
+                                      color: draggingRight
+                                          ? AppColors.emerald500
+                                          : (widget.isDark
+                                                ? AppColors.slate600
+                                                : AppColors.slate300),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
@@ -213,30 +248,80 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
     );
   }
 
-  List<InlineSpan> _buildSentenceSpans() {
+  List<InlineSpan> _buildSentenceSpans({
+    required String? previewWord,
+    required Color slotAccent,
+  }) {
     final text = widget.sentence;
     final baseStyle = TextStyle(
       fontFamily: 'Outfit',
-      fontSize: 18.sp,
+      fontSize: 17.5.sp,
       height: 1.5,
       fontWeight: FontWeight.w600,
       color: widget.isDark ? Colors.white : AppColors.slate900,
     );
 
+    final parts = text.split(RegExp(r'_+'));
+    final spans = <InlineSpan>[];
+
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].isNotEmpty) {
+        spans.addAll(_highlightEvidenceInChunk(parts[i], baseStyle));
+      }
+      if (i < parts.length - 1) {
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 4.w),
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
+              decoration: BoxDecoration(
+                color: slotAccent.withValues(
+                  alpha: previewWord != null ? 0.18 : 0.1,
+                ),
+                borderRadius: BorderRadius.circular(8.r),
+                border: Border.all(
+                  color: slotAccent.withValues(
+                    alpha: previewWord != null ? 0.8 : 0.45,
+                  ),
+                ),
+              ),
+              child: Text(
+                previewWord ?? '?',
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 15.5.sp,
+                  fontWeight: FontWeight.w800,
+                  color: slotAccent,
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+    }
+    return spans;
+  }
+
+  List<InlineSpan> _highlightEvidenceInChunk(
+    String chunk,
+    TextStyle baseStyle,
+  ) {
     if (!widget.hintUsed || widget.evidenceWords.isEmpty) {
-      return [TextSpan(text: text, style: baseStyle)];
+      return [TextSpan(text: chunk, style: baseStyle)];
     }
 
-    final lower = text.toLowerCase();
+    final lower = chunk.toLowerCase();
     for (final ev in widget.evidenceWords) {
       if (ev.isEmpty) continue;
       final idx = lower.indexOf(ev.toLowerCase());
       if (idx != -1) {
         final end = idx + ev.length;
         return [
-          if (idx > 0) TextSpan(text: text.substring(0, idx), style: baseStyle),
+          if (idx > 0)
+            TextSpan(text: chunk.substring(0, idx), style: baseStyle),
           TextSpan(
-            text: text.substring(idx, end),
+            text: chunk.substring(idx, end),
             style: baseStyle.copyWith(
               color: AppColors.amber500,
               fontWeight: FontWeight.w800,
@@ -244,11 +329,11 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
               decorationThickness: 2,
             ),
           ),
-          if (end < text.length)
-            TextSpan(text: text.substring(end), style: baseStyle),
+          if (end < chunk.length)
+            TextSpan(text: chunk.substring(end), style: baseStyle),
         ];
       }
     }
-    return [TextSpan(text: text, style: baseStyle)];
+    return [TextSpan(text: chunk, style: baseStyle)];
   }
 }
