@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_scenario_card.dart';
 
@@ -50,11 +51,8 @@ class PracticeBucketSorter extends StatelessWidget {
             color: AppColors.emerald500.withValues(alpha: 0.45),
           ),
         ),
-        child: Wrap(
-          spacing: 8.w,
-          runSpacing: 4.h,
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -67,7 +65,11 @@ class PracticeBucketSorter extends StatelessWidget {
                 SizedBox(width: 6.w),
                 Flexible(
                   child: Text(
-                    'STEP 1 COMPLETE • $total/$total SORTED',
+                    context.tr(
+                      'contextual_usage_ui.step1_complete',
+                      args: ['$total', '$total'],
+                      fallback: 'STEP 1 COMPLETE • $total/$total SORTED',
+                    ),
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
@@ -79,14 +81,38 @@ class PracticeBucketSorter extends StatelessWidget {
                 ),
               ],
             ),
-            Text(
-              buckets.map((b) => b.word).join('  •  '),
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.5.sp,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white70 : AppColors.slate700,
-              ),
+            SizedBox(height: 6.h),
+            Wrap(
+              spacing: 6.w,
+              runSpacing: 4.h,
+              children: buckets
+                  .map(
+                    (b) => Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                        vertical: 3.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: (isDark ? AppColors.slate900 : Colors.white)
+                            .withValues(alpha: 0.75),
+                        borderRadius: BorderRadius.circular(8.r),
+                        border: Border.all(
+                          color: AppColors.emerald500.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Text(
+                        '${b.word}: ${b.ruleLabel}',
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? Colors.white70 : AppColors.slate700,
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
             ),
           ],
         ),
@@ -111,7 +137,12 @@ class PracticeBucketSorter extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Text(
-                'STEP 1: SORT INTO RULE BUCKET (${activeCardIndex + 1}/$total)',
+                context.tr(
+                  'contextual_usage_ui.step1_header',
+                  args: ['${activeCardIndex + 1}', '$total'],
+                  fallback:
+                      'STEP 1: SORT INTO RULE BUCKET (${activeCardIndex + 1}/$total)',
+                ),
                 softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
@@ -234,7 +265,11 @@ class PracticeBucketSorter extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(8.r),
                                   ),
                                   child: Text(
-                                    '$pinnedCount matched ✓',
+                                    context.tr(
+                                      'contextual_usage_ui.matched_count',
+                                      args: ['$pinnedCount'],
+                                      fallback: '$pinnedCount matched ✓',
+                                    ),
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
                                       fontSize: 10.5.sp,

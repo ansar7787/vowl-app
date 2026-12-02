@@ -25,7 +25,8 @@
                     "meaningShift": "Harm to a physical object, machine, or building.",
                     "whyItWorks": "'Car roof' is property, not a living body.",
                     "isTrap": false,
-                    "audioSentence": "A falling branch can damage your car roof."
+                    "audioSentence": "A falling branch can damage your car roof.",
+                    "grammarCue": "DAMAGE -> Object / Property"
                 },
                 {
                     "sceneLabel": "Sports Clinic",
@@ -36,7 +37,8 @@
                     "meaningShift": "Physical harm to a person or animal.",
                     "whyItWorks": "'Lower back' is part of a human body.",
                     "isTrap": false,
-                    "audioSentence": "Lifting too fast can injure your lower back."
+                    "audioSentence": "Lifting too fast can injure your lower back.",
+                    "grammarCue": "INJURE -> Person / Body"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -47,10 +49,17 @@
                     "meaningShift": "Trap fix: drivers get INJURED; bumpers get DAMAGED.",
                     "whyItWorks": "Say 'injure the driver,' never 'damage the driver.'",
                     "isTrap": true,
-                    "audioSentence": "The crash didn't injure the driver, only damage the bumper."
+                    "audioSentence": "The crash didn't injure the driver, only damage the bumper.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Things take DAMAGE; living bodies get INJURED."
+            "quickMemoryHook": "Things take DAMAGE; living bodies get INJURED.",
+            "collocations": [
+                "damage a car roof",
+                "damage trust",
+                "injure your back",
+                "injure a player"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L1_LEARN_Q2",
@@ -72,7 +81,8 @@
                     "meaningShift": "Harm to quality, value, or reputation.",
                     "whyItWorks": "Reputation is an asset/thing, not a physical body.",
                     "isTrap": false,
-                    "audioSentence": "Late deliveries can damage a brand's reputation."
+                    "audioSentence": "Late deliveries can damage a brand's reputation.",
+                    "grammarCue": "DAMAGE -> Non-Living Asset"
                 },
                 {
                     "sceneLabel": "Vet Visit",
@@ -83,7 +93,8 @@
                     "meaningShift": "Physical wound to a living creature.",
                     "whyItWorks": "Animals have living bodies, so we use 'injure.'",
                     "isTrap": false,
-                    "audioSentence": "Broken glass on the trail can injure a dog's paw."
+                    "audioSentence": "Broken glass on the trail can injure a dog's paw.",
+                    "grammarCue": "INJURE -> Animal"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -94,10 +105,17 @@
                     "meaningShift": "Trap fix: screens get DAMAGED, not injured.",
                     "whyItWorks": "Electronics cannot feel pain or suffer bodily injury.",
                     "isTrap": true,
-                    "audioSentence": "Don't damage the laptop screen by pressing too hard."
+                    "audioSentence": "Don't damage the laptop screen by pressing too hard.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Brands & screens = DAMAGE; humans & pets = INJURE."
+            "quickMemoryHook": "Brands & screens = DAMAGE; humans & pets = INJURE.",
+            "collocations": [
+                "damage a car roof",
+                "damage trust",
+                "injure your back",
+                "injure a player"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L2_LEARN_Q1",
@@ -119,7 +137,8 @@
                     "meaningShift": "Take property illegally from a person or location.",
                     "whyItWorks": "The object right after the verb is the shop (a place).",
                     "isTrap": false,
-                    "audioSentence": "Two masked men tried to rob the corner jewelry shop."
+                    "audioSentence": "Two masked men tried to rob the corner jewelry shop.",
+                    "grammarCue": "ROB -> Place / Victim"
                 },
                 {
                     "sceneLabel": "Train Commute",
@@ -130,7 +149,8 @@
                     "meaningShift": "Take an object without permission.",
                     "whyItWorks": "'My backpack' is the specific item taken.",
                     "isTrap": false,
-                    "audioSentence": "Someone managed to steal my backpack from the rack."
+                    "audioSentence": "Someone managed to steal my backpack from the rack.",
+                    "grammarCue": "STEAL -> Item Taken"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -141,10 +161,17 @@
                     "meaningShift": "Trap fix: you STEAL a wallet; you ROB a passenger.",
                     "whyItWorks": "Say 'stole my wallet' or 'robbed me of my wallet.'",
                     "isTrap": true,
-                    "audioSentence": "A pickpocket stole my wallet on the subway."
+                    "audioSentence": "A pickpocket stole my wallet on the subway.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "ROB a bank or person; STEAL a phone or cash."
+            "quickMemoryHook": "ROB a bank or person; STEAL a phone or cash.",
+            "collocations": [
+                "rob a bank",
+                "rob a traveler",
+                "steal a watch",
+                "steal money"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L2_LEARN_Q2",
@@ -166,7 +193,8 @@
                     "meaningShift": "Take data, ideas, or money without permission.",
                     "whyItWorks": "'Login details' is the item being taken.",
                     "isTrap": false,
-                    "audioSentence": "Phishing emails try to steal your login details."
+                    "audioSentence": "Phishing emails try to steal your login details.",
+                    "grammarCue": "STEAL -> Digital Item"
                 },
                 {
                     "sceneLabel": "Street Alert",
@@ -177,7 +205,8 @@
                     "meaningShift": "Forcefully take valuables from a victim.",
                     "whyItWorks": "'A tourist' is the person who lost their belongings.",
                     "isTrap": false,
-                    "audioSentence": "Thieves robbed a tourist outside the station."
+                    "audioSentence": "Thieves robbed a tourist outside the station.",
+                    "grammarCue": "ROBBED -> Victim"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -188,10 +217,17 @@
                     "meaningShift": "Trap fix: a whole building cannot be carried away — ROB the store.",
                     "whyItWorks": "Use 'robbed the store' because the store is the location.",
                     "isTrap": true,
-                    "audioSentence": "They robbed the convenience store at midnight."
+                    "audioSentence": "They robbed the convenience store at midnight.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Ask: Did they take the THING (steal) or target the PLACE/PERSON (rob)?"
+            "quickMemoryHook": "Ask: Did they take the THING (steal) or target the PLACE/PERSON (rob)?",
+            "collocations": [
+                "rob a bank",
+                "rob a traveler",
+                "steal a watch",
+                "steal money"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L3_LEARN_Q1",
@@ -213,7 +249,8 @@
                     "meaningShift": "Arrive too late for something scheduled.",
                     "whyItWorks": "A boarding call or bus is a timed event you fail to catch.",
                     "isTrap": false,
-                    "audioSentence": "We'll miss our boarding call if security takes long."
+                    "audioSentence": "We'll miss our boarding call if security takes long.",
+                    "grammarCue": "MISS -> Scheduled Transport"
                 },
                 {
                     "sceneLabel": "Front Door",
@@ -224,7 +261,8 @@
                     "meaningShift": "No longer have or be unable to find something.",
                     "whyItWorks": "Keys are physical objects you misplace.",
                     "isTrap": false,
-                    "audioSentence": "I always lose my house keys when I rush."
+                    "audioSentence": "I always lose my house keys when I rush.",
+                    "grammarCue": "LOSE -> Physical Object"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -235,10 +273,17 @@
                     "meaningShift": "Trap fix: you MISS a train unless you literally own it and misplace it!",
                     "whyItWorks": "Trains and flights follow schedules — always use 'miss.'",
                     "isTrap": true,
-                    "audioSentence": "Hurry up or we'll miss the 8:15 train!"
+                    "audioSentence": "Hurry up or we'll miss the 8:15 train!",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "MISS a flight/class; LOSE your wallet/match."
+            "quickMemoryHook": "MISS a flight/class; LOSE your wallet/match.",
+            "collocations": [
+                "miss the train",
+                "miss a deadline",
+                "lose your keys",
+                "lose weight"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L3_LEARN_Q2",
@@ -260,7 +305,8 @@
                     "meaningShift": "Fail to win a contest or match.",
                     "whyItWorks": "Games and competitions take 'win' or 'lose.'",
                     "isTrap": false,
-                    "audioSentence": "Our team hates to lose a close game in overtime."
+                    "audioSentence": "Our team hates to lose a close game in overtime.",
+                    "grammarCue": "LOSE -> Competition"
                 },
                 {
                     "sceneLabel": "Moving Abroad",
@@ -271,7 +317,8 @@
                     "meaningShift": "Feel sad because someone or something is absent.",
                     "whyItWorks": "Longing for people or routines always uses 'miss.'",
                     "isTrap": false,
-                    "audioSentence": "I really miss having dinner with my family."
+                    "audioSentence": "I really miss having dinner with my family.",
+                    "grammarCue": "MISS -> Emotion / Absence"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -282,10 +329,17 @@
                     "meaningShift": "Trap fix: leaving an item behind is LOSE your passport.",
                     "whyItWorks": "A passport is a physical item you misplace.",
                     "isTrap": true,
-                    "audioSentence": "Don't lose your passport inside the taxi."
+                    "audioSentence": "Don't lose your passport inside the taxi.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Schedules & feelings = MISS; items & scores = LOSE."
+            "quickMemoryHook": "Schedules & feelings = MISS; items & scores = LOSE.",
+            "collocations": [
+                "miss the train",
+                "miss a deadline",
+                "lose your keys",
+                "lose weight"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L4_LEARN_Q1",
@@ -307,7 +361,8 @@
                     "meaningShift": "Go upward naturally without needing an object.",
                     "whyItWorks": "Nothing comes after the verb — temperature moves on its own.",
                     "isTrap": false,
-                    "audioSentence": "Temperatures usually rise quickly after noon."
+                    "audioSentence": "Temperatures usually rise quickly after noon.",
+                    "grammarCue": "RISE -> Self-Moving"
                 },
                 {
                     "sceneLabel": "Classroom / Meeting",
@@ -318,7 +373,8 @@
                     "meaningShift": "Lift something upward.",
                     "whyItWorks": "'Your hand' is the direct object being lifted.",
                     "isTrap": false,
-                    "audioSentence": "Please raise your hand if you need a printout."
+                    "audioSentence": "Please raise your hand if you need a printout.",
+                    "grammarCue": "RAISE -> Action + Object"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -329,10 +385,17 @@
                     "meaningShift": "Trap fix: because 'coffee prices' follows the verb, use RAISE.",
                     "whyItWorks": "Prices rise by themselves, OR the café raises prices.",
                     "isTrap": true,
-                    "audioSentence": "The café had to raise coffee prices this spring."
+                    "audioSentence": "The café had to raise coffee prices this spring.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "No object after verb = RISE; object after verb = RAISE."
+            "quickMemoryHook": "No object after verb = RISE; object after verb = RAISE.",
+            "collocations": [
+                "prices rise",
+                "sun rises",
+                "raise your hand",
+                "raise a budget"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L4_LEARN_Q2",
@@ -354,7 +417,8 @@
                     "meaningShift": "Gather funds, children, or questions.",
                     "whyItWorks": "'Money' is the direct object collected by the students.",
                     "isTrap": false,
-                    "audioSentence": "Students helped raise money for the neighborhood clinic."
+                    "audioSentence": "Students helped raise money for the neighborhood clinic.",
+                    "grammarCue": "RAISE -> Collect + Object"
                 },
                 {
                     "sceneLabel": "Morning Sky",
@@ -365,7 +429,8 @@
                     "meaningShift": "Float or move upward on its own.",
                     "whyItWorks": "Steam drifts up by itself; 'from...' is just location.",
                     "isTrap": false,
-                    "audioSentence": "Steam began to rise from the hot soup."
+                    "audioSentence": "Steam began to rise from the hot soup.",
+                    "grammarCue": "RISE -> No Object"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -376,10 +441,17 @@
                     "meaningShift": "Trap fix: bringing up a topic takes RAISE a concern.",
                     "whyItWorks": "'A quick concern' is an object brought forward.",
                     "isTrap": true,
-                    "audioSentence": "I'd like to raise a quick concern about the schedule."
+                    "audioSentence": "I'd like to raise a quick concern about the schedule.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Sun & steam RISE; hands, prices & funds are RAISED."
+            "quickMemoryHook": "Sun & steam RISE; hands, prices & funds are RAISED.",
+            "collocations": [
+                "prices rise",
+                "sun rises",
+                "raise your hand",
+                "raise a budget"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L5_LEARN_Q1",
@@ -401,7 +473,8 @@
                     "meaningShift": "Be the right physical size or dimensions.",
                     "whyItWorks": "Size and comfort on your feet use 'fit.'",
                     "isTrap": false,
-                    "audioSentence": "These running shoes fit comfortably with thick socks."
+                    "audioSentence": "These running shoes fit comfortably with thick socks.",
+                    "grammarCue": "FIT -> Physical Size"
                 },
                 {
                     "sceneLabel": "Style Mirror",
@@ -412,7 +485,8 @@
                     "meaningShift": "Look flattering or appropriate on someone.",
                     "whyItWorks": "Colors cannot be too big or small — they look good (suit).",
                     "isTrap": false,
-                    "audioSentence": "Warm olive green really suits your skin tone."
+                    "audioSentence": "Warm olive green really suits your skin tone.",
+                    "grammarCue": "SUITS -> Style / Look"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -423,10 +497,17 @@
                     "meaningShift": "Trap fix: haircuts match your look — say SUITS your face.",
                     "whyItWorks": "'Fit' sounds like measuring clothes; 'suit' compliments style.",
                     "isTrap": true,
-                    "audioSentence": "That haircut really suits your face!"
+                    "audioSentence": "That haircut really suits your face!",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "FIT = right size/space; SUIT = looks good or feels right."
+            "quickMemoryHook": "FIT = right size/space; SUIT = looks good or feels right.",
+            "collocations": [
+                "shoes fit",
+                "fit in a suitcase",
+                "blue suits you",
+                "suit the mood"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L5_LEARN_Q2",
@@ -448,7 +529,8 @@
                     "meaningShift": "Be small enough to go inside a space.",
                     "whyItWorks": "Doorway width vs. sofa size is physical dimensions.",
                     "isTrap": false,
-                    "audioSentence": "Will the sofa fit through the apartment doorway?"
+                    "audioSentence": "Will the sofa fit through the apartment doorway?",
+                    "grammarCue": "FIT -> Space Capacity"
                 },
                 {
                     "sceneLabel": "Remote Work",
@@ -459,7 +541,8 @@
                     "meaningShift": "Be convenient or well-matched to a person's needs.",
                     "whyItWorks": "Matching someone's lifestyle uses 'suit.'",
                     "isTrap": false,
-                    "audioSentence": "Flexible hours suit parents with young kids."
+                    "audioSentence": "Flexible hours suit parents with young kids.",
+                    "grammarCue": "SUIT -> Lifestyle Match"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -470,10 +553,17 @@
                     "meaningShift": "Trap fix: physical room inside a bag is FIT inside.",
                     "whyItWorks": "Use 'fit' whenever space or room is the issue.",
                     "isTrap": true,
-                    "audioSentence": "My suitcase is full — one more sweater won't fit inside."
+                    "audioSentence": "My suitcase is full — one more sweater won't fit inside.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Tape measure = FIT; taste & lifestyle = SUIT."
+            "quickMemoryHook": "Tape measure = FIT; taste & lifestyle = SUIT.",
+            "collocations": [
+                "shoes fit",
+                "fit in a suitcase",
+                "blue suits you",
+                "suit the mood"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L6_LEARN_Q1",
@@ -495,7 +585,8 @@
                     "meaningShift": "Receive a prize in a competition or draw.",
                     "whyItWorks": "Concert passes in a raffle come from luck/winning.",
                     "isTrap": false,
-                    "audioSentence": "Her ticket number helped her win two concert passes."
+                    "audioSentence": "Her ticket number helped her win two concert passes.",
+                    "grammarCue": "WIN -> Prize / Luck"
                 },
                 {
                     "sceneLabel": "Job Offer",
@@ -506,7 +597,8 @@
                     "meaningShift": "Receive money in exchange for work or service.",
                     "whyItWorks": "Paychecks come from labor, not a contest.",
                     "isTrap": false,
-                    "audioSentence": "Graphic designers earn a steady income from client projects."
+                    "audioSentence": "Graphic designers earn a steady income from client projects.",
+                    "grammarCue": "EARN -> Work Income"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -517,10 +609,17 @@
                     "meaningShift": "Trap fix: hourly pay is EARN per hour, never 'win.'",
                     "whyItWorks": "'Win' makes a regular job sound like a lottery.",
                     "isTrap": true,
-                    "audioSentence": "How much do you earn per hour at the bookstore?"
+                    "audioSentence": "How much do you earn per hour at the bookstore?",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Contests & luck = WIN; work & effort = EARN."
+            "quickMemoryHook": "Contests & luck = WIN; work & effort = EARN.",
+            "collocations": [
+                "win a medal",
+                "win a match",
+                "earn a salary",
+                "earn respect"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L6_LEARN_Q2",
@@ -542,7 +641,8 @@
                     "meaningShift": "Deserve and receive appreciation through actions.",
                     "whyItWorks": "Trust is built steadily through behavior.",
                     "isTrap": false,
-                    "audioSentence": "Staying calm in a crisis helped her earn the team's trust."
+                    "audioSentence": "Staying calm in a crisis helped her earn the team's trust.",
+                    "grammarCue": "EARN -> Earned Respect"
                 },
                 {
                     "sceneLabel": "Track Meet",
@@ -553,7 +653,8 @@
                     "meaningShift": "Finish first in a competitive event.",
                     "whyItWorks": "Beating rivals in a race is always 'win.'",
                     "isTrap": false,
-                    "audioSentence": "He trained all year to win the regional 400-meter race."
+                    "audioSentence": "He trained all year to win the regional 400-meter race.",
+                    "grammarCue": "WIN -> Medal / Victory"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -564,10 +665,17 @@
                     "meaningShift": "Trap fix: degrees come from study — EARN a degree.",
                     "whyItWorks": "Academic credits are earned through coursework, not won.",
                     "isTrap": true,
-                    "audioSentence": "She worked four years to earn her nursing degree."
+                    "audioSentence": "She worked four years to earn her nursing degree.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Trophies = WIN; salaries, trust & degrees = EARN."
+            "quickMemoryHook": "Trophies = WIN; salaries, trust & degrees = EARN.",
+            "collocations": [
+                "win a medal",
+                "win a match",
+                "earn a salary",
+                "earn respect"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L7_LEARN_Q1",
@@ -589,7 +697,8 @@
                     "meaningShift": "List of ingredients and cooking steps.",
                     "whyItWorks": "Soup ingredients and steps belong to a recipe.",
                     "isTrap": false,
-                    "audioSentence": "Grandma wrote her soup recipe on an index card."
+                    "audioSentence": "Grandma wrote her soup recipe on an index card.",
+                    "grammarCue": "RECIPE -> Cooking Guide"
                 },
                 {
                     "sceneLabel": "Store Return",
@@ -600,7 +709,8 @@
                     "meaningShift": "Written proof showing an item was paid for.",
                     "whyItWorks": "Refund counters ask for proof of purchase.",
                     "isTrap": false,
-                    "audioSentence": "Keep the paper receipt in case you need a refund."
+                    "audioSentence": "Keep the paper receipt in case you need a refund.",
+                    "grammarCue": "RECEIPT -> Payment Proof"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -611,10 +721,17 @@
                     "meaningShift": "Trap fix: checkout registers print a RECEIPT (silent 'p').",
                     "whyItWorks": "Only kitchens use recipes; stores give receipts.",
                     "isTrap": true,
-                    "audioSentence": "The cashier handed me the receipt after I tapped my card."
+                    "audioSentence": "The cashier handed me the receipt after I tapped my card.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "RECIPE = kitchen steps; RECEIPT = store payment slip."
+            "quickMemoryHook": "RECIPE = kitchen steps; RECEIPT = store payment slip.",
+            "collocations": [
+                "cake recipe",
+                "secret recipe",
+                "store receipt",
+                "keep a receipt"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L7_LEARN_Q2",
@@ -636,7 +753,8 @@
                     "meaningShift": "Record of payment for accounting.",
                     "whyItWorks": "Finance teams verify charges using receipts.",
                     "isTrap": false,
-                    "audioSentence": "Upload a photo of your taxi receipt to get reimbursed."
+                    "audioSentence": "Upload a photo of your taxi receipt to get reimbursed.",
+                    "grammarCue": "RECEIPT -> Reimbursement"
                 },
                 {
                     "sceneLabel": "Bakery Secret",
@@ -647,7 +765,8 @@
                     "meaningShift": "Instructions for preparing a dish.",
                     "whyItWorks": "Ingredient swaps belong in a recipe.",
                     "isTrap": false,
-                    "audioSentence": "This banana bread recipe uses honey instead of white sugar."
+                    "audioSentence": "This banana bread recipe uses honey instead of white sugar.",
+                    "grammarCue": "RECIPE -> Food Formula"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -658,10 +777,17 @@
                     "meaningShift": "Trap fix: cooking instructions are a RECIPE, not a receipt.",
                     "whyItWorks": "Remember: 'receipt' starts like 'receive payment.'",
                     "isTrap": true,
-                    "audioSentence": "Can you text me your pasta recipe so I can cook it tonight?"
+                    "audioSentence": "Can you text me your pasta recipe so I can cook it tonight?",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Cook it = RECIPE; Expense it = RECEIPT."
+            "quickMemoryHook": "Cook it = RECIPE; Expense it = RECEIPT.",
+            "collocations": [
+                "cake recipe",
+                "secret recipe",
+                "store receipt",
+                "keep a receipt"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L8_LEARN_Q1",
@@ -683,7 +809,8 @@
                     "meaningShift": "Giving pleasure and a great time.",
                     "whyItWorks": "Kayaking is enjoyable, not necessarily comedy.",
                     "isTrap": false,
-                    "audioSentence": "Kayaking with friends was so much fun on Saturday."
+                    "audioSentence": "Kayaking with friends was so much fun on Saturday.",
+                    "grammarCue": "FUN -> Enjoyment"
                 },
                 {
                     "sceneLabel": "Comedy Clip",
@@ -694,7 +821,8 @@
                     "meaningShift": "Causing laughter or amusement.",
                     "whyItWorks": "Making people laugh is 'funny.'",
                     "isTrap": false,
-                    "audioSentence": "His impression of our coach was genuinely funny — everyone laughed."
+                    "audioSentence": "His impression of our coach was genuinely funny — everyone laughed.",
+                    "grammarCue": "FUNNY -> Humor"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -705,10 +833,17 @@
                     "meaningShift": "Trap fix: calling a party 'funny' sounds like you laughed AT it! Say FUN.",
                     "whyItWorks": "Compliment an enjoyable event with 'fun.'",
                     "isTrap": true,
-                    "audioSentence": "Thanks for inviting me — the party was really fun!"
+                    "audioSentence": "Thanks for inviting me — the party was really fun!",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Good time = FUN; Ha-ha laugh = FUNNY."
+            "quickMemoryHook": "Good time = FUN; Ha-ha laugh = FUNNY.",
+            "collocations": [
+                "have fun",
+                "fun weekend",
+                "funny joke",
+                "funny expression"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L8_LEARN_Q2",
@@ -730,7 +865,8 @@
                     "meaningShift": "Pleasant and entertaining.",
                     "whyItWorks": "'A fun way' describes an enjoyable activity.",
                     "isTrap": false,
-                    "audioSentence": "Learning a card game is a fun way to spend a rainy evening."
+                    "audioSentence": "Learning a card game is a fun way to spend a rainy evening.",
+                    "grammarCue": "FUN -> Playful Activity"
                 },
                 {
                     "sceneLabel": "Kitchen Check",
@@ -741,7 +877,8 @@
                     "meaningShift": "Strange, unusual, or slightly wrong.",
                     "whyItWorks": "'Smells funny' means weird/spoiled, never enjoyable!",
                     "isTrap": false,
-                    "audioSentence": "This milk smells a little funny — check the date."
+                    "audioSentence": "This milk smells a little funny — check the date.",
+                    "grammarCue": "FUNNY -> Strange / Off"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -752,10 +889,17 @@
                     "meaningShift": "Nuance check: a joke teller who makes you laugh is FUNNY.",
                     "whyItWorks": "Fun = great company; Funny = tells jokes that make you laugh.",
                     "isTrap": true,
-                    "audioSentence": "Our coworker is really funny when she tells jokes at lunch."
+                    "audioSentence": "Our coworker is really funny when she tells jokes at lunch.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Enjoy = FUN; Laugh or Weird = FUNNY."
+            "quickMemoryHook": "Enjoy = FUN; Laugh or Weird = FUNNY.",
+            "collocations": [
+                "have fun",
+                "fun weekend",
+                "funny joke",
+                "funny expression"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L9_LEARN_Q1",
@@ -777,7 +921,8 @@
                     "meaningShift": "Easily affected by feelings, light, or physical touch.",
                     "whyItWorks": "Skin that reacts quickly is 'sensitive.'",
                     "isTrap": false,
-                    "audioSentence": "Pick gentle soap if you have sensitive skin."
+                    "audioSentence": "Pick gentle soap if you have sensitive skin.",
+                    "grammarCue": "SENSITIVE -> Reacts Easily"
                 },
                 {
                     "sceneLabel": "Rainy Hike",
@@ -788,7 +933,8 @@
                     "meaningShift": "Showing good common sense and sound judgment.",
                     "whyItWorks": "Smart, practical planning is 'sensible.'",
                     "isTrap": false,
-                    "audioSentence": "Packing waterproof boots was a sensible decision."
+                    "audioSentence": "Packing waterproof boots was a sensible decision.",
+                    "grammarCue": "SENSIBLE -> Practical Choice"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -799,10 +945,17 @@
                     "meaningShift": "Trap fix: wise money habits are SENSIBLE, not sensitive.",
                     "whyItWorks": "Spanish/French 'sensible' is a false friend — in English, smart = sensible.",
                     "isTrap": true,
-                    "audioSentence": "Saving part of every paycheck is very sensible."
+                    "audioSentence": "Saving part of every paycheck is very sensible.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Feelings & reactions = SENSITIVE; common sense = SENSIBLE."
+            "quickMemoryHook": "Feelings & reactions = SENSITIVE; common sense = SENSIBLE.",
+            "collocations": [
+                "sensitive skin",
+                "sensitive topic",
+                "sensible choice",
+                "sensible shoes"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L9_LEARN_Q2",
@@ -824,7 +977,8 @@
                     "meaningShift": "Aware of and careful with other people's feelings.",
                     "whyItWorks": "Caring about feelings calls for 'sensitive.'",
                     "isTrap": false,
-                    "audioSentence": "Be sensitive to new hires during their first review."
+                    "audioSentence": "Be sensitive to new hires during their first review.",
+                    "grammarCue": "SENSITIVE -> Emotional Care"
                 },
                 {
                     "sceneLabel": "Travel Budget",
@@ -835,7 +989,8 @@
                     "meaningShift": "Reasonable and well thought out.",
                     "whyItWorks": "Planning ahead for flight changes shows good sense.",
                     "isTrap": false,
-                    "audioSentence": "Booking a refundable hotel is sensible when flights may shift."
+                    "audioSentence": "Booking a refundable hotel is sensible when flights may shift.",
+                    "grammarCue": "SENSIBLE -> Smart Plan"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -846,10 +1001,17 @@
                     "meaningShift": "Trap fix: teeth react to cold, so they are SENSITIVE.",
                     "whyItWorks": "Teeth don't make wise decisions — they feel pain (sensitive).",
                     "isTrap": true,
-                    "audioSentence": "My teeth are sensitive to ice water."
+                    "audioSentence": "My teeth are sensitive to ice water.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "Heart & nerves = SENSITIVE; head & logic = SENSIBLE."
+            "quickMemoryHook": "Heart & nerves = SENSITIVE; head & logic = SENSIBLE.",
+            "collocations": [
+                "sensitive skin",
+                "sensitive topic",
+                "sensible choice",
+                "sensible shoes"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L10_LEARN_Q1",
@@ -871,7 +1033,8 @@
                     "meaningShift": "Connected with trade, industry, and money systems.",
                     "whyItWorks": "National growth belongs to the economy ('economic').",
                     "isTrap": false,
-                    "audioSentence": "Rising exports boosted economic growth this year."
+                    "audioSentence": "Rising exports boosted economic growth this year.",
+                    "grammarCue": "ECONOMIC -> The Economy"
                 },
                 {
                     "sceneLabel": "Car Shopping",
@@ -882,7 +1045,8 @@
                     "meaningShift": "Using less money, fuel, or resources.",
                     "whyItWorks": "Saving gas and cash means 'economical.'",
                     "isTrap": false,
-                    "audioSentence": "Small hybrid cars are more economical for daily commuting."
+                    "audioSentence": "Small hybrid cars are more economical for daily commuting.",
+                    "grammarCue": "ECONOMICAL -> Cost-Saving"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -893,10 +1057,17 @@
                     "meaningShift": "Trap fix: saving grocery money is ECONOMICAL, not economic.",
                     "whyItWorks": "Household saving uses '-ical'; national policy uses '-ic.'",
                     "isTrap": true,
-                    "audioSentence": "Buying family packs is an economical way to shop for rice."
+                    "audioSentence": "Buying family packs is an economical way to shop for rice.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "The economy = ECONOMIC; saving money/fuel = ECONOMICAL."
+            "quickMemoryHook": "The economy = ECONOMIC; saving money/fuel = ECONOMICAL.",
+            "collocations": [
+                "economic growth",
+                "economic policy",
+                "economical car",
+                "economical route"
+            ]
         },
         {
             "id": "VOC_CONTEXTUAL_L10_LEARN_Q2",
@@ -918,7 +1089,8 @@
                     "meaningShift": "Not wasteful; cheap to run over time.",
                     "whyItWorks": "Using less electricity makes something economical.",
                     "isTrap": false,
-                    "audioSentence": "LED bulbs are far more economical than old halogen lamps."
+                    "audioSentence": "LED bulbs are far more economical than old halogen lamps.",
+                    "grammarCue": "ECONOMICAL -> Resource Saving"
                 },
                 {
                     "sceneLabel": "Policy Brief",
@@ -929,7 +1101,8 @@
                     "meaningShift": "Relating to finance and business conditions.",
                     "whyItWorks": "Citywide business policy is 'economic.'",
                     "isTrap": false,
-                    "audioSentence": "The mayor announced a new economic plan for small shops."
+                    "audioSentence": "The mayor announced a new economic plan for small shops.",
+                    "grammarCue": "ECONOMIC -> Financial System"
                 },
                 {
                     "sceneLabel": "Common Trap",
@@ -940,10 +1113,17 @@
                     "meaningShift": "Trap fix: a national slowdown is an ECONOMIC slowdown.",
                     "whyItWorks": "A slowdown isn't 'thrifty' — it affects the economy.",
                     "isTrap": true,
-                    "audioSentence": "The country faced an economic slowdown in 2020."
+                    "audioSentence": "The country faced an economic slowdown in 2020.",
+                    "grammarCue": "Fix common trap"
                 }
             ],
-            "quickMemoryHook": "System & policy = ECONOMIC; thrifty & low-cost = ECONOMICAL."
+            "quickMemoryHook": "System & policy = ECONOMIC; thrifty & low-cost = ECONOMICAL.",
+            "collocations": [
+                "economic growth",
+                "economic policy",
+                "economical car",
+                "economical route"
+            ]
         }
     ]
 }

@@ -80,9 +80,11 @@ void main() {
         whyItWorks: 'National growth belongs to the economy.',
         isTrap: false,
         audioSentence: 'Rising exports boosted economic growth.',
+        grammarCue: 'ECONOMIC -> The Economy',
       ),
     ],
     quickMemoryHook: 'Economy = ECONOMIC; Cost-saving = ECONOMICAL.',
+    collocations: ['economic growth', 'economical car'],
   );
 
   final practiceItem = ContextualUsagePracticeItem(
@@ -162,10 +164,22 @@ void main() {
     when(() => haptic.selection()).thenAnswer((_) async {});
     when(() => sound.stopTts()).thenAnswer((_) async {});
     when(() => sound.stopAudio()).thenAnswer((_) async {});
+    when(() => tts.isSpeaking).thenReturn(false);
     when(() => tts.isSpeakingNotifier).thenReturn(ValueNotifier<bool>(false));
     when(() => tts.stop()).thenAnswer((_) async {});
     when(() => net.isConnected).thenAnswer((_) async => true);
     when(() => locale.currentLocale).thenReturn(const Locale('en'));
+    when(
+      () => locale.tr(
+        any(),
+        args: any(named: 'args'),
+        fallback: any(named: 'fallback'),
+      ),
+    ).thenAnswer(
+      (inv) =>
+          inv.namedArguments[#fallback] as String? ??
+          inv.positionalArguments.first as String,
+    );
 
     di.sl.registerSingleton<HapticService>(haptic);
     di.sl.registerSingleton<SoundService>(sound);

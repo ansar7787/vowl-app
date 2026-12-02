@@ -122,7 +122,11 @@ void main() {
     mockTts = _MockTtsService();
     when(() => mockHaptic.selection()).thenAnswer((_) async {});
     when(() => mockTts.stop()).thenAnswer((_) async {});
+    when(() => mockTts.isSpeaking).thenReturn(false);
     when(() => mockTts.speak(any())).thenAnswer((_) async {});
+    when(
+      () => mockTts.speak(any(), rate: any(named: 'rate')),
+    ).thenAnswer((_) async {});
     when(
       () => mockTts.isSpeakingNotifier,
     ).thenReturn(ValueNotifier<bool>(false));
@@ -187,6 +191,17 @@ void main() {
     await tester.tap(ttsBtn);
     await tester.pump();
     verify(() => mockTts.speak('A branch can damage your roof.')).called(1);
+
+    final slowBtn = find.byKey(const Key('learn_slow_tts_btn'));
+    await tester.ensureVisible(slowBtn);
+    await tester.tap(slowBtn);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.ensureVisible(ttsBtn);
+    await tester.tap(ttsBtn);
+    await tester.pump();
+    verify(
+      () => mockTts.speak('A branch can damage your roof.', rate: 0.35),
+    ).called(1);
 
     await tester.ensureVisible(find.byKey(const Key('learn_scrubber_stop_1')));
     await tester.tap(find.byKey(const Key('learn_scrubber_stop_1')));

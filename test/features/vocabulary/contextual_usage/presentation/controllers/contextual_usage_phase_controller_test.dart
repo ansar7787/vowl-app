@@ -28,6 +28,8 @@ void main() {
       expect(level1.first.cefr, 'A2');
       expect(level1.first.scenes.length, 3);
       expect(level1.first.scenes.last.isTrap, isTrue);
+      expect(level1.first.scenes.first.grammarCue, isNotEmpty);
+      expect(level1.first.collocations, isNotEmpty);
     });
 
     test(

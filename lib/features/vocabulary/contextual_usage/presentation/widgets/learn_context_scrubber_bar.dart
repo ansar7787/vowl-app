@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 
 /// Tactile 3-stop scrubber allowing learners to slide or tap across real-world
@@ -52,7 +53,10 @@ class LearnContextScrubberBar extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
-                'SLIDE OR TAP SCENES',
+                context.tr(
+                  'contextual_usage_ui.scrubber_header',
+                  fallback: 'SLIDE OR TAP SCENES',
+                ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 10.5.sp,
@@ -70,8 +74,16 @@ class LearnContextScrubberBar extends StatelessWidget {
                 ),
                 child: Text(
                   allDone
-                      ? 'All $count explored ✓'
-                      : '${visitedIndices.length}/$count explored',
+                      ? context.tr(
+                          'contextual_usage_ui.explored_all',
+                          args: ['$count'],
+                          fallback: 'All $count explored ✓',
+                        )
+                      : context.tr(
+                          'contextual_usage_ui.explored_count',
+                          args: ['${visitedIndices.length}', '$count'],
+                          fallback: '${visitedIndices.length}/$count explored',
+                        ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 11.sp,
@@ -98,7 +110,11 @@ class LearnContextScrubberBar extends StatelessWidget {
                   child: ScaleButton(
                     onTap: () => onStopSelected(i),
                     child: Semantics(
-                      label: 'Context scene ${i + 1}: ${scene.sceneLabel}',
+                      label: context.tr(
+                        'contextual_usage_ui.scene_stop_a11y',
+                        args: ['${i + 1}', scene.sceneLabel],
+                        fallback: 'Context scene ${i + 1}: ${scene.sceneLabel}',
+                      ),
                       selected: isSelected,
                       button: true,
                       child: AnimatedContainer(

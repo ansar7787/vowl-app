@@ -87,11 +87,13 @@ void main() {
         whyItWorks: 'People get injured.',
         isTrap: true,
         audioSentence: 'Use injure for drivers.',
+        grammarCue: 'Fix common trap',
       ),
     ];
 
     int selected = 0;
     bool spoke = false;
+    bool slowToggled = false;
     await tester.pumpWidget(
       wrap(
         Column(
@@ -106,8 +108,11 @@ void main() {
             LearnSceneLensCard(
               scene: scenes[2],
               memoryHook: 'Things = DAMAGE; Bodies = INJURE.',
+              collocations: const ['damage a car roof', 'injure a driver'],
               stopIndex: 2,
               allExplored: true,
+              isSlowSpeech: false,
+              onToggleSlowSpeech: () => slowToggled = true,
               onSpeak: () => spoke = true,
               isDark: false,
             ),
@@ -118,11 +123,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('learn_memory_hook_card')), findsOneWidget);
+    expect(find.byKey(const Key('learn_grammar_cue_pill')), findsOneWidget);
+    expect(find.byKey(const Key('learn_collocations_box')), findsOneWidget);
     expect(find.text('All 3 explored ✓'), findsOneWidget);
     expect(find.text('Listen'), findsOneWidget);
+    expect(find.text('Slow'), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn_scrubber_stop_1')));
     await tester.pump();
     expect(selected, 1);
+
+    await tester.tap(find.byKey(const Key('learn_slow_tts_btn')));
+    await tester.pump();
+    expect(slowToggled, isTrue);
 
     await tester.tap(find.byKey(const Key('learn_tts_button')));
     await tester.pump();

@@ -1,8 +1,27 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_models.dart';
 
 export 'contextual_usage_phase_models.dart';
+
+String _tr(
+  String key, {
+  List<String> args = const [],
+  required String fallback,
+}) {
+  if (di.sl.isRegistered<LocaleService>()) {
+    try {
+      return di.sl<LocaleService>().tr(key, args: args, fallback: fallback);
+    } catch (_) {}
+  }
+  var value = fallback;
+  for (var i = 0; i < args.length; i++) {
+    value = value.replaceAll('{$i}', args[i]);
+  }
+  return value;
+}
 
 /// Reactive controller managing isolate JSON loading and local phase state
 /// for Contextual Usage Learn and Practice screens.
@@ -14,6 +33,7 @@ class ContextualUsagePhaseController {
   final ValueNotifier<bool> isLoading = ValueNotifier(true);
   final ValueNotifier<String?> errorMessage = ValueNotifier(null);
   final ValueNotifier<int> currentIndex = ValueNotifier(0);
+  final ValueNotifier<bool> slowSpeechMode = ValueNotifier(false);
 
   // Learn state
   final ValueNotifier<int> selectedStopIndex = ValueNotifier(0);
@@ -64,13 +84,21 @@ class ContextualUsagePhaseController {
               });
             }();
       if (parsed.isEmpty) {
-        errorMessage.value = 'No learning scenes found for Level $level.';
+        errorMessage.value = _tr(
+          'contextual_usage_ui.load_learn_empty',
+          args: ['$level'],
+          fallback: 'No learning scenes found for Level $level.',
+        );
       } else {
         learnItems = parsed;
         _resetLearnItemState();
       }
     } catch (_) {
-      errorMessage.value = 'Could not load Level $level scenes. Please retry.';
+      errorMessage.value = _tr(
+        'contextual_usage_ui.load_learn_error',
+        args: ['$level'],
+        fallback: 'Could not load Level $level scenes. Please retry.',
+      );
     } finally {
       isLoading.value = false;
     }
@@ -103,16 +131,28 @@ class ContextualUsagePhaseController {
               });
             }();
       if (parsed.isEmpty) {
-        errorMessage.value = 'No practice drills found for Level $level.';
+        errorMessage.value = _tr(
+          'contextual_usage_ui.load_practice_empty',
+          args: ['$level'],
+          fallback: 'No practice drills found for Level $level.',
+        );
       } else {
         practiceItems = parsed;
         _resetPracticeExerciseState();
       }
     } catch (_) {
-      errorMessage.value = 'Could not load Level $level drills. Please retry.';
+      errorMessage.value = _tr(
+        'contextual_usage_ui.load_practice_error',
+        args: ['$level'],
+        fallback: 'Could not load Level $level drills. Please retry.',
+      );
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void toggleSlowSpeech() {
+    slowSpeechMode.value = !slowSpeechMode.value;
   }
 
   void selectStop(int index, int maxStops) {
@@ -145,8 +185,11 @@ class ContextualUsagePhaseController {
     if (card.correctBucket == bucketId) {
       final matchedWord = item.bucketById[bucketId]?.word ?? bucketId;
       coachIsPositive.value = true;
-      coachFeedback.value =
-          'Nice fit! "${card.clueWord}" pairs with $matchedWord.';
+      coachFeedback.value = _tr(
+        'contextual_usage_ui.coach_nice_fit',
+        args: [card.clueWord, matchedWord],
+        fallback: 'Nice fit! "${card.clueWord}" pairs with $matchedWord.',
+      );
       hintActive.value = false;
       sortCardIndex.value = cardIdx + 1;
       return true;
@@ -202,6 +245,7 @@ class ContextualUsagePhaseController {
     isLoading.dispose();
     errorMessage.dispose();
     currentIndex.dispose();
+    slowSpeechMode.dispose();
     selectedStopIndex.dispose();
     visitedStops.dispose();
     sortCardIndex.dispose();

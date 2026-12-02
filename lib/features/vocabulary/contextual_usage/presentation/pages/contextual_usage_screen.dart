@@ -8,6 +8,7 @@ import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/instruction_helper.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_pole_header_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_swipe_stack_deck.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -45,7 +46,10 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
   int get level => widget.level;
 
   @override
-  String getCompletionTitle(BuildContext context) => 'LEVEL COMPLETE!';
+  String getCompletionTitle(BuildContext context) => context.tr(
+    'contextual_usage_ui.level_complete',
+    fallback: 'LEVEL COMPLETE!',
+  );
 
   final ValueNotifier<int> _cardIndexNotifier = ValueNotifier(0);
   final ValueNotifier<int> _comboStreakNotifier = ValueNotifier(0);
@@ -249,7 +253,11 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
           Text(
             instruction.isNotEmpty
                 ? instruction
-                : 'Swipe each context card toward the word that fits it.',
+                : context.tr(
+                    'contextual_usage_ui.mastery_instruction_fallback',
+                    fallback:
+                        'Swipe each context card toward the word that fits it.',
+                  ),
             textAlign: TextAlign.center,
             softWrap: true,
             style: TextStyle(

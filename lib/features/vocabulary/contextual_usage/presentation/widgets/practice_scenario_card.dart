@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 
 /// Draggable scenario prompt card displayed in Step 1 of Practice.
@@ -56,7 +57,10 @@ class PracticeScenarioCard extends StatelessWidget {
                 SizedBox(width: 6.w),
                 Flexible(
                   child: Text(
-                    'Drag onto a bucket or tap a bucket',
+                    context.tr(
+                      'contextual_usage_ui.drag_or_tap_bucket',
+                      fallback: 'Drag onto a bucket or tap a bucket',
+                    ),
                     textAlign: TextAlign.center,
                     softWrap: true,
                     style: TextStyle(
@@ -71,7 +75,7 @@ class PracticeScenarioCard extends StatelessWidget {
             ),
             SizedBox(height: 10.h),
             Text.rich(
-              TextSpan(children: _buildHighlightedSentence(card)),
+              TextSpan(children: _buildHighlightedSentence(context, card)),
               textAlign: TextAlign.center,
               softWrap: true,
             ),
@@ -81,7 +85,10 @@ class PracticeScenarioCard extends StatelessWidget {
     );
   }
 
-  List<InlineSpan> _buildHighlightedSentence(ContextSortCard card) {
+  List<InlineSpan> _buildHighlightedSentence(
+    BuildContext context,
+    ContextSortCard card,
+  ) {
     final text = card.sentence;
     final baseStyle = TextStyle(
       fontFamily: 'Outfit',
@@ -99,10 +106,15 @@ class PracticeScenarioCard extends StatelessWidget {
     final lowerClue = card.clueWord.toLowerCase();
     final matchIdx = lowerText.indexOf(lowerClue);
     if (matchIdx == -1) {
+      final clueLine = context.tr(
+        'contextual_usage_ui.clue_label',
+        args: [card.clueWord],
+        fallback: 'Clue: ${card.clueWord}',
+      );
       return [
         TextSpan(text: text, style: baseStyle),
         TextSpan(
-          text: '\nClue: ${card.clueWord}',
+          text: '\n$clueLine',
           style: baseStyle.copyWith(
             fontSize: 13.sp,
             color: AppColors.amber500,

@@ -9,6 +9,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_context_scrubber_bar.dart';
@@ -64,10 +65,20 @@ class _ContextualUsageLearnScreenState
     }
   }
 
-  void _speak(String text) {
-    if (text.isEmpty || !di.sl.isRegistered<TtsService>()) return;
+  Future<void> _speakOrStop(String text) async {
+    if (!di.sl.isRegistered<TtsService>()) return;
     try {
-      di.sl<TtsService>().speak(text);
+      final tts = di.sl<TtsService>();
+      if (tts.isSpeaking) {
+        await tts.stop();
+        return;
+      }
+      if (text.isEmpty) return;
+      if (_controller.slowSpeechMode.value) {
+        await tts.speak(text, rate: 0.35);
+      } else {
+        await tts.speak(text);
+      }
     } catch (_) {}
   }
 
@@ -101,13 +112,17 @@ class _ContextualUsageLearnScreenState
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final learnTitle = context.tr(
+      'contextual_usage_ui.learn_title',
+      fallback: 'Context Scrubber',
+    );
 
     return ValueListenableBuilder<bool>(
       valueListenable: _controller.isLoading,
       builder: (context, loading, _) {
         if (loading) {
           return LearnPhaseScaffold(
-            title: 'Context Scrubber',
+            title: learnTitle,
             gameType: 'contextualUsage',
             level: widget.level,
             isActionEnabled: false,
@@ -121,13 +136,18 @@ class _ContextualUsageLearnScreenState
           builder: (context, error, _) {
             if (error != null || _controller.learnItems.isEmpty) {
               return LearnPhaseScaffold(
-                title: 'Context Scrubber',
+                title: learnTitle,
                 gameType: 'contextualUsage',
                 level: widget.level,
                 isActionEnabled: false,
                 onComplete: () {},
                 child: GameErrorView(
-                  message: error ?? 'No learning content available.',
+                  message:
+                      error ??
+                      context.tr(
+                        'contextual_usage_ui.no_learn_available',
+                        fallback: 'No learning content available.',
+                      ),
                   primaryColor: AppColors.indigo500,
                   onRetry: () => _controller.loadLearn(
                     initialItems: widget.initialItems,
@@ -142,6 +162,7 @@ class _ContextualUsageLearnScreenState
                 _controller.currentIndex,
                 _controller.selectedStopIndex,
                 _controller.visitedStops,
+                _controller.slowSpeechMode,
               ]),
               builder: (context, _) {
                 final items = _controller.learnItems;
@@ -156,13 +177,20 @@ class _ContextualUsageLearnScreenState
                 final isLast = idx >= items.length - 1;
 
                 return LearnPhaseScaffold(
-                  title: 'Context Scrubber',
+                  title: learnTitle,
                   gameType: 'contextualUsage',
                   level: widget.level,
                   isActionEnabled: allExplored,
                   actionLabel: isLast
-                      ? 'Start Practice'
-                      : 'Next Pair (${idx + 1}/${items.length})',
+                      ? context.tr(
+                          'contextual_usage_ui.action_start_practice',
+                          fallback: 'Start Practice',
+                        )
+                      : context.tr(
+                          'contextual_usage_ui.action_next_pair',
+                          args: ['${idx + 1}', '${items.length}'],
+                          fallback: 'Next Pair (${idx + 1}/${items.length})',
+                        ),
                   onPrevious: idx > 0
                       ? () {
                           _stopTts();
@@ -173,8 +201,12 @@ class _ContextualUsageLearnScreenState
                   onDisabledActionTap: () {
                     CustomSnackBar.show(
                       context: context,
-                      message:
-                          'Explore all ${item.scenes.length} context stops above first.',
+                      message: context.tr(
+                        'contextual_usage_ui.explore_stops_toast',
+                        args: ['${item.scenes.length}'],
+                        fallback:
+                            'Explore all ${item.scenes.length} context stops above first.',
+                      ),
                       type: CustomSnackBarType.info,
                     );
                   },
@@ -214,12 +246,18 @@ class _ContextualUsageLearnScreenState
                         LearnSceneLensCard(
                           scene: scene,
                           memoryHook: item.quickMemoryHook,
+                          collocations: item.collocations,
                           stopIndex: stopIdx,
                           allExplored: allExplored,
+                          isSlowSpeech: _controller.slowSpeechMode.value,
                           isDark: isDark,
+                          onToggleSlowSpeech: () {
+                            _hapticSelection();
+                            _controller.toggleSlowSpeech();
+                          },
                           onSpeak: () {
                             _hapticSelection();
-                            _speak(scene.audioSentence);
+                            _speakOrStop(scene.audioSentence);
                           },
                         ),
                       ],

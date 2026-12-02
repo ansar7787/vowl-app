@@ -1,21 +1,24 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_collocations_box.dart';
 
 /// Morphing scene card showing how surrounding context dictates the active
-/// word, with inline focus-word pill, live TTS pulse, and trap contrast.
+/// word, with inline focus-word pill, grammar cue, live TTS + slow speed,
+/// collocations, and trap contrast.
 class LearnSceneLensCard extends StatelessWidget {
   final ContextSceneStop scene;
   final String memoryHook;
+  final List<String> collocations;
   final int stopIndex;
   final bool allExplored;
+  final bool isSlowSpeech;
   final VoidCallback onSpeak;
+  final VoidCallback? onToggleSlowSpeech;
   final bool isDark;
 
   const LearnSceneLensCard({
@@ -26,6 +29,9 @@ class LearnSceneLensCard extends StatelessWidget {
     required this.allExplored,
     required this.onSpeak,
     required this.isDark,
+    this.collocations = const [],
+    this.isSlowSpeech = false,
+    this.onToggleSlowSpeech,
   });
 
   @override
@@ -34,9 +40,7 @@ class LearnSceneLensCard extends StatelessWidget {
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     final accent = scene.isTrap ? AppColors.amber500 : AppColors.indigo500;
     final wordAccent = scene.isTrap ? AppColors.rose500 : AppColors.emerald500;
-    final speakingNotifier = di.sl.isRegistered<TtsService>()
-        ? di.sl<TtsService>().isSpeakingNotifier
-        : null;
+    final grammarCue = scene.grammarCue;
 
     Widget card = RepaintBoundary(
       child: Container(
@@ -54,36 +58,80 @@ class LearnSceneLensCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
+            Wrap(
+              spacing: 8.w,
+              runSpacing: 8.h,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Flexible(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 5.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: isDark ? 0.2 : 0.12),
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: Text(
-                      '${scene.sceneLabel} • ${scene.contextTag}',
-                      softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? accent.withValues(alpha: 0.95) : accent,
+                Wrap(
+                  spacing: 6.w,
+                  runSpacing: 6.h,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 5.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: isDark ? 0.2 : 0.12),
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Text(
+                        '${scene.sceneLabel} • ${scene.contextTag}',
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
+                          color: isDark
+                              ? accent.withValues(alpha: 0.95)
+                              : accent,
+                        ),
                       ),
                     ),
-                  ),
+                    if (grammarCue != null && grammarCue.trim().isNotEmpty)
+                      Container(
+                        key: const Key('learn_grammar_cue_pill'),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8.w,
+                          vertical: 4.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color:
+                              (isDark ? AppColors.slate800 : AppColors.slate100)
+                                  .withValues(alpha: 0.9),
+                          borderRadius: BorderRadius.circular(8.r),
+                          border: Border.all(
+                            color: isDark
+                                ? AppColors.slate700
+                                : AppColors.slate300,
+                          ),
+                        ),
+                        child: Text(
+                          grammarCue,
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w700,
+                            color: isDark
+                                ? AppColors.slate300
+                                : AppColors.slate700,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-                SizedBox(width: 8.w),
-                _TtsListenButton(
+                ContextAudioControls(
                   accent: accent,
                   isDark: isDark,
-                  speakingNotifier: speakingNotifier,
+                  isSlowSpeech: isSlowSpeech,
                   onSpeak: onSpeak,
+                  onToggleSlowSpeech: onToggleSlowSpeech,
+                  listenButtonKey: const Key('learn_tts_button'),
+                  slowButtonKey: const Key('learn_slow_tts_btn'),
                 ),
               ],
             ),
@@ -151,7 +199,15 @@ class LearnSceneLensCard extends StatelessWidget {
               icon: scene.isTrap
                   ? Icons.auto_fix_high_rounded
                   : Icons.lightbulb_outline_rounded,
-              label: scene.isTrap ? 'Natural Fix' : 'Context Meaning',
+              label: scene.isTrap
+                  ? context.tr(
+                      'contextual_usage_ui.natural_fix',
+                      fallback: 'Natural Fix',
+                    )
+                  : context.tr(
+                      'contextual_usage_ui.context_meaning',
+                      fallback: 'Context Meaning',
+                    ),
               body: scene.meaningShift,
               accent: scene.isTrap ? AppColors.amber500 : AppColors.emerald500,
               isDark: isDark,
@@ -159,11 +215,18 @@ class LearnSceneLensCard extends StatelessWidget {
             SizedBox(height: 8.h),
             _InsightRow(
               icon: Icons.psychology_alt_rounded,
-              label: 'Why It Works Here',
+              label: context.tr(
+                'contextual_usage_ui.why_it_works_here',
+                fallback: 'Why It Works Here',
+              ),
               body: scene.whyItWorks,
               accent: AppColors.indigo500,
               isDark: isDark,
             ),
+            if (collocations.isNotEmpty) ...[
+              SizedBox(height: 10.h),
+              LearnCollocationsBox(collocations: collocations, isDark: isDark),
+            ],
             if (allExplored && memoryHook.isNotEmpty) ...[
               SizedBox(height: 10.h),
               Container(
@@ -213,79 +276,6 @@ class LearnSceneLensCard extends StatelessWidget {
         .animate(key: ValueKey('scene_$stopIndex'))
         .fadeIn(duration: 220.ms)
         .slideY(begin: 0.04, end: 0, curve: Curves.easeOutCubic);
-  }
-}
-
-class _TtsListenButton extends StatelessWidget {
-  final Color accent;
-  final bool isDark;
-  final ValueListenable<bool>? speakingNotifier;
-  final VoidCallback onSpeak;
-
-  const _TtsListenButton({
-    required this.accent,
-    required this.isDark,
-    required this.speakingNotifier,
-    required this.onSpeak,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    Widget buildButton(bool isSpeaking) {
-      return ScaleButton(
-        onTap: onSpeak,
-        child: Semantics(
-          label: 'Listen to natural sentence',
-          button: true,
-          child: AnimatedContainer(
-            key: const Key('learn_tts_button'),
-            duration: const Duration(milliseconds: 180),
-            constraints: BoxConstraints(minWidth: 48.w, minHeight: 48.h),
-            padding: EdgeInsets.symmetric(horizontal: 10.w),
-            decoration: BoxDecoration(
-              color: accent.withValues(
-                alpha: isSpeaking ? 0.28 : (isDark ? 0.2 : 0.1),
-              ),
-              borderRadius: BorderRadius.circular(24.r),
-              border: Border.all(
-                color: accent.withValues(alpha: isSpeaking ? 0.8 : 0.35),
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  isSpeaking
-                      ? Icons.graphic_eq_rounded
-                      : Icons.volume_up_rounded,
-                  color: accent,
-                  size: 20.r,
-                ),
-                SizedBox(width: 4.w),
-                Flexible(
-                  child: Text(
-                    isSpeaking ? 'Playing' : 'Listen',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.5.sp,
-                      fontWeight: FontWeight.w700,
-                      color: accent,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    if (speakingNotifier == null) return buildButton(false);
-    return ValueListenableBuilder<bool>(
-      valueListenable: speakingNotifier!,
-      builder: (_, speaking, _) => buildButton(speaking),
-    );
   }
 }
 

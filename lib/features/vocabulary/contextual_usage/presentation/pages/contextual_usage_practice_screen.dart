@@ -8,6 +8,7 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_bucket_sorter.dart';
@@ -64,10 +65,20 @@ class _ContextualUsagePracticeScreenState
     }
   }
 
-  void _speak(String text) {
-    if (text.isEmpty || !di.sl.isRegistered<TtsService>()) return;
+  Future<void> _speakOrStop(String text) async {
+    if (!di.sl.isRegistered<TtsService>()) return;
     try {
-      di.sl<TtsService>().speak(text);
+      final tts = di.sl<TtsService>();
+      if (tts.isSpeaking) {
+        await tts.stop();
+        return;
+      }
+      if (text.isEmpty) return;
+      if (_controller.slowSpeechMode.value) {
+        await tts.speak(text, rate: 0.35);
+      } else {
+        await tts.speak(text);
+      }
     } catch (_) {}
   }
 
@@ -103,13 +114,17 @@ class _ContextualUsagePracticeScreenState
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final practiceTitle = context.tr(
+      'contextual_usage_ui.practice_title',
+      fallback: 'Context Pinboard',
+    );
 
     return ValueListenableBuilder<bool>(
       valueListenable: _controller.isLoading,
       builder: (context, loading, _) {
         if (loading) {
           return PracticePhaseScaffold(
-            title: 'Context Pinboard',
+            title: practiceTitle,
             gameType: 'contextualUsage',
             level: widget.level,
             currentExerciseIndex: 0,
@@ -125,7 +140,7 @@ class _ContextualUsagePracticeScreenState
           builder: (context, error, _) {
             if (error != null || _controller.practiceItems.isEmpty) {
               return PracticePhaseScaffold(
-                title: 'Context Pinboard',
+                title: practiceTitle,
                 gameType: 'contextualUsage',
                 level: widget.level,
                 currentExerciseIndex: 0,
@@ -133,7 +148,12 @@ class _ContextualUsagePracticeScreenState
                 isActionEnabled: false,
                 onComplete: () {},
                 child: GameErrorView(
-                  message: error ?? 'No practice exercises available.',
+                  message:
+                      error ??
+                      context.tr(
+                        'contextual_usage_ui.no_practice_available',
+                        fallback: 'No practice exercises available.',
+                      ),
                   primaryColor: AppColors.amber500,
                   onRetry: () => _controller.loadPractice(
                     initialItems: widget.initialItems,
@@ -153,6 +173,7 @@ class _ContextualUsagePracticeScreenState
                 _controller.coachIsPositive,
                 _controller.selectedSeamWord,
                 _controller.isSeamCompleted,
+                _controller.slowSpeechMode,
               ]),
               builder: (context, _) {
                 final items = _controller.practiceItems;
@@ -165,7 +186,7 @@ class _ContextualUsagePracticeScreenState
                 final isLast = idx >= items.length - 1;
 
                 return PracticePhaseScaffold(
-                  title: 'Context Pinboard',
+                  title: practiceTitle,
                   gameType: 'contextualUsage',
                   level: widget.level,
                   currentExerciseIndex: idx,
@@ -181,8 +202,15 @@ class _ContextualUsagePracticeScreenState
                     _controller.revealPracticeHint();
                   },
                   actionLabel: isLast
-                      ? 'Enter Mastery Arena'
-                      : 'Next Drill (${idx + 1}/${items.length})',
+                      ? context.tr(
+                          'contextual_usage_ui.action_enter_mastery',
+                          fallback: 'Enter Mastery Arena',
+                        )
+                      : context.tr(
+                          'contextual_usage_ui.action_next_drill',
+                          args: ['${idx + 1}', '${items.length}'],
+                          fallback: 'Next Drill (${idx + 1}/${items.length})',
+                        ),
                   isActionEnabled: canContinue,
                   onComplete: () {
                     if (!canContinue) return;
@@ -232,6 +260,7 @@ class _ContextualUsagePracticeScreenState
                             isCompleted: _controller.isSeamCompleted.value,
                             hintActive: _controller.hintActive.value,
                             shakeCount: _controller.shakeCount.value,
+                            isSlowSpeech: _controller.slowSpeechMode.value,
                             isDark: isDark,
                             onOptionSelected: (opt) {
                               final ok = _controller.submitSeamOption(
@@ -240,7 +269,8 @@ class _ContextualUsagePracticeScreenState
                               );
                               _haptic(success: ok);
                             },
-                            onSpeak: () => _speak(item.audioSentence),
+                            onToggleSlowSpeech: _controller.toggleSlowSpeech,
+                            onSpeak: () => _speakOrStop(item.audioSentence),
                           ),
                         ],
                         SizedBox(height: 16.h),

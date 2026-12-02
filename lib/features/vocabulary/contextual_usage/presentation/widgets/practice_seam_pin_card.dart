@@ -4,7 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
 
 /// Step 2 of Practice: magnetic split-sentence seam where the learner pins
 /// the exact contextual word to unite both sentence halves.
@@ -14,8 +16,10 @@ class PracticeSeamPinCard extends StatelessWidget {
   final bool isCompleted;
   final bool hintActive;
   final int shakeCount;
+  final bool isSlowSpeech;
   final ValueChanged<String> onOptionSelected;
   final VoidCallback onSpeak;
+  final VoidCallback? onToggleSlowSpeech;
   final bool isDark;
 
   const PracticeSeamPinCard({
@@ -28,6 +32,8 @@ class PracticeSeamPinCard extends StatelessWidget {
     required this.onOptionSelected,
     required this.onSpeak,
     required this.isDark,
+    this.isSlowSpeech = false,
+    this.onToggleSlowSpeech,
   });
 
   @override
@@ -57,63 +63,58 @@ class PracticeSeamPinCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
+              Wrap(
+                spacing: 8.w,
+                runSpacing: 8.h,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Flexible(
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 4.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color:
-                            (isCompleted
-                                    ? AppColors.emerald500
-                                    : AppColors.indigo500)
-                                .withValues(alpha: isDark ? 0.2 : 0.12),
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: Text(
-                        isCompleted
-                            ? 'SEAM LOCKED ✓'
-                            : 'STEP 2: PIN THE MATCHING WORD',
-                        softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.6,
-                          color: isCompleted
-                              ? AppColors.emerald500
-                              : AppColors.indigo500,
-                        ),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 4.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color:
+                          (isCompleted
+                                  ? AppColors.emerald500
+                                  : AppColors.indigo500)
+                              .withValues(alpha: isDark ? 0.2 : 0.12),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: Text(
+                      isCompleted
+                          ? context.tr(
+                              'contextual_usage_ui.seam_locked',
+                              fallback: 'SEAM LOCKED ✓',
+                            )
+                          : context.tr(
+                              'contextual_usage_ui.seam_step2_title',
+                              fallback: 'STEP 2: PIN THE MATCHING WORD',
+                            ),
+                      softWrap: true,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.6,
+                        color: isCompleted
+                            ? AppColors.emerald500
+                            : AppColors.indigo500,
                       ),
                     ),
                   ),
-                  SizedBox(width: 8.w),
-                  ScaleButton(
-                    onTap: onSpeak,
-                    child: Semantics(
-                      label: 'Listen to completed sentence',
-                      button: true,
-                      child: Container(
-                        key: const Key('practice_tts_button'),
-                        constraints: BoxConstraints(
-                          minWidth: 48.w,
-                          minHeight: 48.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.indigo500.withValues(
-                            alpha: isDark ? 0.2 : 0.1,
-                          ),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.volume_up_rounded,
-                          color: AppColors.indigo500,
-                          size: 20.r,
-                        ),
-                      ),
+                  ContextAudioControls(
+                    accent: AppColors.indigo500,
+                    isDark: isDark,
+                    isSlowSpeech: isSlowSpeech,
+                    onSpeak: onSpeak,
+                    onToggleSlowSpeech: onToggleSlowSpeech,
+                    listenButtonKey: const Key('practice_tts_button'),
+                    slowButtonKey: const Key('practice_slow_tts_btn'),
+                    listenSemanticsLabel: context.tr(
+                      'contextual_usage_ui.listen_completed_a11y',
+                      fallback: 'Listen to completed sentence',
                     ),
                   ),
                 ],

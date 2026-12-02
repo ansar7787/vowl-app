@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 /// Mastery HUD showing the live countdown timer, combo streak multiplier,
 /// and bare unassisted Left/Right pole targets (zero rule scaffolding).
@@ -118,7 +119,15 @@ class MasteryPoleHeaderBar extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              'CARD ${(cardIndex + 1).clamp(1, totalCards)} OF $totalCards',
+              context.tr(
+                'contextual_usage_ui.card_of_total',
+                args: [
+                  '${(cardIndex + 1).clamp(1, totalCards)}',
+                  '$totalCards',
+                ],
+                fallback:
+                    'CARD ${(cardIndex + 1).clamp(1, totalCards)} OF $totalCards',
+              ),
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
@@ -129,7 +138,10 @@ class MasteryPoleHeaderBar extends StatelessWidget {
               ),
             ),
             Text(
-              'Swipe or tap matching pole',
+              context.tr(
+                'contextual_usage_ui.swipe_or_tap_pole',
+                fallback: 'Swipe or tap matching pole',
+              ),
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
@@ -192,7 +204,11 @@ class _PoleButton extends StatelessWidget {
     return ScaleButton(
       onTap: enabled ? onTap : () {},
       child: Semantics(
-        label: 'Choose $label',
+        label: context.tr(
+          'contextual_usage_ui.choose_pole_a11y',
+          args: [label],
+          fallback: 'Choose $label',
+        ),
         button: enabled,
         child: Container(
           constraints: BoxConstraints(minHeight: 48.h),

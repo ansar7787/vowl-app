@@ -50,6 +50,7 @@ class ContextSceneStop {
   final String whyItWorks;
   final bool isTrap;
   final String audioSentence;
+  final String? grammarCue;
 
   const ContextSceneStop({
     required this.sceneLabel,
@@ -61,6 +62,7 @@ class ContextSceneStop {
     required this.whyItWorks,
     required this.isTrap,
     required this.audioSentence,
+    this.grammarCue,
   });
 
   factory ContextSceneStop.fromJson(Map<String, dynamic> json) {
@@ -74,6 +76,7 @@ class ContextSceneStop {
       whyItWorks: json['whyItWorks'] as String? ?? '',
       isTrap: json['isTrap'] as bool? ?? false,
       audioSentence: json['audioSentence'] as String? ?? '',
+      grammarCue: json['grammarCue'] as String?,
     );
   }
 }
@@ -89,6 +92,7 @@ class ContextualUsageLearnItem {
   final String headlineRule;
   final List<ContextSceneStop> scenes;
   final String quickMemoryHook;
+  final List<String> collocations;
 
   const ContextualUsageLearnItem({
     required this.id,
@@ -99,6 +103,7 @@ class ContextualUsageLearnItem {
     required this.headlineRule,
     required this.scenes,
     required this.quickMemoryHook,
+    this.collocations = const [],
   });
 
   factory ContextualUsageLearnItem.fromJson(
@@ -118,6 +123,10 @@ class ContextualUsageLearnItem {
       headlineRule: json['headlineRule'] as String? ?? '',
       scenes: scenesRaw.map(ContextSceneStop.fromJson).toList(),
       quickMemoryHook: json['quickMemoryHook'] as String? ?? '',
+      collocations: (json['collocations'] as List<dynamic>? ?? const [])
+          .map((e) => e.toString())
+          .where((e) => e.trim().isNotEmpty)
+          .toList(),
     );
   }
 }

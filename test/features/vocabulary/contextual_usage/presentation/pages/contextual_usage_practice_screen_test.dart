@@ -110,7 +110,14 @@ void main() {
     when(() => mockHaptic.success()).thenAnswer((_) async {});
     when(() => mockHaptic.error()).thenAnswer((_) async {});
     when(() => mockTts.stop()).thenAnswer((_) async {});
+    when(() => mockTts.isSpeaking).thenReturn(false);
+    when(
+      () => mockTts.isSpeakingNotifier,
+    ).thenReturn(ValueNotifier<bool>(false));
     when(() => mockTts.speak(any())).thenAnswer((_) async {});
+    when(
+      () => mockTts.speak(any(), rate: any(named: 'rate')),
+    ).thenAnswer((_) async {});
     di.sl.registerSingleton<HapticService>(mockHaptic);
     di.sl.registerSingleton<TtsService>(mockTts);
   });
@@ -181,7 +188,9 @@ void main() {
     await tester.tap(find.byKey(const Key('practice_bucket_B')));
     await tester.pumpAndSettle();
 
-    // Step 2 Seam Pin unlocks
+    // Step 2 Seam Pin unlocks & retains Step 1 rules summary
+    expect(find.byKey(const Key('practice_step1_summary')), findsOneWidget);
+    expect(find.text('DAMAGE: Objects & Property'), findsOneWidget);
     expect(find.byKey(const Key('practice_seam_card')), findsOneWidget);
 
     // AppBar hint button reveals seam hint
