@@ -12,6 +12,7 @@ import 'package:vowl/core/utils/widgets/translate_button_widget.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_context_scrubber_bar.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_seam_recall_input.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_scene_lens_card.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_pole_header_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_swipe_stack_deck.dart';
@@ -431,6 +432,40 @@ void main() {
       await tester.tap(find.byKey(const Key('learn_scrubber_stop_1')));
       await tester.pump();
       expect(selected, 1);
+    },
+  );
+
+  testWidgets(
+    'PracticeSeamRecallInput renders in-app QWERTY keyboard smoothly at 320px 1.5x',
+    (tester) async {
+      String? submitted;
+      await tester.pumpWidget(
+        wrap(
+          PracticeSeamRecallInput(
+            firstLetter: 'i',
+            isDark: false,
+            onSubmit: (value) => submitted = value,
+          ),
+          size: const Size(320, 568),
+          scale: 1.5,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const Key('arena_key_i')));
+      await tester.tap(find.byKey(const Key('arena_key_n')));
+      await tester.tap(find.byKey(const Key('arena_key_backspace')));
+      await tester.tap(find.byKey(const Key('arena_key_n')));
+      await tester.tap(find.byKey(const Key('arena_key_j')));
+      await tester.tap(find.byKey(const Key('arena_key_u')));
+      await tester.tap(find.byKey(const Key('arena_key_r')));
+      await tester.tap(find.byKey(const Key('arena_key_e')));
+      await tester.pump();
+
+      await tester.tap(find.byKey(const Key('arena_key_submit')));
+      await tester.pump();
+      expect(submitted, 'injure');
     },
   );
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_weak_pairs_store.dart';
@@ -98,81 +99,73 @@ class WeakPairsReviewCard extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (onSpeakExample != null && active.exampleSentence.isNotEmpty)
-                Semantics(
-                  button: true,
-                  label: context.tr(
-                    'contextual_usage_ui.listen',
-                    fallback: 'Listen',
-                  ),
-                  child: ScaleButton(
-                    onTap: () => onSpeakExample!(active.exampleSentence),
-                    child: Container(
-                      constraints: BoxConstraints(minHeight: 44.h),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 6.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: ContextualUsageTokens.cardSurface(isDark),
-                        borderRadius: BorderRadius.circular(
-                          ContextualUsageTokens.innerRadius,
-                        ),
-                        border: Border.all(
-                          color: ContextualUsageTokens.borderNeutral(isDark),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.volume_up_rounded,
-                            size: 16.r,
-                            color: AppColors.indigo500,
-                          ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            context.tr(
-                              'contextual_usage_ui.listen',
-                              fallback: 'Listen',
-                            ),
-                            style: ContextualUsageTokens.label(
-                              AppColors.indigo500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              Semantics(
-                button: true,
-                label: context.tr(
-                  'contextual_usage_ui.mark_reviewed',
-                  fallback: 'Got it',
-                ),
-                child: ScaleButton(
-                  onTap: () => onMarkReviewed(active.pairKey),
+                ScaleButton(
+                  debounceDuration: const Duration(milliseconds: 160),
+                  onTap: () => onSpeakExample!(active.exampleSentence),
                   child: Container(
-                    key: const Key('weak_pair_clear_btn'),
+                    key: const Key('weak_pair_listen_btn'),
                     constraints: BoxConstraints(minHeight: 44.h),
                     padding: EdgeInsets.symmetric(
-                      horizontal: 14.w,
-                      vertical: 8.h,
+                      horizontal: 10.w,
+                      vertical: 6.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.emerald500,
+                      color: ContextualUsageTokens.cardSurface(isDark),
                       borderRadius: BorderRadius.circular(
                         ContextualUsageTokens.innerRadius,
                       ),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      context.tr(
-                        'contextual_usage_ui.mark_reviewed',
-                        fallback: 'Got it',
+                      border: Border.all(
+                        color: ContextualUsageTokens.borderNeutral(isDark),
                       ),
-                      style: ContextualUsageTokens.label(Colors.white),
                     ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.volume_up_rounded,
+                          size: 16.r,
+                          color: AppColors.indigo500,
+                        ),
+                        SizedBox(width: 4.w),
+                        Text(
+                          context.tr(
+                            'contextual_usage_ui.listen',
+                            fallback: 'Listen',
+                          ),
+                          style: ContextualUsageTokens.label(
+                            AppColors.indigo500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ScaleButton(
+                debounceDuration: const Duration(milliseconds: 160),
+                onTap: () {
+                  TtsSpeakerButtonWidget.stopAll();
+                  onMarkReviewed(active.pairKey);
+                },
+                child: Container(
+                  key: const Key('weak_pair_clear_btn'),
+                  constraints: BoxConstraints(minHeight: 44.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 14.w,
+                    vertical: 8.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.emerald500,
+                    borderRadius: BorderRadius.circular(
+                      ContextualUsageTokens.innerRadius,
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    context.tr(
+                      'contextual_usage_ui.mark_reviewed',
+                      fallback: 'Got it',
+                    ),
+                    style: ContextualUsageTokens.label(Colors.white),
                   ),
                 ),
               ),

@@ -231,6 +231,9 @@ void main() {
         expect(afterFirstClear.length, 1);
         expect(afterFirstClear.first.pairKey, 'ROB|STEAL');
 
+        await store.markReviewed('ROB|STEAL');
+        expect(await store.loadWeakPairs(), isEmpty);
+
         final sceneWithAudio = ContextSceneStop.fromJson(const {
           'sceneLabel': 'Clip',
           'audioAsset': 'audio/sample.mp3',

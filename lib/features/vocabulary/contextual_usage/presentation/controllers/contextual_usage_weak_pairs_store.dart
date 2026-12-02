@@ -128,19 +128,7 @@ class ContextualUsageWeakPairsStore {
     final idx = current.indexWhere((e) => e.pairKey == pairKey);
     if (idx == -1) return current;
 
-    final entry = current[idx];
-    if (entry.missCount <= 1) {
-      current.removeAt(idx);
-    } else {
-      current[idx] = WeakPairEntry(
-        pairKey: entry.pairKey,
-        wordPair: entry.wordPair,
-        tip: entry.tip,
-        exampleSentence: entry.exampleSentence,
-        missCount: entry.missCount - 1,
-        lastMissedMs: entry.lastMissedMs,
-      );
-    }
+    current.removeAt(idx);
     await _save(current);
     return current;
   }
