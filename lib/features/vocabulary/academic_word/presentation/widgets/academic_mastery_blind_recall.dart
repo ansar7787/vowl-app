@@ -40,9 +40,12 @@ class _AcademicMasteryBlindRecallState
   @override
   void didUpdateWidget(covariant AcademicMasteryBlindRecall oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.targetWord != widget.targetWord) {
+    if (oldWidget.targetWord != widget.targetWord ||
+        (oldWidget.isDisabled && !widget.isDisabled)) {
       _pickedIndices.clear();
-      _initBank();
+      if (oldWidget.targetWord != widget.targetWord) {
+        _initBank();
+      }
     }
   }
 

@@ -121,6 +121,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
 
   void _handleStage1Tap(int index, VocabularyQuest quest) {
     if (isAnsweredNotifier.value || _controller.stage1Locked.value) return;
+    AcademicWordTts.stop();
 
     final matched = _controller.submitStage1Option(index, quest);
     if (matched) {
@@ -140,6 +141,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
 
   void _handleStage1BlindSubmit(String typedWord, VocabularyQuest quest) {
     if (isAnsweredNotifier.value || _controller.stage1Locked.value) return;
+    AcademicWordTts.stop();
     final matched = _controller.submitStage1Word(typedWord, quest);
     if (matched) {
       hapticService.success();
@@ -154,6 +156,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
 
   void _handleStage2Verdict(bool validSelected, VocabularyQuest quest) {
     if (isAnsweredNotifier.value || !_controller.stage1Locked.value) return;
+    AcademicWordTts.stop();
 
     final passed = _controller.submitStage2Verdict(validSelected, quest);
     if (passed) {
@@ -174,6 +177,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
 
   void _handleTimeUp(VocabularyQuest quest) {
     if (isAnsweredNotifier.value) return;
+    AcademicWordTts.stop();
     _controller.recordTimeout();
     _shakeCount.value = _shakeCount.value + 1;
     _progressStore.recordMiss(quest.word ?? '', widget.level);

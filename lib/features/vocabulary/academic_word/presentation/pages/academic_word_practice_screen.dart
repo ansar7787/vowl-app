@@ -78,6 +78,7 @@ class _AcademicWordPracticeScreenState
   }
 
   void _handlePrimaryAction() {
+    AcademicWordTts.stop();
     final hasChecked = _controller.hasChecked.value;
     final isCorrect = _controller.isCorrect.value;
 
@@ -98,7 +99,6 @@ class _AcademicWordPracticeScreenState
 
     final list = _controller.exercises.value;
     if (_controller.currentIndex.value < list.length - 1) {
-      AcademicWordTts.stop();
       AcademicWordTts.hapticSelection();
       _controller.nextExercise();
       if (_scrollController.hasClients) {

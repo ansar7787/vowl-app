@@ -189,6 +189,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
           isActionEnabled: !isLoading && error == null && item != null,
           onPrevious: (!isLoading && index > 0)
               ? () {
+                  AcademicWordTts.stop();
                   _hapticSelection();
                   _controller.previousWord();
                   if (_scrollController.hasClients) {
@@ -268,6 +269,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
           activeTab: _controller.activeLensTab.value,
           quickCheckSelected: _controller.quickCheckSelected.value,
           onTabChanged: (tab) {
+            AcademicWordTts.stop();
             _hapticSelection();
             _controller.selectLensTab(tab);
           },

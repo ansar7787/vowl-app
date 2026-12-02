@@ -230,7 +230,7 @@ class PracticePhaseScaffold extends StatelessWidget {
                 ),
                 child: SizedBox(
                   width: double.infinity,
-                  height: 52.h,
+                  height: math.max(48.0, 52.h),
                   child: ElevatedButton(
                     onPressed: isActionEnabled ? onComplete : null,
                     style: ElevatedButton.styleFrom(

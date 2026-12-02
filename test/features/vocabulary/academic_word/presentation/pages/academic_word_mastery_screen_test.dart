@@ -29,6 +29,7 @@ import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/pages/academic_word_mastery_screen.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_mastery_blind_recall.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
 
@@ -457,6 +458,56 @@ void main() {
       verify(
         () => mockVocabularyBloc.add(const RetryCurrentQuestion()),
       ).called(1);
+    },
+  );
+
+  testWidgets(
+    'AcademicMasteryBlindRecall clears picked letters when retry re-enables the same word',
+    (tester) async {
+      var disabled = false;
+      late StateSetter outerSetState;
+      String? submitted;
+
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(390, 844),
+          minTextAdapt: true,
+          builder: (_, _) => MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: Scaffold(
+              body: StatefulBuilder(
+                builder: (_, setState) {
+                  outerSetState = setState;
+                  return AcademicMasteryBlindRecall(
+                    targetWord: 'CAT',
+                    primaryColor: Colors.indigo,
+                    isDisabled: disabled,
+                    onWordCompleted: (w) => submitted = w,
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Pick first 3 letters -> triggers submission, then simulate wrong-answer lock
+      await tester.tap(find.byKey(const Key('academic_blind_letter_0')));
+      await tester.tap(find.byKey(const Key('academic_blind_letter_1')));
+      await tester.tap(find.byKey(const Key('academic_blind_letter_2')));
+      await tester.pump();
+      expect(submitted, isNotNull);
+
+      outerSetState(() => disabled = true);
+      await tester.pump();
+      // Backspace icon visible while letters were filled
+      expect(find.byIcon(Icons.backspace_rounded), findsOneWidget);
+
+      // Retry re-enables the same word -> picked slots clear automatically
+      outerSetState(() => disabled = false);
+      await tester.pump();
+      expect(find.byIcon(Icons.backspace_rounded), findsNothing);
     },
   );
 }

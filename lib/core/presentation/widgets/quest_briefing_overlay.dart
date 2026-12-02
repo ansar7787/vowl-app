@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -48,15 +50,19 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
   @override
   void initState() {
     super.initState();
-    _ruleWidgets = widget.rules.asMap().entries.map((entry) {
-      final isLast = entry.key == widget.rules.length - 1;
-      return QuestBriefingRuleItem(
-        index: entry.key + 1,
-        rule: entry.value,
-        primaryColor: widget.primaryColor,
-        isLast: isLast,
-      );
-    }).toList(growable: false);
+    _ruleWidgets = widget.rules
+        .asMap()
+        .entries
+        .map((entry) {
+          final isLast = entry.key == widget.rules.length - 1;
+          return QuestBriefingRuleItem(
+            index: entry.key + 1,
+            rule: entry.value,
+            primaryColor: widget.primaryColor,
+            isLast: isLast,
+          );
+        })
+        .toList(growable: false);
   }
 
   @override
@@ -71,12 +77,9 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
       di.sl<HapticService>().light();
     } catch (_) {}
     _isExitingNotifier.value = true;
-    Future<void>.delayed(
-      _animDuration + const Duration(milliseconds: 20),
-      () {
-        if (mounted) widget.onStart();
-      },
-    );
+    Future<void>.delayed(_animDuration + const Duration(milliseconds: 20), () {
+      if (mounted) widget.onStart();
+    });
   }
 
   @override
@@ -113,8 +116,7 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
           ];
 
     final titleCol = isDark ? Colors.white : AppColors.slate900;
-    final subtitleCol =
-        isDark ? AppColors.slate400 : AppColors.slate600;
+    final subtitleCol = isDark ? AppColors.slate400 : AppColors.slate600;
 
     return Semantics(
       label: context.tr(
@@ -130,14 +132,15 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
               children: [
                 // 1. Dimmed Backdrop Scrim (Tap to Dismiss)
                 Positioned.fill(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: _handleDismiss,
-                    child: ColoredBox(color: backdropColor),
-                  )
-                      .animate(target: isExiting ? 1 : 0)
-                      .fadeIn(duration: 220.ms)
-                      .fadeOut(duration: _animDuration),
+                  child:
+                      GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: _handleDismiss,
+                            child: ColoredBox(color: backdropColor),
+                          )
+                          .animate(target: isExiting ? 1 : 0)
+                          .fadeIn(duration: 220.ms)
+                          .fadeOut(duration: _animDuration),
                 ),
 
                 // 2. Slide-Up Bottom Sheet with Sticky CTA Footer
@@ -162,7 +165,8 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
                           width: double.infinity,
                           constraints: BoxConstraints(
                             maxWidth: 500,
-                            maxHeight: MediaQuery.of(context).size.height * 0.85,
+                            maxHeight:
+                                MediaQuery.of(context).size.height * 0.85,
                           ),
                           decoration: BoxDecoration(
                             color: cardBg,
@@ -178,6 +182,7 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
                           ),
                           child: SafeArea(
                             top: false,
+                            bottom: false,
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -218,228 +223,217 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
 
                                 // Flexible Scrollable Body with overscroll flick-down listener
                                 Flexible(
-                                  child:
-                                      NotificationListener<
-                                        ScrollEndNotification
-                                      >(
-                                        onNotification: (notification) {
-                                          if (notification.metrics.pixels <=
-                                                  0 &&
-                                              notification
-                                                      .dragDetails
-                                                      ?.primaryVelocity !=
-                                                  null &&
-                                              notification
-                                                      .dragDetails!
-                                                      .primaryVelocity! >
-                                                  200) {
-                                            _handleDismiss();
-                                            return true;
-                                          }
-                                          return false;
-                                        },
-                                        child: ScrollConfiguration(
-                                          behavior: ScrollConfiguration.of(
-                                            context,
-                                          ).copyWith(scrollbars: false),
-                                          child: SingleChildScrollView(
-                                            physics:
-                                                const BouncingScrollPhysics(),
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal: 22.w,
+                                  child: NotificationListener<ScrollEndNotification>(
+                                    onNotification: (notification) {
+                                      if (notification.metrics.pixels <= 0 &&
+                                          notification
+                                                  .dragDetails
+                                                  ?.primaryVelocity !=
+                                              null &&
+                                          notification
+                                                  .dragDetails!
+                                                  .primaryVelocity! >
+                                              200) {
+                                        _handleDismiss();
+                                        return true;
+                                      }
+                                      return false;
+                                    },
+                                    child: ScrollConfiguration(
+                                      behavior: ScrollConfiguration.of(
+                                        context,
+                                      ).copyWith(scrollbars: false),
+                                      child: SingleChildScrollView(
+                                        physics: const BouncingScrollPhysics(),
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 22.w,
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            // 1. Centered Level/Phase Badge
+                                            Center(
+                                              child: _buildBadge(
+                                                context,
+                                                isDark,
+                                              ),
                                             ),
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.stretch,
+                                            SizedBox(height: 10.h),
+
+                                            // 2. Title with Icon Row (Matching VowlPauseBottomSheet's high-contrast header)
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
                                               children: [
-                                                // 1. Centered Level/Phase Badge
-                                                Center(
-                                                  child: _buildBadge(
-                                                    context,
-                                                    isDark,
+                                                Icon(
+                                                  widget.icon,
+                                                  color: widget.primaryColor,
+                                                  size: 24.r,
+                                                ),
+                                                SizedBox(width: 8.w),
+                                                Flexible(
+                                                  child: Text(
+                                                    widget.title.toUpperCase(),
+                                                    textAlign: TextAlign.center,
+                                                    style: TextStyle(
+                                                      fontFamily: 'Outfit',
+                                                      fontSize: 20.sp,
+                                                      fontWeight:
+                                                          FontWeight.w900,
+                                                      color: titleCol,
+                                                      letterSpacing: 1.2,
+                                                    ),
                                                   ),
                                                 ),
-                                                SizedBox(height: 10.h),
-
-                                                // 2. Title with Icon Row (Matching VowlPauseBottomSheet's high-contrast header)
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Icon(
-                                                      widget.icon,
-                                                      color:
-                                                          widget.primaryColor,
-                                                      size: 24.r,
-                                                    ),
-                                                    SizedBox(width: 8.w),
-                                                    Flexible(
-                                                      child: Text(
-                                                        widget.title
-                                                            .toUpperCase(),
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: TextStyle(
-                                                          fontFamily: 'Outfit',
-                                                          fontSize: 20.sp,
-                                                          fontWeight:
-                                                              FontWeight.w900,
-                                                          color: titleCol,
-                                                          letterSpacing: 1.2,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-
-                                                // 3. Subtitle (Matching VowlPauseBottomSheet's subtitle styling)
-                                                if (widget.objective
-                                                    .isNotEmpty) ...[
-                                                  SizedBox(height: 6.h),
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsets.symmetric(
-                                                          horizontal: 14.w,
-                                                        ),
-                                                    child: Text(
-                                                      widget.objective,
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                      style: TextStyle(
-                                                        fontFamily: 'Outfit',
-                                                        fontSize: 13.sp,
-                                                        color: subtitleCol,
-                                                        height: 1.4,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-
-                                                // 5. "HOW TO PLAY" Recessed Island Container
-                                                if (_ruleWidgets
-                                                    .isNotEmpty) ...[
-                                                  SizedBox(height: 16.h),
-                                                  Container(
-                                                    width: double.infinity,
-                                                    padding: EdgeInsets.all(
-                                                      14.r,
-                                                    ),
-                                                    decoration: BoxDecoration(
-                                                      color: isMidnight
-                                                          ? const Color(
-                                                              0xFF0F0F12,
-                                                            )
-                                                          : (isDark
-                                                                ? const Color(
-                                                                    0xFF202024,
-                                                                  )
-                                                                : const Color(
-                                                                    0xFFF1F5F9,
-                                                                  )),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            16.r,
-                                                          ),
-                                                      border: Border.all(
-                                                        color: isMidnight
-                                                            ? Colors.white
-                                                                .withValues(
-                                                                  alpha: 0.10,
-                                                                )
-                                                            : (isDark
-                                                                  ? Colors.white
-                                                                      .withValues(
-                                                                        alpha:
-                                                                            0.07,
-                                                                      )
-                                                                  : const Color(
-                                                                      0xFFE2E8F0,
-                                                                    )),
-                                                        width: 1,
-                                                      ),
-                                                    ),
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Row(
-                                                          children: [
-                                                            Icon(
-                                                              Icons
-                                                                  .checklist_rounded,
-                                                              size: 15.r,
-                                                              color: isDark
-                                                                  ? Colors
-                                                                      .white38
-                                                                  : const Color(
-                                                                      0xFF64748B,
-                                                                    ),
-                                                            ),
-                                                            SizedBox(
-                                                              width: 6.w,
-                                                            ),
-                                                            Text(
-                                                              context
-                                                                  .tr(
-                                                                    'games.how_to_play',
-                                                                    fallback:
-                                                                        'HOW TO PLAY',
-                                                                  )
-                                                                  .toUpperCase(),
-                                                              style: TextStyle(
-                                                                fontFamily:
-                                                                    'Outfit',
-                                                                fontSize: 11.sp,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w800,
-                                                                letterSpacing:
-                                                                    1.1,
-                                                                color: isDark
-                                                                    ? Colors
-                                                                        .white38
-                                                                    : const Color(
-                                                                        0xFF64748B,
-                                                                      ),
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        SizedBox(height: 12.h),
-                                                        ..._ruleWidgets,
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
-
-                                                // 6. Pro-Tip Strip (Subtle, elegant warm accent)
-                                                if (widget.tip.isNotEmpty)
-                                                  _buildTipStrip(
-                                                    isDark,
-                                                    isMidnight,
-                                                  ),
-
-                                                SizedBox(height: 14.h),
                                               ],
                                             ),
-                                          ),
+
+                                            // 3. Subtitle (Matching VowlPauseBottomSheet's subtitle styling)
+                                            if (widget
+                                                .objective
+                                                .isNotEmpty) ...[
+                                              SizedBox(height: 6.h),
+                                              Padding(
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 14.w,
+                                                ),
+                                                child: Text(
+                                                  widget.objective,
+                                                  textAlign: TextAlign.center,
+                                                  style: TextStyle(
+                                                    fontFamily: 'Outfit',
+                                                    fontSize: 13.sp,
+                                                    color: subtitleCol,
+                                                    height: 1.4,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+
+                                            // 5. "HOW TO PLAY" Recessed Island Container
+                                            if (_ruleWidgets.isNotEmpty) ...[
+                                              SizedBox(height: 16.h),
+                                              Container(
+                                                width: double.infinity,
+                                                padding: EdgeInsets.all(14.r),
+                                                decoration: BoxDecoration(
+                                                  color: isMidnight
+                                                      ? const Color(0xFF0F0F12)
+                                                      : (isDark
+                                                            ? const Color(
+                                                                0xFF202024,
+                                                              )
+                                                            : const Color(
+                                                                0xFFF1F5F9,
+                                                              )),
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                        16.r,
+                                                      ),
+                                                  border: Border.all(
+                                                    color: isMidnight
+                                                        ? Colors.white
+                                                              .withValues(
+                                                                alpha: 0.10,
+                                                              )
+                                                        : (isDark
+                                                              ? Colors.white
+                                                                    .withValues(
+                                                                      alpha:
+                                                                          0.07,
+                                                                    )
+                                                              : const Color(
+                                                                  0xFFE2E8F0,
+                                                                )),
+                                                    width: 1,
+                                                  ),
+                                                ),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Row(
+                                                      children: [
+                                                        Icon(
+                                                          Icons
+                                                              .checklist_rounded,
+                                                          size: 15.r,
+                                                          color: isDark
+                                                              ? Colors.white38
+                                                              : const Color(
+                                                                  0xFF64748B,
+                                                                ),
+                                                        ),
+                                                        SizedBox(width: 6.w),
+                                                        Text(
+                                                          context
+                                                              .tr(
+                                                                'games.how_to_play',
+                                                                fallback:
+                                                                    'HOW TO PLAY',
+                                                              )
+                                                              .toUpperCase(),
+                                                          style: TextStyle(
+                                                            fontFamily:
+                                                                'Outfit',
+                                                            fontSize: 11.sp,
+                                                            fontWeight:
+                                                                FontWeight.w800,
+                                                            letterSpacing: 1.1,
+                                                            color: isDark
+                                                                ? Colors.white38
+                                                                : const Color(
+                                                                    0xFF64748B,
+                                                                  ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    SizedBox(height: 12.h),
+                                                    ..._ruleWidgets,
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+
+                                            // 6. Pro-Tip Strip (Subtle, elegant warm accent)
+                                            if (widget.tip.isNotEmpty)
+                                              _buildTipStrip(
+                                                isDark,
+                                                isMidnight,
+                                              ),
+
+                                            SizedBox(height: 14.h),
+                                          ],
                                         ),
                                       ),
+                                    ),
+                                  ),
                                 ),
 
                                 // 7. Sticky Pinned Bottom CTA Footer (Always under thumb)
-                                Padding(
-                                  padding: EdgeInsets.fromLTRB(
-                                    22.w,
-                                    6.h,
-                                    22.w,
-                                    16.h +
-                                        (MediaQuery.of(context).viewPadding.bottom > 0
-                                            ? MediaQuery.of(context).viewPadding.bottom
-                                            : MediaQuery.of(context).padding.bottom),
-                                  ),
-                                  child: _buildCtaButton(),
+                                Builder(
+                                  builder: (context) {
+                                    final mq = MediaQuery.of(context);
+                                    final rawBottomInset =
+                                        mq.viewPadding.bottom > 0
+                                        ? mq.viewPadding.bottom
+                                        : mq.padding.bottom;
+                                    final bottomInset = math.max(
+                                      0.0,
+                                      rawBottomInset - mq.viewInsets.bottom,
+                                    );
+                                    return Padding(
+                                      padding: EdgeInsets.fromLTRB(
+                                        22.w,
+                                        6.h,
+                                        22.w,
+                                        16.h + bottomInset,
+                                      ),
+                                      child: _buildCtaButton(),
+                                    );
+                                  },
                                 ),
                               ],
                             ),
@@ -447,12 +441,7 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
                         ),
                       ),
                     ),
-                  ).animate().slideY(
-                    begin: 1.0,
-                    end: 0.0,
-                    duration: 280.ms,
-                    curve: Curves.easeOutCubic,
-                  ),
+                  ).animate().slideY(begin: 1.0, end: 0.0, duration: 280.ms, curve: Curves.easeOutCubic),
                 ),
               ],
             );
@@ -463,7 +452,8 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
   }
 
   Widget _buildBadge(BuildContext context, bool isDark) {
-    final badgeText = widget.phaseBadge ??
+    final badgeText =
+        widget.phaseBadge ??
         context
             .tr('common.mission_briefing', fallback: 'MISSION BRIEFING')
             .toUpperCase();
@@ -471,14 +461,10 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.5.h),
       decoration: BoxDecoration(
-        color: widget.primaryColor.withValues(
-          alpha: isDark ? 0.15 : 0.10,
-        ),
+        color: widget.primaryColor.withValues(alpha: isDark ? 0.15 : 0.10),
         borderRadius: BorderRadius.circular(8.r),
         border: Border.all(
-          color: widget.primaryColor.withValues(
-            alpha: isDark ? 0.35 : 0.25,
-          ),
+          color: widget.primaryColor.withValues(alpha: isDark ? 0.35 : 0.25),
           width: 1,
         ),
       ),
@@ -497,7 +483,6 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
       ),
     );
   }
-
 
   Widget _buildTipStrip(bool isDark, bool isMidnight) {
     final tipText = widget.tip.startsWith('Tip: ')
@@ -576,7 +561,7 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
         onTap: _handleDismiss,
         child: Container(
           width: double.infinity,
-          height: 52.h,
+          height: math.max(48.0, 52.h),
           decoration: BoxDecoration(
             color: widget.primaryColor,
             borderRadius: BorderRadius.circular(16.r),
@@ -591,11 +576,7 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.play_arrow_rounded,
-                size: 24.r,
-                color: Colors.white,
-              ),
+              Icon(Icons.play_arrow_rounded, size: 24.r, color: Colors.white),
               SizedBox(width: 8.w),
               Text(
                 label,

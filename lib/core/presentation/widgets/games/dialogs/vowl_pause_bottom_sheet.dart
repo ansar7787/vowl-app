@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/layout/game_briefing_scope.dart';
@@ -50,6 +52,7 @@ class VowlPauseBottomSheet extends StatelessWidget {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       barrierColor: Colors.black.withValues(alpha: 0.65),
       builder: (ctx) => VowlPauseBottomSheet(
@@ -166,7 +169,7 @@ class VowlPauseBottomSheet extends StatelessWidget {
             // ── Action 1: Resume Playing ──────────────────────────────────
             SizedBox(
               width: double.infinity,
-              height: 52.h,
+              height: math.max(48.0, 52.h),
               child: ElevatedButton.icon(
                 onPressed: () {
                   Navigator.of(context).pop();
@@ -202,7 +205,7 @@ class VowlPauseBottomSheet extends StatelessWidget {
             // ── Action 2: Restart Level ──────────────────────────────────
             SizedBox(
               width: double.infinity,
-              height: 48.h,
+              height: math.max(48.0, 48.h),
               child: OutlinedButton.icon(
                 onPressed: () {
                   Navigator.of(context).pop();
@@ -240,7 +243,7 @@ class VowlPauseBottomSheet extends StatelessWidget {
             // ── Action 3: Quit to Map ────────────────────────────────────
             SizedBox(
               width: double.infinity,
-              height: 48.h,
+              height: math.max(48.0, 48.h),
               child: TextButton.icon(
                 onPressed: () {
                   Navigator.of(context).pop();

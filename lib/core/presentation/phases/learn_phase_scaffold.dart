@@ -73,9 +73,13 @@ class LearnPhaseScaffold extends StatelessWidget {
     final bgColor = isDark ? AppColors.slate950 : AppColors.slate50;
     final cefr = PhasedQuest.getCefrForLevel(level);
     final mediaQuery = MediaQuery.of(context);
-    final bottomInset = mediaQuery.viewPadding.bottom > 0
+    final rawBottomInset = mediaQuery.viewPadding.bottom > 0
         ? mediaQuery.viewPadding.bottom
         : mediaQuery.padding.bottom;
+    final bottomInset = math.max(
+      0.0,
+      rawBottomInset - mediaQuery.viewInsets.bottom,
+    );
 
     void handleExit() {
       if (di.sl.isRegistered<TtsService>()) {
@@ -192,13 +196,13 @@ class LearnPhaseScaffold extends StatelessWidget {
                 ),
                 child: SizedBox(
                   width: double.infinity,
-                  height: 52.h,
+                  height: math.max(48.0, 52.h),
                   child: onPrevious != null
                       ? Row(
                           children: [
                             SizedBox(
-                              width: 52.h,
-                              height: 52.h,
+                              width: math.max(48.0, 52.h),
+                              height: math.max(48.0, 52.h),
                               child: OutlinedButton(
                                 onPressed: onPrevious,
                                 style: OutlinedButton.styleFrom(

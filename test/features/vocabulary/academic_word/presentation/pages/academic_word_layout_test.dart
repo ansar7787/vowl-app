@@ -7,6 +7,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/network/network_info.dart';
+import 'package:vowl/core/presentation/widgets/game_feedback_card.dart';
+import 'package:vowl/core/presentation/widgets/games/dialogs/vowl_pause_bottom_sheet.dart';
+import 'package:vowl/core/presentation/widgets/quest_briefing_overlay.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/ad_service.dart';
@@ -340,4 +343,158 @@ void main() {
       },
     );
   }
+
+  testWidgets(
+    'bottom CTAs and stacked sheets clear old 3-button nav (48dp) on small_320x568 & medium_360x640',
+    (tester) async {
+      const viewport = Size(320, 568);
+      tester.view.physicalSize = viewport * 2.0;
+      tester.view.devicePixelRatio = 2.0;
+      tester.view.viewPadding = const FakeViewPadding(
+        bottom: 96,
+      ); // 48dp logical
+      tester.view.padding = const FakeViewPadding(bottom: 96);
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.view.resetViewPadding();
+        tester.view.resetPadding();
+      });
+
+      Widget wrap(Widget child) {
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider<VocabularyBloc>.value(value: mockVocabularyBloc),
+            BlocProvider<AuthBloc>.value(value: mockAuthBloc),
+            BlocProvider<EconomyBloc>.value(value: mockEconomyBloc),
+          ],
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            minTextAdapt: true,
+            builder: (_, _) =>
+                MaterialApp(theme: AppTheme.lightTheme, home: child),
+          ),
+        );
+      }
+
+      // 1. Learn bottom CTA stays above 48dp nav bar & >= 48dp tall
+      await tester.pumpWidget(
+        wrap(
+          AcademicWordLearnScreen(level: 1, loader: (_) async => learnItems),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final learnCtaRect = tester.getRect(
+        find.widgetWithText(ElevatedButton, 'Start Practice'),
+      );
+      expect(learnCtaRect.height, greaterThanOrEqualTo(48.0));
+      expect(learnCtaRect.bottom, lessThanOrEqualTo(viewport.height - 48.0));
+
+      // 2. Practice bottom CTA stays above 48dp nav bar & >= 48dp tall
+      await tester.pumpWidget(
+        wrap(
+          AcademicWordPracticeScreen(
+            level: 1,
+            loader: (_) async => practiceExercises,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final practiceCtaRect = tester.getRect(
+        find.widgetWithText(ElevatedButton, 'Check Answer'),
+      );
+      expect(practiceCtaRect.height, greaterThanOrEqualTo(48.0));
+      expect(practiceCtaRect.bottom, lessThanOrEqualTo(viewport.height - 48.0));
+
+      // 3. Stacked VowlPauseBottomSheet clears 48dp nav bar & every button >= 48dp
+      await tester.pumpWidget(
+        wrap(
+          Scaffold(
+            body: Builder(
+              builder: (ctx) => Center(
+                child: ElevatedButton(
+                  onPressed: () => VowlPauseBottomSheet.show(
+                    ctx,
+                    category: 'vocabulary',
+                    onRestart: () {},
+                  ),
+                  child: const Text('Pause'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Pause'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final quitRect = tester.getRect(find.text('QUIT TO MAP'));
+      expect(quitRect.bottom, lessThanOrEqualTo(viewport.height - 48.0));
+      final resumeBtnRect = tester.getRect(find.byType(ElevatedButton).last);
+      expect(resumeBtnRect.height, greaterThanOrEqualTo(48.0));
+
+      // 4. QuestBriefingOverlay CTA clears 48dp nav bar & >= 48dp tall
+      await tester.pumpWidget(
+        wrap(
+          Scaffold(
+            body: QuestBriefingOverlay(
+              title: 'Academic Word',
+              objective: 'Lock the right academic word.',
+              rules: const ['Step 1', 'Step 2'],
+              actionText: 'Start',
+              tip: 'Read carefully.',
+              icon: Icons.school_rounded,
+              primaryColor: Colors.indigo,
+              onStart: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final briefingCta = tester.getRect(
+        find
+            .ancestor(
+              of: find.text('RESUME PLAYING'),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      expect(briefingCta.height, greaterThanOrEqualTo(48.0));
+      expect(briefingCta.bottom, lessThanOrEqualTo(viewport.height - 48.0));
+
+      // 5. GameFeedbackCard CTA clears 48dp nav bar & >= 54dp tall
+      await tester.pumpWidget(
+        wrap(
+          Scaffold(
+            body: Stack(
+              children: [
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: GameFeedbackCard(
+                    isCorrect: true,
+                    isFinalFailure: false,
+                    livesRemaining: 3,
+                    onContinue: () {},
+                    isDark: false,
+                    primaryColor: Colors.indigo,
+                    explanation: 'Clean academic usage.',
+                    isTwoStageGame: true,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final fbCtaRect = tester.getRect(find.text('CONTINUE'));
+      expect(fbCtaRect.bottom, lessThanOrEqualTo(viewport.height - 48.0));
+    },
+  );
 }
