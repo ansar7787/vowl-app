@@ -98,66 +98,81 @@ class WeakPairsReviewCard extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (onSpeakExample != null && active.exampleSentence.isNotEmpty)
-                ScaleButton(
-                  onTap: () => onSpeakExample!(active.exampleSentence),
-                  child: Container(
-                    constraints: BoxConstraints(minHeight: 40.h),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 6.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: ContextualUsageTokens.cardSurface(isDark),
-                      borderRadius: BorderRadius.circular(
-                        ContextualUsageTokens.innerRadius,
+                Semantics(
+                  button: true,
+                  label: context.tr(
+                    'contextual_usage_ui.listen',
+                    fallback: 'Listen',
+                  ),
+                  child: ScaleButton(
+                    onTap: () => onSpeakExample!(active.exampleSentence),
+                    child: Container(
+                      constraints: BoxConstraints(minHeight: 44.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 6.h,
                       ),
-                      border: Border.all(
-                        color: ContextualUsageTokens.borderNeutral(isDark),
+                      decoration: BoxDecoration(
+                        color: ContextualUsageTokens.cardSurface(isDark),
+                        borderRadius: BorderRadius.circular(
+                          ContextualUsageTokens.innerRadius,
+                        ),
+                        border: Border.all(
+                          color: ContextualUsageTokens.borderNeutral(isDark),
+                        ),
                       ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.volume_up_rounded,
-                          size: 16.r,
-                          color: AppColors.indigo500,
-                        ),
-                        SizedBox(width: 4.w),
-                        Text(
-                          context.tr(
-                            'contextual_usage_ui.listen',
-                            fallback: 'Listen',
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.volume_up_rounded,
+                            size: 16.r,
+                            color: AppColors.indigo500,
                           ),
-                          style: ContextualUsageTokens.label(
-                            AppColors.indigo500,
+                          SizedBox(width: 4.w),
+                          Text(
+                            context.tr(
+                              'contextual_usage_ui.listen',
+                              fallback: 'Listen',
+                            ),
+                            style: ContextualUsageTokens.label(
+                              AppColors.indigo500,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ScaleButton(
-                onTap: () => onMarkReviewed(active.pairKey),
-                child: Container(
-                  key: const Key('weak_pair_clear_btn'),
-                  constraints: BoxConstraints(minHeight: 40.h),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 6.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.emerald500,
-                    borderRadius: BorderRadius.circular(
-                      ContextualUsageTokens.innerRadius,
+              Semantics(
+                button: true,
+                label: context.tr(
+                  'contextual_usage_ui.mark_reviewed',
+                  fallback: 'Got it',
+                ),
+                child: ScaleButton(
+                  onTap: () => onMarkReviewed(active.pairKey),
+                  child: Container(
+                    key: const Key('weak_pair_clear_btn'),
+                    constraints: BoxConstraints(minHeight: 44.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 14.w,
+                      vertical: 8.h,
                     ),
-                  ),
-                  child: Text(
-                    context.tr(
-                      'contextual_usage_ui.mark_reviewed',
-                      fallback: 'Got it',
+                    decoration: BoxDecoration(
+                      color: AppColors.emerald500,
+                      borderRadius: BorderRadius.circular(
+                        ContextualUsageTokens.innerRadius,
+                      ),
                     ),
-                    style: ContextualUsageTokens.label(Colors.white),
+                    alignment: Alignment.center,
+                    child: Text(
+                      context.tr(
+                        'contextual_usage_ui.mark_reviewed',
+                        fallback: 'Got it',
+                      ),
+                      style: ContextualUsageTokens.label(Colors.white),
+                    ),
                   ),
                 ),
               ),

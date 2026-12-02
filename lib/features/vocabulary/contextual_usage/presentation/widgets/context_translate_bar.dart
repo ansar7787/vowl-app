@@ -128,48 +128,61 @@ class _ContextTranslateBarState extends State<ContextTranslateBar> {
                   ],
                 ),
                 if (hasTranslation)
-                  ScaleButton(
-                    debounceDuration: const Duration(milliseconds: 160),
-                    onTap: () {
-                      unawaited(TtsSpeakerButtonWidget.stopAll());
-                      _showTranslated.value = !showTranslated;
-                    },
-                    child: Container(
-                      constraints: BoxConstraints(minHeight: 40.h),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 6.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: widget.accentColor.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(
-                          ContextualUsageTokens.tagRadius,
+                  Semantics(
+                    button: true,
+                    toggled: showTranslated,
+                    label: showTranslated
+                        ? context.tr(
+                            'contextual_usage_ui.back_to_english',
+                            fallback: 'Back to English',
+                          )
+                        : context.tr(
+                            'contextual_usage_ui.show_translation',
+                            fallback: 'Show translation',
+                          ),
+                    child: ScaleButton(
+                      debounceDuration: const Duration(milliseconds: 160),
+                      onTap: () {
+                        unawaited(TtsSpeakerButtonWidget.stopAll());
+                        _showTranslated.value = !showTranslated;
+                      },
+                      child: Container(
+                        constraints: BoxConstraints(minHeight: 44.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 6.h,
                         ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.swap_horiz_rounded,
-                            size: 15.r,
-                            color: widget.accentColor,
+                        decoration: BoxDecoration(
+                          color: widget.accentColor.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(
+                            ContextualUsageTokens.tagRadius,
                           ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            showTranslated
-                                ? context.tr(
-                                    'contextual_usage_ui.back_to_english',
-                                    fallback: 'Back to English',
-                                  )
-                                : context.tr(
-                                    'contextual_usage_ui.show_translation',
-                                    fallback: 'Show translation',
-                                  ),
-                            style: ContextualUsageTokens.label(
-                              widget.accentColor,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.swap_horiz_rounded,
+                              size: 15.r,
+                              color: widget.accentColor,
                             ),
-                          ),
-                        ],
+                            SizedBox(width: 4.w),
+                            Text(
+                              showTranslated
+                                  ? context.tr(
+                                      'contextual_usage_ui.back_to_english',
+                                      fallback: 'Back to English',
+                                    )
+                                  : context.tr(
+                                      'contextual_usage_ui.show_translation',
+                                      fallback: 'Show translation',
+                                    ),
+                              style: ContextualUsageTokens.label(
+                                widget.accentColor,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -177,47 +190,41 @@ class _ContextTranslateBarState extends State<ContextTranslateBar> {
             ),
             if (showTranslated && hasTranslation) ...[
               SizedBox(height: 6.h),
-              GestureDetector(
-                onTap: () {
-                  unawaited(TtsSpeakerButtonWidget.stopAll());
-                  _showTranslated.value = false;
-                },
-                child: Container(
-                  padding: ContextualUsageTokens.innerPadding,
-                  decoration: BoxDecoration(
-                    color: AppColors.emerald500.withValues(
-                      alpha: isDark ? 0.14 : 0.08,
-                    ),
-                    borderRadius: BorderRadius.circular(
-                      ContextualUsageTokens.innerRadius,
-                    ),
-                    border: Border.all(
-                      color: AppColors.emerald500.withValues(alpha: 0.3),
-                    ),
+              Container(
+                padding: ContextualUsageTokens.innerPadding,
+                decoration: BoxDecoration(
+                  color: AppColors.emerald500.withValues(
+                    alpha: isDark ? 0.14 : 0.08,
                   ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          translated,
-                          softWrap: true,
-                          style: ContextualUsageTokens.body(
-                            isDark ? AppColors.emerald400 : AppColors.slate800,
-                          ).copyWith(fontStyle: FontStyle.italic),
-                        ),
+                  borderRadius: BorderRadius.circular(
+                    ContextualUsageTokens.innerRadius,
+                  ),
+                  border: Border.all(
+                    color: AppColors.emerald500.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        translated,
+                        softWrap: true,
+                        style: ContextualUsageTokens.body(
+                          isDark ? AppColors.emerald400 : AppColors.slate800,
+                        ).copyWith(fontStyle: FontStyle.italic),
                       ),
-                      if (langCode != null && langCode.isNotEmpty) ...[
-                        SizedBox(width: 8.w),
-                        TtsSpeakerButtonWidget(
-                          text: translated,
-                          locale: langCode,
-                          color: AppColors.emerald500,
-                          size: 18.r,
-                        ),
-                      ],
+                    ),
+                    if (langCode != null && langCode.isNotEmpty) ...[
+                      SizedBox(width: 8.w),
+                      TtsSpeakerButtonWidget(
+                        text: translated,
+                        locale: langCode,
+                        color: AppColors.emerald500,
+                        size: 18.r,
+                      ),
                     ],
-                  ),
+                  ],
                 ),
               ),
             ],

@@ -150,50 +150,58 @@ class MasteryPoleHeaderBar extends StatelessWidget {
               ),
             ),
             if (onToggleAudioFirst != null)
-              InkWell(
-                key: const Key('mastery_audio_mode_btn'),
-                borderRadius: BorderRadius.circular(18.r),
-                onTap: onToggleAudioFirst,
-                child: Container(
-                  constraints: BoxConstraints(minHeight: 36.h),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 5.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: (audioFirst ?? false)
-                        ? primaryColor.withValues(alpha: isDark ? 0.22 : 0.12)
-                        : ContextualUsageTokens.innerSurface(isDark),
-                    borderRadius: BorderRadius.circular(18.r),
-                    border: Border.all(
-                      color: (audioFirst ?? false)
-                          ? primaryColor
-                          : ContextualUsageTokens.borderNeutral(isDark),
+              Semantics(
+                button: true,
+                toggled: audioFirst ?? false,
+                label: context.tr(
+                  'contextual_usage_ui.audio_mode',
+                  fallback: 'Audio',
+                ),
+                child: InkWell(
+                  key: const Key('mastery_audio_mode_btn'),
+                  borderRadius: BorderRadius.circular(18.r),
+                  onTap: onToggleAudioFirst,
+                  child: Container(
+                    constraints: BoxConstraints(minHeight: 44.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 5.h,
                     ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.headphones_rounded,
-                        size: 15.r,
+                    decoration: BoxDecoration(
+                      color: (audioFirst ?? false)
+                          ? primaryColor.withValues(alpha: isDark ? 0.22 : 0.12)
+                          : ContextualUsageTokens.innerSurface(isDark),
+                      borderRadius: BorderRadius.circular(18.r),
+                      border: Border.all(
                         color: (audioFirst ?? false)
                             ? primaryColor
-                            : ContextualUsageTokens.mutedText(isDark),
+                            : ContextualUsageTokens.borderNeutral(isDark),
                       ),
-                      SizedBox(width: 4.w),
-                      Text(
-                        context.tr(
-                          'contextual_usage_ui.audio_mode',
-                          fallback: 'Audio',
-                        ),
-                        style: ContextualUsageTokens.label(
-                          (audioFirst ?? false)
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.headphones_rounded,
+                          size: 15.r,
+                          color: (audioFirst ?? false)
                               ? primaryColor
                               : ContextualUsageTokens.mutedText(isDark),
                         ),
-                      ),
-                    ],
+                        SizedBox(width: 4.w),
+                        Text(
+                          context.tr(
+                            'contextual_usage_ui.audio_mode',
+                            fallback: 'Audio',
+                          ),
+                          style: ContextualUsageTokens.label(
+                            (audioFirst ?? false)
+                                ? primaryColor
+                                : ContextualUsageTokens.mutedText(isDark),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

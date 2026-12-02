@@ -145,6 +145,7 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
         choice.trim().toLowerCase() == active.expectedPole.trim().toLowerCase();
 
     if (!isCorrect) {
+      TtsSpeakerButtonWidget.stopAll();
       _comboStreakNotifier.value = 0;
       _shakeCountNotifier.value = _shakeCountNotifier.value + 1;
       timerKey?.currentState?.stop();
@@ -155,6 +156,7 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
 
     _comboStreakNotifier.value = _comboStreakNotifier.value + 1;
     if (idx < cards.length - 1) {
+      TtsSpeakerButtonWidget.stopAll();
       hapticService.selection();
       _audioRevealedNotifier.value = false;
       _cardIndexNotifier.value = idx + 1;
@@ -164,6 +166,7 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
       return;
     }
 
+    TtsSpeakerButtonWidget.stopAll();
     timerKey?.currentState?.stop();
     if (_comboStreakNotifier.value >= 2) {
       showConfettiNotifier.value = true;
@@ -189,6 +192,7 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
 
   void _handleTimeUp(VocabularyQuest quest) {
     if (!mounted || isAnsweredNotifier.value) return;
+    TtsSpeakerButtonWidget.stopAll();
     final cards = _cardsForQuest(quest);
     final idx = _cardIndexNotifier.value.clamp(0, cards.length - 1);
     _recordMasteryMistake(quest, cards[idx]);
@@ -242,10 +246,6 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
               customFeedbackBuilder: (_, q, _) {
                 final nuance = q.nuanceDifference;
                 if (nuance == null || nuance.isEmpty) return null;
-                final fullNote =
-                    (q.explanation != null && q.explanation!.isNotEmpty)
-                    ? '$nuance\n${q.explanation}'
-                    : nuance;
                 return Padding(
                   padding: EdgeInsets.only(top: 8.h),
                   child: Container(
@@ -275,7 +275,7 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
                         SizedBox(height: 4.h),
                         ContextTranslateBar(
                           key: ValueKey('mastery_feedback_translate_${q.id}'),
-                          originalText: fullNote,
+                          originalText: nuance,
                           accentColor: theme.primaryColor,
                         ),
                       ],
