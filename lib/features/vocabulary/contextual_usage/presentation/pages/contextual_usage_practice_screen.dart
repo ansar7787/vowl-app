@@ -262,6 +262,7 @@ class _ContextualUsagePracticeScreenState
                         if (allSorted) ...[
                           SizedBox(height: 14.h),
                           PracticeSeamPinCard(
+                            key: ValueKey('seam_item_${item.id}'),
                             seam: item.seamChallenge,
                             selectedWord: _controller.selectedSeamWord.value,
                             isCompleted: _controller.isSeamCompleted.value,

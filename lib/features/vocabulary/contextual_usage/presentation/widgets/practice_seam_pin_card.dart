@@ -187,6 +187,9 @@ class PracticeSeamPinCard extends StatelessWidget {
               SizedBox(height: 14.h),
               if (isRecallMode && !isCompleted)
                 PracticeSeamRecallInput(
+                  key: ValueKey(
+                    'recall_${seam.correctWord}_${seam.beforeBlank.hashCode}',
+                  ),
                   firstLetter: seam.correctWord.isNotEmpty
                       ? seam.correctWord[0]
                       : '',

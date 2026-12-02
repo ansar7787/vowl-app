@@ -240,13 +240,28 @@ class LearnSceneLensCard extends StatelessWidget {
                     ),
                     SizedBox(width: 8.w),
                     Expanded(
-                      child: Text(
-                        memoryHook,
-                        softWrap: true,
-                        style: ContextualUsageTokens.body(
-                          isDark ? Colors.white : AppColors.slate900,
-                          weight: FontWeight.w600,
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            context.tr(
+                              'contextual_usage_ui.quick_tip',
+                              fallback: 'Quick tip',
+                            ),
+                            style: ContextualUsageTokens.label(
+                              AppColors.emerald500,
+                            ),
+                          ),
+                          SizedBox(height: 3.h),
+                          Text(
+                            memoryHook,
+                            softWrap: true,
+                            style: ContextualUsageTokens.body(
+                              isDark ? Colors.white : AppColors.slate900,
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],

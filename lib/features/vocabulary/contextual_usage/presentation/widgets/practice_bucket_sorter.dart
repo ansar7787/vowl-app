@@ -199,7 +199,7 @@ class PracticeBucketSorter extends StatelessWidget {
                     return ScaleButton(
                       onTap: () => onBucketSelected(bucket.id),
                       child: Semantics(
-                        label: 'Bucket ${bucket.word}: ${bucket.ruleLabel}',
+                        label: '${bucket.word}: ${bucket.ruleLabel}',
                         button: true,
                         child: AnimatedContainer(
                           key: Key('practice_bucket_${bucket.id}'),
