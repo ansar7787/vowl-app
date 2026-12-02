@@ -18,8 +18,11 @@ class AcademicMasteryClaimCard extends StatelessWidget {
   final int? eliminatedOptionIndex;
   final bool isWeakTarget;
   final bool blindRecallMode;
+  final bool listenOnlyMode;
   final ValueChanged<int> onOptionTap;
   final VoidCallback? onToggleBlindRecall;
+  final VoidCallback? onToggleListenOnly;
+  final VoidCallback? onSpeakListenPrompt;
   final ValueChanged<String>? onSubmitBlindWord;
   final VoidCallback? onSpeakLocked;
 
@@ -34,8 +37,11 @@ class AcademicMasteryClaimCard extends StatelessWidget {
     required this.eliminatedOptionIndex,
     this.isWeakTarget = false,
     this.blindRecallMode = false,
+    this.listenOnlyMode = false,
     required this.onOptionTap,
     this.onToggleBlindRecall,
+    this.onToggleListenOnly,
+    this.onSpeakListenPrompt,
     this.onSubmitBlindWord,
     this.onSpeakLocked,
   });
@@ -130,54 +136,44 @@ class AcademicMasteryClaimCard extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 12.h),
-              _buildPassageRichText(passage, isDark, options),
+              if (listenOnlyMode && !stage1Locked)
+                AcademicMasteryListenPrompt(
+                  primaryColor: primaryColor,
+                  onSpeakPrompt: onSpeakListenPrompt,
+                )
+              else
+                _buildPassageRichText(passage, isDark, options),
             ],
           ),
         ),
         if (!stage1Locked && options.isNotEmpty) ...[
           SizedBox(height: 14.h),
-          Row(
+          Wrap(
+            spacing: 8.w,
+            runSpacing: 6.h,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Expanded(
-                child: Text(
-                  'Step 1: Choose the word that fits the blank',
-                  style: AcademicWordType.caption(
-                    AcademicWordPalette.secondaryText(isDark),
-                  ),
+              Text(
+                'Step 1: Choose the word that fits the blank',
+                style: AcademicWordType.caption(
+                  AcademicWordPalette.secondaryText(isDark),
                 ),
               ),
+              if (onToggleListenOnly != null)
+                _buildModeToggleChip(
+                  key: const Key('academic_mastery_toggle_listen_btn'),
+                  label: listenOnlyMode ? 'Show Text' : 'Listen Only',
+                  active: listenOnlyMode,
+                  isDark: isDark,
+                  onTap: onToggleListenOnly!,
+                ),
               if (onToggleBlindRecall != null)
-                ScaleButton(
+                _buildModeToggleChip(
                   key: const Key('academic_mastery_toggle_recall_btn'),
-                  debounceDuration: const Duration(milliseconds: 120),
-                  onTap: onToggleBlindRecall,
-                  child: Container(
-                    constraints: const BoxConstraints(
-                      minHeight: AcademicWordConstants.minTouchTarget,
-                    ),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 8.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color:
-                          (blindRecallMode
-                                  ? AcademicWordPalette.infoIndigo
-                                  : primaryColor)
-                              .withValues(alpha: isDark ? 0.2 : 0.1),
-                      borderRadius: BorderRadius.circular(
-                        AcademicWordSpace.pillRadius.r,
-                      ),
-                    ),
-                    child: Text(
-                      blindRecallMode ? 'Word Choices' : 'Spell It',
-                      style: AcademicWordType.label(
-                        blindRecallMode
-                            ? AcademicWordPalette.infoIndigo
-                            : primaryColor,
-                      ),
-                    ),
-                  ),
+                  label: blindRecallMode ? 'Word Choices' : 'Spell It',
+                  active: blindRecallMode,
+                  isDark: isDark,
+                  onTap: onToggleBlindRecall!,
                 ),
             ],
           ),
@@ -193,6 +189,32 @@ class AcademicMasteryClaimCard extends StatelessWidget {
             _buildOptionGrid(options, isDark),
         ],
       ],
+    );
+  }
+
+  Widget _buildModeToggleChip({
+    required Key key,
+    required String label,
+    required bool active,
+    required bool isDark,
+    required VoidCallback onTap,
+  }) {
+    final c = active ? AcademicWordPalette.infoIndigo : primaryColor;
+    return ScaleButton(
+      key: key,
+      debounceDuration: const Duration(milliseconds: 120),
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(
+          minHeight: AcademicWordConstants.minTouchTarget,
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+        decoration: BoxDecoration(
+          color: c.withValues(alpha: isDark ? 0.2 : 0.1),
+          borderRadius: BorderRadius.circular(AcademicWordSpace.pillRadius.r),
+        ),
+        child: Text(label, style: AcademicWordType.label(c)),
+      ),
     );
   }
 

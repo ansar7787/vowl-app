@@ -7,9 +7,8 @@ import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/utils/haptic_service.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/academic_word_tts.dart';
@@ -44,23 +43,28 @@ class AcademicWordPracticeScreen extends StatefulWidget {
 class _AcademicWordPracticeScreenState
     extends State<AcademicWordPracticeScreen> {
   late final AcademicWordPracticeController _controller;
+  final AcademicWordProgressStore _progressStore = AcademicWordProgressStore();
   final ScrollController _scrollController = ScrollController();
   final ValueNotifier<int> _shakeCount = ValueNotifier(0);
 
   @override
   void initState() {
     super.initState();
+    final repo =
+        widget.repository ??
+        (widget.bundle == null
+            ? null
+            : AssetAcademicWordRepository(
+                assetLoader: widget.bundle!.loadString,
+              ));
     _controller = AcademicWordPracticeController(
-      repository:
-          widget.repository ??
-          (widget.bundle == null
-              ? null
-              : AssetAcademicWordRepository(
-                  assetLoader: widget.bundle!.loadString,
-                )),
+      repository: repo,
       loader: widget.loader,
     );
-    _controller.load(widget.level);
+    () async {
+      await _progressStore.load();
+      await _controller.load(widget.level, progressStore: _progressStore);
+    }();
   }
 
   @override
@@ -68,17 +72,9 @@ class _AcademicWordPracticeScreenState
     AcademicWordTts.stop();
     _shakeCount.dispose();
     _scrollController.dispose();
+    _progressStore.dispose();
     _controller.dispose();
     super.dispose();
-  }
-
-  void _hapticSelection() {
-    if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().selection();
-  }
-
-  void _hapticOutcome(bool passed) {
-    if (!di.sl.isRegistered<HapticService>()) return;
-    passed ? di.sl<HapticService>().success() : di.sl<HapticService>().error();
   }
 
   void _handlePrimaryAction() {
@@ -87,7 +83,7 @@ class _AcademicWordPracticeScreenState
 
     if (!hasChecked) {
       final passed = _controller.checkAnswer();
-      _hapticOutcome(passed);
+      AcademicWordTts.hapticOutcome(passed);
       if (!passed) {
         _shakeCount.value = _shakeCount.value + 1;
       }
@@ -95,14 +91,14 @@ class _AcademicWordPracticeScreenState
     }
 
     if (!isCorrect) {
-      _hapticSelection();
+      AcademicWordTts.hapticSelection();
       _controller.retryCurrentExercise();
       return;
     }
 
     final list = _controller.exercises.value;
     if (_controller.currentIndex.value < list.length - 1) {
-      _hapticSelection();
+      AcademicWordTts.hapticSelection();
       _controller.nextExercise();
       if (_scrollController.hasClients) {
         _scrollController.jumpTo(0);
@@ -144,6 +140,7 @@ class _AcademicWordPracticeScreenState
         _controller.errorMessage,
         _controller.exercises,
         _controller.currentIndex,
+        _controller.reviewWords,
         _controller.showHint,
         _controller.hasChecked,
         _controller.isCorrect,
@@ -191,7 +188,7 @@ class _AcademicWordPracticeScreenState
           totalExercises: list.isEmpty ? 1 : list.length,
           isHintAvailable: !isLoading && ex != null && ex.hint.isNotEmpty,
           onHint: () {
-            _hapticSelection();
+            AcademicWordTts.hapticSelection();
             _controller.toggleHint();
           },
           actionLabel: actionLabel,
@@ -229,7 +226,8 @@ class _AcademicWordPracticeScreenState
       return GameErrorView(
         key: const Key('academic_practice_error'),
         message: error ?? 'Could not load practice exercises.',
-        onRetry: () => _controller.load(widget.level),
+        onRetry: () =>
+            _controller.load(widget.level, progressStore: _progressStore),
       );
     }
 
@@ -259,6 +257,17 @@ class _AcademicWordPracticeScreenState
                   ),
                 ),
                 SizedBox(width: 8.w),
+                if (_controller.reviewWords.value.contains(
+                  ex.word.trim().toLowerCase(),
+                )) ...[
+                  const AcademicWordBadgePill(
+                    key: Key('academic_practice_review_pill'),
+                    label: 'Review',
+                    color: AcademicWordPalette.flawRose,
+                    showBorder: false,
+                  ),
+                  SizedBox(width: 6.w),
+                ],
                 Flexible(
                   child: AcademicWordBadgePill(
                     label: '${ex.word} • ${ex.academicField}',
@@ -321,11 +330,11 @@ class _AcademicWordPracticeScreenState
           hasChecked: _controller.hasChecked.value,
           isCorrect: _controller.isCorrect.value,
           onChipTap: (chip) {
-            _hapticSelection();
+            AcademicWordTts.hapticSelection();
             _controller.selectChip(chip);
           },
           onScenarioTap: (scenarioKey) {
-            _hapticSelection();
+            AcademicWordTts.hapticSelection();
             _controller.assignScenario(scenarioKey);
           },
         );
@@ -338,15 +347,15 @@ class _AcademicWordPracticeScreenState
           hasChecked: _controller.hasChecked.value,
           isCorrect: _controller.isCorrect.value,
           onAvailableTap: (i) {
-            _hapticSelection();
+            AcademicWordTts.hapticSelection();
             _controller.tapAvailableChunk(i);
           },
           onRemoveAt: (pos) {
-            _hapticSelection();
+            AcademicWordTts.hapticSelection();
             _controller.removeAssembledChunkAt(pos);
           },
           onSpeakSentence: () {
-            _hapticSelection();
+            AcademicWordTts.hapticSelection();
             final text = _controller.assembledChunkIndices.value
                 .map((i) => _controller.shuffledChunks.value[i])
                 .join(' ');
@@ -364,17 +373,17 @@ class _AcademicWordPracticeScreenState
           isCorrect: _controller.isCorrect.value,
           onTokenTap: (i) {
             final spotted = _controller.tapRadarToken(i);
-            _hapticOutcome(spotted);
+            AcademicWordTts.hapticOutcome(spotted);
             if (!spotted) {
               _shakeCount.value = _shakeCount.value + 1;
             }
           },
           onRepairTap: (repair) {
-            _hapticSelection();
+            AcademicWordTts.hapticSelection();
             _controller.selectRepairOption(repair);
           },
           onSpeakRepaired: () {
-            _hapticSelection();
+            AcademicWordTts.hapticSelection();
             final repair = _controller.selectedRepair.value;
             final text = r.tokens
                 .map((t) => (t.isFlawed && repair != null) ? repair : t.text)

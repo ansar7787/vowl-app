@@ -175,6 +175,44 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
               : item.definition,
           accentColor: primaryColor,
         ),
+        if (item.collocations.isNotEmpty) ...[
+          SizedBox(height: 12.h),
+          Text(
+            'Common Pairs',
+            style: AcademicWordType.label(
+              AcademicWordPalette.secondaryText(isDark),
+            ),
+          ),
+          SizedBox(height: 6.h),
+          Wrap(
+            spacing: 8.w,
+            runSpacing: 8.h,
+            children: item.collocations
+                .map(
+                  (c) => AcademicWordBadgePill(label: c, color: primaryColor),
+                )
+                .toList(),
+          ),
+        ],
+        if (item.collocations.isNotEmpty) ...[
+          SizedBox(height: 12.h),
+          Text(
+            'Common Pairs',
+            style: AcademicWordType.label(
+              AcademicWordPalette.secondaryText(isDark),
+            ),
+          ),
+          SizedBox(height: 6.h),
+          Wrap(
+            spacing: 8.w,
+            runSpacing: 8.h,
+            children: item.collocations
+                .map(
+                  (c) => AcademicWordBadgePill(label: c, color: primaryColor),
+                )
+                .toList(),
+          ),
+        ],
         if (item.familyWords.isNotEmpty) ...[
           SizedBox(height: 12.h),
           Text(
@@ -187,26 +225,14 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
           Wrap(
             spacing: 8.w,
             runSpacing: 8.h,
-            children: item.familyWords.map((fw) {
-              return Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-                decoration: BoxDecoration(
-                  color: AcademicWordPalette.cardSubSurface(isDark),
-                  borderRadius: BorderRadius.circular(
-                    AcademicWordSpace.pillRadius.r,
+            children: item.familyWords
+                .map(
+                  (fw) => AcademicWordBadgePill(
+                    label: fw,
+                    color: AcademicWordPalette.secondaryText(isDark),
                   ),
-                  border: Border.all(
-                    color: AcademicWordPalette.cardBorder(isDark),
-                  ),
-                ),
-                child: Text(
-                  fw,
-                  style: AcademicWordType.caption(
-                    AcademicWordPalette.primaryText(isDark),
-                  ),
-                ),
-              );
-            }).toList(),
+                )
+                .toList(),
           ),
         ],
         if (item.commonMistake.isNotEmpty) ...[
@@ -232,13 +258,9 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
   }
 
   Widget _buildHighlightedSentence(bool isDark) {
-    final baseStyle = TextStyle(
-      fontFamily: 'Outfit',
-      fontSize: 13.5.sp,
-      fontWeight: FontWeight.w500,
-      fontStyle: FontStyle.italic,
-      height: 1.45,
-      color: AcademicWordPalette.primaryText(isDark),
+    final baseStyle = AcademicWordType.body(
+      AcademicWordPalette.primaryText(isDark),
+      style: FontStyle.italic,
     );
     final quoted = '"${item.exampleSentence}"';
     final word = item.word.trim();
@@ -260,7 +282,7 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
         TextSpan(
           text: quoted.substring(m.start, m.end),
           style: baseStyle.copyWith(
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             fontStyle: FontStyle.normal,
             color: primaryColor,
           ),
@@ -303,20 +325,22 @@ class _LensTabButton extends StatelessWidget {
       debounceDuration: const Duration(milliseconds: 120),
       onTap: onTap,
       child: Container(
-        constraints: BoxConstraints(
+        constraints: const BoxConstraints(
           minHeight: AcademicWordConstants.minTouchTarget,
         ),
         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
         decoration: BoxDecoration(
           color: isSelected
-              ? primaryColor.withValues(alpha: isDark ? 0.22 : 0.12)
+              ? primaryColor.withValues(alpha: isDark ? 0.2 : 0.1)
               : AcademicWordPalette.cardSubSurface(isDark),
-          borderRadius: BorderRadius.circular(12.r),
+          borderRadius: BorderRadius.circular(AcademicWordSpace.tileRadius.r),
           border: Border.all(
             color: isSelected
                 ? primaryColor
                 : AcademicWordPalette.cardBorder(isDark),
-            width: isSelected ? 1.5 : 1.0,
+            width: isSelected
+                ? AcademicWordSpace.borderActive
+                : AcademicWordSpace.borderIdle,
           ),
         ),
         child: Row(
@@ -334,11 +358,8 @@ class _LensTabButton extends StatelessWidget {
               child: Text(
                 label,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.5.sp,
-                  fontWeight: FontWeight.w700,
-                  color: isSelected
+                style: AcademicWordType.caption(
+                  isSelected
                       ? primaryColor
                       : AcademicWordPalette.primaryText(isDark),
                 ),

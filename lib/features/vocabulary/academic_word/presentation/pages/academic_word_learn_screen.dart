@@ -61,8 +61,12 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
       repository: repo,
       loader: widget.loader,
     );
-    _progressStore.load();
-    _controller.load(widget.level);
+    _initSession();
+  }
+
+  Future<void> _initSession() async {
+    await _progressStore.load();
+    await _controller.load(widget.level, progressStore: _progressStore);
   }
 
   @override
@@ -234,7 +238,8 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
       return GameErrorView(
         key: const Key('academic_learn_error'),
         message: error ?? 'Could not load study words.',
-        onRetry: () => _controller.load(widget.level),
+        onRetry: () =>
+            _controller.load(widget.level, progressStore: _progressStore),
       );
     }
 
@@ -251,7 +256,8 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
           primaryColor: primaryColor,
           activeStripSlot: _controller.activeStripSlot.value,
           speakingSyllable: _controller.speakingSyllable.value,
-          isWeakTarget: _progressStore.isWeakWord(item.word),
+          isWeakTarget:
+              item.isReviewTarget || _progressStore.isWeakWord(item.word),
           hideWordForRecall: _controller.hideWordForRecall.value,
           onToggleHideWord: () {
             _hapticSelection();

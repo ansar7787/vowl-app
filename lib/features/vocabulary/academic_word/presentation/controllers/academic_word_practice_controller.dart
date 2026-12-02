@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 
@@ -18,6 +19,9 @@ class AcademicWordPracticeController {
   );
   final ValueNotifier<int> currentIndex = ValueNotifier(0);
   final ValueNotifier<bool> showHint = ValueNotifier(false);
+
+  /// Words injected into this session from the cross-level weak-word SRS store.
+  final ValueNotifier<Set<String>> reviewWords = ValueNotifier(const {});
 
   // Shared check & coaching state
   final ValueNotifier<bool> hasChecked = ValueNotifier(false);
@@ -66,7 +70,10 @@ class AcademicWordPracticeController {
     };
   }
 
-  Future<void> load(int level) async {
+  Future<void> load(
+    int level, {
+    AcademicWordProgressStore? progressStore,
+  }) async {
     isLoading.value = true;
     errorMessage.value = null;
     try {
@@ -77,7 +84,33 @@ class AcademicWordPracticeController {
         errorMessage.value =
             'No practice exercises available for level $level.';
       } else {
-        exercises.value = loaded;
+        final merged = List<AcademicPracticeExercise>.from(loaded);
+        final taggedReviews = <String>{};
+        if (_loader == null && progressStore != null) {
+          final dueList = progressStore
+              .dueWeakWords()
+              .where((w) => w.level != level)
+              .toList();
+          for (final due in dueList) {
+            final key = due.word.trim().toLowerCase();
+            final alreadyHere = merged.any(
+              (ex) => ex.word.trim().toLowerCase() == key,
+            );
+            if (!alreadyHere) {
+              final reviewEx = await _repository.findPracticeExercise(
+                due.level,
+                due.word,
+              );
+              if (reviewEx != null) {
+                merged.insert(0, reviewEx);
+                taggedReviews.add(key);
+                break;
+              }
+            }
+          }
+        }
+        reviewWords.value = taggedReviews;
+        exercises.value = merged;
         currentIndex.value = 0;
         _prepareExerciseState();
       }
@@ -311,6 +344,7 @@ class AcademicWordPracticeController {
     exercises.dispose();
     currentIndex.dispose();
     showHint.dispose();
+    reviewWords.dispose();
     hasChecked.dispose();
     isCorrect.dispose();
     feedbackMessage.dispose();

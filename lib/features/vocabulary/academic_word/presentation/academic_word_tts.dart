@@ -1,7 +1,8 @@
+import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 
-/// Shared safe TTS helper for Academic Word Learn, Practice, and Mastery screens.
+/// Shared safe TTS and haptic helpers for Academic Word screens.
 abstract final class AcademicWordTts {
   static void speak(String text) {
     if (text.trim().isEmpty || !di.sl.isRegistered<TtsService>()) return;
@@ -15,5 +16,14 @@ abstract final class AcademicWordTts {
     try {
       di.sl<TtsService>().stop();
     } catch (_) {}
+  }
+
+  static void hapticSelection() {
+    if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().selection();
+  }
+
+  static void hapticOutcome(bool passed) {
+    if (!di.sl.isRegistered<HapticService>()) return;
+    passed ? di.sl<HapticService>().success() : di.sl<HapticService>().error();
   }
 }

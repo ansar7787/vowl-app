@@ -218,3 +218,64 @@ class _AcademicMasteryBlindRecallState
     );
   }
 }
+
+/// Listen-first masked claim box for Stage-1 audio training.
+class AcademicMasteryListenPrompt extends StatelessWidget {
+  final Color primaryColor;
+  final VoidCallback? onSpeakPrompt;
+
+  const AcademicMasteryListenPrompt({
+    super.key,
+    required this.primaryColor,
+    required this.onSpeakPrompt,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      key: const Key('academic_mastery_listen_only_box'),
+      padding: EdgeInsets.all(14.r),
+      decoration: BoxDecoration(
+        color: AcademicWordPalette.cardSubSurface(isDark),
+        borderRadius: BorderRadius.circular(AcademicWordSpace.tileRadius.r),
+        border: Border.all(color: primaryColor.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        children: [
+          ScaleButton(
+            key: const Key('academic_mastery_listen_prompt_btn'),
+            debounceDuration: const Duration(milliseconds: 120),
+            onTap: onSpeakPrompt,
+            child: Container(
+              constraints: const BoxConstraints(
+                minWidth: AcademicWordConstants.minTouchTarget,
+                minHeight: AcademicWordConstants.minTouchTarget,
+              ),
+              decoration: BoxDecoration(
+                color: primaryColor.withValues(alpha: isDark ? 0.22 : 0.12),
+                borderRadius: BorderRadius.circular(
+                  AcademicWordSpace.tileRadius.r,
+                ),
+              ),
+              child: Icon(
+                Icons.volume_up_rounded,
+                size: 22.r,
+                color: primaryColor,
+              ),
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Text(
+              'Tap to hear the sentence, then pick or spell the missing word.',
+              style: AcademicWordType.body(
+                AcademicWordPalette.primaryText(isDark),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -36,6 +36,7 @@ void main() {
             expect(item.syllables, isNotEmpty);
             expect(item.definition, isNotEmpty);
             expect(item.lookalikeContrast.quickCheckOptions, hasLength(2));
+            expect(item.collocations, isNotEmpty);
           }
         }
       },

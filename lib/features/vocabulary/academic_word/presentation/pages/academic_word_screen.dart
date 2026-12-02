@@ -104,9 +104,19 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
 
   void _onStateChange(BuildContext context, VocabularyState state) {
     if (state is VocabularyLoaded) {
-      if (state.currentIndex != lastProcessedIndex ||
-          (isAnsweredNotifier.value && !state.answerStatus.isAnswered)) {
+      final isNewQuest =
+          state.currentIndex != lastProcessedIndex ||
+          (isAnsweredNotifier.value && !state.answerStatus.isAnswered);
+      if (isNewQuest) {
         _lastQuest = state.currentQuestOrNull;
+        if (state.currentIndex != lastProcessedIndex &&
+            state.currentQuestOrNull != null) {
+          final q = state.currentQuestOrNull!;
+          _controller.applyAdaptiveStage1Defaults(
+            q,
+            isWeakTarget: _progressStore.isWeakWord(q.word ?? ''),
+          );
+        }
       }
       if (state.hintUsed &&
           !_controller.stage1Locked.value &&
@@ -260,6 +270,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
             _controller.stage2Choice,
             _controller.comboStreak,
             _controller.blindRecallMode,
+            _controller.listenOnlyMode,
             _progressStore.totalCleanClears,
             _progressStore.weakWords,
             _shakeCount,
@@ -332,9 +343,17 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
                               ),
                               blindRecallMode:
                                   _controller.blindRecallMode.value,
+                              listenOnlyMode: _controller.listenOnlyMode.value,
                               onOptionTap: (i) => _handleStage1Tap(i, quest),
                               onToggleBlindRecall:
                                   _controller.toggleBlindRecall,
+                              onToggleListenOnly: _controller.toggleListenOnly,
+                              onSpeakListenPrompt: () => _speak(
+                                (quest.passage ?? '').replaceAll(
+                                  '[TARGET]',
+                                  'blank',
+                                ),
+                              ),
                               onSubmitBlindWord: (w) =>
                                   _handleStage1BlindSubmit(w, quest),
                               onSpeakLocked: () => _speak(

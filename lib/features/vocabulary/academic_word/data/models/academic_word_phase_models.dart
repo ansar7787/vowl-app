@@ -116,9 +116,11 @@ class AcademicLearnItem {
   final String grammarFrame;
   final String exampleSentence;
   final List<String> familyWords;
+  final List<String> collocations;
   final AcademicLookalikeContrast lookalikeContrast;
   final String commonMistake;
   final String nativeTip;
+  final bool isReviewTarget;
 
   const AcademicLearnItem({
     required this.id,
@@ -135,10 +137,34 @@ class AcademicLearnItem {
     required this.grammarFrame,
     required this.exampleSentence,
     required this.familyWords,
+    this.collocations = const [],
     required this.lookalikeContrast,
     required this.commonMistake,
     required this.nativeTip,
+    this.isReviewTarget = false,
   });
+
+  AcademicLearnItem asReviewTarget() => AcademicLearnItem(
+    id: id,
+    level: level,
+    cefr: cefr,
+    word: word,
+    phonetic: phonetic,
+    partOfSpeech: partOfSpeech,
+    syllables: syllables,
+    stressIndex: stressIndex,
+    academicField: academicField,
+    definition: definition,
+    logicStrip: logicStrip,
+    grammarFrame: grammarFrame,
+    exampleSentence: exampleSentence,
+    familyWords: familyWords,
+    collocations: collocations,
+    lookalikeContrast: lookalikeContrast,
+    commonMistake: commonMistake,
+    nativeTip: nativeTip,
+    isReviewTarget: true,
+  );
 
   factory AcademicLearnItem.fromPhasedQuest(PhasedQuest quest) {
     final extra = quest.rawExtra;
@@ -159,6 +185,13 @@ class AcademicLearnItem {
             ?.map((e) => e.toString())
             .toList() ??
         quest.familyWords;
+
+    final rawCollocations =
+        (extra['collocations'] as List<dynamic>?)
+            ?.map((e) => e.toString())
+            .where((e) => e.isNotEmpty)
+            .toList() ??
+        const <String>[];
 
     return AcademicLearnItem(
       id: quest.id,
@@ -181,6 +214,7 @@ class AcademicLearnItem {
       exampleSentence: (extra['exampleSentence'] ?? quest.example ?? '')
           .toString(),
       familyWords: rawFamily,
+      collocations: rawCollocations,
       lookalikeContrast: AcademicLookalikeContrast.fromMap(
         extra['lookalikeContrast'] is Map<String, dynamic>
             ? extra['lookalikeContrast'] as Map<String, dynamic>

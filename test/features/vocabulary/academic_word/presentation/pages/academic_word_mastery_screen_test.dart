@@ -362,6 +362,35 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 200));
 
+      // Toggle Listen Only -> masks printed text, reveals speaker card, speaks prompt, then toggle back
+      await tester.ensureVisible(
+        find.byKey(const Key('academic_mastery_toggle_listen_btn')),
+      );
+      await tester.tap(
+        find.byKey(const Key('academic_mastery_toggle_listen_btn')),
+        warnIfMissed: false,
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(
+        find.byKey(const Key('academic_mastery_listen_only_box')),
+        findsOneWidget,
+      );
+      await tester.tap(
+        find.byKey(const Key('academic_mastery_listen_prompt_btn')),
+        warnIfMissed: false,
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+      verify(
+        () => mockTtsService.speak(
+          'The clinic introduced a faster blank for checking patients in.',
+        ),
+      ).called(1);
+      await tester.tap(
+        find.byKey(const Key('academic_mastery_toggle_listen_btn')),
+        warnIfMissed: false,
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+
       // Tap Stage 1 correct option -> locks Stage 1 & reveals Stage 2
       await tester.tap(find.byKey(const Key('academic_mastery_option_0')));
       await tester.pump();

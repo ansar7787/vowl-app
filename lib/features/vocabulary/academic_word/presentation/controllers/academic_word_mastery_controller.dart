@@ -27,8 +27,11 @@ class AcademicWordMasteryController {
   /// Consecutive clean quest clears in the current Mastery session.
   final ValueNotifier<int> comboStreak = ValueNotifier(0);
 
-  /// Whether Stage 1 uses Pro Recall (zero-options letter assembly) vs 4-card snap.
+  /// Whether Stage 1 uses Spell It (zero-options letter assembly) vs 4-card snap.
   final ValueNotifier<bool> blindRecallMode = ValueNotifier(false);
+
+  /// Whether Stage 1 masks the printed passage so learners listen first.
+  final ValueNotifier<bool> listenOnlyMode = ValueNotifier(false);
 
   /// Cached Stage-2 claim for the active quest.
   AcademicReviewClaim? _cachedClaim;
@@ -116,6 +119,20 @@ class AcademicWordMasteryController {
     blindRecallMode.value = !blindRecallMode.value;
   }
 
+  void toggleListenOnly() {
+    if (stage1Locked.value) return;
+    listenOnlyMode.value = !listenOnlyMode.value;
+  }
+
+  /// Automatically escalates weak words or B1+ quests (`difficulty >= 2`) to Spell It.
+  void applyAdaptiveStage1Defaults(
+    VocabularyQuest quest, {
+    required bool isWeakTarget,
+  }) {
+    if (stage1Locked.value) return;
+    blindRecallMode.value = isWeakTarget || quest.difficulty >= 2;
+  }
+
   /// Evaluates Stage 2 Reviewer Verdict (`validSelected`: true=Publish Valid, false=Flag Flaw).
   bool submitStage2Verdict(bool validSelected, VocabularyQuest quest) {
     final claim = getReviewClaim(quest);
@@ -142,6 +159,7 @@ class AcademicWordMasteryController {
     stage1Locked.value = false;
     answeredInStage2.value = false;
     stage2Choice.value = null;
+    listenOnlyMode.value = false;
   }
 
   void dispose() {
@@ -153,5 +171,6 @@ class AcademicWordMasteryController {
     stage2Choice.dispose();
     comboStreak.dispose();
     blindRecallMode.dispose();
+    listenOnlyMode.dispose();
   }
 }

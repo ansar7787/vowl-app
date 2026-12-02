@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 
@@ -46,7 +47,10 @@ class AcademicWordLearnController {
     return list[idx];
   }
 
-  Future<void> load(int level) async {
+  Future<void> load(
+    int level, {
+    AcademicWordProgressStore? progressStore,
+  }) async {
     isLoading.value = true;
     errorMessage.value = null;
     try {
@@ -56,7 +60,31 @@ class AcademicWordLearnController {
       if (loaded.isEmpty) {
         errorMessage.value = 'No study words found for level $level yet.';
       } else {
-        items.value = loaded;
+        final merged = List<AcademicLearnItem>.from(loaded);
+        if (_loader == null && progressStore != null) {
+          final dueList = progressStore
+              .dueWeakWords()
+              .where((w) => w.level != level)
+              .toList();
+          for (final due in dueList) {
+            final alreadyHere = merged.any(
+              (item) =>
+                  item.word.trim().toLowerCase() ==
+                  due.word.trim().toLowerCase(),
+            );
+            if (!alreadyHere) {
+              final reviewItem = await _repository.findLearnItem(
+                due.level,
+                due.word,
+              );
+              if (reviewItem != null) {
+                merged.insert(0, reviewItem.asReviewTarget());
+                break;
+              }
+            }
+          }
+        }
+        items.value = merged;
         currentIndex.value = 0;
         exploredIndices.value = {0};
         _resetWordLocalState();
