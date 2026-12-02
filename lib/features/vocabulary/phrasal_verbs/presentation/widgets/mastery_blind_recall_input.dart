@@ -27,6 +27,14 @@ class _MasteryBlindRecallInputState extends State<MasteryBlindRecallInput> {
   final TextEditingController _textController = TextEditingController();
 
   @override
+  void didUpdateWidget(covariant MasteryBlindRecallInput oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!oldWidget.enabled && widget.enabled) {
+      _textController.clear();
+    }
+  }
+
+  @override
   void dispose() {
     _textController.dispose();
     super.dispose();

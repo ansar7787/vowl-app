@@ -55,7 +55,7 @@ class PracticeSplitOrStickView extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 16.sp,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: Colors.white,
             ),
           ),
@@ -314,7 +314,7 @@ class _RailTrackCard extends StatelessWidget {
             text: sentence.substring(open, slotEnd),
             style: baseStyle.copyWith(
               color: accent,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               backgroundColor: accent.withValues(alpha: isFound ? 0.14 : 0.08),
             ),
           ),

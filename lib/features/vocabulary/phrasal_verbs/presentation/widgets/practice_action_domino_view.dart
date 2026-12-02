@@ -37,6 +37,14 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
   _DominoDisplayMode _mode = _DominoDisplayMode.situation;
 
   @override
+  void didUpdateWidget(covariant PracticeActionDominoView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.exercise.id != widget.exercise.id) {
+      _mode = _DominoDisplayMode.situation;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final exercise = widget.exercise;
     final selectedParticle = widget.selectedParticle;

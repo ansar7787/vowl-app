@@ -338,7 +338,7 @@ class MasterySocketStage extends StatelessWidget {
             text: '[ $slotText ]',
             style: baseStyle.copyWith(
               color: accent,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           TextSpan(text: sentence.substring(idx + 3)),

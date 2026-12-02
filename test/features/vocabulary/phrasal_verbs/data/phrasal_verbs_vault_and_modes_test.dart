@@ -65,6 +65,42 @@ void main() {
     await tester.tap(find.text('Check answer'));
     await tester.pump(const Duration(milliseconds: 220));
     expect(submitted, 'UP');
+
+    // Verify retry re-enable clears previous wrong text
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(390, 844),
+        builder: (_, _) => MaterialApp(
+          home: Scaffold(
+            body: MasteryBlindRecallInput(
+              primaryColor: Colors.teal,
+              enabled: false,
+              onSubmitParticle: (p) => submitted = p,
+              onSwitchToChips: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(390, 844),
+        builder: (_, _) => MaterialApp(
+          home: Scaffold(
+            body: MasteryBlindRecallInput(
+              primaryColor: Colors.teal,
+              enabled: true,
+              onSubmitParticle: (p) => submitted = p,
+              onSwitchToChips: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller?.text,
+      '',
+    );
   });
 
   testWidgets(
@@ -222,40 +258,41 @@ void main() {
     },
   );
 
-  testWidgets('LearnVaultQuizSheet clears Android 3-button bottom viewPadding', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      MediaQuery(
-        data: const MediaQueryData(
-          size: Size(360, 640),
-          viewPadding: EdgeInsets.only(bottom: 48),
-        ),
-        child: ScreenUtilInit(
-          designSize: const Size(390, 844),
-          builder: (_, _) => MaterialApp(
-            home: Scaffold(
-              body: LearnVaultQuizSheet(
-                entries: const [
-                  TrickyVerbEntry(
-                    phrase: 'WAKE UP',
-                    clue: 'awaken',
-                    example: 'Please wake up early.',
-                    level: 1,
-                    misses: 1,
-                  ),
-                ],
-                primaryColor: Colors.teal,
-                onSpeak: (_) {},
-                onMastered: (_) {},
+  testWidgets(
+    'LearnVaultQuizSheet clears Android 3-button bottom viewPadding',
+    (tester) async {
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(
+            size: Size(360, 640),
+            viewPadding: EdgeInsets.only(bottom: 48),
+          ),
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder: (_, _) => MaterialApp(
+              home: Scaffold(
+                body: LearnVaultQuizSheet(
+                  entries: const [
+                    TrickyVerbEntry(
+                      phrase: 'WAKE UP',
+                      clue: 'awaken',
+                      example: 'Please wake up early.',
+                      level: 1,
+                      misses: 1,
+                    ),
+                  ],
+                  primaryColor: Colors.teal,
+                  onSpeak: (_) {},
+                  onMastered: (_) {},
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
+      );
 
-    final checkBottom = tester.getBottomLeft(find.text('Check answer')).dy;
-    expect(checkBottom, lessThanOrEqualTo(640 - 48));
-  });
+      final checkBottom = tester.getBottomLeft(find.text('Check answer')).dy;
+      expect(checkBottom, lessThanOrEqualTo(640 - 48));
+    },
+  );
 }

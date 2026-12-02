@@ -91,7 +91,7 @@ class MasteryTwinFlipCard extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 13.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.emerald500,
                       ),
                     ),
@@ -179,12 +179,12 @@ class MasteryTwinFlipCard extends StatelessWidget {
                     color: isPicked
                         ? primaryColor
                         : (isDark ? AppColors.slate800 : AppColors.slate100),
-                    borderRadius: BorderRadius.circular(14.r),
+                    borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
                       color: isPicked
                           ? primaryColor
                           : primaryColor.withValues(alpha: 0.35),
-                      width: 1.4,
+                      width: 1.2,
                     ),
                   ),
                   child: Row(
@@ -204,7 +204,7 @@ class MasteryTwinFlipCard extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             color: isPicked ? Colors.white : primaryColor,
                           ),
                         ),
