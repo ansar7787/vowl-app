@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/presentation/widgets/game_dialog_helper.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -51,6 +52,9 @@ class LearnPhaseScaffold extends StatelessWidget {
   /// Optional callback invoked if the user taps the footer CTA while gated.
   final VoidCallback? onDisabledActionTap;
 
+  /// Whether the screen is loading and should render a shimmer placeholder CTA.
+  final bool isLoading;
+
   const LearnPhaseScaffold({
     super.key,
     required this.title,
@@ -65,6 +69,7 @@ class LearnPhaseScaffold extends StatelessWidget {
     this.onPrevious,
     this.previousLabel,
     this.onDisabledActionTap,
+    this.isLoading = false,
   });
 
   @override
@@ -194,41 +199,87 @@ class LearnPhaseScaffold extends StatelessWidget {
                     ),
                   ),
                 ),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: math.max(48.0, 52.h),
-                  child: onPrevious != null
-                      ? Row(
-                          children: [
-                            SizedBox(
-                              width: math.max(48.0, 52.h),
-                              height: math.max(48.0, 52.h),
-                              child: OutlinedButton(
-                                onPressed: onPrevious,
-                                style: OutlinedButton.styleFrom(
-                                  padding: EdgeInsets.zero,
-                                  foregroundColor: isDark
-                                      ? AppColors.slate300
-                                      : AppColors.slate700,
-                                  side: BorderSide(
-                                    color: isDark
-                                        ? AppColors.slate700
-                                        : AppColors.slate300,
-                                    width: 1.5,
+                child: isLoading
+                    ? ShimmerLoading.rounded(
+                        width: double.infinity,
+                        height: math.max(48.0, 52.h),
+                        borderRadius: 16,
+                      )
+                    : SizedBox(
+                        width: double.infinity,
+                        height: math.max(48.0, 52.h),
+                        child: onPrevious != null
+                            ? Row(
+                                children: [
+                                  SizedBox(
+                                    width: math.max(48.0, 52.h),
+                                    height: math.max(48.0, 52.h),
+                                    child: OutlinedButton(
+                                      onPressed: onPrevious,
+                                      style: OutlinedButton.styleFrom(
+                                        padding: EdgeInsets.zero,
+                                        foregroundColor: isDark
+                                            ? AppColors.slate300
+                                            : AppColors.slate700,
+                                        side: BorderSide(
+                                          color: isDark
+                                              ? AppColors.slate700
+                                              : AppColors.slate300,
+                                          width: 1.5,
+                                        ),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            16.r,
+                                          ),
+                                        ),
+                                      ),
+                                      child: Icon(
+                                        Icons.arrow_back_rounded,
+                                        size: 22.r,
+                                      ),
+                                    ),
                                   ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16.r),
+                                  SizedBox(width: 12.w),
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: isActionEnabled
+                                          ? onComplete
+                                          : onDisabledActionTap,
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: isActionEnabled
+                                            ? AppColors.indigo500
+                                            : (isDark
+                                                  ? AppColors.slate800
+                                                  : AppColors.slate200),
+                                        foregroundColor: isActionEnabled
+                                            ? Colors.white
+                                            : (isDark
+                                                  ? AppColors.slate300
+                                                  : AppColors.slate600),
+                                        disabledBackgroundColor: isDark
+                                            ? AppColors.slate800
+                                            : AppColors.slate200,
+                                        elevation: 0,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            16.r,
+                                          ),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        actionLabel,
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: 16.sp,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 0.5,
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                ),
-                                child: Icon(
-                                  Icons.arrow_back_rounded,
-                                  size: 22.r,
-                                ),
-                              ),
-                            ),
-                            SizedBox(width: 12.w),
-                            Expanded(
-                              child: ElevatedButton(
+                                ],
+                              )
+                            : ElevatedButton(
                                 onPressed: isActionEnabled
                                     ? onComplete
                                     : onDisabledActionTap,
@@ -261,43 +312,7 @@ class LearnPhaseScaffold extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
-                        )
-                      : ElevatedButton(
-                          onPressed: isActionEnabled
-                              ? onComplete
-                              : onDisabledActionTap,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: isActionEnabled
-                                ? AppColors.indigo500
-                                : (isDark
-                                      ? AppColors.slate800
-                                      : AppColors.slate200),
-                            foregroundColor: isActionEnabled
-                                ? Colors.white
-                                : (isDark
-                                      ? AppColors.slate300
-                                      : AppColors.slate600),
-                            disabledBackgroundColor: isDark
-                                ? AppColors.slate800
-                                : AppColors.slate200,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16.r),
-                            ),
-                          ),
-                          child: Text(
-                            actionLabel,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                        ),
-                ),
+                      ),
               ),
             ],
           ),

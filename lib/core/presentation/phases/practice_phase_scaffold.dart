@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/presentation/widgets/game_dialog_helper.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -51,6 +52,9 @@ class PracticePhaseScaffold extends StatelessWidget {
   /// Whether the primary button is clickable.
   final bool isActionEnabled;
 
+  /// Whether the screen is loading and should render a shimmer placeholder CTA.
+  final bool isLoading;
+
   const PracticePhaseScaffold({
     super.key,
     required this.title,
@@ -65,6 +69,7 @@ class PracticePhaseScaffold extends StatelessWidget {
     this.isHintAvailable = false,
     this.actionLabel = 'Check & Continue',
     this.isActionEnabled = true,
+    this.isLoading = false,
   });
 
   @override
@@ -228,33 +233,39 @@ class PracticePhaseScaffold extends StatelessWidget {
                     ),
                   ),
                 ),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: math.max(48.0, 52.h),
-                  child: ElevatedButton(
-                    onPressed: isActionEnabled ? onComplete : null,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.amber.shade600,
-                      foregroundColor: Colors.white,
-                      disabledBackgroundColor: isDark
-                          ? AppColors.slate800
-                          : AppColors.slate200,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16.r),
+                child: isLoading
+                    ? ShimmerLoading.rounded(
+                        width: double.infinity,
+                        height: math.max(48.0, 52.h),
+                        borderRadius: 16,
+                      )
+                    : SizedBox(
+                        width: double.infinity,
+                        height: math.max(48.0, 52.h),
+                        child: ElevatedButton(
+                          onPressed: isActionEnabled ? onComplete : null,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.amber.shade600,
+                            foregroundColor: Colors.white,
+                            disabledBackgroundColor: isDark
+                                ? AppColors.slate800
+                                : AppColors.slate200,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16.r),
+                            ),
+                          ),
+                          child: Text(
+                            actionLabel,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                    child: Text(
-                      actionLabel,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ),
-                ),
               ),
             ],
           ),

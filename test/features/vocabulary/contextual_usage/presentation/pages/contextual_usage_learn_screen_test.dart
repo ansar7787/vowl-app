@@ -159,6 +159,7 @@ void main() {
     await tester.pump();
     expect(find.byType(GameShimmerLoading), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text('Got It! Continue'), findsNothing);
   });
 
   testWidgets('shows GameErrorView when loading fails', (tester) async {

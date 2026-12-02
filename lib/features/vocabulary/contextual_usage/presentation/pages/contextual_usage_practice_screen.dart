@@ -123,6 +123,7 @@ class _ContextualUsagePracticeScreenState
             level: widget.level,
             currentExerciseIndex: 0,
             totalExercises: 1,
+            isLoading: true,
             isActionEnabled: false,
             onComplete: () {},
             child: const GameShimmerLoading(

@@ -120,6 +120,7 @@ class _ContextualUsageLearnScreenState
             title: learnTitle,
             gameType: 'contextualUsage',
             level: widget.level,
+            isLoading: true,
             isActionEnabled: false,
             onComplete: () {},
             child: const GameShimmerLoading(
