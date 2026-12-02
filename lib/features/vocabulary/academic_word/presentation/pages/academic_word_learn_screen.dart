@@ -54,6 +54,11 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
   @override
   void dispose() {
     _syllableTimer?.cancel();
+    if (di.sl.isRegistered<TtsService>()) {
+      try {
+        di.sl<TtsService>().stop();
+      } catch (_) {}
+    }
     _scrollController.dispose();
     _controller.dispose();
     super.dispose();

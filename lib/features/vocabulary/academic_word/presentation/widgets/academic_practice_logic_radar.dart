@@ -94,11 +94,14 @@ class AcademicPracticeLogicRadar extends StatelessWidget {
 
               if (isSpottedFlaw) {
                 if (selectedRepair != null) {
-                  chipBg = AcademicWordPalette.validEmerald.withValues(
-                    alpha: isDark ? 0.24 : 0.14,
-                  );
-                  chipBorder = AcademicWordPalette.validEmerald;
-                  textColor = AcademicWordPalette.validEmerald;
+                  final patchColor = hasChecked
+                      ? (isCorrect
+                            ? AcademicWordPalette.validEmerald
+                            : AcademicWordPalette.flawRose)
+                      : primaryColor;
+                  chipBg = patchColor.withValues(alpha: isDark ? 0.24 : 0.14);
+                  chipBorder = patchColor;
+                  textColor = patchColor;
                 } else {
                   chipBg = AcademicWordPalette.flawRose.withValues(
                     alpha: isDark ? 0.22 : 0.12,

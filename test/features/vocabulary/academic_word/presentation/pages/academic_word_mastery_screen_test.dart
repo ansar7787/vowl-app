@@ -391,6 +391,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 150));
 
       expect(find.byType(GameFeedbackCard), findsOneWidget);
+      expect(find.text('TERM INSIGHT'), findsNothing);
       await tester.tap(find.text('TRY AGAIN'));
       await tester.pump();
 
