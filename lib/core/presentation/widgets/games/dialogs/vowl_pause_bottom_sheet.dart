@@ -41,7 +41,8 @@ class VowlPauseBottomSheet extends StatelessWidget {
     VoidCallback? onBriefing,
     String? category,
   }) {
-    final effectiveBriefing = onBriefing ??
+    final effectiveBriefing =
+        onBriefing ??
         (GameBriefingScope.of(context) != null
             ? () => GameBriefingScope.show(context)
             : null);
@@ -64,8 +65,11 @@ class VowlPauseBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight = isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final sheetBg = isMidnight ? Colors.black : (isDark ? const Color(0xFF131B2B) : Colors.white);
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final sheetBg = isMidnight
+        ? Colors.black
+        : (isDark ? const Color(0xFF131B2B) : Colors.white);
     final accentColor = category != null
         ? CategoryColors.forCategory(category!)
         : AppColors.indigo500;
@@ -89,7 +93,9 @@ class VowlPauseBottomSheet extends StatelessWidget {
         color: sheetBg,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
         border: Border.all(
-          color: isDark ? Colors.white.withValues(alpha: 0.1) : Colors.black.withValues(alpha: 0.06),
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.1)
+              : Colors.black.withValues(alpha: 0.06),
         ),
         boxShadow: [
           BoxShadow(
@@ -110,7 +116,9 @@ class VowlPauseBottomSheet extends StatelessWidget {
               height: 4.h,
               margin: EdgeInsets.only(bottom: isLandscape ? 12.h : 20.h),
               decoration: BoxDecoration(
-                color: isDark ? Colors.white.withValues(alpha: 0.2) : Colors.black.withValues(alpha: 0.15),
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.2)
+                    : Colors.black.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(2.r),
               ),
             ),
@@ -119,23 +127,33 @@ class VowlPauseBottomSheet extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.pause_circle_filled_rounded, color: accentColor, size: 28.r),
+                Icon(
+                  Icons.pause_circle_filled_rounded,
+                  color: accentColor,
+                  size: 28.r,
+                ),
                 SizedBox(width: 8.w),
-                Text(
-                  context.tr('games.game_paused', fallback: 'GAME PAUSED'),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white : AppColors.slate900,
-                    letterSpacing: 1.2,
+                Flexible(
+                  child: Text(
+                    context.tr('games.game_paused', fallback: 'GAME PAUSED'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.w900,
+                      color: isDark ? Colors.white : AppColors.slate900,
+                      letterSpacing: 1.2,
+                    ),
                   ),
                 ),
               ],
             ),
             SizedBox(height: 6.h),
             Text(
-              context.tr('games.pause_subtitle', fallback: 'Timer is frozen. Your current score is safe.'),
+              context.tr(
+                'games.pause_subtitle',
+                fallback: 'Timer is frozen. Your current score is safe.',
+              ),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13.sp,
@@ -145,142 +163,162 @@ class VowlPauseBottomSheet extends StatelessWidget {
 
             SizedBox(height: isLandscape ? 16.h : 24.h),
 
-          // ── Action 1: Resume Playing ──────────────────────────────────
-          SizedBox(
-            width: double.infinity,
-            height: 52.h,
-            child: ElevatedButton.icon(
-              onPressed: () {
-                Navigator.of(context).pop();
-                onResume();
-              },
-              icon: Icon(Icons.play_arrow_rounded, size: 24.r, color: Colors.white),
-              label: Text(
-                context.tr('games.resume', fallback: 'RESUME PLAYING'),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.0,
+            // ── Action 1: Resume Playing ──────────────────────────────────
+            SizedBox(
+              width: double.infinity,
+              height: 52.h,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  onResume();
+                },
+                icon: Icon(
+                  Icons.play_arrow_rounded,
+                  size: 24.r,
                   color: Colors.white,
                 ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: accentColor,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16.r),
+                label: Text(
+                  context.tr('games.resume', fallback: 'RESUME PLAYING'),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                    color: Colors.white,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: accentColor,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
                 ),
               ),
             ),
-          ),
 
-          SizedBox(height: 12.h),
+            SizedBox(height: 12.h),
 
-          // ── Action 2: Restart Level ──────────────────────────────────
-          SizedBox(
-            width: double.infinity,
-            height: 48.h,
-            child: OutlinedButton.icon(
-              onPressed: () {
-                Navigator.of(context).pop();
-                onRestart();
-              },
-              icon: Icon(
-                Icons.refresh_rounded,
-                size: 20.r,
-                color: isDark ? Colors.white : AppColors.slate800,
-              ),
-              label: Text(
-                context.tr('games.restart_level', fallback: 'RESTART LEVEL'),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w700,
+            // ── Action 2: Restart Level ──────────────────────────────────
+            SizedBox(
+              width: double.infinity,
+              height: 48.h,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  onRestart();
+                },
+                icon: Icon(
+                  Icons.refresh_rounded,
+                  size: 20.r,
                   color: isDark ? Colors.white : AppColors.slate800,
                 ),
-              ),
-              style: OutlinedButton.styleFrom(
-                side: BorderSide(
-                  color: isDark ? Colors.white.withValues(alpha: 0.15) : Colors.black.withValues(alpha: 0.12),
+                label: Text(
+                  context.tr('games.restart_level', fallback: 'RESTART LEVEL'),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? Colors.white : AppColors.slate800,
+                  ),
                 ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16.r),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.15)
+                        : Colors.black.withValues(alpha: 0.12),
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
                 ),
               ),
             ),
-          ),
 
-          SizedBox(height: 12.h),
+            SizedBox(height: 12.h),
 
-          // ── Action 3: Quit to Map ────────────────────────────────────
-          SizedBox(
-            width: double.infinity,
-            height: 48.h,
-            child: TextButton.icon(
-              onPressed: () {
-                Navigator.of(context).pop();
-                onQuit();
-              },
-              icon: Icon(Icons.exit_to_app_rounded, size: 20.r, color: AppColors.rose500),
-              label: Text(
-                context.tr('common.quit_to_map', fallback: 'QUIT TO MAP'),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w700,
+            // ── Action 3: Quit to Map ────────────────────────────────────
+            SizedBox(
+              width: double.infinity,
+              height: 48.h,
+              child: TextButton.icon(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  onQuit();
+                },
+                icon: Icon(
+                  Icons.exit_to_app_rounded,
+                  size: 20.r,
                   color: AppColors.rose500,
                 ),
-              ),
-              style: TextButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16.r),
+                label: Text(
+                  context.tr('common.quit_to_map', fallback: 'QUIT TO MAP'),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.rose500,
+                  ),
+                ),
+                style: TextButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
                 ),
               ),
             ),
-          ),
 
-          // ── Optional Quiet Footer: Level Rules Reference ─────────────
-          // The primary way to access rules is the [ ℹ️ ] button in the top HUD.
-          // This subtle link serves as a quiet escape hatch without cluttering the action stack.
-          if (onBriefing != null) ...[
-            SizedBox(height: 14.h),
-            GestureDetector(
-              onTap: () {
-                Navigator.of(context).pop();
-                onBriefing!();
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.info_outline_rounded,
-                      size: 15.r,
-                      color: isDark ? AppColors.slate400 : AppColors.slate500,
-                    ),
-                    SizedBox(width: 5.w),
-                    Text(
-                      context.tr('games.view_briefing', fallback: 'Level Rules & Objectives'),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
+            // ── Optional Quiet Footer: Level Rules Reference ─────────────
+            // The primary way to access rules is the [ ℹ️ ] button in the top HUD.
+            // This subtle link serves as a quiet escape hatch without cluttering the action stack.
+            if (onBriefing != null) ...[
+              SizedBox(height: 14.h),
+              GestureDetector(
+                onTap: () {
+                  Navigator.of(context).pop();
+                  onBriefing!();
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.info_outline_rounded,
+                        size: 15.r,
                         color: isDark ? AppColors.slate400 : AppColors.slate500,
-                        decoration: TextDecoration.underline,
-                        decorationColor: isDark ? AppColors.slate500 : AppColors.slate400,
                       ),
-                    ),
-                  ],
+                      SizedBox(width: 5.w),
+                      Flexible(
+                        child: Text(
+                          context.tr(
+                            'games.view_briefing',
+                            fallback: 'Level Rules & Objectives',
+                          ),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
+                            color: isDark
+                                ? AppColors.slate400
+                                : AppColors.slate500,
+                            decoration: TextDecoration.underline,
+                            decorationColor: isDark
+                                ? AppColors.slate500
+                                : AppColors.slate400,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
-    ),
-  );
+    );
 
     return SafeArea(
       top: false,

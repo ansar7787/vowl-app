@@ -73,9 +73,13 @@ class PracticePhaseScaffold extends StatelessWidget {
     final bgColor = isDark ? AppColors.slate950 : AppColors.slate50;
     final cefr = PhasedQuest.getCefrForLevel(level);
     final mediaQuery = MediaQuery.of(context);
-    final bottomInset = mediaQuery.viewPadding.bottom > 0
+    final rawBottomInset = mediaQuery.viewPadding.bottom > 0
         ? mediaQuery.viewPadding.bottom
         : mediaQuery.padding.bottom;
+    final bottomInset = math.max(
+      0.0,
+      rawBottomInset - mediaQuery.viewInsets.bottom,
+    );
     final progress = totalExercises > 0
         ? ((currentExerciseIndex + 1) / totalExercises).clamp(0.0, 1.0)
         : 0.0;
