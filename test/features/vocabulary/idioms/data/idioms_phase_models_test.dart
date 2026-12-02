@@ -26,6 +26,7 @@ void main() {
             "difficulty": 1,
             "word": "PIECE OF CAKE",
             "topicTag": "Daily Life",
+            "visualMotif": "dessert",
             "formulaParts": ["PIECE", "OF", "CAKE"],
             "literalImage": "A slice of dessert.",
             "figurativeMeaning": "Very easy.",
@@ -52,6 +53,7 @@ void main() {
       expect(items, hasLength(1));
       expect(items.first.word, 'PIECE OF CAKE');
       expect(items.first.cefr, 'A2');
+      expect(items.first.visualMotif, 'dessert');
       expect(items.first.commonMistake, "Never say 'slice of cake'.");
       expect(items.first.formulaParts, ['PIECE', 'OF', 'CAKE']);
       expect(items.first.reactionAnswer, 'Very easy');
@@ -138,6 +140,15 @@ void main() {
                 expect(q['cefr'], expectedCefr);
                 expect(q['difficulty'], expectedDiff);
                 expect((q['commonMistake'] as String?)?.isNotEmpty, isTrue);
+                expect((q['visualMotif'] as String?)?.isNotEmpty, isTrue);
+              }
+            }
+            if (phase == 'practice') {
+              for (final q in quests.cast<Map<String, dynamic>>()) {
+                final ex = (q['exercises'] as List<dynamic>)
+                    .cast<Map<String, dynamic>>();
+                expect(ex.length, 3);
+                expect(ex[2]['exerciseType'], 'blindRecall');
               }
             }
             if (phase == 'mastery') {
@@ -173,6 +184,28 @@ void main() {
         'assets/curriculum/vocabulary/idioms_learn_11_20.json',
       );
       expect(items, hasLength(1));
+    });
+
+    test('evaluateBlindIdiomAnswer handles casing, spacing & word diffs', () {
+      final (ok, _) = evaluateBlindIdiomAnswer(
+        '  Piece   of cake! ',
+        'PIECE OF CAKE',
+      );
+      expect(ok, isTrue);
+
+      final (wrongCount, msg1) = evaluateBlindIdiomAnswer(
+        'piece cake',
+        'PIECE OF CAKE',
+      );
+      expect(wrongCount, isFalse);
+      expect(msg1, contains('3 words'));
+
+      final (partial, msg2) = evaluateBlindIdiomAnswer(
+        'slice of cake',
+        'PIECE OF CAKE',
+      );
+      expect(partial, isFalse);
+      expect(msg2, contains('2/3 words match'));
     });
   });
 

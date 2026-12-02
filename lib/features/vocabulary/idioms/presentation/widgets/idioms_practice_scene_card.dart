@@ -19,6 +19,8 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
   final int missCount;
   final int shakeCount;
   final Color primaryColor;
+  final bool isRetryRound;
+  final int retryCount;
   final ValueChanged<int> onSelectScene;
   final ValueChanged<String> onSpeak;
   final VoidCallback onRevealAnswer;
@@ -36,6 +38,8 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
     required this.missCount,
     required this.shakeCount,
     required this.primaryColor,
+    this.isRetryRound = false,
+    this.retryCount = 0,
     required this.onSelectScene,
     required this.onSpeak,
     required this.onRevealAnswer,
@@ -57,6 +61,8 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
             modeTag: 'Natural use',
             cefr: src.cefr,
             primaryColor: primaryColor,
+            isRetryRound: isRetryRound,
+            retryCount: retryCount,
           ),
           SizedBox(height: 12.h),
           if (showHint && src.hint.isNotEmpty) ...[

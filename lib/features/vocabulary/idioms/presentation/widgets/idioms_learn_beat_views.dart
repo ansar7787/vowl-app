@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_contrast_panel.dart';
 
 /// Beat 1 (Literal Picture) & Beat 2 (Real Meaning) views for [IdiomsLearnStepperCard].
 class IdiomsLearnBeat1Literal extends StatelessWidget {
@@ -66,30 +67,18 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
           SizedBox(height: 16.h),
           _badge(
             Icons.visibility_outlined,
-            'Literal picture',
+            'Literal vs real meaning',
             AppColors.amber500,
           ),
           SizedBox(height: 8.h),
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(14.r),
-            decoration: BoxDecoration(
-              color: AppColors.amber500.withValues(alpha: isDark ? 0.14 : 0.08),
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(
-                color: AppColors.amber500.withValues(alpha: 0.28),
-              ),
-            ),
-            child: Text(
-              item.literalImage,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w500,
-                height: 1.4,
-                color: isDark ? AppColors.amber200 : AppColors.amber900,
-              ),
-            ),
+          IdiomsLearnContrastPanel(
+            visualMotif: item.visualMotif,
+            literalText: item.literalImage,
+            realHint: item.plainEnglish.isNotEmpty
+                ? item.plainEnglish
+                : item.figurativeMeaning,
+            primaryColor: primaryColor,
+            isDark: isDark,
           ),
           SizedBox(height: 10.h),
           Text(

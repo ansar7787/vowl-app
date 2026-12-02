@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -7,62 +6,10 @@ import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 
-/// Prepared runtime copy of a drill with deterministically shuffled choices.
-@immutable
-class PreparedIdiomDrill {
-  final IdiomPracticeDrill source;
-  final List<IdiomReelSlot> reels;
-  final List<String> sceneOptions;
-  final int correctSceneIndex;
-  final List<String> feedbackPerOption;
+export 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart'
+    show PreparedIdiomDrill;
 
-  const PreparedIdiomDrill({
-    required this.source,
-    required this.reels,
-    required this.sceneOptions,
-    required this.correctSceneIndex,
-    required this.feedbackPerOption,
-  });
-
-  factory PreparedIdiomDrill.fromSource(
-    IdiomPracticeDrill drill,
-    Random random,
-  ) {
-    final shuffledReels = drill.reels.map((slot) {
-      if (slot.choices.length <= 1) return slot;
-      final indexed = List<int>.generate(slot.choices.length, (i) => i)
-        ..shuffle(random);
-      final newChoices = [for (final i in indexed) slot.choices[i]];
-      final newCorrect = indexed.indexOf(slot.correctIndex);
-      return IdiomReelSlot(choices: newChoices, correctIndex: newCorrect);
-    }).toList();
-
-    final rawOpts = drill.options;
-    var newOpts = rawOpts;
-    var newCorrectScene = drill.correctAnswerIndex;
-    var newFeedback = drill.feedbackPerOption;
-
-    if (rawOpts.length > 1) {
-      final indexed = List<int>.generate(rawOpts.length, (i) => i)
-        ..shuffle(random);
-      newOpts = [for (final i in indexed) rawOpts[i]];
-      newCorrectScene = indexed.indexOf(drill.correctAnswerIndex);
-      if (drill.feedbackPerOption.length == rawOpts.length) {
-        newFeedback = [for (final i in indexed) drill.feedbackPerOption[i]];
-      }
-    }
-
-    return PreparedIdiomDrill(
-      source: drill,
-      reels: shuffledReels,
-      sceneOptions: newOpts,
-      correctSceneIndex: newCorrectScene < 0 ? 0 : newCorrectScene,
-      feedbackPerOption: newFeedback,
-    );
-  }
-}
-
-/// Reactive controller for the Idioms Practice Phase ("Idiom Reel Lock & Native Usage Filter").
+/// Reactive controller for the Idioms Practice Phase (Reel Lock, Usage Filter & Cold Recall).
 class IdiomsPracticeController {
   final int level;
   final IdiomsRepository _repository;
@@ -85,6 +32,12 @@ class IdiomsPracticeController {
   final ValueNotifier<int> missCount = ValueNotifier(0);
   final ValueNotifier<int> shakeCount = ValueNotifier(0);
   final ValueNotifier<bool> answerRevealed = ValueNotifier(false);
+  final ValueNotifier<String> typedAnswer = ValueNotifier('');
+  final ValueNotifier<bool> showMaskClue = ValueNotifier(false);
+  final ValueNotifier<bool> isRetryRound = ValueNotifier(false);
+  final ValueNotifier<int> retryCount = ValueNotifier(0);
+
+  final List<IdiomPracticeDrill> _missedSources = <IdiomPracticeDrill>[];
 
   IdiomsPracticeController({
     required this.level,
@@ -132,6 +85,7 @@ class IdiomsPracticeController {
     }
     if (hasChecked.value && isCorrect.value) return true;
     if (drill.source.isPhraseTumbler) return true;
+    if (drill.source.isBlindRecall) return typedAnswer.value.trim().isNotEmpty;
     return selectedSceneIndex.value != null;
   }
 
@@ -139,24 +93,30 @@ class IdiomsPracticeController {
     final drill = currentDrill;
     if (drill == null) return 'Check';
     if (hasChecked.value && isCorrect.value) {
-      return currentIndex.value >= drills.value.length - 1
-          ? 'Start test'
-          : 'Next drill';
+      if (currentIndex.value < drills.value.length - 1 ||
+          _missedSources.isNotEmpty) {
+        return 'Next drill';
+      }
+      return 'Start test';
     }
-    return drill.source.isPhraseTumbler ? 'Check phrase' : 'Check choice';
+    if (drill.source.isPhraseTumbler) return 'Check phrase';
+    if (drill.source.isBlindRecall) return 'Check answer';
+    return 'Check choice';
   }
 
   String get actionLabelKey {
     final drill = currentDrill;
     if (drill == null) return 'idioms_game.action_check';
     if (hasChecked.value && isCorrect.value) {
-      return currentIndex.value >= drills.value.length - 1
-          ? 'idioms_game.action_enter_mastery'
-          : 'idioms_game.action_next_drill';
+      if (currentIndex.value < drills.value.length - 1 ||
+          _missedSources.isNotEmpty) {
+        return 'idioms_game.action_next_drill';
+      }
+      return 'idioms_game.action_enter_mastery';
     }
-    return drill.source.isPhraseTumbler
-        ? 'idioms_game.action_lock_phrase'
-        : 'idioms_game.action_check_usage';
+    if (drill.source.isPhraseTumbler) return 'idioms_game.action_lock_phrase';
+    if (drill.source.isBlindRecall) return 'idioms_game.action_check';
+    return 'idioms_game.action_check_usage';
   }
 
   Future<void> load() async {
@@ -169,6 +129,9 @@ class IdiomsPracticeController {
         errorMessage.value = 'No practice drills found for Level $level.';
         drills.value = const [];
       } else {
+        _missedSources.clear();
+        isRetryRound.value = false;
+        retryCount.value = 0;
         drills.value = raw
             .map((d) => PreparedIdiomDrill.fromSource(d, _random))
             .toList();
@@ -186,7 +149,7 @@ class IdiomsPracticeController {
   void _setupDrill(int index) {
     currentIndex.value = index;
     final drill = drills.value[index];
-    // Start reels on non-all-correct position when choices allow so user actively spins.
+    // Start reels off-target when possible so the learner actively spins them.
     final initialPositions = <int>[];
     for (final slot in drill.reels) {
       if (slot.choices.length > 1) {
@@ -203,6 +166,11 @@ class IdiomsPracticeController {
     showHint.value = false;
     missCount.value = 0;
     answerRevealed.value = false;
+    typedAnswer.value = '';
+    showMaskClue.value = false;
+    if (isRetryRound.value) {
+      retryCount.value = drills.value.length - index;
+    }
   }
 
   void cycleReel(int reelIndex, int delta) {
@@ -217,21 +185,28 @@ class IdiomsPracticeController {
     final updated = List<int>.from(reelPositions.value);
     updated[reelIndex] = (updated[reelIndex] + delta + count) % count;
     reelPositions.value = updated;
-    if (hasChecked.value && !isCorrect.value) {
-      hasChecked.value = false;
-      feedbackText.value = null;
-    }
+    _clearWrongFeedback();
     _haptic?.selection();
   }
 
   void selectScene(int optionIndex) {
     if (hasChecked.value && isCorrect.value) return;
     selectedSceneIndex.value = optionIndex;
+    _clearWrongFeedback();
+    _haptic?.selection();
+  }
+
+  void setTypedAnswer(String value) {
+    if (hasChecked.value && isCorrect.value) return;
+    typedAnswer.value = value;
+    _clearWrongFeedback();
+  }
+
+  void _clearWrongFeedback() {
     if (hasChecked.value && !isCorrect.value) {
       hasChecked.value = false;
       feedbackText.value = null;
     }
-    _haptic?.selection();
   }
 
   void toggleHint() {
@@ -239,11 +214,27 @@ class IdiomsPracticeController {
     _haptic?.selection();
   }
 
+  void toggleMaskClue() {
+    showMaskClue.value = !showMaskClue.value;
+    _haptic?.selection();
+  }
+
+  void _recordMissedCurrent(IdiomPracticeDrill source) {
+    if (isRetryRound.value) return;
+    if (!_missedSources.contains(source)) {
+      _missedSources.add(source);
+    }
+  }
+
   void revealAnswer() {
     final drill = currentDrill;
     if (drill == null) return;
+    _recordMissedCurrent(drill.source);
     if (drill.source.isPhraseTumbler) {
       reelPositions.value = [for (final r in drill.reels) r.correctIndex];
+      feedbackText.value = 'Answer: "${drill.source.word}".';
+    } else if (drill.source.isBlindRecall) {
+      typedAnswer.value = drill.source.word;
       feedbackText.value = 'Answer: "${drill.source.word}".';
     } else {
       selectedSceneIndex.value = drill.correctSceneIndex;
@@ -263,6 +254,16 @@ class IdiomsPracticeController {
       stopTts();
       if (currentIndex.value < drills.value.length - 1) {
         _setupDrill(currentIndex.value + 1);
+      } else if (_missedSources.isNotEmpty) {
+        final retryBatch = _missedSources
+            .map((d) => PreparedIdiomDrill.fromSource(d, _random))
+            .toList();
+        _missedSources.clear();
+        isRetryRound.value = true;
+        retryCount.value = retryBatch.length;
+        drills.value = retryBatch;
+        _setupDrill(0);
+        _haptic?.selection();
       } else {
         _haptic?.success();
         onComplete();
@@ -282,36 +283,40 @@ class IdiomsPracticeController {
           break;
         }
       }
-      hasChecked.value = true;
-      isCorrect.value = allMatch;
-      if (allMatch) {
-        feedbackText.value = 'Right! "${drill.source.word}" is exact.';
-        _haptic?.success();
-      } else {
-        missCount.value = missCount.value + 1;
-        shakeCount.value = shakeCount.value + 1;
-        feedbackText.value = drill.source.feedbackIfWrong.isNotEmpty
-            ? drill.source.feedbackIfWrong
-            : 'Not quite — adjust the words to match the idiom.';
-        _haptic?.error();
-      }
+      final msg = allMatch
+          ? 'Right! "${drill.source.word}" is exact.'
+          : (drill.source.feedbackIfWrong.isNotEmpty
+                ? drill.source.feedbackIfWrong
+                : 'Not quite — adjust the words to match the idiom.');
+      _applyCheckResult(allMatch, drill.source, msg);
+    } else if (drill.source.isBlindRecall) {
+      final (matched, msg) = evaluateBlindIdiomAnswer(
+        typedAnswer.value,
+        drill.source.word,
+      );
+      _applyCheckResult(matched, drill.source, msg);
     } else {
       final chosen = selectedSceneIndex.value;
       if (chosen == null) return;
       final matched = chosen == drill.correctSceneIndex;
-      hasChecked.value = true;
-      isCorrect.value = matched;
-      final fb = (chosen >= 0 && chosen < drill.feedbackPerOption.length)
+      final msg = (chosen >= 0 && chosen < drill.feedbackPerOption.length)
           ? drill.feedbackPerOption[chosen]
           : (matched ? 'Natural usage!' : 'Try another message.');
-      feedbackText.value = fb;
-      if (matched) {
-        _haptic?.success();
-      } else {
-        missCount.value = missCount.value + 1;
-        shakeCount.value = shakeCount.value + 1;
-        _haptic?.error();
-      }
+      _applyCheckResult(matched, drill.source, msg);
+    }
+  }
+
+  void _applyCheckResult(bool matched, IdiomPracticeDrill source, String msg) {
+    hasChecked.value = true;
+    isCorrect.value = matched;
+    feedbackText.value = msg;
+    if (matched) {
+      _haptic?.success();
+    } else {
+      _recordMissedCurrent(source);
+      missCount.value = missCount.value + 1;
+      shakeCount.value = shakeCount.value + 1;
+      _haptic?.error();
     }
   }
 
@@ -344,5 +349,9 @@ class IdiomsPracticeController {
     missCount.dispose();
     shakeCount.dispose();
     answerRevealed.dispose();
+    typedAnswer.dispose();
+    showMaskClue.dispose();
+    isRetryRound.dispose();
+    retryCount.dispose();
   }
 }

@@ -9,6 +9,7 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_blind_card.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_scene_card.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_tumbler_card.dart';
 
@@ -83,6 +84,10 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
         _controller.showHint,
         _controller.missCount,
         _controller.shakeCount,
+        _controller.typedAnswer,
+        _controller.showMaskClue,
+        _controller.isRetryRound,
+        _controller.retryCount,
       ]),
       builder: (context, _) {
         final isLoading = _controller.isLoading.value;
@@ -135,7 +140,33 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
                   missCount: _controller.missCount.value,
                   shakeCount: _controller.shakeCount.value,
                   primaryColor: theme.primaryColor,
+                  isRetryRound: _controller.isRetryRound.value,
+                  retryCount: _controller.retryCount.value,
                   onCycleReel: _controller.cycleReel,
+                  onSpeak: _controller.speak,
+                  onRevealAnswer: _controller.revealAnswer,
+                )
+              : drill.source.isBlindRecall
+              ? IdiomsPracticeBlindCard(
+                  drill: drill,
+                  index: _controller.currentIndex.value,
+                  totalCount: _controller.drills.value.length,
+                  isRetryRound: _controller.isRetryRound.value,
+                  retryCount: _controller.retryCount.value,
+                  typedAnswer: _controller.typedAnswer.value,
+                  showMaskClue: _controller.showMaskClue.value,
+                  hasChecked: _controller.hasChecked.value,
+                  isCorrect: _controller.isCorrect.value,
+                  feedbackText: _controller.feedbackText.value,
+                  showHint: _controller.showHint.value,
+                  missCount: _controller.missCount.value,
+                  shakeCount: _controller.shakeCount.value,
+                  primaryColor: theme.primaryColor,
+                  onTypedChanged: _controller.setTypedAnswer,
+                  onToggleMaskClue: _controller.toggleMaskClue,
+                  onSubmitInput: () => _controller.handlePrimaryAction(
+                    onComplete: _finishPracticePhase,
+                  ),
                   onSpeak: _controller.speak,
                   onRevealAnswer: _controller.revealAnswer,
                 )
@@ -151,6 +182,8 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
                   missCount: _controller.missCount.value,
                   shakeCount: _controller.shakeCount.value,
                   primaryColor: theme.primaryColor,
+                  isRetryRound: _controller.isRetryRound.value,
+                  retryCount: _controller.retryCount.value,
                   onSelectScene: _controller.selectScene,
                   onSpeak: _controller.speak,
                   onRevealAnswer: _controller.revealAnswer,

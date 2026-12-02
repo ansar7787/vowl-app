@@ -20,6 +20,8 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
   final int missCount;
   final int shakeCount;
   final Color primaryColor;
+  final bool isRetryRound;
+  final int retryCount;
   final void Function(int reelIndex, int delta) onCycleReel;
   final ValueChanged<String>? onSpeak;
   final VoidCallback onRevealAnswer;
@@ -37,6 +39,8 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
     required this.missCount,
     required this.shakeCount,
     required this.primaryColor,
+    this.isRetryRound = false,
+    this.retryCount = 0,
     required this.onCycleReel,
     this.onSpeak,
     required this.onRevealAnswer,
@@ -59,6 +63,8 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
             modeTag: 'Exact phrase',
             cefr: src.cefr,
             primaryColor: primaryColor,
+            isRetryRound: isRetryRound,
+            retryCount: retryCount,
           ),
           SizedBox(height: 12.h),
           if (showHint && src.hint.isNotEmpty) ...[

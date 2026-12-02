@@ -10,6 +10,8 @@ class IdiomsPracticeHeader extends StatelessWidget {
   final String modeTag;
   final String cefr;
   final Color primaryColor;
+  final bool isRetryRound;
+  final int retryCount;
 
   const IdiomsPracticeHeader({
     super.key,
@@ -18,6 +20,8 @@ class IdiomsPracticeHeader extends StatelessWidget {
     required this.modeTag,
     required this.cefr,
     required this.primaryColor,
+    this.isRetryRound = false,
+    this.retryCount = 0,
   });
 
   @override
@@ -33,12 +37,14 @@ class IdiomsPracticeHeader extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Drill ${index + 1} of $totalCount • $modeTag',
+                isRetryRound
+                    ? '${context.tr('idioms_game.retry_badge', fallback: 'Fix missed')} • $retryCount left'
+                    : 'Drill ${index + 1} of $totalCount • $modeTag',
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w600,
-                  color: primaryColor,
+                  color: isRetryRound ? AppColors.amber500 : primaryColor,
                 ),
               ),
             ),

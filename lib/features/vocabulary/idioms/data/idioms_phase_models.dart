@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
 
@@ -11,6 +12,7 @@ class IdiomLearnItem {
   final int difficulty;
   final String word;
   final String topicTag;
+  final String visualMotif;
   final List<String> formulaParts;
   final String literalImage;
   final String figurativeMeaning;
@@ -31,6 +33,7 @@ class IdiomLearnItem {
     required this.difficulty,
     required this.word,
     required this.topicTag,
+    this.visualMotif = '',
     required this.formulaParts,
     required this.literalImage,
     required this.figurativeMeaning,
@@ -69,6 +72,7 @@ class IdiomLearnItem {
       difficulty: (json['difficulty'] as num?)?.toInt() ?? 1,
       word: word,
       topicTag: json['topicTag'] as String? ?? 'Daily Life',
+      visualMotif: json['visualMotif'] as String? ?? '',
       formulaParts: rawParts.isNotEmpty
           ? rawParts
           : (word.isNotEmpty ? word.split(' ') : const ['IDIOM']),
@@ -124,6 +128,7 @@ class IdiomPracticeDrill {
   final String question;
   final String sentencePrefix;
   final String sentenceSuffix;
+  final String firstLetterHint;
   final List<String> connectorWords;
   final List<IdiomReelSlot> reels;
   final List<String> options;
@@ -143,6 +148,7 @@ class IdiomPracticeDrill {
     required this.question,
     this.sentencePrefix = '',
     this.sentenceSuffix = '',
+    this.firstLetterHint = '',
     this.connectorWords = const [],
     this.reels = const [],
     this.options = const [],
@@ -154,6 +160,7 @@ class IdiomPracticeDrill {
   });
 
   bool get isPhraseTumbler => exerciseType == 'phraseTumbler';
+  bool get isBlindRecall => exerciseType == 'blindRecall';
 
   factory IdiomPracticeDrill.fromJson(
     Map<String, dynamic> json, {
@@ -182,6 +189,7 @@ class IdiomPracticeDrill {
       question: json['question'] as String? ?? '',
       sentencePrefix: json['sentencePrefix'] as String? ?? '',
       sentenceSuffix: json['sentenceSuffix'] as String? ?? '',
+      firstLetterHint: json['firstLetterHint'] as String? ?? '',
       connectorWords:
           (json['connectorWords'] as List<dynamic>?)
               ?.map((e) => e.toString())
@@ -268,4 +276,94 @@ List<IdiomPracticeDrill> parseIdiomsPracticeBatch(
     }
   }
   return interleaved;
+}
+
+/// Normalizes typed idiom strings for fair comparison (case/punctuation/spaces).
+String normalizeIdiomPhrase(String raw) {
+  return raw
+      .toLowerCase()
+      .replaceAll(RegExp(r"[^\w\s']"), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+}
+
+/// Compares typed answer against [expectedPhrase] and returns specific word coaching.
+(bool, String) evaluateBlindIdiomAnswer(String typed, String expectedPhrase) {
+  final actualWords = normalizeIdiomPhrase(
+    typed,
+  ).split(' ').where((w) => w.isNotEmpty).toList();
+  final expectedWords = normalizeIdiomPhrase(
+    expectedPhrase,
+  ).split(' ').where((w) => w.isNotEmpty).toList();
+
+  if (expectedWords.isEmpty) return (false, '');
+  if (actualWords.length == expectedWords.length) {
+    var exactCount = 0;
+    for (var i = 0; i < expectedWords.length; i++) {
+      if (actualWords[i] == expectedWords[i]) exactCount++;
+    }
+    if (exactCount == expectedWords.length) {
+      return (true, 'Right! "$expectedPhrase" is exact.');
+    }
+    return (
+      false,
+      '$exactCount/${expectedWords.length} words match — check exact wording.',
+    );
+  }
+  return (false, 'Use ${expectedWords.length} words to match this idiom.');
+}
+
+/// Prepared runtime copy of a Practice drill with shuffled choices.
+@immutable
+class PreparedIdiomDrill {
+  final IdiomPracticeDrill source;
+  final List<IdiomReelSlot> reels;
+  final List<String> sceneOptions;
+  final int correctSceneIndex;
+  final List<String> feedbackPerOption;
+
+  const PreparedIdiomDrill({
+    required this.source,
+    required this.reels,
+    required this.sceneOptions,
+    required this.correctSceneIndex,
+    required this.feedbackPerOption,
+  });
+
+  factory PreparedIdiomDrill.fromSource(
+    IdiomPracticeDrill drill,
+    Random random,
+  ) {
+    final shuffledReels = drill.reels.map((slot) {
+      if (slot.choices.length <= 1) return slot;
+      final indexed = List<int>.generate(slot.choices.length, (i) => i)
+        ..shuffle(random);
+      final newChoices = [for (final i in indexed) slot.choices[i]];
+      final newCorrect = indexed.indexOf(slot.correctIndex);
+      return IdiomReelSlot(choices: newChoices, correctIndex: newCorrect);
+    }).toList();
+
+    final rawOpts = drill.options;
+    var newOpts = rawOpts;
+    var newCorrectScene = drill.correctAnswerIndex;
+    var newFeedback = drill.feedbackPerOption;
+
+    if (rawOpts.length > 1) {
+      final indexed = List<int>.generate(rawOpts.length, (i) => i)
+        ..shuffle(random);
+      newOpts = [for (final i in indexed) rawOpts[i]];
+      newCorrectScene = indexed.indexOf(drill.correctAnswerIndex);
+      if (drill.feedbackPerOption.length == rawOpts.length) {
+        newFeedback = [for (final i in indexed) drill.feedbackPerOption[i]];
+      }
+    }
+
+    return PreparedIdiomDrill(
+      source: drill,
+      reels: shuffledReels,
+      sceneOptions: newOpts,
+      correctSceneIndex: newCorrectScene < 0 ? 0 : newCorrectScene,
+      feedbackPerOption: newFeedback,
+    );
+  }
 }

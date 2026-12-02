@@ -8,6 +8,7 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/pages/idioms_practice_screen.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_blind_card.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_scene_card.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_tumbler_card.dart';
 
@@ -62,6 +63,18 @@ void main() {
               "Literal dessert trap."
             ],
             "hint": "Look for figurative ease."
+          },
+          {
+            "exerciseType": "blindRecall",
+            "interactionType": "letterType",
+            "word": "PIECE OF CAKE",
+            "question": "Type the missing idiom from memory:",
+            "sentencePrefix": "After training, it'll be a",
+            "sentenceSuffix": ".",
+            "firstLetterHint": "p____ o_ c___",
+            "correctAnswer": "PIECE OF CAKE",
+            "hint": "Three words ending in cake.",
+            "feedbackIfWrong": "Always say piece of cake."
           }
         ]
       }
@@ -142,6 +155,34 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Natural usage!'), findsOneWidget);
+        expect(find.text('Next drill'), findsOneWidget);
+
+        // Advance to Drill 3 (Cold Recall — zero choices shown)
+        await tester.tap(find.text('Next drill'));
+        await tester.pumpAndSettle();
+        expect(find.byType(IdiomsPracticeBlindCard), findsOneWidget);
+        expect(find.text('Check answer'), findsOneWidget);
+
+        await tester.enterText(find.byType(TextField), 'piece of cake');
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Check answer'));
+        await tester.pumpAndSettle();
+        expect(find.text('Next drill'), findsOneWidget);
+
+        // Drill 1 had misses -> Mistake Retry Queue activates!
+        await tester.tap(find.text('Next drill'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Fix missed'), findsOneWidget);
+        expect(find.byType(IdiomsPracticeTumblerCard), findsOneWidget);
+
+        // Reveal/pass or cycle on retry round -> solve cleanly via Show answer isn't needed if already fixed, or tap Check phrase?
+        // Random(42) starts off-target, let's check phrase or spin reels:
+        await tester.tap(find.byIcon(Icons.chevron_right_rounded).first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(Icons.chevron_right_rounded).last);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Check phrase'));
+        await tester.pumpAndSettle();
         expect(find.text('Start test'), findsOneWidget);
       },
     );
