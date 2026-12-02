@@ -1,24 +1,35 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_practice_controller.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_practice_case_pairing.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_practice_clause_skeleton.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_practice_logic_radar.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_callout_banner.dart';
 
-/// Guided active practice screen for Academic Word: "Academic Register Gym".
-///
-/// Implements academic passage completion, register contrast selection (casual vs scholarly),
-/// and typing gap-fill exercises with immediate feedback before advancing to Mastery.
+/// Practice Phase screen for Academic Word ("Academic Precision Lab").
 class AcademicWordPracticeScreen extends StatefulWidget {
   final int level;
+  final AssetBundle? bundle;
+  final AcademicPracticeLoader? loader;
+  final VoidCallback? onPhaseComplete;
 
   const AcademicWordPracticeScreen({
     super.key,
     required this.level,
+    this.bundle,
+    this.loader,
+    this.onPhaseComplete,
   });
 
   @override
@@ -28,678 +39,353 @@ class AcademicWordPracticeScreen extends StatefulWidget {
 
 class _AcademicWordPracticeScreenState
     extends State<AcademicWordPracticeScreen> {
-  List<PracticeExercise> _exercises = const [
-    PracticeExercise(
-      exerciseType: 'academicPassage',
-      interactionType: 'choice',
-      question:
-          'Complete the scholarly passage in the field of Biology:\n\n"Marine biologists carefully [TARGET] water samples to determine how pollution levels have changed over the decade."',
-      options: [
-        'ANALYZE',
-        'DISCARD',
-        'ANNOUNCE',
-        'IGNORE',
-      ],
-      correctAnswerIndex: 0,
-      correctAnswer: 'ANALYZE',
-      feedbackPerOption: [
-        'Spot on! "ANALYZE" carries precise scholarly weight in Biology.',
-        'Not quite. "DISCARD" does not provide the appropriate academic register here.',
-        'Not quite. "ANNOUNCE" does not provide the appropriate academic register here.',
-        'Not quite. "IGNORE" does not provide the appropriate academic register here.',
-      ],
-      hint: 'DEFINITION: To examine something in detail in order to understand it.',
-    ),
-    PracticeExercise(
-      exerciseType: 'registerContrast',
-      interactionType: 'choice',
-      question:
-          'Which word elevates this sentence to formal academic register?\n\n"The research committee must _____ the preliminary data."',
-      options: [
-        'ANALYZE',
-        'CHECK OUT',
-        'MESS WITH',
-        'LOOK AT',
-      ],
-      correctAnswerIndex: 0,
-      correctAnswer: 'ANALYZE',
-      feedbackPerOption: [
-        'Correct! In formal scholarship, "ANALYZE" provides methodological precision.',
-        'Casual phrasing is inappropriate for formal academic discourse.',
-        'Casual phrasing is inappropriate for formal academic discourse.',
-        'Casual phrasing is inappropriate for formal academic discourse.',
-      ],
-      hint: 'Select the formal, scholarly term over informal phrasing.',
-    ),
-    PracticeExercise(
-      exerciseType: 'fillGap',
-      interactionType: 'typing',
-      sentence:
-          'Marine biologists carefully ______ water samples to determine how pollution levels have changed over the decade.',
-      question: 'Type the academic term that best completes the sentence:',
-      correctAnswer: 'ANALYZE',
-      hint: 'Starts with "A".',
-      feedbackIfWrong: 'The expected academic term is "ANALYZE".',
-    ),
-  ];
-
-  int _currentExerciseIndex = 0;
-
-  // Interaction state
-  final TextEditingController _textController = TextEditingController();
-  int? _selectedOptionIndex;
-  bool _hasChecked = false;
-  bool _isAnswerCorrect = false;
-  String? _feedbackText;
-  bool _showHint = false;
+  late final AcademicWordPracticeController _controller;
+  final ScrollController _scrollController = ScrollController();
+  final ValueNotifier<int> _shakeCount = ValueNotifier(0);
 
   @override
   void initState() {
     super.initState();
-    _loadPracticeExercises();
+    _controller = AcademicWordPracticeController(
+      bundle: widget.bundle,
+      loader: widget.loader,
+    );
+    _controller.load(widget.level);
   }
 
   @override
   void dispose() {
-    _textController.dispose();
+    _shakeCount.dispose();
+    _scrollController.dispose();
+    _controller.dispose();
     super.dispose();
   }
 
-  Future<void> _loadPracticeExercises() async {
-    try {
-      final batchIndex = ((widget.level - 1) ~/ 10) + 1;
-      final startLevel = (batchIndex - 1) * 10 + 1;
-      final endLevel = batchIndex * 10;
-      final path =
-          'assets/curriculum/vocabulary/academicWord_practice_${startLevel}_$endLevel.json';
-      final jsonStr = await rootBundle.loadString(path);
-      final data = jsonDecode(jsonStr) as Map<String, dynamic>;
-      final batch = PhasedQuestBatch.fromJson(data);
-
-      final levelQuests =
-          batch.quests.where((q) => q.level == widget.level).toList();
-      final allExercises = <PracticeExercise>[];
-      for (final q in (levelQuests.isNotEmpty ? levelQuests : batch.quests)) {
-        allExercises.addAll(q.exercises);
-      }
-
-      if (mounted && allExercises.isNotEmpty) {
-        setState(() {
-          _exercises = allExercises;
-        });
-      }
-    } catch (_) {
-      // Keeps initial fallback exercises
+  void _hapticSelection() {
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
     }
   }
 
-  void _onOptionSelected(int index) {
-    if (_hasChecked) return;
-    setState(() {
-      _selectedOptionIndex = index;
-    });
-  }
-
-  void _checkAnswer() {
-    if (_hasChecked) return;
-    final currentEx = _exercises[_currentExerciseIndex];
-
-    if (currentEx.interactionType == 'choice') {
-      final selected = _selectedOptionIndex;
-      if (selected == null) return;
-      final isCorrect = selected == currentEx.correctAnswerIndex;
-      final feedback = (selected < currentEx.feedbackPerOption.length)
-          ? currentEx.feedbackPerOption[selected]
-          : (isCorrect ? 'Correct!' : 'Try again!');
-
-      setState(() {
-        _hasChecked = true;
-        _isAnswerCorrect = isCorrect;
-        _feedbackText = feedback;
-      });
+  void _hapticOutcome(bool passed) {
+    if (!di.sl.isRegistered<HapticService>()) return;
+    if (passed) {
+      di.sl<HapticService>().success();
     } else {
-      // Typing
-      final input = _textController.text.trim().toLowerCase();
-      final expected = (currentEx.correctAnswer ?? '').trim().toLowerCase();
-      final isCorrect = input == expected;
-
-      setState(() {
-        _hasChecked = true;
-        _isAnswerCorrect = isCorrect;
-        _feedbackText = isCorrect
-            ? 'Spot on! You accurately recalled the scholarly term.'
-            : (currentEx.feedbackIfWrong ??
-                'Not quite. Expected: ${currentEx.correctAnswer}');
-      });
+      di.sl<HapticService>().error();
     }
   }
 
-  void _nextExercise() {
-    if (_currentExerciseIndex < _exercises.length - 1) {
-      setState(() {
-        _currentExerciseIndex++;
-        _selectedOptionIndex = null;
-        _hasChecked = false;
-        _isAnswerCorrect = false;
-        _feedbackText = null;
-        _showHint = false;
-        _textController.clear();
-      });
-    } else {
-      _finishPracticePhase();
+  void _handlePrimaryAction() {
+    final hasChecked = _controller.hasChecked.value;
+    final isCorrect = _controller.isCorrect.value;
+
+    if (!hasChecked) {
+      final passed = _controller.checkAnswer();
+      _hapticOutcome(passed);
+      if (!passed) {
+        _shakeCount.value = _shakeCount.value + 1;
+      }
+      return;
     }
+
+    if (!isCorrect) {
+      _hapticSelection();
+      _controller.retryCurrentExercise();
+      return;
+    }
+
+    final list = _controller.exercises.value;
+    if (_controller.currentIndex.value < list.length - 1) {
+      _hapticSelection();
+      _controller.nextExercise();
+      if (_scrollController.hasClients) {
+        _scrollController.jumpTo(0);
+      }
+      return;
+    }
+
+    _finishPracticePhase();
   }
 
   void _finishPracticePhase() {
     PhaseProgressRecorder.recordPhaseCompleted(
       context,
-      gameType: 'academicWord',
+      gameType: AcademicWordConstants.gameType,
       level: widget.level,
       phase: 'practice',
     );
-    final target =
-        '/game?category=vocabulary&gameType=academicWord&level=${widget.level}';
-    context.pushReplacement(target);
+    if (widget.onPhaseComplete != null) {
+      widget.onPhaseComplete!();
+      return;
+    }
+    context.pushReplacement(
+      '/game?category=${AcademicWordConstants.category}'
+      '&gameType=${AcademicWordConstants.gameType}&level=${widget.level}',
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final theme = LevelThemeHelper.getTheme('vocabulary', level: widget.level);
+    final theme = LevelThemeHelper.getTheme(
+      AcademicWordConstants.category,
+      level: widget.level,
+    );
     final primaryColor = theme.primaryColor;
 
-    if (_exercises.isEmpty) {
-      return PracticePhaseScaffold(
-        title: 'Academic Register Gym: Level ${widget.level}',
-        gameType: 'academicWord',
-        level: widget.level,
-        currentExerciseIndex: 0,
-        totalExercises: 1,
-        onComplete: _finishPracticePhase,
-        child: const Center(child: Text('No practice exercises available.')),
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        _controller.isLoading,
+        _controller.errorMessage,
+        _controller.exercises,
+        _controller.currentIndex,
+        _controller.showHint,
+        _controller.hasChecked,
+        _controller.isCorrect,
+        _controller.feedbackMessage,
+        _controller.activeChip,
+        _controller.caseAssignments,
+        _controller.assembledChunkIndices,
+        _controller.tappedTokenIndex,
+        _controller.flawSpotted,
+        _controller.selectedRepair,
+        _shakeCount,
+      ]),
+      builder: (context, _) {
+        final isLoading = _controller.isLoading.value;
+        final error = _controller.errorMessage.value;
+        final list = _controller.exercises.value;
+        final idx = _controller.currentIndex.value;
+        final ex = _controller.currentExercise;
+
+        final hasChecked = _controller.hasChecked.value;
+        final isCorrect = _controller.isCorrect.value;
+        final isLast = idx >= list.length - 1;
+
+        final String actionLabel;
+        final bool isActionEnabled;
+        if (isLoading || error != null || ex == null) {
+          actionLabel = 'Check Answer';
+          isActionEnabled = false;
+        } else if (!hasChecked) {
+          actionLabel = 'Check Answer';
+          isActionEnabled = _controller.canCheckCurrent;
+        } else if (!isCorrect) {
+          actionLabel = 'Try Again';
+          isActionEnabled = true;
+        } else {
+          actionLabel = isLast ? 'Enter Mastery Arena' : 'Next Exercise';
+          isActionEnabled = true;
+        }
+
+        return PracticePhaseScaffold(
+          title: 'Academic Precision Lab',
+          gameType: AcademicWordConstants.gameType,
+          level: widget.level,
+          currentExerciseIndex: idx,
+          totalExercises: list.isEmpty ? 1 : list.length,
+          isHintAvailable: !isLoading && ex != null && ex.hint.isNotEmpty,
+          onHint: () {
+            _hapticSelection();
+            _controller.toggleHint();
+          },
+          actionLabel: actionLabel,
+          isActionEnabled: isActionEnabled,
+          onComplete: _handlePrimaryAction,
+          child: _buildBody(
+            isLoading: isLoading,
+            error: error,
+            ex: ex,
+            idx: idx,
+            total: list.length,
+            primaryColor: primaryColor,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildBody({
+    required bool isLoading,
+    required String? error,
+    required AcademicPracticeExercise? ex,
+    required int idx,
+    required int total,
+    required Color primaryColor,
+  }) {
+    if (isLoading) {
+      return GameShimmerLoading(
+        key: const Key('academic_practice_shimmer'),
+        primaryColor: primaryColor,
       );
     }
 
-    final currentEx = _exercises[_currentExerciseIndex];
+    if (error != null || ex == null) {
+      return GameErrorView(
+        key: const Key('academic_practice_error'),
+        message: error ?? 'Could not load practice exercises.',
+        onRetry: () => _controller.load(widget.level),
+      );
+    }
 
-    return PracticePhaseScaffold(
-      title: 'Academic Register Gym',
-      gameType: 'academicWord',
-      level: widget.level,
-      currentExerciseIndex: _currentExerciseIndex,
-      totalExercises: _exercises.length,
-      onComplete: _finishPracticePhase,
-      child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final feedback = _controller.feedbackMessage.value;
+    final hasChecked = _controller.hasChecked.value;
+    final isCorrect = _controller.isCorrect.value;
+
+    return SingleChildScrollView(
+      controller: _scrollController,
+      padding: EdgeInsets.symmetric(
+        horizontal: AcademicWordConstants.horizontalPadding.w,
+        vertical: 12.h,
+      ),
+      child: ShakeableWrapper(
+        shakeCount: _shakeCount.value,
+        offset: 5.0,
+        duration: const Duration(milliseconds: 280),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Progress Header
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'EXERCISE ${_currentExerciseIndex + 1} OF ${_exercises.length}',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                    color: primaryColor,
+                Expanded(
+                  child: Text(
+                    'EXERCISE ${idx + 1} OF $total',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 11.5.sp,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.9,
+                      color: primaryColor,
+                    ),
                   ),
                 ),
-                if (currentEx.hint != null && currentEx.hint!.isNotEmpty)
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _showHint = !_showHint;
-                      });
-                    },
-                    child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                      decoration: BoxDecoration(
-                        color: primaryColor.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(12.r),
-                        border: Border.all(
-                          color: primaryColor.withValues(alpha: 0.3),
-                        ),
+                SizedBox(width: 8.w),
+                Flexible(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 4.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: primaryColor.withValues(
+                        alpha: isDark ? 0.16 : 0.09,
                       ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.lightbulb_outline_rounded,
-                            size: 14.r,
-                            color: primaryColor,
-                          ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            _showHint ? 'Hide Hint' : 'Hint',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w600,
-                              color: primaryColor,
-                            ),
-                          ),
-                        ],
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    child: Text(
+                      '${ex.word} • ${ex.academicField}',
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w700,
+                        color: primaryColor,
                       ),
                     ),
                   ),
+                ),
               ],
             ),
+            if (_controller.showHint.value && ex.hint.isNotEmpty) ...[
+              SizedBox(height: 10.h),
+              AcademicWordCalloutBanner(
+                key: const Key('academic_practice_hint_banner'),
+                icon: Icons.lightbulb_rounded,
+                accentColor: AcademicWordPalette.cautionAmber,
+                title: 'HINT',
+                message: ex.hint,
+              ),
+            ],
             SizedBox(height: 12.h),
-
-            // Hint Banner
-            if (_showHint &&
-                currentEx.hint != null &&
-                currentEx.hint!.isNotEmpty) ...[
-              Container(
-                margin: EdgeInsets.only(bottom: 12.h),
-                padding: EdgeInsets.all(12.r),
-                decoration: BoxDecoration(
-                  color: AppColors.amber500.withValues(
-                    alpha: isDark ? 0.15 : 0.08,
-                  ),
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: AppColors.amber500.withValues(alpha: 0.3),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.lightbulb_rounded,
-                      color: AppColors.amber400,
-                      size: 18.r,
-                    ),
-                    SizedBox(width: 8.w),
-                    Expanded(
-                      child: Text(
-                        currentEx.hint!,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w500,
-                          color: isDark
-                              ? AppColors.amber200
-                              : AppColors.amber900,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-
-            // Exercise Prompt Container
-            Container(
-              padding: EdgeInsets.all(16.r),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.slate900 : Colors.white,
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(
-                  color: isDark ? AppColors.slate800 : AppColors.slate200,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.04),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (currentEx.question != null) ...[
-                    Text(
-                      currentEx.question!,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
-                        height: 1.35,
-                        color: isDark ? Colors.white : AppColors.slate900,
-                      ),
-                    ),
-                  ],
-                  if (currentEx.sentence != null &&
-                      currentEx.sentence!.isNotEmpty) ...[
-                    SizedBox(height: 10.h),
-                    Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.all(12.r),
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? AppColors.slate950
-                            : AppColors.slate50,
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(
-                          color: isDark
-                              ? AppColors.slate800
-                              : AppColors.slate200,
-                        ),
-                      ),
-                      child: Text(
-                        currentEx.sentence!,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 14.sp,
-                          fontStyle: FontStyle.italic,
-                          fontWeight: FontWeight.w600,
-                          height: 1.4,
-                          color: isDark
-                              ? AppColors.slate200
-                              : AppColors.slate800,
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            SizedBox(height: 16.h),
-
-            // Exercise Inputs
-            if (currentEx.interactionType == 'choice') ...[
-              for (int idx = 0; idx < currentEx.options.length; idx++) ...[
-                Builder(
-                  builder: (context) {
-                    final opt = currentEx.options[idx];
-                    final isSelected = _selectedOptionIndex == idx;
-                    final isCorrectOption = idx == currentEx.correctAnswerIndex;
-
-                    Color borderColor = isDark
-                        ? AppColors.slate800
-                        : AppColors.slate200;
-                    Color bgColor =
-                        isDark ? AppColors.slate900 : Colors.white;
-
-                    if (_hasChecked) {
-                      if (isSelected) {
-                        borderColor = _isAnswerCorrect
-                            ? AppColors.emerald500
-                            : AppColors.rose500;
-                        bgColor = _isAnswerCorrect
-                            ? AppColors.emerald500.withValues(alpha: 0.15)
-                            : AppColors.rose500.withValues(alpha: 0.15);
-                      } else if (isCorrectOption) {
-                        borderColor = AppColors.emerald500;
-                        bgColor =
-                            AppColors.emerald500.withValues(alpha: 0.1);
-                      }
-                    } else if (isSelected) {
-                      borderColor = primaryColor;
-                      bgColor = primaryColor.withValues(alpha: 0.08);
-                    }
-
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: 10.h),
-                      child: InkWell(
-                        onTap: () => _onOptionSelected(idx),
-                        borderRadius: BorderRadius.circular(12.r),
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: 14.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: bgColor,
-                            borderRadius: BorderRadius.circular(12.r),
-                            border: Border.all(color: borderColor, width: 1.5),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 28.r,
-                                height: 28.r,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: isSelected
-                                      ? primaryColor
-                                      : (isDark
-                                          ? AppColors.slate800
-                                          : AppColors.slate100),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    String.fromCharCode(65 + idx),
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w700,
-                                      color: isSelected
-                                          ? Colors.white
-                                          : (isDark
-                                              ? AppColors.slate300
-                                              : AppColors.slate600),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 12.w),
-                              Expanded(
-                                child: Text(
-                                  opt,
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w600,
-                                    color: isDark
-                                        ? Colors.white
-                                        : AppColors.slate900,
-                                  ),
-                                ),
-                              ),
-                              if (_hasChecked && isSelected) ...[
-                                Icon(
-                                  _isAnswerCorrect
-                                      ? Icons.check_circle_rounded
-                                      : Icons.cancel_rounded,
-                                  color: _isAnswerCorrect
-                                      ? AppColors.emerald500
-                                      : AppColors.rose500,
-                                  size: 20.r,
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ] else ...[
-              // Typing Exercise
-              Container(
-                padding: EdgeInsets.all(16.r),
-                decoration: BoxDecoration(
-                  color: isDark ? AppColors.slate900 : Colors.white,
-                  borderRadius: BorderRadius.circular(16.r),
-                  border: Border.all(
-                    color: isDark ? AppColors.slate800 : AppColors.slate200,
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Type the academic term below:',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                        color: isDark ? AppColors.slate300 : AppColors.slate700,
-                      ),
-                    ),
-                    SizedBox(height: 10.h),
-                    TextField(
-                      controller: _textController,
-                      enabled: !_hasChecked,
-                      onChanged: (_) => setState(() {}),
-                      textCapitalization: TextCapitalization.characters,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white : AppColors.slate900,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: 'e.g. ANALYZE',
-                        hintStyle: TextStyle(
-                          color: isDark
-                              ? AppColors.slate500
-                              : AppColors.slate400,
-                          fontSize: 14.sp,
-                        ),
-                        filled: true,
-                        fillColor: isDark
-                            ? AppColors.slate950
-                            : AppColors.slate50,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                          borderSide: BorderSide(
-                            color: isDark
-                                ? AppColors.slate800
-                                : AppColors.slate300,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                          borderSide: BorderSide(
-                            color: primaryColor,
-                            width: 1.5,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+            _buildExerciseContent(ex, primaryColor),
+            if (feedback != null && feedback.isNotEmpty) ...[
+              SizedBox(height: 14.h),
+              AcademicWordCalloutBanner(
+                key: const Key('academic_practice_feedback_banner'),
+                icon: hasChecked
+                    ? (isCorrect
+                          ? Icons.check_circle_rounded
+                          : Icons.error_outline_rounded)
+                    : Icons.info_outline_rounded,
+                accentColor: hasChecked
+                    ? (isCorrect
+                          ? AcademicWordPalette.validEmerald
+                          : AcademicWordPalette.flawRose)
+                    : AcademicWordPalette.cautionAmber,
+                title: hasChecked
+                    ? (isCorrect ? 'WELL DONE' : 'TRY AGAIN')
+                    : 'RADAR CLUE',
+                message: feedback,
               ),
             ],
             SizedBox(height: 16.h),
-
-            // Feedback Card
-            if (_hasChecked && _feedbackText != null) ...[
-              Container(
-                padding: EdgeInsets.all(14.r),
-                decoration: BoxDecoration(
-                  color: _isAnswerCorrect
-                      ? AppColors.emerald500.withValues(
-                          alpha: isDark ? 0.15 : 0.08,
-                        )
-                      : AppColors.rose500.withValues(
-                          alpha: isDark ? 0.15 : 0.08,
-                        ),
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: _isAnswerCorrect
-                        ? AppColors.emerald500.withValues(alpha: 0.3)
-                        : AppColors.rose500.withValues(alpha: 0.3),
-                  ),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      _isAnswerCorrect
-                          ? Icons.check_circle_outline_rounded
-                          : Icons.error_outline_rounded,
-                      color: _isAnswerCorrect
-                          ? AppColors.emerald500
-                          : AppColors.rose500,
-                      size: 20.r,
-                    ),
-                    SizedBox(width: 10.w),
-                    Expanded(
-                      child: Text(
-                        _feedbackText!,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w600,
-                          color: _isAnswerCorrect
-                              ? (isDark
-                                  ? AppColors.emerald400
-                                  : AppColors.emerald950)
-                              : (isDark
-                                  ? AppColors.rose500
-                                  : AppColors.red900),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 16.h),
-            ],
-
-            // Action Button
-            if (!_hasChecked)
-              ElevatedButton(
-                onPressed: (currentEx.interactionType == 'choice'
-                        ? _selectedOptionIndex != null
-                        : _textController.text.trim().isNotEmpty)
-                    ? _checkAnswer
-                    : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryColor,
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor: isDark
-                      ? AppColors.slate800
-                      : AppColors.slate300,
-                  disabledForegroundColor: isDark
-                      ? AppColors.slate600
-                      : AppColors.slate500,
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                ),
-                child: Text(
-                  'Check Answer',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              )
-            else
-              ElevatedButton(
-                onPressed: _nextExercise,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryColor,
-                  foregroundColor: Colors.white,
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      _currentExerciseIndex < _exercises.length - 1
-                          ? 'Next Exercise'
-                          : 'Enter Mastery Arena 🏆',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    const Icon(Icons.arrow_forward_rounded, size: 18),
-                  ],
-                ),
-              ),
-            SizedBox(height: 24.h),
           ],
         ),
       ),
     );
+  }
+
+  Widget _buildExerciseContent(
+    AcademicPracticeExercise ex,
+    Color primaryColor,
+  ) {
+    switch (ex) {
+      case CasePairingExercise c:
+        return AcademicPracticeCasePairing(
+          exercise: c,
+          primaryColor: primaryColor,
+          activeChip: _controller.activeChip.value,
+          assignments: _controller.caseAssignments.value,
+          hasChecked: _controller.hasChecked.value,
+          isCorrect: _controller.isCorrect.value,
+          onChipTap: (chip) {
+            _hapticSelection();
+            _controller.selectChip(chip);
+          },
+          onScenarioTap: (scenarioKey) {
+            _hapticSelection();
+            _controller.assignScenario(scenarioKey);
+          },
+        );
+      case ClauseSkeletonExercise s:
+        return AcademicPracticeClauseSkeleton(
+          exercise: s,
+          primaryColor: primaryColor,
+          shuffledChunks: _controller.shuffledChunks.value,
+          assembledIndices: _controller.assembledChunkIndices.value,
+          hasChecked: _controller.hasChecked.value,
+          isCorrect: _controller.isCorrect.value,
+          onAvailableTap: (i) {
+            _hapticSelection();
+            _controller.tapAvailableChunk(i);
+          },
+          onRemoveAt: (pos) {
+            _hapticSelection();
+            _controller.removeAssembledChunkAt(pos);
+          },
+        );
+      case LogicRadarExercise r:
+        return AcademicPracticeLogicRadar(
+          exercise: r,
+          primaryColor: primaryColor,
+          tappedTokenIndex: _controller.tappedTokenIndex.value,
+          flawSpotted: _controller.flawSpotted.value,
+          selectedRepair: _controller.selectedRepair.value,
+          hasChecked: _controller.hasChecked.value,
+          isCorrect: _controller.isCorrect.value,
+          onTokenTap: (i) {
+            final spotted = _controller.tapRadarToken(i);
+            _hapticOutcome(spotted);
+            if (!spotted) {
+              _shakeCount.value = _shakeCount.value + 1;
+            }
+          },
+          onRepairTap: (repair) {
+            _hapticSelection();
+            _controller.selectRepairOption(repair);
+          },
+        );
+    }
   }
 }

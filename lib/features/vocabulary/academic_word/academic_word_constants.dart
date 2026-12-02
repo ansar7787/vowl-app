@@ -1,29 +1,58 @@
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 
-/// Visual color constants specific to the academic word game screen.
-abstract final class AcademicWordColors {
-  /// Dark card background color.
-  static const Color cardDark = AppColors.slate800;
+/// Design tokens, pacing constants, and asset paths for the Academic Word game.
+abstract final class AcademicWordConstants {
+  static const String gameType = 'academicWord';
+  static const String category = 'vocabulary';
 
-  /// Dark shard background color.
-  static const Color shardDark = AppColors.slate700;
+  /// Total seconds allocated per Mastery quest in Peer Review Blitz.
+  static const int masterySecondsPerQuest = 25;
 
-  /// Error indicator color for incorrect answer slots.
-  static const Color slotError = Colors.red;
+  /// Streak count required to activate a 2x / 3x combo multiplier badge.
+  static const int streakTier2 = 2;
+  static const int streakTier3 = 3;
+
+  /// Standard horizontal page margin matching Vowl layout guidelines.
+  static const double horizontalPadding = 16.0;
+
+  /// Minimum interactive touch target dimension for accessibility (48dp).
+  static const double minTouchTarget = 48.0;
+
+  static String learnAssetPath(int level) {
+    final batchIndex = ((level - 1) ~/ 10) + 1;
+    final startLevel = (batchIndex - 1) * 10 + 1;
+    final endLevel = batchIndex * 10;
+    return 'assets/curriculum/vocabulary/academicWord_learn_${startLevel}_$endLevel.json';
+  }
+
+  static String practiceAssetPath(int level) {
+    final batchIndex = ((level - 1) ~/ 10) + 1;
+    final startLevel = (batchIndex - 1) * 10 + 1;
+    final endLevel = batchIndex * 10;
+    return 'assets/curriculum/vocabulary/academicWord_practice_${startLevel}_$endLevel.json';
+  }
 }
 
-/// Localized fallback text strings for the academic word game interface.
-abstract final class AcademicWordStrings {
-  /// Prompt text displayed in an empty drop slot.
-  static const String slotPending = 'Drop word here';
-}
+/// Color helpers scoped to Academic Word phases.
+abstract final class AcademicWordPalette {
+  static const Color validEmerald = AppColors.emerald500;
+  static const Color flawRose = AppColors.rose500;
+  static const Color cautionAmber = AppColors.amber500;
+  static const Color infoIndigo = AppColors.indigo500;
 
-/// Breakpoint height thresholds for academic word layout responsiveness.
-abstract final class AcademicWordLayout {
-  /// Screen height breakpoint below which ultra-compact scaling is enabled.
-  static const double ultraCompactHeight = 420.0;
+  static Color cardSurface(bool isDark) =>
+      isDark ? AppColors.slate900 : Colors.white;
 
-  /// Screen height breakpoint below which compact scaling is enabled.
-  static const double compactHeight = 580.0;
+  static Color cardSubSurface(bool isDark) =>
+      isDark ? AppColors.slate800 : AppColors.slate50;
+
+  static Color cardBorder(bool isDark) =>
+      isDark ? AppColors.slate700 : AppColors.slate200;
+
+  static Color primaryText(bool isDark) =>
+      isDark ? Colors.white : AppColors.slate900;
+
+  static Color secondaryText(bool isDark) =>
+      isDark ? AppColors.slate300 : AppColors.slate600;
 }

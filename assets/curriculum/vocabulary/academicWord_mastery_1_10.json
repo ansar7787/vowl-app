@@ -3,726 +3,1328 @@
   "phase": "mastery",
   "batchIndex": 1,
   "levels": "1-10",
+  "cefr": "A2",
+  "difficulty": 1,
   "quests": [
     {
       "id": "VOC_ACADEMICWORD_L1_MASTERY_Q1",
       "level": 1,
-      "word": "ANALYZE",
-      "instruction": "Choose the word that best completes the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Marine biologists carefully [TARGET] water samples to determine how pollution levels have changed over the decade.",
-      "academicField": "Biology",
-      "collocations": [
-        "analyze data",
-        "closely analyze",
-        "analyze the results"
-      ],
-      "hint": "DEFINITION: To examine something in detail in order to understand it.",
+      "word": "METHOD",
+      "academicField": "Healthcare",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "The clinic introduced a faster [TARGET] for checking patients in before morning appointments.",
+      "contextSentence": "The clinic introduced a faster METHOD for checking patients in before morning appointments.",
+      "definition": "A planned, step-by-step way of doing a task or experiment.",
+      "meaningBreakdown": "/ˈmeθ.əd/ • Noun • Frame: method for + -ing",
+      "usageExample": "Engineers tested a safer method for cooling laptop batteries.",
       "options": [
-        "ANALYZE",
-        "DISCARD",
-        "ANNOUNCE",
-        "IGNORE"
+        "METHOD",
+        "ACCIDENT",
+        "RUMOR",
+        "EXCUSE"
       ],
-      "explanation": "ANALYZE describes the careful, detailed examination the biologists use to understand what the samples reveal about pollution — not throwing the samples away, making a public statement about them, or simply disregarding them.",
-      "correctAnswer": "ANALYZE",
-      "contextSentence": "Marine biologists carefully ANALYZE water samples to determine how pollution levels have changed over the decade."
+      "correctAnswer": "METHOD",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Engineers tested a safer method for cooling laptop batteries."
+      ],
+      "wrongCollocations": [
+        "The team followed a careful method to forgetting every safety rule.",
+        "FLAWED",
+        "Flawed grammar & logic: 'method' pairs with 'for + -ing' ('method for following'), not 'to forgetting'."
+      ],
+      "synonyms": [
+        "system",
+        "procedure"
+      ],
+      "antonyms": [
+        "guesswork",
+        "chaos"
+      ],
+      "hint": "Choose the noun meaning an organized step-by-step procedure.",
+      "explanation": "METHOD fits because patient check-in follows an organized step-by-step procedure.",
+      "textToSpeak": "METHOD"
     },
     {
       "id": "VOC_ACADEMICWORD_L1_MASTERY_Q2",
       "level": 1,
-      "word": "APPROACH",
-      "instruction": "Select the answer that fits the sentence best.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "The teacher tried a new [TARGET] to explain fractions after noticing that students kept making the same mistakes.",
-      "academicField": "Education",
-      "collocations": [
-        "take a new approach",
-        "practical approach",
-        "approach to teaching"
-      ],
-      "hint": "DEFINITION: A way of dealing with or thinking about something.",
+      "word": "RESULT",
+      "academicField": "Economics",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Rising shipping costs were a direct [TARGET] of severe winter storms across the port.",
+      "contextSentence": "Rising shipping costs were a direct RESULT of severe winter storms across the port.",
+      "definition": "Something that happens or is produced because of an earlier action.",
+      "meaningBreakdown": "/rɪˈzʌlt/ • Noun • Frame: a result of + cause",
+      "usageExample": "Lower energy bills were the result of upgrading the office windows.",
       "options": [
-        "APPROACH",
-        "SCHEDULE",
-        "PUNISHMENT",
-        "OUTCOME"
+        "RESULT",
+        "PROMISE",
+        "HABIT",
+        "SCHEDULE"
       ],
-      "explanation": "APPROACH names the particular way the teacher chose to handle the topic — a fresh way of teaching, not a fixed schedule, a form of discipline, or a result.",
-      "correctAnswer": "APPROACH",
-      "contextSentence": "The teacher tried a new APPROACH to explain fractions after noticing that students kept making the same mistakes."
+      "correctAnswer": "RESULT",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Lower energy bills were the result of upgrading the office windows."
+      ],
+      "wrongCollocations": [
+        "Lower energy bills were a clear result of sealing the drafty windows.",
+        "VALID",
+        "Valid claim! 'Result of + cause' expresses cause-and-effect accurately."
+      ],
+      "synonyms": [
+        "outcome",
+        "effect"
+      ],
+      "antonyms": [
+        "origin",
+        "cause"
+      ],
+      "hint": "Look for the noun meaning an outcome caused by an earlier event.",
+      "explanation": "RESULT links the higher shipping costs directly to the winter storms that caused them.",
+      "textToSpeak": "RESULT"
     },
     {
       "id": "VOC_ACADEMICWORD_L1_MASTERY_Q3",
       "level": 1,
-      "word": "FACTOR",
-      "instruction": "Pick the word that completes the sentence correctly.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Several key [TARGET]s, including interest rates and consumer confidence, determine whether a national economy grows or slows.",
-      "academicField": "Economics",
-      "collocations": [
-        "key factor",
-        "contributing factor",
-        "factor in the decision"
-      ],
-      "hint": "DEFINITION: One of several things that influences or contributes to a result.",
+      "word": "COMPARE",
+      "academicField": "Consumer Research",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Before choosing a solar panel brand, homeowners should [TARGET] warranty lengths and output ratings.",
+      "contextSentence": "Before choosing a solar panel brand, homeowners should COMPARE warranty lengths and output ratings.",
+      "definition": "To look at two or more things side by side to see how they are similar or different.",
+      "meaningBreakdown": "/kəmˈpeər/ • Verb • Frame: compare A with B",
+      "usageExample": "Researchers compared blood pressure levels across both study groups.",
       "options": [
-        "FACTOR",
-        "TREND",
-        "SYMPTOM",
-        "CONSEQUENCE"
+        "COMPARE",
+        "IGNORE",
+        "CANCEL",
+        "GUESS"
       ],
-      "explanation": "FACTOR labels each separate influence that contributes to economic growth — distinct from a pattern over time (TREND), a resulting effect (CONSEQUENCE), or a warning sign (SYMPTOM).",
-      "correctAnswer": "FACTOR",
-      "contextSentence": "Several key FACTORs, including interest rates and consumer confidence, determine whether a national economy grows or slows."
+      "correctAnswer": "COMPARE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Researchers compared blood pressure levels across both study groups."
+      ],
+      "wrongCollocations": [
+        "We should compare between the two train routes before booking.",
+        "FLAWED",
+        "Flawed grammar: do not use 'between' after 'compare' — say 'compare the two train routes'."
+      ],
+      "synonyms": [
+        "contrast",
+        "weigh"
+      ],
+      "antonyms": [
+        "ignore",
+        "separate"
+      ],
+      "hint": "Pick the verb meaning 'examine two or more options side by side'.",
+      "explanation": "COMPARE accurately describes checking warranties and ratings across brands before deciding.",
+      "textToSpeak": "COMPARE"
     },
     {
       "id": "VOC_ACADEMICWORD_L2_MASTERY_Q1",
       "level": 2,
-      "word": "EVIDENCE",
-      "instruction": "Choose the correct word for the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "The research team found strong [TARGET] linking regular exercise to improved memory in older adults.",
-      "academicField": "Psychology",
-      "collocations": [
-        "strong evidence",
-        "evidence suggests",
-        "supporting evidence"
-      ],
-      "hint": "DEFINITION: Facts or information that show whether something is true.",
+      "word": "REASON",
+      "academicField": "Public Policy",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "City officials asked the transit team to explain the primary [TARGET] for the sudden drop in bus riders.",
+      "contextSentence": "City officials asked the transit team to explain the primary REASON for the sudden drop in bus riders.",
+      "definition": "A fact or explanation that tells why something happened or why someone acted.",
+      "meaningBreakdown": "/ˈriː.zən/ • Noun • Frame: reason for + noun",
+      "usageExample": "High rent is a major reason young families move to nearby towns.",
       "options": [
-        "EVIDENCE",
-        "CLAIM",
-        "OPINION",
-        "RUMOR"
+        "REASON",
+        "RUMOR",
+        "REWARD",
+        "MISTAKE"
       ],
-      "explanation": "EVIDENCE points to the actual data the team gathered — a CLAIM is only an assertion, an OPINION is a personal judgment, and a RUMOR is unverified gossip, none of which carries the same proof.",
-      "correctAnswer": "EVIDENCE",
-      "contextSentence": "The research team found strong EVIDENCE linking regular exercise to improved memory in older adults."
+      "correctAnswer": "REASON",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "High rent is a major reason young families move to nearby towns."
+      ],
+      "wrongCollocations": [
+        "High textbook cost is a major reason students share digital copies.",
+        "VALID",
+        "Valid claim! 'Reason' clearly identifies the cause behind student behavior."
+      ],
+      "synonyms": [
+        "cause",
+        "motive"
+      ],
+      "antonyms": [
+        "outcome",
+        "consequence"
+      ],
+      "hint": "Choose the noun meaning an objective explanation for why something happened.",
+      "explanation": "REASON fits because officials need the actual cause behind fewer riders.",
+      "textToSpeak": "REASON"
     },
     {
       "id": "VOC_ACADEMICWORD_L2_MASTERY_Q2",
       "level": 2,
-      "word": "IDENTIFY",
-      "instruction": "Select the word that best fits the blank.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Using satellite images, scientists were able to [TARGET] three new areas of coral bleaching along the reef.",
-      "academicField": "Environmental Science",
-      "collocations": [
-        "identify a pattern",
-        "identify the cause",
-        "help identify"
-      ],
-      "hint": "DEFINITION: To recognize and name a specific thing.",
+      "word": "EFFECT",
+      "academicField": "Medicine",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Doctors monitored the patient closely to check the [TARGET] of the new allergy medicine.",
+      "contextSentence": "Doctors monitored the patient closely to check the EFFECT of the new allergy medicine.",
+      "definition": "A change that happens in someone or something because of an action or event.",
+      "meaningBreakdown": "/ɪˈfekt/ • Noun • Frame: effect of X / effect on Y",
+      "usageExample": "Screen brightness before bed can have a strong effect on sleep.",
       "options": [
-        "IDENTIFY",
-        "IGNORE",
-        "REPAIR",
-        "DESTROY"
+        "EFFECT",
+        "OPINION",
+        "REQUEST",
+        "TALENT"
       ],
-      "explanation": "IDENTIFY captures the act of recognizing and pinpointing the bleached areas from the images — the scientists were not fixing the damage, causing it, or overlooking it.",
-      "correctAnswer": "IDENTIFY",
-      "contextSentence": "Using satellite images, scientists were able to IDENTIFY three new areas of coral bleaching along the reef."
+      "correctAnswer": "EFFECT",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Screen brightness before bed can have a strong effect on sleep."
+      ],
+      "wrongCollocations": [
+        "Noise in open offices can have a strong affect on worker focus.",
+        "FLAWED",
+        "Flawed word form: after 'a strong', use the noun EFFECT, not the verb 'affect'."
+      ],
+      "synonyms": [
+        "impact",
+        "outcome"
+      ],
+      "antonyms": [
+        "origin",
+        "trigger"
+      ],
+      "hint": "Choose the noun meaning the change caused by the medicine.",
+      "explanation": "EFFECT is the noun needed after 'check the' to describe the medicine's impact.",
+      "textToSpeak": "EFFECT"
     },
     {
       "id": "VOC_ACADEMICWORD_L2_MASTERY_Q3",
       "level": 2,
-      "word": "OCCUR",
-      "instruction": "Choose the word that completes the sentence correctly.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Historians note that major shifts in trade routes often [TARGET] alongside changes in naval technology.",
-      "academicField": "History",
-      "collocations": [
-        "occur naturally",
-        "likely to occur",
-        "occur simultaneously"
-      ],
-      "hint": "DEFINITION: To happen or take place.",
+      "word": "REQUIRE",
+      "academicField": "Aviation",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "International flights [TARGET] passengers to show a valid passport before boarding.",
+      "contextSentence": "International flights REQUIRE passengers to show a valid passport before boarding.",
+      "definition": "To need something, or to make something mandatory by rule.",
+      "meaningBreakdown": "/rɪˈkwaɪər/ • Verb • Frame: require + person + to verb",
+      "usageExample": "Building codes require apartments to include working smoke alarms.",
       "options": [
-        "OCCUR",
-        "PAUSE",
-        "REVERSE",
-        "VANISH"
+        "REQUIRE",
+        "FORGET",
+        "DELAY",
+        "REFUSE"
       ],
-      "explanation": "OCCUR simply means that the shift takes place — it doesn't pause, disappear, or run backward.",
-      "correctAnswer": "OCCUR",
-      "contextSentence": "Historians note that major shifts in trade routes often OCCUR alongside changes in naval technology."
+      "correctAnswer": "REQUIRE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Building codes require apartments to include working smoke alarms."
+      ],
+      "wrongCollocations": [
+        "Safety laws require drivers to wear seat belts on highways.",
+        "VALID",
+        "Valid claim! 'Require + person + to verb' expresses a mandatory rule cleanly."
+      ],
+      "synonyms": [
+        "mandate",
+        "need"
+      ],
+      "antonyms": [
+        "forbid",
+        "excuse"
+      ],
+      "hint": "Choose the formal verb meaning 'make necessary by rule'.",
+      "explanation": "REQUIRE expresses that showing a passport is mandatory before boarding.",
+      "textToSpeak": "REQUIRE"
     },
     {
       "id": "VOC_ACADEMICWORD_L3_MASTERY_Q1",
       "level": 3,
-      "word": "SIGNIFICANT",
-      "instruction": "Pick the best word to complete the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "The therapy produced a [TARGET] improvement in patients' anxiety levels compared with those who received no treatment.",
-      "academicField": "Psychology",
-      "collocations": [
-        "statistically significant",
-        "significant difference",
-        "significant impact"
-      ],
-      "hint": "DEFINITION: Large or important enough to be noticed or to matter.",
+      "word": "PROCESS",
+      "academicField": "Manufacturing",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Training a service dog is a patient [TARGET] that takes nearly two years of steady practice.",
+      "contextSentence": "Training a service dog is a patient PROCESS that takes nearly two years of steady practice.",
+      "definition": "A series of connected steps or natural changes that lead to a result.",
+      "meaningBreakdown": "/ˈprɒs.es/ • Noun • Frame: process of + -ing",
+      "usageExample": "Hiring new nurses follows a three-step interview process.",
       "options": [
-        "SIGNIFICANT",
-        "MINOR",
-        "IDENTICAL",
-        "TEMPORARY"
+        "PROCESS",
+        "BUILDING",
+        "TICKET",
+        "SECRET"
       ],
-      "explanation": "SIGNIFICANT marks a difference large enough to matter, unlike a MINOR change, an IDENTICAL result, or one that fades away (TEMPORARY).",
-      "correctAnswer": "SIGNIFICANT",
-      "contextSentence": "The therapy produced a SIGNIFICANT improvement in patients' anxiety levels compared with those who received no treatment."
+      "correctAnswer": "PROCESS",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Hiring new nurses follows a three-step interview process."
+      ],
+      "wrongCollocations": [
+        "Learning to read sheet music is a slow process to mastering.",
+        "FLAWED",
+        "Flawed grammar: say 'a slow process OF mastering', not 'to mastering'."
+      ],
+      "synonyms": [
+        "sequence",
+        "workflow"
+      ],
+      "antonyms": [
+        "halt",
+        "standstill"
+      ],
+      "hint": "Pick the noun for a connected series of steps over time.",
+      "explanation": "PROCESS captures the multi-year series of stages needed to train a service dog.",
+      "textToSpeak": "PROCESS"
     },
     {
       "id": "VOC_ACADEMICWORD_L3_MASTERY_Q2",
       "level": 3,
-      "word": "PROCESS",
-      "instruction": "Select the correct word.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Photosynthesis is the [TARGET] by which plants convert sunlight into chemical energy.",
-      "academicField": "Biology",
-      "collocations": [
-        "complex process",
-        "process of converting",
-        "undergo a process"
-      ],
-      "hint": "DEFINITION: A series of actions or steps taken to achieve a result.",
+      "word": "DATA",
+      "academicField": "Urban Planning",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Traffic sensors gather real-time [TARGET] on bus speeds across busy intersections.",
+      "contextSentence": "Traffic sensors gather real-time DATA on bus speeds across busy intersections.",
+      "definition": "Facts, measurements, or numbers collected for study or decisions.",
+      "meaningBreakdown": "/ˈdeɪ.tə/ • Noun (uncountable) • gather/check data",
+      "usageExample": "Retail stores use sales data to plan winter stock.",
       "options": [
-        "PROCESS",
-        "PRODUCT",
-        "MATERIAL",
-        "INGREDIENT"
+        "DATA",
+        "WISHES",
+        "STORIES",
+        "EXCUSES"
       ],
-      "explanation": "PROCESS names the sequence of steps involved in converting sunlight into energy — not the finished PRODUCT, a raw MATERIAL, or a single INGREDIENT.",
-      "correctAnswer": "PROCESS",
-      "contextSentence": "Photosynthesis is the PROCESS by which plants convert sunlight into chemical energy."
+      "correctAnswer": "DATA",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Retail stores use sales data to plan winter stock."
+      ],
+      "wrongCollocations": [
+        "Fitness watches record daily heart-rate data during workouts.",
+        "VALID",
+        "Valid claim! Heart-rate measurements are concrete, objective data."
+      ],
+      "synonyms": [
+        "figures",
+        "metrics"
+      ],
+      "antonyms": [
+        "rumor",
+        "guesswork"
+      ],
+      "hint": "Choose the noun meaning collected measurements or numbers.",
+      "explanation": "DATA names the objective bus-speed measurements collected by sensors.",
+      "textToSpeak": "DATA"
     },
     {
       "id": "VOC_ACADEMICWORD_L3_MASTERY_Q3",
       "level": 3,
-      "word": "REQUIRE",
-      "instruction": "Choose the word that fits best.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Most graduate programs [TARGET] applicants to submit letters of recommendation along with their transcripts.",
-      "academicField": "Education",
-      "collocations": [
-        "require applicants to",
-        "legally required",
-        "required documentation"
-      ],
-      "hint": "DEFINITION: To need something or make it necessary.",
+      "word": "TOPIC",
+      "academicField": "Journalism",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Clean drinking water remained the central [TARGET] throughout the two-day conference.",
+      "contextSentence": "Clean drinking water remained the central TOPIC throughout the two-day conference.",
+      "definition": "The main subject that a speech, article, or discussion is about.",
+      "meaningBreakdown": "/ˈtɒp.ɪk/ • Noun • Frame: on topic / central topic",
+      "usageExample": "Remote work policies are a popular topic in business magazines.",
       "options": [
-        "REQUIRE",
-        "FORBID",
-        "EXCUSE",
-        "DELAY"
+        "TOPIC",
+        "INJURY",
+        "NOISE",
+        "PAYMENT"
       ],
-      "explanation": "REQUIRE shows that the letters are a necessary part of the application, the opposite of being forbidden, excused, or postponed.",
-      "correctAnswer": "REQUIRE",
-      "contextSentence": "Most graduate programs REQUIRE applicants to submit letters of recommendation along with their transcripts."
+      "correctAnswer": "TOPIC",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Remote work policies are a popular topic in business magazines."
+      ],
+      "wrongCollocations": [
+        "The speaker tried to discuss about the main topic in ten minutes.",
+        "FLAWED",
+        "Flawed grammar: 'discuss' takes a direct object ('discuss the main topic'), never 'discuss about'."
+      ],
+      "synonyms": [
+        "subject",
+        "theme"
+      ],
+      "antonyms": [
+        "digression",
+        "aside"
+      ],
+      "hint": "Select the noun meaning the central subject of discussion.",
+      "explanation": "TOPIC names the main subject discussed throughout the conference.",
+      "textToSpeak": "TOPIC"
     },
     {
       "id": "VOC_ACADEMICWORD_L4_MASTERY_Q1",
       "level": 4,
-      "word": "METHOD",
-      "instruction": "Choose the word that best completes the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "The engineers developed a new [TARGET] for compressing video files without losing picture quality.",
-      "academicField": "Computer Science",
-      "collocations": [
-        "develop a method",
-        "effective method",
-        "method for analyzing"
-      ],
-      "hint": "DEFINITION: A particular way of doing something, especially a systematic one.",
+      "word": "PROVE",
+      "academicField": "Forensics",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Lab tests helped [TARGET] that the old paint contained zero harmful lead.",
+      "contextSentence": "Lab tests helped PROVE that the old paint contained zero harmful lead.",
+      "definition": "To show clearly with facts or tests that something is true.",
+      "meaningBreakdown": "/pruːv/ • Verb • Noun form: proof",
+      "usageExample": "Clear attendance logs proved that the safety drill finished in four minutes.",
       "options": [
-        "METHOD",
-        "OUTCOME",
-        "COMPLAINT",
-        "WARNING"
+        "PROVE",
+        "IMAGINE",
+        "POSTPONE",
+        "HIDE"
       ],
-      "explanation": "METHOD refers to the systematic technique the engineers created, not a result (OUTCOME), a grievance (COMPLAINT), or an alert (WARNING).",
-      "correctAnswer": "METHOD",
-      "contextSentence": "The engineers developed a new METHOD for compressing video files without losing picture quality."
+      "correctAnswer": "PROVE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Clear attendance logs proved that the safety drill finished in four minutes."
+      ],
+      "wrongCollocations": [
+        "Signed lab records prove that the water filter works properly.",
+        "VALID",
+        "Valid claim! Lab records provide objective proof."
+      ],
+      "synonyms": [
+        "verify",
+        "confirm"
+      ],
+      "antonyms": [
+        "disprove",
+        "doubt"
+      ],
+      "hint": "Pick the verb meaning 'demonstrate to be true using tests'.",
+      "explanation": "PROVE means lab tests showed with certainty that the paint was lead-free.",
+      "textToSpeak": "PROVE"
     },
     {
       "id": "VOC_ACADEMICWORD_L4_MASTERY_Q2",
       "level": 4,
-      "word": "CONCLUDE",
-      "instruction": "Select the answer that completes the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "After reviewing survey responses from over a thousand households, the researchers [TARGET] that income has little effect on reported happiness.",
-      "academicField": "Sociology",
-      "collocations": [
-        "researchers conclude",
-        "conclude that",
-        "safely conclude"
-      ],
-      "hint": "DEFINITION: To decide something is true after considering the evidence.",
+      "word": "FACT",
+      "academicField": "Media Literacy",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Editors check every date and quote to separate verified [TARGET] from online rumor.",
+      "contextSentence": "Editors check every date and quote to separate verified FACT from online rumor.",
+      "definition": "Something known and verified to be true rather than guessed.",
+      "meaningBreakdown": "/fækt/ • Noun • Adj: factual",
+      "usageExample": "Good journalism separates checked fact from personal opinion.",
       "options": [
-        "CONCLUDE",
-        "ASSUME",
-        "QUESTION",
-        "IGNORE"
+        "FACT",
+        "FICTION",
+        "GOSSIP",
+        "MYSTERY"
       ],
-      "explanation": "CONCLUDE reflects a judgment reached after weighing the survey data, unlike simply ASSUMING something without evidence, QUESTIONING it, or disregarding it.",
-      "correctAnswer": "CONCLUDE",
-      "contextSentence": "After reviewing survey responses from over a thousand households, the researchers CONCLUDE that income has little effect on reported happiness."
+      "correctAnswer": "FACT",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Good journalism separates checked fact from personal opinion."
+      ],
+      "wrongCollocations": [
+        "The report skipped checking the fact which costs doubled last winter.",
+        "FLAWED",
+        "Flawed grammar: use 'the fact THAT costs doubled', not 'the fact which'."
+      ],
+      "synonyms": [
+        "truth",
+        "reality"
+      ],
+      "antonyms": [
+        "fiction",
+        "rumor"
+      ],
+      "hint": "Choose the noun meaning verified, checked truth.",
+      "explanation": "FACT directly contrasts with 'online rumor' when editors verify dates and quotes.",
+      "textToSpeak": "FACT"
     },
     {
       "id": "VOC_ACADEMICWORD_L4_MASTERY_Q3",
       "level": 4,
-      "word": "ACCURATE",
-      "instruction": "Pick the word that fits the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Doctors need [TARGET] patient records to avoid prescribing medications that could cause harmful interactions.",
-      "academicField": "Public Health",
-      "collocations": [
-        "accurate data",
-        "accurate information",
-        "highly accurate"
-      ],
-      "hint": "DEFINITION: Correct and free from errors.",
+      "word": "DETAIL",
+      "academicField": "Architecture",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Please describe the repair steps in [TARGET] so the night shift can follow them safely.",
+      "contextSentence": "Please describe the repair steps in DETAIL so the night shift can follow them safely.",
+      "definition": "An individual small fact, part, or feature of something larger.",
+      "meaningBreakdown": "/ˈdiː.teɪl/ • Noun • Frame: in detail (no plural s)",
+      "usageExample": "Her resume highlights strong attention to detail in financial audits.",
       "options": [
-        "ACCURATE",
-        "OUTDATED",
-        "INCOMPLETE",
-        "DUPLICATE"
+        "DETAIL",
+        "SILENCE",
+        "SURPRISE",
+        "DOUBT"
       ],
-      "explanation": "ACCURATE stresses that the records must be correct and up to date, as opposed to being OUTDATED, missing information (INCOMPLETE), or simply copied (DUPLICATE).",
-      "correctAnswer": "ACCURATE",
-      "contextSentence": "Doctors need ACCURATE patient records to avoid prescribing medications that could cause harmful interactions."
+      "correctAnswer": "DETAIL",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Her resume highlights strong attention to detail in financial audits."
+      ],
+      "wrongCollocations": [
+        "The technician explained the wiring steps in detail before leaving.",
+        "VALID",
+        "Valid claim! 'In detail' (singular) is completely natural and accurate."
+      ],
+      "synonyms": [
+        "specific",
+        "feature"
+      ],
+      "antonyms": [
+        "overview",
+        "summary"
+      ],
+      "hint": "Pick the noun used in the phrase 'in ___' meaning thoroughly.",
+      "explanation": "DETAIL completes the fixed academic phrase 'in detail' (thoroughly, step by step).",
+      "textToSpeak": "DETAIL"
     },
     {
       "id": "VOC_ACADEMICWORD_L5_MASTERY_Q1",
       "level": 5,
-      "word": "RESPOND",
-      "instruction": "Choose the correct word.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "In the experiment, plant roots [TARGET] to the pull of gravity within hours by curving steadily downward.",
-      "academicField": "Biology",
-      "collocations": [
-        "respond to stimuli",
-        "quick to respond",
-        "respond accordingly"
-      ],
-      "hint": "DEFINITION: To react to something in a particular way.",
+      "word": "PURPOSE",
+      "academicField": "Education",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "The main [TARGET] of the orientation week is to help new students find campus labs easily.",
+      "contextSentence": "The main PURPOSE of the orientation week is to help new students find campus labs easily.",
+      "definition": "The goal or intended reason why something exists or is done.",
+      "meaningBreakdown": "/ˈpɜː.pəs/ • Noun • Frame: purpose of + noun",
+      "usageExample": "Each chapter opens with a short box stating its learning purpose.",
       "options": [
-        "RESPOND",
-        "IGNORE",
-        "RESIST",
-        "REVERSE"
+        "PURPOSE",
+        "MISTAKE",
+        "DELAY",
+        "RUMOR"
       ],
-      "explanation": "RESPOND captures the root's reaction to the pull of gravity; growing downward is a reaction, so it can't IGNORE, RESIST, or REVERSE the force it's answering to.",
-      "correctAnswer": "RESPOND",
-      "contextSentence": "In the experiment, plant roots RESPOND to the pull of gravity within hours by curving steadily downward."
+      "correctAnswer": "PURPOSE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Each chapter opens with a short box stating its learning purpose."
+      ],
+      "wrongCollocations": [
+        "She highlighted the key definitions by purpose before the quiz.",
+        "FLAWED",
+        "Flawed preposition: say 'ON purpose' (or 'purposely'), never 'by purpose'."
+      ],
+      "synonyms": [
+        "aim",
+        "goal"
+      ],
+      "antonyms": [
+        "accident",
+        "chance"
+      ],
+      "hint": "Choose the noun meaning the intended goal of an activity.",
+      "explanation": "PURPOSE states why orientation week exists — helping new students navigate campus.",
+      "textToSpeak": "PURPOSE"
     },
     {
       "id": "VOC_ACADEMICWORD_L5_MASTERY_Q2",
       "level": 5,
-      "word": "SOURCE",
-      "instruction": "Select the best word for the blank.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Historians treat the diary as a valuable primary [TARGET] because it was written by someone who witnessed the event firsthand.",
-      "academicField": "History",
-      "collocations": [
-        "primary source",
-        "reliable source",
-        "source of information"
-      ],
-      "hint": "DEFINITION: A document or person providing firsthand information or evidence.",
+      "word": "SOLVE",
+      "academicField": "Logistics",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Automated barcode scanners helped the warehouse [TARGET] its chronic shipping delays.",
+      "contextSentence": "Automated barcode scanners helped the warehouse SOLVE its chronic shipping delays.",
+      "definition": "To find the answer to a problem, puzzle, or difficult situation.",
+      "meaningBreakdown": "/sɒlv/ • Verb • Noun: solution",
+      "usageExample": "Adding bike racks solved parking crowding outside the library.",
       "options": [
-        "SOURCE",
-        "SUMMARY",
-        "OPINION",
-        "COPY"
+        "SOLVE",
+        "WORSEN",
+        "IGNORE",
+        "REPEAT"
       ],
-      "explanation": "SOURCE marks the diary as original firsthand material, unlike a later SUMMARY of events, a personal OPINION, or a COPY of another document.",
-      "correctAnswer": "SOURCE",
-      "contextSentence": "Historians treat the diary as a valuable primary SOURCE because it was written by someone who witnessed the event firsthand."
+      "correctAnswer": "SOLVE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Adding bike racks solved parking crowding outside the library."
+      ],
+      "wrongCollocations": [
+        "Clear checklists help teams solve recurring packing mistakes quickly.",
+        "VALID",
+        "Valid claim! 'Solve' pairs naturally with fixing recurring problems."
+      ],
+      "synonyms": [
+        "resolve",
+        "fix"
+      ],
+      "antonyms": [
+        "cause",
+        "worsen"
+      ],
+      "hint": "Select the verb meaning 'find a working fix for a problem'.",
+      "explanation": "SOLVE fits because barcode scanners fixed the shipping delays.",
+      "textToSpeak": "SOLVE"
     },
     {
       "id": "VOC_ACADEMICWORD_L5_MASTERY_Q3",
       "level": 5,
-      "word": "RELEVANT",
-      "instruction": "Choose the word that best completes the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "The professor asked students to cite only sources [TARGET] to their specific research question, not general background reading.",
-      "academicField": "Education",
-      "collocations": [
-        "relevant information",
-        "directly relevant",
-        "relevant to the topic"
-      ],
-      "hint": "DEFINITION: Closely connected to the matter at hand.",
+      "word": "EXPLAIN",
+      "academicField": "Physics",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "The museum guide used a small model to [TARGET] how ocean tides rise and fall.",
+      "contextSentence": "The museum guide used a small model to EXPLAIN how ocean tides rise and fall.",
+      "definition": "To make an idea or situation clear by describing how or why it works.",
+      "meaningBreakdown": "/ɪkˈspleɪn/ • Verb • Frame: explain X to someone",
+      "usageExample": "Short animations explain complex engine parts clearly.",
       "options": [
-        "RELEVANT",
-        "RARE",
-        "ANONYMOUS",
-        "EXPENSIVE"
+        "EXPLAIN",
+        "HIDE",
+        "BLOCK",
+        "CANCEL"
       ],
-      "explanation": "RELEVANT signals sources that directly relate to the research question, not ones that are simply RARE, ANONYMOUS, or costly to access.",
-      "correctAnswer": "RELEVANT",
-      "contextSentence": "The professor asked students to cite only sources RELEVANT to their specific research question, not general background reading."
+      "correctAnswer": "EXPLAIN",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Short animations explain complex engine parts clearly."
+      ],
+      "wrongCollocations": [
+        "Can you explain me how the new attendance app works?",
+        "FLAWED",
+        "Flawed grammar: never say 'explain me' — say 'explain TO me how the app works'."
+      ],
+      "synonyms": [
+        "clarify",
+        "describe"
+      ],
+      "antonyms": [
+        "confuse",
+        "obscure"
+      ],
+      "hint": "Choose the verb meaning 'make clear how something works'.",
+      "explanation": "EXPLAIN describes using a model to make ocean tides clear to visitors.",
+      "textToSpeak": "EXPLAIN"
     },
     {
       "id": "VOC_ACADEMICWORD_L6_MASTERY_Q1",
       "level": 6,
-      "word": "ESTIMATE",
-      "instruction": "Pick the word that fits.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Using tree ring data, scientists [TARGET] that the drought lasted nearly a decade.",
-      "academicField": "Environmental Science",
-      "collocations": [
-        "estimate the cost",
-        "roughly estimate",
-        "scientists estimate"
-      ],
-      "hint": "DEFINITION: To roughly calculate or judge the value or amount of something.",
+      "word": "EVIDENCE",
+      "academicField": "Archaeology",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Pottery shards found below the floor offered solid [TARGET] of an older settlement.",
+      "contextSentence": "Pottery shards found below the floor offered solid EVIDENCE of an older settlement.",
+      "definition": "Facts, data, or objects that help show whether something is true.",
+      "meaningBreakdown": "/ˈev.ɪ.dəns/ • Noun (uncountable) • no plural s",
+      "usageExample": "Water tests gave clear evidence that the well was safe to drink from.",
       "options": [
-        "ESTIMATE",
-        "DENY",
-        "DISPROVE",
-        "GUARANTEE"
+        "EVIDENCE",
+        "RUMOR",
+        "WISH",
+        "EXCITEMENT"
       ],
-      "explanation": "ESTIMATE reflects a reasoned approximation based on the tree ring data, not a flat denial, a disproof, or an absolute guarantee.",
-      "correctAnswer": "ESTIMATE",
-      "contextSentence": "Using tree ring data, scientists ESTIMATE that the drought lasted nearly a decade."
+      "correctAnswer": "EVIDENCE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Water tests gave clear evidence that the well was safe to drink from."
+      ],
+      "wrongCollocations": [
+        "Soil layers gave scientists solid evidence of ancient floods.",
+        "VALID",
+        "Valid claim! Uncountable 'evidence of + noun' is both natural and accurate."
+      ],
+      "synonyms": [
+        "proof",
+        "data"
+      ],
+      "antonyms": [
+        "guess",
+        "rumor"
+      ],
+      "hint": "Select the uncountable noun meaning proof showing something is true.",
+      "explanation": "EVIDENCE names the physical proof from pottery shards that supports an older settlement.",
+      "textToSpeak": "EVIDENCE"
     },
     {
       "id": "VOC_ACADEMICWORD_L6_MASTERY_Q2",
       "level": 6,
-      "word": "CONSIST",
-      "instruction": "Choose the correct word.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "A typical animal cell [TARGET]s of a nucleus, cytoplasm, and an outer membrane.",
-      "academicField": "Biology",
-      "collocations": [
-        "consist of",
-        "largely consist of",
-        "consist primarily of"
-      ],
-      "hint": "DEFINITION: To be made up of particular parts.",
+      "word": "CREATE",
+      "academicField": "Urban Design",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Wide sidewalks and shade trees help [TARGET] safer walking routes around schools.",
+      "contextSentence": "Wide sidewalks and shade trees help CREATE safer walking routes around schools.",
+      "definition": "To make something new exist, or to cause a new situation.",
+      "meaningBreakdown": "/kriˈeɪt/ • Verb • Noun: creation / Adj: creative",
+      "usageExample": "Clear onboarding guides create smoother first weeks for new hires.",
       "options": [
-        "CONSIST",
-        "VANISH",
-        "DIVIDE",
-        "EXPAND"
+        "CREATE",
+        "DESTROY",
+        "LOSE",
+        "DELAY"
       ],
-      "explanation": "CONSIST OF signals what the cell is made up of; VANISH, DIVIDE, and EXPAND don't naturally combine with \"of\" to list components.",
-      "correctAnswer": "CONSIST",
-      "contextSentence": "A typical animal cell CONSISTs of a nucleus, cytoplasm, and an outer membrane."
+      "correctAnswer": "CREATE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Clear onboarding guides create smoother first weeks for new hires."
+      ],
+      "wrongCollocations": [
+        "The group copyed an original training schedule from scratch.",
+        "FLAWED",
+        "Flawed logic: building something 'from scratch' is CREATE, not 'copyed'."
+      ],
+      "synonyms": [
+        "build",
+        "generate"
+      ],
+      "antonyms": [
+        "destroy",
+        "eliminate"
+      ],
+      "hint": "Pick the verb meaning 'produce or bring into existence'.",
+      "explanation": "CREATE fits because trees and wide sidewalks produce safer walking routes.",
+      "textToSpeak": "CREATE"
     },
     {
       "id": "VOC_ACADEMICWORD_L6_MASTERY_Q3",
       "level": 6,
-      "word": "VARY",
-      "instruction": "Select the word that best fits.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Prices for the same product often [TARGET] significantly from one region to another due to differences in local demand.",
+      "word": "SUPPORT",
       "academicField": "Economics",
-      "collocations": [
-        "vary widely",
-        "prices vary",
-        "vary depending on"
-      ],
-      "hint": "DEFINITION: To differ or change from one instance to another.",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Five years of tax records [TARGET] the claim that small shops grew faster downtown.",
+      "contextSentence": "Five years of tax records SUPPORT the claim that small shops grew faster downtown.",
+      "definition": "To back up a claim with facts, or to help someone succeed.",
+      "meaningBreakdown": "/səˈpɔːt/ • Verb • Noun: supporting evidence",
+      "usageExample": "Patient surveys support the clinic's plan for evening hours.",
       "options": [
-        "VARY",
-        "MATCH",
-        "REPEAT",
-        "FREEZE"
+        "SUPPORT",
+        "CONTRADICT",
+        "FORGET",
+        "BLOCK"
       ],
-      "explanation": "VARY highlights that prices differ across regions, the opposite of staying the same (MATCH), repeating identically (REPEAT), or remaining fixed (FREEZE).",
-      "correctAnswer": "VARY",
-      "contextSentence": "Prices for the same product often VARY significantly from one region to another due to differences in local demand."
+      "correctAnswer": "SUPPORT",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Patient surveys support the clinic's plan for evening hours."
+      ],
+      "wrongCollocations": [
+        "Five years of rainfall logs support the farmer's irrigation plan.",
+        "VALID",
+        "Valid claim! 'Support' accurately links data to the plan it backs up."
+      ],
+      "synonyms": [
+        "back",
+        "confirm"
+      ],
+      "antonyms": [
+        "oppose",
+        "disprove"
+      ],
+      "hint": "Choose the verb meaning 'back up a claim with facts'.",
+      "explanation": "SUPPORT shows the tax records back up the claim about downtown shop growth.",
+      "textToSpeak": "SUPPORT"
     },
     {
       "id": "VOC_ACADEMICWORD_L7_MASTERY_Q1",
       "level": 7,
-      "word": "FEATURE",
-      "instruction": "Choose the word that completes the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Tone is a defining [TARGET] of many East Asian languages, where pitch can change the meaning of a word entirely.",
-      "academicField": "Linguistics",
-      "collocations": [
-        "defining feature",
-        "key feature",
-        "distinctive feature"
-      ],
-      "hint": "DEFINITION: A distinctive attribute or characteristic of something.",
+      "word": "GOAL",
+      "academicField": "Project Planning",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Every weekly meeting keeps the team focused on our main [TARGET] of zero shipping defects.",
+      "contextSentence": "Every weekly meeting keeps the team focused on our main GOAL of zero shipping defects.",
+      "definition": "A clear result that a person or team plans and works to reach.",
+      "meaningBreakdown": "/ɡəʊl/ • Noun • Collocations: set / reach a goal",
+      "usageExample": "Setting a clear daily goal helps language learners stay consistent.",
       "options": [
-        "FEATURE",
+        "GOAL",
+        "PROBLEM",
         "ACCIDENT",
-        "RUMOR",
-        "EXCEPTION"
+        "PENALTY"
       ],
-      "explanation": "FEATURE names a defining characteristic of the language, not a chance occurrence (ACCIDENT), an unverified claim (RUMOR), or a case that breaks the rule (EXCEPTION).",
-      "correctAnswer": "FEATURE",
-      "contextSentence": "Tone is a defining FEATURE of many East Asian languages, where pitch can change the meaning of a word entirely."
+      "correctAnswer": "GOAL",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Setting a clear daily goal helps language learners stay consistent."
+      ],
+      "wrongCollocations": [
+        "With steady practice, the class arrived its reading goal on time.",
+        "FLAWED",
+        "Flawed verb pairing: say 'REACHED its reading goal' or 'ACHIEVED its goal', never 'arrived a goal'."
+      ],
+      "synonyms": [
+        "aim",
+        "target"
+      ],
+      "antonyms": [
+        "barrier",
+        "obstacle"
+      ],
+      "hint": "Choose the noun meaning the target a team works to reach.",
+      "explanation": "GOAL names the clear target of achieving zero shipping defects.",
+      "textToSpeak": "GOAL"
     },
     {
       "id": "VOC_ACADEMICWORD_L7_MASTERY_Q2",
       "level": 7,
-      "word": "PRIMARY",
-      "instruction": "Pick the correct word.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Reducing sugar intake is considered the [TARGET] strategy for preventing childhood obesity, ahead of exercise programs.",
-      "academicField": "Public Health",
-      "collocations": [
-        "primary cause",
-        "primary source",
-        "primary concern"
-      ],
-      "hint": "DEFINITION: Main or most important; coming first in importance.",
+      "word": "PLAN",
+      "academicField": "Operations",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Managers prepared an emergency [TARGET] so stores stay open safely during storms.",
+      "contextSentence": "Managers prepared an emergency PLAN so stores stay open safely during storms.",
+      "definition": "A detailed set of arranged steps for achieving something in the future.",
+      "meaningBreakdown": "/plæn/ • Noun/Verb • Frame: plan for + -ing / plan to + verb",
+      "usageExample": "Every lab keeps a clear safety plan posted beside the door.",
       "options": [
-        "PRIMARY",
-        "SECONDARY",
-        "OPTIONAL",
-        "OUTDATED"
+        "PLAN",
+        "RUMOR",
+        "ARGUMENT",
+        "MISTAKE"
       ],
-      "explanation": "PRIMARY marks this as the leading strategy, ranked above a SECONDARY one, an OPTIONAL step, or an OUTDATED approach.",
-      "correctAnswer": "PRIMARY",
-      "contextSentence": "Reducing sugar intake is considered the PRIMARY strategy for preventing childhood obesity, ahead of exercise programs."
+      "correctAnswer": "PLAN",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Every lab keeps a clear safety plan posted beside the door."
+      ],
+      "wrongCollocations": [
+        "A written safety plan helps staff act calmly during drills.",
+        "VALID",
+        "Valid claim! A written set of steps for an emergency is a safety plan."
+      ],
+      "synonyms": [
+        "blueprint",
+        "strategy"
+      ],
+      "antonyms": [
+        "improvisation",
+        "chaos"
+      ],
+      "hint": "Select the noun meaning an organized set of advance steps.",
+      "explanation": "PLAN describes the organized emergency steps prepared before storms arrive.",
+      "textToSpeak": "PLAN"
     },
     {
       "id": "VOC_ACADEMICWORD_L7_MASTERY_Q3",
       "level": 7,
-      "word": "OBTAIN",
-      "instruction": "Choose the word that fits the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Researchers must [TARGET] informed consent from every participant before beginning an interview.",
-      "academicField": "Sociology",
-      "collocations": [
-        "obtain consent",
-        "obtain permission",
-        "obtain approval"
-      ],
-      "hint": "DEFINITION: To get or acquire something, especially through effort.",
+      "word": "MEASURE",
+      "academicField": "Sports Science",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Coaches use timing gates to [TARGET] each sprinter's acceleration over thirty meters.",
+      "contextSentence": "Coaches use timing gates to MEASURE each sprinter's acceleration over thirty meters.",
+      "definition": "To find the exact size, weight, amount, or speed of something using a tool or unit.",
+      "meaningBreakdown": "/ˈmeʒ.ər/ • Verb • Noun: measurement",
+      "usageExample": "Smart meters measure home electricity use every hour.",
       "options": [
-        "OBTAIN",
-        "WAIVE",
-        "REVOKE",
+        "MEASURE",
+        "GUESS",
+        "IGNORE",
         "POSTPONE"
       ],
-      "explanation": "OBTAIN means the researchers must actively secure consent first, not WAIVE the requirement, REVOKE it afterward, or POSTPONE the interview.",
-      "correctAnswer": "OBTAIN",
-      "contextSentence": "Researchers must OBTAIN informed consent from every participant before beginning an interview."
+      "correctAnswer": "MEASURE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Smart meters measure home electricity use every hour."
+      ],
+      "wrongCollocations": [
+        "The technician used a laser tool to measurement the ceiling height.",
+        "FLAWED",
+        "Flawed word form: after 'to', use the verb MEASURE, not the noun 'measurement'."
+      ],
+      "synonyms": [
+        "gauge",
+        "quantify"
+      ],
+      "antonyms": [
+        "guess",
+        "estimate"
+      ],
+      "hint": "Pick the verb meaning 'determine an exact amount with an instrument'.",
+      "explanation": "MEASURE describes finding exact sprint acceleration using timing gates.",
+      "textToSpeak": "MEASURE"
     },
     {
       "id": "VOC_ACADEMICWORD_L8_MASTERY_Q1",
       "level": 8,
-      "word": "RESEARCH",
-      "instruction": "Select the word that best completes the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "New [TARGET] suggests that brief daily meditation can measurably reduce stress hormones in adults.",
-      "academicField": "Psychology",
-      "collocations": [
-        "conduct research",
-        "research suggests",
-        "recent research"
-      ],
-      "hint": "DEFINITION: The systematic investigation of a subject to discover facts or reach conclusions.",
+      "word": "FACTOR",
+      "academicField": "Public Health",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Clean water access is a deciding [TARGET] in reducing summer illness rates.",
+      "contextSentence": "Clean water access is a deciding FACTOR in reducing summer illness rates.",
+      "definition": "One of several things that influences or contributes to a result.",
+      "meaningBreakdown": "/ˈfæk.tər/ • Noun • Frame: a key factor in + -ing",
+      "usageExample": "Price was the deciding factor in choosing the train over flying.",
       "options": [
-        "RESEARCH",
-        "GOSSIP",
-        "ADVERTISEMENT",
-        "FOLKLORE"
+        "FACTOR",
+        "RUMOR",
+        "DECORATION",
+        "COMPLAINT"
       ],
-      "explanation": "RESEARCH points to a systematic study behind the claim, unlike unverified GOSSIP, a paid ADVERTISEMENT, or traditional FOLKLORE.",
-      "correctAnswer": "RESEARCH",
-      "contextSentence": "New RESEARCH suggests that brief daily meditation can measurably reduce stress hormones in adults."
+      "correctAnswer": "FACTOR",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Price was the deciding factor in choosing the train over flying."
+      ],
+      "wrongCollocations": [
+        "Sunlight is an important factor in healthy indoor plant growth.",
+        "VALID",
+        "Valid claim! 'Factor in + noun' accurately identifies a contributing influence."
+      ],
+      "synonyms": [
+        "element",
+        "driver"
+      ],
+      "antonyms": [
+        "byproduct",
+        "aftermath"
+      ],
+      "hint": "Choose the noun meaning one element that influences a result.",
+      "explanation": "FACTOR marks clean water as a major contributing influence on health.",
+      "textToSpeak": "FACTOR"
     },
     {
       "id": "VOC_ACADEMICWORD_L8_MASTERY_Q2",
       "level": 8,
-      "word": "FUNCTION",
-      "instruction": "Choose the correct word.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "The kidneys' main [TARGET] is to filter waste products out of the bloodstream.",
-      "academicField": "Biology",
-      "collocations": [
-        "biological function",
-        "serve a function",
-        "main function"
-      ],
-      "hint": "DEFINITION: The purpose or role that something serves.",
+      "word": "INCREASE",
+      "academicField": "Energy",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Adding rooftop panels helped the school [TARGET] its clean power supply by forty percent.",
+      "contextSentence": "Adding rooftop panels helped the school INCREASE its clean power supply by forty percent.",
+      "definition": "To become larger in number, amount, or level, or to make something larger.",
+      "meaningBreakdown": "/ɪnˈkriːs/ • Verb • Frame: increase by + %",
+      "usageExample": "Evening workshops increased attendance among working parents.",
       "options": [
-        "FUNCTION",
-        "LOCATION",
-        "SHAPE",
-        "COLOR"
+        "INCREASE",
+        "CANCEL",
+        "SHRINK",
+        "FREEZE"
       ],
-      "explanation": "FUNCTION describes what the kidneys are meant to do, not where they sit (LOCATION), how they look (SHAPE), or their COLOR.",
-      "correctAnswer": "FUNCTION",
-      "contextSentence": "The kidneys' main FUNCTION is to filter waste products out of the bloodstream."
+      "correctAnswer": "INCREASE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Evening workshops increased attendance among working parents."
+      ],
+      "wrongCollocations": [
+        "The bakery saw sales increase to 15% over last summer.",
+        "FLAWED",
+        "Flawed preposition: use 'increase BY 15%' for a percentage gain, not 'to 15%'."
+      ],
+      "synonyms": [
+        "boost",
+        "raise"
+      ],
+      "antonyms": [
+        "reduce",
+        "decrease"
+      ],
+      "hint": "Pick the verb meaning 'make larger in amount or percentage'.",
+      "explanation": "INCREASE fits because adding solar panels raised the clean power supply by 40%.",
+      "textToSpeak": "INCREASE"
     },
     {
       "id": "VOC_ACADEMICWORD_L8_MASTERY_Q3",
       "level": 8,
-      "word": "CONTEXT",
-      "instruction": "Pick the word that fits best.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "The word \"bank\" can mean a riverside or a financial institution, so the surrounding [TARGET] determines which sense is intended.",
-      "academicField": "Linguistics",
-      "collocations": [
-        "in context",
-        "historical context",
-        "context clues"
-      ],
-      "hint": "DEFINITION: The surrounding words or situation that help explain the meaning of something.",
+      "word": "REDUCE",
+      "academicField": "Healthcare",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Regular handwashing stations help schools [TARGET] seasonal flu absences.",
+      "contextSentence": "Regular handwashing stations help schools REDUCE seasonal flu absences.",
+      "definition": "To make something smaller in size, amount, cost, or degree.",
+      "meaningBreakdown": "/rɪˈdjuːs/ • Verb • Noun: reduction",
+      "usageExample": "LED streetlamps reduced city electricity bills by a third.",
       "options": [
-        "CONTEXT",
-        "DIALECT",
-        "ACCENT",
-        "GRAMMAR"
+        "REDUCE",
+        "DOUBLE",
+        "IGNORE",
+        "CAUSE"
       ],
-      "explanation": "CONTEXT is what surrounds the word and clarifies its meaning, distinct from a regional DIALECT, a pronunciation ACCENT, or sentence GRAMMAR.",
-      "correctAnswer": "CONTEXT",
-      "contextSentence": "The word \"bank\" can mean a riverside or a financial institution, so the surrounding CONTEXT determines which sense is intended."
+      "correctAnswer": "REDUCE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "LED streetlamps reduced city electricity bills by a third."
+      ],
+      "wrongCollocations": [
+        "Carpool lanes helped reduce morning highway delays by twenty percent.",
+        "VALID",
+        "Valid claim! 'Reduce [noun] by [amount]' is concise and accurate."
+      ],
+      "synonyms": [
+        "lower",
+        "cut"
+      ],
+      "antonyms": [
+        "increase",
+        "expand"
+      ],
+      "hint": "Choose the verb meaning 'bring down in amount or number'.",
+      "explanation": "REDUCE expresses bringing seasonal flu absences down.",
+      "textToSpeak": "REDUCE"
     },
     {
       "id": "VOC_ACADEMICWORD_L9_MASTERY_Q1",
       "level": 9,
-      "word": "CONSTANT",
-      "instruction": "Choose the word that completes the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "In the experiment, the temperature of the water bath was kept [TARGET] so that only one variable, light exposure, would change.",
-      "academicField": "Physics",
-      "collocations": [
-        "remain constant",
-        "kept constant",
-        "constant temperature"
-      ],
-      "hint": "DEFINITION: Remaining the same and not changing over time.",
+      "word": "RECORD",
+      "academicField": "Meteorology",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Automated gauges [TARGET] daily rainfall totals across forty mountain valleys.",
+      "contextSentence": "Automated gauges RECORD daily rainfall totals across forty mountain valleys.",
+      "definition": "To write down, log, or save measurements or events so they are kept accurately.",
+      "meaningBreakdown": "/rɪˈkɔːd/ • Verb • Noun stress: RE-cord",
+      "usageExample": "Flight computers record altitude and airspeed every second.",
       "options": [
-        "CONSTANT",
-        "RANDOM",
-        "UNKNOWN",
-        "ADJUSTABLE"
+        "RECORD",
+        "DELETE",
+        "FORGET",
+        "GUESS"
       ],
-      "explanation": "CONSTANT shows the temperature stayed fixed throughout the experiment, unlike being left RANDOM, UNKNOWN, or free to be ADJUSTED.",
-      "correctAnswer": "CONSTANT",
-      "contextSentence": "In the experiment, the temperature of the water bath was kept CONSTANT so that only one variable, light exposure, would change."
+      "correctAnswer": "RECORD",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Flight computers record altitude and airspeed every second."
+      ],
+      "wrongCollocations": [
+        "The assistant kept a record about every battery test on file.",
+        "FLAWED",
+        "Flawed preposition: say 'kept a record OF every test', not 'about every test'."
+      ],
+      "synonyms": [
+        "log",
+        "document"
+      ],
+      "antonyms": [
+        "erase",
+        "omit"
+      ],
+      "hint": "Pick the verb meaning 'log or save measurements accurately'.",
+      "explanation": "RECORD fits because gauges automatically log daily rainfall totals.",
+      "textToSpeak": "RECORD"
     },
     {
       "id": "VOC_ACADEMICWORD_L9_MASTERY_Q2",
       "level": 9,
-      "word": "FOCUS",
-      "instruction": "Select the correct word.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Instead of covering every chapter equally, the study guide encourages students to [TARGET] on the topics most likely to appear on the exam.",
-      "academicField": "Education",
-      "collocations": [
-        "focus on",
-        "sharpen your focus",
-        "narrow focus"
-      ],
-      "hint": "DEFINITION: To concentrate attention or effort on a particular thing.",
+      "word": "REVIEW",
+      "academicField": "Quality Assurance",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Pharmacists [TARGET] every prescription label twice before handing medicine to a patient.",
+      "contextSentence": "Pharmacists REVIEW every prescription label twice before handing medicine to a patient.",
+      "definition": "To examine a piece of work or plan carefully again to check quality or accuracy.",
+      "meaningBreakdown": "/rɪˈvjuː/ • Verb • Avoid redundant 'review again'",
+      "usageExample": "Managers review quarterly safety logs every Friday.",
       "options": [
-        "FOCUS",
+        "REVIEW",
         "SKIP",
-        "DELAY",
-        "SUMMARIZE"
+        "SCRAMBLE",
+        "HIDE"
       ],
-      "explanation": "FOCUS ON means directing attention toward the most important topics, rather than SKIPPING them, putting them off (DELAY), or just SUMMARIZING them.",
-      "correctAnswer": "FOCUS",
-      "contextSentence": "Instead of covering every chapter equally, the study guide encourages students to FOCUS on the topics most likely to appear on the exam."
+      "correctAnswer": "REVIEW",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Managers review quarterly safety logs every Friday."
+      ],
+      "wrongCollocations": [
+        "Safety officers review inspection checklists before reopening the ride.",
+        "VALID",
+        "Valid claim! 'Review' accurately describes checking checklists for safety."
+      ],
+      "synonyms": [
+        "inspect",
+        "check"
+      ],
+      "antonyms": [
+        "overlook",
+        "neglect"
+      ],
+      "hint": "Select the verb meaning 'carefully inspect for accuracy'.",
+      "explanation": "REVIEW fits because pharmacists inspect prescription labels carefully for accuracy.",
+      "textToSpeak": "REVIEW"
     },
     {
       "id": "VOC_ACADEMICWORD_L9_MASTERY_Q3",
       "level": 9,
-      "word": "SUMMARY",
-      "instruction": "Choose the word that best fits.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "At the end of the report, the authors include a brief [TARGET] of their main findings for readers short on time.",
-      "academicField": "Communication",
-      "collocations": [
-        "brief summary",
-        "summary of findings",
-        "provide a summary"
-      ],
-      "hint": "DEFINITION: A brief statement of the main points of something.",
+      "word": "SURVEY",
+      "academicField": "Customer Research",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "According to a national [TARGET] of teachers, smaller classes improve feedback speed.",
+      "contextSentence": "According to a national SURVEY of teachers, smaller classes improve feedback speed.",
+      "definition": "A set of questions given to a group of people to gather opinions or habits.",
+      "meaningBreakdown": "/ˈsɜː.veɪ/ • Noun • Verb: conduct a survey",
+      "usageExample": "The park office conducted a visitor survey to plan new trails.",
       "options": [
-        "SUMMARY",
-        "FOOTNOTE",
-        "APPENDIX",
-        "DISCLAIMER"
+        "SURVEY",
+        "RUMOR",
+        "ACCIDENT",
+        "PENALTY"
       ],
-      "explanation": "SUMMARY condenses the key findings for quick reading, unlike a FOOTNOTE, an added APPENDIX, or a legal DISCLAIMER.",
-      "correctAnswer": "SUMMARY",
-      "contextSentence": "At the end of the report, the authors include a brief SUMMARY of their main findings for readers short on time."
+      "correctAnswer": "SURVEY",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "The park office conducted a visitor survey to plan new trails."
+      ],
+      "wrongCollocations": [
+        "The clinic made a patient survey to ask about waiting rooms.",
+        "FLAWED",
+        "Flawed collocation: say 'CONDUCTED a patient survey' (not 'made a survey')."
+      ],
+      "synonyms": [
+        "poll",
+        "questionnaire"
+      ],
+      "antonyms": [
+        "guesswork",
+        "monologue"
+      ],
+      "hint": "Pick the noun meaning a structured questionnaire sent to a group.",
+      "explanation": "SURVEY fits because gathering views from teachers nationally requires a structured poll.",
+      "textToSpeak": "SURVEY"
     },
     {
       "id": "VOC_ACADEMICWORD_L10_MASTERY_Q1",
       "level": 10,
-      "word": "ILLUSTRATE",
-      "instruction": "Pick the word that fits the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "The teacher used a simple diagram to [TARGET] how blood circulates through the heart and lungs.",
-      "academicField": "Education",
-      "collocations": [
-        "illustrate a point",
-        "diagram to illustrate",
-        "illustrate the process"
-      ],
-      "hint": "DEFINITION: To explain or make something clear by using examples, pictures, or diagrams.",
+      "word": "CONCLUDE",
+      "academicField": "Medicine",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Based on clear X-ray scans, the doctors were able to [TARGET] that the bone had healed.",
+      "contextSentence": "Based on clear X-ray scans, the doctors were able to CONCLUDE that the bone had healed.",
+      "definition": "To decide something after studying facts, or to bring something to an end.",
+      "meaningBreakdown": "/kənˈkluːd/ • Verb • Noun: conclusion",
+      "usageExample": "Inspectors concluded that the new bridge lock met every safety rule.",
       "options": [
-        "ILLUSTRATE",
-        "CONCEAL",
-        "CONTRADICT",
-        "DELAY"
+        "CONCLUDE",
+        "GUESS",
+        "POSTPONE",
+        "WONDER"
       ],
-      "explanation": "ILLUSTRATE describes using the diagram to make the process clear, the opposite of hiding it (CONCEAL), contradicting it, or delaying the explanation.",
-      "correctAnswer": "ILLUSTRATE",
-      "contextSentence": "The teacher used a simple diagram to ILLUSTRATE how blood circulates through the heart and lungs."
+      "correctAnswer": "CONCLUDE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Inspectors concluded that the new bridge lock met every safety rule."
+      ],
+      "wrongCollocations": [
+        "Inspectors concluded that the updated fire exits met safety codes.",
+        "VALID",
+        "Valid claim! 'Concluded that + clause' expresses an evidence-based finding."
+      ],
+      "synonyms": [
+        "determine",
+        "infer"
+      ],
+      "antonyms": [
+        "begin",
+        "doubt"
+      ],
+      "hint": "Choose the verb meaning 'decide firmly after reviewing evidence'.",
+      "explanation": "CONCLUDE fits because doctors reached a final judgment directly from clear X-rays.",
+      "textToSpeak": "CONCLUDE"
     },
     {
       "id": "VOC_ACADEMICWORD_L10_MASTERY_Q2",
       "level": 10,
-      "word": "DISTINCT",
-      "instruction": "Choose the correct word.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "Although the two dialects share many words, they have [TARGET] pronunciation patterns that make speakers easy to tell apart.",
-      "academicField": "Linguistics",
-      "collocations": [
-        "distinct from",
-        "clearly distinct",
-        "distinct pattern"
-      ],
-      "hint": "DEFINITION: Clearly different or separate from something else.",
+      "word": "SUMMARY",
+      "academicField": "Business",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "The manager opened the meeting with a two-minute [TARGET] of last quarter's budget.",
+      "contextSentence": "The manager opened the meeting with a two-minute SUMMARY of last quarter's budget.",
+      "definition": "A short statement that gives only the main points of something longer.",
+      "meaningBreakdown": "/ˈsʌm.ər.i/ • Noun • Frame: summary of (not 'about')",
+      "usageExample": "Students wrote a three-sentence summary of the science article.",
       "options": [
-        "DISTINCT",
-        "SIMILAR",
-        "IDENTICAL",
-        "MATCHING"
+        "SUMMARY",
+        "TRANSCRIPT",
+        "ARGUMENT",
+        "MISTAKE"
       ],
-      "explanation": "DISTINCT stresses that the pronunciation patterns are clearly different, the opposite of being SIMILAR, IDENTICAL, or MATCHING.",
-      "correctAnswer": "DISTINCT",
-      "contextSentence": "Although the two dialects share many words, they have DISTINCT pronunciation patterns that make speakers easy to tell apart."
+      "correctAnswer": "SUMMARY",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Students wrote a three-sentence summary of the science article."
+      ],
+      "wrongCollocations": [
+        "She prepared a concise summary about the three-hour workshop.",
+        "FLAWED",
+        "Flawed preposition: say 'a concise summary OF the workshop', never 'about'."
+      ],
+      "synonyms": [
+        "overview",
+        "digest"
+      ],
+      "antonyms": [
+        "transcript",
+        "expansion"
+      ],
+      "hint": "Select the noun meaning a brief overview of main points.",
+      "explanation": "SUMMARY fits a quick two-minute overview of a full quarterly budget.",
+      "textToSpeak": "SUMMARY"
     },
     {
       "id": "VOC_ACADEMICWORD_L10_MASTERY_Q3",
       "level": 10,
-      "word": "GENERATE",
-      "instruction": "Select the word that best completes the sentence.",
+      "cefr": "A2",
+      "subtype": "academicWord",
+      "difficulty": 1,
       "interactionType": "choice",
-      "passage": "The algorithm can [TARGET] thousands of possible solutions before selecting the most efficient one.",
-      "academicField": "Computer Science",
-      "collocations": [
-        "generate results",
-        "generate ideas",
-        "automatically generate"
-      ],
-      "hint": "DEFINITION: To produce or create something.",
+      "word": "SOURCE",
+      "academicField": "Academic Research",
+      "registerLevel": 3,
+      "instruction": "Snap the accurate academic word into the claim, then verify the peer review statement.",
+      "passage": "Solar wind farms have become a steady [TARGET] of electricity for coastal towns.",
+      "contextSentence": "Solar wind farms have become a steady SOURCE of electricity for coastal towns.",
+      "definition": "A person, book, place, or document where information or supplies come from.",
+      "meaningBreakdown": "/sɔːs/ • Noun • Collocations: reliable source / source of",
+      "usageExample": "Government census tables are a trusted source for population counts.",
       "options": [
-        "GENERATE",
-        "DELETE",
-        "REJECT",
-        "STORE"
+        "SOURCE",
+        "OBSTACLE",
+        "RUMOR",
+        "PENALTY"
       ],
-      "explanation": "GENERATE captures the algorithm producing many candidate solutions, not deleting them, rejecting them outright, or merely storing existing ones.",
-      "correctAnswer": "GENERATE",
-      "contextSentence": "The algorithm can GENERATE thousands of possible solutions before selecting the most efficient one."
+      "correctAnswer": "SOURCE",
+      "correctAnswerIndex": 0,
+      "collocations": [
+        "Government census tables are a trusted source for population counts."
+      ],
+      "wrongCollocations": [
+        "Public health archives are a reliable source for historical vaccine rates.",
+        "VALID",
+        "Valid claim! 'Reliable source' accurately names where verified data comes from."
+      ],
+      "synonyms": [
+        "origin",
+        "authority"
+      ],
+      "antonyms": [
+        "destination",
+        "end"
+      ],
+      "hint": "Pick the noun meaning where energy or information comes from.",
+      "explanation": "SOURCE names the origin providing steady electricity to coastal towns.",
+      "textToSpeak": "SOURCE"
     }
   ]
 }

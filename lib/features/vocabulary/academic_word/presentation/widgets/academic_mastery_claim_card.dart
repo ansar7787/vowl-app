@@ -1,0 +1,297 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
+
+/// Stage 1 card for Mastery ("Peer Review Blitz"):
+/// displays the manuscript claim with inline slot + 4 instant-commit option cards.
+class AcademicMasteryClaimCard extends StatelessWidget {
+  final VocabularyQuest quest;
+  final Color primaryColor;
+  final bool stage1Locked;
+  final bool isAnswered;
+  final bool? isCorrect;
+  final int? wrongOptionIndex;
+  final int? eliminatedOptionIndex;
+  final ValueChanged<int> onOptionTap;
+
+  const AcademicMasteryClaimCard({
+    super.key,
+    required this.quest,
+    required this.primaryColor,
+    required this.stage1Locked,
+    required this.isAnswered,
+    required this.isCorrect,
+    required this.wrongOptionIndex,
+    required this.eliminatedOptionIndex,
+    required this.onOptionTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final options = quest.options ?? const [];
+    final fieldLabel = (quest.academicField ?? 'Academic Review').toUpperCase();
+    final passage = quest.passage ?? quest.contextSentence ?? '';
+
+    final String stampLabel;
+    final Color stampColor;
+    if (stage1Locked) {
+      stampLabel = 'TERM LOCKED';
+      stampColor = AcademicWordPalette.validEmerald;
+    } else if (isAnswered && isCorrect == false) {
+      stampLabel = 'REVISION NEEDED';
+      stampColor = AcademicWordPalette.flawRose;
+    } else {
+      stampLabel = 'UNDER REVIEW';
+      stampColor = AcademicWordPalette.cautionAmber;
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          key: const Key('academic_mastery_claim_card'),
+          width: double.infinity,
+          padding: EdgeInsets.all(16.r),
+          decoration: BoxDecoration(
+            color: AcademicWordPalette.cardSurface(isDark),
+            borderRadius: BorderRadius.circular(18.r),
+            border: Border.all(
+              color: stage1Locked
+                  ? AcademicWordPalette.validEmerald
+                  : primaryColor.withValues(alpha: isDark ? 0.4 : 0.3),
+              width: 1.6,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Flexible(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: primaryColor.withValues(
+                          alpha: isDark ? 0.18 : 0.1,
+                        ),
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Text(
+                        fieldLabel,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 10.5.sp,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.6,
+                          color: primaryColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 8.w),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 4.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: stampColor.withValues(alpha: isDark ? 0.2 : 0.12),
+                      borderRadius: BorderRadius.circular(10.r),
+                      border: Border.all(
+                        color: stampColor.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: Text(
+                      stampLabel,
+                      key: const Key('academic_mastery_stamp_label'),
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.6,
+                        color: stampColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              _buildPassageRichText(passage, isDark, options),
+            ],
+          ),
+        ),
+        if (!stage1Locked && options.isNotEmpty) ...[
+          SizedBox(height: 14.h),
+          Text(
+            'STEP 1 • LOCK THE PRECISE TERM INTO THE MANUSCRIPT:',
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 10.5.sp,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.7,
+              color: AcademicWordPalette.secondaryText(isDark),
+            ),
+          ),
+          SizedBox(height: 10.h),
+          _buildOptionGrid(options, isDark),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildPassageRichText(
+    String passage,
+    bool isDark,
+    List<String> options,
+  ) {
+    final baseStyle = TextStyle(
+      fontFamily: 'Outfit',
+      fontSize: 16.sp,
+      fontWeight: FontWeight.w600,
+      height: 1.5,
+      color: AcademicWordPalette.primaryText(isDark),
+    );
+
+    final parts = passage.split('[TARGET]');
+    if (parts.length < 2) {
+      return Text(passage, style: baseStyle);
+    }
+
+    final wrongText =
+        (wrongOptionIndex != null && wrongOptionIndex! < options.length)
+        ? options[wrongOptionIndex!]
+        : null;
+
+    final String slotLabel;
+    final Color slotColor;
+    if (stage1Locked) {
+      slotLabel = (quest.correctAnswer ?? quest.word ?? 'LOCKED').toUpperCase();
+      slotColor = AcademicWordPalette.validEmerald;
+    } else if (wrongText != null) {
+      slotLabel = wrongText.toUpperCase();
+      slotColor = AcademicWordPalette.flawRose;
+    } else {
+      slotLabel = '  _____  ';
+      slotColor = primaryColor;
+    }
+
+    return Text.rich(
+      TextSpan(
+        style: baseStyle,
+        children: [
+          TextSpan(text: parts.first),
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 4.w),
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+              decoration: BoxDecoration(
+                color: slotColor.withValues(alpha: isDark ? 0.22 : 0.12),
+                borderRadius: BorderRadius.circular(8.r),
+                border: Border.all(color: slotColor, width: 1.4),
+              ),
+              child: Text(
+                slotLabel,
+                key: const Key('academic_mastery_inline_slot'),
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 14.5.sp,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.5,
+                  color: slotColor,
+                ),
+              ),
+            ),
+          ),
+          TextSpan(text: parts.sublist(1).join('[TARGET]')),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOptionGrid(List<String> options, bool isDark) {
+    final rows = <Widget>[];
+    for (var i = 0; i < options.length; i += 2) {
+      final hasSecond = i + 1 < options.length;
+      rows.add(
+        Padding(
+          padding: EdgeInsets.only(bottom: i + 2 < options.length ? 10.h : 0),
+          child: Row(
+            children: [
+              Expanded(child: _buildOptionTile(i, options[i], isDark)),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: hasSecond
+                    ? _buildOptionTile(i + 1, options[i + 1], isDark)
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return Column(children: rows);
+  }
+
+  Widget _buildOptionTile(int index, String word, bool isDark) {
+    final isEliminated = eliminatedOptionIndex == index;
+    final isWrong = wrongOptionIndex == index;
+
+    var borderColor = primaryColor.withValues(alpha: isDark ? 0.35 : 0.25);
+    var bgColor = AcademicWordPalette.cardSurface(isDark);
+    var textColor = AcademicWordPalette.primaryText(isDark);
+
+    if (isWrong) {
+      borderColor = AcademicWordPalette.flawRose;
+      bgColor = AcademicWordPalette.flawRose.withValues(
+        alpha: isDark ? 0.2 : 0.1,
+      );
+      textColor = AcademicWordPalette.flawRose;
+    } else if (isEliminated) {
+      borderColor = AcademicWordPalette.cardBorder(isDark);
+      bgColor = AcademicWordPalette.cardSubSurface(isDark);
+      textColor = AcademicWordPalette.secondaryText(isDark);
+    }
+
+    return ScaleButton(
+      key: Key('academic_mastery_option_$index'),
+      debounceDuration: const Duration(milliseconds: 120),
+      onTap: (isEliminated || isAnswered) ? null : () => onOptionTap(index),
+      child: AnimatedOpacity(
+        opacity: isEliminated ? 0.32 : 1.0,
+        duration: const Duration(milliseconds: 180),
+        child: Container(
+          constraints: BoxConstraints(
+            minHeight: AcademicWordConstants.minTouchTarget + 8,
+          ),
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(color: borderColor, width: 1.6),
+          ),
+          child: Center(
+            child: Text(
+              word.toUpperCase(),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 14.5.sp,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.4,
+                decoration: isEliminated ? TextDecoration.lineThrough : null,
+                color: textColor,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

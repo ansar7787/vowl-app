@@ -3,1774 +3,996 @@
   "phase": "practice",
   "batchIndex": 10,
   "levels": "91-100",
+  "cefr": "B2",
+  "difficulty": 3,
   "quests": [
     {
       "id": "VOC_ACADEMICWORD_L91_PRACTICE_Q1",
       "level": 91,
-      "word": "VOLUME",
-      "conceptTitle": "Academic Register Gym: VOLUME",
-      "targetKeyword": "VOLUME",
-      "academicField": "Business",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L91_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Business:\n\n\"The warehouse struggled to keep up with the sheer [TARGET] of online orders during the holiday shopping season.\"",
-          "options": [
-            "VOLUME",
-            "DENSITY",
-            "CHAPTER",
-            "LOUDNESS"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L91",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L91",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L91",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L91_Q1",
+            "PLACEHOLDER_CONTRAST_L91"
           ],
-          "correctAnswer": "VOLUME",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"VOLUME\" carries precise scholarly weight in Business.",
-            "Not quite. \"DENSITY\" does not provide the appropriate academic register here.",
-            "Not quite. \"CHAPTER\" does not provide the appropriate academic register here.",
-            "Not quite. \"LOUDNESS\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: A large quantity or amount of something."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "VOLUME",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "VOLUME",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"VOLUME\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The warehouse struggled to keep up with the sheer ______ of online orders during the holiday shopping season.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "VOLUME",
-          "feedbackIfWrong": "The expected academic term is \"VOLUME\".",
-          "hint": "Starts with \"V\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L91_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L91"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L91_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L91_Q1",
+          "hint": "PLACEHOLDER_HINT_L91_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L91_PRACTICE_Q2",
       "level": 91,
-      "word": "CHARGE",
-      "conceptTitle": "Academic Register Gym: CHARGE",
-      "targetKeyword": "CHARGE",
-      "academicField": "Law",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L91_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Law:\n\n\"Prosecutors decided to [TARGET] the executive with fraud after reviewing years of falsified financial records.\"",
-          "options": [
-            "CHARGE",
-            "ELECTRIFY",
-            "BILL",
-            "ENERGIZE"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L91",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L91",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L91",
+            "PLACEHOLDER_CHUNK_2_L91",
+            "PLACEHOLDER_CHUNK_3_L91",
+            "PLACEHOLDER_CHUNK_4_L91"
           ],
-          "correctAnswer": "CHARGE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"CHARGE\" carries precise scholarly weight in Law.",
-            "Not quite. \"ELECTRIFY\" does not provide the appropriate academic register here.",
-            "Not quite. \"BILL\" does not provide the appropriate academic register here.",
-            "Not quite. \"ENERGIZE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To formally accuse someone of a crime or offense."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "CHARGE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "CHARGE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"CHARGE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Prosecutors decided to ______ the executive with fraud after reviewing years of falsified financial records.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "CHARGE",
-          "feedbackIfWrong": "The expected academic term is \"CHARGE\".",
-          "hint": "Starts with \"C\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L91_Q2",
+          "hint": "PLACEHOLDER_HINT_L91_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L91_PRACTICE_Q3",
       "level": 91,
-      "word": "COURT",
-      "conceptTitle": "Academic Register Gym: COURT",
-      "targetKeyword": "COURT",
-      "academicField": "Business",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L91_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Business:\n\n\"The startup spent months trying to [TARGET] investors before finally securing its first round of funding.\"",
-          "options": [
-            "COURT",
-            "ARREST",
-            "SUE",
-            "JUDGE"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L91",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L91",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L91",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L91",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "COURT",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L91",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L91_Q3",
+            "PLACEHOLDER_DISTRACTOR_L91"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L91_Q3",
           "feedbackPerOption": [
-            "Spot on! \"COURT\" carries precise scholarly weight in Business.",
-            "Not quite. \"ARREST\" does not provide the appropriate academic register here.",
-            "Not quite. \"SUE\" does not provide the appropriate academic register here.",
-            "Not quite. \"JUDGE\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L91",
+            "PLACEHOLDER_REPAIR_NO_L91"
           ],
-          "hint": "DEFINITION: To try actively to win the favor, support, or interest of someone."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "COURT",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "COURT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"COURT\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The startup spent months trying to ______ investors before finally securing its first round of funding.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "COURT",
-          "feedbackIfWrong": "The expected academic term is \"COURT\".",
-          "hint": "Starts with \"C\"."
+          "hint": "PLACEHOLDER_HINT_L91_Q3"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L92_PRACTICE_Q1",
       "level": 92,
-      "word": "PLOT",
-      "conceptTitle": "Academic Register Gym: PLOT",
-      "targetKeyword": "PLOT",
-      "academicField": "History",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L92_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of History:\n\n\"Historical records reveal a failed [TARGET] by several nobles to overthrow the young king shortly after his coronation.\"",
-          "options": [
-            "PLOT",
-            "ACREAGE",
-            "SUBPLOT",
-            "ESTATE"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L92",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L92",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L92",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L92_Q1",
+            "PLACEHOLDER_CONTRAST_L92"
           ],
-          "correctAnswer": "PLOT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"PLOT\" carries precise scholarly weight in History.",
-            "Not quite. \"ACREAGE\" does not provide the appropriate academic register here.",
-            "Not quite. \"SUBPLOT\" does not provide the appropriate academic register here.",
-            "Not quite. \"ESTATE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: A secret plan made by a group of people to achieve an often illegal or harmful goal."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "PLOT",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "PLOT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"PLOT\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Historical records reveal a failed ______ by several nobles to overthrow the young king shortly after his coronation.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "PLOT",
-          "feedbackIfWrong": "The expected academic term is \"PLOT\".",
-          "hint": "Starts with \"P\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L92_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L92"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L92_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L92_Q1",
+          "hint": "PLACEHOLDER_HINT_L92_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L92_PRACTICE_Q2",
       "level": 92,
-      "word": "STOCK",
-      "conceptTitle": "Academic Register Gym: STOCK",
-      "targetKeyword": "STOCK",
-      "academicField": "Communication",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L92_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Communication:\n\n\"Rather than addressing the specific complaint, the customer service agent simply read a [TARGET] response from a script.\"",
-          "options": [
-            "STOCK",
-            "ORIGINAL",
-            "SPONTANEOUS",
-            "CUSTOM"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L92",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L92",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L92",
+            "PLACEHOLDER_CHUNK_2_L92",
+            "PLACEHOLDER_CHUNK_3_L92",
+            "PLACEHOLDER_CHUNK_4_L92"
           ],
-          "correctAnswer": "STOCK",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"STOCK\" carries precise scholarly weight in Communication.",
-            "Not quite. \"ORIGINAL\" does not provide the appropriate academic register here.",
-            "Not quite. \"SPONTANEOUS\" does not provide the appropriate academic register here.",
-            "Not quite. \"CUSTOM\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: Standard, typical, or ready-made rather than tailored to a specific situation."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "STOCK",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "STOCK",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"STOCK\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Rather than addressing the specific complaint, the customer service agent simply read a ______ response from a script.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "STOCK",
-          "feedbackIfWrong": "The expected academic term is \"STOCK\".",
-          "hint": "Starts with \"S\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L92_Q2",
+          "hint": "PLACEHOLDER_HINT_L92_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L92_PRACTICE_Q3",
       "level": 92,
-      "word": "STRIKE",
-      "conceptTitle": "Academic Register Gym: STRIKE",
-      "targetKeyword": "STRIKE",
-      "academicField": "Psychology",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L92_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Psychology:\n\n\"It didn't [TARGET] her as odd that no one had questioned the results until a colleague pointed out the flawed methodology.\"",
-          "options": [
-            "STRIKE",
-            "WOUND",
-            "DAMAGE",
-            "HIT"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L92",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L92",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L92",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L92",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "STRIKE",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L92",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L92_Q3",
+            "PLACEHOLDER_DISTRACTOR_L92"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L92_Q3",
           "feedbackPerOption": [
-            "Spot on! \"STRIKE\" carries precise scholarly weight in Psychology.",
-            "Not quite. \"WOUND\" does not provide the appropriate academic register here.",
-            "Not quite. \"DAMAGE\" does not provide the appropriate academic register here.",
-            "Not quite. \"HIT\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L92",
+            "PLACEHOLDER_REPAIR_NO_L92"
           ],
-          "hint": "DEFINITION: To occur to someone as a thought or impression; to seem a certain way to someone."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "STRIKE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "STRIKE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"STRIKE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "It didn't ______ her as odd that no one had questioned the results until a colleague pointed out the flawed methodology.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "STRIKE",
-          "feedbackIfWrong": "The expected academic term is \"STRIKE\".",
-          "hint": "Starts with \"S\"."
+          "hint": "PLACEHOLDER_HINT_L92_Q3"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L93_PRACTICE_Q1",
       "level": 93,
-      "word": "CHANNEL",
-      "conceptTitle": "Academic Register Gym: CHANNEL",
-      "targetKeyword": "CHANNEL",
-      "academicField": "Education",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L93_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Education:\n\n\"The mentor helped him [TARGET] his frustration into a research project instead of letting it derail his studies.\"",
-          "options": [
-            "CHANNEL",
-            "TRANSMIT",
-            "BROADCAST",
-            "IRRIGATE"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L93",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L93",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L93",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L93_Q1",
+            "PLACEHOLDER_CONTRAST_L93"
           ],
-          "correctAnswer": "CHANNEL",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"CHANNEL\" carries precise scholarly weight in Education.",
-            "Not quite. \"TRANSMIT\" does not provide the appropriate academic register here.",
-            "Not quite. \"BROADCAST\" does not provide the appropriate academic register here.",
-            "Not quite. \"IRRIGATE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To direct something, such as energy or emotion, toward a particular purpose."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "CHANNEL",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "CHANNEL",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"CHANNEL\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The mentor helped him ______ his frustration into a research project instead of letting it derail his studies.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "CHANNEL",
-          "feedbackIfWrong": "The expected academic term is \"CHANNEL\".",
-          "hint": "Starts with \"C\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L93_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L93"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L93_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L93_Q1",
+          "hint": "PLACEHOLDER_HINT_L93_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L93_PRACTICE_Q2",
       "level": 93,
-      "word": "FRAME",
-      "conceptTitle": "Academic Register Gym: FRAME",
-      "targetKeyword": "FRAME",
-      "academicField": "Media Studies",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L93_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Media Studies:\n\n\"The way a news outlet chooses to [TARGET] a protest, whether as 'unrest' or as 'civic action,' shapes how readers perceive it.\"",
-          "options": [
-            "FRAME",
-            "PHOTOGRAPH",
-            "DECORATE",
-            "ENCLOSE"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L93",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L93",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L93",
+            "PLACEHOLDER_CHUNK_2_L93",
+            "PLACEHOLDER_CHUNK_3_L93",
+            "PLACEHOLDER_CHUNK_4_L93"
           ],
-          "correctAnswer": "FRAME",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"FRAME\" carries precise scholarly weight in Media Studies.",
-            "Not quite. \"PHOTOGRAPH\" does not provide the appropriate academic register here.",
-            "Not quite. \"DECORATE\" does not provide the appropriate academic register here.",
-            "Not quite. \"ENCLOSE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To present or describe something in a particular way that shapes how it is understood."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "FRAME",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "FRAME",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"FRAME\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The way a news outlet chooses to ______ a protest, whether as 'unrest' or as 'civic action,' shapes how readers perceive it.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "FRAME",
-          "feedbackIfWrong": "The expected academic term is \"FRAME\".",
-          "hint": "Starts with \"F\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L93_Q2",
+          "hint": "PLACEHOLDER_HINT_L93_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L93_PRACTICE_Q3",
       "level": 93,
-      "word": "SCREEN",
-      "conceptTitle": "Academic Register Gym: SCREEN",
-      "targetKeyword": "SCREEN",
-      "academicField": "Public Health",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L93_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Public Health:\n\n\"The clinic began to [TARGET] all new patients over fifty for early signs of colon cancer.\"",
-          "options": [
-            "SCREEN",
-            "TREAT",
-            "DIAGNOSE",
-            "MEDICATE"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L93",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L93",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L93",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L93",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "SCREEN",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L93",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L93_Q3",
+            "PLACEHOLDER_DISTRACTOR_L93"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L93_Q3",
           "feedbackPerOption": [
-            "Spot on! \"SCREEN\" carries precise scholarly weight in Public Health.",
-            "Not quite. \"TREAT\" does not provide the appropriate academic register here.",
-            "Not quite. \"DIAGNOSE\" does not provide the appropriate academic register here.",
-            "Not quite. \"MEDICATE\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L93",
+            "PLACEHOLDER_REPAIR_NO_L93"
           ],
-          "hint": "DEFINITION: To test or evaluate someone or something systematically, especially for a health condition or suitability."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "SCREEN",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "SCREEN",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"SCREEN\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The clinic began to ______ all new patients over fifty for early signs of colon cancer.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "SCREEN",
-          "feedbackIfWrong": "The expected academic term is \"SCREEN\".",
-          "hint": "Starts with \"S\"."
+          "hint": "PLACEHOLDER_HINT_L93_Q3"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L94_PRACTICE_Q1",
       "level": 94,
-      "word": "TRACK",
-      "conceptTitle": "Academic Register Gym: TRACK",
-      "targetKeyword": "TRACK",
-      "academicField": "Environmental Science",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L94_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Environmental Science:\n\n\"Researchers attached GPS collars to [TARGET] the migration patterns of the elephant herd over several years.\"",
-          "options": [
-            "TRACK",
-            "CAPTURE",
-            "RELOCATE",
-            "DOMESTICATE"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L94",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L94",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L94",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L94_Q1",
+            "PLACEHOLDER_CONTRAST_L94"
           ],
-          "correctAnswer": "TRACK",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"TRACK\" carries precise scholarly weight in Environmental Science.",
-            "Not quite. \"CAPTURE\" does not provide the appropriate academic register here.",
-            "Not quite. \"RELOCATE\" does not provide the appropriate academic register here.",
-            "Not quite. \"DOMESTICATE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To follow or monitor the progress or movement of something over time."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "TRACK",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "TRACK",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"TRACK\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Researchers attached GPS collars to ______ the migration patterns of the elephant herd over several years.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "TRACK",
-          "feedbackIfWrong": "The expected academic term is \"TRACK\".",
-          "hint": "Starts with \"T\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L94_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L94"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L94_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L94_Q1",
+          "hint": "PLACEHOLDER_HINT_L94_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L94_PRACTICE_Q2",
       "level": 94,
-      "word": "PLANT",
-      "conceptTitle": "Academic Register Gym: PLANT",
-      "targetKeyword": "PLANT",
-      "academicField": "Engineering",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L94_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Engineering:\n\n\"The automotive [TARGET] can produce up to twelve hundred vehicles per day when running at full capacity.\"",
-          "options": [
-            "PLANT",
-            "DEALERSHIP",
-            "WAREHOUSE",
-            "SHOWROOM"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L94",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L94",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L94",
+            "PLACEHOLDER_CHUNK_2_L94",
+            "PLACEHOLDER_CHUNK_3_L94",
+            "PLACEHOLDER_CHUNK_4_L94"
           ],
-          "correctAnswer": "PLANT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"PLANT\" carries precise scholarly weight in Engineering.",
-            "Not quite. \"DEALERSHIP\" does not provide the appropriate academic register here.",
-            "Not quite. \"WAREHOUSE\" does not provide the appropriate academic register here.",
-            "Not quite. \"SHOWROOM\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: A factory or facility where goods are manufactured or industrial processes take place."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "PLANT",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "PLANT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"PLANT\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The automotive ______ can produce up to twelve hundred vehicles per day when running at full capacity.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "PLANT",
-          "feedbackIfWrong": "The expected academic term is \"PLANT\".",
-          "hint": "Starts with \"P\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L94_Q2",
+          "hint": "PLACEHOLDER_HINT_L94_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L94_PRACTICE_Q3",
       "level": 94,
-      "word": "PROPOSITION",
-      "conceptTitle": "Academic Register Gym: PROPOSITION",
-      "targetKeyword": "PROPOSITION",
-      "academicField": "Philosophy",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L94_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Philosophy:\n\n\"The philosopher examined the [TARGET] that free will is merely an illusion created by the brain.\"",
-          "options": [
-            "PROPOSITION",
-            "CONFESSION",
-            "TESTIMONY",
-            "ANECDOTE"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L94",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L94",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L94",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L94",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "PROPOSITION",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L94",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L94_Q3",
+            "PLACEHOLDER_DISTRACTOR_L94"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L94_Q3",
           "feedbackPerOption": [
-            "Spot on! \"PROPOSITION\" carries precise scholarly weight in Philosophy.",
-            "Not quite. \"CONFESSION\" does not provide the appropriate academic register here.",
-            "Not quite. \"TESTIMONY\" does not provide the appropriate academic register here.",
-            "Not quite. \"ANECDOTE\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L94",
+            "PLACEHOLDER_REPAIR_NO_L94"
           ],
-          "hint": "DEFINITION: A statement or idea put forward for consideration, discussion, or proof."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "PROPOSITION",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "PROPOSITION",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"PROPOSITION\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The philosopher examined the ______ that free will is merely an illusion created by the brain.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "PROPOSITION",
-          "feedbackIfWrong": "The expected academic term is \"PROPOSITION\".",
-          "hint": "Starts with \"P\"."
+          "hint": "PLACEHOLDER_HINT_L94_Q3"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L95_PRACTICE_Q1",
       "level": 95,
-      "word": "EXERCISE",
-      "conceptTitle": "Academic Register Gym: EXERCISE",
-      "targetKeyword": "EXERCISE",
-      "academicField": "Political Science",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L95_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Political Science:\n\n\"Judges are expected to [TARGET] discretion when sentencing first-time offenders for minor crimes.\"",
-          "options": [
-            "EXERCISE",
-            "TRAIN",
-            "STRETCH",
-            "WORKOUT"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L95",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L95",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L95",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L95_Q1",
+            "PLACEHOLDER_CONTRAST_L95"
           ],
-          "correctAnswer": "EXERCISE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"EXERCISE\" carries precise scholarly weight in Political Science.",
-            "Not quite. \"TRAIN\" does not provide the appropriate academic register here.",
-            "Not quite. \"STRETCH\" does not provide the appropriate academic register here.",
-            "Not quite. \"WORKOUT\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To use or apply a power, right, or quality."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "EXERCISE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "EXERCISE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"EXERCISE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Judges are expected to ______ discretion when sentencing first-time offenders for minor crimes.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "EXERCISE",
-          "feedbackIfWrong": "The expected academic term is \"EXERCISE\".",
-          "hint": "Starts with \"E\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L95_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L95"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L95_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L95_Q1",
+          "hint": "PLACEHOLDER_HINT_L95_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L95_PRACTICE_Q2",
       "level": 95,
-      "word": "DISCHARGE",
-      "conceptTitle": "Academic Register Gym: DISCHARGE",
-      "targetKeyword": "DISCHARGE",
-      "academicField": "Public Health",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L95_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Public Health:\n\n\"The hospital plans to [TARGET] the patient tomorrow now that her vital signs have stabilized.\"",
-          "options": [
-            "DISCHARGE",
-            "QUARANTINE",
-            "DIAGNOSE",
-            "ADMIT"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L95",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L95",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L95",
+            "PLACEHOLDER_CHUNK_2_L95",
+            "PLACEHOLDER_CHUNK_3_L95",
+            "PLACEHOLDER_CHUNK_4_L95"
           ],
-          "correctAnswer": "DISCHARGE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"DISCHARGE\" carries precise scholarly weight in Public Health.",
-            "Not quite. \"QUARANTINE\" does not provide the appropriate academic register here.",
-            "Not quite. \"DIAGNOSE\" does not provide the appropriate academic register here.",
-            "Not quite. \"ADMIT\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To officially allow someone to leave, or to release something."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "DISCHARGE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "DISCHARGE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"DISCHARGE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The hospital plans to ______ the patient tomorrow now that her vital signs have stabilized.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "DISCHARGE",
-          "feedbackIfWrong": "The expected academic term is \"DISCHARGE\".",
-          "hint": "Starts with \"D\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L95_Q2",
+          "hint": "PLACEHOLDER_HINT_L95_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L95_PRACTICE_Q3",
       "level": 95,
-      "word": "CIRCULATE",
-      "conceptTitle": "Academic Register Gym: CIRCULATE",
-      "targetKeyword": "CIRCULATE",
-      "academicField": "Media Studies",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L95_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Media Studies:\n\n\"Unverified rumors about the company's bankruptcy began to [TARGET] on social media within hours of the stock drop.\"",
-          "options": [
-            "CIRCULATE",
-            "DISSOLVE",
-            "EXPIRE",
-            "EVAPORATE"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L95",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L95",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L95",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L95",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "CIRCULATE",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L95",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L95_Q3",
+            "PLACEHOLDER_DISTRACTOR_L95"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L95_Q3",
           "feedbackPerOption": [
-            "Spot on! \"CIRCULATE\" carries precise scholarly weight in Media Studies.",
-            "Not quite. \"DISSOLVE\" does not provide the appropriate academic register here.",
-            "Not quite. \"EXPIRE\" does not provide the appropriate academic register here.",
-            "Not quite. \"EVAPORATE\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L95",
+            "PLACEHOLDER_REPAIR_NO_L95"
           ],
-          "hint": "DEFINITION: To spread or move around among a group of people, especially information."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "CIRCULATE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "CIRCULATE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"CIRCULATE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Unverified rumors about the company's bankruptcy began to ______ on social media within hours of the stock drop.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "CIRCULATE",
-          "feedbackIfWrong": "The expected academic term is \"CIRCULATE\".",
-          "hint": "Starts with \"C\"."
+          "hint": "PLACEHOLDER_HINT_L95_Q3"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L96_PRACTICE_Q1",
       "level": 96,
-      "word": "CONTEND",
-      "conceptTitle": "Academic Register Gym: CONTEND",
-      "targetKeyword": "CONTEND",
-      "academicField": "Philosophy",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L96_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Philosophy:\n\n\"The author [TARGET]s that economic inequality, not political corruption, is the true root of social unrest.\"",
-          "options": [
-            "CONTEND",
-            "ADMIT",
-            "RETRACT",
-            "DOUBT"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L96",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L96",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L96",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L96_Q1",
+            "PLACEHOLDER_CONTRAST_L96"
           ],
-          "correctAnswer": "CONTEND",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"CONTEND\" carries precise scholarly weight in Philosophy.",
-            "Not quite. \"ADMIT\" does not provide the appropriate academic register here.",
-            "Not quite. \"RETRACT\" does not provide the appropriate academic register here.",
-            "Not quite. \"DOUBT\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To assert or argue a position firmly, especially in debate."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "CONTEND",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "CONTEND",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"CONTEND\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The author ______s that economic inequality, not political corruption, is the true root of social unrest.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "CONTEND",
-          "feedbackIfWrong": "The expected academic term is \"CONTEND\".",
-          "hint": "Starts with \"C\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L96_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L96"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L96_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L96_Q1",
+          "hint": "PLACEHOLDER_HINT_L96_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L96_PRACTICE_Q2",
       "level": 96,
-      "word": "POSIT",
-      "conceptTitle": "Academic Register Gym: POSIT",
-      "targetKeyword": "POSIT",
-      "academicField": "Physics",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L96_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Physics:\n\n\"Einstein's theory [TARGET]s that the speed of light remains constant regardless of the observer's own motion.\"",
-          "options": [
-            "POSIT",
-            "DISPROVE",
-            "MEASURE",
-            "CALCULATE"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L96",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L96",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L96",
+            "PLACEHOLDER_CHUNK_2_L96",
+            "PLACEHOLDER_CHUNK_3_L96",
+            "PLACEHOLDER_CHUNK_4_L96"
           ],
-          "correctAnswer": "POSIT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"POSIT\" carries precise scholarly weight in Physics.",
-            "Not quite. \"DISPROVE\" does not provide the appropriate academic register here.",
-            "Not quite. \"MEASURE\" does not provide the appropriate academic register here.",
-            "Not quite. \"CALCULATE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To put forward an idea as a basis for reasoning or discussion, often without immediate proof."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "POSIT",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "POSIT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"POSIT\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Einstein's theory ______s that the speed of light remains constant regardless of the observer's own motion.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "POSIT",
-          "feedbackIfWrong": "The expected academic term is \"POSIT\".",
-          "hint": "Starts with \"P\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L96_Q2",
+          "hint": "PLACEHOLDER_HINT_L96_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L96_PRACTICE_Q3",
       "level": 96,
-      "word": "REFUTE",
-      "conceptTitle": "Academic Register Gym: REFUTE",
-      "targetKeyword": "REFUTE",
-      "academicField": "Education",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L96_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Education:\n\n\"New fossil evidence has helped [TARGET] the once-popular theory that the species went extinct due to disease alone.\"",
-          "options": [
-            "REFUTE",
-            "SUPPORT",
-            "SUMMARIZE",
-            "ILLUSTRATE"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L96",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L96",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L96",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L96",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "REFUTE",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L96",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L96_Q3",
+            "PLACEHOLDER_DISTRACTOR_L96"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L96_Q3",
           "feedbackPerOption": [
-            "Spot on! \"REFUTE\" carries precise scholarly weight in Education.",
-            "Not quite. \"SUPPORT\" does not provide the appropriate academic register here.",
-            "Not quite. \"SUMMARIZE\" does not provide the appropriate academic register here.",
-            "Not quite. \"ILLUSTRATE\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L96",
+            "PLACEHOLDER_REPAIR_NO_L96"
           ],
-          "hint": "DEFINITION: To prove that a statement or theory is wrong through argument or evidence."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "REFUTE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "REFUTE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"REFUTE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "New fossil evidence has helped ______ the once-popular theory that the species went extinct due to disease alone.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "REFUTE",
-          "feedbackIfWrong": "The expected academic term is \"REFUTE\".",
-          "hint": "Starts with \"R\"."
+          "hint": "PLACEHOLDER_HINT_L96_Q3"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L97_PRACTICE_Q1",
       "level": 97,
-      "word": "COUNTER",
-      "conceptTitle": "Academic Register Gym: COUNTER",
-      "targetKeyword": "COUNTER",
-      "academicField": "Political Science",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L97_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Political Science:\n\n\"The senator moved quickly to [TARGET] her opponent's accusations with a detailed timeline of events.\"",
-          "options": [
-            "COUNTER",
-            "ENDORSE",
-            "IGNORE",
-            "REPEAT"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L97",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L97",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L97",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L97_Q1",
+            "PLACEHOLDER_CONTRAST_L97"
           ],
-          "correctAnswer": "COUNTER",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"COUNTER\" carries precise scholarly weight in Political Science.",
-            "Not quite. \"ENDORSE\" does not provide the appropriate academic register here.",
-            "Not quite. \"IGNORE\" does not provide the appropriate academic register here.",
-            "Not quite. \"REPEAT\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To respond to an argument or accusation with an opposing one."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "COUNTER",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "COUNTER",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"COUNTER\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The senator moved quickly to ______ her opponent's accusations with a detailed timeline of events.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "COUNTER",
-          "feedbackIfWrong": "The expected academic term is \"COUNTER\".",
-          "hint": "Starts with \"C\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L97_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L97"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L97_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L97_Q1",
+          "hint": "PLACEHOLDER_HINT_L97_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L97_PRACTICE_Q2",
       "level": 97,
-      "word": "WARRANT",
-      "conceptTitle": "Academic Register Gym: WARRANT",
-      "targetKeyword": "WARRANT",
-      "academicField": "Law",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L97_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Law:\n\n\"The judge ruled that the evidence did not [TARGET] a full criminal trial and dismissed the case.\"",
-          "options": [
-            "WARRANT",
-            "DELAY",
-            "ANNOUNCE",
-            "PREVENT"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L97",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L97",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L97",
+            "PLACEHOLDER_CHUNK_2_L97",
+            "PLACEHOLDER_CHUNK_3_L97",
+            "PLACEHOLDER_CHUNK_4_L97"
           ],
-          "correctAnswer": "WARRANT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"WARRANT\" carries precise scholarly weight in Law.",
-            "Not quite. \"DELAY\" does not provide the appropriate academic register here.",
-            "Not quite. \"ANNOUNCE\" does not provide the appropriate academic register here.",
-            "Not quite. \"PREVENT\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To justify or make appropriate a particular course of action."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "WARRANT",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "WARRANT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"WARRANT\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The judge ruled that the evidence did not ______ a full criminal trial and dismissed the case.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "WARRANT",
-          "feedbackIfWrong": "The expected academic term is \"WARRANT\".",
-          "hint": "Starts with \"W\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L97_Q2",
+          "hint": "PLACEHOLDER_HINT_L97_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L97_PRACTICE_Q3",
       "level": 97,
-      "word": "UNPRECEDENTED",
-      "conceptTitle": "Academic Register Gym: UNPRECEDENTED",
-      "targetKeyword": "UNPRECEDENTED",
-      "academicField": "Economics",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L97_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Economics:\n\n\"The central bank took [TARGET] action, cutting interest rates to zero for the first time in the country's history.\"",
-          "options": [
-            "UNPRECEDENTED",
-            "GRADUAL",
-            "EXPECTED",
-            "ROUTINE"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L97",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L97",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L97",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L97",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "UNPRECEDENTED",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L97",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L97_Q3",
+            "PLACEHOLDER_DISTRACTOR_L97"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L97_Q3",
           "feedbackPerOption": [
-            "Spot on! \"UNPRECEDENTED\" carries precise scholarly weight in Economics.",
-            "Not quite. \"GRADUAL\" does not provide the appropriate academic register here.",
-            "Not quite. \"EXPECTED\" does not provide the appropriate academic register here.",
-            "Not quite. \"ROUTINE\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L97",
+            "PLACEHOLDER_REPAIR_NO_L97"
           ],
-          "hint": "DEFINITION: Never having happened or existed before."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "UNPRECEDENTED",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "UNPRECEDENTED",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"UNPRECEDENTED\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The central bank took ______ action, cutting interest rates to zero for the first time in the country's history.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "UNPRECEDENTED",
-          "feedbackIfWrong": "The expected academic term is \"UNPRECEDENTED\".",
-          "hint": "Starts with \"U\"."
+          "hint": "PLACEHOLDER_HINT_L97_Q3"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L98_PRACTICE_Q1",
       "level": 98,
-      "word": "EXTRAPOLATE",
-      "conceptTitle": "Academic Register Gym: EXTRAPOLATE",
-      "targetKeyword": "EXTRAPOLATE",
-      "academicField": "Environmental Science",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L98_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Environmental Science:\n\n\"From just three decades of temperature records, scientists cautiously [TARGET] to predict conditions a century into the future.\"",
-          "options": [
-            "EXTRAPOLATE",
-            "RECORD",
-            "MEASURE",
-            "OBSERVE"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L98",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L98",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L98",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L98_Q1",
+            "PLACEHOLDER_CONTRAST_L98"
           ],
-          "correctAnswer": "EXTRAPOLATE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"EXTRAPOLATE\" carries precise scholarly weight in Environmental Science.",
-            "Not quite. \"RECORD\" does not provide the appropriate academic register here.",
-            "Not quite. \"MEASURE\" does not provide the appropriate academic register here.",
-            "Not quite. \"OBSERVE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To estimate or predict by extending known information into an area not directly observed."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "EXTRAPOLATE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "EXTRAPOLATE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"EXTRAPOLATE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "From just three decades of temperature records, scientists cautiously ______ to predict conditions a century into the future.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "EXTRAPOLATE",
-          "feedbackIfWrong": "The expected academic term is \"EXTRAPOLATE\".",
-          "hint": "Starts with \"E\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L98_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L98"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L98_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L98_Q1",
+          "hint": "PLACEHOLDER_HINT_L98_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L98_PRACTICE_Q2",
       "level": 98,
-      "word": "GENERALIZE",
-      "conceptTitle": "Academic Register Gym: GENERALIZE",
-      "targetKeyword": "GENERALIZE",
-      "academicField": "Sociology",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L98_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Sociology:\n\n\"The researchers cautioned against trying to [TARGET] their findings from one small town to the entire country.\"",
-          "options": [
-            "GENERALIZE",
-            "VERIFY",
-            "PUBLISH",
-            "DUPLICATE"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L98",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L98",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L98",
+            "PLACEHOLDER_CHUNK_2_L98",
+            "PLACEHOLDER_CHUNK_3_L98",
+            "PLACEHOLDER_CHUNK_4_L98"
           ],
-          "correctAnswer": "GENERALIZE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"GENERALIZE\" carries precise scholarly weight in Sociology.",
-            "Not quite. \"VERIFY\" does not provide the appropriate academic register here.",
-            "Not quite. \"PUBLISH\" does not provide the appropriate academic register here.",
-            "Not quite. \"DUPLICATE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To draw a broad conclusion from limited or specific evidence."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "GENERALIZE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "GENERALIZE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"GENERALIZE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The researchers cautioned against trying to ______ their findings from one small town to the entire country.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "GENERALIZE",
-          "feedbackIfWrong": "The expected academic term is \"GENERALIZE\".",
-          "hint": "Starts with \"G\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L98_Q2",
+          "hint": "PLACEHOLDER_HINT_L98_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L98_PRACTICE_Q3",
       "level": 98,
-      "word": "STIPULATE",
-      "conceptTitle": "Academic Register Gym: STIPULATE",
-      "targetKeyword": "STIPULATE",
-      "academicField": "Law",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L98_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Law:\n\n\"The rental agreement [TARGET]s that any damage beyond normal wear and tear must be paid for by the tenant.\"",
-          "options": [
-            "STIPULATE",
-            "HOPE",
-            "SUGGEST",
-            "IMAGINE"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L98",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L98",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L98",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L98",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "STIPULATE",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L98",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L98_Q3",
+            "PLACEHOLDER_DISTRACTOR_L98"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L98_Q3",
           "feedbackPerOption": [
-            "Spot on! \"STIPULATE\" carries precise scholarly weight in Law.",
-            "Not quite. \"HOPE\" does not provide the appropriate academic register here.",
-            "Not quite. \"SUGGEST\" does not provide the appropriate academic register here.",
-            "Not quite. \"IMAGINE\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L98",
+            "PLACEHOLDER_REPAIR_NO_L98"
           ],
-          "hint": "DEFINITION: To state precisely and explicitly as a required condition of an agreement."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "STIPULATE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "STIPULATE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"STIPULATE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The rental agreement ______s that any damage beyond normal wear and tear must be paid for by the tenant.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "STIPULATE",
-          "feedbackIfWrong": "The expected academic term is \"STIPULATE\".",
-          "hint": "Starts with \"S\"."
+          "hint": "PLACEHOLDER_HINT_L98_Q3"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L99_PRACTICE_Q1",
       "level": 99,
-      "word": "DISCERN",
-      "conceptTitle": "Academic Register Gym: DISCERN",
-      "targetKeyword": "DISCERN",
-      "academicField": "Linguistics",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L99_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Linguistics:\n\n\"Even trained linguists sometimes struggle to [TARGET] subtle differences between closely related dialects.\"",
-          "options": [
-            "DISCERN",
-            "TRANSLATE",
-            "MEMORIZE",
-            "PRONOUNCE"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L99",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L99",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L99",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L99_Q1",
+            "PLACEHOLDER_CONTRAST_L99"
           ],
-          "correctAnswer": "DISCERN",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"DISCERN\" carries precise scholarly weight in Linguistics.",
-            "Not quite. \"TRANSLATE\" does not provide the appropriate academic register here.",
-            "Not quite. \"MEMORIZE\" does not provide the appropriate academic register here.",
-            "Not quite. \"PRONOUNCE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To perceive or recognize something, especially something not immediately obvious."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "DISCERN",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "DISCERN",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"DISCERN\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Even trained linguists sometimes struggle to ______ subtle differences between closely related dialects.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "DISCERN",
-          "feedbackIfWrong": "The expected academic term is \"DISCERN\".",
-          "hint": "Starts with \"D\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L99_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L99"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L99_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L99_Q1",
+          "hint": "PLACEHOLDER_HINT_L99_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L99_PRACTICE_Q2",
       "level": 99,
-      "word": "ELICIT",
-      "conceptTitle": "Academic Register Gym: ELICIT",
-      "targetKeyword": "ELICIT",
-      "academicField": "Psychology",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L99_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Psychology:\n\n\"Open-ended questions tend to [TARGET] more detailed responses from interview subjects than simple yes-or-no questions do.\"",
-          "options": [
-            "ELICIT",
-            "DELAY",
-            "MEMORIZE",
-            "SUPPRESS"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L99",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L99",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L99",
+            "PLACEHOLDER_CHUNK_2_L99",
+            "PLACEHOLDER_CHUNK_3_L99",
+            "PLACEHOLDER_CHUNK_4_L99"
           ],
-          "correctAnswer": "ELICIT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"ELICIT\" carries precise scholarly weight in Psychology.",
-            "Not quite. \"DELAY\" does not provide the appropriate academic register here.",
-            "Not quite. \"MEMORIZE\" does not provide the appropriate academic register here.",
-            "Not quite. \"SUPPRESS\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To draw out or bring forth a response or reaction."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "ELICIT",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "ELICIT",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"ELICIT\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Open-ended questions tend to ______ more detailed responses from interview subjects than simple yes-or-no questions do.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "ELICIT",
-          "feedbackIfWrong": "The expected academic term is \"ELICIT\".",
-          "hint": "Starts with \"E\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L99_Q2",
+          "hint": "PLACEHOLDER_HINT_L99_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L99_PRACTICE_Q3",
       "level": 99,
-      "word": "CORROBORATE",
-      "conceptTitle": "Academic Register Gym: CORROBORATE",
-      "targetKeyword": "CORROBORATE",
-      "academicField": "Law",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L99_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Law:\n\n\"The witness's account was [TARGET]d by security camera footage from a nearby store.\"",
-          "options": [
-            "CORROBORATE",
-            "RETRACT",
-            "FABRICATE",
-            "CONTRADICT"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L99",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L99",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L99",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L99",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "CORROBORATE",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L99",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L99_Q3",
+            "PLACEHOLDER_DISTRACTOR_L99"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L99_Q3",
           "feedbackPerOption": [
-            "Spot on! \"CORROBORATE\" carries precise scholarly weight in Law.",
-            "Not quite. \"RETRACT\" does not provide the appropriate academic register here.",
-            "Not quite. \"FABRICATE\" does not provide the appropriate academic register here.",
-            "Not quite. \"CONTRADICT\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L99",
+            "PLACEHOLDER_REPAIR_NO_L99"
           ],
-          "hint": "DEFINITION: To confirm or give support to a statement or claim using independent evidence."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "CORROBORATE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "CORROBORATE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"CORROBORATE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "The witness's account was ______d by security camera footage from a nearby store.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "CORROBORATE",
-          "feedbackIfWrong": "The expected academic term is \"CORROBORATE\".",
-          "hint": "Starts with \"C\"."
+          "hint": "PLACEHOLDER_HINT_L99_Q3"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L100_PRACTICE_Q1",
       "level": 100,
-      "word": "CONCEDE",
-      "conceptTitle": "Academic Register Gym: CONCEDE",
-      "targetKeyword": "CONCEDE",
-      "academicField": "Political Science",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L100_Q1",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Political Science:\n\n\"After reviewing the final vote count, the candidate publicly [TARGET]d the election to her opponent.\"",
-          "options": [
-            "CONCEDE",
-            "CELEBRATE",
-            "CONTEST",
-            "ANNOUNCE"
+          "exerciseType": "casePairing",
+          "interactionType": "pairCases",
+          "question": "PLACEHOLDER_PAIRING_QUESTION_L100",
+          "scenarioA": "PLACEHOLDER_SCENARIO_A_L100",
+          "scenarioB": "PLACEHOLDER_SCENARIO_B_L100",
+          "wordChips": [
+            "PLACEHOLDER_WORD_L100_Q1",
+            "PLACEHOLDER_CONTRAST_L100"
           ],
-          "correctAnswer": "CONCEDE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"CONCEDE\" carries precise scholarly weight in Political Science.",
-            "Not quite. \"CELEBRATE\" does not provide the appropriate academic register here.",
-            "Not quite. \"CONTEST\" does not provide the appropriate academic register here.",
-            "Not quite. \"ANNOUNCE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To admit, often reluctantly, that something is true or that one has lost."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "CONCEDE",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "CONCEDE",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"CONCEDE\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "After reviewing the final vote count, the candidate publicly ______d the election to her opponent.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "CONCEDE",
-          "feedbackIfWrong": "The expected academic term is \"CONCEDE\".",
-          "hint": "Starts with \"C\"."
+          "correctMapping": {
+            "A": "PLACEHOLDER_WORD_L100_Q1",
+            "B": "PLACEHOLDER_CONTRAST_L100"
+          },
+          "feedbackCorrect": "PLACEHOLDER_FEEDBACK_CORRECT_L100_Q1",
+          "feedbackWrong": "PLACEHOLDER_FEEDBACK_WRONG_L100_Q1",
+          "hint": "PLACEHOLDER_HINT_L100_Q1"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L100_PRACTICE_Q2",
       "level": 100,
-      "word": "REFRAIN",
-      "conceptTitle": "Academic Register Gym: REFRAIN",
-      "targetKeyword": "REFRAIN",
-      "academicField": "Public Health",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L100_Q2",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Public Health:\n\n\"Doctors advised patients to [TARGET] from strenuous exercise for at least two weeks after the surgery.\"",
-          "options": [
-            "REFRAIN",
-            "INSIST",
-            "PROCEED",
-            "CONTINUE"
+          "exerciseType": "clauseSkeleton",
+          "interactionType": "skeletonOrder",
+          "question": "PLACEHOLDER_SKELETON_QUESTION_L100",
+          "anchorConnector": "PLACEHOLDER_CONNECTOR_L100",
+          "orderedChunks": [
+            "PLACEHOLDER_CHUNK_1_L100",
+            "PLACEHOLDER_CHUNK_2_L100",
+            "PLACEHOLDER_CHUNK_3_L100",
+            "PLACEHOLDER_CHUNK_4_L100"
           ],
-          "correctAnswer": "REFRAIN",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Spot on! \"REFRAIN\" carries precise scholarly weight in Public Health.",
-            "Not quite. \"INSIST\" does not provide the appropriate academic register here.",
-            "Not quite. \"PROCEED\" does not provide the appropriate academic register here.",
-            "Not quite. \"CONTINUE\" does not provide the appropriate academic register here."
-          ],
-          "hint": "DEFINITION: To stop oneself from doing something; to hold back."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "REFRAIN",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "REFRAIN",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"REFRAIN\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Doctors advised patients to ______ from strenuous exercise for at least two weeks after the surgery.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "REFRAIN",
-          "feedbackIfWrong": "The expected academic term is \"REFRAIN\".",
-          "hint": "Starts with \"R\"."
+          "targetChunkIndex": 1,
+          "explanation": "PLACEHOLDER_EXPLANATION_L100_Q2",
+          "hint": "PLACEHOLDER_HINT_L100_Q2"
         }
       ]
     },
     {
       "id": "VOC_ACADEMICWORD_L100_PRACTICE_Q3",
       "level": 100,
-      "word": "ENTAIL",
-      "conceptTitle": "Academic Register Gym: ENTAIL",
-      "targetKeyword": "ENTAIL",
-      "academicField": "Business",
+      "cefr": "B2",
+      "difficulty": 3,
+      "word": "PLACEHOLDER_WORD_L100_Q3",
+      "academicField": "PLACEHOLDER_FIELD_B2",
+      "phonetic": "/placeholder/",
       "exercises": [
         {
-          "exerciseType": "academicPassage",
-          "interactionType": "choice",
-          "question": "Complete the scholarly passage in the field of Business:\n\n\"Expanding into international markets [TARGET]s navigating a completely different set of regulations and tax codes.\"",
-          "options": [
-            "ENTAIL",
-            "EXCLUDE",
-            "PREVENT",
-            "POSTPONE"
+          "exerciseType": "logicRadar",
+          "interactionType": "spotFlaw",
+          "question": "PLACEHOLDER_RADAR_QUESTION_L100",
+          "abstractTokens": [
+            {
+              "text": "PLACEHOLDER_TOKEN_1_L100",
+              "isAcademic": false,
+              "isFlawed": false
+            },
+            {
+              "text": "PLACEHOLDER_FLAW_L100",
+              "isAcademic": true,
+              "isFlawed": true
+            },
+            {
+              "text": "PLACEHOLDER_TOKEN_3_L100",
+              "isAcademic": false,
+              "isFlawed": false
+            }
           ],
-          "correctAnswer": "ENTAIL",
-          "correctAnswerIndex": 0,
+          "flawedWord": "PLACEHOLDER_FLAW_L100",
+          "repairOptions": [
+            "PLACEHOLDER_WORD_L100_Q3",
+            "PLACEHOLDER_DISTRACTOR_L100"
+          ],
+          "correctRepair": "PLACEHOLDER_WORD_L100_Q3",
           "feedbackPerOption": [
-            "Spot on! \"ENTAIL\" carries precise scholarly weight in Business.",
-            "Not quite. \"EXCLUDE\" does not provide the appropriate academic register here.",
-            "Not quite. \"PREVENT\" does not provide the appropriate academic register here.",
-            "Not quite. \"POSTPONE\" does not provide the appropriate academic register here."
+            "PLACEHOLDER_REPAIR_OK_L100",
+            "PLACEHOLDER_REPAIR_NO_L100"
           ],
-          "hint": "DEFINITION: To involve something as a necessary part or consequence."
-        },
-        {
-          "exerciseType": "registerContrast",
-          "interactionType": "choice",
-          "question": "Which word elevates this sentence to formal academic register?\n\n\"The research committee must _____ the preliminary data.\"",
-          "options": [
-            "ENTAIL",
-            "CHECK OUT",
-            "MESS WITH",
-            "LOOK AT"
-          ],
-          "correctAnswer": "ENTAIL",
-          "correctAnswerIndex": 0,
-          "feedbackPerOption": [
-            "Correct! In formal scholarship, \"ENTAIL\" provides methodological precision.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse.",
-            "Casual phrasing is inappropriate for formal academic discourse."
-          ],
-          "hint": "Select the formal, scholarly term over informal phrasing."
-        },
-        {
-          "exerciseType": "fillGap",
-          "interactionType": "typing",
-          "sentence": "Expanding into international markets ______s navigating a completely different set of regulations and tax codes.",
-          "question": "Type the academic term that best completes the sentence:",
-          "correctAnswer": "ENTAIL",
-          "feedbackIfWrong": "The expected academic term is \"ENTAIL\".",
-          "hint": "Starts with \"E\"."
+          "hint": "PLACEHOLDER_HINT_L100_Q3"
         }
       ]
     }
