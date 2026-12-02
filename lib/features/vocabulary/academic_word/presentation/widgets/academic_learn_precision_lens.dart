@@ -194,25 +194,6 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
                 .toList(),
           ),
         ],
-        if (item.collocations.isNotEmpty) ...[
-          SizedBox(height: 12.h),
-          Text(
-            'Common Pairs',
-            style: AcademicWordType.label(
-              AcademicWordPalette.secondaryText(isDark),
-            ),
-          ),
-          SizedBox(height: 6.h),
-          Wrap(
-            spacing: 8.w,
-            runSpacing: 8.h,
-            children: item.collocations
-                .map(
-                  (c) => AcademicWordBadgePill(label: c, color: primaryColor),
-                )
-                .toList(),
-          ),
-        ],
         if (item.familyWords.isNotEmpty) ...[
           SizedBox(height: 12.h),
           Text(
