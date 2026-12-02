@@ -36,7 +36,11 @@ class IdiomsMasterySituationCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            spacing: 8.w,
+            runSpacing: 6.h,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
@@ -55,7 +59,6 @@ class IdiomsMasterySituationCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const Spacer(),
               if (comboStreak >= 2)
                 Container(
                   padding: EdgeInsets.symmetric(

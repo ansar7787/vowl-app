@@ -113,10 +113,8 @@ class _IdiomsScreenState extends State<IdiomsScreen>
             _lastQuest = current;
             _controller.loadQuest(current);
           }
-          if (state.hintUsed) {
-            _controller.showHintBanner.value = true;
-          }
         }
+        final hintVisibleFromBloc = state is VocabularyLoaded && state.hintUsed;
 
         final quest = (state is VocabularyLoaded)
             ? state.currentQuestOrNull
@@ -197,7 +195,8 @@ class _IdiomsScreenState extends State<IdiomsScreen>
                                     comboStreak: _controller.comboStreak.value,
                                     shakeCount: _controller.shakeCount.value,
                                     showHintBanner:
-                                        _controller.showHintBanner.value,
+                                        _controller.showHintBanner.value ||
+                                        hintVisibleFromBloc,
                                     isAnswered: isAnsweredNotifier.value,
                                     isCompact: isCompact,
                                     primaryColor: theme.primaryColor,

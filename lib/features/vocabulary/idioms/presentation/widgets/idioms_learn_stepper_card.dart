@@ -115,20 +115,22 @@ class IdiomsLearnStepperCard extends StatelessWidget {
             ),
           ),
         ),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-          decoration: BoxDecoration(
-            color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.1),
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: primaryColor.withValues(alpha: 0.3)),
-          ),
-          child: Text(
-            item.topicTag,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w700,
-              color: primaryColor,
+        Flexible(
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+            decoration: BoxDecoration(
+              color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.1),
+              borderRadius: BorderRadius.circular(12.r),
+              border: Border.all(color: primaryColor.withValues(alpha: 0.3)),
+            ),
+            child: Text(
+              item.topicTag,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w700,
+                color: primaryColor,
+              ),
             ),
           ),
         ),

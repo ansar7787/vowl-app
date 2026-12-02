@@ -225,7 +225,9 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
               TextSpan(
                 text:
                     src.sentenceSuffix.startsWith('.') ||
-                        src.sentenceSuffix.startsWith('!')
+                        src.sentenceSuffix.startsWith('!') ||
+                        src.sentenceSuffix.startsWith(',') ||
+                        src.sentenceSuffix.startsWith('?')
                     ? src.sentenceSuffix
                     : ' ${src.sentenceSuffix}',
               ),
