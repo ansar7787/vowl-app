@@ -242,6 +242,7 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
             accentColor: AcademicWordPalette.cautionAmber,
             title: 'Common Mistake',
             message: item.commonMistake,
+            enableTranslation: true,
           ),
         ],
         if (item.nativeTip.isNotEmpty) ...[
@@ -251,6 +252,7 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
             accentColor: AcademicWordPalette.validEmerald,
             title: 'Tip',
             message: item.nativeTip,
+            enableTranslation: true,
           ),
         ],
       ],

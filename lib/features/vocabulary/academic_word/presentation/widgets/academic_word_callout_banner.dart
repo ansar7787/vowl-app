@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_translate_bar.dart';
 
 /// Reusable high-contrast callout banner for tips, warnings, hints, and feedback.
 class AcademicWordCalloutBanner extends StatelessWidget {
@@ -8,6 +9,7 @@ class AcademicWordCalloutBanner extends StatelessWidget {
   final Color accentColor;
   final String title;
   final String message;
+  final bool enableTranslation;
 
   const AcademicWordCalloutBanner({
     super.key,
@@ -15,6 +17,7 @@ class AcademicWordCalloutBanner extends StatelessWidget {
     required this.accentColor,
     required this.title,
     required this.message,
+    this.enableTranslation = false,
   });
 
   @override
@@ -48,6 +51,13 @@ class AcademicWordCalloutBanner extends StatelessWidget {
                     AcademicWordPalette.primaryText(isDark),
                   ),
                 ),
+                if (enableTranslation) ...[
+                  SizedBox(height: 6.h),
+                  AcademicWordTranslateBar(
+                    originalText: message,
+                    accentColor: accentColor,
+                  ),
+                ],
               ],
             ),
           ),

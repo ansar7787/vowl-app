@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_translate_bar.dart';
 
 /// Mode 2: Clause Skeleton Builder where learners assemble 4 academic phrase chunks.
 class AcademicPracticeClauseSkeleton extends StatelessWidget {
@@ -304,6 +305,16 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
               ),
             );
           }),
+        ),
+        SizedBox(height: 10.h),
+        AcademicWordTranslateBar(
+          label: hasChecked && isCorrect
+              ? 'Translate full sentence'
+              : 'Translate question',
+          originalText: hasChecked && isCorrect
+              ? exercise.orderedChunks.join(' ')
+              : '${exercise.question} (${exercise.anchorConnector})',
+          accentColor: primaryColor,
         ),
       ],
     );

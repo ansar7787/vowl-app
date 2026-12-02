@@ -327,6 +327,8 @@ void main() {
         ),
       ).called(1);
 
+      verify(() => mockTtsService.preWarm(locale: 'en-US')).called(1);
+
       expect(find.byType(SpeedChallengeTimer), findsOneWidget);
       expect(
         find.byKey(const Key('academic_mastery_streak_pill')),

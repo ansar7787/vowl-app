@@ -6,6 +6,7 @@ import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_callout_banner.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_translate_bar.dart';
 
 /// Header hero card + interactive 3-part semantic Logic Strip for Learn.
 class AcademicLearnLogicStrip extends StatelessWidget {
@@ -346,6 +347,14 @@ class AcademicLearnLogicStrip extends StatelessWidget {
               );
             }),
           ),
+          if (!hideWordForRecall) ...[
+            SizedBox(height: 10.h),
+            AcademicWordTranslateBar(
+              label: 'Translate sentence',
+              originalText: '${strip.subject} ${strip.action} ${strip.target}.',
+              accentColor: primaryColor,
+            ),
+          ],
         ],
       ),
     );

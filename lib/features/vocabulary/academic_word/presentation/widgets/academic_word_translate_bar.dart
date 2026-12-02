@@ -1,15 +1,13 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/widgets/translate_button_widget.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/academic_word_tts.dart';
 
-/// Inline native-language translation toggle + translated TTS for Academic Word Learn.
+/// Inline native-language translation toggle + translated TTS for Academic Word Learn & Practice.
 class AcademicWordTranslateBar extends StatefulWidget {
   final String originalText;
   final Color accentColor;
@@ -19,7 +17,7 @@ class AcademicWordTranslateBar extends StatefulWidget {
     super.key,
     required this.originalText,
     required this.accentColor,
-    this.label = 'Translate definition & example',
+    this.label = 'Translate',
   });
 
   @override
@@ -48,11 +46,7 @@ class _AcademicWordTranslateBarState extends State<AcademicWordTranslateBar> {
       _translatedText = text;
       if (langCode != null && langCode.isNotEmpty) {
         _targetLanguageCode = langCode;
-        if (di.sl.isRegistered<TtsService>()) {
-          try {
-            unawaited(di.sl<TtsService>().preWarm(locale: langCode));
-          } catch (_) {}
-        }
+        AcademicWordTts.preWarm(locale: langCode);
       }
       _showTranslated = true;
     });

@@ -7,10 +7,9 @@ import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/academic_word_tts.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_mastery_claim_card.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_mastery_hud_bar.dart';
@@ -61,6 +60,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
       AcademicWordConstants.category,
       level: widget.level,
     );
+    AcademicWordTts.preWarm();
     _progressStore.load();
     initVocabularyGame();
   }
@@ -78,11 +78,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
 
   @override
   void dispose() {
-    if (di.sl.isRegistered<TtsService>()) {
-      try {
-        di.sl<TtsService>().stop();
-      } catch (_) {}
-    }
+    AcademicWordTts.stop();
     _shakeCount.dispose();
     _progressStore.dispose();
     _controller.dispose();
@@ -90,15 +86,11 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
     super.dispose();
   }
 
-  void _speak(String text) {
-    if (text.trim().isEmpty || !di.sl.isRegistered<TtsService>()) return;
-    try {
-      di.sl<TtsService>().speak(text);
-    } catch (_) {}
-  }
+  void _speak(String text) => AcademicWordTts.speak(text);
 
   @override
   void onQuestionReset() {
+    AcademicWordTts.stop();
     _controller.resetForQuestion();
   }
 

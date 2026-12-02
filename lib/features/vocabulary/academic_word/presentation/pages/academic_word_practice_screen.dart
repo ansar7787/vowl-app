@@ -50,17 +50,17 @@ class _AcademicWordPracticeScreenState
   @override
   void initState() {
     super.initState();
-    final repo =
-        widget.repository ??
-        (widget.bundle == null
-            ? null
-            : AssetAcademicWordRepository(
-                assetLoader: widget.bundle!.loadString,
-              ));
     _controller = AcademicWordPracticeController(
-      repository: repo,
+      repository:
+          widget.repository ??
+          (widget.bundle != null
+              ? AssetAcademicWordRepository(
+                  assetLoader: widget.bundle!.loadString,
+                )
+              : null),
       loader: widget.loader,
     );
+    AcademicWordTts.preWarm();
     () async {
       await _progressStore.load();
       await _controller.load(widget.level, progressStore: _progressStore);
@@ -98,6 +98,7 @@ class _AcademicWordPracticeScreenState
 
     final list = _controller.exercises.value;
     if (_controller.currentIndex.value < list.length - 1) {
+      AcademicWordTts.stop();
       AcademicWordTts.hapticSelection();
       _controller.nextExercise();
       if (_scrollController.hasClients) {
@@ -285,6 +286,7 @@ class _AcademicWordPracticeScreenState
                 accentColor: AcademicWordPalette.cautionAmber,
                 title: 'Hint',
                 message: ex.hint,
+                enableTranslation: true,
               ),
             ],
             SizedBox(height: 12.h),
@@ -307,6 +309,7 @@ class _AcademicWordPracticeScreenState
                     ? (isCorrect ? 'Well Done' : 'Try Again')
                     : 'Look Closely',
                 message: feedback,
+                enableTranslation: true,
               ),
             ],
             SizedBox(height: 16.h),

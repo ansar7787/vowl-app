@@ -11,6 +11,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/pages/academic_word_practice_screen.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_translate_bar.dart';
 
 class _MockHapticService extends Mock implements HapticService {}
 
@@ -218,12 +219,15 @@ void main() {
       await tester.tap(find.text('Check Answer'));
       await tester.pumpAndSettle();
       expect(find.text('Spot on! Steps = METHOD.'), findsOneWidget);
+      // Hint banner, Pairing card, and Well Done callout banner all expose translation controls
+      expect(find.byType(AcademicWordTranslateBar), findsNWidgets(3));
 
       await tester.tap(find.text('Next Exercise'));
       await tester.pumpAndSettle();
 
       // Mode 2: Clause Skeleton
       expect(find.text('Build the Sentence'), findsOneWidget);
+      expect(find.byType(AcademicWordTranslateBar), findsAtLeastNWidgets(1));
       for (final chunk in [
         'Scores rose',
         'as a result of',
@@ -244,6 +248,7 @@ void main() {
 
       // Mode 3: Logic Radar
       expect(find.text('Find & Fix the Mistake'), findsOneWidget);
+      expect(find.byType(AcademicWordTranslateBar), findsAtLeastNWidgets(1));
       // Tap non-flawed token first -> shows clue
       await tester.tap(find.byKey(const Key('practice_radar_token_0')));
       await tester.pumpAndSettle();

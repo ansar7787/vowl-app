@@ -10,11 +10,11 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/academic_word_tts.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_learn_controller.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_learn_logic_strip.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_learn_precision_lens.dart';
@@ -61,6 +61,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
       repository: repo,
       loader: widget.loader,
     );
+    AcademicWordTts.preWarm();
     _initSession();
   }
 
@@ -72,11 +73,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
   @override
   void dispose() {
     _syllableTimer?.cancel();
-    if (di.sl.isRegistered<TtsService>()) {
-      try {
-        di.sl<TtsService>().stop();
-      } catch (_) {}
-    }
+    AcademicWordTts.stop();
     _scrollController.dispose();
     _progressStore.dispose();
     _controller.dispose();
@@ -98,14 +95,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
     }
   }
 
-  void _speak(String text) {
-    if (text.trim().isEmpty) return;
-    if (di.sl.isRegistered<TtsService>()) {
-      try {
-        di.sl<TtsService>().speak(text);
-      } catch (_) {}
-    }
-  }
+  void _speak(String text) => AcademicWordTts.speak(text);
 
   void _handleSyllableTap(AcademicLearnItem item, int index) {
     _hapticSelection();
@@ -129,6 +119,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
   }
 
   void _handleNextOrFinish() {
+    AcademicWordTts.stop();
     final total = _controller.items.value.length;
     if (_controller.currentIndex.value < total - 1) {
       _hapticSelection();

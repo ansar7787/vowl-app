@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_translate_bar.dart';
 
 /// Mode 1: Two-Case Pairing Board contrasting two academic words across real situations.
 class AcademicPracticeCasePairing extends StatelessWidget {
@@ -136,6 +137,13 @@ class AcademicPracticeCasePairing extends StatelessWidget {
           primaryColor: primaryColor,
           isDark: isDark,
           onTap: () => onScenarioTap('B'),
+        ),
+        SizedBox(height: 10.h),
+        AcademicWordTranslateBar(
+          label: 'Translate question & examples',
+          originalText:
+              '${exercise.question} Example A: ${exercise.scenarioA} Example B: ${exercise.scenarioB}',
+          accentColor: primaryColor,
         ),
       ],
     );

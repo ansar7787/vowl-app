@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_translate_bar.dart';
 
 /// Mode 3: Logic Error Radar where learners tap the contradictory word inside an abstract, then repair it.
 class AcademicPracticeLogicRadar extends StatelessWidget {
@@ -221,6 +222,13 @@ class AcademicPracticeLogicRadar extends StatelessWidget {
           SizedBox(height: 8.h),
           _buildRepairRow(isDark, reduceMotion),
         ],
+        SizedBox(height: 10.h),
+        AcademicWordTranslateBar(
+          label: 'Translate paragraph',
+          originalText:
+              '${exercise.question} ${exercise.tokens.map((t) => t.text).join(' ')}',
+          accentColor: primaryColor,
+        ),
       ],
     );
   }

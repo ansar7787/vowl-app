@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_callout_banner.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_translate_bar.dart';
 
 /// Tab 1 ("Don't Confuse With") contrast view & 1-tap micro-check for Learn.
 class AcademicLearnContrastPanel extends StatelessWidget {
@@ -50,6 +51,13 @@ class AcademicLearnContrastPanel extends StatelessWidget {
                 style: AcademicWordType.body(
                   AcademicWordPalette.primaryText(isDark),
                 ),
+              ),
+              SizedBox(height: 8.h),
+              AcademicWordTranslateBar(
+                label: 'Translate comparison',
+                originalText:
+                    '${contrast.differenceSummary} ${contrast.quickCheckQuestion}',
+                accentColor: primaryColor,
               ),
             ],
           ),
@@ -137,6 +145,7 @@ class AcademicLearnContrastPanel extends StatelessWidget {
                 ? 'Correct'
                 : 'Not quite',
             message: contrast.quickCheckExplanation,
+            enableTranslation: true,
           ),
         ],
       ],

@@ -12,6 +12,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/pages/academic_word_learn_screen.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_translate_bar.dart';
 
 class _MockHapticService extends Mock implements HapticService {}
 
@@ -104,6 +105,9 @@ void main() {
     when(() => mockHaptic.error()).thenAnswer((_) async {});
     when(() => mockTts.speak(any())).thenAnswer((_) async {});
     when(() => mockTts.stop()).thenAnswer((_) async {});
+    when(
+      () => mockTts.preWarm(locale: any(named: 'locale')),
+    ).thenAnswer((_) async {});
     di.sl.registerSingleton<HapticService>(mockHaptic);
     di.sl.registerSingleton<TtsService>(mockTts);
   });
@@ -181,6 +185,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      // Budget-device TTS pre-warm triggered on Learn screen mount
+      verify(() => mockTts.preWarm(locale: 'en-US')).called(1);
+
+      // Logic Strip tab includes inline translate bar
+      expect(find.byType(AcademicWordTranslateBar), findsAtLeastNWidgets(1));
+
       // Toggle Hide Word to self-test recall -> masks word, then restores
       await tester.tap(find.byKey(const Key('academic_learn_hide_word_btn')));
       await tester.pump(const Duration(milliseconds: 160));
@@ -213,6 +223,8 @@ void main() {
       await tester.tap(find.byKey(const Key('academic_learn_check_opt_0')));
       await tester.pumpAndSettle();
       expect(find.text('The planned steps are the METHOD.'), findsOneWidget);
+      // Contrast panel + Quick Check callout expose translation controls
+      expect(find.byType(AcademicWordTranslateBar), findsNWidgets(3));
 
       // Advance via single LearnPhaseScaffold CTA
       await tester.tap(find.text('Next Word (1/2)'));
