@@ -165,6 +165,12 @@ void main() {
     final net = _MockNetworkInfo();
 
     when(() => haptic.selection()).thenAnswer((_) async {});
+    when(() => haptic.success()).thenAnswer((_) async {});
+    when(() => haptic.light()).thenAnswer((_) async {});
+    when(() => sound.playCorrect()).thenAnswer((_) async {});
+    when(
+      () => sound.playCorrect(comboStep: any(named: 'comboStep')),
+    ).thenAnswer((_) async {});
     when(() => sound.stopTts()).thenAnswer((_) async {});
     when(() => sound.stopAudio()).thenAnswer((_) async {});
     when(() => tts.isSpeaking).thenReturn(false);
@@ -284,5 +290,156 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 2));
     });
+  }
+
+  for (final navCase in const [
+    (label: '3-button nav (48px)', bottomInset: 48.0),
+    (label: 'gesture nav (24px)', bottomInset: 24.0),
+  ]) {
+    testWidgets(
+      'bottom buttons and sheets stay clear of ${navCase.label} on 320x568 at 1.5x text',
+      (tester) async {
+        const size = Size(320, 568);
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+
+        final insetPadding = EdgeInsets.only(
+          top: 24,
+          bottom: navCase.bottomInset,
+        );
+        final safeMaxBottom = size.height - navCase.bottomInset;
+
+        Widget wrapWithNavInsets(Widget home) => MediaQuery(
+          data: MediaQueryData(
+            size: size,
+            padding: insetPadding,
+            viewPadding: insetPadding,
+            textScaler: const TextScaler.linear(1.5),
+          ),
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            minTextAdapt: true,
+            builder: (_, _) => MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: MultiBlocProvider(
+                providers: [
+                  BlocProvider<VocabularyBloc>.value(value: mockVocabularyBloc),
+                  BlocProvider<AuthBloc>.value(value: mockAuthBloc),
+                  BlocProvider<EconomyBloc>.value(value: mockEconomyBloc),
+                ],
+                child: home,
+              ),
+            ),
+          ),
+        );
+
+        // 1. Learn phase with Previous + Next Pair side-by-side buttons.
+        const learnItemTwo = ContextualUsageLearnItem(
+          id: 'L1_Q2',
+          level: 1,
+          cefr: 'A2',
+          difficulty: 1,
+          register: 'Finance & News',
+          wordPair: ['BORROW', 'LEND'],
+          headlineRule: 'Borrow takes from someone; lend gives to someone.',
+          scenes: [
+            ContextSceneStop(
+              sceneLabel: 'Library Desk',
+              contextTag: 'Taking',
+              sentenceBefore: 'May I ',
+              activeWord: 'borrow',
+              sentenceAfter: ' your pen for a moment?',
+              meaningShift: 'Receive temporarily.',
+              whyItWorks: 'Speaker receives the pen.',
+              isTrap: false,
+              audioSentence: 'May I borrow your pen for a moment?',
+              grammarCue: 'BORROW -> Receive',
+            ),
+          ],
+          quickMemoryHook: 'Borrow in, lend out.',
+          collocations: ['borrow money', 'lend a hand'],
+        );
+
+        await tester.pumpWidget(
+          wrapWithNavInsets(
+            const ContextualUsageLearnScreen(
+              level: 1,
+              initialItems: [learnItem, learnItemTwo],
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Next Pair (1/2)'));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        final backBtnRect = tester.getRect(
+          find.byIcon(Icons.arrow_back_rounded),
+        );
+        final learnCtaRect = tester.getRect(find.text('Start Practice'));
+        expect(backBtnRect.bottom, lessThanOrEqualTo(safeMaxBottom));
+        expect(learnCtaRect.bottom, lessThanOrEqualTo(safeMaxBottom));
+        expect(backBtnRect.right, lessThan(learnCtaRect.left));
+
+        // 2. Practice phase bottom CTA.
+        await tester.pumpWidget(
+          wrapWithNavInsets(
+            ContextualUsagePracticeScreen(
+              level: 1,
+              initialItems: [practiceItem],
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final practiceCtaRect = tester.getRect(find.text('Start Challenge'));
+        expect(practiceCtaRect.bottom, lessThanOrEqualTo(safeMaxBottom));
+
+        // 3. Mastery feedback bottom sheet open with nuance + translation bar.
+        const answeredQuest = VocabularyQuest(
+          id: 'VOC_CONTEXTUAL_L10_MASTERY_Q2',
+          type: QuestType.vocabulary,
+          subtype: GameSubtype.contextualUsage,
+          instruction: 'Swipe each context card toward the word that fits it.',
+          difficulty: 1,
+          word: 'ECONOMIC',
+          options: ['ECONOMIC', 'ECONOMICAL'],
+          prompt: 'Insulating the attic is an _____ way to cut monthly costs.',
+          correctAnswer: 'ECONOMICAL',
+          usageExample: 'Economists warned of slower _____ growth.',
+          clueType: 'ECONOMIC',
+          nuanceDifference:
+              'Use economical for saving money; use economic for the economy.',
+          explanation: 'Reducing fuel or heating bills uses economical.',
+        );
+        when(() => mockVocabularyBloc.state).thenReturn(
+          const VocabularyLoaded(
+            quests: [answeredQuest],
+            currentIndex: 0,
+            livesRemaining: 3,
+            answerStatus: AnswerStatus.unanswered,
+          ),
+        );
+
+        await tester.pumpWidget(
+          wrapWithNavInsets(const ContextualUsageMasteryScreen(level: 1)),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+
+        await tester.tap(find.byKey(const Key('mastery_right_pole_btn')));
+        await tester.pump(const Duration(milliseconds: 250));
+        await tester.tap(find.byKey(const Key('mastery_left_pole_btn')));
+        await tester.pump(const Duration(milliseconds: 450));
+        expect(tester.takeException(), isNull);
+
+        final continueRect = tester.getRect(find.text('CONTINUE'));
+        expect(continueRect.bottom, lessThanOrEqualTo(safeMaxBottom));
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(const Duration(seconds: 2));
+      },
+    );
   }
 }
