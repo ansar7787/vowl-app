@@ -226,6 +226,8 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
                   showModalBottomSheet<void>(
                     context: context,
                     isScrollControlled: true,
+                    useRootNavigator: true,
+                    useSafeArea: true,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.vertical(
                         top: Radius.circular(20.r),

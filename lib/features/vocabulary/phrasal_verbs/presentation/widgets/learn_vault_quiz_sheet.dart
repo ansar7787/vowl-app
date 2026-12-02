@@ -87,11 +87,18 @@ class _LearnVaultQuizSheetState extends State<LearnVaultQuizSheet> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final entry = _queue[_index];
     final maskedExample = _maskPhrase(entry.example, entry.phrase);
-    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+    final mq = MediaQuery.of(context);
+    final navInset = mq.viewPadding.bottom > 0
+        ? mq.viewPadding.bottom
+        : mq.padding.bottom;
+    final bottomPad = mq.viewInsets.bottom > 0
+        ? mq.viewInsets.bottom + 16.h
+        : navInset + 16.h;
 
     return SafeArea(
+      bottom: false,
       child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h + bottomInset),
+        padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, bottomPad),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
