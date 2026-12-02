@@ -167,20 +167,26 @@ class _ContextualUsagePracticeScreenState
               listenable: Listenable.merge([
                 _controller.currentIndex,
                 _controller.sortCardIndex,
+                _controller.activeSortCards,
                 _controller.hintActive,
                 _controller.shakeCount,
                 _controller.coachFeedback,
                 _controller.coachIsPositive,
                 _controller.selectedSeamWord,
                 _controller.isSeamCompleted,
+                _controller.isRecallMode,
                 _controller.slowSpeechMode,
               ]),
               builder: (context, _) {
                 final items = _controller.practiceItems;
                 final idx = _controller.currentIndex.value;
                 final item = items[idx];
+                final activeSortCards =
+                    _controller.activeSortCards.value.isNotEmpty
+                    ? _controller.activeSortCards.value
+                    : item.sortCards;
                 final allSorted =
-                    _controller.sortCardIndex.value >= item.sortCards.length;
+                    _controller.sortCardIndex.value >= activeSortCards.length;
                 final canContinue =
                     allSorted && _controller.isSeamCompleted.value;
                 final isLast = idx >= items.length - 1;
@@ -228,7 +234,7 @@ class _ContextualUsagePracticeScreenState
                       children: [
                         PracticeBucketSorter(
                           buckets: item.buckets,
-                          sortCards: item.sortCards,
+                          sortCards: activeSortCards,
                           activeCardIndex: _controller.sortCardIndex.value,
                           hintActive:
                               _controller.hintActive.value && !allSorted,
@@ -261,6 +267,7 @@ class _ContextualUsagePracticeScreenState
                             hintActive: _controller.hintActive.value,
                             shakeCount: _controller.shakeCount.value,
                             isSlowSpeech: _controller.slowSpeechMode.value,
+                            isRecallMode: _controller.isRecallMode.value,
                             isDark: isDark,
                             onOptionSelected: (opt) {
                               final ok = _controller.submitSeamOption(
@@ -269,6 +276,7 @@ class _ContextualUsagePracticeScreenState
                               );
                               _haptic(success: ok);
                             },
+                            onToggleRecallMode: _controller.toggleRecallMode,
                             onToggleSlowSpeech: _controller.toggleSlowSpeech,
                             onSpeak: () => _speakOrStop(item.audioSentence),
                           ),

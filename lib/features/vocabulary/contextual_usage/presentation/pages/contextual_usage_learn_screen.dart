@@ -300,7 +300,10 @@ class _PairHeaderCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            spacing: 8.w,
+            runSpacing: 6.h,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
@@ -318,17 +321,36 @@ class _PairHeaderCard extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(width: 10.w),
-              Expanded(
-                child: Text(
-                  pairText,
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 17.sp,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? Colors.white : AppColors.slate900,
+              if (item.register != null && item.register!.trim().isNotEmpty)
+                Container(
+                  key: const Key('learn_register_pill'),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  decoration: BoxDecoration(
+                    color: (isDark ? AppColors.slate800 : Colors.white)
+                        .withValues(alpha: 0.85),
+                    borderRadius: BorderRadius.circular(8.r),
+                    border: Border.all(
+                      color: AppColors.indigo500.withValues(alpha: 0.28),
+                    ),
                   ),
+                  child: Text(
+                    item.register!,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 10.5.sp,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? AppColors.slate200 : AppColors.indigo600,
+                    ),
+                  ),
+                ),
+              Text(
+                pairText,
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 17.sp,
+                  fontWeight: FontWeight.w800,
+                  color: isDark ? Colors.white : AppColors.slate900,
                 ),
               ),
             ],

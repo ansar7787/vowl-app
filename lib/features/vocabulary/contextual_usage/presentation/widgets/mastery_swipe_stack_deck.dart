@@ -3,11 +3,13 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_card_content.dart';
 
 /// Tactile 2-card velocity swipe stack for Mastery.
 ///
 /// Users drag/fling the active context card left toward [leftPole] or right
-/// toward [rightPole], with live blank-slot preview, tilt physics, and stamps.
+/// toward [rightPole], with multi-sentence alignment, optional register tag,
+/// live blank-slot preview, tilt physics, and optional audio-first ear mode.
 class MasterySwipeStackDeck extends StatefulWidget {
   final String sentence;
   final bool hasNextCard;
@@ -21,6 +23,9 @@ class MasterySwipeStackDeck extends StatefulWidget {
   final ValueChanged<String> onSwiped;
   final bool isDark;
   final String cardKeyId;
+  final String? registerLevel;
+  final bool audioHidden;
+  final VoidCallback? onRevealAndSpeak;
 
   const MasterySwipeStackDeck({
     super.key,
@@ -36,6 +41,9 @@ class MasterySwipeStackDeck extends StatefulWidget {
     required this.onSwiped,
     required this.isDark,
     required this.cardKeyId,
+    this.registerLevel,
+    this.audioHidden = false,
+    this.onRevealAndSpeak,
   });
 
   @override
@@ -173,6 +181,32 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
                               mainAxisSize: MainAxisSize.min,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
+                                if (widget.registerLevel != null &&
+                                    widget.registerLevel!.trim().isNotEmpty &&
+                                    previewWord == null) ...[
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 9.w,
+                                      vertical: 3.h,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: widget.primaryColor.withValues(
+                                        alpha: widget.isDark ? 0.18 : 0.1,
+                                      ),
+                                      borderRadius: BorderRadius.circular(8.r),
+                                    ),
+                                    child: Text(
+                                      widget.registerLevel!,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 10.5.sp,
+                                        fontWeight: FontWeight.w700,
+                                        color: widget.primaryColor,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: 8.h),
+                                ],
                                 if (previewWord != null) ...[
                                   Container(
                                     padding: EdgeInsets.symmetric(
@@ -207,18 +241,20 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
                                                 : AppColors.slate300),
                                     ),
                                     Expanded(
-                                      child: Text.rich(
-                                        TextSpan(
-                                          children: _buildSentenceSpans(
-                                            previewWord: previewWord,
-                                            slotAccent:
-                                                (draggingLeft || draggingRight)
-                                                ? dragAccent
-                                                : widget.primaryColor,
-                                          ),
-                                        ),
-                                        textAlign: TextAlign.center,
-                                        softWrap: true,
+                                      child: MasteryCardContent(
+                                        sentence: widget.sentence,
+                                        evidenceWords: widget.evidenceWords,
+                                        hintUsed: widget.hintUsed,
+                                        previewWord: previewWord,
+                                        slotAccent:
+                                            (draggingLeft || draggingRight)
+                                            ? dragAccent
+                                            : widget.primaryColor,
+                                        primaryColor: widget.primaryColor,
+                                        isDark: widget.isDark,
+                                        audioHidden: widget.audioHidden,
+                                        onRevealAndSpeak:
+                                            widget.onRevealAndSpeak,
                                       ),
                                     ),
                                     Icon(
@@ -246,94 +282,5 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
         ],
       ),
     );
-  }
-
-  List<InlineSpan> _buildSentenceSpans({
-    required String? previewWord,
-    required Color slotAccent,
-  }) {
-    final text = widget.sentence;
-    final baseStyle = TextStyle(
-      fontFamily: 'Outfit',
-      fontSize: 17.5.sp,
-      height: 1.5,
-      fontWeight: FontWeight.w600,
-      color: widget.isDark ? Colors.white : AppColors.slate900,
-    );
-
-    final parts = text.split(RegExp(r'_+'));
-    final spans = <InlineSpan>[];
-
-    for (var i = 0; i < parts.length; i++) {
-      if (parts[i].isNotEmpty) {
-        spans.addAll(_highlightEvidenceInChunk(parts[i], baseStyle));
-      }
-      if (i < parts.length - 1) {
-        spans.add(
-          WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
-            child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 4.w),
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
-              decoration: BoxDecoration(
-                color: slotAccent.withValues(
-                  alpha: previewWord != null ? 0.18 : 0.1,
-                ),
-                borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(
-                  color: slotAccent.withValues(
-                    alpha: previewWord != null ? 0.8 : 0.45,
-                  ),
-                ),
-              ),
-              child: Text(
-                previewWord ?? '?',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 15.5.sp,
-                  fontWeight: FontWeight.w800,
-                  color: slotAccent,
-                ),
-              ),
-            ),
-          ),
-        );
-      }
-    }
-    return spans;
-  }
-
-  List<InlineSpan> _highlightEvidenceInChunk(
-    String chunk,
-    TextStyle baseStyle,
-  ) {
-    if (!widget.hintUsed || widget.evidenceWords.isEmpty) {
-      return [TextSpan(text: chunk, style: baseStyle)];
-    }
-
-    final lower = chunk.toLowerCase();
-    for (final ev in widget.evidenceWords) {
-      if (ev.isEmpty) continue;
-      final idx = lower.indexOf(ev.toLowerCase());
-      if (idx != -1) {
-        final end = idx + ev.length;
-        return [
-          if (idx > 0)
-            TextSpan(text: chunk.substring(0, idx), style: baseStyle),
-          TextSpan(
-            text: chunk.substring(idx, end),
-            style: baseStyle.copyWith(
-              color: AppColors.amber500,
-              fontWeight: FontWeight.w800,
-              decoration: TextDecoration.underline,
-              decorationThickness: 2,
-            ),
-          ),
-          if (end < chunk.length)
-            TextSpan(text: chunk.substring(end), style: baseStyle),
-        ];
-      }
-    }
-    return [TextSpan(text: chunk, style: baseStyle)];
   }
 }

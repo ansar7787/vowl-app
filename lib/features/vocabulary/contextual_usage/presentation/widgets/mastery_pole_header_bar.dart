@@ -20,6 +20,8 @@ class MasteryPoleHeaderBar extends StatelessWidget {
   final VoidCallback onTimeUp;
   final ValueChanged<String> onPoleTapped;
   final bool isDark;
+  final bool? audioFirst;
+  final VoidCallback? onToggleAudioFirst;
 
   const MasteryPoleHeaderBar({
     super.key,
@@ -34,6 +36,8 @@ class MasteryPoleHeaderBar extends StatelessWidget {
     required this.onTimeUp,
     required this.onPoleTapped,
     required this.isDark,
+    this.audioFirst,
+    this.onToggleAudioFirst,
   });
 
   @override
@@ -150,6 +154,61 @@ class MasteryPoleHeaderBar extends StatelessWidget {
                 color: isDark ? AppColors.slate400 : AppColors.slate500,
               ),
             ),
+            if (onToggleAudioFirst != null)
+              InkWell(
+                key: const Key('mastery_audio_mode_btn'),
+                borderRadius: BorderRadius.circular(18.r),
+                onTap: onToggleAudioFirst,
+                child: Container(
+                  constraints: BoxConstraints(minHeight: 36.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 5.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: (audioFirst ?? false)
+                        ? primaryColor.withValues(alpha: isDark ? 0.25 : 0.14)
+                        : (isDark ? AppColors.slate800 : AppColors.slate100),
+                    borderRadius: BorderRadius.circular(18.r),
+                    border: Border.all(
+                      color: (audioFirst ?? false)
+                          ? primaryColor
+                          : (isDark ? AppColors.slate700 : AppColors.slate300),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.headphones_rounded,
+                        size: 15.r,
+                        color: (audioFirst ?? false)
+                            ? primaryColor
+                            : (isDark
+                                  ? AppColors.slate300
+                                  : AppColors.slate600),
+                      ),
+                      SizedBox(width: 4.w),
+                      Text(
+                        context.tr(
+                          'contextual_usage_ui.audio_mode',
+                          fallback: 'Audio',
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w700,
+                          color: (audioFirst ?? false)
+                              ? primaryColor
+                              : (isDark
+                                    ? AppColors.slate300
+                                    : AppColors.slate700),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
           ],
         ),
         SizedBox(height: 8.h),

@@ -50,6 +50,10 @@ void main() {
         expect(first.bucketById['A']?.word, 'DAMAGE');
         expect(first.sortCards.length, 3);
         expect(first.seamChallenge.options, ['damage', 'injure']);
+        expect(first.register, isNotEmpty);
+
+        final l10Q2 = ContextualUsagePracticeItem.fromJson(quests.last);
+        expect(l10Q2.seamChallenge.requireRecall, isTrue);
       },
     );
 
@@ -174,15 +178,21 @@ void main() {
         expect(ctrl.submitSortBucket(item, 'B'), isFalse);
         expect(ctrl.shakeCount.value, 1);
         expect(ctrl.coachFeedback.value, 'Bike is an object.');
+        expect(ctrl.activeSortCards.value.length, 2);
+        expect(ctrl.activeSortCards.value.last.isRematch, isTrue);
 
         expect(ctrl.submitSortBucket(item, 'A'), isTrue);
-        expect(ctrl.sortCardIndex.value, 1);
+        expect(ctrl.submitSortBucket(item, 'A'), isTrue);
+        expect(ctrl.sortCardIndex.value, 2);
+
+        ctrl.toggleRecallMode();
+        expect(ctrl.isRecallMode.value, isTrue);
 
         expect(ctrl.submitSeamOption(item, 'damage'), isFalse);
         expect(ctrl.shakeCount.value, 2);
         expect(ctrl.isSeamCompleted.value, isFalse);
 
-        expect(ctrl.submitSeamOption(item, 'injure'), isTrue);
+        expect(ctrl.submitSeamOption(item, 'INJURE'), isTrue);
         expect(ctrl.isSeamCompleted.value, isTrue);
         ctrl.dispose();
       },

@@ -30,10 +30,12 @@ class PracticeScenarioCard extends StatelessWidget {
           color: isDark ? AppColors.slate900 : Colors.white,
           borderRadius: BorderRadius.circular(18.r),
           border: Border.all(
-            color: hintActive
+            color: card.isRematch
                 ? AppColors.amber500
-                : (isDark ? AppColors.slate700 : AppColors.slate200),
-            width: isDragging || hintActive ? 1.8 : 1.2,
+                : (hintActive
+                      ? AppColors.amber500
+                      : (isDark ? AppColors.slate700 : AppColors.slate200)),
+            width: isDragging || hintActive || card.isRematch ? 1.8 : 1.2,
           ),
           boxShadow: [
             BoxShadow(
@@ -46,6 +48,39 @@ class PracticeScenarioCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (card.isRematch) ...[
+              Center(
+                child: Container(
+                  key: const Key('practice_rematch_badge'),
+                  margin: EdgeInsets.only(bottom: 8.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 3.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.amber500.withValues(
+                      alpha: isDark ? 0.22 : 0.14,
+                    ),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Text(
+                    context.tr(
+                      'contextual_usage_ui.rematch_review',
+                      fallback: 'REMATCH REVIEW',
+                    ),
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 10.5.sp,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.6,
+                      color: isDark
+                          ? Colors.amber.shade200
+                          : Colors.amber.shade900,
+                    ),
+                  ),
+                ),
+              ),
+            ],
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

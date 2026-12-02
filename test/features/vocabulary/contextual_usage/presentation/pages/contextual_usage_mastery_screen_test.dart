@@ -258,6 +258,16 @@ void main() {
     expect(find.byType(SpeedChallengeTimer), findsOneWidget);
     expect(find.text('CARD 1 OF 2'), findsOneWidget);
 
+    // Audio-first mode toggle hides text and reveals/speaks on tap
+    await tester.tap(find.byKey(const Key('mastery_audio_mode_btn')));
+    await tester.pump();
+    expect(find.byKey(const Key('mastery_audio_reveal_tap')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('mastery_audio_reveal_tap')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('mastery_audio_mode_btn')));
+    await tester.pump();
+    verify(() => mockTts.speak(any())).called(greaterThanOrEqualTo(1));
+
     // Swipe Left on Card 1 (DAMAGE)
     final card1 = find.byKey(
       const Key('mastery_swipe_card_VOC_CONTEXTUAL_L1_MASTERY_Q1_0'),

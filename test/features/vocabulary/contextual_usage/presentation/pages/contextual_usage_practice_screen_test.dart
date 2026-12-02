@@ -182,10 +182,15 @@ void main() {
       findsOneWidget,
     );
 
-    // Tap right bucket A on S1, then right bucket B on S2
+    // Tap right bucket A on S1, then right bucket B on S2 -> Rematch card queued
     await tester.tap(find.byKey(const Key('practice_bucket_A')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('practice_bucket_B')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('practice_rematch_badge')), findsOneWidget);
+
+    // Pass S1 rematch with bucket A -> Step 2 unlocks
+    await tester.tap(find.byKey(const Key('practice_bucket_A')));
     await tester.pumpAndSettle();
 
     // Step 2 Seam Pin unlocks & retains Step 1 rules summary
@@ -198,11 +203,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('practice_seam_hint_banner')), findsOneWidget);
 
-    // Pin 'injure' unlocks Next Drill
-    final seamPin = find.byKey(const Key('practice_seam_pin_injure'));
-    await tester.ensureVisible(seamPin);
-    await tester.tap(seamPin);
+    // Toggle Type Recall mode, enter 'injure', and check
+    final toggleRecallBtn = find.byKey(
+      const Key('practice_seam_toggle_recall_btn'),
+    );
+    await tester.ensureVisible(toggleRecallBtn);
+    await tester.tap(toggleRecallBtn);
     await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('practice_seam_recall_input')),
+      'injure',
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(find.byKey(const Key('practice_seam_recall_check_btn')));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Next Drill (1/2)'));
     await tester.pumpAndSettle();
     expect(find.text('ROB'), findsOneWidget);

@@ -7,8 +7,10 @@ import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/instruction_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_pole_header_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_swipe_stack_deck.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -54,6 +56,8 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
   final ValueNotifier<int> _cardIndexNotifier = ValueNotifier(0);
   final ValueNotifier<int> _comboStreakNotifier = ValueNotifier(0);
   final ValueNotifier<int> _shakeCountNotifier = ValueNotifier(0);
+  final ValueNotifier<bool> _audioFirstNotifier = ValueNotifier(false);
+  final ValueNotifier<bool> _audioRevealedNotifier = ValueNotifier(false);
   bool _wasLoaded = false;
 
   @override
@@ -69,6 +73,8 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
     _cardIndexNotifier.dispose();
     _comboStreakNotifier.dispose();
     _shakeCountNotifier.dispose();
+    _audioFirstNotifier.dispose();
+    _audioRevealedNotifier.dispose();
     disposeVocabularyGame();
     super.dispose();
   }
@@ -76,6 +82,16 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
   @override
   void onQuestionReset() {
     _cardIndexNotifier.value = 0;
+    _audioRevealedNotifier.value = false;
+  }
+
+  void _speakMasterySentence(String sentence) {
+    if (!di.sl.isRegistered<TtsService>()) return;
+    final clean = sentence.replaceAll(RegExp(r'_+'), ' blank ');
+    if (clean.trim().isEmpty) return;
+    try {
+      di.sl<TtsService>().speak(clean);
+    } catch (_) {}
   }
 
   void _onBlocStateChanged(BuildContext context, VocabularyState state) {
@@ -130,7 +146,11 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
     _comboStreakNotifier.value = _comboStreakNotifier.value + 1;
     if (idx < cards.length - 1) {
       hapticService.selection();
+      _audioRevealedNotifier.value = false;
       _cardIndexNotifier.value = idx + 1;
+      if (_audioFirstNotifier.value) {
+        _speakMasterySentence(cards[idx + 1].sentence);
+      }
       return;
     }
 
@@ -170,6 +190,8 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
             _cardIndexNotifier,
             _comboStreakNotifier,
             _shakeCountNotifier,
+            _audioFirstNotifier,
+            _audioRevealedNotifier,
           ]),
           builder: (context, _) {
             return VocabularyBaseLayout(
@@ -278,6 +300,15 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
             rightPole: rightPole,
             isInteractive: !isAnsweredNotifier.value,
             isDark: isDark,
+            audioFirst: _audioFirstNotifier.value,
+            onToggleAudioFirst: () {
+              final next = !_audioFirstNotifier.value;
+              _audioFirstNotifier.value = next;
+              _audioRevealedNotifier.value = false;
+              if (next) {
+                _speakMasterySentence(activeCard.sentence);
+              }
+            },
             onTimeUp: () => _handleTimeUp(quest),
             onPoleTapped: (pole) => _handleChoice(quest, pole),
           ),
@@ -294,6 +325,13 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
             primaryColor: primaryColor,
             isDark: isDark,
             cardKeyId: '${quest.id}_$cardIdx',
+            registerLevel: quest.academicField,
+            audioHidden:
+                _audioFirstNotifier.value && !_audioRevealedNotifier.value,
+            onRevealAndSpeak: () {
+              _speakMasterySentence(activeCard.sentence);
+              _audioRevealedNotifier.value = true;
+            },
             onSwiped: (pole) => _handleChoice(quest, pole),
           ),
           SizedBox(height: 18.h),

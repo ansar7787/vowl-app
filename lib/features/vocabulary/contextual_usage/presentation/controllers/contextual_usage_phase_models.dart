@@ -88,6 +88,7 @@ class ContextualUsageLearnItem {
   final int level;
   final String cefr;
   final int difficulty;
+  final String? register;
   final List<String> wordPair;
   final String headlineRule;
   final List<ContextSceneStop> scenes;
@@ -99,6 +100,7 @@ class ContextualUsageLearnItem {
     required this.level,
     required this.cefr,
     required this.difficulty,
+    this.register,
     required this.wordPair,
     required this.headlineRule,
     required this.scenes,
@@ -117,6 +119,7 @@ class ContextualUsageLearnItem {
       level: (json['level'] as num?)?.toInt() ?? 1,
       cefr: json['cefr'] as String? ?? fallbackCefr,
       difficulty: (json['difficulty'] as num?)?.toInt() ?? 1,
+      register: json['register'] as String?,
       wordPair: (json['wordPair'] as List<dynamic>? ?? const [])
           .map((e) => e.toString())
           .toList(),
@@ -161,6 +164,7 @@ class ContextSortCard {
   final String correctBucket;
   final String clueWord;
   final String wrongBucketCoach;
+  final bool isRematch;
 
   const ContextSortCard({
     required this.id,
@@ -168,7 +172,19 @@ class ContextSortCard {
     required this.correctBucket,
     required this.clueWord,
     required this.wrongBucketCoach,
+    this.isRematch = false,
   });
+
+  ContextSortCard copyWith({bool? isRematch}) {
+    return ContextSortCard(
+      id: id,
+      sentence: sentence,
+      correctBucket: correctBucket,
+      clueWord: clueWord,
+      wrongBucketCoach: wrongBucketCoach,
+      isRematch: isRematch ?? this.isRematch,
+    );
+  }
 
   factory ContextSortCard.fromJson(Map<String, dynamic> json) {
     return ContextSortCard(
@@ -190,6 +206,7 @@ class ContextSeamChallenge {
   final String correctWord;
   final String hint;
   final String explanation;
+  final bool requireRecall;
 
   const ContextSeamChallenge({
     required this.beforeBlank,
@@ -198,6 +215,7 @@ class ContextSeamChallenge {
     required this.correctWord,
     required this.hint,
     required this.explanation,
+    this.requireRecall = false,
   });
 
   factory ContextSeamChallenge.fromJson(Map<String, dynamic> json) {
@@ -210,6 +228,7 @@ class ContextSeamChallenge {
       correctWord: json['correctWord'] as String? ?? '',
       hint: json['hint'] as String? ?? '',
       explanation: json['explanation'] as String? ?? '',
+      requireRecall: json['requireRecall'] as bool? ?? false,
     );
   }
 }
@@ -221,6 +240,7 @@ class ContextualUsagePracticeItem {
   final int level;
   final String cefr;
   final int difficulty;
+  final String? register;
   final List<String> wordPair;
   final List<ContextBucketRule> buckets;
   final Map<String, ContextBucketRule> bucketById;
@@ -233,6 +253,7 @@ class ContextualUsagePracticeItem {
     required this.level,
     required this.cefr,
     required this.difficulty,
+    this.register,
     required this.wordPair,
     required this.buckets,
     required this.sortCards,
@@ -257,6 +278,7 @@ class ContextualUsagePracticeItem {
       level: (json['level'] as num?)?.toInt() ?? 1,
       cefr: json['cefr'] as String? ?? fallbackCefr,
       difficulty: (json['difficulty'] as num?)?.toInt() ?? 1,
+      register: json['register'] as String?,
       wordPair: (json['wordPair'] as List<dynamic>? ?? const [])
           .map((e) => e.toString())
           .toList(),

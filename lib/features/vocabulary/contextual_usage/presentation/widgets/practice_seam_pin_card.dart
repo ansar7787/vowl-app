@@ -7,9 +7,10 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_seam_recall_input.dart';
 
 /// Step 2 of Practice: magnetic split-sentence seam where the learner pins
-/// the exact contextual word to unite both sentence halves.
+/// or recalls from context the exact contextual word to unite both halves.
 class PracticeSeamPinCard extends StatelessWidget {
   final ContextSeamChallenge seam;
   final String? selectedWord;
@@ -17,9 +18,11 @@ class PracticeSeamPinCard extends StatelessWidget {
   final bool hintActive;
   final int shakeCount;
   final bool isSlowSpeech;
+  final bool isRecallMode;
   final ValueChanged<String> onOptionSelected;
   final VoidCallback onSpeak;
   final VoidCallback? onToggleSlowSpeech;
+  final VoidCallback? onToggleRecallMode;
   final bool isDark;
 
   const PracticeSeamPinCard({
@@ -33,7 +36,9 @@ class PracticeSeamPinCard extends StatelessWidget {
     required this.onSpeak,
     required this.isDark,
     this.isSlowSpeech = false,
+    this.isRecallMode = false,
     this.onToggleSlowSpeech,
+    this.onToggleRecallMode,
   });
 
   @override
@@ -187,72 +192,110 @@ class PracticeSeamPinCard extends StatelessWidget {
                 ),
               ],
               SizedBox(height: 14.h),
-              Row(
-                children: List.generate(seam.options.length, (i) {
-                  final opt = seam.options[i];
-                  final isSelected = selectedWord == opt;
-                  final isRightOpt =
-                      opt.trim().toLowerCase() ==
-                      seam.correctWord.trim().toLowerCase();
+              if (isRecallMode && !isCompleted)
+                PracticeSeamRecallInput(
+                  firstLetter: seam.correctWord.isNotEmpty
+                      ? seam.correctWord[0]
+                      : '',
+                  isDark: isDark,
+                  onSubmit: onOptionSelected,
+                  onShowChoices: onToggleRecallMode,
+                )
+              else ...[
+                Row(
+                  children: List.generate(seam.options.length, (i) {
+                    final opt = seam.options[i];
+                    final isSelected = selectedWord == opt;
+                    final isRightOpt =
+                        opt.trim().toLowerCase() ==
+                        seam.correctWord.trim().toLowerCase();
 
-                  final Color borderColor;
-                  final Color fillColor;
-                  if (isCompleted && isRightOpt) {
-                    borderColor = AppColors.emerald500;
-                    fillColor = AppColors.emerald500.withValues(
-                      alpha: isDark ? 0.22 : 0.12,
-                    );
-                  } else if (isSelected && !isRightOpt) {
-                    borderColor = AppColors.rose500;
-                    fillColor = AppColors.rose500.withValues(
-                      alpha: isDark ? 0.2 : 0.1,
-                    );
-                  } else {
-                    borderColor = AppColors.indigo500.withValues(alpha: 0.45);
-                    fillColor = isDark
-                        ? AppColors.slate800
-                        : AppColors.indigo500.withValues(alpha: 0.06);
-                  }
+                    final Color borderColor;
+                    final Color fillColor;
+                    if (isCompleted && isRightOpt) {
+                      borderColor = AppColors.emerald500;
+                      fillColor = AppColors.emerald500.withValues(
+                        alpha: isDark ? 0.22 : 0.12,
+                      );
+                    } else if (isSelected && !isRightOpt) {
+                      borderColor = AppColors.rose500;
+                      fillColor = AppColors.rose500.withValues(
+                        alpha: isDark ? 0.2 : 0.1,
+                      );
+                    } else {
+                      borderColor = AppColors.indigo500.withValues(alpha: 0.45);
+                      fillColor = isDark
+                          ? AppColors.slate800
+                          : AppColors.indigo500.withValues(alpha: 0.06);
+                    }
 
-                  return Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        right: i < seam.options.length - 1 ? 10.w : 0,
-                      ),
-                      child: ScaleButton(
-                        onTap: isCompleted
-                            ? () {}
-                            : () => onOptionSelected(opt),
-                        child: Container(
-                          key: Key('practice_seam_pin_${opt.toLowerCase()}'),
-                          constraints: BoxConstraints(minHeight: 48.h),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12.w,
-                            vertical: 12.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: fillColor,
-                            borderRadius: BorderRadius.circular(14.r),
-                            border: Border.all(color: borderColor, width: 1.6),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            opt,
-                            textAlign: TextAlign.center,
-                            softWrap: true,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w800,
-                              color: isDark ? Colors.white : AppColors.slate900,
+                    return Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          right: i < seam.options.length - 1 ? 10.w : 0,
+                        ),
+                        child: ScaleButton(
+                          onTap: isCompleted
+                              ? () {}
+                              : () => onOptionSelected(opt),
+                          child: Container(
+                            key: Key('practice_seam_pin_${opt.toLowerCase()}'),
+                            constraints: BoxConstraints(minHeight: 48.h),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12.w,
+                              vertical: 12.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: fillColor,
+                              borderRadius: BorderRadius.circular(14.r),
+                              border: Border.all(
+                                color: borderColor,
+                                width: 1.6,
+                              ),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              opt,
+                              textAlign: TextAlign.center,
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 15.sp,
+                                fontWeight: FontWeight.w800,
+                                color: isDark
+                                    ? Colors.white
+                                    : AppColors.slate900,
+                              ),
                             ),
                           ),
                         ),
                       ),
+                    );
+                  }),
+                ),
+                if (!isCompleted && onToggleRecallMode != null) ...[
+                  SizedBox(height: 8.h),
+                  Align(
+                    alignment: Alignment.center,
+                    child: TextButton.icon(
+                      key: const Key('practice_seam_toggle_recall_btn'),
+                      onPressed: onToggleRecallMode,
+                      icon: Icon(Icons.keyboard_rounded, size: 16.r),
+                      label: Text(
+                        context.tr(
+                          'contextual_usage_ui.type_recall',
+                          fallback: 'Type Recall',
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
-                  );
-                }),
-              ),
+                  ),
+                ],
+              ],
             ],
           ),
         ),

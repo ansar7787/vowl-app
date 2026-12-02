@@ -41,12 +41,18 @@ class ContextualUsagePhaseController {
 
   // Practice state
   final ValueNotifier<int> sortCardIndex = ValueNotifier(0);
+  final ValueNotifier<List<ContextSortCard>> activeSortCards = ValueNotifier(
+    const [],
+  );
   final ValueNotifier<bool> hintActive = ValueNotifier(false);
   final ValueNotifier<int> shakeCount = ValueNotifier(0);
   final ValueNotifier<String?> coachFeedback = ValueNotifier(null);
   final ValueNotifier<bool> coachIsPositive = ValueNotifier(false);
   final ValueNotifier<String?> selectedSeamWord = ValueNotifier(null);
   final ValueNotifier<bool> isSeamCompleted = ValueNotifier(false);
+  final ValueNotifier<bool> isRecallMode = ValueNotifier(false);
+
+  final Set<String> _missedSortIds = <String>{};
 
   List<ContextualUsageLearnItem> learnItems = const [];
   List<ContextualUsagePracticeItem> practiceItems = const [];
@@ -178,9 +184,13 @@ class ContextualUsagePhaseController {
   }
 
   bool submitSortBucket(ContextualUsagePracticeItem item, String bucketId) {
+    if (activeSortCards.value.isEmpty && item.sortCards.isNotEmpty) {
+      activeSortCards.value = List<ContextSortCard>.from(item.sortCards);
+    }
+    final queue = activeSortCards.value;
     final cardIdx = sortCardIndex.value;
-    if (cardIdx >= item.sortCards.length) return false;
-    final card = item.sortCards[cardIdx];
+    if (cardIdx >= queue.length) return false;
+    final card = queue[cardIdx];
 
     if (card.correctBucket == bucketId) {
       final matchedWord = item.bucketById[bucketId]?.word ?? bucketId;
@@ -195,10 +205,17 @@ class ContextualUsagePhaseController {
       return true;
     }
 
+    if (!card.isRematch && _missedSortIds.add(card.id)) {
+      activeSortCards.value = [...queue, card.copyWith(isRematch: true)];
+    }
     coachIsPositive.value = false;
     coachFeedback.value = card.wrongBucketCoach;
     shakeCount.value = shakeCount.value + 1;
     return false;
+  }
+
+  void toggleRecallMode() {
+    isRecallMode.value = !isRecallMode.value;
   }
 
   bool submitSeamOption(ContextualUsagePracticeItem item, String option) {
@@ -234,6 +251,17 @@ class ContextualUsagePhaseController {
 
   void _resetPracticeExerciseState() {
     sortCardIndex.value = 0;
+    _missedSortIds.clear();
+    final idx = currentIndex.value;
+    if (idx >= 0 && idx < practiceItems.length) {
+      final item = practiceItems[idx];
+      activeSortCards.value = List<ContextSortCard>.from(item.sortCards);
+      isRecallMode.value =
+          item.seamChallenge.requireRecall || item.difficulty >= 4;
+    } else {
+      activeSortCards.value = const [];
+      isRecallMode.value = false;
+    }
     hintActive.value = false;
     coachFeedback.value = null;
     coachIsPositive.value = false;
@@ -249,11 +277,13 @@ class ContextualUsagePhaseController {
     selectedStopIndex.dispose();
     visitedStops.dispose();
     sortCardIndex.dispose();
+    activeSortCards.dispose();
     hintActive.dispose();
     shakeCount.dispose();
     coachFeedback.dispose();
     coachIsPositive.dispose();
     selectedSeamWord.dispose();
     isSeamCompleted.dispose();
+    isRecallMode.dispose();
   }
 }

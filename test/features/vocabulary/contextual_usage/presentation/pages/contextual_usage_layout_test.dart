@@ -66,6 +66,7 @@ void main() {
     level: 1,
     cefr: 'A2',
     difficulty: 1,
+    register: 'Finance & News',
     wordPair: ['ECONOMIC', 'ECONOMICAL'],
     headlineRule:
         'Economic describes financial policy; economical describes saving money or fuel.',
@@ -134,11 +135,13 @@ void main() {
     difficulty: 1,
     word: 'ECONOMIC',
     options: ['ECONOMIC', 'ECONOMICAL'],
-    prompt: 'Insulating the attic is an _____ way to cut winter heating bills.',
+    prompt:
+        'Our winter heating bills doubled last year. Insulating the attic is an _____ way to cut monthly costs.',
     correctAnswer: 'ECONOMICAL',
     usageExample: 'Economists warned of slower _____ growth next quarter.',
     clueType: 'ECONOMIC',
     evidenceWords: ['heating bills', 'next quarter'],
+    academicField: 'Finance & News',
   );
 
   setUp(() async {
