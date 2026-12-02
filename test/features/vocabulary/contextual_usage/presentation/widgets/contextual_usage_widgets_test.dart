@@ -342,6 +342,13 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byType(TranslateButtonWidget), findsOneWidget);
       expect(find.text('Translate'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(TranslateButtonWidget),
+          matching: find.text('Translate'),
+        ),
+        findsOneWidget,
+      );
 
       final translateBtn = tester.widget<TranslateButtonWidget>(
         find.byType(TranslateButtonWidget),
@@ -362,6 +369,68 @@ void main() {
 
       expect(find.text('Show translation'), findsOneWidget);
       expect(find.text('Usa daño para cosas.'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'LearnContextScrubberBar renders long scene labels cleanly at 320px 1.5x',
+    (tester) async {
+      int selected = 0;
+      const longScenes = [
+        ContextSceneStop(
+          sceneLabel: 'Classroom / Meeting Room',
+          contextTag: 'Formal Speech & Group Discussion',
+          sentenceBefore: 'Please ',
+          activeWord: 'speak',
+          sentenceAfter: ' clearly.',
+          meaningShift: 'General clarity.',
+          whyItWorks: 'Refers to clarity.',
+          isTrap: false,
+          audioSentence: 'Please speak clearly.',
+        ),
+        ContextSceneStop(
+          sceneLabel: 'Workplace Reputation',
+          contextTag: 'Professional Correspondence',
+          sentenceBefore: 'Never ',
+          activeWord: 'damage',
+          sentenceAfter: ' trust.',
+          meaningShift: 'Harm to reputation.',
+          whyItWorks: 'Trust takes damage.',
+          isTrap: false,
+          audioSentence: 'Never damage trust.',
+        ),
+        ContextSceneStop(
+          sceneLabel: 'Common Trap',
+          contextTag: 'Watch Out',
+          sentenceBefore: 'Do not ',
+          activeWord: 'injure',
+          sentenceAfter: ' equipment.',
+          meaningShift: 'Use damage for equipment.',
+          whyItWorks: 'Equipment is not alive.',
+          isTrap: true,
+          audioSentence: 'Do not damage equipment.',
+        ),
+      ];
+
+      await tester.pumpWidget(
+        wrap(
+          LearnContextScrubberBar(
+            scenes: longScenes,
+            activeIndex: 0,
+            visitedIndices: const {0},
+            onStopSelected: (i) => selected = i,
+            isDark: false,
+          ),
+          size: const Size(320, 568),
+          scale: 1.5,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const Key('learn_scrubber_stop_1')));
+      await tester.pump();
+      expect(selected, 1);
     },
   );
 }

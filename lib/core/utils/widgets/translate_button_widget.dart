@@ -25,6 +25,11 @@ class TranslateButtonWidget extends StatefulWidget {
   final double? iconSize;
   final Color? iconColor;
   final EdgeInsetsGeometry? padding;
+  final String? label;
+  final TextStyle? labelStyle;
+  final Color? backgroundColor;
+  final Color? borderColor;
+  final double? borderRadius;
 
   const TranslateButtonWidget({
     super.key,
@@ -34,6 +39,11 @@ class TranslateButtonWidget extends StatefulWidget {
     this.iconSize,
     this.iconColor,
     this.padding,
+    this.label,
+    this.labelStyle,
+    this.backgroundColor,
+    this.borderColor,
+    this.borderRadius,
   });
 
   @override
@@ -122,6 +132,67 @@ class _TranslateButtonWidgetState extends State<TranslateButtonWidget> {
       valueListenable: _isTranslating,
       builder: (context, isTranslating, _) {
         final size = (widget.iconSize ?? 24).r;
+        final resolvedColor =
+            widget.iconColor ?? Theme.of(context).primaryColor;
+        final iconWidget = isTranslating
+            ? Icon(
+                    LucideIcons.sparkles,
+                    size: size * 0.85,
+                    color: resolvedColor,
+                  )
+                  .animate(onPlay: (c) => c.repeat(reverse: true))
+                  .scale(
+                    begin: const Offset(0.8, 0.8),
+                    end: const Offset(1.2, 1.2),
+                  )
+            : Icon(
+                LucideIcons.languages,
+                size: size,
+                color: widget.iconColor ?? Colors.grey,
+              );
+
+        if (widget.label != null) {
+          final radius = BorderRadius.circular(widget.borderRadius ?? 10.r);
+          return Semantics(
+            button: true,
+            label: widget.label,
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: isTranslating ? null : _handleTranslatePress,
+                borderRadius: radius,
+                child: Container(
+                  constraints: BoxConstraints(minHeight: 44.h),
+                  padding:
+                      widget.padding ??
+                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                  decoration: BoxDecoration(
+                    color: widget.backgroundColor ?? Colors.transparent,
+                    borderRadius: radius,
+                    border: widget.borderColor != null
+                        ? Border.all(color: widget.borderColor!)
+                        : null,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      iconWidget,
+                      SizedBox(width: 6.w),
+                      Flexible(
+                        child: Text(
+                          widget.label!,
+                          softWrap: true,
+                          style: widget.labelStyle,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
         if (isTranslating) {
           return SizedBox(
             width: size + 6.r,
@@ -131,7 +202,7 @@ class _TranslateButtonWidgetState extends State<TranslateButtonWidget> {
                   Icon(
                         LucideIcons.sparkles,
                         size: (size * 0.75),
-                        color: widget.iconColor ?? Theme.of(context).primaryColor,
+                        color: resolvedColor,
                       )
                       .animate(onPlay: (c) => c.repeat(reverse: true))
                       .scale(
@@ -144,11 +215,7 @@ class _TranslateButtonWidgetState extends State<TranslateButtonWidget> {
 
         return IconButton(
           onPressed: _handleTranslatePress,
-          icon: Icon(
-            LucideIcons.languages,
-            size: size,
-            color: widget.iconColor ?? Colors.grey,
-          ),
+          icon: iconWidget,
           tooltip: 'Translate',
           constraints: const BoxConstraints(),
           padding: widget.padding ?? EdgeInsets.zero,

@@ -94,38 +94,36 @@ class _ContextTranslateBarState extends State<ContextTranslateBar> {
               spacing: 8.w,
               runSpacing: 6.h,
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minWidth: 44.w,
-                        minHeight: 44.h,
-                      ),
-                      child: Center(
-                        child: TranslateButtonWidget(
-                          originalText: widget.originalText,
-                          iconSize: 18.r,
-                          iconColor: showTranslated && hasTranslation
+                TranslateButtonWidget(
+                  originalText: widget.originalText,
+                  iconSize: 18.r,
+                  iconColor: showTranslated && hasTranslation
+                      ? AppColors.emerald500
+                      : widget.accentColor,
+                  label: labelText,
+                  labelStyle: ContextualUsageTokens.label(
+                    showTranslated && hasTranslation
+                        ? AppColors.emerald500
+                        : (isDark ? Colors.white : AppColors.slate800),
+                    weight: FontWeight.w600,
+                  ),
+                  backgroundColor:
+                      (showTranslated && hasTranslation
                               ? AppColors.emerald500
-                              : widget.accentColor,
-                          padding: EdgeInsets.all(6.r),
-                          onTranslationComplete: _onTranslated,
-                          onTranslationWithLanguage: _onTranslated,
-                        ),
-                      ),
-                    ),
-                    Flexible(
-                      child: Text(
-                        labelText,
-                        softWrap: true,
-                        style: ContextualUsageTokens.label(
-                          ContextualUsageTokens.mutedText(isDark),
-                          weight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ],
+                              : widget.accentColor)
+                          .withValues(alpha: isDark ? 0.14 : 0.08),
+                  borderColor:
+                      (showTranslated && hasTranslation
+                              ? AppColors.emerald500
+                              : widget.accentColor)
+                          .withValues(alpha: 0.28),
+                  borderRadius: ContextualUsageTokens.tagRadius,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 6.h,
+                  ),
+                  onTranslationComplete: _onTranslated,
+                  onTranslationWithLanguage: _onTranslated,
                 ),
                 if (hasTranslation)
                   Semantics(

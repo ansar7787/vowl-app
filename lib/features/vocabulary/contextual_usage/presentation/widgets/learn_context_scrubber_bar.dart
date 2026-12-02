@@ -6,8 +6,8 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 
-/// Tactile 3-stop scrubber allowing learners to slide or tap across real-world
-/// contexts for a word pair without test pressure.
+/// Clean stacked 3-stop example selector allowing learners to tap across
+/// real-world contexts for a word pair without narrow multi-line wrapping.
 class LearnContextScrubberBar extends StatelessWidget {
   final List<ContextSceneStop> scenes;
   final int activeIndex;
@@ -31,7 +31,6 @@ class LearnContextScrubberBar extends StatelessWidget {
     final count = scenes.length;
     if (count == 0) return const SizedBox.shrink();
 
-    final progress = count > 1 ? activeIndex / (count - 1) : 1.0;
     final allDone = visitedIndices.length >= count;
 
     return Container(
@@ -91,7 +90,8 @@ class LearnContextScrubberBar extends StatelessWidget {
             ],
           ),
           SizedBox(height: 10.h),
-          Row(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: List.generate(count, (i) {
               final scene = scenes[i];
               final isSelected = i == activeIndex;
@@ -99,123 +99,150 @@ class LearnContextScrubberBar extends StatelessWidget {
               final accent = scene.isTrap
                   ? AppColors.amber500
                   : AppColors.indigo500;
+              final badgeColor = isSelected
+                  ? accent
+                  : (isVisited
+                        ? accent.withValues(alpha: 0.75)
+                        : (isDark ? AppColors.slate700 : AppColors.slate300));
 
-              return Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(right: i < count - 1 ? 8.w : 0),
-                  child: ScaleButton(
-                    onTap: () => onStopSelected(i),
-                    child: Semantics(
-                      label: context.tr(
-                        'contextual_usage_ui.scene_stop_a11y',
-                        args: ['${i + 1}', scene.sceneLabel],
-                        fallback: 'Example ${i + 1}: ${scene.sceneLabel}',
+              return Padding(
+                padding: EdgeInsets.only(bottom: i < count - 1 ? 8.h : 0),
+                child: ScaleButton(
+                  onTap: () => onStopSelected(i),
+                  child: Semantics(
+                    label: context.tr(
+                      'contextual_usage_ui.scene_stop_a11y',
+                      args: ['${i + 1}', scene.sceneLabel],
+                      fallback: 'Example ${i + 1}: ${scene.sceneLabel}',
+                    ),
+                    selected: isSelected,
+                    button: true,
+                    child: AnimatedContainer(
+                      key: Key('learn_scrubber_stop_$i'),
+                      duration: reduceMotion
+                          ? Duration.zero
+                          : const Duration(milliseconds: 180),
+                      curve: Curves.easeOutCubic,
+                      constraints: BoxConstraints(minHeight: 48.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 10.h,
                       ),
-                      selected: isSelected,
-                      button: true,
-                      child: AnimatedContainer(
-                        key: Key('learn_scrubber_stop_$i'),
-                        duration: reduceMotion
-                            ? Duration.zero
-                            : const Duration(milliseconds: 200),
-                        curve: Curves.easeOutCubic,
-                        constraints: BoxConstraints(minHeight: 48.h),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 8.h,
+                      decoration: BoxDecoration(
+                        color: isSelected
+                            ? accent.withValues(alpha: isDark ? 0.22 : 0.1)
+                            : ContextualUsageTokens.innerSurface(isDark),
+                        borderRadius: BorderRadius.circular(
+                          ContextualUsageTokens.innerRadius,
                         ),
-                        decoration: BoxDecoration(
+                        border: Border.all(
                           color: isSelected
-                              ? accent.withValues(alpha: isDark ? 0.24 : 0.12)
-                              : (isDark
-                                    ? AppColors.slate800.withValues(alpha: 0.6)
-                                    : AppColors.slate50),
-                          borderRadius: BorderRadius.circular(12.r),
-                          border: Border.all(
+                              ? accent
+                              : (isVisited
+                                    ? accent.withValues(alpha: 0.35)
+                                    : ContextualUsageTokens.borderNeutral(
+                                        isDark,
+                                      )),
+                          width: isSelected ? 1.6 : 1.0,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 26.r,
+                            height: 26.r,
+                            decoration: BoxDecoration(
+                              color: isSelected || isVisited
+                                  ? badgeColor.withValues(
+                                      alpha: isSelected ? 1.0 : 0.16,
+                                    )
+                                  : (isDark
+                                        ? AppColors.slate800
+                                        : AppColors.slate200),
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            alignment: Alignment.center,
+                            child: scene.isTrap
+                                ? Icon(
+                                    Icons.warning_amber_rounded,
+                                    size: 15.r,
+                                    color: isSelected ? Colors.white : accent,
+                                  )
+                                : (isVisited && !isSelected
+                                      ? Icon(
+                                          Icons.check_rounded,
+                                          size: 15.r,
+                                          color: accent,
+                                        )
+                                      : Text(
+                                          '${i + 1}',
+                                          style: ContextualUsageTokens.label(
+                                            isSelected
+                                                ? Colors.white
+                                                : (isDark
+                                                      ? AppColors.slate300
+                                                      : AppColors.slate700),
+                                            weight: FontWeight.w700,
+                                          ),
+                                        )),
+                          ),
+                          SizedBox(width: 10.w),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  scene.sceneLabel,
+                                  softWrap: true,
+                                  style: ContextualUsageTokens.body(
+                                    isSelected
+                                        ? (isDark
+                                              ? Colors.white
+                                              : AppColors.slate900)
+                                        : (isDark
+                                              ? AppColors.slate200
+                                              : AppColors.slate800),
+                                    weight: isSelected
+                                        ? FontWeight.w700
+                                        : FontWeight.w600,
+                                  ),
+                                ),
+                                if (scene.contextTag.trim().isNotEmpty) ...[
+                                  SizedBox(height: 2.h),
+                                  Text(
+                                    scene.contextTag,
+                                    softWrap: true,
+                                    style: ContextualUsageTokens.label(
+                                      isSelected
+                                          ? accent
+                                          : ContextualUsageTokens.mutedText(
+                                              isDark,
+                                            ),
+                                      weight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                          SizedBox(width: 8.w),
+                          Icon(
+                            isSelected
+                                ? Icons.radio_button_checked_rounded
+                                : Icons.chevron_right_rounded,
+                            size: 18.r,
                             color: isSelected
                                 ? accent
-                                : (isVisited
-                                      ? accent.withValues(alpha: 0.45)
-                                      : (isDark
-                                            ? AppColors.slate700
-                                            : AppColors.slate200)),
-                            width: isSelected ? 1.8 : 1.0,
+                                : ContextualUsageTokens.mutedText(isDark),
                           ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              scene.isTrap
-                                  ? Icons.warning_amber_rounded
-                                  : (isVisited
-                                        ? Icons.check_circle_rounded
-                                        : Icons.circle_outlined),
-                              size: 14.r,
-                              color: isSelected || isVisited
-                                  ? accent
-                                  : (isDark
-                                        ? AppColors.slate400
-                                        : AppColors.slate500),
-                            ),
-                            SizedBox(width: 4.w),
-                            Flexible(
-                              child: Text(
-                                scene.sceneLabel,
-                                textAlign: TextAlign.center,
-                                softWrap: true,
-                                style: ContextualUsageTokens.label(
-                                  isSelected
-                                      ? (isDark
-                                            ? Colors.white
-                                            : AppColors.slate900)
-                                      : (isDark
-                                            ? AppColors.slate300
-                                            : AppColors.slate700),
-                                  weight: isSelected
-                                      ? FontWeight.w700
-                                      : FontWeight.w500,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                        ],
                       ),
                     ),
                   ),
                 ),
               );
             }),
-          ),
-          SizedBox(height: 6.h),
-          SliderTheme(
-            data: SliderTheme.of(context).copyWith(
-              trackHeight: 6.h,
-              thumbShape: RoundSliderThumbShape(enabledThumbRadius: 9.r),
-              overlayShape: RoundSliderOverlayShape(overlayRadius: 18.r),
-              activeTrackColor: scenes[activeIndex].isTrap
-                  ? AppColors.amber500
-                  : AppColors.indigo500,
-              inactiveTrackColor: isDark
-                  ? AppColors.slate800
-                  : AppColors.slate200,
-              thumbColor: scenes[activeIndex].isTrap
-                  ? AppColors.amber500
-                  : AppColors.indigo500,
-            ),
-            child: Slider(
-              key: const Key('learn_context_slider'),
-              value: progress,
-              min: 0,
-              max: 1,
-              divisions: count > 1 ? count - 1 : 1,
-              onChanged: (val) {
-                if (count <= 1) return;
-                final next = (val * (count - 1)).round();
-                onStopSelected(next);
-              },
-            ),
           ),
         ],
       ),
