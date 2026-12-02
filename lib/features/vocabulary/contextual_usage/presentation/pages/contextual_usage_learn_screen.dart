@@ -4,9 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/game_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -42,6 +44,7 @@ class ContextualUsageLearnScreen extends StatefulWidget {
 class _ContextualUsageLearnScreenState
     extends State<ContextualUsageLearnScreen> {
   late final ContextualUsagePhaseController _controller;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -57,6 +60,7 @@ class _ContextualUsageLearnScreenState
   @override
   void dispose() {
     _stopTts();
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -118,7 +122,11 @@ class _ContextualUsageLearnScreenState
             level: widget.level,
             isActionEnabled: false,
             onComplete: () {},
-            child: const GameShimmerLoading(primaryColor: AppColors.indigo500),
+            child: const GameShimmerLoading(
+              primaryColor: AppColors.indigo500,
+              includeHeader: false,
+              includeFooter: false,
+            ),
           );
         }
 
@@ -203,66 +211,74 @@ class _ContextualUsageLearnScreenState
                     );
                   },
                   onComplete: _onNextOrComplete,
-                  child: SingleChildScrollView(
-                    key: const Key('contextual_usage_learn_scroll'),
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 14.h,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (_controller.weakPairs.value.isNotEmpty)
-                          WeakPairsReviewCard(
-                            entries: _controller.weakPairs.value,
+                  child: GameScrollbar(
+                    controller: _scrollController,
+                    thumbColor: CategoryColors.forCategory(
+                      'vocabulary',
+                    ).withValues(alpha: 0.55),
+                    thickness: 3.5.w,
+                    child: SingleChildScrollView(
+                      key: const Key('contextual_usage_learn_scroll'),
+                      controller: _scrollController,
+                      physics: const BouncingScrollPhysics(),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 14.h,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (_controller.weakPairs.value.isNotEmpty)
+                            WeakPairsReviewCard(
+                              entries: _controller.weakPairs.value,
+                              isDark: isDark,
+                              onMarkReviewed: _controller.markWeakPairReviewed,
+                              onSpeakExample: (text) => _speakOrStop(text),
+                            ),
+                          _PairHeaderCard(
+                            item: item,
+                            itemIndex: idx,
+                            totalItems: items.length,
                             isDark: isDark,
-                            onMarkReviewed: _controller.markWeakPairReviewed,
-                            onSpeakExample: (text) => _speakOrStop(text),
                           ),
-                        _PairHeaderCard(
-                          item: item,
-                          itemIndex: idx,
-                          totalItems: items.length,
-                          isDark: isDark,
-                        ),
-                        SizedBox(height: 12.h),
-                        LearnContextScrubberBar(
-                          scenes: item.scenes,
-                          activeIndex: stopIdx,
-                          visitedIndices: _controller.visitedStops.value,
-                          isDark: isDark,
-                          onStopSelected: (nextStop) {
-                            _stopTts();
-                            _hapticSelection();
-                            _controller.selectStop(
-                              nextStop,
-                              item.scenes.length,
-                            );
-                          },
-                        ),
-                        SizedBox(height: 12.h),
-                        LearnSceneLensCard(
-                          scene: scene,
-                          memoryHook: item.quickMemoryHook,
-                          collocations: item.collocations,
-                          stopIndex: stopIdx,
-                          allExplored: allExplored,
-                          isSlowSpeech: _controller.slowSpeechMode.value,
-                          isDark: isDark,
-                          onToggleSlowSpeech: () {
-                            _hapticSelection();
-                            _controller.toggleSlowSpeech();
-                          },
-                          onSpeak: () {
-                            _hapticSelection();
-                            _speakOrStop(
-                              scene.audioSentence,
-                              audioAsset: scene.audioAsset,
-                            );
-                          },
-                        ),
-                      ],
+                          SizedBox(height: 12.h),
+                          LearnContextScrubberBar(
+                            scenes: item.scenes,
+                            activeIndex: stopIdx,
+                            visitedIndices: _controller.visitedStops.value,
+                            isDark: isDark,
+                            onStopSelected: (nextStop) {
+                              _stopTts();
+                              _hapticSelection();
+                              _controller.selectStop(
+                                nextStop,
+                                item.scenes.length,
+                              );
+                            },
+                          ),
+                          SizedBox(height: 12.h),
+                          LearnSceneLensCard(
+                            scene: scene,
+                            memoryHook: item.quickMemoryHook,
+                            collocations: item.collocations,
+                            stopIndex: stopIdx,
+                            allExplored: allExplored,
+                            isSlowSpeech: _controller.slowSpeechMode.value,
+                            isDark: isDark,
+                            onToggleSlowSpeech: () {
+                              _hapticSelection();
+                              _controller.toggleSlowSpeech();
+                            },
+                            onSpeak: () {
+                              _hapticSelection();
+                              _speakOrStop(
+                                scene.audioSentence,
+                                audioAsset: scene.audioAsset,
+                              );
+                            },
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );

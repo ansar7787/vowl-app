@@ -84,92 +84,147 @@ class ShimmerLoading extends StatelessWidget {
 // Game category shimmer screen
 // ---------------------------------------------------------------------------
 
-/// Full-screen shimmer skeleton for game category loading states.
+/// Full-screen or content-only shimmer skeleton for game loading states.
 class GameShimmerLoading extends StatelessWidget {
   final Color? primaryColor;
-  const GameShimmerLoading({super.key, this.primaryColor});
+  final bool includeHeader;
+  final bool includeFooter;
+
+  const GameShimmerLoading({
+    super.key,
+    this.primaryColor,
+    this.includeHeader = true,
+    this.includeFooter = true,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const NeverScrollableScrollPhysics(),
-      child: Padding(
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final cardBg = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+    final borderColor = isMidnight
+        ? Colors.white.withValues(alpha: 0.12)
+        : (isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : AppTheme.borderLight);
+
+    Widget buildBodyColumn(bool stretchFooter) {
+      return Padding(
         padding: EdgeInsets.symmetric(
           horizontal: AppSpacing.screen,
-          vertical: 24.h,
+          vertical: includeHeader ? 16.h : 14.h,
         ),
         child: Column(
+          mainAxisAlignment: stretchFooter
+              ? MainAxisAlignment.spaceBetween
+              : MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(height: 20.h),
-            // Header
-            Row(
+            Column(
               children: [
-                ShimmerLoading.circular(width: 45.r, height: 45.r),
-                SizedBox(width: 16.w),
-                Expanded(
-                  child: ShimmerLoading.rounded(height: 12.h, borderRadius: 6),
-                ),
-                SizedBox(width: 40.w),
+                if (includeHeader) ...[
+                  Row(
+                    children: [
+                      ShimmerLoading.circular(width: 45.r, height: 45.r),
+                      SizedBox(width: 16.w),
+                      Expanded(
+                        child: ShimmerLoading.rounded(
+                          height: 12.h,
+                          borderRadius: 6,
+                        ),
+                      ),
+                      SizedBox(width: 40.w),
+                      ShimmerLoading.rounded(
+                        width: 80.w,
+                        height: 35.h,
+                        borderRadius: 20,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 28.h),
+                ],
+                // Prompt / header card placeholder
                 ShimmerLoading.rounded(
-                  width: 80.w,
-                  height: 35.h,
-                  borderRadius: 20,
+                  width: double.infinity,
+                  height: includeHeader ? 84.h : 108.h,
+                  borderRadius: 16,
                 ),
+                SizedBox(height: 14.h),
+                // Main interactive content card
+                Container(
+                  width: double.infinity,
+                  height: includeHeader ? 260.h : 220.h,
+                  decoration: BoxDecoration(
+                    color: cardBg,
+                    borderRadius: BorderRadius.circular(20.r),
+                    border: Border.all(color: borderColor, width: 1.0),
+                  ),
+                  child: ShimmerLoading.rounded(
+                    height: includeHeader ? 260.h : 220.h,
+                    borderRadius: 20,
+                  ),
+                ),
+                if (!includeFooter) ...[
+                  SizedBox(height: 14.h),
+                  ShimmerLoading.rounded(
+                    width: double.infinity,
+                    height: 110.h,
+                    borderRadius: 16,
+                  ),
+                ],
               ],
             ),
-            SizedBox(height: 50.h),
-            // Question area
-            ShimmerLoading.rounded(
-              width: 250.w,
-              height: 25.h,
-              borderRadius: 12,
-            ),
-            SizedBox(height: 16.h),
-            ShimmerLoading.rounded(
-              width: 180.w,
-              height: 20.h,
-              borderRadius: 10,
-            ),
-            SizedBox(height: 60.h),
-            // Main content card
-            Container(
-              width: double.infinity,
-              height: 320.h,
-              decoration: BoxDecoration(
-                color: (Theme.of(context).brightness == Brightness.dark &&
-                        Theme.of(context).scaffoldBackgroundColor == Colors.black)
-                    ? AppColors.midnightSurface
-                    : (Theme.of(context).brightness == Brightness.dark
-                          ? AppColors.midnightNavy
-                          : Colors.white),
-                borderRadius: BorderRadius.circular(24.r),
-                border: Border.all(
-                  color: (Theme.of(context).brightness == Brightness.dark &&
-                          Theme.of(context).scaffoldBackgroundColor == Colors.black)
-                      ? Colors.white.withValues(alpha: 0.12)
-                      : (Theme.of(context).brightness == Brightness.dark
-                            ? Colors.white.withValues(alpha: 0.08)
-                            : AppTheme.borderLight),
-                  width: 1.0,
-                ),
+            if (includeFooter) ...[
+              SizedBox(height: 24.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: ShimmerLoading.rounded(
+                      height: 54.h,
+                      borderRadius: 16,
+                    ),
+                  ),
+                  SizedBox(width: 16.w),
+                  Expanded(
+                    child: ShimmerLoading.rounded(
+                      height: 54.h,
+                      borderRadius: 16,
+                    ),
+                  ),
+                ],
               ),
-              child: ShimmerLoading.rounded(height: 320.h, borderRadius: 24),
-            ),
-            SizedBox(height: 50.h),
-            // Footer buttons
-            Row(
-              children: [
-                Expanded(
-                  child: ShimmerLoading.rounded(height: 60.h, borderRadius: 20),
-                ),
-                SizedBox(width: 20.w),
-                Expanded(
-                  child: ShimmerLoading.rounded(height: 60.h, borderRadius: 20),
-                ),
-              ],
-            ),
+            ],
           ],
         ),
+      );
+    }
+
+    if (!includeHeader && !includeFooter) {
+      return SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: buildBodyColumn(false),
+      );
+    }
+
+    return SafeArea(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final hasBounded = constraints.hasBoundedHeight;
+          return SingleChildScrollView(
+            physics: const NeverScrollableScrollPhysics(),
+            child: hasBounded
+                ? ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: buildBodyColumn(includeFooter),
+                  )
+                : buildBodyColumn(false),
+          );
+        },
       ),
     );
   }
@@ -193,7 +248,9 @@ class LeaderboardShimmerLoading extends StatelessWidget {
         : (isDark ? AppColors.midnightNavy : Colors.white);
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
+        : (isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : AppTheme.borderLight);
 
     return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),
@@ -227,7 +284,10 @@ class LeaderboardShimmerLoading extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: 12.h),
                 child: Container(
                   height: 74.h,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 12.h,
+                  ),
                   decoration: BoxDecoration(
                     color: cardBg,
                     borderRadius: BorderRadius.circular(20.r),
@@ -235,7 +295,11 @@ class LeaderboardShimmerLoading extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      ShimmerLoading.rounded(width: 24.w, height: 16.h, borderRadius: 6),
+                      ShimmerLoading.rounded(
+                        width: 24.w,
+                        height: 16.h,
+                        borderRadius: 6,
+                      ),
                       SizedBox(width: 14.w),
                       ShimmerLoading.circular(width: 44.r, height: 44.r),
                       SizedBox(width: 14.w),
@@ -244,13 +308,25 @@ class LeaderboardShimmerLoading extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            ShimmerLoading.rounded(width: 110.w, height: 14.h, borderRadius: 6),
+                            ShimmerLoading.rounded(
+                              width: 110.w,
+                              height: 14.h,
+                              borderRadius: 6,
+                            ),
                             SizedBox(height: 6.h),
-                            ShimmerLoading.rounded(width: 70.w, height: 10.h, borderRadius: 4),
+                            ShimmerLoading.rounded(
+                              width: 70.w,
+                              height: 10.h,
+                              borderRadius: 4,
+                            ),
                           ],
                         ),
                       ),
-                      ShimmerLoading.rounded(width: 50.w, height: 20.h, borderRadius: 10),
+                      ShimmerLoading.rounded(
+                        width: 50.w,
+                        height: 20.h,
+                        borderRadius: 10,
+                      ),
                     ],
                   ),
                 ),
@@ -292,7 +368,9 @@ class HomeShimmerLoading extends StatelessWidget {
         : (isDark ? AppColors.midnightNavy : Colors.white);
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
+        : (isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : AppTheme.borderLight);
 
     return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),
@@ -544,7 +622,9 @@ class ProfileShimmerLoading extends StatelessWidget {
         : (isDark ? AppColors.midnightNavy : Colors.white);
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
+        : (isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : AppTheme.borderLight);
 
     return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),
@@ -566,11 +646,23 @@ class ProfileShimmerLoading extends StatelessWidget {
                 children: [
                   const ShimmerLoading.circular(width: 80, height: 80),
                   SizedBox(height: 14.h),
-                  ShimmerLoading.rounded(height: 20.h, width: 150.w, borderRadius: 8),
+                  ShimmerLoading.rounded(
+                    height: 20.h,
+                    width: 150.w,
+                    borderRadius: 8,
+                  ),
                   SizedBox(height: 8.h),
-                  ShimmerLoading.rounded(height: 12.h, width: 100.w, borderRadius: 6),
+                  ShimmerLoading.rounded(
+                    height: 12.h,
+                    width: 100.w,
+                    borderRadius: 6,
+                  ),
                   SizedBox(height: 18.h),
-                  ShimmerLoading.rounded(height: 8.h, width: double.infinity, borderRadius: 4),
+                  ShimmerLoading.rounded(
+                    height: 8.h,
+                    width: double.infinity,
+                    borderRadius: 4,
+                  ),
                 ],
               ),
             ),
@@ -609,9 +701,17 @@ class ProfileShimmerLoading extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ShimmerLoading.rounded(height: 16.h, width: 140.w, borderRadius: 6),
+                  ShimmerLoading.rounded(
+                    height: 16.h,
+                    width: 140.w,
+                    borderRadius: 6,
+                  ),
                   const Spacer(),
-                  ShimmerLoading.rounded(height: 40.h, width: double.infinity, borderRadius: 14),
+                  ShimmerLoading.rounded(
+                    height: 40.h,
+                    width: double.infinity,
+                    borderRadius: 14,
+                  ),
                 ],
               ),
             ),

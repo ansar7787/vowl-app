@@ -4,9 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/game_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -41,6 +43,7 @@ class ContextualUsagePracticeScreen extends StatefulWidget {
 class _ContextualUsagePracticeScreenState
     extends State<ContextualUsagePracticeScreen> {
   late final ContextualUsagePhaseController _controller;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -56,6 +59,7 @@ class _ContextualUsagePracticeScreenState
   @override
   void dispose() {
     _stopTts();
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -121,7 +125,11 @@ class _ContextualUsagePracticeScreenState
             totalExercises: 1,
             isActionEnabled: false,
             onComplete: () {},
-            child: const GameShimmerLoading(primaryColor: AppColors.amber500),
+            child: const GameShimmerLoading(
+              primaryColor: AppColors.amber500,
+              includeHeader: false,
+              includeFooter: false,
+            ),
           );
         }
 
@@ -213,78 +221,86 @@ class _ContextualUsagePracticeScreenState
                     if (!canContinue) return;
                     _onContinue();
                   },
-                  child: SingleChildScrollView(
-                    key: const Key('contextual_usage_practice_scroll'),
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 12.h,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (_controller.weakPairs.value.isNotEmpty)
-                          WeakPairsReviewCard(
-                            entries: _controller.weakPairs.value,
+                  child: GameScrollbar(
+                    controller: _scrollController,
+                    thumbColor: CategoryColors.forCategory(
+                      'vocabulary',
+                    ).withValues(alpha: 0.55),
+                    thickness: 3.5.w,
+                    child: SingleChildScrollView(
+                      key: const Key('contextual_usage_practice_scroll'),
+                      controller: _scrollController,
+                      physics: const BouncingScrollPhysics(),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 12.h,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (_controller.weakPairs.value.isNotEmpty)
+                            WeakPairsReviewCard(
+                              entries: _controller.weakPairs.value,
+                              isDark: isDark,
+                              onMarkReviewed: _controller.markWeakPairReviewed,
+                              onSpeakExample: (text) => _speakOrStop(text),
+                            ),
+                          PracticeBucketSorter(
+                            buckets: item.buckets,
+                            sortCards: activeSortCards,
+                            activeCardIndex: _controller.sortCardIndex.value,
+                            hintActive:
+                                _controller.hintActive.value && !allSorted,
+                            shakeCount: allSorted
+                                ? 0
+                                : _controller.shakeCount.value,
                             isDark: isDark,
-                            onMarkReviewed: _controller.markWeakPairReviewed,
-                            onSpeakExample: (text) => _speakOrStop(text),
-                          ),
-                        PracticeBucketSorter(
-                          buckets: item.buckets,
-                          sortCards: activeSortCards,
-                          activeCardIndex: _controller.sortCardIndex.value,
-                          hintActive:
-                              _controller.hintActive.value && !allSorted,
-                          shakeCount: allSorted
-                              ? 0
-                              : _controller.shakeCount.value,
-                          isDark: isDark,
-                          onBucketSelected: (bucketId) {
-                            final ok = _controller.submitSortBucket(
-                              item,
-                              bucketId,
-                            );
-                            _haptic(success: ok);
-                          },
-                        ),
-                        if (_controller.coachFeedback.value != null) ...[
-                          SizedBox(height: 12.h),
-                          _CoachBanner(
-                            message: _controller.coachFeedback.value!,
-                            isPositive: _controller.coachIsPositive.value,
-                            isDark: isDark,
-                          ),
-                        ],
-                        if (allSorted) ...[
-                          SizedBox(height: 14.h),
-                          PracticeSeamPinCard(
-                            key: ValueKey('seam_item_${item.id}'),
-                            seam: item.seamChallenge,
-                            selectedWord: _controller.selectedSeamWord.value,
-                            isCompleted: _controller.isSeamCompleted.value,
-                            hintActive: _controller.hintActive.value,
-                            shakeCount: _controller.shakeCount.value,
-                            isSlowSpeech: _controller.slowSpeechMode.value,
-                            isRecallMode: _controller.isRecallMode.value,
-                            isDark: isDark,
-                            onOptionSelected: (opt) {
-                              final ok = _controller.submitSeamOption(
+                            onBucketSelected: (bucketId) {
+                              final ok = _controller.submitSortBucket(
                                 item,
-                                opt,
+                                bucketId,
                               );
                               _haptic(success: ok);
                             },
-                            onToggleRecallMode: _controller.toggleRecallMode,
-                            onToggleSlowSpeech: _controller.toggleSlowSpeech,
-                            onSpeak: () => _speakOrStop(
-                              item.audioSentence,
-                              audioAsset: item.audioAsset,
-                            ),
                           ),
+                          if (_controller.coachFeedback.value != null) ...[
+                            SizedBox(height: 12.h),
+                            _CoachBanner(
+                              message: _controller.coachFeedback.value!,
+                              isPositive: _controller.coachIsPositive.value,
+                              isDark: isDark,
+                            ),
+                          ],
+                          if (allSorted) ...[
+                            SizedBox(height: 14.h),
+                            PracticeSeamPinCard(
+                              key: ValueKey('seam_item_${item.id}'),
+                              seam: item.seamChallenge,
+                              selectedWord: _controller.selectedSeamWord.value,
+                              isCompleted: _controller.isSeamCompleted.value,
+                              hintActive: _controller.hintActive.value,
+                              shakeCount: _controller.shakeCount.value,
+                              isSlowSpeech: _controller.slowSpeechMode.value,
+                              isRecallMode: _controller.isRecallMode.value,
+                              isDark: isDark,
+                              onOptionSelected: (opt) {
+                                final ok = _controller.submitSeamOption(
+                                  item,
+                                  opt,
+                                );
+                                _haptic(success: ok);
+                              },
+                              onToggleRecallMode: _controller.toggleRecallMode,
+                              onToggleSlowSpeech: _controller.toggleSlowSpeech,
+                              onSpeak: () => _speakOrStop(
+                                item.audioSentence,
+                                audioAsset: item.audioAsset,
+                              ),
+                            ),
+                          ],
+                          SizedBox(height: 16.h),
                         ],
-                        SizedBox(height: 16.h),
-                      ],
+                      ),
                     ),
                   ),
                 );

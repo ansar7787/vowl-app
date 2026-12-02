@@ -284,7 +284,11 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
                 );
               },
               child: quest == null
-                  ? GameShimmerLoading(primaryColor: theme.primaryColor)
+                  ? GameShimmerLoading(
+                      primaryColor: theme.primaryColor,
+                      includeHeader: false,
+                      includeFooter: false,
+                    )
                   : _buildArenaBody(
                       quest: quest,
                       primaryColor: theme.primaryColor,

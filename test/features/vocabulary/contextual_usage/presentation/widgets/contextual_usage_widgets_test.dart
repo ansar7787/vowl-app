@@ -13,6 +13,7 @@ import 'package:vowl/features/vocabulary/contextual_usage/presentation/controlle
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_context_scrubber_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_seam_recall_input.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/weak_pairs_review_card.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_scene_lens_card.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_pole_header_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_swipe_stack_deck.dart';
@@ -466,6 +467,67 @@ void main() {
       await tester.tap(find.byKey(const Key('arena_key_submit')));
       await tester.pump();
       expect(submitted, 'injure');
+    },
+  );
+
+  testWidgets(
+    'WeakPairsReviewCard stays slim collapsed and expands on tap for tip, translate, and listen',
+    (tester) async {
+      String? clearedKey;
+      String? spokenSentence;
+      const entries = [
+        WeakPairEntry(
+          pairKey: 'DAMAGE|INJURE',
+          wordPair: ['DAMAGE', 'INJURE'],
+          tip: 'Use damage for things and injure for living bodies.',
+          exampleSentence: 'Hail can damage your roof.',
+          missCount: 3,
+          lastMissedMs: 1000,
+        ),
+      ];
+
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(
+        wrap(
+          WeakPairsReviewCard(
+            entries: entries,
+            isDark: false,
+            onMarkReviewed: (k) => clearedKey = k,
+            onSpeakExample: (s) => spokenSentence = s,
+          ),
+          size: const Size(390, 844),
+          scale: 1.0,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      final collapsedHeight = tester
+          .getSize(find.byKey(const Key('weak_pairs_review_card')))
+          .height;
+      expect(collapsedHeight, lessThan(130));
+      expect(find.byKey(const Key('weak_pair_listen_btn')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('weak_pair_expand_toggle')));
+      await tester.pumpAndSettle();
+
+      final expandedHeight = tester
+          .getSize(find.byKey(const Key('weak_pairs_review_card')))
+          .height;
+      expect(expandedHeight, greaterThan(collapsedHeight + 80));
+      expect(find.byKey(const Key('weak_pair_listen_btn')), findsOneWidget);
+      expect(find.byType(TranslateButtonWidget), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('weak_pair_listen_btn')));
+      await tester.pump();
+      expect(spokenSentence, 'Hail can damage your roof.');
+
+      await tester.tap(find.byKey(const Key('weak_pair_clear_btn')));
+      await tester.pump();
+      expect(clearedKey, 'DAMAGE|INJURE');
     },
   );
 }
