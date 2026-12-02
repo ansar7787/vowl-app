@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_parser.dart';
 import 'package:vowl/features/vocabulary/data/models/vocabulary_quest_model.dart';
@@ -170,5 +171,27 @@ void main() {
       expect(claim.isValidClaim, isTrue);
       expect(claim.claimSentence, contains('data'));
     });
+
+    test(
+      'AssetAcademicWordRepository loads Learn & Practice batches cleanly',
+      () async {
+        final seenPaths = <String>[];
+        final repo = AssetAcademicWordRepository(
+          assetLoader: (path) async {
+            seenPaths.add(path);
+            return File(path).readAsStringSync();
+          },
+        );
+
+        final learnItems = await repo.loadLearnItems(1);
+        final practiceItems = await repo.loadPracticeExercises(1);
+        expect(learnItems.length, 3);
+        expect(practiceItems.length, 3);
+        expect(seenPaths, [
+          'assets/curriculum/vocabulary/academicWord_learn_1_10.json',
+          'assets/curriculum/vocabulary/academicWord_practice_1_10.json',
+        ]);
+      },
+    );
   });
 }

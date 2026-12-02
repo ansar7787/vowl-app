@@ -1,16 +1,13 @@
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
-import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_parser.dart';
 
 typedef AcademicLearnLoader =
     Future<List<AcademicLearnItem>> Function(int level);
 
 /// Controller managing Learn phase state via granular [ValueNotifier]s.
 class AcademicWordLearnController {
-  final AssetBundle _bundle;
+  final AcademicWordRepository _repository;
   final AcademicLearnLoader? _loader;
 
   final ValueNotifier<bool> isLoading = ValueNotifier(true);
@@ -34,9 +31,9 @@ class AcademicWordLearnController {
   final ValueNotifier<Set<int>> exploredIndices = ValueNotifier({0});
 
   AcademicWordLearnController({
-    AssetBundle? bundle,
+    AcademicWordRepository? repository,
     AcademicLearnLoader? loader,
-  }) : _bundle = bundle ?? rootBundle,
+  }) : _repository = repository ?? AssetAcademicWordRepository(),
        _loader = loader;
 
   AcademicLearnItem? get currentItem {
@@ -52,7 +49,7 @@ class AcademicWordLearnController {
     try {
       final loaded = _loader != null
           ? await _loader(level)
-          : await _loadFromAssets(level);
+          : await _repository.loadLearnItems(level);
       if (loaded.isEmpty) {
         errorMessage.value = 'No study words found for level $level yet.';
       } else {
@@ -67,13 +64,6 @@ class AcademicWordLearnController {
     } finally {
       isLoading.value = false;
     }
-  }
-
-  Future<List<AcademicLearnItem>> _loadFromAssets(int level) async {
-    final path = AcademicWordConstants.learnAssetPath(level);
-    final raw = await _bundle.loadString(path);
-    final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    return AcademicWordPhaseParser.parseLearnBatch(decoded, level);
   }
 
   void selectStripSlot(int slot) {

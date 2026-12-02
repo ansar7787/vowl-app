@@ -1,17 +1,14 @@
-import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
-import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_parser.dart';
 
 typedef AcademicPracticeLoader =
     Future<List<AcademicPracticeExercise>> Function(int level);
 
 /// Controller coordinating Practice phase exercises via [ValueNotifier]s.
 class AcademicWordPracticeController {
-  final AssetBundle _bundle;
+  final AcademicWordRepository _repository;
   final AcademicPracticeLoader? _loader;
 
   final ValueNotifier<bool> isLoading = ValueNotifier(true);
@@ -44,9 +41,9 @@ class AcademicWordPracticeController {
   final ValueNotifier<bool> wrongTokenNudge = ValueNotifier(false);
 
   AcademicWordPracticeController({
-    AssetBundle? bundle,
+    AcademicWordRepository? repository,
     AcademicPracticeLoader? loader,
-  }) : _bundle = bundle ?? rootBundle,
+  }) : _repository = repository ?? AssetAcademicWordRepository(),
        _loader = loader;
 
   AcademicPracticeExercise? get currentExercise {
@@ -75,7 +72,7 @@ class AcademicWordPracticeController {
     try {
       final loaded = _loader != null
           ? await _loader(level)
-          : await _loadFromAssets(level);
+          : await _repository.loadPracticeExercises(level);
       if (loaded.isEmpty) {
         errorMessage.value =
             'No practice exercises available for level $level.';
@@ -90,13 +87,6 @@ class AcademicWordPracticeController {
     } finally {
       isLoading.value = false;
     }
-  }
-
-  Future<List<AcademicPracticeExercise>> _loadFromAssets(int level) async {
-    final path = AcademicWordConstants.practiceAssetPath(level);
-    final raw = await _bundle.loadString(path);
-    final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    return AcademicWordPhaseParser.parsePracticeBatch(decoded, level);
   }
 
   void toggleHint() {

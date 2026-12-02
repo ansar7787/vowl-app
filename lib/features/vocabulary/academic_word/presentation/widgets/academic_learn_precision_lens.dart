@@ -6,6 +6,7 @@ import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.d
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_learn_contrast_panel.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_callout_banner.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_translate_bar.dart';
 
 /// Precision Lens switcher (`In Real Writing` vs `Don't Confuse With`) for Learn.
 class AcademicLearnPrecisionLens extends StatelessWidget {
@@ -177,6 +178,13 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
             ),
           ),
         ],
+        SizedBox(height: 10.h),
+        AcademicWordTranslateBar(
+          originalText: item.exampleSentence.isNotEmpty
+              ? '${item.definition} "${item.exampleSentence}"'
+              : item.definition,
+          accentColor: primaryColor,
+        ),
         if (item.familyWords.isNotEmpty) ...[
           SizedBox(height: 12.h),
           Text(

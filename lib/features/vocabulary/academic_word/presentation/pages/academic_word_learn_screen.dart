@@ -12,6 +12,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_learn_controller.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_learn_logic_strip.dart';
@@ -21,6 +22,7 @@ import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/acad
 class AcademicWordLearnScreen extends StatefulWidget {
   final int level;
   final AssetBundle? bundle;
+  final AcademicWordRepository? repository;
   final AcademicLearnLoader? loader;
   final VoidCallback? onPhaseComplete;
 
@@ -28,6 +30,7 @@ class AcademicWordLearnScreen extends StatefulWidget {
     super.key,
     required this.level,
     this.bundle,
+    this.repository,
     this.loader,
     this.onPhaseComplete,
   });
@@ -45,8 +48,15 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
   @override
   void initState() {
     super.initState();
+    final repo =
+        widget.repository ??
+        (widget.bundle != null
+            ? AssetAcademicWordRepository(
+                assetLoader: widget.bundle!.loadString,
+              )
+            : null);
     _controller = AcademicWordLearnController(
-      bundle: widget.bundle,
+      repository: repo,
       loader: widget.loader,
     );
     _controller.load(widget.level);

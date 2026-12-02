@@ -10,6 +10,7 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_practice_controller.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_practice_case_pairing.dart';
@@ -21,6 +22,7 @@ import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/acad
 class AcademicWordPracticeScreen extends StatefulWidget {
   final int level;
   final AssetBundle? bundle;
+  final AcademicWordRepository? repository;
   final AcademicPracticeLoader? loader;
   final VoidCallback? onPhaseComplete;
 
@@ -28,6 +30,7 @@ class AcademicWordPracticeScreen extends StatefulWidget {
     super.key,
     required this.level,
     this.bundle,
+    this.repository,
     this.loader,
     this.onPhaseComplete,
   });
@@ -47,7 +50,13 @@ class _AcademicWordPracticeScreenState
   void initState() {
     super.initState();
     _controller = AcademicWordPracticeController(
-      bundle: widget.bundle,
+      repository:
+          widget.repository ??
+          (widget.bundle == null
+              ? null
+              : AssetAcademicWordRepository(
+                  assetLoader: widget.bundle!.loadString,
+                )),
       loader: widget.loader,
     );
     _controller.load(widget.level);
@@ -62,18 +71,12 @@ class _AcademicWordPracticeScreenState
   }
 
   void _hapticSelection() {
-    if (di.sl.isRegistered<HapticService>()) {
-      di.sl<HapticService>().selection();
-    }
+    if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().selection();
   }
 
   void _hapticOutcome(bool passed) {
     if (!di.sl.isRegistered<HapticService>()) return;
-    if (passed) {
-      di.sl<HapticService>().success();
-    } else {
-      di.sl<HapticService>().error();
-    }
+    passed ? di.sl<HapticService>().success() : di.sl<HapticService>().error();
   }
 
   void _handlePrimaryAction() {
