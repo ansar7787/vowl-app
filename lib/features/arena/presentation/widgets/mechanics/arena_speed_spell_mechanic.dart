@@ -12,7 +12,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
-import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_in_app_keyboard.dart';
+import 'package:vowl/core/presentation/widgets/in_app_qwerty_keyboard.dart';
 
 /// Mechanic 7: Speed Spell
 /// Tap-selectable blank letter slots paired with the in-app QWERTY keyboard:
@@ -250,7 +250,9 @@ class _ArenaSpeedSpellMechanicState extends State<ArenaSpeedSpellMechanic> {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: isActive
-              ? AppColors.indigo500.withValues(alpha: widget.isDark ? 0.18 : 0.10)
+              ? AppColors.indigo500.withValues(
+                  alpha: widget.isDark ? 0.18 : 0.10,
+                )
               : AppColors.amber500.withValues(alpha: needsReview ? 0.18 : 0.12),
           borderRadius: BorderRadius.circular(8.r),
           border: Border.all(
@@ -445,7 +447,8 @@ class _ArenaSpeedSpellMechanicState extends State<ArenaSpeedSpellMechanic> {
 
           if (!isAnswered) ...[
             SizedBox(height: 10.h),
-            ArenaInAppKeyboard(
+            InAppQwertyKeyboard(
+              keyPrefix: 'arena_key',
               onKeyTap: _onKeyTap,
               onBackspace: _onBackspace,
               onSubmit: needsReviewSubmit ? _handleManualSubmit : null,

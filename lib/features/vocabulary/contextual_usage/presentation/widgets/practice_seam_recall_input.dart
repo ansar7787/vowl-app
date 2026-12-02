@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/in_app_qwerty_keyboard.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_in_app_keyboard.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 
 /// Active recall typing input for Practice Step 2 using a zero-lag in-app
@@ -170,7 +170,7 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
             SizedBox(height: 10.h),
             MediaQuery.withClampedTextScaling(
               maxScaleFactor: 1.15,
-              child: ArenaInAppKeyboard(
+              child: InAppQwertyKeyboard(
                 onKeyTap: _insertLetter,
                 onBackspace: _deleteBackward,
                 onSubmit: _handleCheck,

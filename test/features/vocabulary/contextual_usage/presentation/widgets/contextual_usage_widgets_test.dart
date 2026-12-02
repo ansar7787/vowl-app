@@ -456,17 +456,17 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('q'), findsOneWidget);
       expect(find.text('Q'), findsNothing);
-      await tester.tap(find.byKey(const Key('arena_key_i')));
-      await tester.tap(find.byKey(const Key('arena_key_n')));
-      await tester.tap(find.byKey(const Key('arena_key_backspace')));
-      await tester.tap(find.byKey(const Key('arena_key_n')));
-      await tester.tap(find.byKey(const Key('arena_key_j')));
-      await tester.tap(find.byKey(const Key('arena_key_u')));
-      await tester.tap(find.byKey(const Key('arena_key_r')));
-      await tester.tap(find.byKey(const Key('arena_key_e')));
+      await tester.tap(find.byKey(const Key('qwerty_key_i')));
+      await tester.tap(find.byKey(const Key('qwerty_key_n')));
+      await tester.tap(find.byKey(const Key('qwerty_key_backspace')));
+      await tester.tap(find.byKey(const Key('qwerty_key_n')));
+      await tester.tap(find.byKey(const Key('qwerty_key_j')));
+      await tester.tap(find.byKey(const Key('qwerty_key_u')));
+      await tester.tap(find.byKey(const Key('qwerty_key_r')));
+      await tester.tap(find.byKey(const Key('qwerty_key_e')));
       await tester.pump();
 
-      await tester.tap(find.byKey(const Key('arena_key_submit')));
+      await tester.tap(find.byKey(const Key('qwerty_key_submit')));
       await tester.pump();
       expect(submitted, 'injure');
     },

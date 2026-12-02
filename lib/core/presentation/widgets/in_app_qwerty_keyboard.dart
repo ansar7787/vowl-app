@@ -7,11 +7,11 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 
-/// Compact Wordle-style in-app QWERTY keyboard for timed Arena spelling rounds.
+/// Shared compact in-app QWERTY keyboard for spelling and recall activities.
 ///
-/// Renders deterministically inside the game viewport with 0ms open latency,
-/// eliminating soft-IME height jumps and Android OEM keyboard differences.
-class ArenaInAppKeyboard extends StatelessWidget {
+/// Renders deterministically inside the viewport with zero IME open latency,
+/// preventing OS keyboard height jumps and autocomplete answer leaks.
+class InAppQwertyKeyboard extends StatelessWidget {
   final ValueChanged<String> onKeyTap;
   final VoidCallback onBackspace;
   final VoidCallback? onSubmit;
@@ -20,8 +20,9 @@ class ArenaInAppKeyboard extends StatelessWidget {
   final bool isDark;
   final bool isMidnight;
   final bool lowercase;
+  final String keyPrefix;
 
-  const ArenaInAppKeyboard({
+  const InAppQwertyKeyboard({
     super.key,
     required this.onKeyTap,
     required this.onBackspace,
@@ -31,6 +32,7 @@ class ArenaInAppKeyboard extends StatelessWidget {
     required this.isDark,
     this.isMidnight = false,
     this.lowercase = false,
+    this.keyPrefix = 'qwerty_key',
   });
 
   static const List<String> _row1 = [
@@ -110,14 +112,13 @@ class ArenaInAppKeyboard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Row 1: 10 letter keys (total flex = 100)
           Row(
             children: _row1
                 .map(
                   (letter) => Expanded(
                     flex: 10,
                     child: _KeyboardLetterKey(
-                      key: Key('arena_key_${letter.toLowerCase()}'),
+                      key: Key('${keyPrefix}_${letter.toLowerCase()}'),
                       letter: lowercase ? letter.toLowerCase() : letter,
                       keyBg: keyBg,
                       borderColor: keyBorder,
@@ -129,8 +130,6 @@ class ArenaInAppKeyboard extends StatelessWidget {
                 .toList(),
           ),
           SizedBox(height: 5.h),
-
-          // Row 2: 9 centered keys + 5-flex spacers on each side (total flex = 100)
           Row(
             children: [
               const Spacer(flex: 5),
@@ -138,7 +137,7 @@ class ArenaInAppKeyboard extends StatelessWidget {
                 (letter) => Expanded(
                   flex: 10,
                   child: _KeyboardLetterKey(
-                    key: Key('arena_key_${letter.toLowerCase()}'),
+                    key: Key('${keyPrefix}_${letter.toLowerCase()}'),
                     letter: lowercase ? letter.toLowerCase() : letter,
                     keyBg: keyBg,
                     borderColor: keyBorder,
@@ -151,15 +150,13 @@ class ArenaInAppKeyboard extends StatelessWidget {
             ],
           ),
           SizedBox(height: 5.h),
-
-          // Row 3: Optional submit/spacer (flex 15) + 7 letter keys (70) + backspace (15)
           Row(
             children: [
               if (onSubmit != null)
                 Expanded(
                   flex: 15,
                   child: _KeyboardActionKey(
-                    key: const Key('arena_key_submit'),
+                    key: Key('${keyPrefix}_submit'),
                     icon: LucideIcons.check,
                     bgColor: canSubmit ? AppColors.indigo500 : actionBg,
                     borderColor: canSubmit ? AppColors.indigo500 : keyBorder,
@@ -175,7 +172,7 @@ class ArenaInAppKeyboard extends StatelessWidget {
                 (letter) => Expanded(
                   flex: 10,
                   child: _KeyboardLetterKey(
-                    key: Key('arena_key_${letter.toLowerCase()}'),
+                    key: Key('${keyPrefix}_${letter.toLowerCase()}'),
                     letter: lowercase ? letter.toLowerCase() : letter,
                     keyBg: keyBg,
                     borderColor: keyBorder,
@@ -187,7 +184,7 @@ class ArenaInAppKeyboard extends StatelessWidget {
               Expanded(
                 flex: 15,
                 child: _KeyboardActionKey(
-                  key: const Key('arena_key_backspace'),
+                  key: Key('${keyPrefix}_backspace'),
                   icon: LucideIcons.delete,
                   bgColor: actionBg,
                   borderColor: keyBorder,

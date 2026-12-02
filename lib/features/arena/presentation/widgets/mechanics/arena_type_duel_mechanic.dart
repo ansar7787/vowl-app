@@ -11,7 +11,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
-import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_in_app_keyboard.dart';
+import 'package:vowl/core/presentation/widgets/in_app_qwerty_keyboard.dart';
 
 /// Mechanic 2: Type Duel
 /// Shows definition + starting letter hint -> player types the word using the
@@ -51,7 +51,8 @@ class _ArenaTypeDuelMechanicState extends State<ArenaTypeDuelMechanic> {
 
   int get _targetLen => math.max(
     1,
-    widget.challenge.letterCount ?? widget.challenge.correctAnswer.trim().length,
+    widget.challenge.letterCount ??
+        widget.challenge.correctAnswer.trim().length,
   );
 
   int get _maxTypedLen {
@@ -440,13 +441,13 @@ class _ArenaTypeDuelMechanicState extends State<ArenaTypeDuelMechanic> {
                         : (showGhostFirst ? firstHint : '');
 
                     final borderColor = isAnswered
-                        ? (isCorrect
-                              ? AppColors.emerald500
-                              : AppColors.rose500)
+                        ? (isCorrect ? AppColors.emerald500 : AppColors.rose500)
                         : (isActive
                               ? AppColors.indigo500
                               : (hasTyped
-                                    ? AppColors.indigo500.withValues(alpha: 0.45)
+                                    ? AppColors.indigo500.withValues(
+                                        alpha: 0.45,
+                                      )
                                     : widget.borderColor));
 
                     return GestureDetector(
@@ -548,7 +549,8 @@ class _ArenaTypeDuelMechanicState extends State<ArenaTypeDuelMechanic> {
               ),
             ),
             SizedBox(height: 10.h),
-            ArenaInAppKeyboard(
+            InAppQwertyKeyboard(
+              keyPrefix: 'arena_key',
               onKeyTap: _onKeyTap,
               onBackspace: _onBackspace,
               onSubmit: _hasAnyLetter ? _handleManualSubmit : null,
