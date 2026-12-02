@@ -11,6 +11,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/instruction_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_weak_pairs_store.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_pole_header_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_swipe_stack_deck.dart';
@@ -59,6 +60,8 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
   final ValueNotifier<int> _shakeCountNotifier = ValueNotifier(0);
   final ValueNotifier<bool> _audioFirstNotifier = ValueNotifier(false);
   final ValueNotifier<bool> _audioRevealedNotifier = ValueNotifier(false);
+  final ContextualUsageWeakPairsStore _weakPairsStore =
+      ContextualUsageWeakPairsStore();
   bool _wasLoaded = false;
 
   @override
@@ -140,6 +143,7 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
       _comboStreakNotifier.value = 0;
       _shakeCountNotifier.value = _shakeCountNotifier.value + 1;
       timerKey?.currentState?.stop();
+      _recordMasteryMistake(quest, active);
       submitWrongAnswer(quest: quest, userAnswer: choice);
       return;
     }
@@ -162,8 +166,27 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
     submitCorrectAnswer();
   }
 
+  void _recordMasteryMistake(VocabularyQuest quest, _SwipeCardData active) {
+    final pair = (quest.options ?? const []).isNotEmpty
+        ? quest.options!
+        : <String>[?quest.word, ?quest.antonym];
+    final tip = quest.nuanceDifference ?? quest.explanation ?? '';
+    final example = active.sentence.replaceAll(
+      RegExp(r'_+'),
+      active.expectedPole,
+    );
+    _weakPairsStore.recordMistake(
+      wordPair: pair,
+      tip: tip,
+      exampleSentence: example,
+    );
+  }
+
   void _handleTimeUp(VocabularyQuest quest) {
     if (!mounted || isAnsweredNotifier.value) return;
+    final cards = _cardsForQuest(quest);
+    final idx = _cardIndexNotifier.value.clamp(0, cards.length - 1);
+    _recordMasteryMistake(quest, cards[idx]);
     _comboStreakNotifier.value = 0;
     _shakeCountNotifier.value = _shakeCountNotifier.value + 1;
     submitWrongAnswer(quest: quest, userAnswer: 'TIME_UP');

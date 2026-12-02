@@ -153,24 +153,24 @@
             "subtype": "contextualUsage",
             "word": "ROB",
             "options": [
-                "ROB",
-                "STEAL"
+                "robbed",
+                "stole"
             ],
-            "prompt": "Don't leave cash visible or someone might _____ it.",
-            "correctAnswer": "STEAL",
-            "usageExample": "Pickpockets tried to _____ an unattended suitcase.",
-            "clueType": "STEAL",
+            "prompt": "Someone _____ my backpack from the overhead rack while I slept.",
+            "correctAnswer": "stole",
+            "usageExample": "Masked thieves _____ the corner jewelry shop before dawn.",
+            "clueType": "robbed",
             "evidenceWords": [
-                "cash",
-                "suitcase"
+                "my backpack",
+                "jewelry shop"
             ],
             "instruction": "Swipe each context card toward the word that fits it.",
-            "contextSentence": "Don't leave cash visible or someone might STEAL it. | Pickpockets tried to STEAL an unattended suitcase.",
+            "contextSentence": "Someone STOLE my backpack from the overhead rack while I slept. | Masked thieves ROBBED the corner jewelry shop before dawn.",
             "definition": "Rob targets a person or place; steal takes a specific item.",
-            "nuanceDifference": "Person/place -> ROB | Specific item -> STEAL",
-            "hint": "Check if either target is a person/building or if both are items.",
-            "explanation": "Both cash and a suitcase are objects that can be carried away — steal fits both.",
-            "textToSpeak": "Don't leave cash visible or someone might steal it.",
+            "nuanceDifference": "Person/place -> ROBBED | Specific item -> STOLE",
+            "hint": "A backpack is an item taken away; a jewelry shop is a place entered.",
+            "explanation": "Thieves steal an item (backpack) and rob a place (jewelry shop).",
+            "textToSpeak": "Someone stole my backpack from the overhead rack while I slept.",
             "academicField": "News & Daily Life"
         },
         {

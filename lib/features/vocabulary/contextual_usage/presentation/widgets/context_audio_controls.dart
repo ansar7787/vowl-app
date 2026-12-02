@@ -170,3 +170,34 @@ class ContextAudioControls extends StatelessWidget {
     );
   }
 }
+
+/// Shared audio playback helper supporting optional bundled [audioAsset] clips
+/// with clean fallback to [TtsService].
+Future<void> playOrToggleContextAudio({
+  required String text,
+  bool slow = false,
+  String? audioAsset,
+  Future<bool> Function(String assetPath)? assetAudioPlayer,
+}) async {
+  if (audioAsset != null && audioAsset.isNotEmpty && assetAudioPlayer != null) {
+    try {
+      final handled = await assetAudioPlayer(audioAsset);
+      if (handled) return;
+    } catch (_) {}
+  }
+
+  if (!di.sl.isRegistered<TtsService>()) return;
+  try {
+    final tts = di.sl<TtsService>();
+    if (tts.isSpeaking) {
+      await tts.stop();
+      return;
+    }
+    if (text.isEmpty) return;
+    if (slow) {
+      await tts.speak(text, rate: 0.35);
+    } else {
+      await tts.speak(text);
+    }
+  } catch (_) {}
+}

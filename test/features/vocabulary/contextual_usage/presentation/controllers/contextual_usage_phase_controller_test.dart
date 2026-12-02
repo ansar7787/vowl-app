@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/data/models/vocabulary_quest_model.dart';
 
@@ -195,6 +196,46 @@ void main() {
         expect(ctrl.submitSeamOption(item, 'INJURE'), isTrue);
         expect(ctrl.isSeamCompleted.value, isTrue);
         ctrl.dispose();
+      },
+    );
+
+    test(
+      'weak pairs store records mistakes, reloads ordered list, and clears on review',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final store = ContextualUsageWeakPairsStore();
+        expect(await store.loadWeakPairs(), isEmpty);
+
+        await store.recordMistake(
+          wordPair: const ['DAMAGE', 'INJURE'],
+          tip: 'Objects vs bodies',
+          exampleSentence: 'Hail can damage roofs.',
+        );
+        await store.recordMistake(
+          wordPair: const ['ROB', 'STEAL'],
+          tip: 'Places vs items',
+          exampleSentence: 'Someone stole my bag.',
+        );
+        await store.recordMistake(
+          wordPair: const ['ROB', 'STEAL'],
+          tip: 'Places vs items',
+        );
+
+        final loaded = await store.loadWeakPairs();
+        expect(loaded.length, 2);
+        expect(loaded.first.pairKey, 'ROB|STEAL');
+        expect(loaded.first.missCount, 2);
+
+        await store.markReviewed('DAMAGE|INJURE');
+        final afterFirstClear = await store.loadWeakPairs();
+        expect(afterFirstClear.length, 1);
+        expect(afterFirstClear.first.pairKey, 'ROB|STEAL');
+
+        final sceneWithAudio = ContextSceneStop.fromJson(const {
+          'sceneLabel': 'Clip',
+          'audioAsset': 'audio/sample.mp3',
+        });
+        expect(sceneWithAudio.audioAsset, 'audio/sample.mp3');
       },
     );
   });

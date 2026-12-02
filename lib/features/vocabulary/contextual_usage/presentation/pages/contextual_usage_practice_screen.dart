@@ -12,24 +12,24 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_bucket_sorter.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_seam_pin_card.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/weak_pairs_review_card.dart';
 
-/// Practice Phase Screen for Contextual Usage: "Context Pinboard".
-///
-/// Guided zero-penalty training combining:
-/// 1) Bucket Sorting: dock 3 scenarios into 2 scaffolded rule buckets.
-/// 2) Seam Pin: join a split sentence by pinning the exact contextual word.
+/// Practice Phase Screen for Contextual Usage ("Guided Practice").
 class ContextualUsagePracticeScreen extends StatefulWidget {
   final int level;
   final List<ContextualUsagePracticeItem>? initialItems;
   final Future<List<ContextualUsagePracticeItem>> Function(int level)? loader;
+  final Future<bool> Function(String assetPath)? assetAudioPlayer;
 
   const ContextualUsagePracticeScreen({
     super.key,
     required this.level,
     this.initialItems,
     this.loader,
+    this.assetAudioPlayer,
   });
 
   @override
@@ -66,22 +66,13 @@ class _ContextualUsagePracticeScreenState
     }
   }
 
-  Future<void> _speakOrStop(String text) async {
-    if (!di.sl.isRegistered<TtsService>()) return;
-    try {
-      final tts = di.sl<TtsService>();
-      if (tts.isSpeaking) {
-        await tts.stop();
-        return;
-      }
-      if (text.isEmpty) return;
-      if (_controller.slowSpeechMode.value) {
-        await tts.speak(text, rate: 0.35);
-      } else {
-        await tts.speak(text);
-      }
-    } catch (_) {}
-  }
+  Future<void> _speakOrStop(String text, {String? audioAsset}) =>
+      playOrToggleContextAudio(
+        text: text,
+        slow: _controller.slowSpeechMode.value,
+        audioAsset: audioAsset,
+        assetAudioPlayer: widget.assetAudioPlayer,
+      );
 
   void _haptic({required bool success}) {
     if (!di.sl.isRegistered<HapticService>()) return;
@@ -177,6 +168,7 @@ class _ContextualUsagePracticeScreenState
                 _controller.isSeamCompleted,
                 _controller.isRecallMode,
                 _controller.slowSpeechMode,
+                _controller.weakPairs,
               ]),
               builder: (context, _) {
                 final items = _controller.practiceItems;
@@ -233,6 +225,13 @@ class _ContextualUsagePracticeScreenState
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (_controller.weakPairs.value.isNotEmpty)
+                          WeakPairsReviewCard(
+                            entries: _controller.weakPairs.value,
+                            isDark: isDark,
+                            onMarkReviewed: _controller.markWeakPairReviewed,
+                            onSpeakExample: (text) => _speakOrStop(text),
+                          ),
                         PracticeBucketSorter(
                           buckets: item.buckets,
                           sortCards: activeSortCards,
@@ -280,7 +279,10 @@ class _ContextualUsagePracticeScreenState
                             },
                             onToggleRecallMode: _controller.toggleRecallMode,
                             onToggleSlowSpeech: _controller.toggleSlowSpeech,
-                            onSpeak: () => _speakOrStop(item.audioSentence),
+                            onSpeak: () => _speakOrStop(
+                              item.audioSentence,
+                              audioAsset: item.audioAsset,
+                            ),
                           ),
                         ],
                         SizedBox(height: 16.h),

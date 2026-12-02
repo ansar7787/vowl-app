@@ -3,8 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_models.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_weak_pairs_store.dart';
 
 export 'contextual_usage_phase_models.dart';
+export 'contextual_usage_weak_pairs_store.dart';
 
 String _tr(
   String key, {
@@ -51,8 +53,12 @@ class ContextualUsagePhaseController {
   final ValueNotifier<String?> selectedSeamWord = ValueNotifier(null);
   final ValueNotifier<bool> isSeamCompleted = ValueNotifier(false);
   final ValueNotifier<bool> isRecallMode = ValueNotifier(false);
+  final ValueNotifier<List<WeakPairEntry>> weakPairs = ValueNotifier(const []);
 
+  final ContextualUsageWeakPairsStore _weakPairsStore =
+      ContextualUsageWeakPairsStore();
   final Set<String> _missedSortIds = <String>{};
+  bool _disposed = false;
 
   List<ContextualUsageLearnItem> learnItems = const [];
   List<ContextualUsagePracticeItem> practiceItems = const [];
@@ -67,6 +73,7 @@ class ContextualUsagePhaseController {
     List<ContextualUsageLearnItem>? initialItems,
     Future<List<ContextualUsageLearnItem>> Function(int level)? loader,
   }) async {
+    _refreshWeakPairs();
     if (initialItems != null && initialItems.isNotEmpty) {
       learnItems = initialItems;
       isLoading.value = false;
@@ -114,6 +121,7 @@ class ContextualUsagePhaseController {
     List<ContextualUsagePracticeItem>? initialItems,
     Future<List<ContextualUsagePracticeItem>> Function(int level)? loader,
   }) async {
+    _refreshWeakPairs();
     if (initialItems != null && initialItems.isNotEmpty) {
       practiceItems = initialItems;
       isLoading.value = false;
@@ -208,6 +216,7 @@ class ContextualUsagePhaseController {
     if (!card.isRematch && _missedSortIds.add(card.id)) {
       activeSortCards.value = [...queue, card.copyWith(isRematch: true)];
     }
+    _recordMistake(item.wordPair, card.wrongBucketCoach, item.audioSentence);
     coachIsPositive.value = false;
     coachFeedback.value = card.wrongBucketCoach;
     shakeCount.value = shakeCount.value + 1;
@@ -232,10 +241,41 @@ class ContextualUsagePhaseController {
       return true;
     }
 
+    _recordMistake(
+      item.wordPair,
+      item.seamChallenge.explanation,
+      item.audioSentence,
+    );
     coachIsPositive.value = false;
     coachFeedback.value = item.seamChallenge.hint;
     shakeCount.value = shakeCount.value + 1;
     return false;
+  }
+
+  Future<void> markWeakPairReviewed(String pairKey) async {
+    final next = await _weakPairsStore.markReviewed(pairKey);
+    if (!_disposed) {
+      weakPairs.value = next;
+    }
+  }
+
+  Future<void> _refreshWeakPairs() async {
+    final loaded = await _weakPairsStore.loadWeakPairs();
+    if (!_disposed) {
+      weakPairs.value = loaded;
+    }
+  }
+
+  Future<void> _recordMistake(
+    List<String> wordPair,
+    String tip,
+    String example,
+  ) async {
+    await _weakPairsStore.recordMistake(
+      wordPair: wordPair,
+      tip: tip,
+      exampleSentence: example,
+    );
   }
 
   void revealPracticeHint() {
@@ -270,6 +310,7 @@ class ContextualUsagePhaseController {
   }
 
   void dispose() {
+    _disposed = true;
     isLoading.dispose();
     errorMessage.dispose();
     currentIndex.dispose();
@@ -285,5 +326,6 @@ class ContextualUsagePhaseController {
     selectedSeamWord.dispose();
     isSeamCompleted.dispose();
     isRecallMode.dispose();
+    weakPairs.dispose();
   }
 }

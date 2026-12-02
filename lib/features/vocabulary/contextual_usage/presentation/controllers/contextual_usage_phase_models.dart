@@ -50,6 +50,7 @@ class ContextSceneStop {
   final String whyItWorks;
   final bool isTrap;
   final String audioSentence;
+  final String? audioAsset;
   final String? grammarCue;
 
   const ContextSceneStop({
@@ -62,6 +63,7 @@ class ContextSceneStop {
     required this.whyItWorks,
     required this.isTrap,
     required this.audioSentence,
+    this.audioAsset,
     this.grammarCue,
   });
 
@@ -76,6 +78,7 @@ class ContextSceneStop {
       whyItWorks: json['whyItWorks'] as String? ?? '',
       isTrap: json['isTrap'] as bool? ?? false,
       audioSentence: json['audioSentence'] as String? ?? '',
+      audioAsset: json['audioAsset'] as String?,
       grammarCue: json['grammarCue'] as String?,
     );
   }
@@ -247,6 +250,7 @@ class ContextualUsagePracticeItem {
   final List<ContextSortCard> sortCards;
   final ContextSeamChallenge seamChallenge;
   final String audioSentence;
+  final String? audioAsset;
 
   ContextualUsagePracticeItem({
     required this.id,
@@ -259,6 +263,7 @@ class ContextualUsagePracticeItem {
     required this.sortCards,
     required this.seamChallenge,
     required this.audioSentence,
+    this.audioAsset,
   }) : bucketById = {for (final b in buckets) b.id: b};
 
   factory ContextualUsagePracticeItem.fromJson(
@@ -286,6 +291,7 @@ class ContextualUsagePracticeItem {
       sortCards: cardsRaw.map(ContextSortCard.fromJson).toList(),
       seamChallenge: ContextSeamChallenge.fromJson(seamRaw),
       audioSentence: json['audioSentence'] as String? ?? '',
+      audioAsset: json['audioAsset'] as String?,
     );
   }
 }

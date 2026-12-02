@@ -13,23 +13,24 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_context_scrubber_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_scene_lens_card.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/weak_pairs_review_card.dart';
 
-/// Learn Phase Screen for Contextual Usage: "Tactile Context Scrubber".
-///
-/// Zero-stress interactive exploration where learners scrub across 3 real-world
-/// scenes to watch how context shifts meaning and exposes common word traps.
+/// Learn Phase Screen for Contextual Usage ("Word Guide").
 class ContextualUsageLearnScreen extends StatefulWidget {
   final int level;
   final List<ContextualUsageLearnItem>? initialItems;
   final Future<List<ContextualUsageLearnItem>> Function(int level)? loader;
+  final Future<bool> Function(String assetPath)? assetAudioPlayer;
 
   const ContextualUsageLearnScreen({
     super.key,
     required this.level,
     this.initialItems,
     this.loader,
+    this.assetAudioPlayer,
   });
 
   @override
@@ -66,22 +67,13 @@ class _ContextualUsageLearnScreenState
     }
   }
 
-  Future<void> _speakOrStop(String text) async {
-    if (!di.sl.isRegistered<TtsService>()) return;
-    try {
-      final tts = di.sl<TtsService>();
-      if (tts.isSpeaking) {
-        await tts.stop();
-        return;
-      }
-      if (text.isEmpty) return;
-      if (_controller.slowSpeechMode.value) {
-        await tts.speak(text, rate: 0.35);
-      } else {
-        await tts.speak(text);
-      }
-    } catch (_) {}
-  }
+  Future<void> _speakOrStop(String text, {String? audioAsset}) =>
+      playOrToggleContextAudio(
+        text: text,
+        slow: _controller.slowSpeechMode.value,
+        audioAsset: audioAsset,
+        assetAudioPlayer: widget.assetAudioPlayer,
+      );
 
   void _hapticSelection() {
     if (di.sl.isRegistered<HapticService>()) {
@@ -164,6 +156,7 @@ class _ContextualUsageLearnScreenState
                 _controller.selectedStopIndex,
                 _controller.visitedStops,
                 _controller.slowSpeechMode,
+                _controller.weakPairs,
               ]),
               builder: (context, _) {
                 final items = _controller.learnItems;
@@ -222,6 +215,13 @@ class _ContextualUsageLearnScreenState
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (_controller.weakPairs.value.isNotEmpty)
+                          WeakPairsReviewCard(
+                            entries: _controller.weakPairs.value,
+                            isDark: isDark,
+                            onMarkReviewed: _controller.markWeakPairReviewed,
+                            onSpeakExample: (text) => _speakOrStop(text),
+                          ),
                         _PairHeaderCard(
                           item: item,
                           itemIndex: idx,
@@ -258,7 +258,10 @@ class _ContextualUsageLearnScreenState
                           },
                           onSpeak: () {
                             _hapticSelection();
-                            _speakOrStop(scene.audioSentence);
+                            _speakOrStop(
+                              scene.audioSentence,
+                              audioAsset: scene.audioAsset,
+                            );
                           },
                         ),
                       ],

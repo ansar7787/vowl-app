@@ -216,4 +216,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('ROB  vs.  STEAL'), findsOneWidget);
   });
+
+  testWidgets(
+    'surfaces WeakPairsReviewCard when prior mistakes exist and clears on Got it',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final store = ContextualUsageWeakPairsStore();
+      await store.recordMistake(
+        wordPair: const ['MISS', 'LOSE'],
+        tip: 'Events take miss; objects take lose.',
+        exampleSentence: 'Do not miss the bus.',
+      );
+
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(
+        wrap(ContextualUsageLearnScreen(level: 1, initialItems: sampleItems)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('weak_pairs_review_card')), findsOneWidget);
+      expect(find.text('Needs review (1)'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('weak_pair_clear_btn')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('weak_pairs_review_card')), findsNothing);
+    },
+  );
 }
