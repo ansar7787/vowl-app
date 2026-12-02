@@ -123,6 +123,9 @@ void main() {
     when(() => mockHaptic.selection()).thenAnswer((_) async {});
     when(() => mockTts.stop()).thenAnswer((_) async {});
     when(() => mockTts.isSpeaking).thenReturn(false);
+    when(
+      () => mockTts.preWarm(locale: any(named: 'locale')),
+    ).thenAnswer((_) async {});
     when(() => mockTts.speak(any())).thenAnswer((_) async {});
     when(
       () => mockTts.speak(any(), rate: any(named: 'rate')),
@@ -182,6 +185,9 @@ void main() {
       wrap(ContextualUsageLearnScreen(level: 1, initialItems: sampleItems)),
     );
     await tester.pumpAndSettle();
+    verify(
+      () => mockTts.preWarm(locale: 'en-US'),
+    ).called(greaterThanOrEqualTo(1));
 
     expect(find.text('DAMAGE  vs.  INJURE'), findsOneWidget);
     expect(find.byKey(const Key('learn_memory_hook_card')), findsNothing);

@@ -169,6 +169,9 @@ void main() {
     when(() => sound.stopAudio()).thenAnswer((_) async {});
     when(() => tts.isSpeaking).thenReturn(false);
     when(() => tts.isSpeakingNotifier).thenReturn(ValueNotifier<bool>(false));
+    when(
+      () => tts.preWarm(locale: any(named: 'locale')),
+    ).thenAnswer((_) async {});
     when(() => tts.stop()).thenAnswer((_) async {});
     when(() => net.isConnected).thenAnswer((_) async => true);
     when(() => locale.currentLocale).thenReturn(const Locale('en'));

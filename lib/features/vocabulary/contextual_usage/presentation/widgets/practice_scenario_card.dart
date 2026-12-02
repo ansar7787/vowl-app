@@ -4,6 +4,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 
 /// Draggable scenario prompt card displayed in Step 1 of Practice.
 class PracticeScenarioCard extends StatelessWidget {
@@ -107,6 +108,14 @@ class PracticeScenarioCard extends StatelessWidget {
               textAlign: TextAlign.center,
               softWrap: true,
             ),
+            if (!isDragging) ...[
+              SizedBox(height: 8.h),
+              ContextTranslateBar(
+                key: ValueKey('practice_scenario_translate_${card.id}'),
+                originalText: card.sentence.replaceAll(RegExp(r'_+'), '...'),
+                accentColor: AppColors.amber500,
+              ),
+            ],
           ],
         ),
       ),

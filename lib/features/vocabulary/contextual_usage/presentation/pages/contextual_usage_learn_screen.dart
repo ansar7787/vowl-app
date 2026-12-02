@@ -5,15 +5,16 @@ import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_context_scrubber_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_scene_lens_card.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/weak_pairs_review_card.dart';
@@ -45,6 +46,7 @@ class _ContextualUsageLearnScreenState
   @override
   void initState() {
     super.initState();
+    preWarmContextTts(locale: 'en-US');
     _controller = ContextualUsagePhaseController(level: widget.level);
     _controller.loadLearn(
       initialItems: widget.initialItems,
@@ -60,11 +62,7 @@ class _ContextualUsageLearnScreenState
   }
 
   void _stopTts() {
-    if (di.sl.isRegistered<TtsService>()) {
-      try {
-        di.sl<TtsService>().stop();
-      } catch (_) {}
-    }
+    TtsSpeakerButtonWidget.stopAll();
   }
 
   Future<void> _speakOrStop(String text, {String? audioAsset}) =>
@@ -363,6 +361,12 @@ class _PairHeaderCard extends StatelessWidget {
             style: ContextualUsageTokens.body(
               isDark ? Colors.white70 : AppColors.slate700,
             ),
+          ),
+          SizedBox(height: 6.h),
+          ContextTranslateBar(
+            key: ValueKey('learn_rule_translate_${item.id}'),
+            originalText: item.headlineRule,
+            accentColor: AppColors.indigo500,
           ),
         ],
       ),

@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/utils/widgets/translate_button_widget.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_context_scrubber_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_scene_lens_card.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_pole_header_bar.dart';
@@ -16,8 +20,12 @@ import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/p
 
 class _MockHapticService extends Mock implements HapticService {}
 
+class _MockTtsService extends Mock implements TtsService {}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  late _MockTtsService mockTts;
 
   setUp(() async {
     VowlMotion.lowAnimationModeOverride.value = true;
@@ -26,6 +34,17 @@ void main() {
     when(() => haptic.selection()).thenAnswer((_) async {});
     when(() => haptic.light()).thenAnswer((_) async {});
     di.sl.registerSingleton<HapticService>(haptic);
+
+    mockTts = _MockTtsService();
+    when(
+      () => mockTts.preWarm(locale: any(named: 'locale')),
+    ).thenAnswer((_) async {});
+    when(() => mockTts.stop()).thenAnswer((_) async {});
+    when(() => mockTts.isSpeaking).thenReturn(false);
+    when(
+      () => mockTts.isSpeakingNotifier,
+    ).thenReturn(ValueNotifier<bool>(false));
+    di.sl.registerSingleton<TtsService>(mockTts);
   });
 
   tearDown(() async {
@@ -305,6 +324,44 @@ void main() {
       await tester.tap(find.byKey(const Key('mastery_right_pole_btn')));
       await tester.pump();
       expect(choices, ['DAMAGE', 'INJURE']);
+    },
+  );
+
+  testWidgets(
+    'ContextTranslateBar handles translation, Back to English toggle, and translated TTS preWarm',
+    (tester) async {
+      await tester.pumpWidget(
+        wrap(
+          const ContextTranslateBar(originalText: 'Use damage for things.'),
+          size: const Size(320, 568),
+          scale: 1.5,
+        ),
+      );
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(TranslateButtonWidget), findsOneWidget);
+      expect(find.text('Translate'), findsOneWidget);
+
+      final translateBtn = tester.widget<TranslateButtonWidget>(
+        find.byType(TranslateButtonWidget),
+      );
+      translateBtn.onTranslationWithLanguage?.call(
+        'Usa daño para cosas.',
+        'es-ES',
+      );
+      await tester.pump();
+
+      expect(find.text('Back to English'), findsOneWidget);
+      expect(find.text('Usa daño para cosas.'), findsOneWidget);
+      expect(find.byType(TtsSpeakerButtonWidget), findsOneWidget);
+      verify(() => mockTts.preWarm(locale: 'es-ES')).called(1);
+
+      await tester.tap(find.text('Back to English'));
+      await tester.pump();
+
+      expect(find.text('Show translation'), findsOneWidget);
+      expect(find.text('Usa daño para cosas.'), findsNothing);
     },
   );
 }

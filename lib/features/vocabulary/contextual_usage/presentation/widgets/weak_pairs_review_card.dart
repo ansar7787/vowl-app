@@ -5,6 +5,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_weak_pairs_store.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 
 /// Compact spaced-review banner surfacing previously missed confusable pairs
 /// at the top of Learn or Practice so learners reinforce weak spots cleanly.
@@ -81,6 +82,12 @@ class WeakPairsReviewCard extends StatelessWidget {
               style: ContextualUsageTokens.body(
                 isDark ? Colors.white70 : AppColors.slate700,
               ),
+            ),
+            SizedBox(height: 4.h),
+            ContextTranslateBar(
+              key: ValueKey('weak_pair_translate_${active.pairKey}'),
+              originalText: active.tip,
+              accentColor: accent,
             ),
           ],
           SizedBox(height: 10.h),

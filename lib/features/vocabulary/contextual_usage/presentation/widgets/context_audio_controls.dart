@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -190,10 +191,11 @@ Future<void> playOrToggleContextAudio({
   try {
     final tts = di.sl<TtsService>();
     if (tts.isSpeaking) {
-      await tts.stop();
+      await TtsSpeakerButtonWidget.stopAll();
       return;
     }
     if (text.isEmpty) return;
+    await TtsSpeakerButtonWidget.stopAll();
     if (slow) {
       await tts.speak(text, rate: 0.35);
     } else {

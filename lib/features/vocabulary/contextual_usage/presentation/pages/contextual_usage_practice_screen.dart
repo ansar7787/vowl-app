@@ -5,14 +5,15 @@ import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_bucket_sorter.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_seam_pin_card.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/weak_pairs_review_card.dart';
@@ -44,6 +45,7 @@ class _ContextualUsagePracticeScreenState
   @override
   void initState() {
     super.initState();
+    preWarmContextTts(locale: 'en-US');
     _controller = ContextualUsagePhaseController(level: widget.level);
     _controller.loadPractice(
       initialItems: widget.initialItems,
@@ -59,11 +61,7 @@ class _ContextualUsagePracticeScreenState
   }
 
   void _stopTts() {
-    if (di.sl.isRegistered<TtsService>()) {
-      try {
-        di.sl<TtsService>().stop();
-      } catch (_) {}
-    }
+    TtsSpeakerButtonWidget.stopAll();
   }
 
   Future<void> _speakOrStop(String text, {String? audioAsset}) =>
@@ -321,26 +319,37 @@ class _CoachBanner extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: accent.withValues(alpha: 0.45)),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(
-            isPositive
-                ? Icons.check_circle_rounded
-                : Icons.tips_and_updates_rounded,
-            color: accent,
-            size: 18.r,
-          ),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              message,
-              softWrap: true,
-              style: ContextualUsageTokens.body(
-                isDark ? Colors.white : AppColors.slate900,
-                weight: FontWeight.w500,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                isPositive
+                    ? Icons.check_circle_rounded
+                    : Icons.tips_and_updates_rounded,
+                color: accent,
+                size: 18.r,
               ),
-            ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Text(
+                  message,
+                  softWrap: true,
+                  style: ContextualUsageTokens.body(
+                    isDark ? Colors.white : AppColors.slate900,
+                    weight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 4.h),
+          ContextTranslateBar(
+            key: ValueKey('practice_coach_translate_${message.hashCode}'),
+            originalText: message,
+            accentColor: accent,
           ),
         ],
       ),

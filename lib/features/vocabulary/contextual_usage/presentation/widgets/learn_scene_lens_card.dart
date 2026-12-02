@@ -6,6 +6,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_collocations_box.dart';
 
 /// Scene card showing how context selects the active word, with inline
@@ -209,6 +210,17 @@ class LearnSceneLensCard extends StatelessWidget {
               body: scene.whyItWorks,
               accent: AppColors.indigo500,
               isDark: isDark,
+            ),
+            SizedBox(height: 8.h),
+            ContextTranslateBar(
+              key: ValueKey('learn_scene_translate_$stopIndex'),
+              originalText:
+                  '${scene.sentenceBefore}${scene.activeWord}${scene.sentenceAfter}\n${scene.meaningShift}\n${scene.whyItWorks}',
+              accentColor: accent,
+              label: context.tr(
+                'contextual_usage_ui.translate_meaning_label',
+                fallback: 'Translate explanation',
+              ),
             ),
             if (collocations.isNotEmpty) ...[
               SizedBox(height: 10.h),

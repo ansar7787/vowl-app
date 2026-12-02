@@ -8,6 +8,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_seam_recall_input.dart';
 
 /// Step 2 of Practice: magnetic split-sentence seam where the learner pins
@@ -184,7 +185,19 @@ class PracticeSeamPinCard extends StatelessWidget {
                   ),
                 ),
               ],
-              SizedBox(height: 14.h),
+              SizedBox(height: 8.h),
+              ContextTranslateBar(
+                key: ValueKey(
+                  'practice_seam_translate_${seam.correctWord}_${seam.beforeBlank.hashCode}',
+                ),
+                originalText: isCompleted
+                    ? '${seam.beforeBlank}${seam.correctWord}${seam.afterBlank}'
+                    : '${seam.beforeBlank}...${seam.afterBlank}',
+                accentColor: isCompleted
+                    ? AppColors.emerald500
+                    : AppColors.indigo500,
+              ),
+              SizedBox(height: 10.h),
               if (isRecallMode && !isCompleted)
                 PracticeSeamRecallInput(
                   key: ValueKey(

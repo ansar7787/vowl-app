@@ -112,6 +112,9 @@ void main() {
     when(() => mockTts.stop()).thenAnswer((_) async {});
     when(() => mockTts.isSpeaking).thenReturn(false);
     when(
+      () => mockTts.preWarm(locale: any(named: 'locale')),
+    ).thenAnswer((_) async {});
+    when(
       () => mockTts.isSpeakingNotifier,
     ).thenReturn(ValueNotifier<bool>(false));
     when(() => mockTts.speak(any())).thenAnswer((_) async {});

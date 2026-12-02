@@ -6,6 +6,7 @@ import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_tim
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/instruction_helper.dart';
@@ -13,6 +14,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_weak_pairs_store.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_translate_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_pole_header_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_swipe_stack_deck.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -68,12 +70,14 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
   void initState() {
     super.initState();
     timerKey = GlobalKey<SpeedChallengeTimerState>();
+    preWarmContextTts(locale: 'en-US');
     initGameLifecycle();
     initVocabularyGame();
   }
 
   @override
   void dispose() {
+    TtsSpeakerButtonWidget.stopAll();
     _cardIndexNotifier.dispose();
     _comboStreakNotifier.dispose();
     _shakeCountNotifier.dispose();
@@ -94,6 +98,7 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
     final clean = sentence.replaceAll(RegExp(r'_+'), ' blank ');
     if (clean.trim().isEmpty) return;
     try {
+      TtsSpeakerButtonWidget.stopAll();
       di.sl<TtsService>().speak(clean);
     } catch (_) {}
   }
@@ -230,10 +235,17 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
               disablePadding: true,
               onPause: onGamePaused,
               onResume: onGameResumed,
-              onContinue: dispatchNextQuestion,
+              onContinue: () {
+                TtsSpeakerButtonWidget.stopAll();
+                dispatchNextQuestion();
+              },
               customFeedbackBuilder: (_, q, _) {
                 final nuance = q.nuanceDifference;
                 if (nuance == null || nuance.isEmpty) return null;
+                final fullNote =
+                    (q.explanation != null && q.explanation!.isNotEmpty)
+                    ? '$nuance\n${q.explanation}'
+                    : nuance;
                 return Padding(
                   padding: EdgeInsets.only(top: 8.h),
                   child: Container(
@@ -248,14 +260,25 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
                       ),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
-                    child: Text(
-                      nuance,
-                      textAlign: TextAlign.center,
-                      softWrap: true,
-                      style: ContextualUsageTokens.body(
-                        isDark ? Colors.white : AppColors.slate900,
-                        weight: FontWeight.w600,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          nuance,
+                          textAlign: TextAlign.center,
+                          softWrap: true,
+                          style: ContextualUsageTokens.body(
+                            isDark ? Colors.white : AppColors.slate900,
+                            weight: FontWeight.w600,
+                          ),
+                        ),
+                        SizedBox(height: 4.h),
+                        ContextTranslateBar(
+                          key: ValueKey('mastery_feedback_translate_${q.id}'),
+                          originalText: fullNote,
+                          accentColor: theme.primaryColor,
+                        ),
+                      ],
                     ),
                   ),
                 );
