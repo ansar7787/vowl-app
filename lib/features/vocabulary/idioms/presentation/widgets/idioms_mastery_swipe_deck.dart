@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -20,6 +19,7 @@ class IdiomsMasterySwipeDeck extends StatefulWidget {
   final Color primaryColor;
   final VoidCallback onSwipeLeftPass;
   final VoidCallback onSwipeRightLock;
+  final ValueChanged<String>? onSpeak;
 
   const IdiomsMasterySwipeDeck({
     super.key,
@@ -35,6 +35,7 @@ class IdiomsMasterySwipeDeck extends StatefulWidget {
     required this.primaryColor,
     required this.onSwipeLeftPass,
     required this.onSwipeRightLock,
+    this.onSpeak,
   });
 
   @override
@@ -102,6 +103,7 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
           comboStreak: widget.comboStreak,
           isCompact: widget.isCompact,
           primaryColor: widget.primaryColor,
+          onSpeak: widget.onSpeak,
         ),
         if (widget.showHintBanner &&
             (widget.quest.hint?.isNotEmpty ?? false)) ...[
@@ -125,14 +127,33 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
               ),
             ),
             SizedBox(width: 8.w),
-            Text(
-              '${widget.remainingCount} left',
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w800,
-                color: widget.primaryColor,
-              ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ...List.generate(widget.remainingCount.clamp(0, 4), (i) {
+                  return Container(
+                    width: i == 0 ? 10.w : 5.w,
+                    height: 5.h,
+                    margin: EdgeInsets.only(right: 3.w),
+                    decoration: BoxDecoration(
+                      color: i == 0
+                          ? widget.primaryColor
+                          : (isDark ? AppColors.slate700 : AppColors.slate300),
+                      borderRadius: BorderRadius.circular(3.r),
+                    ),
+                  );
+                }),
+                SizedBox(width: 4.w),
+                Text(
+                  '${widget.remainingCount} left',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w800,
+                    color: widget.primaryColor,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -141,37 +162,62 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
           shakeCount: widget.shakeCount,
           duration: const Duration(milliseconds: 220),
           offset: 5.0,
-          child: RepaintBoundary(
-            child: ValueListenableBuilder<double>(
-              valueListenable: _dragOffsetX,
-              builder: (context, dx, _) {
-                final angle = (dx / 320.0).clamp(-0.18, 0.18);
-                return GestureDetector(
-                  onHorizontalDragUpdate: _onDragUpdate,
-                  onHorizontalDragEnd: _onDragEnd,
-                  child: Transform.translate(
-                    offset: Offset(dx, 0),
-                    child: Transform.rotate(
-                      angle: angle,
-                      child: _buildSwipeCardSurface(
-                        label: topLabel,
-                        isDark: isDark,
-                        showPassStamp: dx < -24,
-                        showLockStamp: dx > 24,
-                        stampIntensity: (dx.abs() / _swipeThreshold).clamp(
-                          0.0,
-                          1.0,
-                        ),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              if (widget.remainingCount > 1)
+                Positioned.fill(
+                  top: 8.h,
+                  left: 10.w,
+                  right: 10.w,
+                  bottom: -6.h,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.slate900 : AppColors.slate50,
+                      borderRadius: BorderRadius.circular(20.r),
+                      border: Border.all(
+                        color: widget.primaryColor.withValues(alpha: 0.16),
                       ),
                     ),
                   ),
-                );
-              },
-            ),
+                ),
+              RepaintBoundary(
+                child: ValueListenableBuilder<double>(
+                  valueListenable: _dragOffsetX,
+                  builder: (context, dx, _) {
+                    final angle = (dx / 320.0).clamp(-0.18, 0.18);
+                    return GestureDetector(
+                      onHorizontalDragUpdate: _onDragUpdate,
+                      onHorizontalDragEnd: _onDragEnd,
+                      child: Transform.translate(
+                        offset: Offset(dx, 0),
+                        child: Transform.rotate(
+                          angle: angle,
+                          child: _buildSwipeCardSurface(
+                            label: topLabel,
+                            isDark: isDark,
+                            showPassStamp: dx < -24,
+                            showLockStamp: dx > 24,
+                            stampIntensity: (dx.abs() / _swipeThreshold).clamp(
+                              0.0,
+                              1.0,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ),
         SizedBox(height: widget.isCompact ? 12.h : 16.h),
-        _buildActionControls(isDark),
+        IdiomsMasteryActionButtons(
+          isAnswered: widget.isAnswered,
+          onSwipeLeftPass: widget.onSwipeLeftPass,
+          onSwipeRightLock: widget.onSwipeRightLock,
+        ),
       ],
     );
   }
@@ -188,12 +234,22 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
         : (showPassStamp
               ? AppColors.amber500
               : widget.primaryColor.withValues(alpha: 0.35));
+    final baseSurface = isDark ? AppColors.slate900 : Colors.white;
+    final tintColor = showLockStamp
+        ? Color.lerp(baseSurface, AppColors.emerald500, 0.08 * stampIntensity)!
+        : (showPassStamp
+              ? Color.lerp(
+                  baseSurface,
+                  AppColors.amber500,
+                  0.08 * stampIntensity,
+                )!
+              : baseSurface);
 
     return Container(
       constraints: BoxConstraints(minHeight: widget.isCompact ? 124.h : 148.h),
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.slate900 : Colors.white,
+        color: tintColor,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(color: borderColor, width: 2.0),
         boxShadow: [
@@ -274,88 +330,6 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
           color: color,
         ),
       ),
-    );
-  }
-
-  Widget _buildActionControls(bool isDark) {
-    return Row(
-      children: [
-        Expanded(
-          child: ScaleButton(
-            onTap: widget.isAnswered ? null : widget.onSwipeLeftPass,
-            child: Container(
-              constraints: BoxConstraints(minHeight: 52.h),
-              padding: EdgeInsets.symmetric(horizontal: 8.w),
-              decoration: BoxDecoration(
-                color: AppColors.amber500.withValues(
-                  alpha: isDark ? 0.16 : 0.1,
-                ),
-                borderRadius: BorderRadius.circular(14.r),
-                border: Border.all(
-                  color: AppColors.amber500.withValues(alpha: 0.45),
-                  width: 1.5,
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.close_rounded,
-                    color: AppColors.amber500,
-                    size: 20.r,
-                  ),
-                  SizedBox(width: 6.w),
-                  Flexible(
-                    child: Text(
-                      'Pass',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w800,
-                        color: isDark ? AppColors.amber200 : AppColors.amber900,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        SizedBox(width: 12.w),
-        Expanded(
-          child: ScaleButton(
-            onTap: widget.isAnswered ? null : widget.onSwipeRightLock,
-            child: Container(
-              constraints: BoxConstraints(minHeight: 52.h),
-              padding: EdgeInsets.symmetric(horizontal: 8.w),
-              decoration: BoxDecoration(
-                color: AppColors.emerald500,
-                borderRadius: BorderRadius.circular(14.r),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.check_rounded, color: Colors.white, size: 20.r),
-                  SizedBox(width: 6.w),
-                  Flexible(
-                    child: Text(
-                      'Lock In',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

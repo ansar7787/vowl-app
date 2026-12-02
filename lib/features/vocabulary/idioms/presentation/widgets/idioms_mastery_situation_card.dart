@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
@@ -9,6 +10,7 @@ class IdiomsMasterySituationCard extends StatelessWidget {
   final int comboStreak;
   final bool isCompact;
   final Color primaryColor;
+  final ValueChanged<String>? onSpeak;
 
   const IdiomsMasterySituationCard({
     super.key,
@@ -16,12 +18,16 @@ class IdiomsMasterySituationCard extends StatelessWidget {
     required this.comboStreak,
     required this.isCompact,
     required this.primaryColor,
+    this.onSpeak,
   });
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final clueTag = quest.clueType ?? 'Everyday English';
+    final spoken = (quest.textToSpeak?.trim().isNotEmpty ?? false)
+        ? quest.textToSpeak!
+        : quest.instruction.replaceAll('___', 'blank');
 
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -36,81 +42,204 @@ class IdiomsMasterySituationCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            spacing: 8.w,
-            runSpacing: 6.h,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: primaryColor.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                child: Text(
-                  clueTag.toUpperCase(),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
-                    color: primaryColor,
-                  ),
-                ),
-              ),
-              if (comboStreak >= 2)
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 4.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.amber500.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(10.r),
-                    border: Border.all(
-                      color: AppColors.amber500.withValues(alpha: 0.45),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.local_fire_department_rounded,
-                        size: 14.r,
-                        color: AppColors.amber500,
+              Expanded(
+                child: Wrap(
+                  spacing: 8.w,
+                  runSpacing: 6.h,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 4.h,
                       ),
-                      SizedBox(width: 4.w),
-                      Text(
-                        '$comboStreak× STREAK',
+                      decoration: BoxDecoration(
+                        color: primaryColor.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Text(
+                        clueTag.toUpperCase(),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w800,
-                          color: isDark
-                              ? AppColors.amber200
-                              : AppColors.amber900,
+                          letterSpacing: 0.8,
+                          color: primaryColor,
                         ),
                       ),
-                    ],
+                    ),
+                    if (comboStreak >= 2)
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 4.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.amber500.withValues(alpha: 0.18),
+                          borderRadius: BorderRadius.circular(10.r),
+                          border: Border.all(
+                            color: AppColors.amber500.withValues(alpha: 0.45),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.local_fire_department_rounded,
+                              size: 14.r,
+                              color: AppColors.amber500,
+                            ),
+                            SizedBox(width: 4.w),
+                            Text(
+                              '$comboStreak× STREAK',
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 11.sp,
+                                fontWeight: FontWeight.w800,
+                                color: isDark
+                                    ? AppColors.amber200
+                                    : AppColors.amber900,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              if (onSpeak != null) ...[
+                SizedBox(width: 8.w),
+                ScaleButton(
+                  onTap: () => onSpeak!(spoken),
+                  child: Container(
+                    constraints: BoxConstraints(
+                      minWidth: 40.r,
+                      minHeight: 40.r,
+                    ),
+                    padding: EdgeInsets.all(8.r),
+                    decoration: BoxDecoration(
+                      color: primaryColor.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    child: Icon(
+                      Icons.volume_up_rounded,
+                      size: 18.r,
+                      color: primaryColor,
+                    ),
                   ),
                 ),
+              ],
             ],
           ),
           SizedBox(height: 10.h),
-          Text(
-            quest.instruction,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: isCompact ? 15.sp : 16.sp,
-              fontWeight: FontWeight.w700,
-              height: 1.4,
-              color: isDark ? Colors.white : AppColors.slate900,
-            ),
-          ),
+          _buildHighlightedInstruction(isDark),
         ],
       ),
     );
+  }
+
+  Widget _buildHighlightedInstruction(bool isDark) {
+    final text = quest.instruction;
+    final baseStyle = TextStyle(
+      fontFamily: 'Outfit',
+      fontSize: isCompact ? 15.sp : 16.sp,
+      fontWeight: FontWeight.w700,
+      height: 1.45,
+      color: isDark ? Colors.white : AppColors.slate900,
+    );
+
+    final blankParts = text.split('___');
+    final evidence = (quest.evidenceWords ?? const <String>[])
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+
+    final spans = <InlineSpan>[];
+    for (var i = 0; i < blankParts.length; i++) {
+      _appendSegmentWithEvidence(spans, blankParts[i], baseStyle, evidence);
+      if (i < blankParts.length - 1) {
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 4.w),
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
+              decoration: BoxDecoration(
+                color: primaryColor.withValues(alpha: isDark ? 0.22 : 0.12),
+                borderRadius: BorderRadius.circular(8.r),
+                border: Border.all(
+                  color: primaryColor.withValues(alpha: 0.6),
+                  width: 1.4,
+                ),
+              ),
+              child: Text(
+                '?',
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: isCompact ? 13.sp : 14.sp,
+                  fontWeight: FontWeight.w800,
+                  color: primaryColor,
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+    }
+
+    return RichText(text: TextSpan(children: spans));
+  }
+
+  void _appendSegmentWithEvidence(
+    List<InlineSpan> spans,
+    String segment,
+    TextStyle baseStyle,
+    List<String> evidence,
+  ) {
+    if (segment.isEmpty) return;
+    if (evidence.isEmpty) {
+      spans.add(TextSpan(text: segment, style: baseStyle));
+      return;
+    }
+
+    final lowerSeg = segment.toLowerCase();
+    var cursor = 0;
+    while (cursor < segment.length) {
+      var bestIdx = -1;
+      var bestLen = 0;
+      for (final word in evidence) {
+        final found = lowerSeg.indexOf(word.toLowerCase(), cursor);
+        if (found >= 0 && (bestIdx < 0 || found < bestIdx)) {
+          bestIdx = found;
+          bestLen = word.length;
+        }
+      }
+      if (bestIdx < 0) {
+        spans.add(TextSpan(text: segment.substring(cursor), style: baseStyle));
+        break;
+      }
+      if (bestIdx > cursor) {
+        spans.add(
+          TextSpan(text: segment.substring(cursor, bestIdx), style: baseStyle),
+        );
+      }
+      spans.add(
+        TextSpan(
+          text: segment.substring(bestIdx, bestIdx + bestLen),
+          style: baseStyle.copyWith(
+            color: primaryColor,
+            fontWeight: FontWeight.w800,
+            decoration: TextDecoration.underline,
+            decorationColor: primaryColor.withValues(alpha: 0.45),
+            decorationThickness: 2,
+          ),
+        ),
+      );
+      cursor = bestIdx + bestLen;
+    }
   }
 }
 
@@ -147,6 +276,104 @@ class IdiomsMasteryHintBanner extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Accessible bottom Pass / Lock In controls for Mastery Swipe Rush.
+class IdiomsMasteryActionButtons extends StatelessWidget {
+  final bool isAnswered;
+  final VoidCallback onSwipeLeftPass;
+  final VoidCallback onSwipeRightLock;
+
+  const IdiomsMasteryActionButtons({
+    super.key,
+    required this.isAnswered,
+    required this.onSwipeLeftPass,
+    required this.onSwipeRightLock,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Row(
+      children: [
+        Expanded(
+          child: ScaleButton(
+            onTap: isAnswered ? null : onSwipeLeftPass,
+            child: Container(
+              constraints: BoxConstraints(minHeight: 52.h),
+              padding: EdgeInsets.symmetric(horizontal: 8.w),
+              decoration: BoxDecoration(
+                color: AppColors.amber500.withValues(
+                  alpha: isDark ? 0.16 : 0.1,
+                ),
+                borderRadius: BorderRadius.circular(14.r),
+                border: Border.all(
+                  color: AppColors.amber500.withValues(alpha: 0.45),
+                  width: 1.5,
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.close_rounded,
+                    color: AppColors.amber500,
+                    size: 20.r,
+                  ),
+                  SizedBox(width: 6.w),
+                  Flexible(
+                    child: Text(
+                      'Pass',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? AppColors.amber200 : AppColors.amber900,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        SizedBox(width: 12.w),
+        Expanded(
+          child: ScaleButton(
+            onTap: isAnswered ? null : onSwipeRightLock,
+            child: Container(
+              constraints: BoxConstraints(minHeight: 52.h),
+              padding: EdgeInsets.symmetric(horizontal: 8.w),
+              decoration: BoxDecoration(
+                color: AppColors.emerald500,
+                borderRadius: BorderRadius.circular(14.r),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.check_rounded, color: Colors.white, size: 20.r),
+                  SizedBox(width: 6.w),
+                  Flexible(
+                    child: Text(
+                      'Lock In',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

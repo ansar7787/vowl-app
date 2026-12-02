@@ -96,17 +96,7 @@ class IdiomsLearnBeat3Context extends StatelessWidget {
             ],
           ),
           SizedBox(height: 8.h),
-          Text(
-            '"${item.contextSentence}"',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 15.sp,
-              fontWeight: FontWeight.w600,
-              fontStyle: FontStyle.italic,
-              height: 1.4,
-              color: isDark ? AppColors.slate100 : AppColors.slate800,
-            ),
-          ),
+          _buildHighlightedContext(item.contextSentence, item.word),
           if (item.reactionChoices.isNotEmpty) ...[
             SizedBox(height: 16.h),
             _badge(
@@ -162,6 +152,50 @@ class IdiomsLearnBeat3Context extends StatelessWidget {
               duration: 180.ms,
             )
           : promptBox,
+    );
+  }
+
+  Widget _buildHighlightedContext(String sentence, String targetWord) {
+    final baseStyle = TextStyle(
+      fontFamily: 'Outfit',
+      fontSize: 15.sp,
+      fontWeight: FontWeight.w600,
+      fontStyle: FontStyle.italic,
+      height: 1.45,
+      color: isDark ? AppColors.slate100 : AppColors.slate800,
+    );
+    final matchIdx = targetWord.trim().isEmpty
+        ? -1
+        : sentence.toLowerCase().indexOf(targetWord.trim().toLowerCase());
+    if (matchIdx < 0) {
+      return Text('"$sentence"', style: baseStyle);
+    }
+
+    final before = sentence.substring(0, matchIdx);
+    final matched = sentence.substring(
+      matchIdx,
+      matchIdx + targetWord.trim().length,
+    );
+    final after = sentence.substring(matchIdx + targetWord.trim().length);
+
+    return RichText(
+      text: TextSpan(
+        style: baseStyle,
+        children: [
+          TextSpan(text: '"$before'),
+          TextSpan(
+            text: matched,
+            style: baseStyle.copyWith(
+              fontWeight: FontWeight.w800,
+              color: primaryColor,
+              decoration: TextDecoration.underline,
+              decorationColor: primaryColor.withValues(alpha: 0.65),
+              decorationThickness: 2,
+            ),
+          ),
+          TextSpan(text: '$after"'),
+        ],
+      ),
     );
   }
 }

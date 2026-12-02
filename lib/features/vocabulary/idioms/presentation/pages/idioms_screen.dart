@@ -213,6 +213,7 @@ class _IdiomsScreenState extends State<IdiomsScreen>
                                           onWrongMiss: () =>
                                               _handleWrongMiss(quest),
                                         ),
+                                    onSpeak: _controller.speak,
                                   );
                                 },
                               ),

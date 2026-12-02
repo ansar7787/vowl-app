@@ -54,6 +54,8 @@ class IdiomsLearnStepperCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _buildTopProgressRow(isDark),
+          SizedBox(height: 8.h),
+          _buildLevelProgressBar(isDark),
           SizedBox(height: 12.h),
           _buildHeadlineCard(isDark, reduceMotion),
           SizedBox(height: 12.h),
@@ -135,6 +137,30 @@ class IdiomsLearnStepperCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildLevelProgressBar(bool isDark) {
+    final segments = totalCount <= 0 ? 1 : totalCount;
+    return Row(
+      children: List.generate(segments, (i) {
+        final isDone = i < currentIndex;
+        final isCurrent = i == currentIndex;
+        return Expanded(
+          child: Container(
+            height: 5.h,
+            margin: EdgeInsets.only(right: i < segments - 1 ? 6.w : 0),
+            decoration: BoxDecoration(
+              color: isDone
+                  ? AppColors.emerald500
+                  : (isCurrent
+                        ? primaryColor
+                        : (isDark ? AppColors.slate800 : AppColors.slate200)),
+              borderRadius: BorderRadius.circular(4.r),
+            ),
+          ),
+        );
+      }),
     );
   }
 

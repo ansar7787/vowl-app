@@ -31,29 +31,41 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
           ),
           SizedBox(height: 10.h),
           Wrap(
-            spacing: 8.w,
+            spacing: 6.w,
             runSpacing: 8.h,
-            children: item.formulaParts.map((part) {
-              return Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-                decoration: BoxDecoration(
-                  color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.1),
-                  borderRadius: BorderRadius.circular(10.r),
-                  border: Border.all(
-                    color: primaryColor.withValues(alpha: 0.3),
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              for (var i = 0; i < item.formulaParts.length; i++) ...[
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 8.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.1),
+                    borderRadius: BorderRadius.circular(10.r),
+                    border: Border.all(
+                      color: primaryColor.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Text(
+                    item.formulaParts[i],
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.white : AppColors.slate900,
+                    ),
                   ),
                 ),
-                child: Text(
-                  part,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : AppColors.slate900,
+                if (i < item.formulaParts.length - 1)
+                  Icon(
+                    Icons.add_rounded,
+                    size: 16.r,
+                    color: primaryColor.withValues(alpha: 0.7),
                   ),
-                ),
-              );
-            }).toList(),
+              ],
+            ],
           ),
           SizedBox(height: 16.h),
           _badge(
