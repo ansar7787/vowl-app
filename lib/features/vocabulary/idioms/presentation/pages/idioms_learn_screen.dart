@@ -38,6 +38,7 @@ class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
       repository: widget.repository,
       assetLoader: widget.assetLoader,
     );
+    _controller.preWarmTts();
     _controller.load();
   }
 

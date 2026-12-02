@@ -44,6 +44,7 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
       assetLoader: widget.assetLoader,
       random: widget.random,
     );
+    _controller.preWarmTts();
     _controller.load();
   }
 

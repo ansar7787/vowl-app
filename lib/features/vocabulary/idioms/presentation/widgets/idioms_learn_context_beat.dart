@@ -4,7 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
 
 /// Beat 3 (In Real Conversation + 2-Tap Quick Check) for [IdiomsLearnStepperCard].
 class IdiomsLearnBeat3Context extends StatelessWidget {
@@ -97,6 +99,15 @@ class IdiomsLearnBeat3Context extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           _buildHighlightedContext(item.contextSentence, item.word),
+          SizedBox(height: 8.h),
+          IdiomsTranslateBar(
+            originalText: '${item.contextSentence}\n${item.reactionPrompt}',
+            accentColor: primaryColor,
+            label: context.tr(
+              'idioms_game.translate_example',
+              fallback: 'Translate example',
+            ),
+          ),
           if (item.reactionChoices.isNotEmpty) ...[
             SizedBox(height: 16.h),
             _badge(

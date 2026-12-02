@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -331,6 +332,15 @@ class IdiomsPracticeController {
   void stopTts() {
     try {
       _tts?.stop();
+    } catch (_) {}
+  }
+
+  /// Pre-warms TTS engine cleanly on budget devices to eliminate first-tap lag.
+  void preWarmTts() {
+    final tts = _tts;
+    if (tts == null) return;
+    try {
+      unawaited(tts.preWarm(locale: 'en-US'));
     } catch (_) {}
   }
 

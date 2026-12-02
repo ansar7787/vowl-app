@@ -4,8 +4,10 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_chrome.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
 
 /// Practice Phase Drill 1: "Idiom Reel Lock" — inline cyclable word reels.
 class IdiomsPracticeTumblerCard extends StatelessWidget {
@@ -102,7 +104,19 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
                   ),
                   SizedBox(height: 14.h),
                   _buildLiveSentencePreview(isDark),
-                  SizedBox(height: 16.h),
+                  SizedBox(height: 8.h),
+                  IdiomsTranslateBar(
+                    originalText: (hasChecked && isCorrect)
+                        ? '${src.sentencePrefix} ${src.word.toLowerCase()} ${src.sentenceSuffix}'
+                              .trim()
+                        : src.question,
+                    accentColor: primaryColor,
+                    label: context.tr(
+                      'idioms_game.translate_prompt',
+                      fallback: 'Translate',
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
                   Text(
                     'Use the arrows to pick the exact words:',
                     style: TextStyle(

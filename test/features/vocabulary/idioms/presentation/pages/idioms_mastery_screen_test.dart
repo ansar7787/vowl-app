@@ -192,6 +192,12 @@ void main() {
     ).thenReturn(ValueNotifier<bool>(false));
     when(() => mockTtsService.stop()).thenAnswer((_) async {});
     when(
+      () => mockTtsService.preWarm(
+        locale: any(named: 'locale'),
+        preset: any(named: 'preset'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
       () => mockTtsService.speak(
         any(),
         rate: any(named: 'rate'),
@@ -338,6 +344,7 @@ void main() {
         await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
         await tester.pump(const Duration(milliseconds: 500));
 
+        verify(() => mockTtsService.preWarm(locale: 'en-US')).called(1);
         await tester.tap(find.byIcon(Icons.volume_up_rounded));
         await tester.pump();
 

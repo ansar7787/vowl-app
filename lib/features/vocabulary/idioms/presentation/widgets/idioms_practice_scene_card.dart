@@ -3,8 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_chrome.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
 
 /// Practice Phase Drill 2: "Native Usage Filter" — pick the natural real-life message.
 class IdiomsPracticeSceneCard extends StatelessWidget {
@@ -136,6 +138,15 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                     height: 1.4,
                     color: isDark ? Colors.white : AppColors.slate900,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                IdiomsTranslateBar(
+                  originalText: '${src.word}\n${src.question}',
+                  accentColor: primaryColor,
+                  label: context.tr(
+                    'idioms_game.translate_prompt',
+                    fallback: 'Translate',
                   ),
                 ),
               ],

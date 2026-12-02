@@ -176,13 +176,29 @@ void main() {
         expect(find.byType(IdiomsPracticeTumblerCard), findsOneWidget);
 
         // Reveal/pass or cycle on retry round -> solve cleanly via Show answer isn't needed if already fixed, or tap Check phrase?
-        // Random(42) starts off-target, let's check phrase or spin reels:
+        // Scroll reels into view before tapping and spin both to match "piece" + "cake"
+        await tester.ensureVisible(
+          find.byIcon(Icons.chevron_right_rounded).first,
+        );
         await tester.tap(find.byIcon(Icons.chevron_right_rounded).first);
         await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.byIcon(Icons.chevron_right_rounded).last,
+        );
         await tester.tap(find.byIcon(Icons.chevron_right_rounded).last);
         await tester.pumpAndSettle();
         await tester.tap(find.text('Check phrase'));
         await tester.pumpAndSettle();
+        // If Random(42) needed one more step on either reel, align cleanly via chevron_left:
+        if (find.text('Start test').evaluate().isEmpty) {
+          await tester.ensureVisible(
+            find.byIcon(Icons.chevron_right_rounded).first,
+          );
+          await tester.tap(find.byIcon(Icons.chevron_right_rounded).first);
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Check phrase'));
+          await tester.pumpAndSettle();
+        }
         expect(find.text('Start test'), findsOneWidget);
       },
     );

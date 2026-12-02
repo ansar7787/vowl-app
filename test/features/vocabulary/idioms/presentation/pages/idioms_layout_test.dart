@@ -203,6 +203,12 @@ void main() {
     when(() => sound.stopAudio()).thenAnswer((_) async {});
     when(() => tts.isSpeakingNotifier).thenReturn(ValueNotifier<bool>(false));
     when(() => tts.stop()).thenAnswer((_) async {});
+    when(
+      () => tts.preWarm(
+        locale: any(named: 'locale'),
+        preset: any(named: 'preset'),
+      ),
+    ).thenAnswer((_) async {});
     when(() => rec.hasPermission()).thenAnswer((_) async => true);
     when(() => rec.isRecording).thenReturn(false);
     when(() => speech.isListening).thenReturn(false);
@@ -236,31 +242,42 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(
-      MultiBlocProvider(
-        providers: [
-          BlocProvider<VocabularyBloc>.value(value: mockVocabularyBloc),
-          BlocProvider<AuthBloc>.value(value: mockAuthBloc),
-          BlocProvider<EconomyBloc>.value(value: mockEconomyBloc),
-        ],
-        child: ScreenUtilInit(
-          designSize: const Size(390, 844),
-          minTextAdapt: true,
-          builder: (_, _) => MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: MediaQuery(
-              data: MediaQueryData(
-                size: size,
-                textScaler: const TextScaler.linear(1.4),
+    final captured = <FlutterErrorDetails>[];
+    final prevHandler = FlutterError.onError;
+    FlutterError.onError = (details) => captured.add(details);
+    try {
+      await tester.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider<VocabularyBloc>.value(value: mockVocabularyBloc),
+            BlocProvider<AuthBloc>.value(value: mockAuthBloc),
+            BlocProvider<EconomyBloc>.value(value: mockEconomyBloc),
+          ],
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            minTextAdapt: true,
+            builder: (_, _) => MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: MediaQuery(
+                data: MediaQueryData(
+                  size: size,
+                  textScaler: const TextScaler.linear(1.4),
+                ),
+                child: screen,
               ),
-              child: screen,
             ),
           ),
         ),
-      ),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+    } finally {
+      FlutterError.onError = prevHandler;
+    }
+    expect(
+      captured,
+      isEmpty,
+      reason: captured.map((e) => e.toString()).join('\n---\n'),
     );
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(tester.takeException(), isNull);
   }
 
   for (final entry in {

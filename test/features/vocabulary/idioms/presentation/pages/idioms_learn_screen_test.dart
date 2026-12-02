@@ -8,6 +8,7 @@ import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/pages/idioms_learn_screen.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_stepper_card.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -97,6 +98,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(IdiomsLearnStepperCard), findsOneWidget);
+        expect(find.byType(IdiomsTranslateBar), findsOneWidget);
         expect(find.text('PIECE OF CAKE'), findsOneWidget);
         expect(find.text('A physical slice of dessert.'), findsOneWidget);
         expect(find.text('See meaning'), findsOneWidget);

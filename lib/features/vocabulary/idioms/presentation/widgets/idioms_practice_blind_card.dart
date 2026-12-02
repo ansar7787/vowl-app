@@ -6,6 +6,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_chrome.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
 
 /// Practice Phase Drill 3: "Recall" — produce the idiom without seeing options.
 class IdiomsPracticeBlindCard extends StatefulWidget {
@@ -153,7 +154,18 @@ class _IdiomsPracticeBlindCardState extends State<IdiomsPracticeBlindCard> {
                   ),
                   SizedBox(height: 12.h),
                   _buildPromptBox(isDark),
-                  SizedBox(height: 12.h),
+                  SizedBox(height: 8.h),
+                  IdiomsTranslateBar(
+                    originalText:
+                        '${src.sentencePrefix} ___ ${src.sentenceSuffix}'
+                            .trim(),
+                    accentColor: widget.primaryColor,
+                    label: context.tr(
+                      'idioms_game.translate_prompt',
+                      fallback: 'Translate sentence',
+                    ),
+                  ),
+                  SizedBox(height: 10.h),
                   _buildClueChips(wordLengths, isDark),
                   SizedBox(height: 14.h),
                   TextField(
@@ -168,49 +180,7 @@ class _IdiomsPracticeBlindCardState extends State<IdiomsPracticeBlindCard> {
                       fontWeight: FontWeight.w600,
                       color: isDark ? Colors.white : AppColors.slate900,
                     ),
-                    decoration: InputDecoration(
-                      hintText: context.tr(
-                        'idioms_game.type_idiom_hint',
-                        fallback: 'Type the missing idiom',
-                      ),
-                      hintStyle: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w400,
-                        color: isDark ? AppColors.slate500 : AppColors.slate400,
-                      ),
-                      filled: true,
-                      fillColor: isDark
-                          ? AppColors.slate950
-                          : AppColors.slate50,
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal: 14.w,
-                        vertical: 14.h,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: BorderSide(
-                          color: isDark
-                              ? AppColors.slate800
-                              : AppColors.slate200,
-                        ),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: BorderSide(
-                          color: isDark
-                              ? AppColors.slate800
-                              : AppColors.slate200,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: BorderSide(
-                          color: widget.primaryColor,
-                          width: 1.5,
-                        ),
-                      ),
-                    ),
+                    decoration: _inputDeco(isDark),
                   ),
                 ],
               ),
@@ -231,6 +201,36 @@ class _IdiomsPracticeBlindCardState extends State<IdiomsPracticeBlindCard> {
           ],
           SizedBox(height: 20.h),
         ],
+      ),
+    );
+  }
+
+  InputDecoration _inputDeco(bool isDark) {
+    final baseBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: BorderSide(
+        color: isDark ? AppColors.slate800 : AppColors.slate200,
+      ),
+    );
+    return InputDecoration(
+      hintText: context.tr(
+        'idioms_game.type_idiom_hint',
+        fallback: 'Type the missing idiom',
+      ),
+      hintStyle: TextStyle(
+        fontFamily: 'Outfit',
+        fontSize: 15.sp,
+        fontWeight: FontWeight.w400,
+        color: isDark ? AppColors.slate500 : AppColors.slate400,
+      ),
+      filled: true,
+      fillColor: isDark ? AppColors.slate950 : AppColors.slate50,
+      contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+      border: baseBorder,
+      enabledBorder: baseBorder,
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12.r),
+        borderSide: BorderSide(color: widget.primaryColor, width: 1.5),
       ),
     );
   }

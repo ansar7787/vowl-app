@@ -11,6 +11,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_mastery_swipe_deck.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
 import 'package:vowl/features/vocabulary/presentation/layout/vocabulary_base_layout.dart';
 import 'package:vowl/features/vocabulary/presentation/mixins/vocabulary_game_screen_mixin.dart';
@@ -51,6 +52,7 @@ class _IdiomsScreenState extends State<IdiomsScreen>
   void initState() {
     super.initState();
     _controller = IdiomsMasteryController();
+    _controller.preWarmTts();
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
     initVocabularyGame();
@@ -277,6 +279,18 @@ class _IdiomsScreenState extends State<IdiomsScreen>
               ),
             ),
           ],
+          SizedBox(height: 8.h),
+          IdiomsTranslateBar(
+            originalText: [
+              if (literal != null && literal.isNotEmpty) literal,
+              if (nuance != null && nuance.isNotEmpty) nuance,
+            ].join('\n'),
+            accentColor: primaryColor,
+            label: context.tr(
+              'idioms_game.translate_note',
+              fallback: 'Translate note',
+            ),
+          ),
         ],
       ),
     );

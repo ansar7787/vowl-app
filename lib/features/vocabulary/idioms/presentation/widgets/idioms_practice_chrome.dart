@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
 
 /// Shared header with segmented progress bar for Idioms Practice drills.
 class IdiomsPracticeHeader extends StatelessWidget {
@@ -164,15 +165,29 @@ class IdiomsPracticeFeedbackBanner extends StatelessWidget {
           ),
           SizedBox(width: 10.w),
           Expanded(
-            child: Text(
-              message,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
-                height: 1.35,
-                color: isDark ? Colors.white : AppColors.slate900,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  message,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                    height: 1.35,
+                    color: isDark ? Colors.white : AppColors.slate900,
+                  ),
+                ),
+                SizedBox(height: 6.h),
+                IdiomsTranslateBar(
+                  originalText: message,
+                  accentColor: color,
+                  label: context.tr(
+                    'idioms_game.translate_feedback',
+                    fallback: 'Translate note',
+                  ),
+                ),
+              ],
             ),
           ),
         ],

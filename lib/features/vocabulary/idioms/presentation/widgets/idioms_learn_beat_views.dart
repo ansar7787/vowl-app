@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_contrast_panel.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
 
 /// Beat 1 (Literal Picture) & Beat 2 (Real Meaning) views for [IdiomsLearnStepperCard].
 class IdiomsLearnBeat1Literal extends StatelessWidget {
@@ -89,6 +91,15 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
               fontWeight: FontWeight.w500,
               height: 1.4,
               color: isDark ? AppColors.slate400 : AppColors.slate600,
+            ),
+          ),
+          SizedBox(height: 8.h),
+          IdiomsTranslateBar(
+            originalText: '${item.literalImage}\n${item.plainEnglish}',
+            accentColor: primaryColor,
+            label: context.tr(
+              'idioms_game.translate_literal',
+              fallback: 'Translate contrast',
             ),
           ),
         ],
@@ -192,6 +203,20 @@ class IdiomsLearnBeat2Meaning extends StatelessWidget {
               isDark: isDark,
             ),
           ],
+          SizedBox(height: 10.h),
+          IdiomsTranslateBar(
+            originalText: [
+              item.figurativeMeaning,
+              if (item.origin.isNotEmpty) item.origin,
+              if (item.commonMistake.isNotEmpty) item.commonMistake,
+              if (item.avoidWhen.isNotEmpty) item.avoidWhen,
+            ].join('\n'),
+            accentColor: primaryColor,
+            label: context.tr(
+              'idioms_game.translate_meaning',
+              fallback: 'Translate meaning',
+            ),
+          ),
         ],
       ),
     );

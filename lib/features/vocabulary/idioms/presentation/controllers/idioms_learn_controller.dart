@@ -220,6 +220,15 @@ class IdiomsLearnController {
     } catch (_) {}
   }
 
+  /// Pre-warms TTS engine cleanly on budget devices to eliminate first-tap lag.
+  void preWarmTts() {
+    final tts = _tts;
+    if (tts == null) return;
+    try {
+      unawaited(tts.preWarm(locale: 'en-US'));
+    } catch (_) {}
+  }
+
   void dispose() {
     _speechTimer?.cancel();
     _nudgeTimer?.cancel();
