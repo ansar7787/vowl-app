@@ -11,6 +11,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_vault_store.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/controllers/phrasal_verbs_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/mastery_feedback_strip.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/mastery_socket_stage.dart';
@@ -40,6 +41,7 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
         VocabularyGameScreenMixin<PhrasalVerbsScreen> {
   static const int _roundSeconds = 35;
 
+  final PhrasalVerbsVaultStore _vaultStore = const PhrasalVerbsVaultStore();
   late final PhrasalVerbsMasteryController _controller;
 
   @override
@@ -90,8 +92,20 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
     } else {
       _controller.selectedParticle.value = picked;
       _controller.recordMistake();
+      _recordVaultMistake(quest);
       submitWrongAnswer(quest: quest, userAnswer: picked);
     }
+  }
+
+  void _recordVaultMistake(VocabularyQuest quest) {
+    final phrase = '${quest.word ?? ''} ${quest.correctAnswer ?? ''}'.trim();
+    if (phrase.isEmpty) return;
+    _vaultStore.recordTrickyVerb(
+      phrase: phrase,
+      clue: quest.synonyms?.isNotEmpty == true ? quest.synonyms!.first : '',
+      example: quest.usageExample ?? quest.textToSpeak ?? '',
+      level: widget.level,
+    );
   }
 
   void _handleStage2Submit(String choice, VocabularyQuest quest) {
@@ -102,9 +116,13 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
 
     if (isMatch) {
       _controller.recordStage2Win(choice);
+      _vaultStore.markMastered(
+        '${quest.word ?? ''} ${quest.correctAnswer ?? ''}',
+      );
       submitCorrectAnswer();
     } else {
       _controller.recordStage2Loss(choice);
+      _recordVaultMistake(quest);
       submitWrongAnswer(quest: quest, userAnswer: choice);
     }
   }
@@ -157,6 +175,7 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
             _controller.stage2Selected,
             _controller.comboStreak,
             _controller.shakeCount,
+            _controller.blindRecallMode,
           ]),
           builder: (context, _) {
             return VocabularyBaseLayout(
@@ -203,6 +222,7 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
                                   return;
                                 }
                                 _controller.recordMistake();
+                                _recordVaultMistake(quest);
                                 submitWrongAnswer(
                                   quest: quest,
                                   userAnswer: 'TIME_UP',
@@ -221,11 +241,15 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
                                       comboStreak:
                                           _controller.comboStreak.value,
                                       hintUsed: state.hintUsed,
+                                      blindRecallMode:
+                                          _controller.blindRecallMode.value,
                                       isAnswered: isAnsweredNotifier.value,
                                       isCorrect: isCorrectNotifier.value,
                                       primaryColor: theme.primaryColor,
                                       onParticleSubmit: (picked) =>
                                           _handleStage1Submit(picked, quest),
+                                      onToggleBlindRecall:
+                                          _controller.toggleBlindRecall,
                                     )
                                   : MasteryTwinFlipCard(
                                       key: ValueKey('stage2_${quest.id}'),

@@ -16,8 +16,13 @@ class PhrasalVerbsMasteryController {
   final ValueNotifier<String?> stage2Selected = ValueNotifier(null);
   final ValueNotifier<int> comboStreak = ValueNotifier(0);
   final ValueNotifier<int> shakeCount = ValueNotifier(0);
+  final ValueNotifier<bool> blindRecallMode = ValueNotifier(false);
 
   String? _preparedQuestId;
+
+  void toggleBlindRecall() {
+    blindRecallMode.value = !blindRecallMode.value;
+  }
 
   /// Prepares Stage 2 Twin Flip options ONCE per quest (never inside build()).
   void prepareForQuest(VocabularyQuest quest) {
@@ -115,5 +120,6 @@ class PhrasalVerbsMasteryController {
     stage2Selected.dispose();
     comboStreak.dispose();
     shakeCount.dispose();
+    blindRecallMode.dispose();
   }
 }

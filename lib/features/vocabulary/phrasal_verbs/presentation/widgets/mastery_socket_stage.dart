@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/mastery_blind_recall_input.dart';
 
 /// Mastery Beat 1: Drag-or-tap particle into the live verb socket under clock pressure.
 class MasterySocketStage extends StatelessWidget {
@@ -11,10 +12,12 @@ class MasterySocketStage extends StatelessWidget {
   final String? selectedParticle;
   final int comboStreak;
   final bool hintUsed;
+  final bool blindRecallMode;
   final bool isAnswered;
   final bool? isCorrect;
   final Color primaryColor;
   final ValueChanged<String> onParticleSubmit;
+  final VoidCallback? onToggleBlindRecall;
 
   const MasterySocketStage({
     super.key,
@@ -22,10 +25,12 @@ class MasterySocketStage extends StatelessWidget {
     required this.selectedParticle,
     required this.comboStreak,
     required this.hintUsed,
+    this.blindRecallMode = false,
     required this.isAnswered,
     required this.isCorrect,
     required this.primaryColor,
     required this.onParticleSubmit,
+    this.onToggleBlindRecall,
   });
 
   @override
@@ -95,6 +100,34 @@ class MasterySocketStage extends StatelessWidget {
               ).animate().scale(
                 begin: const Offset(0.85, 0.85),
                 duration: 180.ms,
+              ),
+            if (onToggleBlindRecall != null && !isAnswered)
+              ScaleButton(
+                debounceDuration: const Duration(milliseconds: 180),
+                onTap: onToggleBlindRecall,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 5.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: blindRecallMode
+                        ? primaryColor
+                        : (isDark ? AppColors.slate800 : AppColors.slate100),
+                    borderRadius: BorderRadius.circular(10.r),
+                  ),
+                  child: Text(
+                    blindRecallMode ? '⌨️ Type Recall' : '⌨️ Try Blind Type',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.w700,
+                      color: blindRecallMode
+                          ? Colors.white
+                          : (isDark ? AppColors.slate200 : AppColors.slate700),
+                    ),
+                  ),
+                ),
               ),
           ],
         ),
@@ -207,109 +240,118 @@ class MasterySocketStage extends StatelessWidget {
 
         SizedBox(height: 16.h),
 
-        Text(
-          'Drag or tap a particle into the socket',
-          textAlign: TextAlign.center,
-          softWrap: true,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w600,
-            color: isDark ? AppColors.slate400 : AppColors.slate600,
+        if (blindRecallMode)
+          MasteryBlindRecallInput(
+            primaryColor: primaryColor,
+            enabled: !isAnswered,
+            onSubmitParticle: onParticleSubmit,
+            onSwitchToChips: onToggleBlindRecall ?? () {},
+          )
+        else ...[
+          Text(
+            'Drag or tap a particle into the socket',
+            textAlign: TextAlign.center,
+            softWrap: true,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
+              color: isDark ? AppColors.slate400 : AppColors.slate600,
+            ),
           ),
-        ),
 
-        SizedBox(height: 12.h),
+          SizedBox(height: 12.h),
 
-        // 4 Draggable + Tappable Particle Keys (>=48dp height, symmetrical 2x2)
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final spacing = 10.w;
-            final tileWidth = ((constraints.maxWidth - spacing) / 2).clamp(
-              110.0,
-              260.0,
-            );
-            return Wrap(
-              spacing: spacing,
-              runSpacing: 10.h,
-              alignment: WrapAlignment.center,
-              children: options.map((opt) {
-                final upperOpt = opt.toUpperCase();
-                final isPicked = selectedParticle?.toUpperCase() == upperOpt;
-                final isHintGlow =
-                    hintUsed && !isAnswered && upperOpt == correct;
-                final isWrongPicked =
-                    isAnswered && isCorrect == false && isPicked;
+          // 4 Draggable + Tappable Particle Keys (>=48dp height, symmetrical 2x2)
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final spacing = 10.w;
+              final tileWidth = ((constraints.maxWidth - spacing) / 2).clamp(
+                110.0,
+                260.0,
+              );
+              return Wrap(
+                spacing: spacing,
+                runSpacing: 10.h,
+                alignment: WrapAlignment.center,
+                children: options.map((opt) {
+                  final upperOpt = opt.toUpperCase();
+                  final isPicked = selectedParticle?.toUpperCase() == upperOpt;
+                  final isHintGlow =
+                      hintUsed && !isAnswered && upperOpt == correct;
+                  final isWrongPicked =
+                      isAnswered && isCorrect == false && isPicked;
 
-                final Color bg;
-                final Color border;
-                final Color fg;
-                if (isWrongPicked) {
-                  bg = AppColors.rose500;
-                  border = AppColors.rose500;
-                  fg = Colors.white;
-                } else if (isHintGlow) {
-                  bg = AppColors.emerald500.withValues(alpha: 0.14);
-                  border = AppColors.emerald500;
-                  fg = isDark ? Colors.white : AppColors.slate900;
-                } else {
-                  bg = isDark ? AppColors.slate900 : Colors.white;
-                  border = primaryColor.withValues(alpha: 0.35);
-                  fg = isDark ? Colors.white : AppColors.slate900;
-                }
+                  final Color bg;
+                  final Color border;
+                  final Color fg;
+                  if (isWrongPicked) {
+                    bg = AppColors.rose500;
+                    border = AppColors.rose500;
+                    fg = Colors.white;
+                  } else if (isHintGlow) {
+                    bg = AppColors.emerald500.withValues(alpha: 0.14);
+                    border = AppColors.emerald500;
+                    fg = isDark ? Colors.white : AppColors.slate900;
+                  } else {
+                    bg = isDark ? AppColors.slate900 : Colors.white;
+                    border = primaryColor.withValues(alpha: 0.35);
+                    fg = isDark ? Colors.white : AppColors.slate900;
+                  }
 
-                final chip = ScaleButton(
-                  debounceDuration: const Duration(milliseconds: 180),
-                  onTap: isAnswered ? null : () => onParticleSubmit(opt),
-                  child: Container(
-                    width: tileWidth,
-                    constraints: BoxConstraints(minHeight: 54.h),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 12.w,
-                      vertical: 12.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: bg,
-                      borderRadius: BorderRadius.circular(14.r),
-                      border: Border.all(
-                        color: border,
-                        width: isHintGlow ? 2 : 1.4,
+                  final chip = ScaleButton(
+                    debounceDuration: const Duration(milliseconds: 180),
+                    onTap: isAnswered ? null : () => onParticleSubmit(opt),
+                    child: Container(
+                      width: tileWidth,
+                      constraints: BoxConstraints(minHeight: 54.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 12.h,
                       ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        upperOpt,
-                        textAlign: TextAlign.center,
-                        softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w800,
-                          color: fg,
-                          letterSpacing: 0.6,
+                      decoration: BoxDecoration(
+                        color: bg,
+                        borderRadius: BorderRadius.circular(14.r),
+                        border: Border.all(
+                          color: border,
+                          width: isHintGlow ? 2 : 1.4,
+                        ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          upperOpt,
+                          textAlign: TextAlign.center,
+                          softWrap: true,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w800,
+                            color: fg,
+                            letterSpacing: 0.6,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
+                  );
 
-                if (isAnswered) return chip;
-                return Draggable<String>(
-                  data: opt,
-                  feedback: Material(
-                    color: Colors.transparent,
-                    child: SizedBox(
-                      width: tileWidth,
-                      child: Opacity(opacity: 0.92, child: chip),
+                  if (isAnswered) return chip;
+                  return Draggable<String>(
+                    data: opt,
+                    feedback: Material(
+                      color: Colors.transparent,
+                      child: SizedBox(
+                        width: tileWidth,
+                        child: Opacity(opacity: 0.92, child: chip),
+                      ),
                     ),
-                  ),
-                  childWhenDragging: Opacity(opacity: 0.35, child: chip),
-                  child: chip,
-                );
-              }).toList(),
-            );
-          },
-        ),
+                    childWhenDragging: Opacity(opacity: 0.35, child: chip),
+                    child: chip,
+                  );
+                }).toList(),
+              );
+            },
+          ),
+        ],
       ],
     );
   }

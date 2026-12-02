@@ -4,6 +4,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_data_source.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_vault_store.dart';
 
 /// Modes available in the Learn-phase interactive split tester.
 enum LearnSplitMode { nounSplit, nounTogether, pronoun }
@@ -11,14 +12,17 @@ enum LearnSplitMode { nounSplit, nounTogether, pronoun }
 /// Coordinates Learn-phase state (`ValueNotifier`s) for Action Timeline & Bridge.
 class PhrasalVerbsLearnController {
   final PhrasalVerbsPhaseDataSource _dataSource;
+  final PhrasalVerbsVaultStore _vaultStore;
   final Future<List<PhrasalLearnItem>> Function(int level)? _customLoader;
   final void Function(String text)? _customSpeak;
 
   PhrasalVerbsLearnController({
     PhrasalVerbsPhaseDataSource? dataSource,
+    PhrasalVerbsVaultStore? vaultStore,
     Future<List<PhrasalLearnItem>> Function(int level)? customLoader,
     void Function(String text)? customSpeak,
   }) : _dataSource = dataSource ?? const AssetPhrasalVerbsPhaseDataSource(),
+       _vaultStore = vaultStore ?? const PhrasalVerbsVaultStore(),
        _customLoader = customLoader,
        _customSpeak = customSpeak;
 
@@ -32,6 +36,18 @@ class PhrasalVerbsLearnController {
     LearnSplitMode.nounSplit,
   );
   final ValueNotifier<bool> showPronounTrap = ValueNotifier(false);
+  final ValueNotifier<List<TrickyVerbEntry>> trickyVerbs = ValueNotifier(
+    const [],
+  );
+
+  Future<void> loadTrickyVault() async {
+    trickyVerbs.value = await _vaultStore.loadEntries();
+  }
+
+  Future<void> dismissTrickyVerb(String phrase) async {
+    trickyVerbs.value = await _vaultStore.markMastered(phrase);
+    _triggerSelectionHaptic();
+  }
 
   PhrasalLearnItem? get currentItem {
     final list = items.value;
@@ -162,5 +178,6 @@ class PhrasalVerbsLearnController {
     showIdiomMode.dispose();
     splitMode.dispose();
     showPronounTrap.dispose();
+    trickyVerbs.dispose();
   }
 }

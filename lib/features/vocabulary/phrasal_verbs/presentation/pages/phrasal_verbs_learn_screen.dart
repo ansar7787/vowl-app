@@ -8,10 +8,12 @@ import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_vault_store.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/controllers/phrasal_verbs_learn_controller.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_action_timeline.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_bridge_card.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_split_tester.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_tricky_vault_banner.dart';
 
 /// Learn phase for Phrasal Verbs: Action Timeline & Literal-to-Idiom Bridge.
 class PhrasalVerbsLearnScreen extends StatefulWidget {
@@ -39,6 +41,7 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
     super.initState();
     _controller = PhrasalVerbsLearnController(customLoader: widget.loader);
     _controller.load(widget.level);
+    _controller.loadTrickyVault();
   }
 
   @override
@@ -201,6 +204,17 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
                 ),
               ],
             ),
+          ),
+          ValueListenableBuilder<List<TrickyVerbEntry>>(
+            valueListenable: _controller.trickyVerbs,
+            builder: (context, tricky, _) {
+              return LearnTrickyVaultBanner(
+                entries: tricky,
+                primaryColor: primaryColor,
+                onSpeak: _controller.speak,
+                onDismissEntry: _controller.dismissTrickyVerb,
+              );
+            },
           ),
           ValueListenableBuilder<int>(
             valueListenable: _controller.selectedParticleIndex,
