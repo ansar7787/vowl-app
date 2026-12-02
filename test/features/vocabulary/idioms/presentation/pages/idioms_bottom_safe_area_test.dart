@@ -350,6 +350,16 @@ void main() {
             ),
           );
           await tester.pump(const Duration(milliseconds: 350));
+          for (
+            var attempt = 0;
+            attempt < 4 && find.text('BROKE THE ICE').evaluate().isEmpty;
+            attempt++
+          ) {
+            await tester.ensureVisible(find.text('Skip'));
+            await tester.pump();
+            await tester.tap(find.text('Skip'));
+            await tester.pump();
+          }
           await tester.ensureVisible(find.text('Choose'));
           await tester.pump();
           await tester.tap(find.text('Choose'));

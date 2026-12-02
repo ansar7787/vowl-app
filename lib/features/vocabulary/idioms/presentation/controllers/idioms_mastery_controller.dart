@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -9,6 +10,8 @@ import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 class IdiomsMasteryController {
   final HapticService? _hapticOverride;
   final TtsService? _ttsOverride;
+  final Random _random;
+  final bool _shuffleCards;
 
   final ValueNotifier<int> currentCardIndex = ValueNotifier(0);
   final ValueNotifier<Set<int>> eliminatedIndices = ValueNotifier(<int>{});
@@ -20,12 +23,21 @@ class IdiomsMasteryController {
 
   String? _loadedQuestId;
   bool _isLocked = false;
+  List<int> _cardOrder = const [];
+  int _orderPos = 0;
+
+  @visibleForTesting
+  List<int> get cardOrder => List.unmodifiable(_cardOrder);
 
   IdiomsMasteryController({
     HapticService? hapticService,
     TtsService? ttsService,
+    Random? random,
+    bool shuffleCards = true,
   }) : _hapticOverride = hapticService,
-       _ttsOverride = ttsService;
+       _ttsOverride = ttsService,
+       _random = random ?? Random(),
+       _shuffleCards = shuffleCards;
 
   HapticService? get _haptic {
     if (_hapticOverride != null) return _hapticOverride;
@@ -40,6 +52,8 @@ class IdiomsMasteryController {
   void resetSession() {
     _loadedQuestId = null;
     _isLocked = false;
+    _cardOrder = const [];
+    _orderPos = 0;
     currentCardIndex.value = 0;
     eliminatedIndices.value = <int>{};
     comboStreak.value = 0;
@@ -53,7 +67,13 @@ class IdiomsMasteryController {
     _loadedQuestId = quest.id;
     _isLocked = false;
     eliminatedIndices.value = <int>{};
-    currentCardIndex.value = 0;
+    final opts = quest.options ?? const <String>[];
+    _cardOrder = List<int>.generate(opts.length, (i) => i);
+    if (_shuffleCards && _cardOrder.length > 1) {
+      _cardOrder.shuffle(_random);
+    }
+    _orderPos = 0;
+    currentCardIndex.value = _cardOrder.isEmpty ? 0 : _cardOrder[0];
     lastSwipeBadge.value = null;
     showHintBanner.value = false;
   }
@@ -79,10 +99,10 @@ class IdiomsMasteryController {
   }
 
   int remainingCount(VocabularyQuest quest) {
-    final opts = quest.options ?? const <String>[];
+    if (_cardOrder.isEmpty) return 0;
     var count = 0;
-    for (var i = currentCardIndex.value; i < opts.length; i++) {
-      if (!eliminatedIndices.value.contains(i)) count++;
+    for (var p = _orderPos; p < _cardOrder.length; p++) {
+      if (!eliminatedIndices.value.contains(_cardOrder[p])) count++;
     }
     return count;
   }
@@ -94,8 +114,7 @@ class IdiomsMasteryController {
     required VoidCallback onWrongMiss,
   }) {
     if (_isLocked) return;
-    final opts = quest.options ?? const <String>[];
-    if (currentCardIndex.value >= opts.length) return;
+    if (_cardOrder.isEmpty || _orderPos >= _cardOrder.length) return;
 
     if (isTopCardCorrect(quest)) {
       _isLocked = true;
@@ -108,7 +127,7 @@ class IdiomsMasteryController {
 
     lastSwipeBadge.value = 'SKIP';
     _haptic?.selection();
-    _advanceToNextAvailable(opts.length);
+    _advanceToNextAvailable();
   }
 
   /// Swipe RIGHT = Choose top candidate card as the answer.
@@ -118,8 +137,7 @@ class IdiomsMasteryController {
     required VoidCallback onWrongMiss,
   }) {
     if (_isLocked) return;
-    final opts = quest.options ?? const <String>[];
-    if (currentCardIndex.value >= opts.length) return;
+    if (_cardOrder.isEmpty || _orderPos >= _cardOrder.length) return;
 
     _isLocked = true;
     if (isTopCardCorrect(quest)) {
@@ -143,20 +161,21 @@ class IdiomsMasteryController {
     if (quest == null || _isLocked) return;
     final opts = quest.options ?? const <String>[];
     final correctIdx = resolveCorrectOptionIndex(quest);
-    if (opts.length <= 1) return;
+    if (opts.length <= 1 || _cardOrder.isEmpty) return;
 
-    // Eliminate the first non-eliminated wrong card strictly after currentCardIndex.
-    for (var i = currentCardIndex.value + 1; i < opts.length; i++) {
-      if (i != correctIdx && !eliminatedIndices.value.contains(i)) {
-        eliminatedIndices.value = {...eliminatedIndices.value, i};
+    // Eliminate the first non-eliminated wrong card strictly after current deck position.
+    for (var p = _orderPos + 1; p < _cardOrder.length; p++) {
+      final optIdx = _cardOrder[p];
+      if (optIdx != correctIdx && !eliminatedIndices.value.contains(optIdx)) {
+        eliminatedIndices.value = {...eliminatedIndices.value, optIdx};
         _haptic?.selection();
         return;
       }
     }
 
     // If top card itself is wrong and no wrong cards remain after it, pass it cleanly.
-    if (currentCardIndex.value != correctIdx) {
-      _advanceToNextAvailable(opts.length);
+    if (_orderPos < _cardOrder.length && _cardOrder[_orderPos] != correctIdx) {
+      _advanceToNextAvailable();
       _haptic?.selection();
     }
   }
@@ -168,13 +187,15 @@ class IdiomsMasteryController {
     lastSwipeBadge.value = 'TIME UP';
   }
 
-  void _advanceToNextAvailable(int totalOptions) {
-    var next = currentCardIndex.value + 1;
-    while (next < totalOptions && eliminatedIndices.value.contains(next)) {
-      next++;
+  void _advanceToNextAvailable() {
+    var nextPos = _orderPos + 1;
+    while (nextPos < _cardOrder.length &&
+        eliminatedIndices.value.contains(_cardOrder[nextPos])) {
+      nextPos++;
     }
-    if (next < totalOptions) {
-      currentCardIndex.value = next;
+    if (nextPos < _cardOrder.length) {
+      _orderPos = nextPos;
+      currentCardIndex.value = _cardOrder[nextPos];
     }
   }
 

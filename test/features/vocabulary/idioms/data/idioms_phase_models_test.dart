@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -226,7 +227,7 @@ void main() {
     test(
       'swipeLeftPass advances past distractor and triggers anti-guess on target',
       () {
-        final ctrl = IdiomsMasteryController();
+        final ctrl = IdiomsMasteryController(shuffleCards: false);
         ctrl.loadQuest(quest);
 
         var misses = 0;
@@ -246,7 +247,7 @@ void main() {
     test(
       'swipeRightLock increments streak on match and resets on wrong card',
       () {
-        final ctrl = IdiomsMasteryController();
+        final ctrl = IdiomsMasteryController(shuffleCards: false);
         ctrl.loadQuest(quest);
 
         var locks = 0;
@@ -267,7 +268,7 @@ void main() {
     );
 
     test('activateHint eliminates one wrong card after top card', () {
-      final ctrl = IdiomsMasteryController();
+      final ctrl = IdiomsMasteryController(shuffleCards: false);
       ctrl.loadQuest(quest);
       expect(ctrl.remainingCount(quest), 4);
 
@@ -277,5 +278,39 @@ void main() {
       expect(ctrl.remainingCount(quest), 3);
       ctrl.dispose();
     });
+
+    test(
+      'default shuffled deck prevents card-0 exploit on correctAnswerIndex: 0 quests',
+      () {
+        const zeroIndexQuest = VocabularyQuest(
+          id: 'Q_ZERO',
+          type: QuestType.vocabulary,
+          subtype: GameSubtype.idioms,
+          instruction: 'It will be a ___.',
+          difficulty: 1,
+          word: 'PIECE OF CAKE',
+          options: [
+            'PIECE OF CAKE',
+            'HIT THE ROAD',
+            'BREAK THE ICE',
+            'TIME FLIES',
+          ],
+          correctAnswer: 'PIECE OF CAKE',
+          correctAnswerIndex: 0,
+          hint: 'Means effortless.',
+        );
+
+        final firstCards = <int>{};
+        for (var seed = 0; seed < 16; seed++) {
+          final ctrl = IdiomsMasteryController(random: Random(seed));
+          ctrl.loadQuest(zeroIndexQuest);
+          firstCards.add(ctrl.currentCardIndex.value);
+          expect(ctrl.cardOrder.length, 4);
+          expect(ctrl.cardOrder.toSet(), {0, 1, 2, 3});
+          ctrl.dispose();
+        }
+        expect(firstCards.length, greaterThan(1));
+      },
+    );
   });
 }

@@ -271,19 +271,24 @@ void main() {
     );
 
     testWidgets(
-      'renders Rapid Idiom Swipe Rush, passes wrong card, and locks right card',
+      'renders Rapid Idiom Swipe Rush, passes wrong cards, and locks right card',
       (tester) async {
         await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
         await tester.pump(const Duration(milliseconds: 500));
 
         expect(find.byType(IdiomsMasterySwipeDeck), findsOneWidget);
         expect(find.byType(SpeedChallengeTimer), findsOneWidget);
-        expect(find.text('HIT THE ROAD'), findsOneWidget);
 
-        // Tap Skip on wrong card 0 -> advances to PIECE OF CAKE (card 1)
-        await tester.ensureVisible(find.text('Skip'));
-        await tester.tap(find.text('Skip'));
-        await tester.pump(const Duration(milliseconds: 50));
+        // Skip any shuffled distractors until PIECE OF CAKE reaches the top.
+        for (
+          var attempt = 0;
+          attempt < 4 && find.text('PIECE OF CAKE').evaluate().isEmpty;
+          attempt++
+        ) {
+          await tester.ensureVisible(find.text('Skip'));
+          await tester.tap(find.text('Skip'));
+          await tester.pump(const Duration(milliseconds: 50));
+        }
         expect(find.text('PIECE OF CAKE'), findsOneWidget);
 
         // Tap Choose on PIECE OF CAKE -> submits true
@@ -313,14 +318,21 @@ void main() {
     );
 
     testWidgets(
-      'anti-guess guard submits false when Choose is tapped on wrong card',
+      'anti-guess guard submits false when Skip is tapped on target or Choose on wrong card',
       (tester) async {
         await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
         await tester.pump(const Duration(milliseconds: 500));
 
-        // Top card is HIT THE ROAD (wrong) -> Choose submits false
-        await tester.ensureVisible(find.text('Choose'));
-        await tester.tap(find.text('Choose'));
+        final isTargetOnTop = find.text('PIECE OF CAKE').evaluate().isNotEmpty;
+        if (isTargetOnTop) {
+          // Skipping the real answer triggers anti-guess miss -> SubmitAnswer(false).
+          await tester.ensureVisible(find.text('Skip'));
+          await tester.tap(find.text('Skip'));
+        } else {
+          // Choosing a wrong card submits false.
+          await tester.ensureVisible(find.text('Choose'));
+          await tester.tap(find.text('Choose'));
+        }
         await tester.pump(const Duration(milliseconds: 50));
         verify(
           () => mockVocabularyBloc.add(const SubmitAnswer(false)),

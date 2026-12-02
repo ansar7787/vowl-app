@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,11 +21,13 @@ import 'package:vowl/features/vocabulary/presentation/mixins/vocabulary_game_scr
 class IdiomsScreen extends StatefulWidget {
   final int level;
   final GameSubtype gameType;
+  final Random? cardShuffleRandom;
 
   const IdiomsScreen({
     super.key,
     required this.level,
     this.gameType = GameSubtype.idioms,
+    this.cardShuffleRandom,
   });
 
   @override
@@ -51,7 +54,7 @@ class _IdiomsScreenState extends State<IdiomsScreen>
   @override
   void initState() {
     super.initState();
-    _controller = IdiomsMasteryController();
+    _controller = IdiomsMasteryController(random: widget.cardShuffleRandom);
     _controller.preWarmTts();
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
