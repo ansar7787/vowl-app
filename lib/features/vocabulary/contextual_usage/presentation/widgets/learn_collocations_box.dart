@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 
-/// Displays common real-world collocation chunks for the active word pair.
+/// Displays common real-world word combinations for the active word pair.
 class LearnCollocationsBox extends StatelessWidget {
   final List<String> collocations;
   final bool isDark;
@@ -18,15 +19,11 @@ class LearnCollocationsBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       key: const Key('learn_collocations_box'),
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
-        color: isDark
-            ? AppColors.slate800.withValues(alpha: 0.5)
-            : AppColors.slate50,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: isDark ? AppColors.slate700 : AppColors.slate200,
-        ),
+        color: ContextualUsageTokens.innerSurface(isDark),
+        borderRadius: BorderRadius.circular(ContextualUsageTokens.innerRadius),
+        border: Border.all(color: ContextualUsageTokens.borderNeutral(isDark)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,42 +31,37 @@ class LearnCollocationsBox extends StatelessWidget {
           Text(
             context.tr(
               'contextual_usage_ui.common_collocations',
-              fallback: 'Common Collocations',
+              fallback: 'Common phrases',
             ),
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.5,
-              color: isDark ? AppColors.slate300 : AppColors.slate600,
+            style: ContextualUsageTokens.label(
+              ContextualUsageTokens.mutedText(isDark),
             ),
           ),
-          SizedBox(height: 6.h),
+          SizedBox(height: 8.h),
           Wrap(
-            spacing: 6.w,
+            spacing: 8.w,
             runSpacing: 6.h,
             children: collocations
                 .map(
                   (chunk) => Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 9.w,
-                      vertical: 4.h,
+                      horizontal: 10.w,
+                      vertical: 5.h,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.indigo500.withValues(
-                        alpha: isDark ? 0.18 : 0.08,
+                        alpha: isDark ? 0.16 : 0.08,
                       ),
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(
+                        ContextualUsageTokens.tagRadius,
+                      ),
                     ),
                     child: Text(
                       chunk,
                       softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
-                        color: isDark ? Colors.white : AppColors.slate900,
-                      ),
+                      style: ContextualUsageTokens.body(
+                        isDark ? Colors.white : AppColors.slate900,
+                      ).copyWith(fontSize: 13.5.sp),
                     ),
                   ),
                 )

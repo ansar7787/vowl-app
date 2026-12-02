@@ -218,7 +218,7 @@ void main() {
     await tester.tap(find.byKey(const Key('practice_seam_recall_check_btn')));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Next Drill (1/2)'));
+    await tester.tap(find.text('Next (1/2)'));
     await tester.pumpAndSettle();
     expect(find.text('ROB'), findsOneWidget);
   });

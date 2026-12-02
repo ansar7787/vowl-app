@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 
 /// Draggable scenario prompt card displayed in Step 1 of Practice.
 class PracticeScenarioCard extends StatelessWidget {
@@ -66,16 +67,10 @@ class PracticeScenarioCard extends StatelessWidget {
                   child: Text(
                     context.tr(
                       'contextual_usage_ui.rematch_review',
-                      fallback: 'REMATCH REVIEW',
+                      fallback: 'Try again',
                     ),
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 10.5.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.6,
-                      color: isDark
-                          ? Colors.amber.shade200
-                          : Colors.amber.shade900,
+                    style: ContextualUsageTokens.label(
+                      isDark ? Colors.amber.shade200 : Colors.amber.shade900,
                     ),
                   ),
                 ),
@@ -86,29 +81,27 @@ class PracticeScenarioCard extends StatelessWidget {
               children: [
                 Icon(
                   Icons.open_with_rounded,
-                  size: 14.r,
-                  color: isDark ? AppColors.slate400 : AppColors.slate500,
+                  size: 15.r,
+                  color: ContextualUsageTokens.mutedText(isDark),
                 ),
                 SizedBox(width: 6.w),
                 Flexible(
                   child: Text(
                     context.tr(
                       'contextual_usage_ui.drag_or_tap_bucket',
-                      fallback: 'Drag onto a bucket or tap a bucket',
+                      fallback: 'Drag onto a card above, or tap one',
                     ),
                     textAlign: TextAlign.center,
                     softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.5.sp,
-                      fontWeight: FontWeight.w600,
-                      color: isDark ? AppColors.slate400 : AppColors.slate500,
+                    style: ContextualUsageTokens.label(
+                      ContextualUsageTokens.mutedText(isDark),
+                      weight: FontWeight.w500,
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 10.h),
+            SizedBox(height: 12.h),
             Text.rich(
               TextSpan(children: _buildHighlightedSentence(context, card)),
               textAlign: TextAlign.center,
@@ -125,13 +118,7 @@ class PracticeScenarioCard extends StatelessWidget {
     ContextSortCard card,
   ) {
     final text = card.sentence;
-    final baseStyle = TextStyle(
-      fontFamily: 'Outfit',
-      fontSize: 16.sp,
-      height: 1.45,
-      fontWeight: FontWeight.w600,
-      color: isDark ? Colors.white : AppColors.slate900,
-    );
+    final baseStyle = ContextualUsageTokens.prompt(isDark);
 
     if (!hintActive || card.clueWord.isEmpty) {
       return [TextSpan(text: text, style: baseStyle)];
@@ -150,10 +137,9 @@ class PracticeScenarioCard extends StatelessWidget {
         TextSpan(text: text, style: baseStyle),
         TextSpan(
           text: '\n$clueLine',
-          style: baseStyle.copyWith(
-            fontSize: 13.sp,
-            color: AppColors.amber500,
-            fontWeight: FontWeight.w700,
+          style: ContextualUsageTokens.body(
+            AppColors.amber500,
+            weight: FontWeight.w600,
           ),
         ),
       ];
@@ -167,7 +153,7 @@ class PracticeScenarioCard extends StatelessWidget {
         text: text.substring(matchIdx, endIdx),
         style: baseStyle.copyWith(
           color: AppColors.amber500,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           decoration: TextDecoration.underline,
           decorationThickness: 2,
         ),

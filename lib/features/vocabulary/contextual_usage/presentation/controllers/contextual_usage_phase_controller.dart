@@ -93,7 +93,7 @@ class ContextualUsagePhaseController {
         errorMessage.value = _tr(
           'contextual_usage_ui.load_learn_empty',
           args: ['$level'],
-          fallback: 'No learning scenes found for Level $level.',
+          fallback: 'No examples found for Level $level.',
         );
       } else {
         learnItems = parsed;
@@ -103,7 +103,7 @@ class ContextualUsagePhaseController {
       errorMessage.value = _tr(
         'contextual_usage_ui.load_learn_error',
         args: ['$level'],
-        fallback: 'Could not load Level $level scenes. Please retry.',
+        fallback: 'Could not load Level $level examples. Please retry.',
       );
     } finally {
       isLoading.value = false;
@@ -140,7 +140,7 @@ class ContextualUsagePhaseController {
         errorMessage.value = _tr(
           'contextual_usage_ui.load_practice_empty',
           args: ['$level'],
-          fallback: 'No practice drills found for Level $level.',
+          fallback: 'No practice questions found for Level $level.',
         );
       } else {
         practiceItems = parsed;
@@ -150,7 +150,7 @@ class ContextualUsagePhaseController {
       errorMessage.value = _tr(
         'contextual_usage_ui.load_practice_error',
         args: ['$level'],
-        fallback: 'Could not load Level $level drills. Please retry.',
+        fallback: 'Could not load Level $level practice. Please retry.',
       );
     } finally {
       isLoading.value = false;
@@ -198,7 +198,7 @@ class ContextualUsagePhaseController {
       coachFeedback.value = _tr(
         'contextual_usage_ui.coach_nice_fit',
         args: [card.clueWord, matchedWord],
-        fallback: 'Nice fit! "${card.clueWord}" pairs with $matchedWord.',
+        fallback: 'Good match — "${card.clueWord}" goes with $matchedWord.',
       );
       hintActive.value = false;
       sortCardIndex.value = cardIdx + 1;

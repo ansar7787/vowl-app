@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_card_content.dart';
 
 /// Tactile 2-card velocity swipe stack for Mastery.
@@ -153,10 +154,12 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
                               vertical: 18.h,
                             ),
                             decoration: BoxDecoration(
-                              color: widget.isDark
-                                  ? AppColors.slate900
-                                  : Colors.white,
-                              borderRadius: BorderRadius.circular(20.r),
+                              color: ContextualUsageTokens.cardSurface(
+                                widget.isDark,
+                              ),
+                              borderRadius: BorderRadius.circular(
+                                ContextualUsageTokens.cardRadius,
+                              ),
                               border: Border.all(
                                 color: (draggingLeft || draggingRight)
                                     ? dragAccent
@@ -164,8 +167,8 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
                                         alpha: 0.35,
                                       ),
                                 width: (draggingLeft || draggingRight)
-                                    ? 2.2
-                                    : 1.5,
+                                    ? 2.0
+                                    : 1.4,
                               ),
                               boxShadow: [
                                 BoxShadow(
@@ -186,22 +189,22 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
                                     previewWord == null) ...[
                                   Container(
                                     padding: EdgeInsets.symmetric(
-                                      horizontal: 9.w,
-                                      vertical: 3.h,
+                                      horizontal: 10.w,
+                                      vertical: 4.h,
                                     ),
                                     decoration: BoxDecoration(
                                       color: widget.primaryColor.withValues(
                                         alpha: widget.isDark ? 0.18 : 0.1,
                                       ),
-                                      borderRadius: BorderRadius.circular(8.r),
+                                      borderRadius: BorderRadius.circular(
+                                        ContextualUsageTokens.tagRadius,
+                                      ),
                                     ),
                                     child: Text(
                                       widget.registerLevel!,
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 10.5.sp,
-                                        fontWeight: FontWeight.w700,
-                                        color: widget.primaryColor,
+                                      style: ContextualUsageTokens.label(
+                                        widget.primaryColor,
+                                        weight: FontWeight.w500,
                                       ),
                                     ),
                                   ),
@@ -215,15 +218,15 @@ class _MasterySwipeStackDeckState extends State<MasterySwipeStackDeck> {
                                     ),
                                     decoration: BoxDecoration(
                                       color: dragAccent.withValues(alpha: 0.16),
-                                      borderRadius: BorderRadius.circular(8.r),
+                                      borderRadius: BorderRadius.circular(
+                                        ContextualUsageTokens.tagRadius,
+                                      ),
                                     ),
                                     child: Text(
                                       previewWord,
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 12.sp,
-                                        fontWeight: FontWeight.w800,
-                                        color: dragAccent,
+                                      style: ContextualUsageTokens.label(
+                                        dragAccent,
+                                        weight: FontWeight.w700,
                                       ),
                                     ),
                                   ),

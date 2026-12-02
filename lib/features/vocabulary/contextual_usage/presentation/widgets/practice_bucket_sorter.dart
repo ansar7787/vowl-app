@@ -6,6 +6,7 @@ import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_scenario_card.dart';
 
 /// Step 1 of Practice: sorts 3 real-world scenario cards into 2 scaffolded
@@ -43,12 +44,14 @@ class PracticeBucketSorter extends StatelessWidget {
       return Container(
         key: const Key('practice_step1_summary'),
         width: double.infinity,
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: AppColors.emerald500.withValues(alpha: isDark ? 0.16 : 0.1),
-          borderRadius: BorderRadius.circular(14.r),
+          color: AppColors.emerald500.withValues(alpha: isDark ? 0.14 : 0.08),
+          borderRadius: BorderRadius.circular(
+            ContextualUsageTokens.innerRadius,
+          ),
           border: Border.all(
-            color: AppColors.emerald500.withValues(alpha: 0.45),
+            color: AppColors.emerald500.withValues(alpha: 0.4),
           ),
         ),
         child: Column(
@@ -68,34 +71,34 @@ class PracticeBucketSorter extends StatelessWidget {
                     context.tr(
                       'contextual_usage_ui.step1_complete',
                       args: ['$total', '$total'],
-                      fallback: 'STEP 1 COMPLETE • $total/$total SORTED',
+                      fallback: 'Part 1 done · $total/$total',
                     ),
                     softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.emerald500,
+                    style: ContextualUsageTokens.label(
+                      AppColors.emerald500,
+                      weight: FontWeight.w700,
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 6.h),
+            SizedBox(height: 8.h),
             Wrap(
               spacing: 6.w,
-              runSpacing: 4.h,
+              runSpacing: 6.h,
               children: buckets
                   .map(
                     (b) => Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 3.h,
+                        horizontal: 10.w,
+                        vertical: 4.h,
                       ),
                       decoration: BoxDecoration(
                         color: (isDark ? AppColors.slate900 : Colors.white)
-                            .withValues(alpha: 0.75),
-                        borderRadius: BorderRadius.circular(8.r),
+                            .withValues(alpha: 0.85),
+                        borderRadius: BorderRadius.circular(
+                          ContextualUsageTokens.tagRadius,
+                        ),
                         border: Border.all(
                           color: AppColors.emerald500.withValues(alpha: 0.3),
                         ),
@@ -103,11 +106,9 @@ class PracticeBucketSorter extends StatelessWidget {
                       child: Text(
                         '${b.word}: ${b.ruleLabel}',
                         softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w700,
-                          color: isDark ? Colors.white70 : AppColors.slate700,
+                        style: ContextualUsageTokens.label(
+                          isDark ? Colors.white70 : AppColors.slate700,
+                          weight: FontWeight.w500,
                         ),
                       ),
                     ),
@@ -129,27 +130,25 @@ class PracticeBucketSorter extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
               decoration: BoxDecoration(
                 color: AppColors.amber500.withValues(
-                  alpha: isDark ? 0.2 : 0.14,
+                  alpha: isDark ? 0.18 : 0.12,
                 ),
-                borderRadius: BorderRadius.circular(8.r),
+                borderRadius: BorderRadius.circular(
+                  ContextualUsageTokens.tagRadius,
+                ),
               ),
               child: Text(
                 context.tr(
                   'contextual_usage_ui.step1_header',
                   args: ['${activeCardIndex + 1}', '$total'],
                   fallback:
-                      'STEP 1: SORT INTO RULE BUCKET (${activeCardIndex + 1}/$total)',
+                      'Part 1 · Match the meaning (${activeCardIndex + 1}/$total)',
                 ),
                 softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.6,
-                  color: isDark ? Colors.amber.shade300 : Colors.amber.shade800,
+                style: ContextualUsageTokens.label(
+                  isDark ? Colors.amber.shade300 : Colors.amber.shade900,
                 ),
               ),
             ),
@@ -211,14 +210,16 @@ class PracticeBucketSorter extends StatelessWidget {
                           padding: EdgeInsets.all(12.w),
                           decoration: BoxDecoration(
                             color: isHover
-                                ? AppColors.amber500.withValues(alpha: 0.2)
-                                : (isDark ? AppColors.slate900 : Colors.white),
-                            borderRadius: BorderRadius.circular(16.r),
+                                ? AppColors.amber500.withValues(alpha: 0.18)
+                                : ContextualUsageTokens.cardSurface(isDark),
+                            borderRadius: BorderRadius.circular(
+                              ContextualUsageTokens.cardRadius,
+                            ),
                             border: Border.all(
                               color: isHover
                                   ? AppColors.amber500
                                   : AppColors.amber500.withValues(alpha: 0.45),
-                              width: isHover ? 2.2 : 1.5,
+                              width: isHover ? 2.0 : 1.4,
                             ),
                           ),
                           child: Column(
@@ -228,13 +229,8 @@ class PracticeBucketSorter extends StatelessWidget {
                                 bucket.word,
                                 textAlign: TextAlign.center,
                                 softWrap: true,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 15.sp,
-                                  fontWeight: FontWeight.w800,
-                                  color: isDark
-                                      ? Colors.white
-                                      : AppColors.slate900,
+                                style: ContextualUsageTokens.title(
+                                  isDark ? Colors.white : AppColors.slate900,
                                 ),
                               ),
                               SizedBox(height: 4.h),
@@ -242,13 +238,11 @@ class PracticeBucketSorter extends StatelessWidget {
                                 bucket.ruleLabel,
                                 textAlign: TextAlign.center,
                                 softWrap: true,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 11.5.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: isDark
+                                style: ContextualUsageTokens.label(
+                                  isDark
                                       ? Colors.amber.shade200
                                       : Colors.amber.shade900,
+                                  weight: FontWeight.w500,
                                 ),
                               ),
                               if (pinnedCount > 0) ...[
@@ -256,25 +250,24 @@ class PracticeBucketSorter extends StatelessWidget {
                                 Container(
                                   padding: EdgeInsets.symmetric(
                                     horizontal: 8.w,
-                                    vertical: 2.h,
+                                    vertical: 3.h,
                                   ),
                                   decoration: BoxDecoration(
                                     color: AppColors.emerald500.withValues(
-                                      alpha: 0.16,
+                                      alpha: 0.14,
                                     ),
-                                    borderRadius: BorderRadius.circular(8.r),
+                                    borderRadius: BorderRadius.circular(
+                                      ContextualUsageTokens.tagRadius,
+                                    ),
                                   ),
                                   child: Text(
                                     context.tr(
                                       'contextual_usage_ui.matched_count',
                                       args: ['$pinnedCount'],
-                                      fallback: '$pinnedCount matched ✓',
+                                      fallback: '$pinnedCount matched',
                                     ),
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 10.5.sp,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.emerald500,
+                                    style: ContextualUsageTokens.label(
+                                      AppColors.emerald500,
                                     ),
                                   ),
                                 ),

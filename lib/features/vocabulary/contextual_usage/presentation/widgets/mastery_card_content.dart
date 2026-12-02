@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 
 /// Inner content of the Mastery swipe card: renders either ear-first audio
 /// prompt or the sentence with live slot preview and evidence clue highlights.
@@ -35,7 +36,7 @@ class MasteryCardContent extends StatelessWidget {
       return InkWell(
         key: const Key('mastery_audio_reveal_tap'),
         onTap: onRevealAndSpeak,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(ContextualUsageTokens.innerRadius),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 8.w),
           child: Column(
@@ -46,15 +47,13 @@ class MasteryCardContent extends StatelessWidget {
               Text(
                 context.tr(
                   'contextual_usage_ui.tap_to_listen_clue',
-                  fallback: 'Listen to hear context, or tap to reveal',
+                  fallback: 'Tap to listen, or tap to show text',
                 ),
                 textAlign: TextAlign.center,
                 softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white70 : AppColors.slate700,
+                style: ContextualUsageTokens.body(
+                  isDark ? Colors.white70 : AppColors.slate700,
+                  weight: FontWeight.w600,
                 ),
               ),
             ],
@@ -71,13 +70,7 @@ class MasteryCardContent extends StatelessWidget {
   }
 
   List<InlineSpan> _buildSentenceSpans() {
-    final baseStyle = TextStyle(
-      fontFamily: 'Outfit',
-      fontSize: 17.sp,
-      height: 1.5,
-      fontWeight: FontWeight.w600,
-      color: isDark ? Colors.white : AppColors.slate900,
-    );
+    final baseStyle = ContextualUsageTokens.prompt(isDark);
 
     final parts = sentence.split(RegExp(r'_+'));
     final spans = <InlineSpan>[];
@@ -97,7 +90,9 @@ class MasteryCardContent extends StatelessWidget {
                 color: slotAccent.withValues(
                   alpha: previewWord != null ? 0.18 : 0.1,
                 ),
-                borderRadius: BorderRadius.circular(8.r),
+                borderRadius: BorderRadius.circular(
+                  ContextualUsageTokens.tagRadius,
+                ),
                 border: Border.all(
                   color: slotAccent.withValues(
                     alpha: previewWord != null ? 0.8 : 0.45,
@@ -107,9 +102,9 @@ class MasteryCardContent extends StatelessWidget {
               child: Text(
                 previewWord ?? '?',
                 style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 15.5.sp,
-                  fontWeight: FontWeight.w800,
+                  fontFamily: ContextualUsageTokens.fontFamily,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w700,
                   color: slotAccent,
                 ),
               ),
@@ -142,7 +137,7 @@ class MasteryCardContent extends StatelessWidget {
             text: chunk.substring(idx, end),
             style: baseStyle.copyWith(
               color: AppColors.amber500,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               decoration: TextDecoration.underline,
               decorationThickness: 2,
             ),

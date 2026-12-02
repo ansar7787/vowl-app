@@ -11,6 +11,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/instruction_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_pole_header_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_swipe_stack_deck.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -50,7 +51,7 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
   @override
   String getCompletionTitle(BuildContext context) => context.tr(
     'contextual_usage_ui.level_complete',
-    fallback: 'LEVEL COMPLETE!',
+    fallback: 'Level Complete',
   );
 
   final ValueNotifier<int> _cardIndexNotifier = ValueNotifier(0);
@@ -228,11 +229,9 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
                       nuance,
                       textAlign: TextAlign.center,
                       softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.5.sp,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white : AppColors.slate900,
+                      style: ContextualUsageTokens.body(
+                        isDark ? Colors.white : AppColors.slate900,
+                        weight: FontWeight.w600,
                       ),
                     ),
                   ),
@@ -277,16 +276,13 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
                 ? instruction
                 : context.tr(
                     'contextual_usage_ui.mastery_instruction_fallback',
-                    fallback:
-                        'Swipe each context card toward the word that fits it.',
+                    fallback: 'Swipe toward the word that fits best.',
                   ),
             textAlign: TextAlign.center,
             softWrap: true,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
-              color: isDark ? Colors.white70 : AppColors.slate700,
+            style: ContextualUsageTokens.body(
+              isDark ? Colors.white70 : AppColors.slate700,
+              weight: FontWeight.w500,
             ),
           ),
           SizedBox(height: 12.h),

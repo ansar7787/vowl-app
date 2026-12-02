@@ -4,12 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_collocations_box.dart';
 
-/// Morphing scene card showing how surrounding context dictates the active
-/// word, with inline focus-word pill, grammar cue, live TTS + slow speed,
-/// collocations, and trap contrast.
+/// Scene card showing how context selects the active word, with inline
+/// focus-word pill, grammar cue, TTS controls, phrases, and trap contrast.
 class LearnSceneLensCard extends StatelessWidget {
   final ContextSceneStop scene;
   final String memoryHook;
@@ -46,13 +46,13 @@ class LearnSceneLensCard extends StatelessWidget {
       child: Container(
         key: Key('learn_scene_card_$stopIndex'),
         width: double.infinity,
-        padding: EdgeInsets.all(16.w),
+        padding: ContextualUsageTokens.cardPadding,
         decoration: BoxDecoration(
-          color: isDark ? AppColors.slate900 : Colors.white,
-          borderRadius: BorderRadius.circular(18.r),
+          color: ContextualUsageTokens.cardSurface(isDark),
+          borderRadius: BorderRadius.circular(ContextualUsageTokens.cardRadius),
           border: Border.all(
-            color: accent.withValues(alpha: isDark ? 0.5 : 0.35),
-            width: 1.5,
+            color: accent.withValues(alpha: isDark ? 0.45 : 0.35),
+            width: 1.4,
           ),
         ),
         child: Column(
@@ -75,19 +75,16 @@ class LearnSceneLensCard extends StatelessWidget {
                         vertical: 5.h,
                       ),
                       decoration: BoxDecoration(
-                        color: accent.withValues(alpha: isDark ? 0.2 : 0.12),
-                        borderRadius: BorderRadius.circular(8.r),
+                        color: accent.withValues(alpha: isDark ? 0.18 : 0.12),
+                        borderRadius: BorderRadius.circular(
+                          ContextualUsageTokens.tagRadius,
+                        ),
                       ),
                       child: Text(
-                        '${scene.sceneLabel} • ${scene.contextTag}',
+                        '${scene.sceneLabel} · ${scene.contextTag}',
                         softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
-                          color: isDark
-                              ? accent.withValues(alpha: 0.95)
-                              : accent,
+                        style: ContextualUsageTokens.label(
+                          isDark ? accent.withValues(alpha: 0.95) : accent,
                         ),
                       ),
                     ),
@@ -95,30 +92,24 @@ class LearnSceneLensCard extends StatelessWidget {
                       Container(
                         key: const Key('learn_grammar_cue_pill'),
                         padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 4.h,
+                          horizontal: 10.w,
+                          vertical: 5.h,
                         ),
                         decoration: BoxDecoration(
-                          color:
-                              (isDark ? AppColors.slate800 : AppColors.slate100)
-                                  .withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(8.r),
+                          color: ContextualUsageTokens.innerSurface(isDark),
+                          borderRadius: BorderRadius.circular(
+                            ContextualUsageTokens.tagRadius,
+                          ),
                           border: Border.all(
-                            color: isDark
-                                ? AppColors.slate700
-                                : AppColors.slate300,
+                            color: ContextualUsageTokens.borderNeutral(isDark),
                           ),
                         ),
                         child: Text(
                           grammarCue,
                           softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
-                            color: isDark
-                                ? AppColors.slate300
-                                : AppColors.slate700,
+                          style: ContextualUsageTokens.label(
+                            ContextualUsageTokens.mutedText(isDark),
+                            weight: FontWeight.w500,
                           ),
                         ),
                       ),
@@ -135,49 +126,45 @@ class LearnSceneLensCard extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 12.h),
+            SizedBox(height: 14.h),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 16.h),
               decoration: BoxDecoration(
-                color: isDark
-                    ? AppColors.slate800.withValues(alpha: 0.65)
-                    : AppColors.slate50,
-                borderRadius: BorderRadius.circular(14.r),
+                color: ContextualUsageTokens.innerSurface(isDark),
+                borderRadius: BorderRadius.circular(
+                  ContextualUsageTokens.innerRadius,
+                ),
               ),
               child: Text.rich(
                 TextSpan(
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 17.sp,
-                    height: 1.55,
-                    fontWeight: FontWeight.w500,
-                    color: isDark ? Colors.white : AppColors.slate900,
-                  ),
+                  style: ContextualUsageTokens.prompt(isDark),
                   children: [
                     TextSpan(text: scene.sentenceBefore),
                     WidgetSpan(
                       alignment: PlaceholderAlignment.middle,
                       child: Container(
-                        margin: EdgeInsets.symmetric(horizontal: 2.w),
+                        margin: EdgeInsets.symmetric(horizontal: 3.w),
                         padding: EdgeInsets.symmetric(
                           horizontal: 8.w,
                           vertical: 2.h,
                         ),
                         decoration: BoxDecoration(
                           color: wordAccent.withValues(
-                            alpha: isDark ? 0.22 : 0.12,
+                            alpha: isDark ? 0.2 : 0.12,
                           ),
-                          borderRadius: BorderRadius.circular(8.r),
+                          borderRadius: BorderRadius.circular(
+                            ContextualUsageTokens.tagRadius,
+                          ),
                           border: Border.all(
-                            color: wordAccent.withValues(alpha: 0.55),
+                            color: wordAccent.withValues(alpha: 0.5),
                           ),
                         ),
                         child: Text(
                           scene.activeWord,
                           style: TextStyle(
-                            fontFamily: 'Outfit',
+                            fontFamily: ContextualUsageTokens.fontFamily,
                             fontSize: 16.5.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             color: wordAccent,
                             decoration: scene.isTrap
                                 ? TextDecoration.lineThrough
@@ -202,11 +189,11 @@ class LearnSceneLensCard extends StatelessWidget {
               label: scene.isTrap
                   ? context.tr(
                       'contextual_usage_ui.natural_fix',
-                      fallback: 'Natural Fix',
+                      fallback: 'Instead, use',
                     )
                   : context.tr(
                       'contextual_usage_ui.context_meaning',
-                      fallback: 'Context Meaning',
+                      fallback: 'Meaning',
                     ),
               body: scene.meaningShift,
               accent: scene.isTrap ? AppColors.amber500 : AppColors.emerald500,
@@ -217,7 +204,7 @@ class LearnSceneLensCard extends StatelessWidget {
               icon: Icons.psychology_alt_rounded,
               label: context.tr(
                 'contextual_usage_ui.why_it_works_here',
-                fallback: 'Why It Works Here',
+                fallback: 'Why this fits',
               ),
               body: scene.whyItWorks,
               accent: AppColors.indigo500,
@@ -231,14 +218,16 @@ class LearnSceneLensCard extends StatelessWidget {
               SizedBox(height: 10.h),
               Container(
                 key: const Key('learn_memory_hook_card'),
-                padding: EdgeInsets.all(12.w),
+                padding: EdgeInsets.all(14.w),
                 decoration: BoxDecoration(
                   color: AppColors.emerald500.withValues(
                     alpha: isDark ? 0.16 : 0.08,
                   ),
-                  borderRadius: BorderRadius.circular(12.r),
+                  borderRadius: BorderRadius.circular(
+                    ContextualUsageTokens.innerRadius,
+                  ),
                   border: Border.all(
-                    color: AppColors.emerald500.withValues(alpha: 0.4),
+                    color: AppColors.emerald500.withValues(alpha: 0.35),
                   ),
                 ),
                 child: Row(
@@ -254,11 +243,9 @@ class LearnSceneLensCard extends StatelessWidget {
                       child: Text(
                         memoryHook,
                         softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w700,
-                          color: isDark ? Colors.white : AppColors.slate900,
+                        style: ContextualUsageTokens.body(
+                          isDark ? Colors.white : AppColors.slate900,
+                          weight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -297,10 +284,10 @@ class _InsightRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+      padding: ContextualUsageTokens.innerPadding,
       decoration: BoxDecoration(
         color: accent.withValues(alpha: isDark ? 0.12 : 0.06),
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(ContextualUsageTokens.innerRadius),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,25 +298,13 @@ class _InsightRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
-                    color: accent,
-                  ),
-                ),
-                SizedBox(height: 2.h),
+                Text(label, style: ContextualUsageTokens.label(accent)),
+                SizedBox(height: 3.h),
                 Text(
                   body,
                   softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    height: 1.4,
-                    color: isDark ? Colors.white70 : AppColors.slate800,
+                  style: ContextualUsageTokens.body(
+                    isDark ? Colors.white70 : AppColors.slate800,
                   ),
                 ),
               ],

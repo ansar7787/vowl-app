@@ -125,7 +125,7 @@ void main() {
     expect(find.byKey(const Key('learn_memory_hook_card')), findsOneWidget);
     expect(find.byKey(const Key('learn_grammar_cue_pill')), findsOneWidget);
     expect(find.byKey(const Key('learn_collocations_box')), findsOneWidget);
-    expect(find.text('All 3 explored ✓'), findsOneWidget);
+    expect(find.text('All 3 viewed ✓'), findsOneWidget);
     expect(find.text('Listen'), findsOneWidget);
     expect(find.text('Slow'), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn_scrubber_stop_1')));

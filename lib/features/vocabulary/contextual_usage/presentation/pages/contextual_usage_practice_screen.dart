@@ -11,6 +11,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_bucket_sorter.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_seam_pin_card.dart';
 
@@ -116,7 +117,7 @@ class _ContextualUsagePracticeScreenState
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final practiceTitle = context.tr(
       'contextual_usage_ui.practice_title',
-      fallback: 'Context Pinboard',
+      fallback: 'Guided Practice',
     );
 
     return ValueListenableBuilder<bool>(
@@ -152,7 +153,7 @@ class _ContextualUsagePracticeScreenState
                       error ??
                       context.tr(
                         'contextual_usage_ui.no_practice_available',
-                        fallback: 'No practice exercises available.',
+                        fallback: 'No practice questions available.',
                       ),
                   primaryColor: AppColors.amber500,
                   onRetry: () => _controller.loadPractice(
@@ -210,12 +211,12 @@ class _ContextualUsagePracticeScreenState
                   actionLabel: isLast
                       ? context.tr(
                           'contextual_usage_ui.action_enter_mastery',
-                          fallback: 'Enter Mastery Arena',
+                          fallback: 'Start Challenge',
                         )
                       : context.tr(
                           'contextual_usage_ui.action_next_drill',
                           args: ['${idx + 1}', '${items.length}'],
-                          fallback: 'Next Drill (${idx + 1}/${items.length})',
+                          fallback: 'Next (${idx + 1}/${items.length})',
                         ),
                   isActionEnabled: canContinue,
                   onComplete: () {
@@ -332,11 +333,9 @@ class _CoachBanner extends StatelessWidget {
             child: Text(
               message,
               softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white : AppColors.slate900,
+              style: ContextualUsageTokens.body(
+                isDark ? Colors.white : AppColors.slate900,
+                weight: FontWeight.w500,
               ),
             ),
           ),

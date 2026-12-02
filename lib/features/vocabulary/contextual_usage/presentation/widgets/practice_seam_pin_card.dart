@@ -6,6 +6,7 @@ import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_seam_recall_input.dart';
 
@@ -77,33 +78,31 @@ class PracticeSeamPinCard extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: 10.w,
-                      vertical: 4.h,
+                      vertical: 5.h,
                     ),
                     decoration: BoxDecoration(
                       color:
                           (isCompleted
                                   ? AppColors.emerald500
                                   : AppColors.indigo500)
-                              .withValues(alpha: isDark ? 0.2 : 0.12),
-                      borderRadius: BorderRadius.circular(8.r),
+                              .withValues(alpha: isDark ? 0.18 : 0.12),
+                      borderRadius: BorderRadius.circular(
+                        ContextualUsageTokens.tagRadius,
+                      ),
                     ),
                     child: Text(
                       isCompleted
                           ? context.tr(
                               'contextual_usage_ui.seam_locked',
-                              fallback: 'SEAM LOCKED ✓',
+                              fallback: 'Correct ✓',
                             )
                           : context.tr(
                               'contextual_usage_ui.seam_step2_title',
-                              fallback: 'STEP 2: PIN THE MATCHING WORD',
+                              fallback: 'Part 2 · Complete the sentence',
                             ),
                       softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.6,
-                        color: isCompleted
+                      style: ContextualUsageTokens.label(
+                        isCompleted
                             ? AppColors.emerald500
                             : AppColors.indigo500,
                       ),
@@ -119,29 +118,23 @@ class PracticeSeamPinCard extends StatelessWidget {
                     slowButtonKey: const Key('practice_slow_tts_btn'),
                     listenSemanticsLabel: context.tr(
                       'contextual_usage_ui.listen_completed_a11y',
-                      fallback: 'Listen to completed sentence',
+                      fallback: 'Listen to full sentence',
                     ),
                   ),
                 ],
               ),
               SizedBox(height: 12.h),
               Container(
-                padding: EdgeInsets.all(14.w),
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 16.h),
                 decoration: BoxDecoration(
-                  color: isDark
-                      ? AppColors.slate800.withValues(alpha: 0.65)
-                      : AppColors.slate50,
-                  borderRadius: BorderRadius.circular(14.r),
+                  color: ContextualUsageTokens.innerSurface(isDark),
+                  borderRadius: BorderRadius.circular(
+                    ContextualUsageTokens.innerRadius,
+                  ),
                 ),
                 child: Text.rich(
                   TextSpan(
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 16.sp,
-                      height: 1.5,
-                      fontWeight: FontWeight.w600,
-                      color: isDark ? Colors.white : AppColors.slate900,
-                    ),
+                    style: ContextualUsageTokens.prompt(isDark),
                     children: [
                       TextSpan(text: seam.beforeBlank),
                       TextSpan(
@@ -149,7 +142,7 @@ class PracticeSeamPinCard extends StatelessWidget {
                             ? ' ${seam.correctWord} '
                             : ' [  ?  ] ',
                         style: TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: isCompleted
                               ? AppColors.emerald500
                               : AppColors.indigo500,
@@ -258,13 +251,8 @@ class PracticeSeamPinCard extends StatelessWidget {
                               opt,
                               textAlign: TextAlign.center,
                               softWrap: true,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 15.sp,
-                                fontWeight: FontWeight.w800,
-                                color: isDark
-                                    ? Colors.white
-                                    : AppColors.slate900,
+                              style: ContextualUsageTokens.title(
+                                isDark ? Colors.white : AppColors.slate900,
                               ),
                             ),
                           ),
@@ -284,13 +272,9 @@ class PracticeSeamPinCard extends StatelessWidget {
                       label: Text(
                         context.tr(
                           'contextual_usage_ui.type_recall',
-                          fallback: 'Type Recall',
+                          fallback: 'Type your answer',
                         ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: ContextualUsageTokens.label(AppColors.indigo500),
                       ),
                     ),
                   ),

@@ -256,7 +256,7 @@ void main() {
     await pumpMastery(tester);
 
     expect(find.byType(SpeedChallengeTimer), findsOneWidget);
-    expect(find.text('CARD 1 OF 2'), findsOneWidget);
+    expect(find.text('Question 1 of 2'), findsOneWidget);
 
     // Audio-first mode toggle hides text and reveals/speaks on tap
     await tester.tap(find.byKey(const Key('mastery_audio_mode_btn')));
@@ -276,7 +276,7 @@ void main() {
     await tester.fling(card1, const Offset(-260, 0), 1000);
     await tester.pump(const Duration(milliseconds: 250));
 
-    expect(find.text('CARD 2 OF 2'), findsOneWidget);
+    expect(find.text('Question 2 of 2'), findsOneWidget);
 
     // Tap Right pole on Card 2 (INJURE)
     final rightBtn = find.byKey(const Key('mastery_right_pole_btn'));

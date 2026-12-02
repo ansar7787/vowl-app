@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_tim
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 
 /// Mastery HUD showing the live countdown timer, combo streak multiplier,
 /// and bare unassisted Left/Right pole targets (zero rule scaffolding).
@@ -69,8 +70,10 @@ class MasteryPoleHeaderBar extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: (hasFire ? AppColors.amber500 : primaryColor)
-                        .withValues(alpha: isDark ? 0.22 : 0.14),
-                    borderRadius: BorderRadius.circular(12.r),
+                        .withValues(alpha: isDark ? 0.2 : 0.12),
+                    borderRadius: BorderRadius.circular(
+                      ContextualUsageTokens.innerRadius,
+                    ),
                     border: Border.all(
                       color: hasFire
                           ? AppColors.amber500
@@ -90,15 +93,13 @@ class MasteryPoleHeaderBar extends StatelessWidget {
                       SizedBox(width: 4.w),
                       Text(
                         '${multiplier}x',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w800,
-                          color: hasFire
+                        style: ContextualUsageTokens.body(
+                          hasFire
                               ? (isDark
                                     ? Colors.amber.shade200
                                     : Colors.amber.shade900)
                               : (isDark ? Colors.white : primaryColor),
+                          weight: FontWeight.w700,
                         ),
                       ),
                     ],
@@ -115,10 +116,10 @@ class MasteryPoleHeaderBar extends StatelessWidget {
                 ),
           ],
         ),
-        SizedBox(height: 10.h),
+        SizedBox(height: 12.h),
         Wrap(
           spacing: 8.w,
-          runSpacing: 4.h,
+          runSpacing: 6.h,
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
@@ -130,28 +131,22 @@ class MasteryPoleHeaderBar extends StatelessWidget {
                   '$totalCards',
                 ],
                 fallback:
-                    'CARD ${(cardIndex + 1).clamp(1, totalCards)} OF $totalCards',
+                    'Question ${(cardIndex + 1).clamp(1, totalCards)} of $totalCards',
               ),
               softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.7,
-                color: isDark ? AppColors.slate400 : AppColors.slate600,
+              style: ContextualUsageTokens.label(
+                ContextualUsageTokens.mutedText(isDark),
               ),
             ),
             Text(
               context.tr(
                 'contextual_usage_ui.swipe_or_tap_pole',
-                fallback: 'Swipe or tap matching pole',
+                fallback: 'Swipe or tap an answer',
               ),
               softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.5.sp,
-                fontWeight: FontWeight.w600,
-                color: isDark ? AppColors.slate400 : AppColors.slate500,
+              style: ContextualUsageTokens.label(
+                ContextualUsageTokens.mutedText(isDark),
+                weight: FontWeight.w500,
               ),
             ),
             if (onToggleAudioFirst != null)
@@ -167,13 +162,13 @@ class MasteryPoleHeaderBar extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: (audioFirst ?? false)
-                        ? primaryColor.withValues(alpha: isDark ? 0.25 : 0.14)
-                        : (isDark ? AppColors.slate800 : AppColors.slate100),
+                        ? primaryColor.withValues(alpha: isDark ? 0.22 : 0.12)
+                        : ContextualUsageTokens.innerSurface(isDark),
                     borderRadius: BorderRadius.circular(18.r),
                     border: Border.all(
                       color: (audioFirst ?? false)
                           ? primaryColor
-                          : (isDark ? AppColors.slate700 : AppColors.slate300),
+                          : ContextualUsageTokens.borderNeutral(isDark),
                     ),
                   ),
                   child: Row(
@@ -184,9 +179,7 @@ class MasteryPoleHeaderBar extends StatelessWidget {
                         size: 15.r,
                         color: (audioFirst ?? false)
                             ? primaryColor
-                            : (isDark
-                                  ? AppColors.slate300
-                                  : AppColors.slate600),
+                            : ContextualUsageTokens.mutedText(isDark),
                       ),
                       SizedBox(width: 4.w),
                       Text(
@@ -194,15 +187,10 @@ class MasteryPoleHeaderBar extends StatelessWidget {
                           'contextual_usage_ui.audio_mode',
                           fallback: 'Audio',
                         ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w700,
-                          color: (audioFirst ?? false)
+                        style: ContextualUsageTokens.label(
+                          (audioFirst ?? false)
                               ? primaryColor
-                              : (isDark
-                                    ? AppColors.slate300
-                                    : AppColors.slate700),
+                              : ContextualUsageTokens.mutedText(isDark),
                         ),
                       ),
                     ],
@@ -211,7 +199,7 @@ class MasteryPoleHeaderBar extends StatelessWidget {
               ),
           ],
         ),
-        SizedBox(height: 8.h),
+        SizedBox(height: 10.h),
         Row(
           children: [
             Expanded(
@@ -274,10 +262,12 @@ class _PoleButton extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
           decoration: BoxDecoration(
             color: accent.withValues(alpha: isDark ? 0.18 : 0.1),
-            borderRadius: BorderRadius.circular(14.r),
+            borderRadius: BorderRadius.circular(
+              ContextualUsageTokens.innerRadius,
+            ),
             border: Border.all(
-              color: accent.withValues(alpha: 0.55),
-              width: 1.5,
+              color: accent.withValues(alpha: 0.5),
+              width: 1.4,
             ),
           ),
           alignment: Alignment.center,
@@ -285,11 +275,9 @@ class _PoleButton extends StatelessWidget {
             label,
             textAlign: TextAlign.center,
             softWrap: true,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 13.5.sp,
-              fontWeight: FontWeight.w800,
-              color: isDark ? Colors.white : AppColors.slate900,
+            style: ContextualUsageTokens.title(
+              isDark ? Colors.white : AppColors.slate900,
+              weight: FontWeight.w600,
             ),
           ),
         ),

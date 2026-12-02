@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 
 /// Active recall typing input for Practice Step 2 (with first-letter hint
 /// and an escape hatch back to option chips).
@@ -45,7 +46,7 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
     final hint = context.tr(
       'contextual_usage_ui.type_word_hint',
       args: [widget.firstLetter],
-      fallback: 'Type word (${widget.firstLetter}...)',
+      fallback: 'Type the word (${widget.firstLetter}...)',
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -58,24 +59,22 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
                 controller: _ctrl,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _handleCheck(),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w700,
-                  color: widget.isDark ? Colors.white : AppColors.slate900,
+                style: ContextualUsageTokens.title(
+                  widget.isDark ? Colors.white : AppColors.slate900,
+                  weight: FontWeight.w600,
                 ),
                 decoration: InputDecoration(
                   hintText: hint,
                   filled: true,
-                  fillColor: widget.isDark
-                      ? AppColors.slate800
-                      : AppColors.slate50,
+                  fillColor: ContextualUsageTokens.innerSurface(widget.isDark),
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 12.w,
                     vertical: 12.h,
                   ),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(
+                      ContextualUsageTokens.innerRadius,
+                    ),
                     borderSide: BorderSide(
                       color: AppColors.indigo500.withValues(alpha: 0.45),
                     ),
@@ -92,7 +91,9 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
                 padding: EdgeInsets.symmetric(horizontal: 14.w),
                 decoration: BoxDecoration(
                   color: AppColors.indigo500,
-                  borderRadius: BorderRadius.circular(12.r),
+                  borderRadius: BorderRadius.circular(
+                    ContextualUsageTokens.innerRadius,
+                  ),
                 ),
                 alignment: Alignment.center,
                 child: Text(
@@ -100,11 +101,9 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
                     'contextual_usage_ui.check_word',
                     fallback: 'Check',
                   ),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
+                  style: ContextualUsageTokens.body(
+                    Colors.white,
+                    weight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -121,13 +120,9 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
               child: Text(
                 context.tr(
                   'contextual_usage_ui.show_choices',
-                  fallback: 'Show choices',
+                  fallback: 'Show options',
                 ),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: ContextualUsageTokens.label(AppColors.indigo500),
               ),
             ),
           ),

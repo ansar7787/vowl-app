@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 
 /// Tactile 3-stop scrubber allowing learners to slide or tap across real-world
 /// contexts for a word pair without test pressure.
@@ -35,10 +36,10 @@ class LearnContextScrubberBar extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
+        color: ContextualUsageTokens.cardSurface(isDark),
+        borderRadius: BorderRadius.circular(ContextualUsageTokens.cardRadius),
         border: Border.all(
           color: isDark ? AppColors.slate800 : AppColors.slate200,
         ),
@@ -55,40 +56,35 @@ class LearnContextScrubberBar extends StatelessWidget {
               Text(
                 context.tr(
                   'contextual_usage_ui.scrubber_header',
-                  fallback: 'SLIDE OR TAP SCENES',
+                  fallback: 'Examples',
                 ),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 10.5.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.7,
-                  color: isDark ? AppColors.slate400 : AppColors.slate500,
+                style: ContextualUsageTokens.label(
+                  ContextualUsageTokens.mutedText(isDark),
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
                   color: (allDone ? AppColors.emerald500 : AppColors.indigo500)
-                      .withValues(alpha: isDark ? 0.2 : 0.1),
-                  borderRadius: BorderRadius.circular(8.r),
+                      .withValues(alpha: isDark ? 0.18 : 0.1),
+                  borderRadius: BorderRadius.circular(
+                    ContextualUsageTokens.tagRadius,
+                  ),
                 ),
                 child: Text(
                   allDone
                       ? context.tr(
                           'contextual_usage_ui.explored_all',
                           args: ['$count'],
-                          fallback: 'All $count explored ✓',
+                          fallback: 'All $count viewed ✓',
                         )
                       : context.tr(
                           'contextual_usage_ui.explored_count',
                           args: ['${visitedIndices.length}', '$count'],
-                          fallback: '${visitedIndices.length}/$count explored',
+                          fallback: '${visitedIndices.length} of $count viewed',
                         ),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w700,
-                    color: allDone ? AppColors.emerald500 : AppColors.indigo500,
+                  style: ContextualUsageTokens.label(
+                    allDone ? AppColors.emerald500 : AppColors.indigo500,
                   ),
                 ),
               ),
@@ -113,7 +109,7 @@ class LearnContextScrubberBar extends StatelessWidget {
                       label: context.tr(
                         'contextual_usage_ui.scene_stop_a11y',
                         args: ['${i + 1}', scene.sceneLabel],
-                        fallback: 'Context scene ${i + 1}: ${scene.sceneLabel}',
+                        fallback: 'Example ${i + 1}: ${scene.sceneLabel}',
                       ),
                       selected: isSelected,
                       button: true,
@@ -169,19 +165,17 @@ class LearnContextScrubberBar extends StatelessWidget {
                                 scene.sceneLabel,
                                 textAlign: TextAlign.center,
                                 softWrap: true,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 11.5.sp,
-                                  fontWeight: isSelected
-                                      ? FontWeight.w700
-                                      : FontWeight.w600,
-                                  color: isSelected
+                                style: ContextualUsageTokens.label(
+                                  isSelected
                                       ? (isDark
                                             ? Colors.white
                                             : AppColors.slate900)
                                       : (isDark
                                             ? AppColors.slate300
                                             : AppColors.slate700),
+                                  weight: isSelected
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
                                 ),
                               ),
                             ),

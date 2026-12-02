@@ -6,6 +6,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 
 /// Shared Listen / Stop + optional Slow-speed TTS controls for Learn & Practice.
 class ContextAudioControls extends StatelessWidget {
@@ -45,7 +46,7 @@ class ContextAudioControls extends StatelessWidget {
           listenSemanticsLabel ??
           context.tr(
             'contextual_usage_ui.listen_sentence_a11y',
-            fallback: 'Listen to natural sentence',
+            fallback: 'Listen to sentence',
           );
 
       return Wrap(
@@ -59,7 +60,7 @@ class ContextAudioControls extends StatelessWidget {
               child: Semantics(
                 label: context.tr(
                   'contextual_usage_ui.slow_toggle_a11y',
-                  fallback: 'Toggle slow pronunciation',
+                  fallback: 'Play slowly',
                 ),
                 toggled: isSlowSpeech,
                 button: true,
@@ -67,20 +68,18 @@ class ContextAudioControls extends StatelessWidget {
                   key: slowButtonKey,
                   duration: const Duration(milliseconds: 160),
                   constraints: BoxConstraints(minWidth: 48.w, minHeight: 48.h),
-                  padding: EdgeInsets.symmetric(horizontal: 10.w),
+                  padding: EdgeInsets.symmetric(horizontal: 12.w),
                   decoration: BoxDecoration(
                     color: isSlowSpeech
                         ? AppColors.amber500.withValues(
-                            alpha: isDark ? 0.24 : 0.14,
+                            alpha: isDark ? 0.22 : 0.14,
                           )
-                        : (isDark
-                              ? AppColors.slate800
-                              : AppColors.slate100.withValues(alpha: 0.9)),
+                        : ContextualUsageTokens.innerSurface(isDark),
                     borderRadius: BorderRadius.circular(24.r),
                     border: Border.all(
                       color: isSlowSpeech
                           ? AppColors.amber500
-                          : (isDark ? AppColors.slate700 : AppColors.slate300),
+                          : ContextualUsageTokens.borderNeutral(isDark),
                     ),
                   ),
                   child: Row(
@@ -93,9 +92,7 @@ class ContextAudioControls extends StatelessWidget {
                             ? (isDark
                                   ? Colors.amber.shade300
                                   : Colors.amber.shade900)
-                            : (isDark
-                                  ? AppColors.slate300
-                                  : AppColors.slate700),
+                            : ContextualUsageTokens.mutedText(isDark),
                       ),
                       SizedBox(width: 4.w),
                       Flexible(
@@ -105,17 +102,12 @@ class ContextAudioControls extends StatelessWidget {
                             fallback: 'Slow',
                           ),
                           softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 11.5.sp,
-                            fontWeight: FontWeight.w700,
-                            color: isSlowSpeech
+                          style: ContextualUsageTokens.label(
+                            isSlowSpeech
                                 ? (isDark
                                       ? Colors.amber.shade200
                                       : Colors.amber.shade900)
-                                : (isDark
-                                      ? AppColors.slate300
-                                      : AppColors.slate700),
+                                : ContextualUsageTokens.mutedText(isDark),
                           ),
                         ),
                       ),
@@ -134,14 +126,14 @@ class ContextAudioControls extends StatelessWidget {
                 key: listenButtonKey,
                 duration: const Duration(milliseconds: 180),
                 constraints: BoxConstraints(minWidth: 48.w, minHeight: 48.h),
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
                 decoration: BoxDecoration(
                   color: accent.withValues(
-                    alpha: isSpeaking ? 0.28 : (isDark ? 0.2 : 0.1),
+                    alpha: isSpeaking ? 0.24 : (isDark ? 0.18 : 0.1),
                   ),
                   borderRadius: BorderRadius.circular(24.r),
                   border: Border.all(
-                    color: accent.withValues(alpha: isSpeaking ? 0.8 : 0.35),
+                    color: accent.withValues(alpha: isSpeaking ? 0.75 : 0.35),
                   ),
                 ),
                 child: Row(
@@ -152,19 +144,14 @@ class ContextAudioControls extends StatelessWidget {
                           ? Icons.graphic_eq_rounded
                           : Icons.volume_up_rounded,
                       color: accent,
-                      size: 20.r,
+                      size: 19.r,
                     ),
-                    SizedBox(width: 4.w),
+                    SizedBox(width: 5.w),
                     Flexible(
                       child: Text(
                         listenText,
                         softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 11.5.sp,
-                          fontWeight: FontWeight.w700,
-                          color: accent,
-                        ),
+                        style: ContextualUsageTokens.label(accent),
                       ),
                     ),
                   ],

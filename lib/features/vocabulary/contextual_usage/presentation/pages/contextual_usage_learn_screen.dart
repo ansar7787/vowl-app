@@ -12,6 +12,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_context_scrubber_bar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_scene_lens_card.dart';
 
@@ -114,7 +115,7 @@ class _ContextualUsageLearnScreenState
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final learnTitle = context.tr(
       'contextual_usage_ui.learn_title',
-      fallback: 'Context Scrubber',
+      fallback: 'Word Guide',
     );
 
     return ValueListenableBuilder<bool>(
@@ -146,7 +147,7 @@ class _ContextualUsageLearnScreenState
                       error ??
                       context.tr(
                         'contextual_usage_ui.no_learn_available',
-                        fallback: 'No learning content available.',
+                        fallback: 'No examples available.',
                       ),
                   primaryColor: AppColors.indigo500,
                   onRetry: () => _controller.loadLearn(
@@ -205,7 +206,7 @@ class _ContextualUsageLearnScreenState
                         'contextual_usage_ui.explore_stops_toast',
                         args: ['${item.scenes.length}'],
                         fallback:
-                            'Explore all ${item.scenes.length} context stops above first.',
+                            'Check all ${item.scenes.length} examples above first.',
                       ),
                       type: CustomSnackBarType.info,
                     );
@@ -291,10 +292,10 @@ class _PairHeaderCard extends StatelessWidget {
     final pairText = item.wordPair.join('  vs.  ');
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(14.w),
+      padding: ContextualUsageTokens.cardPadding,
       decoration: BoxDecoration(
         color: AppColors.indigo500.withValues(alpha: isDark ? 0.16 : 0.08),
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(ContextualUsageTokens.cardRadius),
         border: Border.all(color: AppColors.indigo500.withValues(alpha: 0.3)),
       ),
       child: Column(
@@ -306,65 +307,58 @@ class _PairHeaderCard extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
                   color: AppColors.indigo500,
-                  borderRadius: BorderRadius.circular(8.r),
+                  borderRadius: BorderRadius.circular(
+                    ContextualUsageTokens.tagRadius,
+                  ),
                 ),
                 child: Text(
-                  '${item.cefr} • ${itemIndex + 1}/$totalItems',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                  ),
+                  '${item.cefr} · ${itemIndex + 1}/$totalItems',
+                  style: ContextualUsageTokens.label(Colors.white),
                 ),
               ),
               if (item.register != null && item.register!.trim().isNotEmpty)
                 Container(
                   key: const Key('learn_register_pill'),
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 4.h,
+                  ),
                   decoration: BoxDecoration(
                     color: (isDark ? AppColors.slate800 : Colors.white)
-                        .withValues(alpha: 0.85),
-                    borderRadius: BorderRadius.circular(8.r),
+                        .withValues(alpha: 0.9),
+                    borderRadius: BorderRadius.circular(
+                      ContextualUsageTokens.tagRadius,
+                    ),
                     border: Border.all(
                       color: AppColors.indigo500.withValues(alpha: 0.28),
                     ),
                   ),
                   child: Text(
                     item.register!,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 10.5.sp,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? AppColors.slate200 : AppColors.indigo600,
+                    style: ContextualUsageTokens.label(
+                      isDark ? AppColors.slate200 : AppColors.indigo600,
+                      weight: FontWeight.w500,
                     ),
                   ),
                 ),
               Text(
                 pairText,
                 softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 17.sp,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white : AppColors.slate900,
+                style: ContextualUsageTokens.pairTitle(
+                  isDark ? Colors.white : AppColors.slate900,
                 ),
               ),
             ],
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 10.h),
           Text(
             item.headlineRule,
             softWrap: true,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 13.5.sp,
-              height: 1.4,
-              fontWeight: FontWeight.w500,
-              color: isDark ? Colors.white70 : AppColors.slate700,
+            style: ContextualUsageTokens.body(
+              isDark ? Colors.white70 : AppColors.slate700,
             ),
           ),
         ],
