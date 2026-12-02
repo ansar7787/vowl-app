@@ -7,9 +7,13 @@ import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_mastery_claim_card.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_mastery_hud_bar.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_mastery_review_panel.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
@@ -43,6 +47,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
 
   final AcademicWordMasteryController _controller =
       AcademicWordMasteryController();
+  final AcademicWordProgressStore _progressStore = AcademicWordProgressStore();
   final ValueNotifier<int> _shakeCount = ValueNotifier(0);
   late ThemeResult _cachedTheme;
   VocabularyQuest? _lastQuest;
@@ -56,6 +61,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
       AcademicWordConstants.category,
       level: widget.level,
     );
+    _progressStore.load();
     initVocabularyGame();
   }
 
@@ -72,10 +78,23 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
 
   @override
   void dispose() {
+    if (di.sl.isRegistered<TtsService>()) {
+      try {
+        di.sl<TtsService>().stop();
+      } catch (_) {}
+    }
     _shakeCount.dispose();
+    _progressStore.dispose();
     _controller.dispose();
     disposeVocabularyGame();
     super.dispose();
+  }
+
+  void _speak(String text) {
+    if (text.trim().isEmpty || !di.sl.isRegistered<TtsService>()) return;
+    try {
+      di.sl<TtsService>().speak(text);
+    } catch (_) {}
   }
 
   @override
@@ -108,6 +127,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
     } else {
       hapticService.error();
       _shakeCount.value = _shakeCount.value + 1;
+      _progressStore.recordMiss(quest.word ?? '', widget.level);
       final selectedWord =
           (quest.options != null && index < quest.options!.length)
           ? quest.options![index]
@@ -116,14 +136,33 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
     }
   }
 
+  void _handleStage1BlindSubmit(String typedWord, VocabularyQuest quest) {
+    if (isAnsweredNotifier.value || _controller.stage1Locked.value) return;
+    final matched = _controller.submitStage1Word(typedWord, quest);
+    if (matched) {
+      hapticService.success();
+      isFirstStagePassedNotifier.value = true;
+    } else {
+      hapticService.error();
+      _shakeCount.value = _shakeCount.value + 1;
+      _progressStore.recordMiss(quest.word ?? '', widget.level);
+      submitWrongAnswer(quest: quest, userAnswer: typedWord);
+    }
+  }
+
   void _handleStage2Verdict(bool validSelected, VocabularyQuest quest) {
     if (isAnsweredNotifier.value || !_controller.stage1Locked.value) return;
 
     final passed = _controller.submitStage2Verdict(validSelected, quest);
     if (passed) {
+      _progressStore.recordCleanVerdict(
+        quest.word ?? '',
+        _controller.comboStreak.value,
+      );
       submitCorrectAnswer();
     } else {
       _shakeCount.value = _shakeCount.value + 1;
+      _progressStore.recordMiss(quest.word ?? '', widget.level);
       submitWrongAnswer(
         quest: quest,
         userAnswer: validSelected ? 'VALID' : 'FLAWED',
@@ -135,6 +174,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
     if (isAnsweredNotifier.value) return;
     _controller.recordTimeout();
     _shakeCount.value = _shakeCount.value + 1;
+    _progressStore.recordMiss(quest.word ?? '', widget.level);
     submitWrongAnswer(quest: quest, userAnswer: 'TIME_UP');
   }
 
@@ -226,6 +266,9 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
             _controller.eliminatedOptionIndex,
             _controller.stage2Choice,
             _controller.comboStreak,
+            _controller.blindRecallMode,
+            _progressStore.totalCleanClears,
+            _progressStore.weakWords,
             _shakeCount,
           ]),
           builder: (context, _) {
@@ -272,11 +315,12 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            _MasteryHudRow(
+                            AcademicMasteryHudBar(
                               timerKey: timerKey,
                               primaryColor: _cachedTheme.primaryColor,
                               streak: _controller.comboStreak.value,
                               multiplier: _controller.multiplier,
+                              rank: _progressStore.rank,
                               onTimeUp: () => _handleTimeUp(quest),
                             ),
                             SizedBox(height: 12.h),
@@ -290,7 +334,19 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
                                   _controller.wrongOptionIndex.value,
                               eliminatedOptionIndex:
                                   _controller.eliminatedOptionIndex.value,
+                              isWeakTarget: _progressStore.isWeakWord(
+                                quest.word ?? '',
+                              ),
+                              blindRecallMode:
+                                  _controller.blindRecallMode.value,
                               onOptionTap: (i) => _handleStage1Tap(i, quest),
+                              onToggleBlindRecall:
+                                  _controller.toggleBlindRecall,
+                              onSubmitBlindWord: (w) =>
+                                  _handleStage1BlindSubmit(w, quest),
+                              onSpeakLocked: () => _speak(
+                                quest.contextSentence ?? quest.passage ?? '',
+                              ),
                             ),
                             if (_controller.stage1Locked.value) ...[
                               SizedBox(height: 12.h),
@@ -302,6 +358,11 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
                                 selectedValid: _controller.stage2Choice.value,
                                 onVerdict: (valid) =>
                                     _handleStage2Verdict(valid, quest),
+                                onSpeakClaim: () => _speak(
+                                  _controller
+                                      .getReviewClaim(quest)
+                                      .claimSentence,
+                                ),
                               ),
                             ],
                             SizedBox(height: 24.h),
@@ -313,75 +374,6 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
           },
         );
       },
-    );
-  }
-}
-
-class _MasteryHudRow extends StatelessWidget {
-  final GlobalKey<SpeedChallengeTimerState>? timerKey;
-  final Color primaryColor;
-  final int streak;
-  final int multiplier;
-  final VoidCallback onTimeUp;
-
-  const _MasteryHudRow({
-    required this.timerKey,
-    required this.primaryColor,
-    required this.streak,
-    required this.multiplier,
-    required this.onTimeUp,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final hasCombo = multiplier > 1;
-    final pillColor = hasCombo
-        ? AcademicWordPalette.cautionAmber
-        : primaryColor;
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: SpeedChallengeTimer(
-            key: timerKey,
-            durationSeconds: AcademicWordConstants.masterySecondsPerQuest,
-            primaryColor: primaryColor,
-            onTimeUp: onTimeUp,
-          ),
-        ),
-        SizedBox(width: 12.w),
-        Container(
-          key: const Key('academic_mastery_streak_pill'),
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-          decoration: BoxDecoration(
-            color: pillColor.withValues(alpha: isDark ? 0.2 : 0.12),
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: pillColor.withValues(alpha: 0.4)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.local_fire_department_rounded,
-                size: 16.r,
-                color: pillColor,
-              ),
-              SizedBox(width: 4.w),
-              Text(
-                '$streak • ${multiplier}x',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w800,
-                  color: pillColor,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

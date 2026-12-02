@@ -66,3 +66,42 @@ class AcademicWordCalloutBanner extends StatelessWidget {
     );
   }
 }
+
+/// Shared rounded tag pill used across Learn, Practice, and Mastery headers.
+class AcademicWordBadgePill extends StatelessWidget {
+  final String label;
+  final Color color;
+  final bool showBorder;
+
+  const AcademicWordBadgePill({
+    super.key,
+    required this.label,
+    required this.color,
+    this.showBorder = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: isDark ? 0.18 : 0.1),
+        borderRadius: BorderRadius.circular(10.r),
+        border: showBorder
+            ? Border.all(color: color.withValues(alpha: 0.35))
+            : null,
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontFamily: 'Outfit',
+          fontSize: 10.5.sp,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.6,
+          color: color,
+        ),
+      ),
+    );
+  }
+}

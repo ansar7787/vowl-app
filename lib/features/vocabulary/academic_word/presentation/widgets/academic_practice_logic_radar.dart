@@ -17,6 +17,7 @@ class AcademicPracticeLogicRadar extends StatelessWidget {
   final bool isCorrect;
   final ValueChanged<int> onTokenTap;
   final ValueChanged<String> onRepairTap;
+  final VoidCallback? onSpeakRepaired;
 
   const AcademicPracticeLogicRadar({
     super.key,
@@ -29,6 +30,7 @@ class AcademicPracticeLogicRadar extends StatelessWidget {
     required this.isCorrect,
     required this.onTokenTap,
     required this.onRepairTap,
+    this.onSpeakRepaired,
   });
 
   @override
@@ -174,16 +176,65 @@ class AcademicPracticeLogicRadar extends StatelessWidget {
           ),
         ),
         if (flawSpotted) ...[
-          SizedBox(height: 16.h),
-          Text(
-            '2. PICK THE LOGICAL REPAIR WORD:',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 10.5.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.7,
-              color: AcademicWordPalette.validEmerald,
-            ),
+          SizedBox(height: 12.h),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '2. PICK THE LOGICAL REPAIR WORD:',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 10.5.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.7,
+                    color: AcademicWordPalette.validEmerald,
+                  ),
+                ),
+              ),
+              if (selectedRepair != null && onSpeakRepaired != null)
+                Semantics(
+                  button: true,
+                  label: 'Hear repaired sentence aloud',
+                  child: ScaleButton(
+                    key: const Key('practice_radar_speak_btn'),
+                    debounceDuration: const Duration(milliseconds: 120),
+                    onTap: onSpeakRepaired,
+                    child: Container(
+                      constraints: const BoxConstraints(
+                        minWidth: AcademicWordConstants.minTouchTarget,
+                        minHeight: AcademicWordConstants.minTouchTarget,
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 10.w),
+                      decoration: BoxDecoration(
+                        color: primaryColor.withValues(
+                          alpha: isDark ? 0.2 : 0.12,
+                        ),
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.volume_up_rounded,
+                            size: 18.r,
+                            color: primaryColor,
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            'Hear',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w700,
+                              color: primaryColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
           SizedBox(height: 8.h),
           _buildRepairRow(isDark, reduceMotion),

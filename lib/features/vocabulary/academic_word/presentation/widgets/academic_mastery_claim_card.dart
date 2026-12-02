@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_mastery_blind_recall.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_callout_banner.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
 /// Stage 1 card for Mastery ("Peer Review Blitz"):
-/// displays the manuscript claim with inline slot + 4 instant-commit option cards.
+/// displays the manuscript claim with inline slot + 4 instant-commit option cards or Pro Recall.
 class AcademicMasteryClaimCard extends StatelessWidget {
   final VocabularyQuest quest;
   final Color primaryColor;
@@ -14,7 +16,12 @@ class AcademicMasteryClaimCard extends StatelessWidget {
   final bool? isCorrect;
   final int? wrongOptionIndex;
   final int? eliminatedOptionIndex;
+  final bool isWeakTarget;
+  final bool blindRecallMode;
   final ValueChanged<int> onOptionTap;
+  final VoidCallback? onToggleBlindRecall;
+  final ValueChanged<String>? onSubmitBlindWord;
+  final VoidCallback? onSpeakLocked;
 
   const AcademicMasteryClaimCard({
     super.key,
@@ -25,7 +32,12 @@ class AcademicMasteryClaimCard extends StatelessWidget {
     required this.isCorrect,
     required this.wrongOptionIndex,
     required this.eliminatedOptionIndex,
+    this.isWeakTarget = false,
+    this.blindRecallMode = false,
     required this.onOptionTap,
+    this.onToggleBlindRecall,
+    this.onSubmitBlindWord,
+    this.onSpeakLocked,
   });
 
   @override
@@ -68,57 +80,51 @@ class AcademicMasteryClaimCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              Wrap(
+                spacing: 8.w,
+                runSpacing: 6.h,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Flexible(
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 4.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: primaryColor.withValues(
-                          alpha: isDark ? 0.18 : 0.1,
+                  AcademicWordBadgePill(
+                    label: fieldLabel,
+                    color: primaryColor,
+                    showBorder: false,
+                  ),
+                  AcademicWordBadgePill(
+                    key: const Key('academic_mastery_stamp_label'),
+                    label: stampLabel,
+                    color: stampColor,
+                  ),
+                  if (isWeakTarget)
+                    const AcademicWordBadgePill(
+                      key: Key('academic_mastery_weak_pill'),
+                      label: 'REVIEW',
+                      color: AcademicWordPalette.flawRose,
+                      showBorder: false,
+                    ),
+                  if (stage1Locked && onSpeakLocked != null)
+                    ScaleButton(
+                      key: const Key('academic_mastery_speak_locked_btn'),
+                      debounceDuration: const Duration(milliseconds: 120),
+                      onTap: onSpeakLocked,
+                      child: Container(
+                        constraints: const BoxConstraints(
+                          minWidth: AcademicWordConstants.minTouchTarget,
+                          minHeight: AcademicWordConstants.minTouchTarget,
                         ),
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                      child: Text(
-                        fieldLabel,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 10.5.sp,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.6,
+                        decoration: BoxDecoration(
+                          color: primaryColor.withValues(
+                            alpha: isDark ? 0.18 : 0.1,
+                          ),
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
+                        child: Icon(
+                          Icons.volume_up_rounded,
+                          size: 19.r,
                           color: primaryColor,
                         ),
                       ),
                     ),
-                  ),
-                  SizedBox(width: 8.w),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: stampColor.withValues(alpha: isDark ? 0.2 : 0.12),
-                      borderRadius: BorderRadius.circular(10.r),
-                      border: Border.all(
-                        color: stampColor.withValues(alpha: 0.45),
-                      ),
-                    ),
-                    child: Text(
-                      stampLabel,
-                      key: const Key('academic_mastery_stamp_label'),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.6,
-                        color: stampColor,
-                      ),
-                    ),
-                  ),
                 ],
               ),
               SizedBox(height: 12.h),
@@ -128,18 +134,66 @@ class AcademicMasteryClaimCard extends StatelessWidget {
         ),
         if (!stage1Locked && options.isNotEmpty) ...[
           SizedBox(height: 14.h),
-          Text(
-            'STEP 1 • LOCK THE PRECISE TERM INTO THE MANUSCRIPT:',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 10.5.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.7,
-              color: AcademicWordPalette.secondaryText(isDark),
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'STEP 1 • LOCK THE PRECISE TERM INTO THE MANUSCRIPT:',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 10.5.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.7,
+                    color: AcademicWordPalette.secondaryText(isDark),
+                  ),
+                ),
+              ),
+              if (onToggleBlindRecall != null)
+                ScaleButton(
+                  key: const Key('academic_mastery_toggle_recall_btn'),
+                  debounceDuration: const Duration(milliseconds: 120),
+                  onTap: onToggleBlindRecall,
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minHeight: AcademicWordConstants.minTouchTarget,
+                    ),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 8.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color:
+                          (blindRecallMode
+                                  ? AcademicWordPalette.infoIndigo
+                                  : primaryColor)
+                              .withValues(alpha: isDark ? 0.2 : 0.1),
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    child: Text(
+                      blindRecallMode ? 'Word Cards' : 'Pro Recall',
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w800,
+                        color: blindRecallMode
+                            ? AcademicWordPalette.infoIndigo
+                            : primaryColor,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
           SizedBox(height: 10.h),
-          _buildOptionGrid(options, isDark),
+          if (blindRecallMode && onSubmitBlindWord != null)
+            AcademicMasteryBlindRecall(
+              targetWord: quest.correctAnswer ?? quest.word ?? '',
+              primaryColor: primaryColor,
+              isDisabled: isAnswered,
+              onWordCompleted: onSubmitBlindWord!,
+            )
+          else
+            _buildOptionGrid(options, isDark),
         ],
       ],
     );

@@ -14,6 +14,7 @@ class AcademicMasteryReviewPanel extends StatefulWidget {
   final bool? isCorrect;
   final bool? selectedValid;
   final ValueChanged<bool> onVerdict;
+  final VoidCallback? onSpeakClaim;
 
   const AcademicMasteryReviewPanel({
     super.key,
@@ -23,6 +24,7 @@ class AcademicMasteryReviewPanel extends StatefulWidget {
     required this.isCorrect,
     required this.selectedValid,
     required this.onVerdict,
+    this.onSpeakClaim,
   });
 
   @override
@@ -107,6 +109,33 @@ class _AcademicMasteryReviewPanelState
                       fontSize: 10.sp,
                       fontWeight: FontWeight.w800,
                       color: activeBorderColor,
+                    ),
+                  ),
+                )
+              else if (widget.onSpeakClaim != null)
+                Semantics(
+                  button: true,
+                  label: 'Hear review claim aloud',
+                  child: ScaleButton(
+                    key: const Key('academic_mastery_speak_review_btn'),
+                    debounceDuration: const Duration(milliseconds: 120),
+                    onTap: widget.onSpeakClaim,
+                    child: Container(
+                      constraints: const BoxConstraints(
+                        minWidth: AcademicWordConstants.minTouchTarget,
+                        minHeight: AcademicWordConstants.minTouchTarget,
+                      ),
+                      decoration: BoxDecoration(
+                        color: widget.primaryColor.withValues(
+                          alpha: isDark ? 0.18 : 0.1,
+                        ),
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Icon(
+                        Icons.volume_up_rounded,
+                        size: 20.r,
+                        color: widget.primaryColor,
+                      ),
                     ),
                   ),
                 ),

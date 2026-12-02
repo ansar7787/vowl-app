@@ -181,6 +181,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      // Toggle Hide Word to self-test recall -> masks word, then restores
+      await tester.tap(find.byKey(const Key('academic_learn_hide_word_btn')));
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(find.text('_____'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('academic_learn_hide_word_btn')));
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(find.text('METHOD'), findsOneWidget);
+
       // Tap syllable pill -> triggers TTS
       await tester.tap(find.byKey(const Key('academic_learn_syllable_0')));
       await tester.pump(const Duration(milliseconds: 600));

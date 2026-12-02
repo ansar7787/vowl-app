@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_word_callout_banner.dart';
 
 /// Header hero card + interactive 3-part semantic Logic Strip for Learn.
 class AcademicLearnLogicStrip extends StatelessWidget {
@@ -15,6 +16,9 @@ class AcademicLearnLogicStrip extends StatelessWidget {
   final ValueChanged<int> onSlotSelected;
   final VoidCallback onSpeakWord;
   final ValueChanged<int> onSpeakSyllable;
+  final bool isWeakTarget;
+  final bool hideWordForRecall;
+  final VoidCallback? onToggleHideWord;
 
   const AcademicLearnLogicStrip({
     super.key,
@@ -25,6 +29,9 @@ class AcademicLearnLogicStrip extends StatelessWidget {
     required this.onSlotSelected,
     required this.onSpeakWord,
     required this.onSpeakSyllable,
+    this.isWeakTarget = false,
+    this.hideWordForRecall = false,
+    this.onToggleHideWord,
   });
 
   @override
@@ -35,7 +42,13 @@ class AcademicLearnLogicStrip extends StatelessWidget {
         VowlMotion.lowAnimationModeOverride.value;
 
     final strip = item.logicStrip;
-    final slotTitles = [strip.subject, strip.action, strip.target];
+    final maskedAction = hideWordForRecall
+        ? strip.action.replaceAll(
+            RegExp('\\b${RegExp.escape(item.word)}\\b', caseSensitive: false),
+            '_____',
+          )
+        : strip.action;
+    final slotTitles = [strip.subject, maskedAction, strip.target];
     final slotRoles = [strip.subjectRole, strip.actionRole, strip.targetRole];
     const slotLabels = [
       '1. WHO / WHAT',
@@ -65,21 +78,55 @@ class AcademicLearnLogicStrip extends StatelessWidget {
                   spacing: 8.w,
                   runSpacing: 6.h,
                   children: [
-                    _BadgePill(
+                    AcademicWordBadgePill(
                       label:
                           '${item.cefr} • ${item.academicField.toUpperCase()}',
                       color: primaryColor,
-                      isDark: isDark,
                     ),
-                    _BadgePill(
+                    AcademicWordBadgePill(
                       label: item.partOfSpeech.toUpperCase(),
                       color: AcademicWordPalette.infoIndigo,
-                      isDark: isDark,
                     ),
+                    if (isWeakTarget)
+                      const AcademicWordBadgePill(
+                        label: 'REVIEW TARGET',
+                        color: AcademicWordPalette.flawRose,
+                      ),
                   ],
                 ),
               ),
               SizedBox(width: 8.w),
+              if (onToggleHideWord != null) ...[
+                Semantics(
+                  button: true,
+                  label: hideWordForRecall
+                      ? 'Show word'
+                      : 'Hide word to test recall',
+                  child: ScaleButton(
+                    key: const Key('academic_learn_hide_word_btn'),
+                    debounceDuration: const Duration(milliseconds: 120),
+                    onTap: onToggleHideWord,
+                    child: Container(
+                      constraints: const BoxConstraints(
+                        minWidth: AcademicWordConstants.minTouchTarget,
+                        minHeight: AcademicWordConstants.minTouchTarget,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AcademicWordPalette.cardSubSurface(isDark),
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Icon(
+                        hideWordForRecall
+                            ? Icons.visibility_rounded
+                            : Icons.visibility_off_rounded,
+                        color: AcademicWordPalette.secondaryText(isDark),
+                        size: 20.r,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 6.w),
+              ],
               Semantics(
                 button: true,
                 label: 'Hear pronunciation of ${item.word}',
@@ -111,7 +158,7 @@ class AcademicLearnLogicStrip extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           Text(
-            item.word,
+            hideWordForRecall ? '_____' : item.word,
             key: const Key('academic_learn_word_title'),
             style: TextStyle(
               fontFamily: 'Outfit',
@@ -336,39 +383,5 @@ class AcademicLearnLogicStrip extends StatelessWidget {
           duration: 280.ms,
           curve: Curves.easeOutCubic,
         );
-  }
-}
-
-class _BadgePill extends StatelessWidget {
-  final String label;
-  final Color color;
-  final bool isDark;
-
-  const _BadgePill({
-    required this.label,
-    required this.color,
-    required this.isDark,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: isDark ? 0.18 : 0.1),
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontFamily: 'Outfit',
-          fontSize: 11.sp,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 0.5,
-          color: color,
-        ),
-      ),
-    );
   }
 }

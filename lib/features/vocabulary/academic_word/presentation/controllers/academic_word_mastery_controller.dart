@@ -27,6 +27,9 @@ class AcademicWordMasteryController {
   /// Consecutive clean quest clears in the current Mastery session.
   final ValueNotifier<int> comboStreak = ValueNotifier(0);
 
+  /// Whether Stage 1 uses Pro Recall (zero-options letter assembly) vs 4-card snap.
+  final ValueNotifier<bool> blindRecallMode = ValueNotifier(false);
+
   /// Cached Stage-2 claim for the active quest.
   AcademicReviewClaim? _cachedClaim;
   String? _cachedQuestId;
@@ -89,6 +92,30 @@ class AcademicWordMasteryController {
     }
   }
 
+  /// Evaluates Stage 1 zero-options spelling input. Returns `true` if exact word matched.
+  bool submitStage1Word(String typedWord, VocabularyQuest quest) {
+    if (stage1Locked.value) return false;
+    final chosen = typedWord.trim().toLowerCase();
+    final expected = (quest.correctAnswer ?? quest.word ?? '')
+        .trim()
+        .toLowerCase();
+    final matched = expected.isNotEmpty && chosen == expected;
+    if (matched) {
+      wrongOptionIndex.value = null;
+      stage1Locked.value = true;
+      return true;
+    }
+    wrongOptionIndex.value = -1;
+    answeredInStage2.value = false;
+    comboStreak.value = 0;
+    return false;
+  }
+
+  void toggleBlindRecall() {
+    if (stage1Locked.value) return;
+    blindRecallMode.value = !blindRecallMode.value;
+  }
+
   /// Evaluates Stage 2 Reviewer Verdict (`validSelected`: true=Publish Valid, false=Flag Flaw).
   bool submitStage2Verdict(bool validSelected, VocabularyQuest quest) {
     final claim = getReviewClaim(quest);
@@ -125,5 +152,6 @@ class AcademicWordMasteryController {
     answeredInStage2.dispose();
     stage2Choice.dispose();
     comboStreak.dispose();
+    blindRecallMode.dispose();
   }
 }

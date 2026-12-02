@@ -332,7 +332,35 @@ void main() {
         find.byKey(const Key('academic_mastery_streak_pill')),
         findsOneWidget,
       );
+      expect(
+        find.byKey(const Key('academic_mastery_rank_badge')),
+        findsOneWidget,
+      );
+      expect(find.text('DESK INTERN'), findsOneWidget);
       expect(find.text('UNDER REVIEW'), findsOneWidget);
+
+      // Toggle Pro Recall -> displays zero-options letter tiles, then toggle back cleanly
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.ensureVisible(
+        find.byKey(const Key('academic_mastery_toggle_recall_btn')),
+      );
+      await tester.tap(
+        find.byKey(const Key('academic_mastery_toggle_recall_btn')),
+        warnIfMissed: false,
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(
+        find.byKey(const Key('academic_mastery_blind_recall')),
+        findsOneWidget,
+      );
+      await tester.ensureVisible(
+        find.byKey(const Key('academic_mastery_toggle_recall_btn')),
+      );
+      await tester.tap(
+        find.byKey(const Key('academic_mastery_toggle_recall_btn')),
+        warnIfMissed: false,
+      );
+      await tester.pump(const Duration(milliseconds: 200));
 
       // Tap Stage 1 correct option -> locks Stage 1 & reveals Stage 2
       await tester.tap(find.byKey(const Key('academic_mastery_option_0')));

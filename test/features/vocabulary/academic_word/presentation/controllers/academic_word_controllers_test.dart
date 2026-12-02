@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_learn_controller.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_mastery_controller.dart';
@@ -275,6 +277,46 @@ void main() {
         controller.submitStage1Option(0, quest);
         controller.submitStage2Verdict(false, quest);
         expect(controller.multiplier, 3);
+
+        controller.resetForQuestion();
+        controller.toggleBlindRecall();
+        expect(controller.blindRecallMode.value, isTrue);
+        expect(controller.submitStage1Word('RUMOR', quest), isFalse);
+        expect(controller.submitStage1Word('method', quest), isTrue);
+        expect(controller.stage1Locked.value, isTrue);
+      },
+    );
+  });
+
+  group('AcademicWordProgressStore', () {
+    test(
+      'persists weak-word SRS schedule and advances EditorialRank on clean verdicts',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final store = AcademicWordProgressStore();
+        await store.load();
+
+        expect(store.rank, EditorialRank.deskIntern);
+        expect(store.isWeakWord('METHOD'), isFalse);
+
+        await store.recordMiss('METHOD', 1, nowMs: 1000);
+        expect(store.isWeakWord('METHOD'), isTrue);
+        await store.recordMiss('METHOD', 1, nowMs: 2000);
+        expect(store.dueWeakWords(2000).single.word, 'METHOD');
+
+        // 10 clean clears -> Junior Reviewer, clears single miss step
+        for (var i = 1; i <= 10; i++) {
+          await store.recordCleanVerdict('DATA', i);
+        }
+        expect(store.rank, EditorialRank.juniorReviewer);
+        expect(store.bestStreak.value, 10);
+
+        final reloaded = AcademicWordProgressStore();
+        await reloaded.load();
+        expect(reloaded.rank, EditorialRank.juniorReviewer);
+        expect(reloaded.isWeakWord('METHOD'), isTrue);
+        store.dispose();
+        reloaded.dispose();
       },
     );
   });

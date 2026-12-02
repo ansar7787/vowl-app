@@ -30,6 +30,9 @@ class AcademicWordLearnController {
   /// Tracks which words have been explored (visited or check answered).
   final ValueNotifier<Set<int>> exploredIndices = ValueNotifier({0});
 
+  /// Masks the target word in Logic Strip so learners can self-test recall.
+  final ValueNotifier<bool> hideWordForRecall = ValueNotifier(false);
+
   AcademicWordLearnController({
     AcademicWordRepository? repository,
     AcademicLearnLoader? loader,
@@ -82,6 +85,10 @@ class AcademicWordLearnController {
     quickCheckSelected.value = optionIndex;
   }
 
+  void toggleHideWordForRecall() {
+    hideWordForRecall.value = !hideWordForRecall.value;
+  }
+
   void nextWord() {
     if (currentIndex.value < items.value.length - 1) {
       final next = currentIndex.value + 1;
@@ -103,6 +110,7 @@ class AcademicWordLearnController {
     activeLensTab.value = 0;
     speakingSyllable.value = null;
     quickCheckSelected.value = null;
+    hideWordForRecall.value = false;
   }
 
   void dispose() {
@@ -115,5 +123,6 @@ class AcademicWordLearnController {
     speakingSyllable.dispose();
     quickCheckSelected.dispose();
     exploredIndices.dispose();
+    hideWordForRecall.dispose();
   }
 }

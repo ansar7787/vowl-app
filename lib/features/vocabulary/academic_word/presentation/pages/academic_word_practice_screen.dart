@@ -12,6 +12,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
+import 'package:vowl/features/vocabulary/academic_word/presentation/academic_word_tts.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_practice_controller.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_practice_case_pairing.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/widgets/academic_practice_clause_skeleton.dart';
@@ -64,6 +65,7 @@ class _AcademicWordPracticeScreenState
 
   @override
   void dispose() {
+    AcademicWordTts.stop();
     _shakeCount.dispose();
     _scrollController.dispose();
     _controller.dispose();
@@ -231,7 +233,6 @@ class _AcademicWordPracticeScreenState
       );
     }
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final feedback = _controller.feedbackMessage.value;
     final hasChecked = _controller.hasChecked.value;
     final isCorrect = _controller.isCorrect.value;
@@ -265,27 +266,10 @@ class _AcademicWordPracticeScreenState
                 ),
                 SizedBox(width: 8.w),
                 Flexible(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: primaryColor.withValues(
-                        alpha: isDark ? 0.16 : 0.09,
-                      ),
-                      borderRadius: BorderRadius.circular(10.r),
-                    ),
-                    child: Text(
-                      '${ex.word} • ${ex.academicField}',
-                      textAlign: TextAlign.right,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w700,
-                        color: primaryColor,
-                      ),
-                    ),
+                  child: AcademicWordBadgePill(
+                    label: '${ex.word} • ${ex.academicField}',
+                    color: primaryColor,
+                    showBorder: false,
                   ),
                 ),
               ],
@@ -367,6 +351,13 @@ class _AcademicWordPracticeScreenState
             _hapticSelection();
             _controller.removeAssembledChunkAt(pos);
           },
+          onSpeakSentence: () {
+            _hapticSelection();
+            final text = _controller.assembledChunkIndices.value
+                .map((i) => _controller.shuffledChunks.value[i])
+                .join(' ');
+            AcademicWordTts.speak(text);
+          },
         );
       case LogicRadarExercise r:
         return AcademicPracticeLogicRadar(
@@ -387,6 +378,14 @@ class _AcademicWordPracticeScreenState
           onRepairTap: (repair) {
             _hapticSelection();
             _controller.selectRepairOption(repair);
+          },
+          onSpeakRepaired: () {
+            _hapticSelection();
+            final repair = _controller.selectedRepair.value;
+            final text = r.tokens
+                .map((t) => (t.isFlawed && repair != null) ? repair : t.text)
+                .join(' ');
+            AcademicWordTts.speak(text);
           },
         );
     }

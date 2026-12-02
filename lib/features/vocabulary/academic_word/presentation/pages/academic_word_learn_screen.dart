@@ -12,6 +12,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/presentation/controllers/academic_word_learn_controller.dart';
@@ -42,6 +43,7 @@ class AcademicWordLearnScreen extends StatefulWidget {
 
 class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
   late final AcademicWordLearnController _controller;
+  final AcademicWordProgressStore _progressStore = AcademicWordProgressStore();
   final ScrollController _scrollController = ScrollController();
   Timer? _syllableTimer;
 
@@ -59,6 +61,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
       repository: repo,
       loader: widget.loader,
     );
+    _progressStore.load();
     _controller.load(widget.level);
   }
 
@@ -71,6 +74,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
       } catch (_) {}
     }
     _scrollController.dispose();
+    _progressStore.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -166,6 +170,8 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
         _controller.activeLensTab,
         _controller.speakingSyllable,
         _controller.quickCheckSelected,
+        _controller.hideWordForRecall,
+        _progressStore.weakWords,
       ]),
       builder: (context, _) {
         final isLoading = _controller.isLoading.value;
@@ -245,6 +251,12 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
           primaryColor: primaryColor,
           activeStripSlot: _controller.activeStripSlot.value,
           speakingSyllable: _controller.speakingSyllable.value,
+          isWeakTarget: _progressStore.isWeakWord(item.word),
+          hideWordForRecall: _controller.hideWordForRecall.value,
+          onToggleHideWord: () {
+            _hapticSelection();
+            _controller.toggleHideWordForRecall();
+          },
           onSlotSelected: (slot) => _handleStripTap(item, slot),
           onSpeakWord: () {
             _hapticSelection();

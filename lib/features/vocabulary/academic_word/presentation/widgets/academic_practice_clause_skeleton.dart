@@ -14,6 +14,7 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
   final bool isCorrect;
   final ValueChanged<int> onAvailableTap;
   final ValueChanged<int> onRemoveAt;
+  final VoidCallback? onSpeakSentence;
 
   const AcademicPracticeClauseSkeleton({
     super.key,
@@ -25,6 +26,7 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
     required this.isCorrect,
     required this.onAvailableTap,
     required this.onRemoveAt,
+    this.onSpeakSentence,
   });
 
   @override
@@ -198,6 +200,56 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
                   }),
                 ),
         ),
+        if (assembledIndices.length == shuffledChunks.length &&
+            shuffledChunks.isNotEmpty &&
+            onSpeakSentence != null) ...[
+          SizedBox(height: 10.h),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Semantics(
+              button: true,
+              label: 'Hear assembled sentence aloud',
+              child: ScaleButton(
+                key: const Key('practice_skeleton_speak_btn'),
+                debounceDuration: const Duration(milliseconds: 120),
+                onTap: onSpeakSentence,
+                child: Container(
+                  constraints: const BoxConstraints(
+                    minHeight: AcademicWordConstants.minTouchTarget,
+                  ),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 14.w,
+                    vertical: 10.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: primaryColor.withValues(alpha: isDark ? 0.2 : 0.12),
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.volume_up_rounded,
+                        size: 18.r,
+                        color: primaryColor,
+                      ),
+                      SizedBox(width: 6.w),
+                      Text(
+                        'Hear Sentence',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.5.sp,
+                          fontWeight: FontWeight.w700,
+                          color: primaryColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
         SizedBox(height: 14.h),
         Text(
           'PHRASE CHUNKS (TAP TO ADD, TAP PLACED BLOCK TO REMOVE):',
