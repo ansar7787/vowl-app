@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_speak_check_chip.dart';
 
 /// Top mode badge, step count, and segmented progress bar for Practice.
@@ -180,6 +181,12 @@ class PracticeCoachingBanner extends StatelessWidget {
               speakablePhrase != null &&
               speakablePhrase!.isNotEmpty)
             PracticeSpeakCheckChip(expectedPhrase: speakablePhrase!),
+          SizedBox(height: 6.h),
+          PhrasalTranslateBar(
+            originalText: feedback,
+            accentColor: color,
+            label: 'Translate feedback',
+          ),
         ],
       ),
     );

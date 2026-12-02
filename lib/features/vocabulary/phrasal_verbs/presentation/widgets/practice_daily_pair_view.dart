@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 
 /// Practice Mini-Game 3: Daily 2-Beat Pair (sequential or opposite actions).
 class PracticeDailyPairView extends StatelessWidget {
@@ -76,6 +77,12 @@ class PracticeDailyPairView extends StatelessWidget {
           primaryColor: primaryColor,
           isDark: isDark,
           onSelect: (p) => onSelectStep(2, p),
+        ),
+        SizedBox(height: 10.h),
+        PhrasalTranslateBar(
+          originalText: '${exercise.step1Cue}\n${exercise.step2Cue}',
+          accentColor: primaryColor,
+          label: 'Translate cues',
         ),
       ],
     );

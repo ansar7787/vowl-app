@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_domino_chat_card.dart';
 
 enum _DominoDisplayMode { situation, conversation, listenFirst }
@@ -268,6 +269,15 @@ class _PracticeActionDominoViewState extends State<PracticeActionDominoView> {
                 ),
               ],
             ),
+          ),
+        ],
+
+        if (_mode != _DominoDisplayMode.listenFirst || isSolved) ...[
+          SizedBox(height: 10.h),
+          PhrasalTranslateBar(
+            originalText: '${exercise.trigger}\n${exercise.outcome}',
+            accentColor: primaryColor,
+            label: 'Translate situation',
           ),
         ],
 

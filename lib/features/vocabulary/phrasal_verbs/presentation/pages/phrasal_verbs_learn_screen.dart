@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +8,8 @@ import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_vault_store.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/controllers/phrasal_verbs_learn_controller.dart';
@@ -43,6 +46,11 @@ class _PhrasalVerbsLearnScreenState extends State<PhrasalVerbsLearnScreen> {
     _controller = PhrasalVerbsLearnController(customLoader: widget.loader);
     _controller.load(widget.level);
     _controller.loadTrickyVault();
+    if (di.sl.isRegistered<TtsService>()) {
+      try {
+        unawaited(di.sl<TtsService>().preWarm(locale: 'en-US'));
+      } catch (_) {}
+    }
   }
 
   @override

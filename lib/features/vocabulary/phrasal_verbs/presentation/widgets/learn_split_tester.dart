@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/controllers/phrasal_verbs_learn_controller.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 
 /// Interactive split-order sandbox letting learners test noun vs. pronoun placement.
 class LearnSplitTester extends StatelessWidget {
@@ -197,12 +198,20 @@ class LearnSplitTester extends StatelessWidget {
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 12.sp,
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w400,
                         color: isDark ? AppColors.slate300 : AppColors.slate700,
                         height: 1.35,
                       ),
                     ),
                   ],
+                  SizedBox(height: 6.h),
+                  PhrasalTranslateBar(
+                    originalText:
+                        '$previewSentence${demo.rule.isNotEmpty ? '\n${demo.rule}' : ''}',
+                    accentColor: primaryColor,
+                    label: 'Translate example & rule',
+                  ),
                 ],
               ),
             ),

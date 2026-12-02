@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +9,8 @@ import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/controllers/phrasal_verbs_practice_controller.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_action_domino_view.dart';
@@ -42,6 +45,11 @@ class _PhrasalVerbsPracticeScreenState
     super.initState();
     _controller = PhrasalVerbsPracticeController(customLoader: widget.loader);
     _controller.load(widget.level);
+    if (di.sl.isRegistered<TtsService>()) {
+      try {
+        unawaited(di.sl<TtsService>().preWarm(locale: 'en-US'));
+      } catch (_) {}
+    }
   }
 
   @override

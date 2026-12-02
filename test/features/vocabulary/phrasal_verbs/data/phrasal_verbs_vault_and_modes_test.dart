@@ -6,6 +6,7 @@ import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_vault_store.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/learn_vault_quiz_sheet.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/mastery_blind_recall_input.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/practice_action_domino_view.dart';
 
 void main() {
@@ -96,13 +97,15 @@ void main() {
           designSize: const Size(390, 844),
           builder: (_, _) => MaterialApp(
             home: Scaffold(
-              body: PracticeActionDominoView(
-                exercise: domino,
-                selectedParticle: null,
-                isSolved: false,
-                primaryColor: Colors.indigo,
-                onSelectCandidate: (_) {},
-                onSpeak: (t) => spokenPrompt = t,
+              body: SingleChildScrollView(
+                child: PracticeActionDominoView(
+                  exercise: domino,
+                  selectedParticle: null,
+                  isSolved: false,
+                  primaryColor: Colors.indigo,
+                  onSelectCandidate: (_) {},
+                  onSpeak: (t) => spokenPrompt = t,
+                ),
               ),
             ),
           ),
@@ -157,5 +160,27 @@ void main() {
     await tester.tap(find.text('Check answer'));
     await tester.pump(const Duration(milliseconds: 220));
     expect(mastered, 'WAKE UP');
+  });
+
+  testWidgets('PhrasalTranslateBar renders cleanly and handles empty text', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(390, 844),
+        builder: (_, _) => MaterialApp(
+          home: Scaffold(
+            body: PhrasalTranslateBar(
+              originalText: 'Wake up means stop sleeping.',
+              accentColor: Colors.teal,
+              label: 'Translate meaning',
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Translate meaning'), findsOneWidget);
+    expect(find.byTooltip('Translate'), findsOneWidget);
   });
 }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_vault_store.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 
 /// Focused mini-quiz sheet for reviewing saved tricky phrasal verbs.
 class LearnVaultQuizSheet extends StatefulWidget {
@@ -165,6 +166,16 @@ class _LearnVaultQuizSheetState extends State<LearnVaultQuizSheet> {
                   ),
                 ),
               ),
+            if (entry.clue.isNotEmpty || entry.example.isNotEmpty) ...[
+              SizedBox(height: 8.h),
+              PhrasalTranslateBar(
+                originalText: entry.clue.isNotEmpty
+                    ? '${entry.clue}\n$maskedExample'
+                    : maskedExample,
+                accentColor: widget.primaryColor,
+                label: 'Translate clue',
+              ),
+            ],
             SizedBox(height: 12.h),
             TextField(
               controller: _controller,

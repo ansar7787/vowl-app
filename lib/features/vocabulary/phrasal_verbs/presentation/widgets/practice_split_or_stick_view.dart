@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 
 /// Practice Mini-Game 2: Split-or-Stick Two-Track Rail.
 /// Supports both drag-and-drop of the object/pronoun pill and direct 1-tap.
@@ -131,6 +132,14 @@ class PracticeSplitOrStickView extends StatelessWidget {
                       ),
                       child: pillChip,
                     ),
+              SizedBox(height: 8.h),
+              PhrasalTranslateBar(
+                originalText:
+                    '${exercise.sentencePrefix} ${exercise.verb} ${exercise.particle} ${exercise.pill} ${exercise.sentenceSuffix}'
+                        .trim(),
+                accentColor: primaryColor,
+                label: 'Translate sentence',
+              ),
             ],
           ),
         ),

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -57,6 +58,11 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
     initVocabularyGame();
+    if (di.sl.isRegistered<TtsService>()) {
+      try {
+        unawaited(di.sl<TtsService>().preWarm(locale: 'en-US'));
+      } catch (_) {}
+    }
   }
 
   @override

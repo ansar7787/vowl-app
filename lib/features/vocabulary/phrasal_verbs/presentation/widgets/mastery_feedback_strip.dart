@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 
 /// Supplemental feedback strip rendered inside GameFeedbackCard for Mastery.
 /// Displays literal-vs-figurative insight and tap-to-listen sibling contrasts.
@@ -109,6 +110,15 @@ class MasteryFeedbackStrip extends StatelessWidget {
             }).toList(),
           ),
         ],
+        SizedBox(height: 8.h),
+        PhrasalTranslateBar(
+          originalText: [
+            if (literalText.isNotEmpty) literalText,
+            if (siblings.isNotEmpty) siblings.join('\n'),
+          ].join('\n'),
+          accentColor: accentColor,
+          label: 'Translate notes',
+        ),
       ],
     );
   }

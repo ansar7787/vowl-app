@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 
 /// Interactive toggle contrasting the physical origin vs. everyday idiomatic sense
 /// alongside a real-world common mistake check.
@@ -181,6 +182,14 @@ class LearnBridgeCard extends StatelessWidget {
               ),
             ),
           ],
+          SizedBox(height: 8.h),
+          PhrasalTranslateBar(
+            originalText:
+                '${showIdiom ? bridge.idiom : bridge.physical}'
+                '${commonMistake.why.isNotEmpty ? '\n${commonMistake.why}' : ''}',
+            accentColor: showIdiom ? AppColors.indigo500 : primaryColor,
+            label: 'Translate meaning',
+          ),
         ],
       ),
     );

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
+import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 
 /// Animated 3-beat visual timeline (`Before -> Phrasal Verb -> After`) + audio example.
 class LearnTimelineTrack extends StatelessWidget {
@@ -146,6 +147,13 @@ class LearnTimelineTrack extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
+            SizedBox(height: 8.h),
+            PhrasalTranslateBar(
+              originalText:
+                  '${active.phrase}: ${active.meaning}\n${active.example}',
+              accentColor: primaryColor,
+              label: 'Translate meaning & example',
             ),
           ],
         ),
