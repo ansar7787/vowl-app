@@ -3,726 +3,947 @@
     "phase": "learn",
     "batchIndex": 1,
     "levels": "1-10",
+    "cefr": "A2",
     "quests": [
         {
             "id": "VOC_CONTEXTUAL_L1_LEARN_Q1",
             "level": 1,
-            "word": "BORROW",
-            "correctAnswer": "BORROW",
-            "question": "Could I _____ your pen? I'll give it back after class.",
-            "prompt": "Could I _____ your pen? I'll give it back after class.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "LEND",
-                "RENT",
-                "BORROW",
-                "LOAN"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "DAMAGE",
+                "INJURE"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: BORROW",
-            "definition": "Borrow means to take something temporarily, intending to return it — here the speaker wants to receive the pen. Lend would mean giving it away, and rent implies paying money for temporary use.",
-            "explanation": "Borrow means to take something temporarily, intending to return it — here the speaker wants to receive the pen. Lend would mean giving it away, and rent implies paying money for temporary use.",
-            "hint": "Think about whether the speaker wants to receive something temporarily or hand something over.",
-            "nuanceDifference": "Borrow means to take something temporarily, intending to return it — here the speaker wants to receive the pen. Lend would mean giving it away, and rent implies paying money for temporary use.",
-            "usageExample": "Could I BORROW your pen? I'll give it back after class.",
-            "contextSentence": "Could I BORROW your pen? I'll give it back after class.",
-            "difficulty": 1
+            "headlineRule": "Use DAMAGE for things and property; use INJURE for people and animals.",
+            "scenes": [
+                {
+                    "sceneLabel": "Car Insurance",
+                    "contextTag": "Object / Property",
+                    "sentenceBefore": "A falling branch can ",
+                    "activeWord": "damage",
+                    "sentenceAfter": " your car roof.",
+                    "meaningShift": "Harm to a physical object, machine, or building.",
+                    "whyItWorks": "'Car roof' is property, not a living body.",
+                    "isTrap": false,
+                    "audioSentence": "A falling branch can damage your car roof."
+                },
+                {
+                    "sceneLabel": "Sports Clinic",
+                    "contextTag": "Person / Body",
+                    "sentenceBefore": "Lifting too fast can ",
+                    "activeWord": "injure",
+                    "sentenceAfter": " your lower back.",
+                    "meaningShift": "Physical harm to a person or animal.",
+                    "whyItWorks": "'Lower back' is part of a human body.",
+                    "isTrap": false,
+                    "audioSentence": "Lifting too fast can injure your lower back."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "The crash didn't ",
+                    "activeWord": "damage",
+                    "sentenceAfter": " the driver — only the bumper.",
+                    "meaningShift": "Trap fix: drivers get INJURED; bumpers get DAMAGED.",
+                    "whyItWorks": "Say 'injure the driver,' never 'damage the driver.'",
+                    "isTrap": true,
+                    "audioSentence": "The crash didn't injure the driver, only damage the bumper."
+                }
+            ],
+            "quickMemoryHook": "Things take DAMAGE; living bodies get INJURED."
         },
         {
             "id": "VOC_CONTEXTUAL_L1_LEARN_Q2",
             "level": 1,
-            "word": "LEND",
-            "correctAnswer": "LEND",
-            "question": "My sister offered to _____ me some money until payday, so I wouldn't have to touch my savings.",
-            "prompt": "My sister offered to _____ me some money until payday, so I wouldn't have to touch my savings.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "BORROW",
-                "LEND",
-                "OWE",
-                "GIVE"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "DAMAGE",
+                "INJURE"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: LEND",
-            "definition": "Lend means to give something temporarily, expecting it back. The sister is the one offering money, so she is lending it. Borrow would describe the speaker's side of the same transaction, not the sister's.",
-            "explanation": "Lend means to give something temporarily, expecting it back. The sister is the one offering money, so she is lending it. Borrow would describe the speaker's side of the same transaction, not the sister's.",
-            "hint": "Ask yourself who is doing the giving here — the sister, not the speaker.",
-            "nuanceDifference": "Lend means to give something temporarily, expecting it back. The sister is the one offering money, so she is lending it. Borrow would describe the speaker's side of the same transaction, not the sister's.",
-            "usageExample": "My sister offered to LEND me some money until payday, so I wouldn't have to touch my savings.",
-            "contextSentence": "My sister offered to LEND me some money until payday, so I wouldn't have to touch my savings.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L1_LEARN_Q3",
-            "level": 1,
-            "word": "BORROW",
-            "correctAnswer": "BORROW",
-            "question": "The library allows students to _____ up to five books at a time, but everything must be returned within three weeks.",
-            "prompt": "The library allows students to _____ up to five books at a time, but everything must be returned within three weeks.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "LEND",
-                "RENT",
-                "BORROW",
-                "KEEP"
+            "headlineRule": "Abstract trust or electronics take DAMAGE; pets and workers get INJURED.",
+            "scenes": [
+                {
+                    "sceneLabel": "Workplace Reputation",
+                    "contextTag": "Non-Living Asset",
+                    "sentenceBefore": "Late deliveries can ",
+                    "activeWord": "damage",
+                    "sentenceAfter": " a brand's reputation.",
+                    "meaningShift": "Harm to quality, value, or reputation.",
+                    "whyItWorks": "Reputation is an asset/thing, not a physical body.",
+                    "isTrap": false,
+                    "audioSentence": "Late deliveries can damage a brand's reputation."
+                },
+                {
+                    "sceneLabel": "Vet Visit",
+                    "contextTag": "Animal",
+                    "sentenceBefore": "Broken glass on the trail can ",
+                    "activeWord": "injure",
+                    "sentenceAfter": " a dog's paw.",
+                    "meaningShift": "Physical wound to a living creature.",
+                    "whyItWorks": "Animals have living bodies, so we use 'injure.'",
+                    "isTrap": false,
+                    "audioSentence": "Broken glass on the trail can injure a dog's paw."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "Don't ",
+                    "activeWord": "injure",
+                    "sentenceAfter": " the laptop screen by pressing too hard.",
+                    "meaningShift": "Trap fix: screens get DAMAGED, not injured.",
+                    "whyItWorks": "Electronics cannot feel pain or suffer bodily injury.",
+                    "isTrap": true,
+                    "audioSentence": "Don't damage the laptop screen by pressing too hard."
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: BORROW",
-            "definition": "From the students' point of view, taking books temporarily is borrowing. Lend would describe the library's side of the arrangement, and rent implies a payment that isn't mentioned here.",
-            "explanation": "From the students' point of view, taking books temporarily is borrowing. Lend would describe the library's side of the arrangement, and rent implies a payment that isn't mentioned here.",
-            "hint": "Consider whose action this is — the students receiving books, or the library giving them out.",
-            "nuanceDifference": "From the students' point of view, taking books temporarily is borrowing. Lend would describe the library's side of the arrangement, and rent implies a payment that isn't mentioned here.",
-            "usageExample": "The library allows students to BORROW up to five books at a time, but everything must be returned within three weeks.",
-            "contextSentence": "The library allows students to BORROW up to five books at a time, but everything must be returned within three weeks.",
-            "difficulty": 1
+            "quickMemoryHook": "Brands & screens = DAMAGE; humans & pets = INJURE."
         },
         {
             "id": "VOC_CONTEXTUAL_L2_LEARN_Q1",
             "level": 2,
-            "word": "TAKE",
-            "correctAnswer": "TAKE",
-            "question": "Don't forget to _____ your umbrella when you leave the house — it's supposed to rain later.",
-            "prompt": "Don't forget to _____ your umbrella when you leave the house — it's supposed to rain later.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "BRING",
-                "CARRY",
-                "FETCH",
-                "TAKE"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "ROB",
+                "STEAL"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: TAKE",
-            "definition": "Take describes moving something away from the current location. Since the person is leaving the house, take fits. Bring would only work if the speaker were describing movement toward themselves.",
-            "explanation": "Take describes moving something away from the current location. Since the person is leaving the house, take fits. Bring would only work if the speaker were describing movement toward themselves.",
-            "hint": "Picture the direction of movement: away from here, toward somewhere else.",
-            "nuanceDifference": "Take describes moving something away from the current location. Since the person is leaving the house, take fits. Bring would only work if the speaker were describing movement toward themselves.",
-            "usageExample": "Don't forget to TAKE your umbrella when you leave the house — it's supposed to rain later.",
-            "contextSentence": "Don't forget to TAKE your umbrella when you leave the house — it's supposed to rain later.",
-            "difficulty": 1
+            "headlineRule": "ROB takes the person or place; STEAL takes the item that was taken.",
+            "scenes": [
+                {
+                    "sceneLabel": "News Report",
+                    "contextTag": "Place / Victim",
+                    "sentenceBefore": "Two masked men tried to ",
+                    "activeWord": "rob",
+                    "sentenceAfter": " the corner jewelry shop.",
+                    "meaningShift": "Take property illegally from a person or location.",
+                    "whyItWorks": "The object right after the verb is the shop (a place).",
+                    "isTrap": false,
+                    "audioSentence": "Two masked men tried to rob the corner jewelry shop."
+                },
+                {
+                    "sceneLabel": "Train Commute",
+                    "contextTag": "Item Taken",
+                    "sentenceBefore": "Someone managed to ",
+                    "activeWord": "steal",
+                    "sentenceAfter": " my backpack from the rack.",
+                    "meaningShift": "Take an object without permission.",
+                    "whyItWorks": "'My backpack' is the specific item taken.",
+                    "isTrap": false,
+                    "audioSentence": "Someone managed to steal my backpack from the rack."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "A pickpocket ",
+                    "activeWord": "robbed",
+                    "sentenceAfter": " my wallet on the subway.",
+                    "meaningShift": "Trap fix: you STEAL a wallet; you ROB a passenger.",
+                    "whyItWorks": "Say 'stole my wallet' or 'robbed me of my wallet.'",
+                    "isTrap": true,
+                    "audioSentence": "A pickpocket stole my wallet on the subway."
+                }
+            ],
+            "quickMemoryHook": "ROB a bank or person; STEAL a phone or cash."
         },
         {
             "id": "VOC_CONTEXTUAL_L2_LEARN_Q2",
             "level": 2,
-            "word": "BRING",
-            "correctAnswer": "BRING",
-            "question": "Could you _____ some snacks when you come over tonight?",
-            "prompt": "Could you _____ some snacks when you come over tonight?",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "TAKE",
-                "BRING",
-                "DELIVER",
-                "SEND"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "ROB",
+                "STEAL"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: BRING",
-            "definition": "Bring is used when something moves toward the speaker's location. Since the guest is coming to the speaker's place, bring fits. Take would describe movement away from the speaker instead.",
-            "explanation": "Bring is used when something moves toward the speaker's location. Since the guest is coming to the speaker's place, bring fits. Take would describe movement away from the speaker instead.",
-            "hint": "The listener is moving toward the speaker's location — which verb matches that direction?",
-            "nuanceDifference": "Bring is used when something moves toward the speaker's location. Since the guest is coming to the speaker's place, bring fits. Take would describe movement away from the speaker instead.",
-            "usageExample": "Could you BRING some snacks when you come over tonight?",
-            "contextSentence": "Could you BRING some snacks when you come over tonight?",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L2_LEARN_Q3",
-            "level": 2,
-            "word": "TAKE",
-            "correctAnswer": "TAKE",
-            "question": "Maria is heading to the airport now; she'll _____ her passport with her so she doesn't leave it behind.",
-            "prompt": "Maria is heading to the airport now; she'll _____ her passport with her so she doesn't leave it behind.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "BRING",
-                "CARRY",
-                "HOLD",
-                "TAKE"
+            "headlineRule": "Even with ideas or passwords, the item takes STEAL; the victim takes ROB.",
+            "scenes": [
+                {
+                    "sceneLabel": "Cybersecurity",
+                    "contextTag": "Digital Item",
+                    "sentenceBefore": "Phishing emails try to ",
+                    "activeWord": "steal",
+                    "sentenceAfter": " your login details.",
+                    "meaningShift": "Take data, ideas, or money without permission.",
+                    "whyItWorks": "'Login details' is the item being taken.",
+                    "isTrap": false,
+                    "audioSentence": "Phishing emails try to steal your login details."
+                },
+                {
+                    "sceneLabel": "Street Alert",
+                    "contextTag": "Victim",
+                    "sentenceBefore": "Thieves ",
+                    "activeWord": "robbed",
+                    "sentenceAfter": " a tourist outside the station.",
+                    "meaningShift": "Forcefully take valuables from a victim.",
+                    "whyItWorks": "'A tourist' is the person who lost their belongings.",
+                    "isTrap": false,
+                    "audioSentence": "Thieves robbed a tourist outside the station."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "They ",
+                    "activeWord": "stole",
+                    "sentenceAfter": " the convenience store at midnight.",
+                    "meaningShift": "Trap fix: a whole building cannot be carried away — ROB the store.",
+                    "whyItWorks": "Use 'robbed the store' because the store is the location.",
+                    "isTrap": true,
+                    "audioSentence": "They robbed the convenience store at midnight."
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: TAKE",
-            "definition": "Take fits because Maria is moving away from home toward the airport with the passport. Carry only describes physically holding something, without indicating direction, so it's less precise here.",
-            "explanation": "Take fits because Maria is moving away from home toward the airport with the passport. Carry only describes physically holding something, without indicating direction, so it's less precise here.",
-            "hint": "Again, think about which direction Maria is moving relative to where she started.",
-            "nuanceDifference": "Take fits because Maria is moving away from home toward the airport with the passport. Carry only describes physically holding something, without indicating direction, so it's less precise here.",
-            "usageExample": "Maria is heading to the airport now; she'll TAKE her passport with her so she doesn't leave it behind.",
-            "contextSentence": "Maria is heading to the airport now; she'll TAKE her passport with her so she doesn't leave it behind.",
-            "difficulty": 1
+            "quickMemoryHook": "Ask: Did they take the THING (steal) or target the PLACE/PERSON (rob)?"
         },
         {
             "id": "VOC_CONTEXTUAL_L3_LEARN_Q1",
             "level": 3,
-            "word": "EXCEPT",
-            "correctAnswer": "EXCEPT",
-            "question": "Everyone finished the marathon _____ two runners who had to drop out due to injury.",
-            "prompt": "Everyone finished the marathon _____ two runners who had to drop out due to injury.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "ACCEPT",
-                "ASIDE",
-                "EXCEPT",
-                "BESIDES"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "MISS",
+                "LOSE"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: EXCEPT",
-            "definition": "Except excludes something from a statement — here, it excludes the two injured runners from 'everyone finished.' Besides would mean 'in addition to,' which would reverse the meaning entirely.",
-            "explanation": "Except excludes something from a statement — here, it excludes the two injured runners from 'everyone finished.' Besides would mean 'in addition to,' which would reverse the meaning entirely.",
-            "hint": "This word introduces the people who are left out of the group, not included in it.",
-            "nuanceDifference": "Except excludes something from a statement — here, it excludes the two injured runners from 'everyone finished.' Besides would mean 'in addition to,' which would reverse the meaning entirely.",
-            "usageExample": "Everyone finished the marathon EXCEPT two runners who had to drop out due to injury.",
-            "contextSentence": "Everyone finished the marathon EXCEPT two runners who had to drop out due to injury.",
-            "difficulty": 1
+            "headlineRule": "MISS events, transport, or people; LOSE objects, keys, or games.",
+            "scenes": [
+                {
+                    "sceneLabel": "Airport Gate",
+                    "contextTag": "Scheduled Transport",
+                    "sentenceBefore": "We'll ",
+                    "activeWord": "miss",
+                    "sentenceAfter": " our boarding call if security takes long.",
+                    "meaningShift": "Arrive too late for something scheduled.",
+                    "whyItWorks": "A boarding call or bus is a timed event you fail to catch.",
+                    "isTrap": false,
+                    "audioSentence": "We'll miss our boarding call if security takes long."
+                },
+                {
+                    "sceneLabel": "Front Door",
+                    "contextTag": "Physical Object",
+                    "sentenceBefore": "I always ",
+                    "activeWord": "lose",
+                    "sentenceAfter": " my house keys when I rush.",
+                    "meaningShift": "No longer have or be unable to find something.",
+                    "whyItWorks": "Keys are physical objects you misplace.",
+                    "isTrap": false,
+                    "audioSentence": "I always lose my house keys when I rush."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "Hurry up or we'll ",
+                    "activeWord": "lose",
+                    "sentenceAfter": " the 8:15 train!",
+                    "meaningShift": "Trap fix: you MISS a train unless you literally own it and misplace it!",
+                    "whyItWorks": "Trains and flights follow schedules — always use 'miss.'",
+                    "isTrap": true,
+                    "audioSentence": "Hurry up or we'll miss the 8:15 train!"
+                }
+            ],
+            "quickMemoryHook": "MISS a flight/class; LOSE your wallet/match."
         },
         {
             "id": "VOC_CONTEXTUAL_L3_LEARN_Q2",
             "level": 3,
-            "word": "ACCEPT",
-            "correctAnswer": "ACCEPT",
-            "question": "After much thought, she decided to _____ the job offer, even though the salary was lower than she'd hoped.",
-            "prompt": "After much thought, she decided to _____ the job offer, even though the salary was lower than she'd hoped.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "EXCEPT",
-                "AGREE",
-                "ACCEPT",
-                "APPROVE"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "MISS",
+                "LOSE"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: ACCEPT",
-            "definition": "Accept an offer is the standard collocation for agreeing to receive something that's been proposed. Approve suggests an authority signing off on something, which doesn't fit a personal job decision.",
-            "explanation": "Accept an offer is the standard collocation for agreeing to receive something that's been proposed. Approve suggests an authority signing off on something, which doesn't fit a personal job decision.",
-            "hint": "Think about the natural verb that pairs with 'offer' when someone says yes to it.",
-            "nuanceDifference": "Accept an offer is the standard collocation for agreeing to receive something that's been proposed. Approve suggests an authority signing off on something, which doesn't fit a personal job decision.",
-            "usageExample": "After much thought, she decided to ACCEPT the job offer, even though the salary was lower than she'd hoped.",
-            "contextSentence": "After much thought, she decided to ACCEPT the job offer, even though the salary was lower than she'd hoped.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L3_LEARN_Q3",
-            "level": 3,
-            "word": "EXCEPT",
-            "correctAnswer": "EXCEPT",
-            "question": "The new dress code applies to all employees, _____ those who work exclusively from home.",
-            "prompt": "The new dress code applies to all employees, _____ those who work exclusively from home.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "ACCEPT",
-                "UNLESS",
-                "BESIDES",
-                "EXCEPT"
+            "headlineRule": "MISS can mean feeling sad someone is away; LOSE applies to contests and connections.",
+            "scenes": [
+                {
+                    "sceneLabel": "Weekend Match",
+                    "contextTag": "Competition",
+                    "sentenceBefore": "Our team hates to ",
+                    "activeWord": "lose",
+                    "sentenceAfter": " a close game in overtime.",
+                    "meaningShift": "Fail to win a contest or match.",
+                    "whyItWorks": "Games and competitions take 'win' or 'lose.'",
+                    "isTrap": false,
+                    "audioSentence": "Our team hates to lose a close game in overtime."
+                },
+                {
+                    "sceneLabel": "Moving Abroad",
+                    "contextTag": "Emotion / Absence",
+                    "sentenceBefore": "I really ",
+                    "activeWord": "miss",
+                    "sentenceAfter": " having dinner with my family.",
+                    "meaningShift": "Feel sad because someone or something is absent.",
+                    "whyItWorks": "Longing for people or routines always uses 'miss.'",
+                    "isTrap": false,
+                    "audioSentence": "I really miss having dinner with my family."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "Don't ",
+                    "activeWord": "miss",
+                    "sentenceAfter": " your passport inside the taxi.",
+                    "meaningShift": "Trap fix: leaving an item behind is LOSE your passport.",
+                    "whyItWorks": "A passport is a physical item you misplace.",
+                    "isTrap": true,
+                    "audioSentence": "Don't lose your passport inside the taxi."
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: EXCEPT",
-            "definition": "Except signals an exclusion from the general rule about all employees. Unless introduces a condition ('the rule applies unless something happens'), which doesn't fit smoothly after a noun phrase like 'those who work from home.'",
-            "explanation": "Except signals an exclusion from the general rule about all employees. Unless introduces a condition ('the rule applies unless something happens'), which doesn't fit smoothly after a noun phrase like 'those who work from home.'",
-            "hint": "Look for the word that carves an exception out of a general rule.",
-            "nuanceDifference": "Except signals an exclusion from the general rule about all employees. Unless introduces a condition ('the rule applies unless something happens'), which doesn't fit smoothly after a noun phrase like 'those who work from home.'",
-            "usageExample": "The new dress code applies to all employees, EXCEPT those who work exclusively from home.",
-            "contextSentence": "The new dress code applies to all employees, EXCEPT those who work exclusively from home.",
-            "difficulty": 1
+            "quickMemoryHook": "Schedules & feelings = MISS; items & scores = LOSE."
         },
         {
             "id": "VOC_CONTEXTUAL_L4_LEARN_Q1",
             "level": 4,
-            "word": "ADVICE",
-            "correctAnswer": "ADVICE",
-            "question": "She only had one piece of _____ for the new interns: always double-check your work.",
-            "prompt": "She only had one piece of _____ for the new interns: always double-check your work.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "ADVICE",
-                "ADVISE",
-                "GUIDANCE",
-                "INSTRUCTION"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "RISE",
+                "RAISE"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: ADVICE",
-            "definition": "'A piece of advice' is a fixed, natural collocation in English. Guidance and instruction don't typically follow 'a piece of,' and advise is a verb, not a noun, so it can't fill a noun slot here.",
-            "explanation": "'A piece of advice' is a fixed, natural collocation in English. Guidance and instruction don't typically follow 'a piece of,' and advise is a verb, not a noun, so it can't fill a noun slot here.",
-            "hint": "This noun is countable only as 'a piece of' — think about which word fits that exact phrase.",
-            "nuanceDifference": "'A piece of advice' is a fixed, natural collocation in English. Guidance and instruction don't typically follow 'a piece of,' and advise is a verb, not a noun, so it can't fill a noun slot here.",
-            "usageExample": "She only had one piece of ADVICE for the new interns: always double-check your work.",
-            "contextSentence": "She only had one piece of ADVICE for the new interns: always double-check your work.",
-            "difficulty": 1
+            "headlineRule": "RISE moves up on its own (no object); RAISE needs someone lifting or increasing an object.",
+            "scenes": [
+                {
+                    "sceneLabel": "Weather Update",
+                    "contextTag": "Self-Moving",
+                    "sentenceBefore": "Temperatures usually ",
+                    "activeWord": "rise",
+                    "sentenceAfter": " quickly after noon.",
+                    "meaningShift": "Go upward naturally without needing an object.",
+                    "whyItWorks": "Nothing comes after the verb — temperature moves on its own.",
+                    "isTrap": false,
+                    "audioSentence": "Temperatures usually rise quickly after noon."
+                },
+                {
+                    "sceneLabel": "Classroom / Meeting",
+                    "contextTag": "Action + Object",
+                    "sentenceBefore": "Please ",
+                    "activeWord": "raise",
+                    "sentenceAfter": " your hand if you need a printout.",
+                    "meaningShift": "Lift something upward.",
+                    "whyItWorks": "'Your hand' is the direct object being lifted.",
+                    "isTrap": false,
+                    "audioSentence": "Please raise your hand if you need a printout."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "The café had to ",
+                    "activeWord": "rise",
+                    "sentenceAfter": " coffee prices this spring.",
+                    "meaningShift": "Trap fix: because 'coffee prices' follows the verb, use RAISE.",
+                    "whyItWorks": "Prices rise by themselves, OR the café raises prices.",
+                    "isTrap": true,
+                    "audioSentence": "The café had to raise coffee prices this spring."
+                }
+            ],
+            "quickMemoryHook": "No object after verb = RISE; object after verb = RAISE."
         },
         {
             "id": "VOC_CONTEXTUAL_L4_LEARN_Q2",
             "level": 4,
-            "word": "ADVISE",
-            "correctAnswer": "ADVISE",
-            "question": "The consultant will _____ the company on how to reduce costs next quarter.",
-            "prompt": "The consultant will _____ the company on how to reduce costs next quarter.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "ADVISE",
-                "ADVICE",
-                "RECOMMEND",
-                "CONSULT"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "RISE",
+                "RAISE"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: ADVISE",
-            "definition": "Advise is the verb form, used as 'advise someone on something.' Recommend doesn't naturally take 'on' this way, and consult would usually need 'with' or 'for,' so it doesn't fit the sentence structure.",
-            "explanation": "Advise is the verb form, used as 'advise someone on something.' Recommend doesn't naturally take 'on' this way, and consult would usually need 'with' or 'for,' so it doesn't fit the sentence structure.",
-            "hint": "This word needs to be a verb that can take 'the company' as its direct object.",
-            "nuanceDifference": "Advise is the verb form, used as 'advise someone on something.' Recommend doesn't naturally take 'on' this way, and consult would usually need 'with' or 'for,' so it doesn't fit the sentence structure.",
-            "usageExample": "The consultant will ADVISE the company on how to reduce costs next quarter.",
-            "contextSentence": "The consultant will ADVISE the company on how to reduce costs next quarter.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L4_LEARN_Q3",
-            "level": 4,
-            "word": "ADVICE",
-            "correctAnswer": "ADVICE",
-            "question": "Financial _____ can be expensive, but a good advisor often saves clients more money than they spend on fees.",
-            "prompt": "Financial _____ can be expensive, but a good advisor often saves clients more money than they spend on fees.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "ADVISE",
-                "ADVICE",
-                "CONSULTATION",
-                "ADVISOR"
+            "headlineRule": "RAISE also means collecting funds or bringing up a question; RISE means standing or climbing.",
+            "scenes": [
+                {
+                    "sceneLabel": "Charity Run",
+                    "contextTag": "Collect + Object",
+                    "sentenceBefore": "Students helped ",
+                    "activeWord": "raise",
+                    "sentenceAfter": " money for the neighborhood clinic.",
+                    "meaningShift": "Gather funds, children, or questions.",
+                    "whyItWorks": "'Money' is the direct object collected by the students.",
+                    "isTrap": false,
+                    "audioSentence": "Students helped raise money for the neighborhood clinic."
+                },
+                {
+                    "sceneLabel": "Morning Sky",
+                    "contextTag": "No Object",
+                    "sentenceBefore": "Steam began to ",
+                    "activeWord": "rise",
+                    "sentenceAfter": " from the hot soup.",
+                    "meaningShift": "Float or move upward on its own.",
+                    "whyItWorks": "Steam drifts up by itself; 'from...' is just location.",
+                    "isTrap": false,
+                    "audioSentence": "Steam began to rise from the hot soup."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "I'd like to ",
+                    "activeWord": "rise",
+                    "sentenceAfter": " a quick concern about the schedule.",
+                    "meaningShift": "Trap fix: bringing up a topic takes RAISE a concern.",
+                    "whyItWorks": "'A quick concern' is an object brought forward.",
+                    "isTrap": true,
+                    "audioSentence": "I'd like to raise a quick concern about the schedule."
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: ADVICE",
-            "definition": "Advice is the noun for guidance given, which fits as the subject of the sentence. Advisor is the person who gives it, and consultation refers to the meeting itself, not the guidance provided.",
-            "explanation": "Advice is the noun for guidance given, which fits as the subject of the sentence. Advisor is the person who gives it, and consultation refers to the meeting itself, not the guidance provided.",
-            "hint": "The sentence already mentions 'a good advisor' later, so this blank needs a different, related noun.",
-            "nuanceDifference": "Advice is the noun for guidance given, which fits as the subject of the sentence. Advisor is the person who gives it, and consultation refers to the meeting itself, not the guidance provided.",
-            "usageExample": "Financial ADVICE can be expensive, but a good advisor often saves clients more money than they spend on fees.",
-            "contextSentence": "Financial ADVICE can be expensive, but a good advisor often saves clients more money than they spend on fees.",
-            "difficulty": 1
+            "quickMemoryHook": "Sun & steam RISE; hands, prices & funds are RAISED."
         },
         {
             "id": "VOC_CONTEXTUAL_L5_LEARN_Q1",
             "level": 5,
-            "word": "AFFECT",
-            "correctAnswer": "AFFECT",
-            "question": "The new policy will _____ how employees request vacation time starting next month.",
-            "prompt": "The new policy will _____ how employees request vacation time starting next month.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "AFFECT",
-                "EFFECT",
-                "IMPACT",
-                "INVOLVE"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "FIT",
+                "SUIT"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: AFFECT",
-            "definition": "Affect is the verb meaning to influence or bring about a change. Effect is normally a noun (the result of a change), so it can't function as the main verb here. Impact could work as a verb too, but affect is the more natural choice for describing gradual influence on a process.",
-            "explanation": "Affect is the verb meaning to influence or bring about a change. Effect is normally a noun (the result of a change), so it can't function as the main verb here. Impact could work as a verb too, but affect is the more natural choice for describing gradual influence on a process.",
-            "hint": "You need a verb meaning 'to influence' or 'to change' something.",
-            "nuanceDifference": "Affect is the verb meaning to influence or bring about a change. Effect is normally a noun (the result of a change), so it can't function as the main verb here. Impact could work as a verb too, but affect is the more natural choice for describing gradual influence on a process.",
-            "usageExample": "The new policy will AFFECT how employees request vacation time starting next month.",
-            "contextSentence": "The new policy will AFFECT how employees request vacation time starting next month.",
-            "difficulty": 1
+            "headlineRule": "FIT is about size, space, or schedule slots; SUIT is about style, color, or personality.",
+            "scenes": [
+                {
+                    "sceneLabel": "Shoe Store",
+                    "contextTag": "Physical Size",
+                    "sentenceBefore": "These running shoes ",
+                    "activeWord": "fit",
+                    "sentenceAfter": " comfortably with thick socks.",
+                    "meaningShift": "Be the right physical size or dimensions.",
+                    "whyItWorks": "Size and comfort on your feet use 'fit.'",
+                    "isTrap": false,
+                    "audioSentence": "These running shoes fit comfortably with thick socks."
+                },
+                {
+                    "sceneLabel": "Style Mirror",
+                    "contextTag": "Style / Look",
+                    "sentenceBefore": "Warm olive green really ",
+                    "activeWord": "suits",
+                    "sentenceAfter": " your skin tone.",
+                    "meaningShift": "Look flattering or appropriate on someone.",
+                    "whyItWorks": "Colors cannot be too big or small — they look good (suit).",
+                    "isTrap": false,
+                    "audioSentence": "Warm olive green really suits your skin tone."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "That haircut really ",
+                    "activeWord": "fits",
+                    "sentenceAfter": " your face!",
+                    "meaningShift": "Trap fix: haircuts match your look — say SUITS your face.",
+                    "whyItWorks": "'Fit' sounds like measuring clothes; 'suit' compliments style.",
+                    "isTrap": true,
+                    "audioSentence": "That haircut really suits your face!"
+                }
+            ],
+            "quickMemoryHook": "FIT = right size/space; SUIT = looks good or feels right."
         },
         {
             "id": "VOC_CONTEXTUAL_L5_LEARN_Q2",
             "level": 5,
-            "word": "EFFECT",
-            "correctAnswer": "EFFECT",
-            "question": "Scientists are still studying the long-term _____ of the drug on memory and concentration.",
-            "prompt": "Scientists are still studying the long-term _____ of the drug on memory and concentration.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "AFFECT",
-                "IMPACT",
-                "EFFECT",
-                "INFLUENCE"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "FIT",
+                "SUIT"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: EFFECT",
-            "definition": "Effect is the noun for a result or outcome, fitting after 'the long-term.' Affect is almost always a verb, so it can't be the object of study here. Impact and influence are close synonyms, but effect is the standard word paired with 'of a drug on something.'",
-            "explanation": "Effect is the noun for a result or outcome, fitting after 'the long-term.' Affect is almost always a verb, so it can't be the object of study here. Impact and influence are close synonyms, but effect is the standard word paired with 'of a drug on something.'",
-            "hint": "This blank follows 'the long-term,' which signals a noun is needed here.",
-            "nuanceDifference": "Effect is the noun for a result or outcome, fitting after 'the long-term.' Affect is almost always a verb, so it can't be the object of study here. Impact and influence are close synonyms, but effect is the standard word paired with 'of a drug on something.'",
-            "usageExample": "Scientists are still studying the long-term EFFECT of the drug on memory and concentration.",
-            "contextSentence": "Scientists are still studying the long-term EFFECT of the drug on memory and concentration.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L5_LEARN_Q3",
-            "level": 5,
-            "word": "EFFECT",
-            "correctAnswer": "EFFECT",
-            "question": "Despite the CEO's confident speech, it had little _____ on investor confidence, and the stock price kept falling.",
-            "prompt": "Despite the CEO's confident speech, it had little _____ on investor confidence, and the stock price kept falling.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "EFFECT",
-                "AFFECT",
-                "IMPACT",
-                "BEARING"
+            "headlineRule": "FIT packs into tight space; SUIT works well for someone's lifestyle or schedule.",
+            "scenes": [
+                {
+                    "sceneLabel": "Moving Day",
+                    "contextTag": "Space Capacity",
+                    "sentenceBefore": "Will the sofa ",
+                    "activeWord": "fit",
+                    "sentenceAfter": " through the apartment doorway?",
+                    "meaningShift": "Be small enough to go inside a space.",
+                    "whyItWorks": "Doorway width vs. sofa size is physical dimensions.",
+                    "isTrap": false,
+                    "audioSentence": "Will the sofa fit through the apartment doorway?"
+                },
+                {
+                    "sceneLabel": "Remote Work",
+                    "contextTag": "Lifestyle Match",
+                    "sentenceBefore": "Flexible hours ",
+                    "activeWord": "suit",
+                    "sentenceAfter": " parents with young kids.",
+                    "meaningShift": "Be convenient or well-matched to a person's needs.",
+                    "whyItWorks": "Matching someone's lifestyle uses 'suit.'",
+                    "isTrap": false,
+                    "audioSentence": "Flexible hours suit parents with young kids."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "My suitcase is full — one more sweater won't ",
+                    "activeWord": "suit",
+                    "sentenceAfter": " inside.",
+                    "meaningShift": "Trap fix: physical room inside a bag is FIT inside.",
+                    "whyItWorks": "Use 'fit' whenever space or room is the issue.",
+                    "isTrap": true,
+                    "audioSentence": "My suitcase is full — one more sweater won't fit inside."
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: EFFECT",
-            "definition": "Effect is the noun meaning result or influence, and 'have an effect on' is the standard phrase. Bearing can mean relevance in formal English ('have bearing on'), but it's a less natural fit than effect in this everyday context.",
-            "explanation": "Effect is the noun meaning result or influence, and 'have an effect on' is the standard phrase. Bearing can mean relevance in formal English ('have bearing on'), but it's a less natural fit than effect in this everyday context.",
-            "hint": "Look for the noun that pairs naturally with 'little' and 'on.'",
-            "nuanceDifference": "Effect is the noun meaning result or influence, and 'have an effect on' is the standard phrase. Bearing can mean relevance in formal English ('have bearing on'), but it's a less natural fit than effect in this everyday context.",
-            "usageExample": "Despite the CEO's confident speech, it had little EFFECT on investor confidence, and the stock price kept falling.",
-            "contextSentence": "Despite the CEO's confident speech, it had little EFFECT on investor confidence, and the stock price kept falling.",
-            "difficulty": 1
+            "quickMemoryHook": "Tape measure = FIT; taste & lifestyle = SUIT."
         },
         {
             "id": "VOC_CONTEXTUAL_L6_LEARN_Q1",
             "level": 6,
-            "word": "DISCOVER",
-            "correctAnswer": "DISCOVER",
-            "question": "Alexander Fleming didn't _____ penicillin on purpose — he noticed it by accident while studying bacteria.",
-            "prompt": "Alexander Fleming didn't _____ penicillin on purpose — he noticed it by accident while studying bacteria.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "DISCOVER",
-                "INVENT",
-                "CREATE",
-                "DEVELOP"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "WIN",
+                "EARN"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: DISCOVER",
-            "definition": "Discover means to find something that already exists but wasn't previously known. Penicillin was a naturally occurring mold, so Fleming discovered it rather than inventing it, which would mean designing something new.",
-            "explanation": "Discover means to find something that already exists but wasn't previously known. Penicillin was a naturally occurring mold, so Fleming discovered it rather than inventing it, which would mean designing something new.",
-            "hint": "This word describes finding something that already existed in nature, not creating it from scratch.",
-            "nuanceDifference": "Discover means to find something that already exists but wasn't previously known. Penicillin was a naturally occurring mold, so Fleming discovered it rather than inventing it, which would mean designing something new.",
-            "usageExample": "Alexander Fleming didn't DISCOVER penicillin on purpose — he noticed it by accident while studying bacteria.",
-            "contextSentence": "Alexander Fleming didn't DISCOVER penicillin on purpose — he noticed it by accident while studying bacteria.",
-            "difficulty": 1
+            "headlineRule": "WIN prizes, games, and contests; EARN wages, trust, and respect through effort.",
+            "scenes": [
+                {
+                    "sceneLabel": "Raffle Draw",
+                    "contextTag": "Prize / Luck",
+                    "sentenceBefore": "Her ticket number helped her ",
+                    "activeWord": "win",
+                    "sentenceAfter": " two concert passes.",
+                    "meaningShift": "Receive a prize in a competition or draw.",
+                    "whyItWorks": "Concert passes in a raffle come from luck/winning.",
+                    "isTrap": false,
+                    "audioSentence": "Her ticket number helped her win two concert passes."
+                },
+                {
+                    "sceneLabel": "Job Offer",
+                    "contextTag": "Work Income",
+                    "sentenceBefore": "Graphic designers ",
+                    "activeWord": "earn",
+                    "sentenceAfter": " a steady income from client projects.",
+                    "meaningShift": "Receive money in exchange for work or service.",
+                    "whyItWorks": "Paychecks come from labor, not a contest.",
+                    "isTrap": false,
+                    "audioSentence": "Graphic designers earn a steady income from client projects."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "How much do you ",
+                    "activeWord": "win",
+                    "sentenceAfter": " per hour at the bookstore?",
+                    "meaningShift": "Trap fix: hourly pay is EARN per hour, never 'win.'",
+                    "whyItWorks": "'Win' makes a regular job sound like a lottery.",
+                    "isTrap": true,
+                    "audioSentence": "How much do you earn per hour at the bookstore?"
+                }
+            ],
+            "quickMemoryHook": "Contests & luck = WIN; work & effort = EARN."
         },
         {
             "id": "VOC_CONTEXTUAL_L6_LEARN_Q2",
             "level": 6,
-            "word": "INVENTED",
-            "correctAnswer": "INVENTED",
-            "question": "Engineers at the company _____ a new type of battery that charges twice as fast as any previous model.",
-            "prompt": "Engineers at the company _____ a new type of battery that charges twice as fast as any previous model.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "DISCOVERED",
-                "FOUND",
-                "INVENTED",
-                "IDENTIFIED"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "WIN",
+                "EARN"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: INVENTED",
-            "definition": "Invent means to create something new through design, which fits engineers building new battery technology. Discover would suggest the battery already existed somewhere and was simply found.",
-            "explanation": "Invent means to create something new through design, which fits engineers building new battery technology. Discover would suggest the battery already existed somewhere and was simply found.",
-            "hint": "This word describes creating something new that didn't exist before.",
-            "nuanceDifference": "Invent means to create something new through design, which fits engineers building new battery technology. Discover would suggest the battery already existed somewhere and was simply found.",
-            "usageExample": "Engineers at the company INVENTED a new type of battery that charges twice as fast as any previous model.",
-            "contextSentence": "Engineers at the company INVENTED a new type of battery that charges twice as fast as any previous model.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L6_LEARN_Q3",
-            "level": 6,
-            "word": "DISCOVERED",
-            "correctAnswer": "DISCOVERED",
-            "question": "Marine biologists recently _____ a species of fish living near hydrothermal vents that had never been recorded before.",
-            "prompt": "Marine biologists recently _____ a species of fish living near hydrothermal vents that had never been recorded before.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "INVENTED",
-                "DISCOVERED",
-                "DEVELOPED",
-                "DESIGNED"
+            "headlineRule": "You EARN trust and degrees; you WIN medals, elections, and arguments.",
+            "scenes": [
+                {
+                    "sceneLabel": "Team Leadership",
+                    "contextTag": "Earned Respect",
+                    "sentenceBefore": "Staying calm in a crisis helped her ",
+                    "activeWord": "earn",
+                    "sentenceAfter": " the team's trust.",
+                    "meaningShift": "Deserve and receive appreciation through actions.",
+                    "whyItWorks": "Trust is built steadily through behavior.",
+                    "isTrap": false,
+                    "audioSentence": "Staying calm in a crisis helped her earn the team's trust."
+                },
+                {
+                    "sceneLabel": "Track Meet",
+                    "contextTag": "Medal / Victory",
+                    "sentenceBefore": "He trained all year to ",
+                    "activeWord": "win",
+                    "sentenceAfter": " the regional 400-meter race.",
+                    "meaningShift": "Finish first in a competitive event.",
+                    "whyItWorks": "Beating rivals in a race is always 'win.'",
+                    "isTrap": false,
+                    "audioSentence": "He trained all year to win the regional 400-meter race."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "She worked four years to ",
+                    "activeWord": "win",
+                    "sentenceAfter": " her nursing degree.",
+                    "meaningShift": "Trap fix: degrees come from study — EARN a degree.",
+                    "whyItWorks": "Academic credits are earned through coursework, not won.",
+                    "isTrap": true,
+                    "audioSentence": "She worked four years to earn her nursing degree."
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: DISCOVERED",
-            "definition": "Discover fits because the fish already existed; the biologists simply became the first to find and record it. Invent would incorrectly suggest the scientists created the species themselves.",
-            "explanation": "Discover fits because the fish already existed; the biologists simply became the first to find and record it. Invent would incorrectly suggest the scientists created the species themselves.",
-            "hint": "The fish already existed in nature — the scientists are the ones learning about it.",
-            "nuanceDifference": "Discover fits because the fish already existed; the biologists simply became the first to find and record it. Invent would incorrectly suggest the scientists created the species themselves.",
-            "usageExample": "Marine biologists recently DISCOVERED a species of fish living near hydrothermal vents that had never been recorded before.",
-            "contextSentence": "Marine biologists recently DISCOVERED a species of fish living near hydrothermal vents that had never been recorded before.",
-            "difficulty": 1
+            "quickMemoryHook": "Trophies = WIN; salaries, trust & degrees = EARN."
         },
         {
             "id": "VOC_CONTEXTUAL_L7_LEARN_Q1",
             "level": 7,
-            "word": "JOB",
-            "correctAnswer": "JOB",
-            "question": "She just started a new _____ as a graphic designer at a small startup.",
-            "prompt": "She just started a new _____ as a graphic designer at a small startup.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "WORK",
-                "JOB",
-                "CAREER",
-                "OCCUPATION"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "RECIPE",
+                "RECEIPT"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: JOB",
-            "definition": "Job refers to a specific position at a specific company, matching 'a new job as a designer.' Career refers to a person's whole professional path over time, which is too broad for a single new position.",
-            "explanation": "Job refers to a specific position at a specific company, matching 'a new job as a designer.' Career refers to a person's whole professional path over time, which is too broad for a single new position.",
-            "hint": "This word refers to one specific position someone holds, and it takes the article 'a.'",
-            "nuanceDifference": "Job refers to a specific position at a specific company, matching 'a new job as a designer.' Career refers to a person's whole professional path over time, which is too broad for a single new position.",
-            "usageExample": "She just started a new JOB as a graphic designer at a small startup.",
-            "contextSentence": "She just started a new JOB as a graphic designer at a small startup.",
-            "difficulty": 1
+            "headlineRule": "A RECIPE guides cooking; a RECEIPT proves you paid for something.",
+            "scenes": [
+                {
+                    "sceneLabel": "Home Kitchen",
+                    "contextTag": "Cooking Guide",
+                    "sentenceBefore": "Grandma wrote her soup ",
+                    "activeWord": "recipe",
+                    "sentenceAfter": " on an index card.",
+                    "meaningShift": "List of ingredients and cooking steps.",
+                    "whyItWorks": "Soup ingredients and steps belong to a recipe.",
+                    "isTrap": false,
+                    "audioSentence": "Grandma wrote her soup recipe on an index card."
+                },
+                {
+                    "sceneLabel": "Store Return",
+                    "contextTag": "Payment Proof",
+                    "sentenceBefore": "Keep the paper ",
+                    "activeWord": "receipt",
+                    "sentenceAfter": " in case you need a refund.",
+                    "meaningShift": "Written proof showing an item was paid for.",
+                    "whyItWorks": "Refund counters ask for proof of purchase.",
+                    "isTrap": false,
+                    "audioSentence": "Keep the paper receipt in case you need a refund."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "The cashier handed me the ",
+                    "activeWord": "recipe",
+                    "sentenceAfter": " after I tapped my card.",
+                    "meaningShift": "Trap fix: checkout registers print a RECEIPT (silent 'p').",
+                    "whyItWorks": "Only kitchens use recipes; stores give receipts.",
+                    "isTrap": true,
+                    "audioSentence": "The cashier handed me the receipt after I tapped my card."
+                }
+            ],
+            "quickMemoryHook": "RECIPE = kitchen steps; RECEIPT = store payment slip."
         },
         {
             "id": "VOC_CONTEXTUAL_L7_LEARN_Q2",
             "level": 7,
-            "word": "WORK",
-            "correctAnswer": "WORK",
-            "question": "I have a lot of _____ to do before I can relax this weekend — laundry, cleaning, grading papers.",
-            "prompt": "I have a lot of _____ to do before I can relax this weekend — laundry, cleaning, grading papers.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "JOB",
-                "JOBS",
-                "WORK",
-                "CHORES"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "RECIPE",
+                "RECEIPT"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: WORK",
-            "definition": "Work is uncountable here, covering all the different tasks ahead. Chores would only cover household tasks like laundry and cleaning, but it doesn't naturally include grading papers, so it's too narrow for this list.",
-            "explanation": "Work is uncountable here, covering all the different tasks ahead. Chores would only cover household tasks like laundry and cleaning, but it doesn't naturally include grading papers, so it's too narrow for this list.",
-            "hint": "This word covers tasks and effort in general, not one countable position.",
-            "nuanceDifference": "Work is uncountable here, covering all the different tasks ahead. Chores would only cover household tasks like laundry and cleaning, but it doesn't naturally include grading papers, so it's too narrow for this list.",
-            "usageExample": "I have a lot of WORK to do before I can relax this weekend — laundry, cleaning, grading papers.",
-            "contextSentence": "I have a lot of WORK to do before I can relax this weekend — laundry, cleaning, grading papers.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L7_LEARN_Q3",
-            "level": 7,
-            "word": "WORK",
-            "correctAnswer": "WORK",
-            "question": "Raising three children while working full-time is exhausting _____, but she wouldn't change it for anything.",
-            "prompt": "Raising three children while working full-time is exhausting _____, but she wouldn't change it for anything.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "JOB",
-                "TASK",
-                "WORK",
-                "CAREER"
+            "headlineRule": "Business expenses require a RECEIPT; baking blogs share a RECIPE.",
+            "scenes": [
+                {
+                    "sceneLabel": "Expense Report",
+                    "contextTag": "Reimbursement",
+                    "sentenceBefore": "Upload a photo of your taxi ",
+                    "activeWord": "receipt",
+                    "sentenceAfter": " to get reimbursed.",
+                    "meaningShift": "Record of payment for accounting.",
+                    "whyItWorks": "Finance teams verify charges using receipts.",
+                    "isTrap": false,
+                    "audioSentence": "Upload a photo of your taxi receipt to get reimbursed."
+                },
+                {
+                    "sceneLabel": "Bakery Secret",
+                    "contextTag": "Food Formula",
+                    "sentenceBefore": "This banana bread ",
+                    "activeWord": "recipe",
+                    "sentenceAfter": " uses honey instead of white sugar.",
+                    "meaningShift": "Instructions for preparing a dish.",
+                    "whyItWorks": "Ingredient swaps belong in a recipe.",
+                    "isTrap": false,
+                    "audioSentence": "This banana bread recipe uses honey instead of white sugar."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "Can you text me your pasta ",
+                    "activeWord": "receipt",
+                    "sentenceAfter": " so I can cook it tonight?",
+                    "meaningShift": "Trap fix: cooking instructions are a RECIPE, not a receipt.",
+                    "whyItWorks": "Remember: 'receipt' starts like 'receive payment.'",
+                    "isTrap": true,
+                    "audioSentence": "Can you text me your pasta recipe so I can cook it tonight?"
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: WORK",
-            "definition": "Work fits as an uncountable noun describing ongoing effort and responsibility. Job and task are countable nouns that would need an article like 'a' before them, and neither captures the broad, continuous nature of raising children.",
-            "explanation": "Work fits as an uncountable noun describing ongoing effort and responsibility. Job and task are countable nouns that would need an article like 'a' before them, and neither captures the broad, continuous nature of raising children.",
-            "hint": "Notice there's no article like 'a' before the blank — that's a clue about which word fits grammatically and in meaning.",
-            "nuanceDifference": "Work fits as an uncountable noun describing ongoing effort and responsibility. Job and task are countable nouns that would need an article like 'a' before them, and neither captures the broad, continuous nature of raising children.",
-            "usageExample": "Raising three children while working full-time is exhausting WORK, but she wouldn't change it for anything.",
-            "contextSentence": "Raising three children while working full-time is exhausting WORK, but she wouldn't change it for anything.",
-            "difficulty": 1
+            "quickMemoryHook": "Cook it = RECIPE; Expense it = RECEIPT."
         },
         {
             "id": "VOC_CONTEXTUAL_L8_LEARN_Q1",
             "level": 8,
-            "word": "REMIND",
-            "correctAnswer": "REMIND",
-            "question": "Can you _____ me to call the dentist tomorrow? I always forget.",
-            "prompt": "Can you _____ me to call the dentist tomorrow? I always forget.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "REMEMBER",
-                "REMIND",
-                "RECALL",
-                "MENTION"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "FUN",
+                "FUNNY"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: REMIND",
-            "definition": "Remind means to help someone else remember something, which fits 'remind me.' Remember describes a person recalling something on their own, so it can't take 'me' as an object this way.",
-            "explanation": "Remind means to help someone else remember something, which fits 'remind me.' Remember describes a person recalling something on their own, so it can't take 'me' as an object this way.",
-            "hint": "Someone else is being asked to help another person's memory here — who is prompting whom?",
-            "nuanceDifference": "Remind means to help someone else remember something, which fits 'remind me.' Remember describes a person recalling something on their own, so it can't take 'me' as an object this way.",
-            "usageExample": "Can you REMIND me to call the dentist tomorrow? I always forget.",
-            "contextSentence": "Can you REMIND me to call the dentist tomorrow? I always forget.",
-            "difficulty": 1
+            "headlineRule": "FUN means enjoyable; FUNNY means it makes you laugh (or seems strange).",
+            "scenes": [
+                {
+                    "sceneLabel": "Beach Trip",
+                    "contextTag": "Enjoyment",
+                    "sentenceBefore": "Kayaking with friends was so much ",
+                    "activeWord": "fun",
+                    "sentenceAfter": " on Saturday.",
+                    "meaningShift": "Giving pleasure and a great time.",
+                    "whyItWorks": "Kayaking is enjoyable, not necessarily comedy.",
+                    "isTrap": false,
+                    "audioSentence": "Kayaking with friends was so much fun on Saturday."
+                },
+                {
+                    "sceneLabel": "Comedy Clip",
+                    "contextTag": "Humor",
+                    "sentenceBefore": "His impression of our coach was genuinely ",
+                    "activeWord": "funny",
+                    "sentenceAfter": " — everyone laughed.",
+                    "meaningShift": "Causing laughter or amusement.",
+                    "whyItWorks": "Making people laugh is 'funny.'",
+                    "isTrap": false,
+                    "audioSentence": "His impression of our coach was genuinely funny — everyone laughed."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "Thanks for inviting me — the party was really ",
+                    "activeWord": "funny",
+                    "sentenceAfter": "!",
+                    "meaningShift": "Trap fix: calling a party 'funny' sounds like you laughed AT it! Say FUN.",
+                    "whyItWorks": "Compliment an enjoyable event with 'fun.'",
+                    "isTrap": true,
+                    "audioSentence": "Thanks for inviting me — the party was really fun!"
+                }
+            ],
+            "quickMemoryHook": "Good time = FUN; Ha-ha laugh = FUNNY."
         },
         {
             "id": "VOC_CONTEXTUAL_L8_LEARN_Q2",
             "level": 8,
-            "word": "REMEMBER",
-            "correctAnswer": "REMEMBER",
-            "question": "I can still _____ the smell of my grandmother's kitchen, even though she passed away years ago.",
-            "prompt": "I can still _____ the smell of my grandmother's kitchen, even though she passed away years ago.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "REMIND",
-                "REMEMBER",
-                "RECALL",
-                "RECOGNIZE"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "FUN",
+                "FUNNY"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: REMEMBER",
-            "definition": "Remember fits the warm, personal act of recalling a memory unprompted. Recall means almost the same thing but sounds more formal or clinical, less natural for a nostalgic memory like this one.",
-            "explanation": "Remember fits the warm, personal act of recalling a memory unprompted. Recall means almost the same thing but sounds more formal or clinical, less natural for a nostalgic memory like this one.",
-            "hint": "This is about a personal memory surfacing on its own, not someone prompting the speaker.",
-            "nuanceDifference": "Remember fits the warm, personal act of recalling a memory unprompted. Recall means almost the same thing but sounds more formal or clinical, less natural for a nostalgic memory like this one.",
-            "usageExample": "I can still REMEMBER the smell of my grandmother's kitchen, even though she passed away years ago.",
-            "contextSentence": "I can still REMEMBER the smell of my grandmother's kitchen, even though she passed away years ago.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L8_LEARN_Q3",
-            "level": 8,
-            "word": "REMINDS",
-            "correctAnswer": "REMINDS",
-            "question": "This song always _____ me of the summer we spent traveling through Europe.",
-            "prompt": "This song always _____ me of the summer we spent traveling through Europe.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "REMEMBERS",
-                "RECALLS",
-                "REFERS",
-                "REMINDS"
+            "headlineRule": "FUNNY can also mean 'odd or suspicious' in context; FUN always means enjoyable.",
+            "scenes": [
+                {
+                    "sceneLabel": "Board Game Night",
+                    "contextTag": "Playful Activity",
+                    "sentenceBefore": "Learning a card game is a ",
+                    "activeWord": "fun",
+                    "sentenceAfter": " way to spend a rainy evening.",
+                    "meaningShift": "Pleasant and entertaining.",
+                    "whyItWorks": "'A fun way' describes an enjoyable activity.",
+                    "isTrap": false,
+                    "audioSentence": "Learning a card game is a fun way to spend a rainy evening."
+                },
+                {
+                    "sceneLabel": "Kitchen Check",
+                    "contextTag": "Strange / Off",
+                    "sentenceBefore": "This milk smells a little ",
+                    "activeWord": "funny",
+                    "sentenceAfter": " — check the date.",
+                    "meaningShift": "Strange, unusual, or slightly wrong.",
+                    "whyItWorks": "'Smells funny' means weird/spoiled, never enjoyable!",
+                    "isTrap": false,
+                    "audioSentence": "This milk smells a little funny — check the date."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "Our coworker is really ",
+                    "activeWord": "fun",
+                    "sentenceAfter": " when she tells jokes at lunch.",
+                    "meaningShift": "Nuance check: a joke teller who makes you laugh is FUNNY.",
+                    "whyItWorks": "Fun = great company; Funny = tells jokes that make you laugh.",
+                    "isTrap": true,
+                    "audioSentence": "Our coworker is really funny when she tells jokes at lunch."
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: REMINDS",
-            "definition": "Remind someone of something is a fixed structure meaning to trigger a memory in another person. Remember doesn't work this way — a song can't 'remember' a person, since remembering is something only people do.",
-            "explanation": "Remind someone of something is a fixed structure meaning to trigger a memory in another person. Remember doesn't work this way — a song can't 'remember' a person, since remembering is something only people do.",
-            "hint": "Look at the fixed pattern: 'something _____ someone of something.'",
-            "nuanceDifference": "Remind someone of something is a fixed structure meaning to trigger a memory in another person. Remember doesn't work this way — a song can't 'remember' a person, since remembering is something only people do.",
-            "usageExample": "This song always REMINDS me of the summer we spent traveling through Europe.",
-            "contextSentence": "This song always REMINDS me of the summer we spent traveling through Europe.",
-            "difficulty": 1
+            "quickMemoryHook": "Enjoy = FUN; Laugh or Weird = FUNNY."
         },
         {
             "id": "VOC_CONTEXTUAL_L9_LEARN_Q1",
             "level": 9,
-            "word": "LONELY",
-            "correctAnswer": "LONELY",
-            "question": "After the kids moved out, the house felt strangely quiet, and she often felt _____ in the evenings.",
-            "prompt": "After the kids moved out, the house felt strangely quiet, and she often felt _____ in the evenings.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "ALONE",
-                "LONELY",
-                "ISOLATED",
-                "SOLITARY"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "SENSITIVE",
+                "SENSIBLE"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: LONELY",
-            "definition": "Lonely describes the sad, empty feeling of missing company. Alone simply states the physical fact of being by yourself, without implying any emotion, so it doesn't capture the sadness described here.",
-            "explanation": "Lonely describes the sad, empty feeling of missing company. Alone simply states the physical fact of being by yourself, without implying any emotion, so it doesn't capture the sadness described here.",
-            "hint": "This word describes an emotional state, not just the physical fact of being by oneself.",
-            "nuanceDifference": "Lonely describes the sad, empty feeling of missing company. Alone simply states the physical fact of being by yourself, without implying any emotion, so it doesn't capture the sadness described here.",
-            "usageExample": "After the kids moved out, the house felt strangely quiet, and she often felt LONELY in the evenings.",
-            "contextSentence": "After the kids moved out, the house felt strangely quiet, and she often felt LONELY in the evenings.",
-            "difficulty": 1
+            "headlineRule": "SENSITIVE relates to feelings or physical reactions; SENSIBLE means practical and wise.",
+            "scenes": [
+                {
+                    "sceneLabel": "Skin Care",
+                    "contextTag": "Reacts Easily",
+                    "sentenceBefore": "Pick gentle soap if you have ",
+                    "activeWord": "sensitive",
+                    "sentenceAfter": " skin.",
+                    "meaningShift": "Easily affected by feelings, light, or physical touch.",
+                    "whyItWorks": "Skin that reacts quickly is 'sensitive.'",
+                    "isTrap": false,
+                    "audioSentence": "Pick gentle soap if you have sensitive skin."
+                },
+                {
+                    "sceneLabel": "Rainy Hike",
+                    "contextTag": "Practical Choice",
+                    "sentenceBefore": "Packing waterproof boots was a ",
+                    "activeWord": "sensible",
+                    "sentenceAfter": " decision.",
+                    "meaningShift": "Showing good common sense and sound judgment.",
+                    "whyItWorks": "Smart, practical planning is 'sensible.'",
+                    "isTrap": false,
+                    "audioSentence": "Packing waterproof boots was a sensible decision."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "Saving part of every paycheck is very ",
+                    "activeWord": "sensitive",
+                    "sentenceAfter": ".",
+                    "meaningShift": "Trap fix: wise money habits are SENSIBLE, not sensitive.",
+                    "whyItWorks": "Spanish/French 'sensible' is a false friend — in English, smart = sensible.",
+                    "isTrap": true,
+                    "audioSentence": "Saving part of every paycheck is very sensible."
+                }
+            ],
+            "quickMemoryHook": "Feelings & reactions = SENSITIVE; common sense = SENSIBLE."
         },
         {
             "id": "VOC_CONTEXTUAL_L9_LEARN_Q2",
             "level": 9,
-            "word": "ALONE",
-            "correctAnswer": "ALONE",
-            "question": "He actually enjoys being _____ on weekends — it gives him time to read and recharge.",
-            "prompt": "He actually enjoys being _____ on weekends — it gives him time to read and recharge.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "ALONE",
-                "LONELY",
-                "ISOLATED",
-                "ABANDONED"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "SENSITIVE",
+                "SENSIBLE"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: ALONE",
-            "definition": "Alone simply describes being by oneself, which can be neutral or even positive, matching 'enjoys.' Lonely carries a negative, sad connotation that would contradict the idea of someone enjoying the experience.",
-            "explanation": "Alone simply describes being by oneself, which can be neutral or even positive, matching 'enjoys.' Lonely carries a negative, sad connotation that would contradict the idea of someone enjoying the experience.",
-            "hint": "The sentence says he enjoys this state, which rules out a word carrying negative emotion.",
-            "nuanceDifference": "Alone simply describes being by oneself, which can be neutral or even positive, matching 'enjoys.' Lonely carries a negative, sad connotation that would contradict the idea of someone enjoying the experience.",
-            "usageExample": "He actually enjoys being ALONE on weekends — it gives him time to read and recharge.",
-            "contextSentence": "He actually enjoys being ALONE on weekends — it gives him time to read and recharge.",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L9_LEARN_Q3",
-            "level": 9,
-            "word": "LONELY",
-            "correctAnswer": "LONELY",
-            "question": "Even surrounded by hundreds of people at the party, she felt completely _____, like no one really knew her.",
-            "prompt": "Even surrounded by hundreds of people at the party, she felt completely _____, like no one really knew her.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "ALONE",
-                "SOLITARY",
-                "SEPARATE",
-                "LONELY"
+            "headlineRule": "A SENSITIVE friend notices emotions; a SENSIBLE advisor gives grounded advice.",
+            "scenes": [
+                {
+                    "sceneLabel": "Team Feedback",
+                    "contextTag": "Emotional Care",
+                    "sentenceBefore": "Be ",
+                    "activeWord": "sensitive",
+                    "sentenceAfter": " to new hires during their first review.",
+                    "meaningShift": "Aware of and careful with other people's feelings.",
+                    "whyItWorks": "Caring about feelings calls for 'sensitive.'",
+                    "isTrap": false,
+                    "audioSentence": "Be sensitive to new hires during their first review."
+                },
+                {
+                    "sceneLabel": "Travel Budget",
+                    "contextTag": "Smart Plan",
+                    "sentenceBefore": "Booking a refundable hotel is ",
+                    "activeWord": "sensible",
+                    "sentenceAfter": " when flights may shift.",
+                    "meaningShift": "Reasonable and well thought out.",
+                    "whyItWorks": "Planning ahead for flight changes shows good sense.",
+                    "isTrap": false,
+                    "audioSentence": "Booking a refundable hotel is sensible when flights may shift."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "My teeth are ",
+                    "activeWord": "sensible",
+                    "sentenceAfter": " to ice water.",
+                    "meaningShift": "Trap fix: teeth react to cold, so they are SENSITIVE.",
+                    "whyItWorks": "Teeth don't make wise decisions — they feel pain (sensitive).",
+                    "isTrap": true,
+                    "audioSentence": "My teeth are sensitive to ice water."
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: LONELY",
-            "definition": "Lonely is the right choice because it describes an emotional disconnect that can happen even in a crowd. Alone would be contradictory here, since she is literally surrounded by hundreds of people, not by herself.",
-            "explanation": "Lonely is the right choice because it describes an emotional disconnect that can happen even in a crowd. Alone would be contradictory here, since she is literally surrounded by hundreds of people, not by herself.",
-            "hint": "She's physically surrounded by people, so the answer must describe an emotional state, not a physical one.",
-            "nuanceDifference": "Lonely is the right choice because it describes an emotional disconnect that can happen even in a crowd. Alone would be contradictory here, since she is literally surrounded by hundreds of people, not by herself.",
-            "usageExample": "Even surrounded by hundreds of people at the party, she felt completely LONELY, like no one really knew her.",
-            "contextSentence": "Even surrounded by hundreds of people at the party, she felt completely LONELY, like no one really knew her.",
-            "difficulty": 1
+            "quickMemoryHook": "Heart & nerves = SENSITIVE; head & logic = SENSIBLE."
         },
         {
             "id": "VOC_CONTEXTUAL_L10_LEARN_Q1",
             "level": 10,
-            "word": "SAW",
-            "correctAnswer": "SAW",
-            "question": "I _____ a strange bird in the garden this morning, but it flew away before I could get a photo.",
-            "prompt": "I _____ a strange bird in the garden this morning, but it flew away before I could get a photo.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "LOOKED",
-                "WATCHED",
-                "NOTICED",
-                "SAW"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "ECONOMIC",
+                "ECONOMICAL"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: SAW",
-            "definition": "See (saw) describes the simple, often unplanned act of perceiving something with your eyes. Watch implies sustained, deliberate attention, which doesn't fit a bird that appeared and vanished quickly.",
-            "explanation": "See (saw) describes the simple, often unplanned act of perceiving something with your eyes. Watch implies sustained, deliberate attention, which doesn't fit a bird that appeared and vanished quickly.",
-            "hint": "This describes a brief, unintentional moment of visual perception, not focused attention.",
-            "nuanceDifference": "See (saw) describes the simple, often unplanned act of perceiving something with your eyes. Watch implies sustained, deliberate attention, which doesn't fit a bird that appeared and vanished quickly.",
-            "usageExample": "I SAW a strange bird in the garden this morning, but it flew away before I could get a photo.",
-            "contextSentence": "I SAW a strange bird in the garden this morning, but it flew away before I could get a photo.",
-            "difficulty": 1
+            "headlineRule": "ECONOMIC describes the economy or finance; ECONOMICAL means saving money or fuel.",
+            "scenes": [
+                {
+                    "sceneLabel": "Morning News",
+                    "contextTag": "The Economy",
+                    "sentenceBefore": "Rising exports boosted ",
+                    "activeWord": "economic",
+                    "sentenceAfter": " growth this year.",
+                    "meaningShift": "Connected with trade, industry, and money systems.",
+                    "whyItWorks": "National growth belongs to the economy ('economic').",
+                    "isTrap": false,
+                    "audioSentence": "Rising exports boosted economic growth this year."
+                },
+                {
+                    "sceneLabel": "Car Shopping",
+                    "contextTag": "Cost-Saving",
+                    "sentenceBefore": "Small hybrid cars are more ",
+                    "activeWord": "economical",
+                    "sentenceAfter": " for daily commuting.",
+                    "meaningShift": "Using less money, fuel, or resources.",
+                    "whyItWorks": "Saving gas and cash means 'economical.'",
+                    "isTrap": false,
+                    "audioSentence": "Small hybrid cars are more economical for daily commuting."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "Buying family packs is an ",
+                    "activeWord": "economic",
+                    "sentenceAfter": " way to shop for rice.",
+                    "meaningShift": "Trap fix: saving grocery money is ECONOMICAL, not economic.",
+                    "whyItWorks": "Household saving uses '-ical'; national policy uses '-ic.'",
+                    "isTrap": true,
+                    "audioSentence": "Buying family packs is an economical way to shop for rice."
+                }
+            ],
+            "quickMemoryHook": "The economy = ECONOMIC; saving money/fuel = ECONOMICAL."
         },
         {
             "id": "VOC_CONTEXTUAL_L10_LEARN_Q2",
             "level": 10,
-            "word": "LOOK",
-            "correctAnswer": "LOOK",
-            "question": "Stop what you're doing and _____ at this — you won't believe what just happened!",
-            "prompt": "Stop what you're doing and _____ at this — you won't believe what just happened!",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "LOOK",
-                "SEE",
-                "WATCH",
-                "NOTICE"
+            "cefr": "A2",
+            "difficulty": 1,
+            "wordPair": [
+                "ECONOMIC",
+                "ECONOMICAL"
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: LOOK",
-            "definition": "Look at is used to direct someone's attention deliberately to something specific, matching the command 'stop and look.' See describes passive perception and isn't normally used as a command with 'at' this way.",
-            "explanation": "Look at is used to direct someone's attention deliberately to something specific, matching the command 'stop and look.' See describes passive perception and isn't normally used as a command with 'at' this way.",
-            "hint": "The speaker is directing someone's attention toward a specific thing right now.",
-            "nuanceDifference": "Look at is used to direct someone's attention deliberately to something specific, matching the command 'stop and look.' See describes passive perception and isn't normally used as a command with 'at' this way.",
-            "usageExample": "Stop what you're doing and LOOK at this — you won't believe what just happened!",
-            "contextSentence": "Stop what you're doing and LOOK at this — you won't believe what just happened!",
-            "difficulty": 1
-        },
-        {
-            "id": "VOC_CONTEXTUAL_L10_LEARN_Q3",
-            "level": 10,
-            "word": "WATCH",
-            "correctAnswer": "WATCH",
-            "question": "We stayed up late to _____ the entire season of the show in one night.",
-            "prompt": "We stayed up late to _____ the entire season of the show in one night.",
-            "instruction": "Select the word that best completes the sentence.",
-            "options": [
-                "SEE",
-                "LOOK",
-                "VIEW",
-                "WATCH"
+            "headlineRule": "LED bulbs are ECONOMICAL; central bank reports track ECONOMIC trends.",
+            "scenes": [
+                {
+                    "sceneLabel": "Home Energy",
+                    "contextTag": "Resource Saving",
+                    "sentenceBefore": "LED bulbs are far more ",
+                    "activeWord": "economical",
+                    "sentenceAfter": " than old halogen lamps.",
+                    "meaningShift": "Not wasteful; cheap to run over time.",
+                    "whyItWorks": "Using less electricity makes something economical.",
+                    "isTrap": false,
+                    "audioSentence": "LED bulbs are far more economical than old halogen lamps."
+                },
+                {
+                    "sceneLabel": "Policy Brief",
+                    "contextTag": "Financial System",
+                    "sentenceBefore": "The mayor announced a new ",
+                    "activeWord": "economic",
+                    "sentenceAfter": " plan for small shops.",
+                    "meaningShift": "Relating to finance and business conditions.",
+                    "whyItWorks": "Citywide business policy is 'economic.'",
+                    "isTrap": false,
+                    "audioSentence": "The mayor announced a new economic plan for small shops."
+                },
+                {
+                    "sceneLabel": "Common Trap",
+                    "contextTag": "Watch Out",
+                    "sentenceBefore": "The country faced an ",
+                    "activeWord": "economical",
+                    "sentenceAfter": " slowdown in 2020.",
+                    "meaningShift": "Trap fix: a national slowdown is an ECONOMIC slowdown.",
+                    "whyItWorks": "A slowdown isn't 'thrifty' — it affects the economy.",
+                    "isTrap": true,
+                    "audioSentence": "The country faced an economic slowdown in 2020."
+                }
             ],
-            "registerLevel": 1,
-            "conceptTitle": "Context & Register: WATCH",
-            "definition": "Watch fits because it describes sustained attention to something in motion, like a TV show over time. View is a close synonym but sounds too formal for casually describing a late-night binge with friends.",
-            "explanation": "Watch fits because it describes sustained attention to something in motion, like a TV show over time. View is a close synonym but sounds too formal for casually describing a late-night binge with friends.",
-            "hint": "Think about the sustained attention needed to follow a show over several episodes.",
-            "nuanceDifference": "Watch fits because it describes sustained attention to something in motion, like a TV show over time. View is a close synonym but sounds too formal for casually describing a late-night binge with friends.",
-            "usageExample": "We stayed up late to WATCH the entire season of the show in one night.",
-            "contextSentence": "We stayed up late to WATCH the entire season of the show in one night.",
-            "difficulty": 1
+            "quickMemoryHook": "System & policy = ECONOMIC; thrifty & low-cost = ECONOMICAL."
         }
     ]
 }

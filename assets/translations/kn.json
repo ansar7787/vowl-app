@@ -515,7 +515,7 @@
     "you_said": "ನೀವು ಹೇಳಿದರು:"
   },
   "games": {
-    "academic_word_instruction": "ವಾಕ್ಯವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿರಿ ಅಥವಾ ಎದೆಗೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "academic_word_instruction": "Lock the exact academic word into the claim, then judge the peer review statement.",
     "accent": {
       "subtitle": "ನಿಮ್ಮ ಉಚ್ಛಾರಣೆಯನ್ನು ತೀಕ್ಷ್ಣಗೊಳಿಸಿ",
       "title": "ಉಚ್ಛಾರಣ ಶೈಲಿ"
@@ -1156,13 +1156,22 @@
   },
   "instructions": {
     "academicWord": {
-      "actionText": "ವಿಶ್ಲೇಷಣೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ",
-      "objective": "ಥೀಸಿಸ್ ಉಲ್ಲೇಖವನ್ನು ಓದಿ ಮತ್ತು ಶುದ್ಧ ಶೈಕ್ಷಣಿಕ ಪದವನ್ನು ಖಾಲಿಯಿಂದ ಸರಿಯಾಗಿ ಎತ್ತಿ, ನಂತರ ನಿಮ್ಮ ಪರಿಣತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ಅದನ್ನು ಅಕ್ಷರಶಃ ಬರೆಯಿರಿ.",
-      "rule_0": "ಸಂದರ್ಭವನ್ನು ಜಾಗ್ರತೆಯಿಂದ ಓದಿ",
-      "rule_1": "ಪದವನ್ನು ಸ್ಲಾಟ್‌ಗೆ ಮೆರೆದಿಡಿ",
-      "rule_2": "ಜ್ಞಾಪಕಶಕ್ತಿ ಸರಿಯಾಗಿ ಓದಿರಿ ಗೆಲ್ಲಲು",
-      "tip": "ಪ್ರೊ ಟಿಪ್: ಸಂಗತಿಗಳು ಅಥವಾ ಸುತ್ತಲಿನ ಪದಗಳಿಗೆ ಗಮನಿಯಿಂದಿರಿ — ಅವು ಬಹುಪಾಲು ಯಾವ ಶೈಕ್ಷಣಿಕ ಪದ ಅತ್ಯುತ್ತಮವಾಗಿ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ ಎಂಬುದರ ಬಗ್ಗೆ ಬಲವಾದ ಸೂಚನೆಯನ್ನು ನೀಡುತ್ತವೆ.",
-      "title": "ಶೈಕ್ಷಣಿಕ ಪದಸಂಪತ್ತು"
+      "actionText": "Start Review",
+      "level_100": {
+        "actionText": "Start Senior Review",
+        "objective": "Level 100 reached! You are now reviewing advanced workplace and research claims under pressure. Catch subtle logic traps and preposition slips fast.",
+        "rule_0": "Lock high-level terms cleanly",
+        "rule_1": "Spot subtle grammar or logic flaws",
+        "rule_2": "Keep your streak alive for 3x speed",
+        "tip": "PRO TIP: Even if the academic word looks right, verify whether the surrounding preposition and word form match!",
+        "title": "Academic Word: Senior Reviewer"
+      },
+      "objective": "Lock the precise academic word into the claim before the timer runs out, then review a follow-up statement to approve valid usage or flag errors.",
+      "rule_0": "Read the claim and lock the right word",
+      "rule_1": "Check the follow-up claim for flaws",
+      "rule_2": "Swipe right to publish, left to flag",
+      "tip": "PRO TIP: Watch prepositions like 'reason for', 'effect on', and 'explain to' — one tiny word can turn a claim flawed!",
+      "title": "Academic Word"
     },
     "accent": {
       "actionText": "ಡ್ರಿಲ್ ಆರಂಭಿಸಿ",
@@ -1417,13 +1426,22 @@
       "title": "Context Clues"
     },
     "contextualUsage": {
-      "actionText": "ಸಂದರ್ಭವನ್ನು ವಿಶ್ಲೇಷಿಸಿ",
-      "objective": "ವಾಕ್ಯದ ಸಂದರ್ಭಕ್ಕೆ ಉತ್ತಮವಾಗಿ ಹೊಂದಿಕೊಳ್ಳುವ ಪದವನ್ನು ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ದೃಢೀಕರಿಸಲು ಸಂಪೂರ್ಣ ವಾಕ್ಯವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಮಾತನಾಡಿ.",
-      "rule_0": "ವಾಕ್ಯವನ್ನು ಜಾಗ್ರತೆಯಿಂದ ಓದಿ",
-      "rule_1": "ಸರಿಯಾದ ಪದವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-      "rule_2": "ಪೂರ್ಣ ವಾಕ್ಯವನ್ನು ಉಚ್ಛಾರಣೆ ಮಾಡಿ",
-      "tip": "ಪ್ರೊ ಟಿಪ್: ರಜಿಸ್ಟರ್ ಮೀಟರ್‌ಗೆ ಹೆಚ್ಚು ಗಮನ ನೀಡಿ. ಕೆಲವೊಮ್ಮೆ ಎರಡು ಶಬ್ದಗಳು ಒಂದೇ ಅರ್ಥವನ್ನು ಹೊಂದಿರಬಹುದು, ಆದರೆ ಒಂದು ಮತ್ತೊಂದುಗಿಂತ ಬಹಳ ಅಧಿಕ rasmiಕವಾಗಿದೆ!",
-      "title": "ಪರಿಸ್ಥಿತಿಗತ ಬಳಕೆ"
+      "actionText": "Start Swipe",
+      "level_100": {
+        "actionText": "Take Level 100",
+        "objective": "Level 100 unlocked! Subtle word pairs and fast switches are in play—swipe both cards to the right context before time runs out.",
+        "rule_0": "Check the sentence clue carefully",
+        "rule_1": "Swipe or tap the word that fits",
+        "rule_2": "Clear both cards to build a streak",
+        "tip": "PRO TIP: Even small clues like 'people' vs. 'objects' or 'schedules' vs. 'items' decide the right word fast!",
+        "title": "Contextual Usage"
+      },
+      "objective": "Read each real-world sentence and swipe it toward the word that naturally fits the situation before the timer runs out.",
+      "rule_0": "Read the context clue in the card",
+      "rule_1": "Swipe left or right to match the word",
+      "rule_2": "Clear both cards to grow your streak",
+      "tip": "PRO TIP: Watch what the word affects—people, objects, schedules, or style—to pick the natural match fast!",
+      "title": "Contextual Usage"
     },
     "correctionWriting": {
       "actionText": "ಉತ್ತರ ಪರಿಶೀಲಿಸಿ",
@@ -1698,13 +1716,22 @@
       "title": "ಕಿಥಾಪು ಪ್ರಭು"
     },
     "idioms": {
-      "actionText": "ಕಿಫಾಯತಿ ವಾಕ್ಪ್ರವೃತ್ತಿ ಅನ್ವಯಿಸು",
-      "objective": "ಅರ್ಥ ಮತ್ತು ಎಮೋಜಿಗಳನ್ನು ಓದಿರಿ, ನಂತರ ಹೊಂದಿಕೊಂಡಿದ್ದ ವಾಕ್ಪ್ರತಿಬಂಧವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ವಾಕ್ಪ್ರತಿಬಂಧಗಳು ಎಂದರೆ ಪದಗಳು ಹೇಳುವಂತೆ ನಿಖರವಾಗಿ ಅರ್ಥವಿಲ್ಲದ ವಾಕ್ಯಗಳು, ಮತ್ತು ಅವುಗಳನ್ನು ದಿನನಿತ್ಯದ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಸದಾ ಬಳಸುತ್ತಾರೆ.",
-      "rule_0": "ಅರ್ಥ ಮತ್ತು ಇಮೊಜಿಗಳನ್ನು ಓದಿ",
-      "rule_1": "ಸಮನ್ವಯ ಹೊಂದಿರುವ ಸಾಲಿನ ಹರಿವು ಆಯ್ಕೆಮಾಡಿ",
-      "rule_2": "ದೃಢೀಕರಿಸಲು ಉಚ್ಚಾರಣ ಮಾಡಿ",
-      "tip": "ಪ್ರೊ ಟಿಪ್: ಮೌಲ್ಯವಾಕ್ಯಗಳನ್ನು ಪದಪದವಾಗಿ ಅನುವಾದಿಸಬೇಡಿ! ಅವು ವಿವರಿಸುತ್ತಿರುವ ಮೂಲ ಭಾವನೆ ಅಥವಾ ಪರಿಸ್ಥಿತಿಯ ಬಗ್ಗೆ ಯೋಚಿಸಿ.",
-      "title": "ಎಮೋಜಿಫೈ"
+      "actionText": "Start Round",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 unlocked! Read fast-paced everyday and workplace situations, pass wrong traps left, and lock in advanced idioms before the 16-second clock hits zero.",
+        "rule_0": "Spot the context clue fast",
+        "rule_1": "Swipe left to pass, right to lock in",
+        "rule_2": "Protect all 3 lives to keep your streak",
+        "tip": "PRO TIP: Watch for literal word traps — even familiar words mean something completely different inside an idiom!",
+        "title": "Idioms: Level 100"
+      },
+      "objective": "Read the real-world situation, swipe left to pass idioms that don't fit, and swipe right to lock in the natural expression before time runs out.",
+      "rule_0": "Read the situation clue",
+      "rule_1": "Swipe left to pass, right to lock in",
+      "rule_2": "Build streaks without losing lives",
+      "tip": "PRO TIP: Don't translate idioms word-for-word! Picture the real situation and tone the speaker wants.",
+      "title": "Idioms"
     },
     "intonationMimic": {
       "actionText": "ಅನುವಾದಿಸುವುದನ್ನು ಪ್ರಾರಂಭಿಸಿ",

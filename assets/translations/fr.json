@@ -515,7 +515,7 @@
     "you_said": "VOUS AVEZ DIT :"
   },
   "games": {
-    "academic_word_instruction": "Tapez ou faites glisser pour compléter la phrase.",
+    "academic_word_instruction": "Lock the exact academic word into the claim, then judge the peer review statement.",
     "accent": {
       "subtitle": "Affinez votre prononciation",
       "title": "Accent"
@@ -1156,13 +1156,22 @@
   },
   "instructions": {
     "academicWord": {
-      "actionText": "Commencer l'analyse",
-      "objective": "Lisez l'extrait de la thèse et glissez le mot académique correct dans l'espace, puis épellez-le pour vérifier votre maîtrise.",
-      "rule_0": "Lisez attentivement le contexte",
-      "rule_1": "Faites glisser le mot dans l'emplacement",
-      "rule_2": "Épelez correctement pour gagner",
-      "tip": "CONSEIL DE PRO : Faites attention aux collocations ou aux mots environnants — ils donnent souvent un indice fort sur le terme académique qui convient le mieux.",
-      "title": "Vocabulaire académique"
+      "actionText": "Start Review",
+      "level_100": {
+        "actionText": "Start Senior Review",
+        "objective": "Level 100 reached! You are now reviewing advanced workplace and research claims under pressure. Catch subtle logic traps and preposition slips fast.",
+        "rule_0": "Lock high-level terms cleanly",
+        "rule_1": "Spot subtle grammar or logic flaws",
+        "rule_2": "Keep your streak alive for 3x speed",
+        "tip": "PRO TIP: Even if the academic word looks right, verify whether the surrounding preposition and word form match!",
+        "title": "Academic Word: Senior Reviewer"
+      },
+      "objective": "Lock the precise academic word into the claim before the timer runs out, then review a follow-up statement to approve valid usage or flag errors.",
+      "rule_0": "Read the claim and lock the right word",
+      "rule_1": "Check the follow-up claim for flaws",
+      "rule_2": "Swipe right to publish, left to flag",
+      "tip": "PRO TIP: Watch prepositions like 'reason for', 'effect on', and 'explain to' — one tiny word can turn a claim flawed!",
+      "title": "Academic Word"
     },
     "accent": {
       "actionText": "Commencer l'exercice",
@@ -1417,13 +1426,22 @@
       "title": "Context Clues"
     },
     "contextualUsage": {
-      "actionText": "Analyser le contexte",
-      "objective": "Sélectionnez le mot qui correspond le mieux au contexte de la phrase, puis prononcez la phrase complète à voix haute pour confirmer.",
-      "rule_0": "Lisez la phrase attentivement",
-      "rule_1": "Sélectionnez le mot le mieux adapté",
-      "rule_2": "Prononcez la phrase complète à voix haute",
-      "tip": "ASTUCE PRO : Faites bien attention au registre. Parfois, deux mots signifient la même chose, mais l'un est beaucoup plus formel que l'autre !",
-      "title": "Usage contextuel"
+      "actionText": "Start Swipe",
+      "level_100": {
+        "actionText": "Take Level 100",
+        "objective": "Level 100 unlocked! Subtle word pairs and fast switches are in play—swipe both cards to the right context before time runs out.",
+        "rule_0": "Check the sentence clue carefully",
+        "rule_1": "Swipe or tap the word that fits",
+        "rule_2": "Clear both cards to build a streak",
+        "tip": "PRO TIP: Even small clues like 'people' vs. 'objects' or 'schedules' vs. 'items' decide the right word fast!",
+        "title": "Contextual Usage"
+      },
+      "objective": "Read each real-world sentence and swipe it toward the word that naturally fits the situation before the timer runs out.",
+      "rule_0": "Read the context clue in the card",
+      "rule_1": "Swipe left or right to match the word",
+      "rule_2": "Clear both cards to grow your streak",
+      "tip": "PRO TIP: Watch what the word affects—people, objects, schedules, or style—to pick the natural match fast!",
+      "title": "Contextual Usage"
     },
     "correctionWriting": {
       "actionText": "Vérifier la réponse",
@@ -1698,13 +1716,22 @@
       "title": "Maître des expressions"
     },
     "idioms": {
-      "actionText": "Décoder l'idiome",
-      "objective": "Lisez la signification et les emojis, puis choisissez l'idiome qui correspond. Les idiomes sont des phrases qui ne signifient pas exactement ce que les mots disent, et ils sont utilisés tout le temps dans les conversations quotidiennes.",
-      "rule_0": "Lisez la signification et les émojis",
-      "rule_1": "Choisissez l'idiome correspondant",
-      "rule_2": "Dites-le à voix haute pour confirmer",
-      "tip": "CONSEIL D'EXPERT : Ne traduisez pas les idiomes mot à mot ! Pensez à l'ambiance générale ou à la situation qu'ils décrivent.",
-      "title": "Mettre en émojis"
+      "actionText": "Start Round",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 unlocked! Read fast-paced everyday and workplace situations, pass wrong traps left, and lock in advanced idioms before the 16-second clock hits zero.",
+        "rule_0": "Spot the context clue fast",
+        "rule_1": "Swipe left to pass, right to lock in",
+        "rule_2": "Protect all 3 lives to keep your streak",
+        "tip": "PRO TIP: Watch for literal word traps — even familiar words mean something completely different inside an idiom!",
+        "title": "Idioms: Level 100"
+      },
+      "objective": "Read the real-world situation, swipe left to pass idioms that don't fit, and swipe right to lock in the natural expression before time runs out.",
+      "rule_0": "Read the situation clue",
+      "rule_1": "Swipe left to pass, right to lock in",
+      "rule_2": "Build streaks without losing lives",
+      "tip": "PRO TIP: Don't translate idioms word-for-word! Picture the real situation and tone the speaker wants.",
+      "title": "Idioms"
     },
     "intonationMimic": {
       "actionText": "Commencer à imiter",

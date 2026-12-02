@@ -1,114 +1,201 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/pages/contextual_usage_practice_screen.dart';
 
-class MockHapticService extends Mock implements HapticService {}
+class _MockHapticService extends Mock implements HapticService {}
 
-class MockSoundService extends Mock implements SoundService {}
-
-class MockTtsService extends Mock implements TtsService {}
+class _MockTtsService extends Mock implements TtsService {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late MockHapticService mockHapticService;
-  late MockSoundService mockSoundService;
-  late MockTtsService mockTtsService;
+  late _MockHapticService mockHaptic;
+  late _MockTtsService mockTts;
+
+  final sampleItems = [
+    ContextualUsagePracticeItem(
+      id: 'P1_Q1',
+      level: 1,
+      cefr: 'A2',
+      difficulty: 1,
+      wordPair: const ['DAMAGE', 'INJURE'],
+      buckets: const [
+        ContextBucketRule(
+          id: 'A',
+          word: 'DAMAGE',
+          ruleLabel: 'Objects & Property',
+        ),
+        ContextBucketRule(
+          id: 'B',
+          word: 'INJURE',
+          ruleLabel: 'People & Bodies',
+        ),
+      ],
+      sortCards: const [
+        ContextSortCard(
+          id: 'S1',
+          sentence: 'Salt water will _____ the bike chain.',
+          correctBucket: 'A',
+          clueWord: 'bike chain',
+          wrongBucketCoach:
+              "'Bike chain' is metal equipment, so it takes damage.",
+        ),
+        ContextSortCard(
+          id: 'S2',
+          sentence: 'Ice could _____ a neighbor.',
+          correctBucket: 'B',
+          clueWord: 'neighbor',
+          wrongBucketCoach: 'A neighbor is a person — people get injured.',
+        ),
+      ],
+      seamChallenge: const ContextSeamChallenge(
+        beforeBlank: "Wear wrist guards so you don't ",
+        afterBlank: ' yourself.',
+        options: ['damage', 'injure'],
+        correctWord: 'injure',
+        hint: 'Notice yourself.',
+        explanation: 'Bodies get injured.',
+      ),
+      audioSentence: "Wear wrist guards so you don't injure yourself.",
+    ),
+    ContextualUsagePracticeItem(
+      id: 'P1_Q2',
+      level: 1,
+      cefr: 'A2',
+      difficulty: 1,
+      wordPair: const ['ROB', 'STEAL'],
+      buckets: const [
+        ContextBucketRule(id: 'A', word: 'ROB', ruleLabel: 'Places'),
+        ContextBucketRule(id: 'B', word: 'STEAL', ruleLabel: 'Items'),
+      ],
+      sortCards: const [
+        ContextSortCard(
+          id: 'S1',
+          sentence: 'Do not _____ a bike.',
+          correctBucket: 'B',
+          clueWord: 'bike',
+          wrongBucketCoach: 'A bike is an item.',
+        ),
+      ],
+      seamChallenge: const ContextSeamChallenge(
+        beforeBlank: 'They tried to ',
+        afterBlank: ' the bank.',
+        options: ['rob', 'steal'],
+        correctWord: 'rob',
+        hint: 'Bank is a place.',
+        explanation: 'Places get robbed.',
+      ),
+      audioSentence: 'They tried to rob the bank.',
+    ),
+  ];
 
   setUp(() async {
-    mockHapticService = MockHapticService();
-    mockSoundService = MockSoundService();
-    mockTtsService = MockTtsService();
-
-    when(() => mockHapticService.selection()).thenAnswer((_) async {});
-    when(() => mockHapticService.success()).thenAnswer((_) async {});
-    when(() => mockHapticService.light()).thenAnswer((_) async {});
-    when(() => mockHapticService.error()).thenAnswer((_) async {});
-
-    when(() => mockSoundService.playCorrect()).thenAnswer((_) async {});
-    when(() => mockSoundService.playWrong()).thenAnswer((_) async {});
-
-    when(() => mockTtsService.stop()).thenAnswer((_) async {});
-    when(
-      () => mockTtsService.speak(
-        any(),
-        rate: any(named: 'rate'),
-        locale: any(named: 'locale'),
-      ),
-    ).thenAnswer((_) async {});
-
+    SharedPreferences.setMockInitialValues({});
     await di.sl.reset();
-    di.sl.registerSingleton<HapticService>(mockHapticService);
-    di.sl.registerSingleton<SoundService>(mockSoundService);
-    di.sl.registerSingleton<TtsService>(mockTtsService);
+    mockHaptic = _MockHapticService();
+    mockTts = _MockTtsService();
+    when(() => mockHaptic.selection()).thenAnswer((_) async {});
+    when(() => mockHaptic.success()).thenAnswer((_) async {});
+    when(() => mockHaptic.error()).thenAnswer((_) async {});
+    when(() => mockTts.stop()).thenAnswer((_) async {});
+    when(() => mockTts.speak(any())).thenAnswer((_) async {});
+    di.sl.registerSingleton<HapticService>(mockHaptic);
+    di.sl.registerSingleton<TtsService>(mockTts);
   });
 
-  Widget buildTestableWidget(Widget child) {
+  tearDown(() async {
+    await di.sl.reset();
+  });
+
+  Widget wrap(Widget child) {
     return ScreenUtilInit(
       designSize: const Size(390, 844),
-      builder: (context, _) => MaterialApp(
-        home: MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
-          child: child,
-        ),
-      ),
+      minTextAdapt: true,
+      builder: (_, _) => MaterialApp(theme: AppTheme.lightTheme, home: child),
     );
   }
 
-  group('ContextualUsagePracticeScreen', () {
-    testWidgets(
-        'renders Drill 1 context fit, Drill 2 register calibration, and advances',
-        (tester) async {
-      tester.view.physicalSize = const Size(390, 844) * 2.0;
-      tester.view.devicePixelRatio = 2.0;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
-
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const ContextualUsagePracticeScreen(level: 1),
+  testWidgets('shows GameShimmerLoading while loading', (tester) async {
+    final completer = Completer<List<ContextualUsagePracticeItem>>();
+    await tester.pumpWidget(
+      wrap(
+        ContextualUsagePracticeScreen(
+          level: 1,
+          loader: (_) => completer.future,
         ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(GameShimmerLoading), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
 
-      expect(find.byType(ContextualUsagePracticeScreen), findsOneWidget);
-      expect(find.text('DRILL 1: CONTEXT FIT'), findsOneWidget);
+  testWidgets('shows GameErrorView on failure', (tester) async {
+    await tester.pumpWidget(
+      wrap(
+        ContextualUsagePracticeScreen(
+          level: 1,
+          loader: (_) async => throw Exception('failed'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(GameErrorView), findsOneWidget);
+  });
 
-      // Tap BORROW option chip
-      final borrowChip = find.text('BORROW');
-      expect(borrowChip, findsWidgets);
-      await tester.ensureVisible(borrowChip.first);
-      await tester.tap(borrowChip.first, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 200));
+  testWidgets('bucket coaching, seam pin completion, and hint wiring work', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
 
-      // Verify Drill 2 is now active
-      expect(find.text('DRILL 2: REGISTER CALIBRATION'), findsOneWidget);
+    await tester.pumpWidget(
+      wrap(ContextualUsagePracticeScreen(level: 1, initialItems: sampleItems)),
+    );
+    await tester.pumpAndSettle();
 
-      // Tap Casual / Everyday register option
-      final casualTile = find.text('Casual / Everyday');
-      expect(casualTile, findsOneWidget);
-      await tester.ensureVisible(casualTile);
-      await tester.tap(casualTile, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 200));
+    // Tap wrong bucket B on S1
+    await tester.tap(find.byKey(const Key('practice_bucket_B')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text("'Bike chain' is metal equipment, so it takes damage."),
+      findsOneWidget,
+    );
 
-      // Continue button should now be enabled
-      final continueButton = find.textContaining('Next Practice Quest');
-      expect(continueButton, findsOneWidget);
-      await tester.ensureVisible(continueButton);
-      await tester.tap(continueButton, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-    });
+    // Tap right bucket A on S1, then right bucket B on S2
+    await tester.tap(find.byKey(const Key('practice_bucket_A')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('practice_bucket_B')));
+    await tester.pumpAndSettle();
+
+    // Step 2 Seam Pin unlocks
+    expect(find.byKey(const Key('practice_seam_card')), findsOneWidget);
+
+    // AppBar hint button reveals seam hint
+    await tester.tap(find.byTooltip('Hint'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('practice_seam_hint_banner')), findsOneWidget);
+
+    // Pin 'injure' unlocks Next Drill
+    final seamPin = find.byKey(const Key('practice_seam_pin_injure'));
+    await tester.ensureVisible(seamPin);
+    await tester.tap(seamPin);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next Drill (1/2)'));
+    await tester.pumpAndSettle();
+    expect(find.text('ROB'), findsOneWidget);
   });
 }

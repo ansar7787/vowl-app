@@ -515,7 +515,7 @@
     "you_said": "நீ சொந்தமாகச் சொன்னது:"
   },
   "games": {
-    "academic_word_instruction": "வாக்கியத்தை முடிக்க தட்டவும் அல்லது இழுக்கவும்.",
+    "academic_word_instruction": "Lock the exact academic word into the claim, then judge the peer review statement.",
     "accent": {
       "subtitle": "உங்கள் உச்சரிப்பை பரிசுத்தமாகச் செய்யுங்கள்",
       "title": "உச்சரிப்பு சாற்றம்"
@@ -1156,13 +1156,22 @@
   },
   "instructions": {
     "academicWord": {
-      "actionText": "வெரிகைப்படுத்தலை தொடங்கு",
-      "objective": "தெசிஸ் பகுதிக்குறிப்பைக் படித்து காலியிடத்தில் சரியான கல்விசார் சொல்லை இழுத்து வைக்கவும், பின்னர் உங்கள் அறிவைப் பரிசோதிக்க அதனை எழுத்துச் செய்யவும்.",
-      "rule_0": "சுற்றுப்புறத்தை கவனமாக படிக்கவும்",
-      "rule_1": "சொல்லை இடத்தில் இழுத்து விடுக",
-      "rule_2": "சரியாக எழுது வெல்ல",
-      "tip": "நிபுணர் பரிந்துரை: இணைந்த சொற்கள் அல்லது சுற்றியுள்ள வார்த்தைகளை கவனிக்கவும் — அவை எந்த கல்வி சொல் சிறந்ததாக பொருந்துமென்பதை பற்றிய பலமான குறிப்பு தந்துவிடும்.",
-      "title": "அகாடமிக் சொற்பொருள்"
+      "actionText": "Start Review",
+      "level_100": {
+        "actionText": "Start Senior Review",
+        "objective": "Level 100 reached! You are now reviewing advanced workplace and research claims under pressure. Catch subtle logic traps and preposition slips fast.",
+        "rule_0": "Lock high-level terms cleanly",
+        "rule_1": "Spot subtle grammar or logic flaws",
+        "rule_2": "Keep your streak alive for 3x speed",
+        "tip": "PRO TIP: Even if the academic word looks right, verify whether the surrounding preposition and word form match!",
+        "title": "Academic Word: Senior Reviewer"
+      },
+      "objective": "Lock the precise academic word into the claim before the timer runs out, then review a follow-up statement to approve valid usage or flag errors.",
+      "rule_0": "Read the claim and lock the right word",
+      "rule_1": "Check the follow-up claim for flaws",
+      "rule_2": "Swipe right to publish, left to flag",
+      "tip": "PRO TIP: Watch prepositions like 'reason for', 'effect on', and 'explain to' — one tiny word can turn a claim flawed!",
+      "title": "Academic Word"
     },
     "accent": {
       "actionText": "தெருவுப் பயிற்சியைத் தொடங்கு",
@@ -1417,13 +1426,22 @@
       "title": "Context Clues"
     },
     "contextualUsage": {
-      "actionText": "சுற்றுப்புறத்தை விசாரணை செய்",
-      "objective": "வாக்கியத்தின் பொருளுக்கு சிறந்த முறையில் பொருந்தும் வார்த்தையை தேர்ந்தெடுத்து, பின்னர் முழு வாக்கியத்தை ஒலி படுத்தி பேசவும்.",
-      "rule_0": "வாக்கியத்தை கவனமாக படியுங்கள்",
-      "rule_1": "மிகச் பொருத்தமான வார்த்தையை தேர்ந்தெடுக்கவும்",
-      "rule_2": "முழு வாக்கியத்தை விடுமெழுச்சியுடன் பேசுங்கள்",
-      "tip": "உயர் மதிப்புரை: பதிவு அளவுக்கோட்டத்தில் நன்கு கவனம் செலுத்துங்கள். சில நேரங்களில் இரண்டு சொற்கள் ஒரே பொருளைக் குறிப்பிடுகின்றன, ஆனால் ஒன்று மற்றொன்றைவிட மிகவும் அதிகாரபூர்வமானது!",
-      "title": "சார்புடைய பயன்பாடு"
+      "actionText": "Start Swipe",
+      "level_100": {
+        "actionText": "Take Level 100",
+        "objective": "Level 100 unlocked! Subtle word pairs and fast switches are in play—swipe both cards to the right context before time runs out.",
+        "rule_0": "Check the sentence clue carefully",
+        "rule_1": "Swipe or tap the word that fits",
+        "rule_2": "Clear both cards to build a streak",
+        "tip": "PRO TIP: Even small clues like 'people' vs. 'objects' or 'schedules' vs. 'items' decide the right word fast!",
+        "title": "Contextual Usage"
+      },
+      "objective": "Read each real-world sentence and swipe it toward the word that naturally fits the situation before the timer runs out.",
+      "rule_0": "Read the context clue in the card",
+      "rule_1": "Swipe left or right to match the word",
+      "rule_2": "Clear both cards to grow your streak",
+      "tip": "PRO TIP: Watch what the word affects—people, objects, schedules, or style—to pick the natural match fast!",
+      "title": "Contextual Usage"
     },
     "correctionWriting": {
       "actionText": "பதில் சரிபார்",
@@ -1698,13 +1716,22 @@
       "title": "இடியம் மாஸ்டர்"
     },
     "idioms": {
-      "actionText": "இடையாற்றம் உரை விளக்கம்",
-      "objective": "அர்த்தமும் எமோஜிகளும் படித்து, பொருந்தும் பழமொழியை தேர்ந்தெடுக்கவும். பழமொழிகள் என்பது சொற்கள் துல்லியமாக சொல்வதை பொருள்படுத்தாத சொற்பிரயோகங்கள், அவை தினசரி உரையாடல்களில் எப்போதும் பயன்படுத்தப்படுகின்றன.",
-      "rule_0": "அர்த்தத்தையும் எமோஜியும் படியுங்கள்",
-      "rule_1": "பொருந்தும் பழமொழியை தேர்ந்தெடு",
-      "rule_2": "உறுதிசெய்வதற்கு அதை உயரமாக சொல்லுங்கள்",
-      "tip": "பிரத்தியேக குறிப்புரை: பழமொழிகளை சொல் வாரியாக மொழிபெயர்க்க வேண்டாம்! அவை விவரிக்கும் மொத்த உணர்வு அல்லது சூழலை நினைத்து பார்க்குங்கள்.",
-      "title": "எமோஜி உருவாக்கு"
+      "actionText": "Start Round",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 unlocked! Read fast-paced everyday and workplace situations, pass wrong traps left, and lock in advanced idioms before the 16-second clock hits zero.",
+        "rule_0": "Spot the context clue fast",
+        "rule_1": "Swipe left to pass, right to lock in",
+        "rule_2": "Protect all 3 lives to keep your streak",
+        "tip": "PRO TIP: Watch for literal word traps — even familiar words mean something completely different inside an idiom!",
+        "title": "Idioms: Level 100"
+      },
+      "objective": "Read the real-world situation, swipe left to pass idioms that don't fit, and swipe right to lock in the natural expression before time runs out.",
+      "rule_0": "Read the situation clue",
+      "rule_1": "Swipe left to pass, right to lock in",
+      "rule_2": "Build streaks without losing lives",
+      "tip": "PRO TIP: Don't translate idioms word-for-word! Picture the real situation and tone the speaker wants.",
+      "title": "Idioms"
     },
     "intonationMimic": {
       "actionText": "நகைச்சுவை செய்யத் தொடங்கு",

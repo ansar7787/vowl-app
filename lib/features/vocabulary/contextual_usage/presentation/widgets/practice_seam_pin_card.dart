@@ -1,0 +1,264 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+
+/// Step 2 of Practice: magnetic split-sentence seam where the learner pins
+/// the exact contextual word to unite both sentence halves.
+class PracticeSeamPinCard extends StatelessWidget {
+  final ContextSeamChallenge seam;
+  final String? selectedWord;
+  final bool isCompleted;
+  final bool hintActive;
+  final int shakeCount;
+  final ValueChanged<String> onOptionSelected;
+  final VoidCallback onSpeak;
+  final bool isDark;
+
+  const PracticeSeamPinCard({
+    super.key,
+    required this.seam,
+    required this.selectedWord,
+    required this.isCompleted,
+    required this.hintActive,
+    required this.shakeCount,
+    required this.onOptionSelected,
+    required this.onSpeak,
+    required this.isDark,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+
+    Widget card = ShakeableWrapper(
+      shakeCount: shakeCount,
+      offset: 4.0,
+      duration: const Duration(milliseconds: 260),
+      child: RepaintBoundary(
+        child: Container(
+          key: const Key('practice_seam_card'),
+          width: double.infinity,
+          padding: EdgeInsets.all(16.w),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.slate900 : Colors.white,
+            borderRadius: BorderRadius.circular(18.r),
+            border: Border.all(
+              color: isCompleted
+                  ? AppColors.emerald500
+                  : AppColors.indigo500.withValues(alpha: 0.45),
+              width: 1.6,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Flexible(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color:
+                            (isCompleted
+                                    ? AppColors.emerald500
+                                    : AppColors.indigo500)
+                                .withValues(alpha: isDark ? 0.2 : 0.12),
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Text(
+                        isCompleted
+                            ? 'SEAM LOCKED ✓'
+                            : 'STEP 2: PIN THE MATCHING WORD',
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.6,
+                          color: isCompleted
+                              ? AppColors.emerald500
+                              : AppColors.indigo500,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 8.w),
+                  ScaleButton(
+                    onTap: onSpeak,
+                    child: Semantics(
+                      label: 'Listen to completed sentence',
+                      button: true,
+                      child: Container(
+                        key: const Key('practice_tts_button'),
+                        constraints: BoxConstraints(
+                          minWidth: 48.w,
+                          minHeight: 48.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.indigo500.withValues(
+                            alpha: isDark ? 0.2 : 0.1,
+                          ),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.volume_up_rounded,
+                          color: AppColors.indigo500,
+                          size: 20.r,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              Container(
+                padding: EdgeInsets.all(14.w),
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? AppColors.slate800.withValues(alpha: 0.65)
+                      : AppColors.slate50,
+                  borderRadius: BorderRadius.circular(14.r),
+                ),
+                child: Text.rich(
+                  TextSpan(
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 16.sp,
+                      height: 1.5,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? Colors.white : AppColors.slate900,
+                    ),
+                    children: [
+                      TextSpan(text: seam.beforeBlank),
+                      TextSpan(
+                        text: isCompleted
+                            ? ' ${seam.correctWord} '
+                            : ' [  ?  ] ',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: isCompleted
+                              ? AppColors.emerald500
+                              : AppColors.indigo500,
+                          decoration: isCompleted
+                              ? TextDecoration.underline
+                              : TextDecoration.none,
+                          decorationThickness: 2,
+                        ),
+                      ),
+                      TextSpan(text: seam.afterBlank),
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
+                  softWrap: true,
+                ),
+              ),
+              if (hintActive && !isCompleted && seam.hint.isNotEmpty) ...[
+                SizedBox(height: 10.h),
+                Container(
+                  key: const Key('practice_seam_hint_banner'),
+                  padding: EdgeInsets.all(10.w),
+                  decoration: BoxDecoration(
+                    color: AppColors.amber500.withValues(
+                      alpha: isDark ? 0.16 : 0.1,
+                    ),
+                    borderRadius: BorderRadius.circular(10.r),
+                  ),
+                  child: Text(
+                    seam.hint,
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.5.sp,
+                      fontWeight: FontWeight.w600,
+                      color: isDark
+                          ? Colors.amber.shade200
+                          : Colors.amber.shade900,
+                    ),
+                  ),
+                ),
+              ],
+              SizedBox(height: 14.h),
+              Row(
+                children: List.generate(seam.options.length, (i) {
+                  final opt = seam.options[i];
+                  final isSelected = selectedWord == opt;
+                  final isRightOpt =
+                      opt.trim().toLowerCase() ==
+                      seam.correctWord.trim().toLowerCase();
+
+                  final Color borderColor;
+                  final Color fillColor;
+                  if (isCompleted && isRightOpt) {
+                    borderColor = AppColors.emerald500;
+                    fillColor = AppColors.emerald500.withValues(
+                      alpha: isDark ? 0.22 : 0.12,
+                    );
+                  } else if (isSelected && !isRightOpt) {
+                    borderColor = AppColors.rose500;
+                    fillColor = AppColors.rose500.withValues(
+                      alpha: isDark ? 0.2 : 0.1,
+                    );
+                  } else {
+                    borderColor = AppColors.indigo500.withValues(alpha: 0.45);
+                    fillColor = isDark
+                        ? AppColors.slate800
+                        : AppColors.indigo500.withValues(alpha: 0.06);
+                  }
+
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        right: i < seam.options.length - 1 ? 10.w : 0,
+                      ),
+                      child: ScaleButton(
+                        onTap: isCompleted
+                            ? () {}
+                            : () => onOptionSelected(opt),
+                        child: Container(
+                          key: Key('practice_seam_pin_${opt.toLowerCase()}'),
+                          constraints: BoxConstraints(minHeight: 48.h),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 12.w,
+                            vertical: 12.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: fillColor,
+                            borderRadius: BorderRadius.circular(14.r),
+                            border: Border.all(color: borderColor, width: 1.6),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            opt,
+                            textAlign: TextAlign.center,
+                            softWrap: true,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w800,
+                              color: isDark ? Colors.white : AppColors.slate900,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (reduceMotion) return card;
+    return card.animate().fadeIn(duration: 240.ms).slideY(begin: 0.05, end: 0);
+  }
+}

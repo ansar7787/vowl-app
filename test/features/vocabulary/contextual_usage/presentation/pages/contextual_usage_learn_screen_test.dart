@@ -1,152 +1,201 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/pages/contextual_usage_learn_screen.dart';
-import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 
-class MockHapticService extends Mock implements HapticService {}
+class _MockHapticService extends Mock implements HapticService {}
 
-class MockSoundService extends Mock implements SoundService {}
-
-class MockTtsService extends Mock implements TtsService {}
+class _MockTtsService extends Mock implements TtsService {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late MockHapticService mockHapticService;
-  late MockSoundService mockSoundService;
-  late MockTtsService mockTtsService;
+  late _MockHapticService mockHaptic;
+  late _MockTtsService mockTts;
+
+  final sampleItems = [
+    const ContextualUsageLearnItem(
+      id: 'L1_Q1',
+      level: 1,
+      cefr: 'A2',
+      difficulty: 1,
+      wordPair: ['DAMAGE', 'INJURE'],
+      headlineRule: 'Use DAMAGE for objects; use INJURE for bodies.',
+      scenes: [
+        ContextSceneStop(
+          sceneLabel: 'Car Insurance',
+          contextTag: 'Object',
+          sentenceBefore: 'A branch can ',
+          activeWord: 'damage',
+          sentenceAfter: ' your roof.',
+          meaningShift: 'Harm to property.',
+          whyItWorks: 'Roof is an object.',
+          isTrap: false,
+          audioSentence: 'A branch can damage your roof.',
+        ),
+        ContextSceneStop(
+          sceneLabel: 'Sports Clinic',
+          contextTag: 'Body',
+          sentenceBefore: 'A fall can ',
+          activeWord: 'injure',
+          sentenceAfter: ' your wrist.',
+          meaningShift: 'Harm to a person.',
+          whyItWorks: 'Wrist is part of a body.',
+          isTrap: false,
+          audioSentence: 'A fall can injure your wrist.',
+        ),
+        ContextSceneStop(
+          sceneLabel: 'Common Trap',
+          contextTag: 'Watch Out',
+          sentenceBefore: 'Never ',
+          activeWord: 'damage',
+          sentenceAfter: ' a driver.',
+          meaningShift: 'Use injure for drivers.',
+          whyItWorks: 'People get injured.',
+          isTrap: true,
+          audioSentence: 'Never injure a driver.',
+        ),
+      ],
+      quickMemoryHook: 'Things = DAMAGE; Bodies = INJURE.',
+    ),
+    const ContextualUsageLearnItem(
+      id: 'L1_Q2',
+      level: 1,
+      cefr: 'A2',
+      difficulty: 1,
+      wordPair: ['ROB', 'STEAL'],
+      headlineRule: 'ROB takes a place; STEAL takes an item.',
+      scenes: [
+        ContextSceneStop(
+          sceneLabel: 'Bank',
+          contextTag: 'Place',
+          sentenceBefore: 'Thieves ',
+          activeWord: 'rob',
+          sentenceAfter: ' banks.',
+          meaningShift: 'Target a place.',
+          whyItWorks: 'Bank is a place.',
+          isTrap: false,
+          audioSentence: 'Thieves rob banks.',
+        ),
+        ContextSceneStop(
+          sceneLabel: 'Bag',
+          contextTag: 'Item',
+          sentenceBefore: 'Pickpockets ',
+          activeWord: 'steal',
+          sentenceAfter: ' wallets.',
+          meaningShift: 'Take an item.',
+          whyItWorks: 'Wallet is an item.',
+          isTrap: false,
+          audioSentence: 'Pickpockets steal wallets.',
+        ),
+        ContextSceneStop(
+          sceneLabel: 'Common Trap',
+          contextTag: 'Watch Out',
+          sentenceBefore: 'Do not say ',
+          activeWord: 'rob',
+          sentenceAfter: ' a watch.',
+          meaningShift: 'Say steal a watch.',
+          whyItWorks: 'Watch is an object.',
+          isTrap: true,
+          audioSentence: 'Say steal a watch.',
+        ),
+      ],
+      quickMemoryHook: 'Place = ROB; Thing = STEAL.',
+    ),
+  ];
 
   setUp(() async {
-    mockHapticService = MockHapticService();
-    mockSoundService = MockSoundService();
-    mockTtsService = MockTtsService();
-
-    when(() => mockHapticService.selection()).thenAnswer((_) async {});
-    when(() => mockHapticService.success()).thenAnswer((_) async {});
-    when(() => mockHapticService.light()).thenAnswer((_) async {});
-    when(() => mockHapticService.error()).thenAnswer((_) async {});
-
-    when(() => mockSoundService.playCorrect()).thenAnswer((_) async {});
-    when(() => mockSoundService.playWrong()).thenAnswer((_) async {});
-
-    when(() => mockTtsService.stop()).thenAnswer((_) async {});
-    when(
-      () => mockTtsService.speak(
-        any(),
-        rate: any(named: 'rate'),
-        locale: any(named: 'locale'),
-      ),
-    ).thenAnswer((_) async {});
-
+    SharedPreferences.setMockInitialValues({});
     await di.sl.reset();
-    di.sl.registerSingleton<HapticService>(mockHapticService);
-    di.sl.registerSingleton<SoundService>(mockSoundService);
-    di.sl.registerSingleton<TtsService>(mockTtsService);
+    mockHaptic = _MockHapticService();
+    mockTts = _MockTtsService();
+    when(() => mockHaptic.selection()).thenAnswer((_) async {});
+    when(() => mockTts.stop()).thenAnswer((_) async {});
+    when(() => mockTts.speak(any())).thenAnswer((_) async {});
+    di.sl.registerSingleton<HapticService>(mockHaptic);
+    di.sl.registerSingleton<TtsService>(mockTts);
   });
 
-  Widget buildTestableWidget(Widget child) {
+  tearDown(() async {
+    await di.sl.reset();
+  });
+
+  Widget wrap(Widget child) {
     return ScreenUtilInit(
       designSize: const Size(390, 844),
-      builder: (context, _) => MaterialApp(
-        home: MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
-          child: child,
-        ),
-      ),
+      minTextAdapt: true,
+      builder: (_, _) => MaterialApp(theme: AppTheme.lightTheme, home: child),
     );
   }
 
-  group('ContextualUsageLearnScreen', () {
-    testWidgets(
-        'renders context matrix, pragmatic rule, interactive tryout, and advances',
-        (tester) async {
-      tester.view.physicalSize = const Size(390, 844) * 2.0;
-      tester.view.devicePixelRatio = 2.0;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
+  testWidgets('shows GameShimmerLoading while loading', (tester) async {
+    final completer = Completer<List<ContextualUsageLearnItem>>();
+    await tester.pumpWidget(
+      wrap(
+        ContextualUsageLearnScreen(level: 1, loader: (_) => completer.future),
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(GameShimmerLoading), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
 
-      await tester.pumpWidget(
-        buildTestableWidget(
-          ContextualUsageLearnScreen(
-            level: 1,
-            initialQuests: [
-              VocabularyQuest(
-                id: 'VOC_CONTEXT_L1_TEST_1',
-                type: QuestType.vocabulary,
-                subtype: GameSubtype.contextualUsage,
-                word: 'BORROW',
-                correctAnswer: 'BORROW',
-                options: const ['LEND', 'RENT', 'BORROW', 'LOAN'],
-                instruction: 'Select the word that best completes the sentence.',
-                hint:
-                    'Think about whether the speaker wants to receive something temporarily.',
-                explanation:
-                    'Borrow means to take something temporarily, intending to return it.',
-                prompt: "Could I _____ your pen? I'll give it back after class.",
-                contextSentence:
-                    "Could I borrow your pen? I'll give it back after class.",
-                usageExample:
-                    "Could I borrow your pen? I'll give it back after class.",
-                nuanceDifference:
-                    'Borrow is receiving; Lend is giving temporarily.',
-                registerLevel: 1,
-                difficulty: 1,
-              ),
-              VocabularyQuest(
-                id: 'VOC_CONTEXT_L1_TEST_2',
-                type: QuestType.vocabulary,
-                subtype: GameSubtype.contextualUsage,
-                word: 'LEND',
-                correctAnswer: 'LEND',
-                options: const ['BORROW', 'LEND', 'OWE', 'GIVE'],
-                instruction: 'Select the word that best completes the sentence.',
-                hint: 'Ask yourself who is doing the giving here.',
-                explanation:
-                    'Lend means to give something temporarily, expecting it back.',
-                prompt: 'My sister offered to _____ me some money until payday.',
-                contextSentence:
-                    'My sister offered to lend me some money until payday.',
-                usageExample:
-                    'My sister offered to lend me some money until payday.',
-                nuanceDifference:
-                    'Lend is giving temporarily; Borrow is receiving.',
-                registerLevel: 1,
-                difficulty: 1,
-              ),
-            ],
-          ),
+  testWidgets('shows GameErrorView when loading fails', (tester) async {
+    await tester.pumpWidget(
+      wrap(
+        ContextualUsageLearnScreen(
+          level: 1,
+          loader: (_) async => throw Exception('asset missing'),
         ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(ContextualUsageLearnScreen), findsOneWidget);
-      expect(find.text('PRAGMATIC RULE'), findsOneWidget);
-      expect(find.text('INTERACTIVE QUICK TRYOUT'), findsOneWidget);
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(GameErrorView), findsOneWidget);
+  });
 
-      // Tap BORROW option chip
-      final borrowChip = find.text('BORROW');
-      expect(borrowChip, findsWidgets);
-      await tester.ensureVisible(borrowChip.first);
-      await tester.tap(borrowChip.first, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 200));
+  testWidgets('scrubbing all 3 stops unlocks Next Pair and speaks audio', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
 
-      // Advance to next dilemma
-      final nextButton = find.textContaining('Next Context Dilemma');
-      expect(nextButton, findsOneWidget);
-      await tester.ensureVisible(nextButton);
-      await tester.tap(nextButton, warnIfMissed: false);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-    });
+    await tester.pumpWidget(
+      wrap(ContextualUsageLearnScreen(level: 1, initialItems: sampleItems)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('DAMAGE  vs.  INJURE'), findsOneWidget);
+    expect(find.byKey(const Key('learn_memory_hook_card')), findsNothing);
+
+    final ttsBtn = find.byKey(const Key('learn_tts_button'));
+    await tester.ensureVisible(ttsBtn);
+    await tester.tap(ttsBtn);
+    await tester.pump();
+    verify(() => mockTts.speak('A branch can damage your roof.')).called(1);
+
+    await tester.ensureVisible(find.byKey(const Key('learn_scrubber_stop_1')));
+    await tester.tap(find.byKey(const Key('learn_scrubber_stop_1')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('learn_scrubber_stop_2')));
+    await tester.tap(find.byKey(const Key('learn_scrubber_stop_2')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('learn_memory_hook_card')), findsOneWidget);
+
+    await tester.tap(find.text('Next Pair (1/2)'));
+    await tester.pumpAndSettle();
+    expect(find.text('ROB  vs.  STEAL'), findsOneWidget);
   });
 }

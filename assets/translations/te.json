@@ -515,7 +515,7 @@
     "you_said": "మీరు చెప్పారు:"
   },
   "games": {
-    "academic_word_instruction": "వాక్యాన్ని పూర్తి చేయడానికి ట్యాప్ చేయండి లేదా లాగ్ చేయండి.",
+    "academic_word_instruction": "Lock the exact academic word into the claim, then judge the peer review statement.",
     "accent": {
       "subtitle": "మీ ఉచ్చారణను మెరుగుపరచండి",
       "title": "ఉచ్ఛారణ"
@@ -1156,13 +1156,22 @@
   },
   "instructions": {
     "academicWord": {
-      "actionText": "విశ్లేషణ ప్రారంభించండి",
-      "objective": "థీసిస్ ఉద్దరణను చదవండి మరియు ఖాళీ స్థానంలో సరియైన అకాడమిక్ పదాన్ని లాగ్ చేయండి, ఆ తర్వాత మీ నైపుణ్యాన్ని సరిచూడడానికి దానిని స్పెల్ చేయండి.",
-      "rule_0": "సందర్భాన్ని జాగ్రత్తగా చదవండి",
-      "rule_1": "పదాన్ని స్లాట్‌లోకి దించండి",
-      "rule_2": "గెలవడానికి సరిగా మరికొట్టు",
-      "tip": "ప్రొ టిప్: కలయికలు లేదా చుట్టూ ఉన్న పదాలకు గమనమిచ్చండి — అవి ఏ అకాలపాఠ పదం బాగా సరళముగా సరిపోతుందో గురించి బలమైన సూచనను ఇస్తాయి.",
-      "title": "అకాడెమిక్ పదజాలం"
+      "actionText": "Start Review",
+      "level_100": {
+        "actionText": "Start Senior Review",
+        "objective": "Level 100 reached! You are now reviewing advanced workplace and research claims under pressure. Catch subtle logic traps and preposition slips fast.",
+        "rule_0": "Lock high-level terms cleanly",
+        "rule_1": "Spot subtle grammar or logic flaws",
+        "rule_2": "Keep your streak alive for 3x speed",
+        "tip": "PRO TIP: Even if the academic word looks right, verify whether the surrounding preposition and word form match!",
+        "title": "Academic Word: Senior Reviewer"
+      },
+      "objective": "Lock the precise academic word into the claim before the timer runs out, then review a follow-up statement to approve valid usage or flag errors.",
+      "rule_0": "Read the claim and lock the right word",
+      "rule_1": "Check the follow-up claim for flaws",
+      "rule_2": "Swipe right to publish, left to flag",
+      "tip": "PRO TIP: Watch prepositions like 'reason for', 'effect on', and 'explain to' — one tiny word can turn a claim flawed!",
+      "title": "Academic Word"
     },
     "accent": {
       "actionText": "డ్రిల్ ప్రారంభించండి",
@@ -1417,13 +1426,22 @@
       "title": "Context Clues"
     },
     "contextualUsage": {
-      "actionText": "సందర్భాన్ని విశ్లేషించండి",
-      "objective": "వాక్యంలోని సందర్భానికి అత్యుత్తమంగా సరిపోయే పదాన్ని ఎంచుకోండి, ఆ తర్వాత పూర్తి వాక్యాన్ని ధ్వనించడానికి చెప్పండి.",
-      "rule_0": "వాక్యాన్ని జాగ్రత్తగా చదవండి",
-      "rule_1": "సరిపడే మంచి పదాన్ని ఎంచుకోండి",
-      "rule_2": "పూర్తి వాక్యాన్ని గట్టిగా మాట్లాడండి",
-      "tip": "ప్రొ ఛేతనం: రిజిస్టర్ మీటర్‌కు గట్టిగా ప్రశ్నించండి. కొన్ని సార్లు రెండు పదాలు ఒకే అర్థం చెప్పవచ్చు, కానీ ఒకటి మరొకదానితో పోలిస్తే చాలా అధికారికంగా ఉంటుంది!",
-      "title": "ప్రాసంగిక వినియోగం"
+      "actionText": "Start Swipe",
+      "level_100": {
+        "actionText": "Take Level 100",
+        "objective": "Level 100 unlocked! Subtle word pairs and fast switches are in play—swipe both cards to the right context before time runs out.",
+        "rule_0": "Check the sentence clue carefully",
+        "rule_1": "Swipe or tap the word that fits",
+        "rule_2": "Clear both cards to build a streak",
+        "tip": "PRO TIP: Even small clues like 'people' vs. 'objects' or 'schedules' vs. 'items' decide the right word fast!",
+        "title": "Contextual Usage"
+      },
+      "objective": "Read each real-world sentence and swipe it toward the word that naturally fits the situation before the timer runs out.",
+      "rule_0": "Read the context clue in the card",
+      "rule_1": "Swipe left or right to match the word",
+      "rule_2": "Clear both cards to grow your streak",
+      "tip": "PRO TIP: Watch what the word affects—people, objects, schedules, or style—to pick the natural match fast!",
+      "title": "Contextual Usage"
     },
     "correctionWriting": {
       "actionText": "జవాబు తనిఖీ చేయండి",
@@ -1698,13 +1716,22 @@
       "title": "ప్రచార పదసమూహం నిపుణుడు"
     },
     "idioms": {
-      "actionText": "ప్రచార పదాన్ని డీకోడ్ చేయండి",
-      "objective": "అర్థం మరియు ఎమోజీలను చదవండి, తరువాత అనుకూలమైన పృతి పదాన్ని (ఇడియమ్) ఎంచుకోండి. ఇడియమ్స్ అనేవి పదాల అర్థం ను నేరుగా చెప్పని పదబంధాలు, మరియు అవి ప్రతి రోజు సంభాషణల్లో తరచుగా ఉపయోగించబడతాయి.",
-      "rule_0": "అర్థాన్ని మరియు ఎమోజీలను చదవండి",
-      "rule_1": "సమానమైన ఉల్లేఖనాన్ని ఎంచుకోండి",
-      "rule_2": "నిశ్చయించడానికి దీన్ని మెల్లగా చెప్పండి",
-      "tip": "ప్రొటిప్: పదబంధాలను అక్షరాలవారీగా అనువదించవద్దు! అవి వివరించే సమగ్ర భావం లేదా పరిస్థితిని గురించి ఆలోచించండి.",
-      "title": "ఎమోజీఫై"
+      "actionText": "Start Round",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 unlocked! Read fast-paced everyday and workplace situations, pass wrong traps left, and lock in advanced idioms before the 16-second clock hits zero.",
+        "rule_0": "Spot the context clue fast",
+        "rule_1": "Swipe left to pass, right to lock in",
+        "rule_2": "Protect all 3 lives to keep your streak",
+        "tip": "PRO TIP: Watch for literal word traps — even familiar words mean something completely different inside an idiom!",
+        "title": "Idioms: Level 100"
+      },
+      "objective": "Read the real-world situation, swipe left to pass idioms that don't fit, and swipe right to lock in the natural expression before time runs out.",
+      "rule_0": "Read the situation clue",
+      "rule_1": "Swipe left to pass, right to lock in",
+      "rule_2": "Build streaks without losing lives",
+      "tip": "PRO TIP: Don't translate idioms word-for-word! Picture the real situation and tone the speaker wants.",
+      "title": "Idioms"
     },
     "intonationMimic": {
       "actionText": "తన దేను చేరదీయటం మొదలు పెట్టు",

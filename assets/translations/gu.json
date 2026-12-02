@@ -515,7 +515,7 @@
     "you_said": "તમારા કહ્યું:"
   },
   "games": {
-    "academic_word_instruction": "વાક્ય પૂરું કરવા માટે ટૅપ કરો અથવા ખેંચો.",
+    "academic_word_instruction": "Lock the exact academic word into the claim, then judge the peer review statement.",
     "accent": {
       "subtitle": "તમારા ઉચ્ચારને સુધારો",
       "title": "ઉચ્ચારણ"
@@ -1156,13 +1156,22 @@
   },
   "instructions": {
     "academicWord": {
-      "actionText": "વિશ્લેષણ શરૂ કરો",
-      "objective": "થેસિસના અવલોકનને વાંચો અને ખાલી જગ્યામાં સાચું શૈક્ષણિક શબ્દ ખેંચો, પછી તમારો નિપુણતા પ્રમાણિત કરવા માટે તે બોલો.",
-      "rule_0": "સંદર્ભને ધ્યાનપૂર્વક વાંચો",
-      "rule_1": "શબ્દને સ્લોટમાં કીચો",
-      "rule_2": "મત જીતવા માટે સાચી રીતે સ્પેલ કરો",
-      "tip": "પ્રોફેશનલ ટિપ: જોડાણો અથવા આસપાસના શબ્દો પર ધ્યાન આપો — તેમને ઘણીવાર એ સંકેત મળે છે કે ક્યું શૈક્ષણિક શબ્દ સૌથી યોગ્ય છે.",
-      "title": "શૈક્ષણિક શબ્દસમૂહ"
+      "actionText": "Start Review",
+      "level_100": {
+        "actionText": "Start Senior Review",
+        "objective": "Level 100 reached! You are now reviewing advanced workplace and research claims under pressure. Catch subtle logic traps and preposition slips fast.",
+        "rule_0": "Lock high-level terms cleanly",
+        "rule_1": "Spot subtle grammar or logic flaws",
+        "rule_2": "Keep your streak alive for 3x speed",
+        "tip": "PRO TIP: Even if the academic word looks right, verify whether the surrounding preposition and word form match!",
+        "title": "Academic Word: Senior Reviewer"
+      },
+      "objective": "Lock the precise academic word into the claim before the timer runs out, then review a follow-up statement to approve valid usage or flag errors.",
+      "rule_0": "Read the claim and lock the right word",
+      "rule_1": "Check the follow-up claim for flaws",
+      "rule_2": "Swipe right to publish, left to flag",
+      "tip": "PRO TIP: Watch prepositions like 'reason for', 'effect on', and 'explain to' — one tiny word can turn a claim flawed!",
+      "title": "Academic Word"
     },
     "accent": {
       "actionText": "ડ્રિલ શરૂ કરો",
@@ -1417,13 +1426,22 @@
       "title": "Context Clues"
     },
     "contextualUsage": {
-      "actionText": "સંદર્ભનું વિશ્લેષણ કરો",
-      "objective": "વાક્યના સંદર્ભમાં શ્રેષ્ઠ રીતે ફિટ થતો શબ્દ પસંદ કરો, પછી સંપૂર્ણ વાક્ય અવાજમાં બોલીને પુષ્ટિ કરો.",
-      "rule_0": "વાક્યને ધ્યાનપૂર્વક વાંચો",
-      "rule_1": "શ્રેષ્ઠ ફિટિંગ શબ્દ પસંદ કરો",
-      "rule_2": "સંપૂર્ણ વાક્ય ઊંચી અવાજમાં બોલો",
-      "tip": "પ્રો ટીપ: રજિસ્ટર મીટર પર ખાસ ધ્યાન આપો. કેટલીકવાર બે શબ્દોનો અર્થ એક જ થાય છે, પરંતુ એક બીજા કરતાં વધુ ઔપચારિક છે!",
-      "title": "સંદર્ભ આધારિત ઉપયોગ"
+      "actionText": "Start Swipe",
+      "level_100": {
+        "actionText": "Take Level 100",
+        "objective": "Level 100 unlocked! Subtle word pairs and fast switches are in play—swipe both cards to the right context before time runs out.",
+        "rule_0": "Check the sentence clue carefully",
+        "rule_1": "Swipe or tap the word that fits",
+        "rule_2": "Clear both cards to build a streak",
+        "tip": "PRO TIP: Even small clues like 'people' vs. 'objects' or 'schedules' vs. 'items' decide the right word fast!",
+        "title": "Contextual Usage"
+      },
+      "objective": "Read each real-world sentence and swipe it toward the word that naturally fits the situation before the timer runs out.",
+      "rule_0": "Read the context clue in the card",
+      "rule_1": "Swipe left or right to match the word",
+      "rule_2": "Clear both cards to grow your streak",
+      "tip": "PRO TIP: Watch what the word affects—people, objects, schedules, or style—to pick the natural match fast!",
+      "title": "Contextual Usage"
     },
     "correctionWriting": {
       "actionText": "જવાબ તપાસો",
@@ -1698,13 +1716,22 @@
       "title": "રૂઢિપ્રયોગ માસ્ટર"
     },
     "idioms": {
-      "actionText": "સમતોક સમજવો",
-      "objective": "અર્થ અને ઇમોજીસ વાંચો, પછી મેળ ખાતા રૂઢિપ્રયોગ પસંદ કરો. રૂઢિપ્રયોગો એવા શબ્દસમૂહો છે જેનો અર્થ એ નથી થતો કે શબ્દો શું કહે છે, અને તેઓ રોજિંદા વાતચીતમાં હંમેશા ઉપયોગમાં લેવાય છે.",
-      "rule_0": "અર્થ અને ઇમોજી વાંચો",
-      "rule_1": "મેળ ખાતો રૂઢિપ્રયોગ પસંદ કરો",
-      "rule_2": "પુખ્ત કરવા માટે તેને ઊંચી અવાજમાં કહો",
-      "tip": "પ્રો સૂચન: મૂલ્યવાચક શબ્દશઃ અનુવાદ ન કરો! તે જે સામાન્ય ભાવ અથવા પરિસ્થિતિ વર્ણવે છે તેના વિશે વિચારો.",
-      "title": "ઇમોજિફાઇ"
+      "actionText": "Start Round",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 unlocked! Read fast-paced everyday and workplace situations, pass wrong traps left, and lock in advanced idioms before the 16-second clock hits zero.",
+        "rule_0": "Spot the context clue fast",
+        "rule_1": "Swipe left to pass, right to lock in",
+        "rule_2": "Protect all 3 lives to keep your streak",
+        "tip": "PRO TIP: Watch for literal word traps — even familiar words mean something completely different inside an idiom!",
+        "title": "Idioms: Level 100"
+      },
+      "objective": "Read the real-world situation, swipe left to pass idioms that don't fit, and swipe right to lock in the natural expression before time runs out.",
+      "rule_0": "Read the situation clue",
+      "rule_1": "Swipe left to pass, right to lock in",
+      "rule_2": "Build streaks without losing lives",
+      "tip": "PRO TIP: Don't translate idioms word-for-word! Picture the real situation and tone the speaker wants.",
+      "title": "Idioms"
     },
     "intonationMimic": {
       "actionText": "નકલો કરવો શરૂ કરો",

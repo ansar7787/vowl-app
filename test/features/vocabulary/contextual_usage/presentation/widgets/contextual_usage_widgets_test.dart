@@ -1,0 +1,269 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_context_scrubber_bar.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/learn_scene_lens_card.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_pole_header_bar.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/mastery_swipe_stack_deck.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_bucket_sorter.dart';
+import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/practice_seam_pin_card.dart';
+
+class _MockHapticService extends Mock implements HapticService {}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    VowlMotion.lowAnimationModeOverride.value = true;
+    await di.sl.reset();
+    final haptic = _MockHapticService();
+    when(() => haptic.selection()).thenAnswer((_) async {});
+    when(() => haptic.light()).thenAnswer((_) async {});
+    di.sl.registerSingleton<HapticService>(haptic);
+  });
+
+  tearDown(() async {
+    VowlMotion.lowAnimationModeOverride.value = false;
+    await di.sl.reset();
+  });
+
+  Widget wrap(
+    Widget child, {
+    Size size = const Size(390, 844),
+    double scale = 1.0,
+  }) {
+    return MediaQuery(
+      data: MediaQueryData(size: size, textScaler: TextScaler.linear(scale)),
+      child: ScreenUtilInit(
+        designSize: const Size(390, 844),
+        minTextAdapt: true,
+        builder: (_, _) => MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(body: SingleChildScrollView(child: child)),
+        ),
+      ),
+    );
+  }
+
+  testWidgets('LearnContextScrubberBar & LearnSceneLensCard interact cleanly', (
+    tester,
+  ) async {
+    const scenes = [
+      ContextSceneStop(
+        sceneLabel: 'Car Insurance',
+        contextTag: 'Object',
+        sentenceBefore: 'Branches can ',
+        activeWord: 'damage',
+        sentenceAfter: ' roofs.',
+        meaningShift: 'Harm to objects.',
+        whyItWorks: 'Roof is property.',
+        isTrap: false,
+        audioSentence: 'Branches can damage roofs.',
+      ),
+      ContextSceneStop(
+        sceneLabel: 'Sports Clinic',
+        contextTag: 'Body',
+        sentenceBefore: 'Falls can ',
+        activeWord: 'injure',
+        sentenceAfter: ' knees.',
+        meaningShift: 'Harm to bodies.',
+        whyItWorks: 'Knee is body.',
+        isTrap: false,
+        audioSentence: 'Falls can injure knees.',
+      ),
+      ContextSceneStop(
+        sceneLabel: 'Common Trap',
+        contextTag: 'Watch Out',
+        sentenceBefore: 'Do not ',
+        activeWord: 'damage',
+        sentenceAfter: ' drivers.',
+        meaningShift: 'Use injure for drivers.',
+        whyItWorks: 'People get injured.',
+        isTrap: true,
+        audioSentence: 'Use injure for drivers.',
+      ),
+    ];
+
+    int selected = 0;
+    bool spoke = false;
+    await tester.pumpWidget(
+      wrap(
+        Column(
+          children: [
+            LearnContextScrubberBar(
+              scenes: scenes,
+              activeIndex: 2,
+              visitedIndices: const {0, 1, 2},
+              onStopSelected: (i) => selected = i,
+              isDark: false,
+            ),
+            LearnSceneLensCard(
+              scene: scenes[2],
+              memoryHook: 'Things = DAMAGE; Bodies = INJURE.',
+              stopIndex: 2,
+              allExplored: true,
+              onSpeak: () => spoke = true,
+              isDark: false,
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('learn_memory_hook_card')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('learn_scrubber_stop_1')));
+    await tester.pump();
+    expect(selected, 1);
+
+    await tester.tap(find.byKey(const Key('learn_tts_button')));
+    await tester.pump();
+    expect(spoke, isTrue);
+  });
+
+  testWidgets(
+    'PracticeBucketSorter & PracticeSeamPinCard handle taps and hints',
+    (tester) async {
+      String? chosenBucket;
+      String? chosenSeam;
+      await tester.pumpWidget(
+        wrap(
+          Column(
+            children: [
+              PracticeBucketSorter(
+                buckets: const [
+                  ContextBucketRule(
+                    id: 'A',
+                    word: 'DAMAGE',
+                    ruleLabel: 'Objects',
+                  ),
+                  ContextBucketRule(
+                    id: 'B',
+                    word: 'INJURE',
+                    ruleLabel: 'People',
+                  ),
+                ],
+                sortCards: const [
+                  ContextSortCard(
+                    id: 'S1',
+                    sentence: 'Salt can _____ the bike chain.',
+                    correctBucket: 'A',
+                    clueWord: 'bike chain',
+                    wrongBucketCoach: 'Metal equipment takes damage.',
+                  ),
+                ],
+                activeCardIndex: 0,
+                hintActive: true,
+                shakeCount: 0,
+                onBucketSelected: (id) => chosenBucket = id,
+                isDark: false,
+              ),
+              PracticeSeamPinCard(
+                seam: const ContextSeamChallenge(
+                  beforeBlank: "Wear guards so you don't ",
+                  afterBlank: ' yourself.',
+                  options: ['damage', 'injure'],
+                  correctWord: 'injure',
+                  hint: 'Notice yourself.',
+                  explanation: 'Bodies get injured.',
+                ),
+                selectedWord: null,
+                isCompleted: false,
+                hintActive: true,
+                shakeCount: 0,
+                onOptionSelected: (w) => chosenSeam = w,
+                onSpeak: () {},
+                isDark: false,
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const Key('practice_seam_hint_banner')),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const Key('practice_bucket_A')));
+      await tester.pump();
+      expect(chosenBucket, 'A');
+
+      final seamPin = find.byKey(const Key('practice_seam_pin_injure'));
+      await tester.ensureVisible(seamPin);
+      await tester.tap(seamPin);
+      await tester.pump();
+      expect(chosenSeam, 'injure');
+    },
+  );
+
+  testWidgets(
+    'MasteryPoleHeaderBar & MasterySwipeStackDeck support swipe and pole taps on 320px at 1.5x',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      final choices = <String>[];
+      await tester.pumpWidget(
+        wrap(
+          Column(
+            children: [
+              MasteryPoleHeaderBar(
+                timerKey: GlobalKey(),
+                primaryColor: Colors.indigo,
+                comboStreak: 3,
+                cardIndex: 0,
+                totalCards: 2,
+                leftPole: 'DAMAGE',
+                rightPole: 'INJURE',
+                isInteractive: true,
+                onTimeUp: () {},
+                onPoleTapped: choices.add,
+                isDark: false,
+              ),
+              MasterySwipeStackDeck(
+                sentence: 'Hailstones could _____ the solar panels.',
+                hasNextCard: true,
+                leftPole: 'DAMAGE',
+                rightPole: 'INJURE',
+                evidenceWords: const ['solar panels'],
+                hintUsed: true,
+                isLocked: false,
+                shakeCount: 0,
+                primaryColor: Colors.indigo,
+                onSwiped: choices.add,
+                isDark: false,
+                cardKeyId: 'Q1_0',
+              ),
+            ],
+          ),
+          size: const Size(320, 568),
+          scale: 1.5,
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('2x'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.fling(
+        find.byKey(const Key('mastery_swipe_card_Q1_0')),
+        const Offset(-250, 0),
+        1000,
+      );
+      await tester.pump();
+      expect(choices, ['DAMAGE']);
+
+      await tester.tap(find.byKey(const Key('mastery_right_pole_btn')));
+      await tester.pump();
+      expect(choices, ['DAMAGE', 'INJURE']);
+    },
+  );
+}

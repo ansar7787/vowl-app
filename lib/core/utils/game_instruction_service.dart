@@ -242,15 +242,15 @@ class GameInstructionService {
       title: "Academic Word",
       icon: Icons.school_rounded,
       objective:
-          "Read the context of the sentence carefully and drop in the perfect academic word. Expanding this vocabulary helps you sound highly professional and articulate in any setting.",
+          "Lock the precise academic word into the claim before the timer runs out, then review a follow-up statement to approve valid usage or flag errors.",
       rules: [
-        "Analyze context clues",
-        "Look for collocations",
-        "Drop in the exact word",
+        "Read the claim and lock the right word",
+        "Check the follow-up claim for flaws",
+        "Swipe right to publish, left to flag",
       ],
-      actionText: "Start Challenge",
+      actionText: "Start Review",
       tip:
-          "Pay close attention to the surrounding words and prepositions—they naturally pull the correct answer towards them!",
+          "Watch prepositions like 'reason for', 'effect on', and 'explain to' — one tiny word can turn a claim flawed!",
     ),
     GameSubtype.speedSpelling: GameBriefing(
       title: "Speed Spelling",
@@ -1226,18 +1226,18 @@ class GameInstructionService {
           "One small particle flips everything! 'Put on' means wear, while 'put off' means delay — and pronouns like 'it' sit right in the middle.",
     ),
     GameSubtype.idioms: GameBriefing(
-      title: "Emojify",
+      title: "Idioms",
       icon: Icons.forum_rounded,
       objective:
-          "Decode the incoming emoji transmission by selecting the correct English idiom. Mastering idioms is the ultimate secret to sounding like a true native speaker!",
+          "Read the real-world situation, swipe left to pass idioms that don't fit, and swipe right to lock in the natural expression before time runs out.",
       rules: [
-        "Interpret the emojis",
-        "Select the matching idiom",
-        "Speak it aloud to secure",
+        "Read the situation clue",
+        "Swipe left to pass, right to lock in",
+        "Build streaks without losing lives",
       ],
-      actionText: "Decrypt Message",
+      actionText: "Start Round",
       tip:
-          "Idioms are colorful cultural keys! Don't translate them literally word-for-word.",
+          "Don't translate idioms word-for-word! Picture the real situation and tone the speaker wants.",
     ),
     GameSubtype.topicVocab: GameBriefing(
       title: "Word Groups",
@@ -1299,15 +1299,15 @@ class GameInstructionService {
       title: "Contextual Usage",
       icon: Icons.auto_stories_rounded,
       objective:
-          "Select the word that best fits the sentence's context, then speak the complete sentence aloud to confirm.",
+          "Read each real-world sentence and swipe it toward the word that naturally fits the situation before the timer runs out.",
       rules: [
-        "Read the sentence carefully",
-        "Select the best fitting word",
-        "Speak the full sentence aloud",
+        "Read the context clue in the card",
+        "Swipe left or right to match the word",
+        "Clear both cards to grow your streak",
       ],
-      actionText: "Analyze Context",
+      actionText: "Start Swipe",
       tip:
-          "Pay close attention to the register meter. Sometimes two words mean the same thing, but one is much more formal than the other!",
+          "Watch what the word affects—people, objects, schedules, or style—to pick the natural match fast!",
     ),
 
     // 7. Accent

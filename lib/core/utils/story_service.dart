@@ -197,7 +197,7 @@ class StoryServiceImpl implements StoryService {
 
     // Vocabulary
     'academicWord':
-        "Let's elevate your speaking! Academic words are perfect for sounding professional and confident in any situation.",
+        "Ready to review like a pro? Lock the exact academic word into each claim, then spot whether real-world statements hold up or hide a flaw!",
     'antonymSearch':
         "Finding exact opposites is a great way to double your vocabulary instantly. Let's practice matching them up!",
     'contextClues':
@@ -1050,7 +1050,6 @@ class StoryServiceImpl implements StoryService {
       "Level 100! You've hit a huge milestone. Your understanding of English word structure is now incredibly strong.",
       "Level 200! Absolutely phenomenal. You have completely mastered the art of word formation.",
     ],
-    'contextualusage_beat_deleted': [],
     'completesentence': [
       "",
       "Great start! You're getting the hang of how sentences flow together naturally.",
