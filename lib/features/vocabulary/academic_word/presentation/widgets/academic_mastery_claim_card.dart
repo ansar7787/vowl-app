@@ -50,13 +50,13 @@ class AcademicMasteryClaimCard extends StatelessWidget {
     final String stampLabel;
     final Color stampColor;
     if (stage1Locked) {
-      stampLabel = 'TERM LOCKED';
+      stampLabel = 'Step 1 Done';
       stampColor = AcademicWordPalette.validEmerald;
     } else if (isAnswered && isCorrect == false) {
-      stampLabel = 'REVISION NEEDED';
+      stampLabel = 'Try Again';
       stampColor = AcademicWordPalette.flawRose;
     } else {
-      stampLabel = 'UNDER REVIEW';
+      stampLabel = 'In Progress';
       stampColor = AcademicWordPalette.cautionAmber;
     }
 
@@ -69,12 +69,14 @@ class AcademicMasteryClaimCard extends StatelessWidget {
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
             color: AcademicWordPalette.cardSurface(isDark),
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(AcademicWordSpace.cardRadius.r),
             border: Border.all(
               color: stage1Locked
                   ? AcademicWordPalette.validEmerald
-                  : primaryColor.withValues(alpha: isDark ? 0.4 : 0.3),
-              width: 1.6,
+                  : AcademicWordPalette.cardBorder(isDark),
+              width: stage1Locked
+                  ? AcademicWordSpace.borderActive
+                  : AcademicWordSpace.borderIdle,
             ),
           ),
           child: Column(
@@ -138,13 +140,9 @@ class AcademicMasteryClaimCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'STEP 1 • LOCK THE PRECISE TERM INTO THE MANUSCRIPT:',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 10.5.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.7,
-                    color: AcademicWordPalette.secondaryText(isDark),
+                  'Step 1: Choose the word that fits the blank',
+                  style: AcademicWordType.caption(
+                    AcademicWordPalette.secondaryText(isDark),
                   ),
                 ),
               ),
@@ -167,15 +165,14 @@ class AcademicMasteryClaimCard extends StatelessWidget {
                                   ? AcademicWordPalette.infoIndigo
                                   : primaryColor)
                               .withValues(alpha: isDark ? 0.2 : 0.1),
-                      borderRadius: BorderRadius.circular(10.r),
+                      borderRadius: BorderRadius.circular(
+                        AcademicWordSpace.pillRadius.r,
+                      ),
                     ),
                     child: Text(
-                      blindRecallMode ? 'Word Cards' : 'Pro Recall',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w800,
-                        color: blindRecallMode
+                      blindRecallMode ? 'Word Choices' : 'Spell It',
+                      style: AcademicWordType.label(
+                        blindRecallMode
                             ? AcademicWordPalette.infoIndigo
                             : primaryColor,
                       ),
@@ -338,13 +335,8 @@ class AcademicMasteryClaimCard extends StatelessWidget {
               child: Text(
                 word.toUpperCase(),
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 14.5.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.4,
+                style: AcademicWordType.button(textColor).copyWith(
                   decoration: isEliminated ? TextDecoration.lineThrough : null,
-                  color: textColor,
                 ),
               ),
             ),

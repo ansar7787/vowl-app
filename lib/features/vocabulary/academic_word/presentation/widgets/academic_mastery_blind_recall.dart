@@ -101,14 +101,8 @@ class _AcademicMasteryBlindRecallState
           children: [
             Expanded(
               child: Text(
-                'PRO RECALL • SPELL FROM MEMORY ($hintLead)',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 10.5.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.6,
-                  color: AcademicWordPalette.infoIndigo,
-                ),
+                'Spell the word ($hintLead)',
+                style: AcademicWordType.caption(AcademicWordPalette.infoIndigo),
               ),
             ),
             if (_pickedIndices.isNotEmpty)

@@ -44,37 +44,23 @@ class AcademicPracticeLogicRadar extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'LOGIC ERROR RADAR',
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 10.5.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.9,
-            color: primaryColor,
-          ),
+          'Find & Fix the Mistake',
+          style: AcademicWordType.label(primaryColor),
         ),
         SizedBox(height: 6.h),
         Text(
           exercise.question,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w700,
-            height: 1.35,
-            color: AcademicWordPalette.primaryText(isDark),
+          style: AcademicWordType.heading(
+            AcademicWordPalette.primaryText(isDark),
           ),
         ),
         SizedBox(height: 8.h),
         Text(
           flawSpotted
-              ? '1. FLAW SPOTTED • NOW PICK THE LOGICAL REPAIR BELOW'
-              : '1. TAP THE ONE CONTRADICTORY WORD INSIDE THE REPORT:',
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 10.5.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.6,
-            color: flawSpotted
+              ? 'Step 2: Choose the right word below'
+              : 'Step 1: Tap the wrong word in this paragraph',
+          style: AcademicWordType.caption(
+            flawSpotted
                 ? AcademicWordPalette.validEmerald
                 : AcademicWordPalette.secondaryText(isDark),
           ),
@@ -181,13 +167,9 @@ class AcademicPracticeLogicRadar extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '2. PICK THE LOGICAL REPAIR WORD:',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 10.5.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.7,
-                    color: AcademicWordPalette.validEmerald,
+                  'Choose the right word:',
+                  style: AcademicWordType.label(
+                    AcademicWordPalette.validEmerald,
                   ),
                 ),
               ),

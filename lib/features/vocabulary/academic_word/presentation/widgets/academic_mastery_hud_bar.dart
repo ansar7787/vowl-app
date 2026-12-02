@@ -102,13 +102,9 @@ class AcademicMasteryHudBar extends StatelessWidget {
                   ),
                   SizedBox(width: 4.w),
                   Text(
-                    rank.title.toUpperCase(),
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.6,
-                      color: AcademicWordPalette.infoIndigo,
+                    rank.title,
+                    style: AcademicWordType.label(
+                      AcademicWordPalette.infoIndigo,
                     ),
                   ),
                 ],

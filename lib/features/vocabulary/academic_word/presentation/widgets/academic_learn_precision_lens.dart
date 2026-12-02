@@ -38,8 +38,11 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: AcademicWordPalette.cardSurface(isDark),
-        borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(color: AcademicWordPalette.cardBorder(isDark)),
+        borderRadius: BorderRadius.circular(AcademicWordSpace.cardRadius.r),
+        border: Border.all(
+          color: AcademicWordPalette.cardBorder(isDark),
+          width: AcademicWordSpace.borderIdle,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,13 +97,7 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
       children: [
         Text(
           item.definition,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 15.sp,
-            fontWeight: FontWeight.w600,
-            height: 1.4,
-            color: AcademicWordPalette.primaryText(isDark),
-          ),
+          style: AcademicWordType.body(AcademicWordPalette.primaryText(isDark)),
         ),
         if (item.grammarFrame.isNotEmpty) ...[
           SizedBox(height: 12.h),
@@ -109,30 +106,23 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
             decoration: BoxDecoration(
               color: primaryColor.withValues(alpha: isDark ? 0.14 : 0.08),
-              borderRadius: BorderRadius.circular(12.r),
+              borderRadius: BorderRadius.circular(
+                AcademicWordSpace.tileRadius.r,
+              ),
               border: Border.all(color: primaryColor.withValues(alpha: 0.25)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'GRAMMAR FRAME',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
-                    color: primaryColor,
-                  ),
+                  'Sentence Pattern',
+                  style: AcademicWordType.label(primaryColor),
                 ),
                 SizedBox(height: 3.h),
                 Text(
                   item.grammarFrame,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.5.sp,
-                    fontWeight: FontWeight.w700,
-                    color: AcademicWordPalette.primaryText(isDark),
+                  style: AcademicWordType.button(
+                    AcademicWordPalette.primaryText(isDark),
                   ),
                 ),
               ],
@@ -188,13 +178,9 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
         if (item.familyWords.isNotEmpty) ...[
           SizedBox(height: 12.h),
           Text(
-            'WORD FAMILY',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.8,
-              color: AcademicWordPalette.secondaryText(isDark),
+            'Related Words',
+            style: AcademicWordType.label(
+              AcademicWordPalette.secondaryText(isDark),
             ),
           ),
           SizedBox(height: 6.h),
@@ -206,18 +192,17 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
                 decoration: BoxDecoration(
                   color: AcademicWordPalette.cardSubSurface(isDark),
-                  borderRadius: BorderRadius.circular(10.r),
+                  borderRadius: BorderRadius.circular(
+                    AcademicWordSpace.pillRadius.r,
+                  ),
                   border: Border.all(
                     color: AcademicWordPalette.cardBorder(isDark),
                   ),
                 ),
                 child: Text(
                   fw,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.5.sp,
-                    fontWeight: FontWeight.w600,
-                    color: AcademicWordPalette.primaryText(isDark),
+                  style: AcademicWordType.caption(
+                    AcademicWordPalette.primaryText(isDark),
                   ),
                 ),
               );
@@ -229,7 +214,7 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
           AcademicWordCalloutBanner(
             icon: Icons.warning_amber_rounded,
             accentColor: AcademicWordPalette.cautionAmber,
-            title: 'WATCH OUT',
+            title: 'Common Mistake',
             message: item.commonMistake,
           ),
         ],
@@ -238,7 +223,7 @@ class AcademicLearnPrecisionLens extends StatelessWidget {
           AcademicWordCalloutBanner(
             icon: Icons.tips_and_updates_rounded,
             accentColor: AcademicWordPalette.validEmerald,
-            title: 'REAL-WORLD USE',
+            title: 'Tip',
             message: item.nativeTip,
           ),
         ],

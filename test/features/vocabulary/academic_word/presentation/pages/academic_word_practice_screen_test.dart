@@ -130,7 +130,7 @@ void main() {
     fail = false;
     await tester.tap(find.text('TRY AGAIN'));
     await tester.pumpAndSettle();
-    expect(find.text('TWO-CASE PAIRING'), findsOneWidget);
+    expect(find.text('Match the Words'), findsOneWidget);
   });
 
   testWidgets(
@@ -223,7 +223,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Mode 2: Clause Skeleton
-      expect(find.text('CLAUSE SKELETON'), findsOneWidget);
+      expect(find.text('Build the Sentence'), findsOneWidget);
       for (final chunk in [
         'Scores rose',
         'as a result of',
@@ -243,11 +243,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // Mode 3: Logic Radar
-      expect(find.text('LOGIC ERROR RADAR'), findsOneWidget);
+      expect(find.text('Find & Fix the Mistake'), findsOneWidget);
       // Tap non-flawed token first -> shows clue
       await tester.tap(find.byKey(const Key('practice_radar_token_0')));
       await tester.pumpAndSettle();
-      expect(find.text('RADAR CLUE'), findsOneWidget);
+      expect(find.text('Look Closely'), findsOneWidget);
 
       // Tap flawed token -> reveals repair options
       await tester.tap(find.byKey(const Key('practice_radar_token_3')));
@@ -260,7 +260,7 @@ void main() {
 
       await tester.tap(find.text('Check Answer'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Enter Mastery Arena'));
+      await tester.tap(find.text('Start Challenge'));
       await tester.pumpAndSettle();
       expect(completed, isTrue);
     },

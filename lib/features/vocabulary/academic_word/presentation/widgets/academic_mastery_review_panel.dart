@@ -66,10 +66,12 @@ class _AcademicMasteryReviewPanelState
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: AcademicWordPalette.cardSurface(isDark),
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(AcademicWordSpace.cardRadius.r),
         border: Border.all(
           color: activeBorderColor,
-          width: (draggingLeft || draggingRight) ? 2.2 : 1.6,
+          width: (draggingLeft || draggingRight)
+              ? AcademicWordSpace.borderActive
+              : AcademicWordSpace.borderIdle,
         ),
       ),
       child: Column(
@@ -85,14 +87,8 @@ class _AcademicMasteryReviewPanelState
               SizedBox(width: 8.w),
               Expanded(
                 child: Text(
-                  'STEP 2 • PEER REVIEW VERDICT',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
-                    color: widget.primaryColor,
-                  ),
+                  'Step 2: Check This Sentence',
+                  style: AcademicWordType.label(widget.primaryColor),
                 ),
               ),
               if (draggingLeft || draggingRight)
@@ -100,16 +96,13 @@ class _AcademicMasteryReviewPanelState
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
                   decoration: BoxDecoration(
                     color: activeBorderColor.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(8.r),
+                    borderRadius: BorderRadius.circular(
+                      AcademicWordSpace.pillRadius.r,
+                    ),
                   ),
                   child: Text(
-                    draggingRight ? 'PUBLISH VALID →' : '← FLAG FLAW',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
-                      color: activeBorderColor,
-                    ),
+                    draggingRight ? 'Looks Right →' : '← Mistake',
+                    style: AcademicWordType.label(activeBorderColor),
                   ),
                 )
               else if (widget.onSpeakClaim != null)
@@ -143,12 +136,9 @@ class _AcademicMasteryReviewPanelState
           ),
           SizedBox(height: 6.h),
           Text(
-            'Does this claim use the academic word with accurate grammar and logic?',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 12.5.sp,
-              fontWeight: FontWeight.w600,
-              color: AcademicWordPalette.secondaryText(isDark),
+            'Is this sentence natural and correct?',
+            style: AcademicWordType.caption(
+              AcademicWordPalette.secondaryText(isDark),
             ),
           ),
           SizedBox(height: 10.h),
@@ -157,18 +147,16 @@ class _AcademicMasteryReviewPanelState
             padding: EdgeInsets.all(14.r),
             decoration: BoxDecoration(
               color: AcademicWordPalette.cardSubSurface(isDark),
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(
+                AcademicWordSpace.tileRadius.r,
+              ),
               border: Border.all(color: AcademicWordPalette.cardBorder(isDark)),
             ),
             child: Text(
               '"${widget.claim.claimSentence}"',
               key: const Key('academic_mastery_review_sentence'),
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w700,
-                height: 1.45,
-                color: AcademicWordPalette.primaryText(isDark),
+              style: AcademicWordType.body(
+                AcademicWordPalette.primaryText(isDark),
               ),
             ),
           ),
@@ -178,8 +166,8 @@ class _AcademicMasteryReviewPanelState
               Expanded(
                 child: _VerdictButton(
                   buttonKey: const Key('academic_mastery_flag_flaw_btn'),
-                  label: 'Flag Flaw',
-                  subtitle: '← Swipe Left',
+                  label: 'Has a Mistake',
+                  subtitle: '← Swipe left',
                   icon: Icons.flag_rounded,
                   color: AcademicWordPalette.flawRose,
                   isSelected: widget.selectedValid == false,
@@ -195,8 +183,8 @@ class _AcademicMasteryReviewPanelState
               Expanded(
                 child: _VerdictButton(
                   buttonKey: const Key('academic_mastery_publish_valid_btn'),
-                  label: 'Publish Valid',
-                  subtitle: 'Swipe Right →',
+                  label: 'Looks Right',
+                  subtitle: 'Swipe right →',
                   icon: Icons.verified_rounded,
                   color: AcademicWordPalette.validEmerald,
                   isSelected: widget.selectedValid == true,

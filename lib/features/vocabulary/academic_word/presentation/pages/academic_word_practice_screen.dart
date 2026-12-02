@@ -179,12 +179,12 @@ class _AcademicWordPracticeScreenState
           actionLabel = 'Try Again';
           isActionEnabled = true;
         } else {
-          actionLabel = isLast ? 'Enter Mastery Arena' : 'Next Exercise';
+          actionLabel = isLast ? 'Start Challenge' : 'Next Exercise';
           isActionEnabled = true;
         }
 
         return PracticePhaseScaffold(
-          title: 'Academic Precision Lab',
+          title: 'Sentence Practice',
           gameType: AcademicWordConstants.gameType,
           level: widget.level,
           currentExerciseIndex: idx,
@@ -254,14 +254,8 @@ class _AcademicWordPracticeScreenState
               children: [
                 Expanded(
                   child: Text(
-                    'EXERCISE ${idx + 1} OF $total',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.5.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.9,
-                      color: primaryColor,
-                    ),
+                    'Exercise ${idx + 1} of $total',
+                    style: AcademicWordType.label(primaryColor),
                   ),
                 ),
                 SizedBox(width: 8.w),
@@ -280,7 +274,7 @@ class _AcademicWordPracticeScreenState
                 key: const Key('academic_practice_hint_banner'),
                 icon: Icons.lightbulb_rounded,
                 accentColor: AcademicWordPalette.cautionAmber,
-                title: 'HINT',
+                title: 'Hint',
                 message: ex.hint,
               ),
             ],
@@ -301,8 +295,8 @@ class _AcademicWordPracticeScreenState
                           : AcademicWordPalette.flawRose)
                     : AcademicWordPalette.cautionAmber,
                 title: hasChecked
-                    ? (isCorrect ? 'WELL DONE' : 'TRY AGAIN')
-                    : 'RADAR CLUE',
+                    ? (isCorrect ? 'Well Done' : 'Try Again')
+                    : 'Look Closely',
                 message: feedback,
               ),
             ],

@@ -220,8 +220,8 @@ class AcademicWordPracticeController {
         feedbackMessage.value = passed
             ? (s.explanation.isNotEmpty
                   ? s.explanation
-                  : 'Well-structured academic sentence!')
-            : 'Check the connector "${s.anchorConnector}" — reorder the chunks so the subject, action, and cause connect naturally.';
+                  : 'Nice! The sentence reads smoothly.')
+            : 'Check "${s.anchorConnector}" — put the parts in a clear, natural order.';
         return passed;
 
       case LogicRadarExercise r:
@@ -232,8 +232,8 @@ class AcademicWordPracticeController {
             (optIdx >= 0 && optIdx < r.feedbackPerOption.length)
             ? r.feedbackPerOption[optIdx]
             : (passed
-                  ? 'Fixed! "${r.correctRepair}" restores logical precision.'
-                  : 'Look at the surrounding clue — "${r.correctRepair}" fits better.');
+                  ? 'Right! "${r.correctRepair}" fits the meaning here.'
+                  : 'Read the full sentence again — "${r.correctRepair}" fits better.');
         hasChecked.value = true;
         isCorrect.value = passed;
         feedbackMessage.value = customFeedback;

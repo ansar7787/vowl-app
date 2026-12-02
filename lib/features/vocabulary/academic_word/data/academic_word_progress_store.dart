@@ -36,12 +36,12 @@ class WeakAcademicWordRecord {
   }
 }
 
-/// Editorial rank tiers earned across Peer Review Blitz sessions.
+/// Proficiency rank tiers earned across sessions.
 enum EditorialRank {
-  deskIntern('Desk Intern', 0),
-  juniorReviewer('Junior Reviewer', 10),
-  seniorEditor('Senior Editor', 30),
-  chiefReferee('Chief Referee', 75);
+  deskIntern('Beginner', 0),
+  juniorReviewer('Builder', 10),
+  seniorEditor('Proficient', 30),
+  chiefReferee('Master', 75);
 
   final String title;
   final int minClears;

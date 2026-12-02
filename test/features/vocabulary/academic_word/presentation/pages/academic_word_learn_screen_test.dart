@@ -197,7 +197,7 @@ void main() {
       // Tap Logic Strip slot 0 -> shows role & speaks subject
       await tester.tap(find.byKey(const Key('academic_learn_strip_slot_0')));
       await tester.pumpAndSettle();
-      expect(find.text('Role: Instructor'), findsOneWidget);
+      expect(find.text('Instructor'), findsOneWidget);
       verify(() => mockTts.speak('The chemistry teacher')).called(1);
 
       // Switch to Don't Confuse tab & answer quick check

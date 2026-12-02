@@ -35,36 +35,19 @@ class AcademicPracticeCasePairing extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          'TWO-CASE PAIRING',
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 10.5.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.9,
-            color: primaryColor,
-          ),
-        ),
+        Text('Match the Words', style: AcademicWordType.label(primaryColor)),
         SizedBox(height: 6.h),
         Text(
           exercise.question,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w700,
-            height: 1.35,
-            color: AcademicWordPalette.primaryText(isDark),
+          style: AcademicWordType.heading(
+            AcademicWordPalette.primaryText(isDark),
           ),
         ),
         SizedBox(height: 12.h),
         Text(
-          '1. TAP A WORD CHIP, THEN TAP ITS MATCHING CASE:',
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 10.5.sp,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.6,
-            color: AcademicWordPalette.secondaryText(isDark),
+          'Tap a word, then tap the matching example:',
+          style: AcademicWordType.caption(
+            AcademicWordPalette.secondaryText(isDark),
           ),
         ),
         SizedBox(height: 8.h),
@@ -113,11 +96,8 @@ class AcademicPracticeCasePairing extends StatelessWidget {
                       child: Text(
                         chip,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w800,
-                          color: isSelected
+                        style: AcademicWordType.button(
+                          isSelected
                               ? Colors.white
                               : (isPlaced
                                     ? primaryColor
@@ -134,7 +114,7 @@ class AcademicPracticeCasePairing extends StatelessWidget {
         SizedBox(height: 14.h),
         _ScenarioDropCard(
           cardKey: const Key('practice_pairing_case_A'),
-          label: 'CASE A',
+          label: 'Example A',
           scenarioText: exercise.scenarioA,
           assignedWord: assignments['A'],
           expectedWord: exercise.correctMapping['A'],
@@ -147,7 +127,7 @@ class AcademicPracticeCasePairing extends StatelessWidget {
         SizedBox(height: 10.h),
         _ScenarioDropCard(
           cardKey: const Key('practice_pairing_case_B'),
-          label: 'CASE B',
+          label: 'Example B',
           scenarioText: exercise.scenarioB,
           assignedWord: assignments['B'],
           expectedWord: exercise.correctMapping['B'],

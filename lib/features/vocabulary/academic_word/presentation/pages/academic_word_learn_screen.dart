@@ -187,7 +187,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
                   : 'Start Practice');
 
         return LearnPhaseScaffold(
-          title: 'Field Study Deck',
+          title: 'Study Words',
           gameType: AcademicWordConstants.gameType,
           level: widget.level,
           actionLabel: actionLabel,
@@ -335,14 +335,8 @@ class _LearnProgressPills extends StatelessWidget {
     return Row(
       children: [
         Text(
-          'WORD ${currentIndex + 1} OF $total',
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 11.5.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.9,
-            color: primaryColor,
-          ),
+          'Word ${currentIndex + 1} of $total',
+          style: AcademicWordType.label(primaryColor),
         ),
         SizedBox(width: 12.w),
         Expanded(

@@ -53,30 +53,21 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
           runSpacing: 6.h,
           children: [
             Text(
-              'CLAUSE SKELETON',
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 10.5.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.9,
-                color: primaryColor,
-              ),
+              'Build the Sentence',
+              style: AcademicWordType.label(primaryColor),
             ),
             if (exercise.anchorConnector.isNotEmpty)
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
                   color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.1),
-                  borderRadius: BorderRadius.circular(10.r),
+                  borderRadius: BorderRadius.circular(
+                    AcademicWordSpace.pillRadius.r,
+                  ),
                 ),
                 child: Text(
-                  'Anchor: ${exercise.anchorConnector}',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w700,
-                    color: primaryColor,
-                  ),
+                  'Key link: ${exercise.anchorConnector}',
+                  style: AcademicWordType.caption(primaryColor),
                 ),
               ),
           ],
@@ -84,12 +75,8 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
         SizedBox(height: 6.h),
         Text(
           exercise.question,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w700,
-            height: 1.35,
-            color: AcademicWordPalette.primaryText(isDark),
+          style: AcademicWordType.heading(
+            AcademicWordPalette.primaryText(isDark),
           ),
         ),
         SizedBox(height: 12.h),
@@ -252,13 +239,9 @@ class AcademicPracticeClauseSkeleton extends StatelessWidget {
         ],
         SizedBox(height: 14.h),
         Text(
-          'PHRASE CHUNKS (TAP TO ADD, TAP PLACED BLOCK TO REMOVE):',
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 10.5.sp,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.6,
-            color: AcademicWordPalette.secondaryText(isDark),
+          'Tap parts in order (tap placed parts to remove):',
+          style: AcademicWordType.caption(
+            AcademicWordPalette.secondaryText(isDark),
           ),
         ),
         SizedBox(height: 8.h),

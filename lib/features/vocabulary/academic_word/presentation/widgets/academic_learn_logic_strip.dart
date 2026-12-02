@@ -50,21 +50,17 @@ class AcademicLearnLogicStrip extends StatelessWidget {
         : strip.action;
     final slotTitles = [strip.subject, maskedAction, strip.target];
     final slotRoles = [strip.subjectRole, strip.actionRole, strip.targetRole];
-    const slotLabels = [
-      '1. WHO / WHAT',
-      '2. ACADEMIC TERM',
-      '3. TARGET / LINK',
-    ];
+    const slotLabels = ['1. Subject', '2. Key Word', '3. Context'];
 
     final heroCard = Container(
       width: double.infinity,
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: AcademicWordPalette.cardSurface(isDark),
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(AcademicWordSpace.cardRadius.r),
         border: Border.all(
-          color: primaryColor.withValues(alpha: isDark ? 0.35 : 0.25),
-          width: 1.5,
+          color: AcademicWordPalette.cardBorder(isDark),
+          width: AcademicWordSpace.borderIdle,
         ),
       ),
       child: Column(
@@ -160,23 +156,16 @@ class AcademicLearnLogicStrip extends StatelessWidget {
           Text(
             hideWordForRecall ? '_____' : item.word,
             key: const Key('academic_learn_word_title'),
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 28.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.0,
-              color: AcademicWordPalette.primaryText(isDark),
+            style: AcademicWordType.heroWord(
+              AcademicWordPalette.primaryText(isDark),
             ),
           ),
           if (item.phonetic.isNotEmpty) ...[
             SizedBox(height: 2.h),
             Text(
               item.phonetic,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.5.sp,
-                fontWeight: FontWeight.w500,
-                color: AcademicWordPalette.secondaryText(isDark),
+              style: AcademicWordType.caption(
+                AcademicWordPalette.secondaryText(isDark),
               ),
             ),
           ],
@@ -255,13 +244,9 @@ class AcademicLearnLogicStrip extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Text(
-            'TAP EACH BLOCK TO SEE HOW IT WORKS IN AN ARGUMENT:',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.7,
-              color: AcademicWordPalette.secondaryText(isDark),
+            'Tap each part to see how the sentence works:',
+            style: AcademicWordType.caption(
+              AcademicWordPalette.secondaryText(isDark),
             ),
           ),
           SizedBox(height: 8.h),
@@ -291,16 +276,18 @@ class AcademicLearnLogicStrip extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? primaryColor.withValues(
-                                alpha: isDark ? 0.22 : 0.11,
-                              )
+                            ? primaryColor.withValues(alpha: isDark ? 0.2 : 0.1)
                             : AcademicWordPalette.cardSubSurface(isDark),
-                        borderRadius: BorderRadius.circular(12.r),
+                        borderRadius: BorderRadius.circular(
+                          AcademicWordSpace.tileRadius.r,
+                        ),
                         border: Border.all(
                           color: isSelected
                               ? primaryColor
                               : AcademicWordPalette.cardBorder(isDark),
-                          width: isSelected ? 1.6 : 1.0,
+                          width: isSelected
+                              ? AcademicWordSpace.borderActive
+                              : AcademicWordSpace.borderIdle,
                         ),
                       ),
                       child: Column(
@@ -311,12 +298,8 @@ class AcademicLearnLogicStrip extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   slotLabels[slot],
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 10.sp,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 0.6,
-                                    color: isSelected
+                                  style: AcademicWordType.label(
+                                    isSelected
                                         ? primaryColor
                                         : AcademicWordPalette.secondaryText(
                                             isDark,
@@ -339,26 +322,20 @@ class AcademicLearnLogicStrip extends StatelessWidget {
                           SizedBox(height: 3.h),
                           Text(
                             slotTitles[slot],
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: isCoreWord ? 16.sp : 14.5.sp,
-                              fontWeight: isCoreWord
-                                  ? FontWeight.w800
-                                  : FontWeight.w600,
-                              color: AcademicWordPalette.primaryText(isDark),
-                            ),
+                            style: isCoreWord
+                                ? AcademicWordType.heading(
+                                    AcademicWordPalette.primaryText(isDark),
+                                  )
+                                : AcademicWordType.body(
+                                    AcademicWordPalette.primaryText(isDark),
+                                  ),
                           ),
                           if (isSelected) ...[
                             SizedBox(height: 4.h),
                             Text(
-                              'Role: ${slotRoles[slot]}',
+                              slotRoles[slot],
                               key: Key('academic_learn_strip_role_$slot'),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 12.5.sp,
-                                fontWeight: FontWeight.w600,
-                                color: primaryColor,
-                              ),
+                              style: AcademicWordType.caption(primaryColor),
                             ),
                           ],
                         ],

@@ -210,31 +210,24 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
         color: accent.withValues(alpha: isDark ? 0.14 : 0.08),
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: accent.withValues(alpha: 0.3)),
+        borderRadius: BorderRadius.circular(AcademicWordSpace.tileRadius.r),
+        border: Border.all(
+          color: accent.withValues(alpha: 0.3),
+          width: AcademicWordSpace.borderIdle,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            showStage2Insight ? 'REVIEWER VERDICT NOTE' : 'TERM INSIGHT',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.7,
-              color: accent,
-            ),
+            showStage2Insight ? 'Why' : 'Word Note',
+            style: AcademicWordType.label(accent),
           ),
           SizedBox(height: 4.h),
           Text(
             detailText,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w600,
-              height: 1.38,
-              color: AcademicWordPalette.primaryText(isDark),
+            style: AcademicWordType.body(
+              AcademicWordPalette.primaryText(isDark),
             ),
           ),
         ],

@@ -24,9 +24,12 @@ class AcademicWordCalloutBanner extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: accentColor.withValues(alpha: isDark ? 0.15 : 0.08),
-        borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: accentColor.withValues(alpha: 0.32)),
+        color: accentColor.withValues(alpha: isDark ? 0.14 : 0.08),
+        borderRadius: BorderRadius.circular(AcademicWordSpace.tileRadius.r),
+        border: Border.all(
+          color: accentColor.withValues(alpha: 0.3),
+          width: AcademicWordSpace.borderIdle,
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,25 +40,12 @@ class AcademicWordCalloutBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 10.5.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.7,
-                    color: accentColor,
-                  ),
-                ),
-                SizedBox(height: 2.h),
+                Text(title, style: AcademicWordType.label(accentColor)),
+                SizedBox(height: 3.h),
                 Text(
                   message,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
-                    height: 1.38,
-                    color: AcademicWordPalette.primaryText(isDark),
+                  style: AcademicWordType.body(
+                    AcademicWordPalette.primaryText(isDark),
                   ),
                 ),
               ],
@@ -84,24 +74,18 @@ class AcademicWordBadgePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
         color: color.withValues(alpha: isDark ? 0.18 : 0.1),
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(AcademicWordSpace.pillRadius.r),
         border: showBorder
-            ? Border.all(color: color.withValues(alpha: 0.35))
+            ? Border.all(
+                color: color.withValues(alpha: 0.32),
+                width: AcademicWordSpace.borderIdle,
+              )
             : null,
       ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontFamily: 'Outfit',
-          fontSize: 10.5.sp,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 0.6,
-          color: color,
-        ),
-      ),
+      child: Text(label, style: AcademicWordType.label(color)),
     );
   }
 }

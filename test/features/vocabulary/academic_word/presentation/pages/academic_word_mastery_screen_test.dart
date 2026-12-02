@@ -336,10 +336,10 @@ void main() {
         find.byKey(const Key('academic_mastery_rank_badge')),
         findsOneWidget,
       );
-      expect(find.text('DESK INTERN'), findsOneWidget);
-      expect(find.text('UNDER REVIEW'), findsOneWidget);
+      expect(find.text('Beginner'), findsOneWidget);
+      expect(find.text('In Progress'), findsOneWidget);
 
-      // Toggle Pro Recall -> displays zero-options letter tiles, then toggle back cleanly
+      // Toggle Spell It (Pro Recall) -> displays zero-options letter tiles, then toggle back cleanly
       await tester.pump(const Duration(milliseconds: 200));
       await tester.ensureVisible(
         find.byKey(const Key('academic_mastery_toggle_recall_btn')),
@@ -367,7 +367,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.text('TERM LOCKED'), findsOneWidget);
+      expect(find.text('Step 1 Done'), findsOneWidget);
       expect(
         find.byKey(const Key('academic_mastery_review_panel')),
         findsOneWidget,
@@ -392,7 +392,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 150));
 
       expect(find.byType(GameFeedbackCard), findsOneWidget);
-      expect(find.text('REVIEWER VERDICT NOTE'), findsOneWidget);
+      expect(find.text('Why'), findsOneWidget);
       expect(find.text('1 • 1x'), findsOneWidget);
     },
   );
@@ -419,7 +419,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 150));
 
       expect(find.byType(GameFeedbackCard), findsOneWidget);
-      expect(find.text('TERM INSIGHT'), findsNothing);
+      expect(find.text('Word Note'), findsNothing);
       await tester.tap(find.text('TRY AGAIN'));
       await tester.pump();
 

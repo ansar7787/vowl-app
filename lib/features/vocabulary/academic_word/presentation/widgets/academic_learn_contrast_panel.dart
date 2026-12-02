@@ -41,49 +41,25 @@ class AcademicLearnContrastPanel extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${item.word}  vs.  ${contrast.confusableWord}',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w800,
-                  color: primaryColor,
-                ),
+                '${item.word} vs. ${contrast.confusableWord}',
+                style: AcademicWordType.heading(primaryColor),
               ),
               SizedBox(height: 6.h),
               Text(
                 contrast.differenceSummary,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 13.5.sp,
-                  fontWeight: FontWeight.w500,
-                  height: 1.4,
-                  color: AcademicWordPalette.primaryText(isDark),
+                style: AcademicWordType.body(
+                  AcademicWordPalette.primaryText(isDark),
                 ),
               ),
             ],
           ),
         ),
         SizedBox(height: 14.h),
-        Text(
-          'QUICK CHECK',
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 10.5.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.8,
-            color: primaryColor,
-          ),
-        ),
+        Text('Quick Check', style: AcademicWordType.label(primaryColor)),
         SizedBox(height: 4.h),
         Text(
           contrast.quickCheckQuestion,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w700,
-            height: 1.35,
-            color: AcademicWordPalette.primaryText(isDark),
-          ),
+          style: AcademicWordType.body(AcademicWordPalette.primaryText(isDark)),
         ),
         SizedBox(height: 10.h),
         Row(
@@ -158,8 +134,8 @@ class AcademicLearnContrastPanel extends StatelessWidget {
                 ? AcademicWordPalette.validEmerald
                 : AcademicWordPalette.cautionAmber,
             title: quickCheckSelected == contrast.quickCheckAnswerIndex
-                ? 'SPOT ON'
-                : 'HEADS UP',
+                ? 'Correct'
+                : 'Not quite',
             message: contrast.quickCheckExplanation,
           ),
         ],
