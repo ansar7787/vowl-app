@@ -228,5 +228,76 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(IdiomsPracticeTumblerCard), findsOneWidget);
     });
+
+    testWidgets('Recall retry round allows Show answer after 2 misses', (
+      tester,
+    ) async {
+      const blindOnlyJson = '''
+      {
+        "gameType": "idioms",
+        "phase": "practice",
+        "quests": [
+          {
+            "id": "P_RETRY",
+            "level": 1,
+            "cefr": "A2",
+            "difficulty": 1,
+            "word": "PIECE OF CAKE",
+            "exercises": [
+              {
+                "exerciseType": "blindRecall",
+                "interactionType": "typeRecall",
+                "word": "PIECE OF CAKE",
+                "question": "Type the idiom:",
+                "sentencePrefix": "It is a",
+                "sentenceSuffix": ".",
+                "correctAnswer": "PIECE OF CAKE",
+                "hint": "Easy task.",
+                "feedbackIfWrong": "Say piece of cake."
+              }
+            ]
+          }
+        ]
+      }
+      ''';
+
+      await tester.pumpWidget(
+        wrap(
+          IdiomsPracticeScreen(
+            level: 1,
+            assetLoader: (_) async => blindOnlyJson,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Round 1: miss twice -> reveal -> Next drill enters Retry Round.
+      for (var i = 0; i < 2; i++) {
+        await tester.enterText(find.byType(TextField), 'wrong $i');
+        await tester.pump();
+        await tester.tap(find.text('Check answer'));
+        await tester.pumpAndSettle();
+      }
+      await tester.ensureVisible(find.text('Show answer'));
+      await tester.tap(find.text('Show answer'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Next drill'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Fix missed'), findsOneWidget);
+
+      // Retry Round: miss twice -> Show answer rescue must still be available.
+      for (var i = 0; i < 2; i++) {
+        await tester.enterText(find.byType(TextField), 'still wrong $i');
+        await tester.pump();
+        await tester.tap(find.text('Check answer'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Show answer'), findsOneWidget);
+      await tester.ensureVisible(find.text('Show answer'));
+      await tester.tap(find.text('Show answer'));
+      await tester.pumpAndSettle();
+      expect(find.text('Start test'), findsOneWidget);
+    });
   });
 }

@@ -194,8 +194,7 @@ class _IdiomsPracticeBlindCardState extends State<IdiomsPracticeBlindCard> {
             ),
           ],
           if (widget.missCount >= 2 &&
-              !(widget.hasChecked && widget.isCorrect) &&
-              !widget.isRetryRound) ...[
+              !(widget.hasChecked && widget.isCorrect)) ...[
             SizedBox(height: 8.h),
             IdiomsPracticeRevealButton(onRevealAnswer: widget.onRevealAnswer),
           ],
