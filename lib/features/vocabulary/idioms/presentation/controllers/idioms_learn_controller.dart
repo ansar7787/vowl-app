@@ -74,10 +74,10 @@ class IdiomsLearnController {
   }
 
   String get actionLabel {
-    if (currentBeat.value == 0) return 'See Real Meaning';
-    if (currentBeat.value == 1) return 'See In Context';
+    if (currentBeat.value == 0) return 'See meaning';
+    if (currentBeat.value == 1) return 'See example';
     final isLast = currentIndex.value >= items.value.length - 1;
-    return isLast ? 'Start Practice' : 'Next Idiom';
+    return isLast ? 'Start practice' : 'Next idiom';
   }
 
   String get actionLabelKey {

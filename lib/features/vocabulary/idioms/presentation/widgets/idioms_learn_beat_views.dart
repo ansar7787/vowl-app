@@ -24,11 +24,7 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _badge(
-            Icons.auto_awesome_mosaic_rounded,
-            'METAPHOR FORMULA',
-            primaryColor,
-          ),
+          _badge(Icons.auto_awesome_mosaic_rounded, 'Word parts', primaryColor),
           SizedBox(height: 10.h),
           Wrap(
             spacing: 6.w,
@@ -42,10 +38,10 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
                     vertical: 8.h,
                   ),
                   decoration: BoxDecoration(
-                    color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.1),
+                    color: primaryColor.withValues(alpha: isDark ? 0.16 : 0.09),
                     borderRadius: BorderRadius.circular(10.r),
                     border: Border.all(
-                      color: primaryColor.withValues(alpha: 0.35),
+                      color: primaryColor.withValues(alpha: 0.28),
                     ),
                   ),
                   child: Text(
@@ -53,7 +49,7 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: isDark ? Colors.white : AppColors.slate900,
                     ),
                   ),
@@ -62,7 +58,7 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
                   Icon(
                     Icons.add_rounded,
                     size: 16.r,
-                    color: primaryColor.withValues(alpha: 0.7),
+                    color: primaryColor.withValues(alpha: 0.65),
                   ),
               ],
             ],
@@ -70,7 +66,7 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
           SizedBox(height: 16.h),
           _badge(
             Icons.visibility_outlined,
-            'WHAT THE WORDS PICTURE LITERALLY',
+            'Literal picture',
             AppColors.amber500,
           ),
           SizedBox(height: 8.h),
@@ -81,15 +77,15 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
               color: AppColors.amber500.withValues(alpha: isDark ? 0.14 : 0.08),
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
-                color: AppColors.amber500.withValues(alpha: 0.3),
+                color: AppColors.amber500.withValues(alpha: 0.28),
               ),
             ),
             child: Text(
               item.literalImage,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w600,
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w500,
                 height: 1.4,
                 color: isDark ? AppColors.amber200 : AppColors.amber900,
               ),
@@ -97,12 +93,12 @@ class IdiomsLearnBeat1Literal extends StatelessWidget {
           ),
           SizedBox(height: 10.h),
           Text(
-            'Do not translate word-for-word! Tap "See Real Meaning" below to uncover what native speakers actually mean.',
+            "These words have a different meaning together. Check the real meaning next.",
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 13.sp,
               fontWeight: FontWeight.w500,
-              height: 1.35,
+              height: 1.4,
               color: isDark ? AppColors.slate400 : AppColors.slate600,
             ),
           ),
@@ -132,19 +128,15 @@ class IdiomsLearnBeat2Meaning extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _badge(
-            Icons.lightbulb_rounded,
-            'REAL FIGURATIVE MEANING',
-            AppColors.emerald500,
-          ),
+          _badge(Icons.lightbulb_rounded, 'Real meaning', AppColors.emerald500),
           SizedBox(height: 8.h),
           Text(
             item.figurativeMeaning,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-              height: 1.35,
+              fontSize: 15.sp,
+              fontWeight: FontWeight.w600,
+              height: 1.4,
               color: isDark ? Colors.white : AppColors.slate900,
             ),
           ),
@@ -154,11 +146,11 @@ class IdiomsLearnBeat2Meaning extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
               decoration: BoxDecoration(
                 color: AppColors.emerald500.withValues(
-                  alpha: isDark ? 0.18 : 0.1,
+                  alpha: isDark ? 0.16 : 0.09,
                 ),
                 borderRadius: BorderRadius.circular(10.r),
                 border: Border.all(
-                  color: AppColors.emerald500.withValues(alpha: 0.35),
+                  color: AppColors.emerald500.withValues(alpha: 0.3),
                 ),
               ),
               child: Text(
@@ -166,7 +158,7 @@ class IdiomsLearnBeat2Meaning extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: isDark ? AppColors.emerald400 : AppColors.emerald950,
                 ),
               ),
@@ -176,7 +168,7 @@ class IdiomsLearnBeat2Meaning extends StatelessWidget {
             SizedBox(height: 14.h),
             _badge(
               Icons.history_edu_rounded,
-              'WHY PEOPLE SAY IT',
+              'Where it comes from',
               primaryColor,
             ),
             SizedBox(height: 6.h),
@@ -257,8 +249,11 @@ Widget _calloutBox({
 BoxDecoration _boxDeco(bool isDark) {
   return BoxDecoration(
     color: isDark ? AppColors.slate900 : Colors.white,
-    borderRadius: BorderRadius.circular(18.r),
-    border: Border.all(color: isDark ? AppColors.slate800 : AppColors.slate200),
+    borderRadius: BorderRadius.circular(16.r),
+    border: Border.all(
+      color: isDark ? AppColors.slate800 : AppColors.slate200,
+      width: 1.2,
+    ),
   );
 }
 
@@ -273,9 +268,8 @@ Widget _badge(IconData icon, String label, Color color) {
           label,
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 11.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.9,
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w600,
             color: color,
           ),
         ),

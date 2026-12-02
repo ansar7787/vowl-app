@@ -92,7 +92,7 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
         return PracticePhaseScaffold(
           title: context.tr(
             'idioms_game.practice_title',
-            fallback: 'Idiom Workshop',
+            fallback: 'Idiom practice',
           ),
           gameType: 'idioms',
           level: widget.level,

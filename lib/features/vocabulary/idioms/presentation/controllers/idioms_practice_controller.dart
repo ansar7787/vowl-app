@@ -140,10 +140,10 @@ class IdiomsPracticeController {
     if (drill == null) return 'Check';
     if (hasChecked.value && isCorrect.value) {
       return currentIndex.value >= drills.value.length - 1
-          ? 'Enter Mastery'
-          : 'Next Drill';
+          ? 'Start test'
+          : 'Next drill';
     }
-    return drill.source.isPhraseTumbler ? 'Lock Phrase' : 'Check Usage';
+    return drill.source.isPhraseTumbler ? 'Check phrase' : 'Check choice';
   }
 
   String get actionLabelKey {
@@ -244,7 +244,7 @@ class IdiomsPracticeController {
     if (drill == null) return;
     if (drill.source.isPhraseTumbler) {
       reelPositions.value = [for (final r in drill.reels) r.correctIndex];
-      feedbackText.value = 'Answer shown: "${drill.source.word}".';
+      feedbackText.value = 'Answer: "${drill.source.word}".';
     } else {
       selectedSceneIndex.value = drill.correctSceneIndex;
       feedbackText.value = drill.feedbackPerOption.isNotEmpty
@@ -285,14 +285,14 @@ class IdiomsPracticeController {
       hasChecked.value = true;
       isCorrect.value = allMatch;
       if (allMatch) {
-        feedbackText.value = 'Locked in! "${drill.source.word}" is exact.';
+        feedbackText.value = 'Right! "${drill.source.word}" is exact.';
         _haptic?.success();
       } else {
         missCount.value = missCount.value + 1;
         shakeCount.value = shakeCount.value + 1;
         feedbackText.value = drill.source.feedbackIfWrong.isNotEmpty
             ? drill.source.feedbackIfWrong
-            : 'Not quite — spin the reels to match the exact idiom.';
+            : 'Not quite — adjust the words to match the idiom.';
         _haptic?.error();
       }
     } else {

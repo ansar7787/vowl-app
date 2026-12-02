@@ -99,7 +99,7 @@ void main() {
         expect(find.byType(IdiomsLearnStepperCard), findsOneWidget);
         expect(find.text('PIECE OF CAKE'), findsOneWidget);
         expect(find.text('A physical slice of dessert.'), findsOneWidget);
-        expect(find.text('See Real Meaning'), findsOneWidget);
+        expect(find.text('See meaning'), findsOneWidget);
       },
     );
 
@@ -117,38 +117,38 @@ void main() {
         await tester.pumpAndSettle();
 
         // Beat 0 -> Beat 1
-        await tester.tap(find.text('See Real Meaning'));
+        await tester.tap(find.text('See meaning'));
         await tester.pumpAndSettle();
         expect(find.text('Very easy to accomplish.'), findsOneWidget);
-        expect(find.text('See In Context'), findsOneWidget);
+        expect(find.text('See example'), findsOneWidget);
 
         // Beat 1 -> Beat 2
-        await tester.tap(find.text('See In Context'));
+        await tester.tap(find.text('See example'));
         await tester.pumpAndSettle();
-        expect(find.text('Next Idiom'), findsOneWidget);
+        expect(find.text('Next idiom'), findsOneWidget);
 
-        // Wrong reaction shows inline coaching and keeps Next Idiom gated
+        // Wrong reaction shows inline coaching and keeps Next idiom gated
         await tester.ensureVisible(find.text('Hungry for dessert'));
         await tester.tap(find.text('Hungry for dessert'));
         await tester.pumpAndSettle();
         expect(
-          find.textContaining('Look past the literal words'),
+          find.textContaining('Check what the speaker means here'),
           findsOneWidget,
         );
 
-        // Next Idiom still blocked -> tapping stays on Idiom 1
-        await tester.tap(find.text('Next Idiom'));
+        // Next idiom still blocked -> tapping stays on Idiom 1
+        await tester.tap(find.text('Next idiom'));
         await tester.pumpAndSettle();
-        expect(find.text('IDIOM 1 OF 2'), findsOneWidget);
+        expect(find.text('Idiom 1 of 2'), findsOneWidget);
 
-        // Correct reaction unlocks Next Idiom -> advances to Idiom 2
+        // Correct reaction unlocks Next idiom -> advances to Idiom 2
         await tester.ensureVisible(find.text('Super easy'));
         await tester.tap(find.text('Super easy'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Next Idiom'));
+        await tester.tap(find.text('Next idiom'));
         await tester.pumpAndSettle();
 
-        expect(find.text('IDIOM 2 OF 2'), findsOneWidget);
+        expect(find.text('Idiom 2 of 2'), findsOneWidget);
         expect(find.text('HIT THE SACK'), findsOneWidget);
       },
     );

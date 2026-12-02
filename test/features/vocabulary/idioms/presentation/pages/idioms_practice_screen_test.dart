@@ -104,32 +104,32 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(IdiomsPracticeTumblerCard), findsOneWidget);
-        expect(find.text('Lock Phrase'), findsOneWidget);
+        expect(find.text('Check phrase'), findsOneWidget);
 
         // Hint toggle via PracticePhaseScaffold lightbulb
         await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
         await tester.pumpAndSettle();
         expect(find.text('Never say slice.'), findsOneWidget);
 
-        // Initial reels start off-target -> 2 misses reveal Show Answer rescue
-        await tester.tap(find.text('Lock Phrase'));
+        // Initial reels start off-target -> 2 misses reveal Show answer rescue
+        await tester.tap(find.text('Check phrase'));
         await tester.pumpAndSettle();
         expect(find.text('Always say piece of cake.'), findsOneWidget);
 
-        await tester.tap(find.text('Lock Phrase'));
+        await tester.tap(find.text('Check phrase'));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('Show Answer'));
-        expect(find.text('Show Answer'), findsOneWidget);
+        await tester.ensureVisible(find.text('Show answer'));
+        expect(find.text('Show answer'), findsOneWidget);
 
-        await tester.tap(find.text('Show Answer'));
+        await tester.tap(find.text('Show answer'));
         await tester.pumpAndSettle();
-        expect(find.text('Next Drill'), findsOneWidget);
+        expect(find.text('Next drill'), findsOneWidget);
 
         // Advance to Drill 2 (Native Usage Filter)
-        await tester.tap(find.text('Next Drill'));
+        await tester.tap(find.text('Next drill'));
         await tester.pumpAndSettle();
         expect(find.byType(IdiomsPracticeSceneCard), findsOneWidget);
-        expect(find.text('Check Usage'), findsOneWidget);
+        expect(find.text('Check choice'), findsOneWidget);
 
         await tester.ensureVisible(
           find.text('After practice, the presentation was a piece of cake.'),
@@ -138,11 +138,11 @@ void main() {
           find.text('After practice, the presentation was a piece of cake.'),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Check Usage'));
+        await tester.tap(find.text('Check choice'));
         await tester.pumpAndSettle();
 
         expect(find.text('Natural usage!'), findsOneWidget);
-        expect(find.text('Enter Mastery'), findsOneWidget);
+        expect(find.text('Start test'), findsOneWidget);
       },
     );
 

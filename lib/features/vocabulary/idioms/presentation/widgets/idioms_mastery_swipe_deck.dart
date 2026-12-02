@@ -120,13 +120,12 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
               child: Text(
                 context.tr(
                   'idioms_game.swipe_guide',
-                  fallback: 'SWIPE LEFT TO PASS • RIGHT TO LOCK IN',
+                  fallback: 'Swipe left to skip, right to choose',
                 ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.7,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w500,
                   color: isDark ? AppColors.slate400 : AppColors.slate600,
                 ),
               ),
@@ -154,7 +153,7 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     color: widget.primaryColor,
                   ),
                 ),
@@ -179,7 +178,7 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
                   child: Container(
                     decoration: BoxDecoration(
                       color: isDark ? AppColors.slate900 : AppColors.slate50,
-                      borderRadius: BorderRadius.circular(20.r),
+                      borderRadius: BorderRadius.circular(16.r),
                       border: Border.all(
                         color: widget.primaryColor.withValues(alpha: 0.16),
                       ),
@@ -251,17 +250,17 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
               : baseSurface);
 
     return Container(
-      constraints: BoxConstraints(minHeight: widget.isCompact ? 124.h : 148.h),
-      padding: EdgeInsets.all(20.r),
+      constraints: BoxConstraints(minHeight: widget.isCompact ? 116.h : 134.h),
+      padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: tintColor,
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: borderColor, width: 2.0),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: borderColor, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: borderColor.withValues(alpha: isDark ? 0.18 : 0.12),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
+            color: borderColor.withValues(alpha: isDark ? 0.16 : 0.1),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -274,24 +273,23 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
               Text(
                 context.tr(
                   'idioms_game.does_it_fit',
-                  fallback: 'DOES THIS IDIOM FIT?',
+                  fallback: 'Does this fit the sentence?',
                 ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.0,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
                   color: widget.primaryColor,
                 ),
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: 8.h),
               Text(
                 label,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: widget.isCompact ? 20.sp : 22.sp,
-                  fontWeight: FontWeight.w800,
+                  fontSize: widget.isCompact ? 18.sp : 20.sp,
+                  fontWeight: FontWeight.w700,
                   height: 1.25,
                   color: isDark ? Colors.white : AppColors.slate900,
                 ),
@@ -304,7 +302,7 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
               right: 0,
               child: Opacity(
                 opacity: stampIntensity,
-                child: _stampBadge('PASS', AppColors.amber500),
+                child: _stampBadge('SKIP', AppColors.amber500),
               ),
             ),
           if (showLockStamp)
@@ -313,7 +311,7 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
               left: 0,
               child: Opacity(
                 opacity: stampIntensity,
-                child: _stampBadge('LOCK IN', AppColors.emerald500),
+                child: _stampBadge('CHOOSE', AppColors.emerald500),
               ),
             ),
         ],
@@ -333,8 +331,8 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck> {
         text,
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 11.sp,
-          fontWeight: FontWeight.w800,
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w700,
           color: color,
         ),
       ),

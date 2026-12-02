@@ -39,12 +39,12 @@ class IdiomsLearnBeat3Context extends StatelessWidget {
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: nudgeReaction
               ? AppColors.amber500
               : (isDark ? AppColors.slate800 : AppColors.slate200),
-          width: nudgeReaction ? 2.0 : 1.0,
+          width: nudgeReaction ? 1.8 : 1.2,
         ),
       ),
       child: Column(
@@ -55,7 +55,7 @@ class IdiomsLearnBeat3Context extends StatelessWidget {
               Expanded(
                 child: _badge(
                   Icons.chat_bubble_outline_rounded,
-                  'IN REAL CONVERSATION',
+                  'Example sentence',
                   primaryColor,
                 ),
               ),
@@ -101,7 +101,7 @@ class IdiomsLearnBeat3Context extends StatelessWidget {
             SizedBox(height: 16.h),
             _badge(
               Icons.check_circle_outline_rounded,
-              'QUICK CHECK TO UNLOCK NEXT',
+              'Quick check',
               AppColors.emerald500,
             ),
             SizedBox(height: 8.h),
@@ -110,8 +110,8 @@ class IdiomsLearnBeat3Context extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 14.sp,
-                fontWeight: FontWeight.w700,
-                height: 1.35,
+                fontWeight: FontWeight.w600,
+                height: 1.4,
                 color: isDark ? Colors.white : AppColors.slate900,
               ),
             ),
@@ -128,11 +128,11 @@ class IdiomsLearnBeat3Context extends StatelessWidget {
             ],
             if (reactionCorrect == false)
               Text(
-                'Look past the literal words — check what the speaker really means in context.',
+                'Check what the speaker means here, not the literal words.',
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w500,
                   color: AppColors.rose500,
                 ),
               ),
@@ -251,7 +251,7 @@ class _ReactionOptionTile extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w500,
                   color: isDark ? Colors.white : AppColors.slate900,
                 ),
               ),
@@ -282,9 +282,8 @@ Widget _badge(IconData icon, String label, Color color) {
           label,
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 11.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.9,
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w600,
             color: color,
           ),
         ),

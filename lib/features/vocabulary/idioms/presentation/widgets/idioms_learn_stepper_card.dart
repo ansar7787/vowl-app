@@ -42,7 +42,7 @@ class IdiomsLearnStepperCard extends StatelessWidget {
     required this.onSelectReaction,
   });
 
-  static const _beatLabels = ['1. Literal', '2. Real Meaning', '3. In Context'];
+  static const _beatLabels = ['1. Literal', '2. Meaning', '3. Example'];
 
   @override
   Widget build(BuildContext context) {
@@ -108,12 +108,11 @@ class IdiomsLearnStepperCard extends StatelessWidget {
       children: [
         Flexible(
           child: Text(
-            'IDIOM ${currentIndex + 1} OF $totalCount',
+            'Idiom ${currentIndex + 1} of $totalCount',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.0,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
               color: primaryColor,
             ),
           ),
@@ -122,16 +121,16 @@ class IdiomsLearnStepperCard extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
             decoration: BoxDecoration(
-              color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.1),
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: primaryColor.withValues(alpha: 0.3)),
+              color: primaryColor.withValues(alpha: isDark ? 0.16 : 0.1),
+              borderRadius: BorderRadius.circular(10.r),
+              border: Border.all(color: primaryColor.withValues(alpha: 0.25)),
             ),
             child: Text(
               item.topicTag,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w700,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
                 color: primaryColor,
               ),
             ),
@@ -170,10 +169,10 @@ class IdiomsLearnStepperCard extends StatelessWidget {
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: primaryColor.withValues(alpha: isDark ? 0.35 : 0.25),
-          width: 1.5,
+          color: primaryColor.withValues(alpha: isDark ? 0.32 : 0.22),
+          width: 1.2,
         ),
       ),
       child: Row(
@@ -187,8 +186,8 @@ class IdiomsLearnStepperCard extends StatelessWidget {
                   item.register,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
                     color: isDark ? AppColors.slate400 : AppColors.slate600,
                   ),
                 ),
@@ -197,9 +196,9 @@ class IdiomsLearnStepperCard extends StatelessWidget {
                   item.word,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 22.sp,
-                    fontWeight: FontWeight.w800,
-                    height: 1.2,
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w700,
+                    height: 1.25,
                     color: isDark ? Colors.white : AppColors.slate900,
                   ),
                 ),

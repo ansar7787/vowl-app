@@ -83,10 +83,7 @@ class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
         final item = _controller.currentItem;
 
         return LearnPhaseScaffold(
-          title: context.tr(
-            'idioms_game.learn_title',
-            fallback: 'Idioms Discovery',
-          ),
+          title: context.tr('idioms_game.learn_title', fallback: 'Idioms'),
           gameType: 'idioms',
           level: widget.level,
           actionLabel: context.tr(

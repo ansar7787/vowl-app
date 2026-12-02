@@ -258,21 +258,21 @@ class _IdiomsScreenState extends State<IdiomsScreen>
               literal,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
-                height: 1.35,
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w500,
+                height: 1.4,
                 color: isDark ? AppColors.slate200 : AppColors.slate800,
               ),
             ),
           if (nuance != null && nuance.isNotEmpty) ...[
             if (literal != null && literal.isNotEmpty) SizedBox(height: 6.h),
             Text(
-              '${context.tr('idioms_game.usage_note', fallback: 'Usage Note')}: $nuance',
+              '${context.tr('idioms_game.usage_note', fallback: 'Note')}: $nuance',
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w700,
-                height: 1.35,
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
+                height: 1.4,
                 color: primaryColor,
               ),
             ),

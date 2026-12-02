@@ -54,7 +54,7 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
           IdiomsPracticeHeader(
             index: index,
             totalCount: totalCount,
-            modeTag: 'NATIVE USAGE',
+            modeTag: 'Natural use',
             cefr: src.cefr,
             primaryColor: primaryColor,
           ),
@@ -67,8 +67,11 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
             padding: EdgeInsets.all(16.r),
             decoration: BoxDecoration(
               color: isDark ? AppColors.slate900 : Colors.white,
-              borderRadius: BorderRadius.circular(18.r),
-              border: Border.all(color: primaryColor.withValues(alpha: 0.3)),
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color: primaryColor.withValues(alpha: 0.25),
+                width: 1.2,
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,7 +84,7 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 18.sp,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: primaryColor,
                         ),
                       ),
@@ -124,8 +127,8 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 15.sp,
-                    fontWeight: FontWeight.w700,
-                    height: 1.35,
+                    fontWeight: FontWeight.w500,
+                    height: 1.4,
                     color: isDark ? Colors.white : AppColors.slate900,
                   ),
                 ),
@@ -212,7 +215,7 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w500,
                   height: 1.4,
                   color: isDark ? Colors.white : AppColors.slate900,
                 ),

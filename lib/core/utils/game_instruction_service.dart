@@ -1229,15 +1229,15 @@ class GameInstructionService {
       title: "Idioms",
       icon: Icons.forum_rounded,
       objective:
-          "Read the real-world situation, swipe left to pass idioms that don't fit, and swipe right to lock in the natural expression before time runs out.",
+          "Read the situation, swipe left to skip idioms that don't fit, and swipe right to choose the right one before time runs out.",
       rules: [
         "Read the situation clue",
-        "Swipe left to pass, right to lock in",
-        "Build streaks without losing lives",
+        "Swipe left to skip, right to choose",
+        "Keep all 3 lives to earn 3 stars",
       ],
       actionText: "Start Round",
       tip:
-          "Don't translate idioms word-for-word! Picture the real situation and tone the speaker wants.",
+          "Don't translate word-for-word — think about what the speaker means in the situation.",
     ),
     GameSubtype.topicVocab: GameBriefing(
       title: "Word Groups",

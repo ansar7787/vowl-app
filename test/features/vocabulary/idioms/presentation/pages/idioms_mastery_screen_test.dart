@@ -274,15 +274,15 @@ void main() {
         expect(find.byType(SpeedChallengeTimer), findsOneWidget);
         expect(find.text('HIT THE ROAD'), findsOneWidget);
 
-        // Tap Pass on wrong card 0 -> advances to PIECE OF CAKE (card 1)
-        await tester.ensureVisible(find.text('Pass'));
-        await tester.tap(find.text('Pass'));
+        // Tap Skip on wrong card 0 -> advances to PIECE OF CAKE (card 1)
+        await tester.ensureVisible(find.text('Skip'));
+        await tester.tap(find.text('Skip'));
         await tester.pump(const Duration(milliseconds: 50));
         expect(find.text('PIECE OF CAKE'), findsOneWidget);
 
-        // Tap Lock In on PIECE OF CAKE -> submits true
-        await tester.ensureVisible(find.text('Lock In'));
-        await tester.tap(find.text('Lock In'));
+        // Tap Choose on PIECE OF CAKE -> submits true
+        await tester.ensureVisible(find.text('Choose'));
+        await tester.tap(find.text('Choose'));
         await tester.pump(const Duration(milliseconds: 50));
         verify(
           () => mockVocabularyBloc.add(const SubmitAnswer(true)),
@@ -300,21 +300,21 @@ void main() {
         await tester.pump(const Duration(milliseconds: 600));
 
         expect(find.byType(GameFeedbackCard), findsOneWidget);
-        expect(find.textContaining('Usage Note:'), findsOneWidget);
+        expect(find.textContaining('Note:'), findsOneWidget);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
       },
     );
 
     testWidgets(
-      'anti-guess guard submits false when Lock In is tapped on wrong card',
+      'anti-guess guard submits false when Choose is tapped on wrong card',
       (tester) async {
         await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
         await tester.pump(const Duration(milliseconds: 500));
 
-        // Top card is HIT THE ROAD (wrong) -> Lock In submits false
-        await tester.ensureVisible(find.text('Lock In'));
-        await tester.tap(find.text('Lock In'));
+        // Top card is HIT THE ROAD (wrong) -> Choose submits false
+        await tester.ensureVisible(find.text('Choose'));
+        await tester.tap(find.text('Choose'));
         await tester.pump(const Duration(milliseconds: 50));
         verify(
           () => mockVocabularyBloc.add(const SubmitAnswer(false)),

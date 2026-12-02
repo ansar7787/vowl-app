@@ -40,10 +40,10 @@ class IdiomsMasterySituationCard extends StatelessWidget {
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: primaryColor.withValues(alpha: 0.28),
-          width: 1.4,
+          color: primaryColor.withValues(alpha: 0.25),
+          width: 1.2,
         ),
       ),
       child: Column(
@@ -64,16 +64,15 @@ class IdiomsMasterySituationCard extends StatelessWidget {
                         vertical: 4.h,
                       ),
                       decoration: BoxDecoration(
-                        color: primaryColor.withValues(alpha: 0.14),
+                        color: primaryColor.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10.r),
                       ),
                       child: Text(
-                        clueTag.toUpperCase(),
+                        clueTag,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
                           color: primaryColor,
                         ),
                       ),
@@ -85,10 +84,10 @@ class IdiomsMasterySituationCard extends StatelessWidget {
                           vertical: 4.h,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.amber500.withValues(alpha: 0.18),
+                          color: AppColors.amber500.withValues(alpha: 0.16),
                           borderRadius: BorderRadius.circular(10.r),
                           border: Border.all(
-                            color: AppColors.amber500.withValues(alpha: 0.45),
+                            color: AppColors.amber500.withValues(alpha: 0.4),
                           ),
                         ),
                         child: Row(
@@ -101,11 +100,11 @@ class IdiomsMasterySituationCard extends StatelessWidget {
                             ),
                             SizedBox(width: 4.w),
                             Text(
-                              '$comboStreak× STREAK',
+                              '$comboStreak in a row',
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 11.sp,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w600,
                                 color: isDark
                                     ? AppColors.amber200
                                     : AppColors.amber900,
@@ -153,7 +152,7 @@ class IdiomsMasterySituationCard extends StatelessWidget {
     final baseStyle = TextStyle(
       fontFamily: 'Outfit',
       fontSize: isCompact ? 15.sp : 16.sp,
-      fontWeight: FontWeight.w700,
+      fontWeight: FontWeight.w600,
       height: 1.45,
       color: isDark ? Colors.white : AppColors.slate900,
     );
@@ -332,12 +331,12 @@ class IdiomsMasteryActionButtons extends StatelessWidget {
                   SizedBox(width: 6.w),
                   Flexible(
                     child: Text(
-                      context.tr('idioms_game.pass', fallback: 'Pass'),
+                      context.tr('idioms_game.pass', fallback: 'Skip'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         color: isDark ? AppColors.amber200 : AppColors.amber900,
                       ),
                     ),
@@ -365,12 +364,12 @@ class IdiomsMasteryActionButtons extends StatelessWidget {
                   SizedBox(width: 6.w),
                   Flexible(
                     child: Text(
-                      context.tr('idioms_game.lock_in', fallback: 'Lock In'),
+                      context.tr('idioms_game.lock_in', fallback: 'Choose'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         color: Colors.white,
                       ),
                     ),

@@ -33,12 +33,11 @@ class IdiomsPracticeHeader extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'DRILL ${index + 1} OF $totalCount • $modeTag',
+                'Drill ${index + 1} of $totalCount • $modeTag',
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.0,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
                   color: primaryColor,
                 ),
               ),
@@ -54,8 +53,8 @@ class IdiomsPracticeHeader extends StatelessWidget {
                 cefr,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
                   color: primaryColor,
                 ),
               ),
@@ -190,11 +189,11 @@ class IdiomsPracticeRevealButton extends StatelessWidget {
         onPressed: onRevealAnswer,
         icon: Icon(Icons.visibility_rounded, size: 18.r),
         label: Text(
-          context.tr('idioms_game.show_answer', fallback: 'Show Answer'),
+          context.tr('idioms_game.show_answer', fallback: 'Show answer'),
           style: TextStyle(
             fontFamily: 'Outfit',
             fontSize: 13.sp,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),

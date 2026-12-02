@@ -56,7 +56,7 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
           IdiomsPracticeHeader(
             index: index,
             totalCount: totalCount,
-            modeTag: 'REEL LOCK',
+            modeTag: 'Exact phrase',
             cefr: src.cefr,
             primaryColor: primaryColor,
           ),
@@ -73,12 +73,12 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
                 color: isDark ? AppColors.slate900 : Colors.white,
-                borderRadius: BorderRadius.circular(18.r),
+                borderRadius: BorderRadius.circular(16.r),
                 border: Border.all(
                   color: hasChecked
                       ? (isCorrect ? AppColors.emerald500 : AppColors.rose500)
                       : (isDark ? AppColors.slate800 : AppColors.slate200),
-                  width: hasChecked ? 1.5 : 1.0,
+                  width: hasChecked ? 1.5 : 1.2,
                 ),
               ),
               child: Column(
@@ -88,8 +88,9 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
                     src.question,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w600,
+                      height: 1.35,
                       color: isDark ? Colors.white : AppColors.slate900,
                     ),
                   ),
@@ -97,11 +98,11 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
                   _buildLiveSentencePreview(isDark),
                   SizedBox(height: 16.h),
                   Text(
-                    'Tap arrows on each reel to lock the exact wording:',
+                    'Use the arrows to pick the exact words:',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w500,
                       color: isDark ? AppColors.slate400 : AppColors.slate600,
                     ),
                   ),
@@ -281,7 +282,7 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 17.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white : AppColors.slate900,
                     ),
                   ),

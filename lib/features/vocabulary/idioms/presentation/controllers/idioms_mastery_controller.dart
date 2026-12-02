@@ -100,17 +100,17 @@ class IdiomsMasteryController {
       _isLocked = true;
       comboStreak.value = 0;
       shakeCount.value = shakeCount.value + 1;
-      lastSwipeBadge.value = 'MISSED MATCH';
+      lastSwipeBadge.value = 'SKIPPED';
       onWrongMiss();
       return;
     }
 
-    lastSwipeBadge.value = 'PASS';
+    lastSwipeBadge.value = 'SKIP';
     _haptic?.selection();
     _advanceToNextAvailable(opts.length);
   }
 
-  /// Swipe RIGHT = Lock In top candidate card as the answer.
+  /// Swipe RIGHT = Choose top candidate card as the answer.
   void swipeRightLock(
     VocabularyQuest quest, {
     required VoidCallback onCorrectLock,
@@ -127,7 +127,7 @@ class IdiomsMasteryController {
       if (nextStreak > bestStreak.value) {
         bestStreak.value = nextStreak;
       }
-      lastSwipeBadge.value = 'LOCKED IN';
+      lastSwipeBadge.value = 'CHOSEN';
       onCorrectLock();
     } else {
       comboStreak.value = 0;
