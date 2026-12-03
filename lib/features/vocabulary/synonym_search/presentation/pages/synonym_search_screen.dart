@@ -53,6 +53,7 @@ class _SynonymSearchScreenState extends State<SynonymSearchScreen>
   late final SynonymMasteryController _controller;
   final ValueNotifier<int> _roundResetNonce = ValueNotifier<int>(0);
   final Set<String> _missedQuestIds = <String>{};
+  VocabularyQuest? _lastQuest;
   String? _lastLoadedQuestId;
   bool _pendingRoundReset = false;
 
@@ -73,6 +74,7 @@ class _SynonymSearchScreenState extends State<SynonymSearchScreen>
     if (initialState is VocabularyLoaded) {
       final quest = initialState.currentQuestOrNull;
       if (quest != null) {
+        _lastQuest = quest;
         _lastLoadedQuestId = quest.id;
         _controller.loadQuest(quest, level: widget.level, forceReset: true);
         if (initialState.hintUsed) {
@@ -161,9 +163,11 @@ class _SynonymSearchScreenState extends State<SynonymSearchScreen>
   }
 
   bool _handleListenWhen(VocabularyState prev, VocabularyState curr) {
-    if (curr is VocabularyLoading ||
-        curr is VocabularyGameOver ||
-        curr is VocabularyInitial) {
+    if (curr is VocabularyLoading) {
+      _pendingRoundReset = true;
+      return true;
+    }
+    if (curr is VocabularyGameOver || curr is VocabularyInitial) {
       _pendingRoundReset = true;
     }
     if (prev is VocabularyLoaded &&
@@ -186,11 +190,20 @@ class _SynonymSearchScreenState extends State<SynonymSearchScreen>
     return BlocConsumer<VocabularyBloc, VocabularyState>(
       listenWhen: _handleListenWhen,
       listener: (context, state) {
+        if (state is VocabularyLoading) {
+          lastProcessedIndex = -1;
+          _lastQuest = null;
+          _lastLoadedQuestId = null;
+          _pendingRoundReset = true;
+          onVocabularyStateChanged(context, state);
+          return;
+        }
         onVocabularyStateChanged(context, state);
 
         if (state is VocabularyLoaded) {
           final quest = state.currentQuestOrNull;
           if (quest != null) {
+            _lastQuest = quest;
             final isNewQuest = _lastLoadedQuestId != quest.id;
             final shouldForceReset = _pendingRoundReset || isNewQuest;
             _lastLoadedQuestId = quest.id;
@@ -223,9 +236,12 @@ class _SynonymSearchScreenState extends State<SynonymSearchScreen>
       },
       builder: (context, state) {
         final isLoaded = state is VocabularyLoaded;
+        if (isLoaded && state.currentQuestOrNull != null) {
+          _lastQuest = state.currentQuestOrNull;
+        }
         final VocabularyQuest? quest = isLoaded
-            ? state.currentQuestOrNull
-            : null;
+            ? (state.currentQuestOrNull ?? _lastQuest)
+            : _lastQuest;
         final bool isFinalFailure = isLoaded ? state.isFinalFailure : false;
 
         return ListenableBuilder(

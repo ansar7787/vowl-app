@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_learn_item.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/models/context_clues_practice_item.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
 
 /// Exception thrown when Context Clues curriculum assets cannot be loaded or parsed.
 class ContextCluesDataException implements Exception {
@@ -39,11 +40,23 @@ abstract class ContextCluesPhaseDataSource {
 class AssetContextCluesPhaseDataSource implements ContextCluesPhaseDataSource {
   const AssetContextCluesPhaseDataSource();
 
-  static String batchPath(String phase, int level) {
-    final batchIndex = ((level - 1) ~/ 10) + 1;
-    final start = (batchIndex - 1) * 10 + 1;
-    final end = batchIndex * 10;
-    return 'assets/curriculum/vocabulary/contextClues_${phase}_${start}_$end.json';
+  static String batchPath(String phase, int level) =>
+      VocabularyPhaseCurriculumLoader.batchAssetPath(
+        gameType: 'contextClues',
+        phase: phase,
+        level: level,
+      );
+
+  static List<ContextCluesLearnItem> _parseLearnMap(
+    Map<String, dynamic> map,
+    int targetLevel,
+  ) {
+    final rawQuests = map['quests'] as List<dynamic>? ?? const [];
+    return rawQuests
+        .whereType<Map<String, dynamic>>()
+        .map(ContextCluesLearnItem.fromJson)
+        .where((item) => item.level == targetLevel && item.word.isNotEmpty)
+        .toList();
   }
 
   /// Parses raw Learn JSON batch string into level-matched items.
@@ -52,11 +65,18 @@ class AssetContextCluesPhaseDataSource implements ContextCluesPhaseDataSource {
     int targetLevel,
   ) {
     final map = jsonDecode(rawJson) as Map<String, dynamic>;
+    return _parseLearnMap(map, targetLevel);
+  }
+
+  static List<ContextCluesPracticeItem> _parsePracticeMap(
+    Map<String, dynamic> map,
+    int targetLevel,
+  ) {
     final rawQuests = map['quests'] as List<dynamic>? ?? const [];
     return rawQuests
         .whereType<Map<String, dynamic>>()
-        .map(ContextCluesLearnItem.fromJson)
-        .where((item) => item.level == targetLevel && item.word.isNotEmpty)
+        .map(ContextCluesPracticeItem.fromJson)
+        .where((item) => item.level == targetLevel && item.passage.isNotEmpty)
         .toList();
   }
 
@@ -66,12 +86,7 @@ class AssetContextCluesPhaseDataSource implements ContextCluesPhaseDataSource {
     int targetLevel,
   ) {
     final map = jsonDecode(rawJson) as Map<String, dynamic>;
-    final rawQuests = map['quests'] as List<dynamic>? ?? const [];
-    return rawQuests
-        .whereType<Map<String, dynamic>>()
-        .map(ContextCluesPracticeItem.fromJson)
-        .where((item) => item.level == targetLevel && item.passage.isNotEmpty)
-        .toList();
+    return _parsePracticeMap(map, targetLevel);
   }
 
   @override
@@ -80,13 +95,17 @@ class AssetContextCluesPhaseDataSource implements ContextCluesPhaseDataSource {
     AssetBundle? bundle,
   }) async {
     try {
-      final raw = await (bundle ?? rootBundle).loadString(
-        batchPath('learn', level),
+      final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+      final map = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+        gameType: 'contextClues',
+        phase: 'learn',
+        level: safeLevel,
+        bundle: bundle,
       );
-      final parsed = parseLearnBatch(raw, level);
+      final parsed = _parseLearnMap(map, safeLevel);
       if (parsed.isEmpty) {
         throw ContextCluesDataException(
-          'No Context Clues Learn exercises were found for level $level.',
+          'No Context Clues Learn exercises were found for level $safeLevel.',
         );
       }
       return parsed;
@@ -105,13 +124,17 @@ class AssetContextCluesPhaseDataSource implements ContextCluesPhaseDataSource {
     AssetBundle? bundle,
   }) async {
     try {
-      final raw = await (bundle ?? rootBundle).loadString(
-        batchPath('practice', level),
+      final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+      final map = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+        gameType: 'contextClues',
+        phase: 'practice',
+        level: safeLevel,
+        bundle: bundle,
       );
-      final parsed = parsePracticeBatch(raw, level);
+      final parsed = _parsePracticeMap(map, safeLevel);
       if (parsed.isEmpty) {
         throw ContextCluesDataException(
-          'No Context Clues Practice exercises were found for level $level.',
+          'No Context Clues Practice exercises were found for level $safeLevel.',
         );
       }
       return parsed;
@@ -133,10 +156,13 @@ class AssetContextCluesPhaseDataSource implements ContextCluesPhaseDataSource {
   }) async {
     if (weakWords.isEmpty) return null;
     try {
-      final raw = await (bundle ?? rootBundle).loadString(
-        batchPath('practice', level),
+      final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+      final map = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+        gameType: 'contextClues',
+        phase: 'practice',
+        level: safeLevel,
+        bundle: bundle,
       );
-      final map = jsonDecode(raw) as Map<String, dynamic>;
       final rawQuests = map['quests'] as List<dynamic>? ?? const [];
       for (final entry in rawQuests.whereType<Map<String, dynamic>>()) {
         final item = ContextCluesPracticeItem.fromJson(entry);

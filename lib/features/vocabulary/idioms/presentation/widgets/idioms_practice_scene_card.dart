@@ -7,6 +7,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_chrome.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 
 /// Practice Phase Drill 2: "Native Usage Filter" — pick the natural real-life message.
 class IdiomsPracticeSceneCard extends StatelessWidget {
@@ -23,6 +24,7 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
   final Color primaryColor;
   final bool isRetryRound;
   final int retryCount;
+  final ScrollController? scrollController;
   final ValueChanged<int> onSelectScene;
   final ValueChanged<String> onSpeak;
   final VoidCallback onRevealAnswer;
@@ -42,6 +44,7 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
     required this.primaryColor,
     this.isRetryRound = false,
     this.retryCount = 0,
+    this.scrollController,
     required this.onSelectScene,
     required this.onSpeak,
     required this.onRevealAnswer,
@@ -52,11 +55,14 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final src = drill.source;
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+    return VocabularyScrollbar(
+      controller: scrollController,
+      child: SingleChildScrollView(
+        controller: scrollController,
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           IdiomsPracticeHeader(
             index: index,
             totalCount: totalCount,
@@ -179,6 +185,7 @@ class IdiomsPracticeSceneCard extends StatelessWidget {
           ],
           SizedBox(height: 20.h),
         ],
+      ),
       ),
     );
   }

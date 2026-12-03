@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_vault_store.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_bottom_sheet_frame.dart';
 
 /// Focused mini-quiz sheet for reviewing saved tricky phrasal verbs.
 class LearnVaultQuizSheet extends StatefulWidget {
@@ -97,9 +98,13 @@ class _LearnVaultQuizSheetState extends State<LearnVaultQuizSheet> {
 
     return SafeArea(
       bottom: false,
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, bottomPad),
-        child: Column(
+      child: VocabularyBottomSheetFrame(
+        maxHeightFraction: 0.85,
+        decorateSurface: false,
+        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, bottomPad),
+        dragHandleBottomSpacing: 12,
+        child: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -297,6 +302,7 @@ class _LearnVaultQuizSheetState extends State<LearnVaultQuizSheet> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

@@ -53,9 +53,25 @@ class ContextualUsageWeakPairsStore {
   static const String prefsKey = 'contextual_usage_weak_pairs_v1';
   static const int _maxEntries = 15;
 
+  final SharedPreferences? _prefs;
+
+  const ContextualUsageWeakPairsStore({SharedPreferences? prefs})
+    : _prefs = prefs;
+
+  Future<SharedPreferences> _resolvePrefs() async =>
+      _prefs ?? await SharedPreferences.getInstance();
+
+  static void _sortEntries(List<WeakPairEntry> items) {
+    items.sort((a, b) {
+      final missCmp = b.missCount.compareTo(a.missCount);
+      if (missCmp != 0) return missCmp;
+      return b.lastMissedMs.compareTo(a.lastMissedMs);
+    });
+  }
+
   Future<List<WeakPairEntry>> loadWeakPairs() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final prefs = await _resolvePrefs();
       final raw = prefs.getString(prefsKey);
       if (raw == null || raw.isEmpty) return const [];
       final decoded = jsonDecode(raw) as List<dynamic>;
@@ -64,11 +80,7 @@ class ContextualUsageWeakPairsStore {
           .map((m) => WeakPairEntry.fromJson(Map<String, dynamic>.from(m)))
           .where((e) => e.pairKey.isNotEmpty && e.wordPair.isNotEmpty)
           .toList();
-      items.sort((a, b) {
-        final missCmp = b.missCount.compareTo(a.missCount);
-        if (missCmp != 0) return missCmp;
-        return b.lastMissedMs.compareTo(a.lastMissedMs);
-      });
+      _sortEntries(items);
       return items;
     } catch (_) {
       return const [];
@@ -117,7 +129,7 @@ class ContextualUsageWeakPairsStore {
       );
     }
 
-    current.sort((a, b) => b.lastMissedMs.compareTo(a.lastMissedMs));
+    _sortEntries(current);
     final trimmed = current.take(_maxEntries).toList();
     await _save(trimmed);
     return trimmed;
@@ -135,7 +147,7 @@ class ContextualUsageWeakPairsStore {
 
   Future<void> _save(List<WeakPairEntry> entries) async {
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final prefs = await _resolvePrefs();
       await prefs.setString(
         prefsKey,
         jsonEncode(entries.map((e) => e.toJson()).toList()),

@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -26,6 +26,7 @@ class WordFormationLearnScreen extends StatefulWidget {
 }
 
 class _WordFormationLearnScreenState extends State<WordFormationLearnScreen> {
+  final ScrollController _scrollController = ScrollController();
   List<PhasedQuest> _quests = [];
   bool _isLoading = true;
   int _currentIndex = 0;
@@ -53,6 +54,7 @@ class _WordFormationLearnScreenState extends State<WordFormationLearnScreen> {
 
   @override
   void dispose() {
+    _scrollController.dispose();
     TtsSpeakerButtonWidget.stopAll();
     super.dispose();
   }
@@ -63,6 +65,7 @@ class _WordFormationLearnScreenState extends State<WordFormationLearnScreen> {
       setState(() {
         _currentIndex--;
       });
+      VocabularyScrollbar.resetOffset(context, _scrollController);
     }
   }
 
@@ -72,15 +75,13 @@ class _WordFormationLearnScreenState extends State<WordFormationLearnScreen> {
       setState(() {
         _currentIndex++;
       });
+      VocabularyScrollbar.resetOffset(context, _scrollController);
     } else {
-      PhaseProgressRecorder.recordPhaseCompleted(
+      VocabularyPhaseNavigator.completePhase(
         context,
         gameType: 'wordFormation',
         level: widget.level,
         phase: 'learn',
-      );
-      context.pushReplacement(
-        '/practice?category=vocabulary&gameType=wordFormation&level=${widget.level}',
       );
     }
   }
@@ -136,27 +137,31 @@ class _WordFormationLearnScreenState extends State<WordFormationLearnScreen> {
         child: Column(
           children: [
             Expanded(
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                child: Column(
-                  children: [
-                    SizedBox(height: 12.h),
-                    WordFormationMorphCore(
-                      rootWord: rootWord,
-                      rootMeaning: rootMeaning,
-                      primaryColor: primaryColor,
-                      isDark: isDark,
-                    ),
-                    SizedBox(height: 16.h),
-                    WordFormationLearnCompass(
-                      northNoun: north,
-                      eastAdjective: east,
-                      southAdverb: south,
-                      westOpposite: west,
-                      primaryColor: primaryColor,
-                    ),
-                    SizedBox(height: 16.h),
-                  ],
+              child: VocabularyScrollbar(
+                controller: _scrollController,
+                child: SingleChildScrollView(
+                  controller: _scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    children: [
+                      SizedBox(height: 12.h),
+                      WordFormationMorphCore(
+                        rootWord: rootWord,
+                        rootMeaning: rootMeaning,
+                        primaryColor: primaryColor,
+                        isDark: isDark,
+                      ),
+                      SizedBox(height: 16.h),
+                      WordFormationLearnCompass(
+                        northNoun: north,
+                        eastAdjective: east,
+                        southAdverb: south,
+                        westOpposite: west,
+                        primaryColor: primaryColor,
+                      ),
+                      SizedBox(height: 16.h),
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -1,12 +1,10 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -61,20 +59,17 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
     super.dispose();
   }
 
-  int get _batchStart => ((widget.level - 1) ~/ 10) * 10 + 1;
-  int get _batchEnd => _batchStart + 9;
-
   Future<void> _loadCurriculum() async {
-    final batchPath =
-        'assets/curriculum/vocabulary/topicVocab_learn_${_batchStart}_$_batchEnd.json';
     try {
-      final jsonString = await rootBundle.loadString(batchPath);
-      final data = jsonDecode(jsonString) as Map<String, dynamic>;
-      final rawQuests = (data['quests'] as List<dynamic>)
-          .cast<Map<String, dynamic>>();
+      final rawQuests =
+          await VocabularyPhaseCurriculumLoader.loadRawLevelQuests(
+            gameType: 'topicVocab',
+            phase: 'learn',
+            level: widget.level,
+            policy: EmptyLevelPolicy.returnEmpty,
+          );
 
       final filtered = rawQuests
-          .where((q) => (q['level'] as int? ?? widget.level) == widget.level)
           .map((q) => TopicLearnQuest.fromJson(q))
           .toList();
 
@@ -177,21 +172,12 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
         curve: Curves.easeOutCubic,
       );
     } else {
-      PhaseProgressRecorder.recordPhaseCompleted(
+      VocabularyPhaseNavigator.completePhase(
         context,
         gameType: 'topicVocab',
         level: widget.level,
         phase: 'learn',
       );
-      if (mounted) {
-        try {
-          context.pushReplacement(
-            '/practice?category=vocabulary&gameType=topicVocab&level=${widget.level}',
-          );
-        } catch (_) {
-          Navigator.of(context).pop();
-        }
-      }
     }
   }
 

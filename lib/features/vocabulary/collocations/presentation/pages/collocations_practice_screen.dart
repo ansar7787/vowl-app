@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_practice_controller.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
@@ -35,6 +35,7 @@ class CollocationsPracticeScreen extends StatefulWidget {
 class _CollocationsPracticeScreenState
     extends State<CollocationsPracticeScreen> {
   late final CollocationsPracticeController _controller;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -50,28 +51,20 @@ class _CollocationsPracticeScreenState
   @override
   void dispose() {
     CollocationsTtsHelper.stopAll();
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
 
   void _navigateToMastery() {
     CollocationsTtsHelper.stopAll();
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'collocations',
       level: widget.level,
       phase: 'practice',
+      onOverrideComplete: widget.onPhaseComplete,
     );
-    if (widget.onPhaseComplete != null) {
-      widget.onPhaseComplete!();
-      return;
-    }
-    final router = GoRouter.maybeOf(context);
-    if (router != null) {
-      router.pushReplacement(
-        '/game?category=vocabulary&gameType=collocations&level=${widget.level}',
-      );
-    }
   }
 
   @override
@@ -124,7 +117,13 @@ class _CollocationsPracticeScreenState
           isHintAvailable:
               !loading && error == null && !hintVisible && !complete,
           onHint: _controller.revealHint,
-          onComplete: () => _controller.nextOrComplete(_navigateToMastery),
+          onComplete: () {
+            final prevIndex = _controller.currentIndex.value;
+            _controller.nextOrComplete(_navigateToMastery);
+            if (_controller.currentIndex.value != prevIndex) {
+              VocabularyScrollbar.resetOffset(context, _scrollController);
+            }
+          },
           child: loading
               ? VocabularyPhaseShimmer(primaryColor: primaryColor)
               : error != null || item == null
@@ -135,11 +134,14 @@ class _CollocationsPracticeScreenState
                   primaryColor: primaryColor,
                   onRetry: () => _controller.load(widget.level),
                 )
-              : SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 14.h,
-                  ),
+              : VocabularyScrollbar(
+                  controller: _scrollController,
+                  child: SingleChildScrollView(
+                    controller: _scrollController,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 14.h,
+                    ),
                   child: ListenableBuilder(
                     listenable: Listenable.merge([
                       _controller.activeRepairIndex,
@@ -179,6 +181,7 @@ class _CollocationsPracticeScreenState
                       );
                     },
                   ),
+                ),
                 ),
         );
       },

@@ -1,18 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:meta/meta.dart';
+import 'package:vowl/features/vocabulary/domain/utils/vocabulary_parse_utils.dart';
 
 /// CEFR band & timer calibration helpers for Synonym Search.
 class SynonymCefrHelper {
   const SynonymCefrHelper._();
 
-  static String cefrForLevel(int level) {
-    if (level <= 40) return 'A2';
-    if (level <= 80) return 'B1';
-    if (level <= 120) return 'B2';
-    if (level <= 160) return 'C1';
-    return 'C2';
-  }
+  static String cefrForLevel(int level) =>
+      VocabularyParseUtils.cefrForLevel(level);
 
   static int baseTimerSeconds(String cefr) {
     switch (cefr.toUpperCase()) {

@@ -1,8 +1,7 @@
-import 'dart:convert';
-import 'package:flutter/services.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_models.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/models/academic_word_phase_parser.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
 
 /// Signature for reading a JSON asset string by path (injectable for tests).
 typedef AcademicAssetLoader = Future<String> Function(String path);
@@ -24,27 +23,39 @@ abstract class AcademicWordRepository {
 
 /// Asset-backed repository loading batched CEFR-tagged Academic Word JSON files.
 class AssetAcademicWordRepository implements AcademicWordRepository {
-  final AcademicAssetLoader _assetLoader;
+  final AcademicAssetLoader? _customAssetLoader;
 
   AssetAcademicWordRepository({AcademicAssetLoader? assetLoader})
-    : _assetLoader = assetLoader ?? rootBundle.loadString;
+    : _customAssetLoader = assetLoader;
 
   @override
   Future<List<AcademicLearnItem>> loadLearnItems(int level) async {
-    final path = AcademicWordConstants.learnAssetPath(level);
-    final raw = await _assetLoader(path);
-    final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    return AcademicWordPhaseParser.parseLearnBatch(decoded, level);
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final decoded = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+      gameType: AcademicWordConstants.gameType,
+      phase: 'learn',
+      level: safeLevel,
+      assetPath: AcademicWordConstants.learnAssetPath(safeLevel),
+      assetLoader: _customAssetLoader,
+      cacheScope: _customAssetLoader != null ? this : null,
+    );
+    return AcademicWordPhaseParser.parseLearnBatch(decoded, safeLevel);
   }
 
   @override
   Future<List<AcademicPracticeExercise>> loadPracticeExercises(
     int level,
   ) async {
-    final path = AcademicWordConstants.practiceAssetPath(level);
-    final raw = await _assetLoader(path);
-    final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    return AcademicWordPhaseParser.parsePracticeBatch(decoded, level);
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final decoded = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+      gameType: AcademicWordConstants.gameType,
+      phase: 'practice',
+      level: safeLevel,
+      assetPath: AcademicWordConstants.practiceAssetPath(safeLevel),
+      assetLoader: _customAssetLoader,
+      cacheScope: _customAssetLoader != null ? this : null,
+    );
+    return AcademicWordPhaseParser.parsePracticeBatch(decoded, safeLevel);
   }
 
   @override

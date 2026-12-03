@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/game_scrollbar.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_controller.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/widgets/context_audio_controls.dart';
@@ -91,17 +89,15 @@ class _ContextualUsagePracticeScreenState
     _stopTts();
     if (_controller.currentIndex.value < _controller.practiceItems.length - 1) {
       _controller.advancePracticeExercise();
+      VocabularyScrollbar.resetOffset(context, _scrollController);
       return;
     }
 
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'contextualUsage',
       level: widget.level,
       phase: 'practice',
-    );
-    context.pushReplacement(
-      '/game?category=vocabulary&gameType=contextualUsage&level=${widget.level}',
     );
   }
 
@@ -220,12 +216,8 @@ class _ContextualUsagePracticeScreenState
                     if (!canContinue) return;
                     _onContinue();
                   },
-                  child: GameScrollbar(
+                  child: VocabularyScrollbar(
                     controller: _scrollController,
-                    thumbColor: CategoryColors.forCategory(
-                      'vocabulary',
-                    ).withValues(alpha: 0.55),
-                    thickness: 3.5.w,
                     child: SingleChildScrollView(
                       key: const Key('contextual_usage_practice_scroll'),
                       controller: _scrollController,

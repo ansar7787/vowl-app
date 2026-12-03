@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -34,6 +34,7 @@ class WordFormationPracticeScreen extends StatefulWidget {
 
 class _WordFormationPracticeScreenState
     extends State<WordFormationPracticeScreen> {
+  final ScrollController _scrollController = ScrollController();
   List<PhasedQuest> _quests = [];
   bool _isLoading = true;
   int _currentIndex = 0;
@@ -58,6 +59,7 @@ class _WordFormationPracticeScreenState
 
   @override
   void dispose() {
+    _scrollController.dispose();
     TtsSpeakerButtonWidget.stopAll();
     super.dispose();
   }
@@ -137,15 +139,13 @@ class _WordFormationPracticeScreenState
         _insightLanguageCode = null;
         _showTranslatedInsight = false;
       });
+      VocabularyScrollbar.resetOffset(context, _scrollController);
     } else {
-      PhaseProgressRecorder.recordPhaseCompleted(
+      VocabularyPhaseNavigator.completePhase(
         context,
         gameType: 'wordFormation',
         level: widget.level,
         phase: 'practice',
-      );
-      context.pushReplacement(
-        '/game?category=vocabulary&gameType=wordFormation&level=${widget.level}',
       );
     }
   }
@@ -210,9 +210,12 @@ class _WordFormationPracticeScreenState
         child: Column(
           children: [
             Expanded(
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                child: Column(
+              child: VocabularyScrollbar(
+                controller: _scrollController,
+                child: SingleChildScrollView(
+                  controller: _scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
                   children: [
                     SizedBox(height: 12.h),
                     WordFormationSentenceSlot(
@@ -420,6 +423,7 @@ class _WordFormationPracticeScreenState
                     ],
                     SizedBox(height: 16.h),
                   ],
+                ),
                 ),
               ),
             ),

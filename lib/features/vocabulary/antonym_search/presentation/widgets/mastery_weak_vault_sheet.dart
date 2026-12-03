@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
@@ -7,6 +5,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/data/datasources/antonym_weak_pair_vault.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_weak_drill_view.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_bottom_sheet_frame.dart';
 
 /// Interactive review modal showing missed opposite pairs with audio and drill mode.
 class MasteryWeakVaultSheet extends StatefulWidget {
@@ -37,34 +36,18 @@ class _MasteryWeakVaultSheetState extends State<MasteryWeakVaultSheet> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final mediaQuery = MediaQuery.of(context);
-    final bottomInset = mediaQuery.viewPadding.bottom > 0
-        ? mediaQuery.viewPadding.bottom
-        : mediaQuery.padding.bottom;
-    final bottomPadding = math.max(20.0, 16.h + bottomInset);
-    final maxSheetHeight = mediaQuery.size.height * 0.78;
+    final bottomPadding = VocabularyBottomSheetFrame.safeBottomPadding(context);
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: maxSheetHeight),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, bottomPadding),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Container(
-                  width: 40.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: isDark ? AppColors.slate700 : AppColors.slate300,
-                    borderRadius: BorderRadius.circular(999.r),
-                  ),
-                ),
-              ),
-              SizedBox(height: 12.h),
-              Row(
+    return VocabularyBottomSheetFrame(
+      maxHeightFraction: 0.78,
+      decorateSurface: false,
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, bottomPadding),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
                 children: [
                   Icon(
                     Icons.bookmarks_rounded,
@@ -248,7 +231,6 @@ class _MasteryWeakVaultSheetState extends State<MasteryWeakVaultSheet> {
             ],
           ),
         ),
-      ),
     );
   }
 }

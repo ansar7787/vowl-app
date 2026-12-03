@@ -44,6 +44,7 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
 
   final PhrasalVerbsVaultStore _vaultStore = const PhrasalVerbsVaultStore();
   late final PhrasalVerbsMasteryController _controller;
+  VocabularyQuest? _lastQuest;
 
   @override
   GameSubtype get gameType => widget.gameType;
@@ -155,6 +156,7 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
       listener: (context, state) {
         if (state is VocabularyLoading) {
           lastProcessedIndex = -1;
+          _lastQuest = null;
           isAnsweredNotifier.value = false;
           isCorrectNotifier.value = null;
           isFirstStagePassedNotifier.value = false;
@@ -166,7 +168,12 @@ class _PhrasalVerbsScreenState extends State<PhrasalVerbsScreen>
       },
       builder: (context, state) {
         final isLoaded = state is VocabularyLoaded;
-        final quest = isLoaded ? state.currentQuestOrNull : null;
+        if (isLoaded && state.currentQuestOrNull != null) {
+          _lastQuest = state.currentQuestOrNull;
+        }
+        final quest = isLoaded
+            ? (state.currentQuestOrNull ?? _lastQuest)
+            : _lastQuest;
         if (quest != null) {
           _controller.prepareForQuest(quest);
         }

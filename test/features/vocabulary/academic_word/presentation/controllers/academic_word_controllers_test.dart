@@ -347,5 +347,19 @@ void main() {
         reloaded.dispose();
       },
     );
+
+    test('AcademicWordProgressStore recovers cleanly from corrupt weak JSON', () async {
+      SharedPreferences.setMockInitialValues({
+        'academic_word_weak_srs_v1': '{broken-json',
+        'academic_word_clean_clears_v1': 4,
+        'academic_word_best_streak_v1': 2,
+      });
+      final corruptStore = AcademicWordProgressStore();
+      await corruptStore.load();
+      expect(corruptStore.weakWords.value, isEmpty);
+      expect(corruptStore.totalCleanClears.value, 4);
+      expect(corruptStore.bestStreak.value, 2);
+      corruptStore.dispose();
+    });
   });
 }

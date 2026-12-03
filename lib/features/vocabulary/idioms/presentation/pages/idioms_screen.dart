@@ -7,6 +7,7 @@ import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_tim
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
@@ -49,6 +50,7 @@ class _IdiomsScreenState extends State<IdiomsScreen>
       context.tr('games.level_complete_caps', fallback: 'LEVEL COMPLETE!');
 
   late final IdiomsMasteryController _controller;
+  final ScrollController _scrollController = ScrollController();
   VocabularyQuest? _lastQuest;
 
   @override
@@ -63,6 +65,7 @@ class _IdiomsScreenState extends State<IdiomsScreen>
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _controller.dispose();
     disposeVocabularyGame();
     super.dispose();
@@ -164,66 +167,70 @@ class _IdiomsScreenState extends State<IdiomsScreen>
                   : LayoutBuilder(
                       builder: (context, constraints) {
                         final isCompact = constraints.maxHeight < 480;
-                        return SingleChildScrollView(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: isCompact ? 8.h : 12.h,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              SpeedChallengeTimer(
-                                key: timerKey,
-                                durationSeconds: timerSeconds,
-                                primaryColor: theme.primaryColor,
-                                onTimeUp: () => _handleTimeUp(quest),
-                              ),
-                              SizedBox(height: isCompact ? 10.h : 14.h),
-                              ListenableBuilder(
-                                listenable: Listenable.merge([
-                                  _controller.currentCardIndex,
-                                  _controller.eliminatedIndices,
-                                  _controller.comboStreak,
-                                  _controller.shakeCount,
-                                  _controller.showHintBanner,
-                                ]),
-                                builder: (context, _) {
-                                  return IdiomsMasterySwipeDeck(
-                                    quest: quest,
-                                    currentCardIndex:
-                                        _controller.currentCardIndex.value,
-                                    eliminatedIndices:
-                                        _controller.eliminatedIndices.value,
-                                    remainingCount: _controller.remainingCount(
-                                      quest,
-                                    ),
-                                    comboStreak: _controller.comboStreak.value,
-                                    shakeCount: _controller.shakeCount.value,
-                                    showHintBanner:
-                                        _controller.showHintBanner.value ||
-                                        hintVisibleFromBloc,
-                                    isAnswered: isAnsweredNotifier.value,
-                                    isCompact: isCompact,
-                                    primaryColor: theme.primaryColor,
-                                    onSwipeLeftPass: () =>
-                                        _controller.swipeLeftPass(
-                                          quest,
-                                          onWrongMiss: () =>
-                                              _handleWrongMiss(quest),
-                                        ),
-                                    onSwipeRightLock: () =>
-                                        _controller.swipeRightLock(
-                                          quest,
-                                          onCorrectLock: _handleCorrectLock,
-                                          onWrongMiss: () =>
-                                              _handleWrongMiss(quest),
-                                        ),
-                                    onSpeak: _controller.speak,
-                                  );
-                                },
-                              ),
-                              SizedBox(height: 16.h),
-                            ],
+                        return VocabularyScrollbar(
+                          controller: _scrollController,
+                          child: SingleChildScrollView(
+                            controller: _scrollController,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16.w,
+                              vertical: isCompact ? 8.h : 12.h,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                SpeedChallengeTimer(
+                                  key: timerKey,
+                                  durationSeconds: timerSeconds,
+                                  primaryColor: theme.primaryColor,
+                                  onTimeUp: () => _handleTimeUp(quest),
+                                ),
+                                SizedBox(height: isCompact ? 10.h : 14.h),
+                                ListenableBuilder(
+                                  listenable: Listenable.merge([
+                                    _controller.currentCardIndex,
+                                    _controller.eliminatedIndices,
+                                    _controller.comboStreak,
+                                    _controller.shakeCount,
+                                    _controller.showHintBanner,
+                                  ]),
+                                  builder: (context, _) {
+                                    return IdiomsMasterySwipeDeck(
+                                      quest: quest,
+                                      currentCardIndex:
+                                          _controller.currentCardIndex.value,
+                                      eliminatedIndices:
+                                          _controller.eliminatedIndices.value,
+                                      remainingCount: _controller.remainingCount(
+                                        quest,
+                                      ),
+                                      comboStreak: _controller.comboStreak.value,
+                                      shakeCount: _controller.shakeCount.value,
+                                      showHintBanner:
+                                          _controller.showHintBanner.value ||
+                                          hintVisibleFromBloc,
+                                      isAnswered: isAnsweredNotifier.value,
+                                      isCompact: isCompact,
+                                      primaryColor: theme.primaryColor,
+                                      onSwipeLeftPass: () =>
+                                          _controller.swipeLeftPass(
+                                            quest,
+                                            onWrongMiss: () =>
+                                                _handleWrongMiss(quest),
+                                          ),
+                                      onSwipeRightLock: () =>
+                                          _controller.swipeRightLock(
+                                            quest,
+                                            onCorrectLock: _handleCorrectLock,
+                                            onWrongMiss: () =>
+                                                _handleWrongMiss(quest),
+                                          ),
+                                      onSpeak: _controller.speak,
+                                    );
+                                  },
+                                ),
+                                SizedBox(height: 16.h),
+                              ],
+                            ),
                           ),
                         );
                       },

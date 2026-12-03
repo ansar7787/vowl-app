@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_repository.dart';
@@ -43,7 +44,11 @@ class AcademicWordPracticeScreen extends StatefulWidget {
 class _AcademicWordPracticeScreenState
     extends State<AcademicWordPracticeScreen> {
   late final AcademicWordPracticeController _controller;
-  final AcademicWordProgressStore _progressStore = AcademicWordProgressStore();
+  late final bool _ownsProgressStore =
+      !di.sl.isRegistered<AcademicWordProgressStore>();
+  late final AcademicWordProgressStore _progressStore = _ownsProgressStore
+      ? AcademicWordProgressStore()
+      : di.sl<AcademicWordProgressStore>();
   final ScrollController _scrollController = ScrollController();
   final ValueNotifier<int> _shakeCount = ValueNotifier(0);
 
@@ -72,7 +77,9 @@ class _AcademicWordPracticeScreenState
     AcademicWordTts.stop();
     _shakeCount.dispose();
     _scrollController.dispose();
-    _progressStore.dispose();
+    if (_ownsProgressStore) {
+      _progressStore.dispose();
+    }
     _controller.dispose();
     super.dispose();
   }
@@ -111,19 +118,13 @@ class _AcademicWordPracticeScreenState
   }
 
   void _finishPracticePhase() {
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
+      category: AcademicWordConstants.category,
       gameType: AcademicWordConstants.gameType,
       level: widget.level,
       phase: 'practice',
-    );
-    if (widget.onPhaseComplete != null) {
-      widget.onPhaseComplete!();
-      return;
-    }
-    context.pushReplacement(
-      '/game?category=${AcademicWordConstants.category}'
-      '&gameType=${AcademicWordConstants.gameType}&level=${widget.level}',
+      onOverrideComplete: widget.onPhaseComplete,
     );
   }
 
@@ -237,13 +238,15 @@ class _AcademicWordPracticeScreenState
     final hasChecked = _controller.hasChecked.value;
     final isCorrect = _controller.isCorrect.value;
 
-    return SingleChildScrollView(
+    return VocabularyScrollbar(
       controller: _scrollController,
-      padding: EdgeInsets.symmetric(
-        horizontal: AcademicWordConstants.horizontalPadding.w,
-        vertical: 12.h,
-      ),
-      child: ShakeableWrapper(
+      child: SingleChildScrollView(
+        controller: _scrollController,
+        padding: EdgeInsets.symmetric(
+          horizontal: AcademicWordConstants.horizontalPadding.w,
+          vertical: 12.h,
+        ),
+        child: ShakeableWrapper(
         shakeCount: _shakeCount.value,
         offset: 5.0,
         duration: const Duration(milliseconds: 280),
@@ -316,6 +319,7 @@ class _AcademicWordPracticeScreenState
             SizedBox(height: 16.h),
           ],
         ),
+      ),
       ),
     );
   }

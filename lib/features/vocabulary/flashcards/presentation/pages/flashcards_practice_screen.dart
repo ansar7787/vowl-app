@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -51,6 +51,7 @@ class _FlashcardsPracticeScreenState extends State<FlashcardsPracticeScreen> {
   int _shakeTrigger = 0;
   bool _showHint = false;
   int _consecutiveFailures = 0;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -60,6 +61,7 @@ class _FlashcardsPracticeScreenState extends State<FlashcardsPracticeScreen> {
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _availableChunksNotifier.dispose();
     _placedChunksNotifier.dispose();
     super.dispose();
@@ -245,23 +247,19 @@ class _FlashcardsPracticeScreenState extends State<FlashcardsPracticeScreen> {
         _consecutiveFailures = 0;
         _initQuestInteraction(_currentIndex);
       });
+      VocabularyScrollbar.resetOffset(context, _scrollController);
     } else {
       _finishPracticePhase();
     }
   }
 
   void _finishPracticePhase() {
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'flashcards',
       level: widget.level,
       phase: 'practice',
     );
-    try {
-      context.pushReplacement(
-        '/game?category=vocabulary&gameType=flashcards&level=${widget.level}',
-      );
-    } catch (_) {}
   }
 
   @override
@@ -334,8 +332,11 @@ class _FlashcardsPracticeScreenState extends State<FlashcardsPracticeScreen> {
       isHintAvailable: quest.hint != null && !_showHint,
       onHint: () => setState(() => _showHint = true),
       onComplete: _advanceOrFinish,
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
+      child: VocabularyScrollbar(
+        controller: _scrollController,
+        child: SingleChildScrollView(
+          controller: _scrollController,
+          physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -369,6 +370,7 @@ class _FlashcardsPracticeScreenState extends State<FlashcardsPracticeScreen> {
               _buildHintBox(quest.hint!, isDark),
           ],
         ),
+      ),
       ),
     );
   }

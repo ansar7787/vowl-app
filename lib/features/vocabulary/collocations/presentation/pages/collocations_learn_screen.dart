@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_learn_controller.dart';
@@ -37,6 +37,7 @@ class CollocationsLearnScreen extends StatefulWidget {
 
 class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
   late final CollocationsLearnController _controller;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -52,28 +53,20 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
   @override
   void dispose() {
     CollocationsTtsHelper.stopAll();
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
 
   void _navigateToPractice() {
     CollocationsTtsHelper.stopAll();
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'collocations',
       level: widget.level,
       phase: 'learn',
+      onOverrideComplete: widget.onPhaseComplete,
     );
-    if (widget.onPhaseComplete != null) {
-      widget.onPhaseComplete!();
-      return;
-    }
-    final router = GoRouter.maybeOf(context);
-    if (router != null) {
-      router.pushReplacement(
-        '/practice?category=vocabulary&gameType=collocations&level=${widget.level}',
-      );
-    }
   }
 
   @override
@@ -125,9 +118,20 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
           isLoading: loading,
           actionLabel: actionLabel,
           isActionEnabled: !loading && error == null && unlocked,
-          onPrevious: idx > 0 ? _controller.previous : null,
+          onPrevious: idx > 0
+              ? () {
+                  _controller.previous();
+                  VocabularyScrollbar.resetOffset(context, _scrollController);
+                }
+              : null,
           onDisabledActionTap: _controller.triggerLockedNudge,
-          onComplete: () => _controller.nextOrComplete(_navigateToPractice),
+          onComplete: () {
+            final prevIndex = _controller.currentIndex.value;
+            _controller.nextOrComplete(_navigateToPractice);
+            if (_controller.currentIndex.value != prevIndex) {
+              VocabularyScrollbar.resetOffset(context, _scrollController);
+            }
+          },
           child: loading
               ? const VocabularyPhaseShimmer(primaryColor: primaryColor)
               : error != null || item == null
@@ -138,11 +142,14 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
                   primaryColor: primaryColor,
                   onRetry: () => _controller.load(widget.level),
                 )
-              : SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 14.h,
-                  ),
+              : VocabularyScrollbar(
+                  controller: _scrollController,
+                  child: SingleChildScrollView(
+                    controller: _scrollController,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 14.h,
+                    ),
                   child: ListenableBuilder(
                     listenable: Listenable.merge([
                       _controller.testedWord,
@@ -216,6 +223,7 @@ class _CollocationsLearnScreenState extends State<CollocationsLearnScreen> {
                       );
                     },
                   ),
+                ),
                 ),
         );
       },

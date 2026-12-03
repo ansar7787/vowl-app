@@ -7,6 +7,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_chrome.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 
 /// Practice Phase Drill 3: "Recall" — produce the idiom without seeing options.
 class IdiomsPracticeBlindCard extends StatefulWidget {
@@ -24,6 +25,7 @@ class IdiomsPracticeBlindCard extends StatefulWidget {
   final int missCount;
   final int shakeCount;
   final Color primaryColor;
+  final ScrollController? scrollController;
   final ValueChanged<String> onTypedChanged;
   final VoidCallback onToggleMaskClue;
   final VoidCallback onSubmitInput;
@@ -46,6 +48,7 @@ class IdiomsPracticeBlindCard extends StatefulWidget {
     required this.missCount,
     required this.shakeCount,
     required this.primaryColor,
+    this.scrollController,
     required this.onTypedChanged,
     required this.onToggleMaskClue,
     required this.onSubmitInput,
@@ -100,11 +103,14 @@ class _IdiomsPracticeBlindCardState extends State<IdiomsPracticeBlindCard> {
         .map((w) => '${w.length}')
         .toList();
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+    return VocabularyScrollbar(
+      controller: widget.scrollController,
+      child: SingleChildScrollView(
+        controller: widget.scrollController,
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           IdiomsPracticeHeader(
             index: widget.index,
             totalCount: widget.totalCount,
@@ -200,6 +206,7 @@ class _IdiomsPracticeBlindCardState extends State<IdiomsPracticeBlindCard> {
           ],
           SizedBox(height: 20.h),
         ],
+      ),
       ),
     );
   }

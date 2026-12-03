@@ -1,14 +1,14 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/game_scrollbar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/domain/entities/topic_learn_quest.dart';
 import 'topic_word_item_card.dart';
 
 /// Clean semantic word overview for the Learn phase with balanced typography,
 /// real-world English usage context, and strongly-typed domain models.
-class TopicBlueprintTree extends StatelessWidget {
+class TopicBlueprintTree extends StatefulWidget {
   final String conceptTitle;
   final String topicEmoji;
   final List<TopicCategory> categories;
@@ -25,13 +25,31 @@ class TopicBlueprintTree extends StatelessWidget {
   });
 
   @override
+  State<TopicBlueprintTree> createState() => _TopicBlueprintTreeState();
+}
+
+class _TopicBlueprintTreeState extends State<TopicBlueprintTree> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accentColor = widget.accentColor;
+    final topicEmoji = widget.topicEmoji;
+    final conceptTitle = widget.conceptTitle;
+    final contrastInsight = widget.contrastInsight;
+    final categories = widget.categories;
 
-    return GameScrollbar(
-      thumbColor: accentColor.withValues(alpha: 0.55),
-      thickness: 3.5.w,
+    return VocabularyScrollbar(
+      controller: _scrollController,
       child: SingleChildScrollView(
+        controller: _scrollController,
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         child: Column(

@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -118,14 +118,11 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
       return;
     }
     if (!moved) {
-      PhaseProgressRecorder.recordPhaseCompleted(
+      VocabularyPhaseNavigator.completePhase(
         context,
         gameType: 'contextClues',
         level: widget.level,
         phase: 'learn',
-      );
-      context.pushReplacement(
-        '/practice?category=vocabulary&gameType=contextClues&level=${widget.level}',
       );
     }
   }
@@ -201,12 +198,14 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
                   onRetry: _reloadLevel,
                   onExit: () => Navigator.of(context).maybePop(),
                 )
-              : SingleChildScrollView(
+              : VocabularyScrollbar(
                   controller: _scrollController,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 12.h,
-                  ),
+                  child: SingleChildScrollView(
+                    controller: _scrollController,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 12.h,
+                    ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -242,6 +241,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
                       SizedBox(height: 16.h),
                     ],
                   ),
+                ),
                 ),
         );
       },

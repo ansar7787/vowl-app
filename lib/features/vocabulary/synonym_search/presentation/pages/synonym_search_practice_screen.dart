@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -173,14 +173,11 @@ class _SynonymSearchPracticeScreenState
       return;
     }
 
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'synonymSearch',
       level: widget.level,
       phase: 'practice',
-    );
-    context.pushReplacement(
-      '/game?category=vocabulary&gameType=synonymSearch&level=${widget.level}',
     );
   }
 
@@ -291,7 +288,9 @@ class _SynonymSearchPracticeScreenState
           actionLabel: ctaLabel,
           isActionEnabled: ctaEnabled,
           onComplete: _handlePrimaryAction,
-          child: SingleChildScrollView(
+          child: VocabularyScrollbar(
+            controller: _scrollController,
+            child: SingleChildScrollView(
             controller: _scrollController,
             physics: const BouncingScrollPhysics(),
             padding: EdgeInsets.fromLTRB(
@@ -360,6 +359,7 @@ class _SynonymSearchPracticeScreenState
                       ),
               ],
             ),
+          ),
           ),
         );
       },

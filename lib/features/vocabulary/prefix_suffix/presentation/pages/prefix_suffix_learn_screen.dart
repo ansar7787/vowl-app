@@ -1,12 +1,11 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -31,6 +30,7 @@ class PrefixSuffixLearnScreen extends StatefulWidget {
 }
 
 class _PrefixSuffixLearnScreenState extends State<PrefixSuffixLearnScreen> {
+  final ScrollController _scrollController = ScrollController();
   int _currentIndex = 0;
   List<Map<String, dynamic>> _rawQuests = [];
   bool _isLoading = true;
@@ -47,29 +47,24 @@ class _PrefixSuffixLearnScreenState extends State<PrefixSuffixLearnScreen> {
 
   @override
   void dispose() {
+    _scrollController.dispose();
     TtsSpeakerButtonWidget.stopAll();
     super.dispose();
   }
 
-  int get _batchStart => ((widget.level - 1) ~/ 10) * 10 + 1;
-  int get _batchEnd => _batchStart + 9;
-
   Future<void> _loadCurriculum() async {
-    final batchFile =
-        'assets/curriculum/vocabulary/prefixSuffix_learn_${_batchStart}_$_batchEnd.json';
     try {
-      final jsonString = await rootBundle.loadString(batchFile);
-      final data = jsonDecode(jsonString) as Map<String, dynamic>;
-      final quests = (data['quests'] as List<dynamic>)
-          .cast<Map<String, dynamic>>();
-
-      final filtered = quests
-          .where((q) => (q['level'] as int? ?? widget.level) == widget.level)
-          .toList();
+      final loaded = await VocabularyPhaseCurriculumLoader.loadRawLevelQuests(
+        gameType: 'prefixSuffix',
+        phase: 'learn',
+        level: widget.level,
+        policy: EmptyLevelPolicy.customFallback,
+        customFallback: _buildFallbackQuests,
+      );
 
       if (mounted) {
         setState(() {
-          _rawQuests = filtered.isNotEmpty ? filtered : _buildFallbackQuests();
+          _rawQuests = loaded;
           _isLoading = false;
         });
       }
@@ -125,21 +120,12 @@ class _PrefixSuffixLearnScreenState extends State<PrefixSuffixLearnScreen> {
   }
 
   void _completePhase() {
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'prefixSuffix',
       level: widget.level,
       phase: 'learn',
     );
-    if (mounted) {
-      try {
-        context.pushReplacement(
-          '/practice?category=vocabulary&gameType=prefixSuffix&level=${widget.level}',
-        );
-      } catch (_) {
-        context.pop();
-      }
-    }
   }
 
   @override
@@ -206,6 +192,7 @@ class _PrefixSuffixLearnScreenState extends State<PrefixSuffixLearnScreen> {
                 _currentIndex--;
                 _selectedDialIndex = 0;
               });
+              VocabularyScrollbar.resetOffset(context, _scrollController);
             }
           : null,
       onComplete: () {
@@ -215,43 +202,48 @@ class _PrefixSuffixLearnScreenState extends State<PrefixSuffixLearnScreen> {
             _currentIndex++;
             _selectedDialIndex = 0;
           });
+          VocabularyScrollbar.resetOffset(context, _scrollController);
         } else {
           _completePhase();
         }
       },
-      child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-        child: Column(
-          children: [
-            // Mechanical Tumbler Cylinder
-            PrefixSuffixTumblerCylinder(
-              key: ValueKey('tumbler_${_currentIndex}_${widget.level}'),
-              items: dialItems,
-              initialIndex: safeIndex,
-              title: affixType == 'prefix' ? 'Choose Prefix' : 'Choose Suffix',
-              onSelectedItemChanged: (index) {
-                TtsSpeakerButtonWidget.stopAll();
-                setState(() {
-                  _selectedDialIndex = index;
-                });
-              },
-            ),
-            SizedBox(height: 16.h),
+      child: VocabularyScrollbar(
+        controller: _scrollController,
+        child: SingleChildScrollView(
+          controller: _scrollController,
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+          child: Column(
+            children: [
+              // Mechanical Tumbler Cylinder
+              PrefixSuffixTumblerCylinder(
+                key: ValueKey('tumbler_${_currentIndex}_${widget.level}'),
+                items: dialItems,
+                initialIndex: safeIndex,
+                title: affixType == 'prefix' ? 'Choose Prefix' : 'Choose Suffix',
+                onSelectedItemChanged: (index) {
+                  TtsSpeakerButtonWidget.stopAll();
+                  setState(() {
+                    _selectedDialIndex = index;
+                  });
+                },
+              ),
+              SizedBox(height: 16.h),
 
-            // Live Discovery Card
-            PrefixSuffixDiscoveryCard(
-              combinedWord: combinedWord,
-              rootWord: rootWord,
-              affix: affixText,
-              affixType: affixType,
-              affixMeaning: activeComb['affixMeaning'] as String? ?? '',
-              definition: activeComb['definition'] as String? ?? '',
-              contextSentence: activeComb['context'] as String? ?? '',
-              onPlayTts: () => _speakWord(combinedWord),
-              onPlayRootTts: () => _speakWord(rootWord),
-            ),
-            SizedBox(height: 24.h),
-          ],
+              // Live Discovery Card
+              PrefixSuffixDiscoveryCard(
+                combinedWord: combinedWord,
+                rootWord: rootWord,
+                affix: affixText,
+                affixType: affixType,
+                affixMeaning: activeComb['affixMeaning'] as String? ?? '',
+                definition: activeComb['definition'] as String? ?? '',
+                contextSentence: activeComb['context'] as String? ?? '',
+                onPlayTts: () => _speakWord(combinedWord),
+                onPlayRootTts: () => _speakWord(rootWord),
+              ),
+              SizedBox(height: 24.h),
+            ],
+          ),
         ),
       ),
     );

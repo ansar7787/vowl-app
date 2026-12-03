@@ -8,6 +8,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_beat_views.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_context_beat.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 
 /// Interactive 3-beat "Metaphor Story Stepper" card for Idioms Learn Phase.
 class IdiomsLearnStepperCard extends StatelessWidget {
@@ -21,6 +22,7 @@ class IdiomsLearnStepperCard extends StatelessWidget {
   final bool isSpeaking;
   final bool nudgeReaction;
   final Color primaryColor;
+  final ScrollController? scrollController;
   final ValueChanged<int> onBeatTap;
   final ValueChanged<String> onSpeak;
   final ValueChanged<String> onSelectReaction;
@@ -37,6 +39,7 @@ class IdiomsLearnStepperCard extends StatelessWidget {
     required this.isSpeaking,
     required this.nudgeReaction,
     required this.primaryColor,
+    this.scrollController,
     required this.onBeatTap,
     required this.onSpeak,
     required this.onSelectReaction,
@@ -49,55 +52,59 @@ class IdiomsLearnStepperCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _buildTopProgressRow(isDark),
-          SizedBox(height: 8.h),
-          _buildLevelProgressBar(isDark),
-          SizedBox(height: 12.h),
-          _buildHeadlineCard(isDark, reduceMotion),
-          SizedBox(height: 12.h),
-          _buildBeatTabs(isDark),
-          SizedBox(height: 12.h),
-          RepaintBoundary(
-            child: AnimatedSwitcher(
-              duration: reduceMotion ? Duration.zero : VowlMotion.medium,
-              switchInCurve: VowlMotion.entranceCurve,
-              switchOutCurve: VowlMotion.exitCurve,
-              child: KeyedSubtree(
-                key: ValueKey('${item.id}_beat_$currentBeat'),
-                child: switch (currentBeat) {
-                  0 => IdiomsLearnBeat1Literal(
-                    item: item,
-                    primaryColor: primaryColor,
-                    isDark: isDark,
-                  ),
-                  1 => IdiomsLearnBeat2Meaning(
-                    item: item,
-                    primaryColor: primaryColor,
-                    isDark: isDark,
-                  ),
-                  _ => IdiomsLearnBeat3Context(
-                    item: item,
-                    primaryColor: primaryColor,
-                    isDark: isDark,
-                    reduceMotion: reduceMotion,
-                    nudgeReaction: nudgeReaction,
-                    shakeCount: shakeCount,
-                    selectedReaction: selectedReaction,
-                    reactionCorrect: reactionCorrect,
-                    onSpeak: onSpeak,
-                    onSelectReaction: onSelectReaction,
-                  ),
-                },
+    return VocabularyScrollbar(
+      controller: scrollController,
+      child: SingleChildScrollView(
+        controller: scrollController,
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildTopProgressRow(isDark),
+            SizedBox(height: 8.h),
+            _buildLevelProgressBar(isDark),
+            SizedBox(height: 12.h),
+            _buildHeadlineCard(isDark, reduceMotion),
+            SizedBox(height: 12.h),
+            _buildBeatTabs(isDark),
+            SizedBox(height: 12.h),
+            RepaintBoundary(
+              child: AnimatedSwitcher(
+                duration: reduceMotion ? Duration.zero : VowlMotion.medium,
+                switchInCurve: VowlMotion.entranceCurve,
+                switchOutCurve: VowlMotion.exitCurve,
+                child: KeyedSubtree(
+                  key: ValueKey('${item.id}_beat_$currentBeat'),
+                  child: switch (currentBeat) {
+                    0 => IdiomsLearnBeat1Literal(
+                      item: item,
+                      primaryColor: primaryColor,
+                      isDark: isDark,
+                    ),
+                    1 => IdiomsLearnBeat2Meaning(
+                      item: item,
+                      primaryColor: primaryColor,
+                      isDark: isDark,
+                    ),
+                    _ => IdiomsLearnBeat3Context(
+                      item: item,
+                      primaryColor: primaryColor,
+                      isDark: isDark,
+                      reduceMotion: reduceMotion,
+                      nudgeReaction: nudgeReaction,
+                      shakeCount: shakeCount,
+                      selectedReaction: selectedReaction,
+                      reactionCorrect: reactionCorrect,
+                      onSpeak: onSpeak,
+                      onSelectReaction: onSelectReaction,
+                    ),
+                  },
+                ),
               ),
             ),
-          ),
-          SizedBox(height: 20.h),
-        ],
+            SizedBox(height: 20.h),
+          ],
+        ),
       ),
     );
   }

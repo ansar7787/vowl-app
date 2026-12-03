@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_bottom_sheet_frame.dart';
 import '../../data/services/flashcard_vault_service.dart';
 import 'flashcard_vault_entry_tile.dart';
 import 'flashcard_vault_quick_review_dialog.dart';
@@ -77,40 +78,26 @@ class _FlashcardVaultSheetState extends State<FlashcardVaultSheet> {
                   100)
               .round();
 
-    return Container(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.92,
-      ),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.slate900 : Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.5 : 0.15),
-            blurRadius: 20.r,
-            offset: Offset(0, -4.h),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(height: 12.h),
-              Container(
-                width: 44.w,
-                height: 4.h,
-                decoration: BoxDecoration(
-                  color: isDark ? AppColors.slate700 : AppColors.slate300,
-                  borderRadius: BorderRadius.circular(2.r),
-                ),
-              ),
-              SizedBox(height: 12.h),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+    return VocabularyBottomSheetFrame(
+      maxHeightFraction: 0.92,
+      padding: EdgeInsets.only(top: 12.h),
+      dragHandleWidth: 44,
+      dragHandleBottomSpacing: 12,
+      safeAreaTopFalse: true,
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withValues(alpha: isDark ? 0.5 : 0.15),
+          blurRadius: 20.r,
+          offset: Offset(0, -4.h),
+        ),
+      ],
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Row(
                   children: [
                     Container(
@@ -278,7 +265,6 @@ class _FlashcardVaultSheetState extends State<FlashcardVaultSheet> {
             ],
           ),
         ),
-      ),
     );
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
 
 /// Signature for loading a JSON string from an asset path (injectable for tests).
@@ -17,12 +18,12 @@ class AssetIdiomsRepository implements IdiomsRepository {
   AssetIdiomsRepository({IdiomAssetLoader? assetLoader})
     : _assetLoader = assetLoader ?? rootBundle.loadString;
 
-  static String batchPath({required String phase, required int level}) {
-    final batchIndex = ((level - 1) ~/ 10) + 1;
-    final startLvl = (batchIndex - 1) * 10 + 1;
-    final endLvl = batchIndex * 10;
-    return 'assets/curriculum/vocabulary/idioms_${phase}_${startLvl}_$endLvl.json';
-  }
+  static String batchPath({required String phase, required int level}) =>
+      VocabularyPhaseCurriculumLoader.batchAssetPath(
+        gameType: 'idioms',
+        phase: phase,
+        level: level,
+      );
 
   @override
   Future<List<IdiomLearnItem>> loadLearnItems(int level) async {

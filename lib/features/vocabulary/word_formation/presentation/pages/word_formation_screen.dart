@@ -15,6 +15,7 @@ import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart'
 import 'package:vowl/features/vocabulary/presentation/layout/vocabulary_base_layout.dart';
 import 'package:vowl/features/vocabulary/presentation/mixins/vocabulary_game_screen_mixin.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/features/vocabulary/word_formation/data/services/word_formation_mistake_vault.dart';
 import 'package:vowl/features/vocabulary/word_formation/presentation/widgets/word_formation_morph_launcher.dart';
 import 'package:vowl/features/vocabulary/word_formation/presentation/widgets/word_formation_sentence_slot.dart';
@@ -59,6 +60,7 @@ class _WordFormationScreenState extends State<WordFormationScreen>
   final Set<String> _dueReviewRoots = <String>{};
 
   static const int _maxTimeSeconds = 6;
+  final ScrollController _scrollController = ScrollController();
   Timer? _countdownTimer;
   int _secondsRemaining = _maxTimeSeconds;
   VocabularyQuest? _activeQuest;
@@ -77,6 +79,7 @@ class _WordFormationScreenState extends State<WordFormationScreen>
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _countdownTimer?.cancel();
     TtsSpeakerButtonWidget.stopAll();
     disposeVocabularyGame();
@@ -279,8 +282,19 @@ class _WordFormationScreenState extends State<WordFormationScreen>
     final primaryColor = theme.primaryColor;
 
     return BlocConsumer<VocabularyBloc, VocabularyState>(
-      listenWhen: vocabularyListenWhen,
-      listener: onVocabularyStateChanged,
+      listenWhen: (prev, curr) =>
+          curr is VocabularyLoading || vocabularyListenWhen(prev, curr),
+      listener: (context, state) {
+        if (state is VocabularyLoading) {
+          _lastProcessedIndex = -1;
+          _lastQuest = null;
+          _activeQuest = null;
+          _selectedDirection = null;
+          _comboStreak = 0;
+          _countdownTimer?.cancel();
+        }
+        onVocabularyStateChanged(context, state);
+      },
       builder: (context, state) {
         if (state is VocabularyLoaded) {
           _lastQuest = state.currentQuestOrNull ?? _lastQuest;
@@ -369,7 +383,6 @@ class _WordFormationScreenState extends State<WordFormationScreen>
               onHint: quest == null
                   ? null
                   : () {
-                      dispatchHintUsed();
                       di.sl<TtsService>().speak(
                         targetWord.isNotEmpty ? targetWord : rootWord,
                       );
@@ -384,47 +397,51 @@ class _WordFormationScreenState extends State<WordFormationScreen>
                       child: Column(
                         children: [
                           Expanded(
-                            child: SingleChildScrollView(
-                              physics: const BouncingScrollPhysics(),
-                              child: Column(
-                                children: [
-                                  SizedBox(height: 20.h),
-                                  _buildSpeedArenaBar(primaryColor, isRevenge),
-                                  SizedBox(height: 16.h),
-                                  WordFormationSentenceSlot(
-                                    sentence: sentence,
-                                    formedWord: isAns && isCorr == true
-                                        ? targetWord
-                                        : null,
-                                    rootWord: rootWord,
-                                    targetRole: targetRoleName,
-                                    roleClue: quest.hint,
-                                    isAnswered: isAns,
-                                    isCorrect: isCorr,
-                                    primaryColor: primaryColor,
-                                    shakeCount: _shakeCount,
-                                  ),
-                                  SizedBox(height: 18.h),
-                                  WordFormationMorphLauncher(
-                                    northWord: northWord,
-                                    eastWord: eastWord,
-                                    southWord: southWord,
-                                    westWord: westWord,
-                                    selectedDirection: _selectedDirection,
-                                    correctDirection: isAns ? correctDir : null,
-                                    isAnswered: isAns,
-                                    primaryColor: primaryColor,
-                                    comboStreak: _comboStreak,
-                                    onDirectionSelected: (dir) =>
-                                        _onDirectionSelected(
-                                          dir,
-                                          quest,
-                                          options,
-                                          correctIndex,
-                                        ),
-                                  ),
-                                  SizedBox(height: 16.h),
-                                ],
+                            child: VocabularyScrollbar(
+                              controller: _scrollController,
+                              child: SingleChildScrollView(
+                                controller: _scrollController,
+                                physics: const BouncingScrollPhysics(),
+                                child: Column(
+                                  children: [
+                                    SizedBox(height: 20.h),
+                                    _buildSpeedArenaBar(primaryColor, isRevenge),
+                                    SizedBox(height: 16.h),
+                                    WordFormationSentenceSlot(
+                                      sentence: sentence,
+                                      formedWord: isAns && isCorr == true
+                                          ? targetWord
+                                          : null,
+                                      rootWord: rootWord,
+                                      targetRole: targetRoleName,
+                                      roleClue: quest.hint,
+                                      isAnswered: isAns,
+                                      isCorrect: isCorr,
+                                      primaryColor: primaryColor,
+                                      shakeCount: _shakeCount,
+                                    ),
+                                    SizedBox(height: 18.h),
+                                    WordFormationMorphLauncher(
+                                      northWord: northWord,
+                                      eastWord: eastWord,
+                                      southWord: southWord,
+                                      westWord: westWord,
+                                      selectedDirection: _selectedDirection,
+                                      correctDirection: isAns ? correctDir : null,
+                                      isAnswered: isAns,
+                                      primaryColor: primaryColor,
+                                      comboStreak: _comboStreak,
+                                      onDirectionSelected: (dir) =>
+                                          _onDirectionSelected(
+                                            dir,
+                                            quest,
+                                            options,
+                                            correctIndex,
+                                          ),
+                                    ),
+                                    SizedBox(height: 16.h),
+                                  ],
+                                ),
                               ),
                             ),
                           ),

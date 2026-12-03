@@ -1,5 +1,5 @@
-import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_json_prefs_helper.dart';
 
 /// Represents a persistent spaced repetition memory record for a morphological root.
 class MistakeVaultRecord {
@@ -45,6 +45,7 @@ class MistakeVaultRecord {
 class WordFormationMistakeVault {
   static const String _keyPrefix = 'wf_vault_root_';
   static const String _rootsListKey = 'wf_vault_tracked_roots';
+  static const int maxTrackedRoots = 50;
 
   final SharedPreferences? _prefs;
 
@@ -74,7 +75,11 @@ class WordFormationMistakeVault {
       nextReviewEpoch: nextReview,
     );
 
-    await prefs.setString('$_keyPrefix$root', jsonEncode(updated.toJson()));
+    await VocabularyJsonPrefsHelper.writeJsonMap(
+      prefs,
+      '$_keyPrefix$root',
+      updated.toJson(),
+    );
     await _addToTrackedRoots(prefs, root);
   }
 
@@ -107,21 +112,20 @@ class WordFormationMistakeVault {
       nextReviewEpoch: nextReview,
     );
 
-    await prefs.setString('$_keyPrefix$root', jsonEncode(updated.toJson()));
+    await VocabularyJsonPrefsHelper.writeJsonMap(
+      prefs,
+      '$_keyPrefix$root',
+      updated.toJson(),
+    );
   }
 
   /// Retrieves the SRS record for a given root word.
   Future<MistakeVaultRecord?> getRecord(String rootWord) async {
     final root = rootWord.trim().toUpperCase();
     final prefs = await _getPrefs();
-    final raw = prefs.getString('$_keyPrefix$root');
-    if (raw == null) return null;
-    try {
-      final map = jsonDecode(raw) as Map<String, dynamic>;
-      return MistakeVaultRecord.fromJson(map);
-    } catch (_) {
-      return null;
-    }
+    final map = VocabularyJsonPrefsHelper.readJsonMap(prefs, '$_keyPrefix$root');
+    if (map == null) return null;
+    return MistakeVaultRecord.fromJson(map);
   }
 
   /// Checks if a root word is actively due for a spaced review challenge.
@@ -146,11 +150,16 @@ class WordFormationMistakeVault {
   }
 
   Future<void> _addToTrackedRoots(SharedPreferences prefs, String root) async {
-    final tracked = prefs.getStringList(_rootsListKey) ?? [];
-    if (!tracked.contains(root)) {
-      tracked.add(root);
-      await prefs.setStringList(_rootsListKey, tracked);
+    final tracked = List<String>.from(
+      prefs.getStringList(_rootsListKey) ?? const <String>[],
+    );
+    tracked.remove(root);
+    tracked.add(root);
+    while (tracked.length > maxTrackedRoots) {
+      final evicted = tracked.removeAt(0);
+      await prefs.remove('$_keyPrefix$evicted');
     }
+    await prefs.setStringList(_rootsListKey, tracked);
   }
 
   /// Resets the vault (primarily for testing and cache wiping).

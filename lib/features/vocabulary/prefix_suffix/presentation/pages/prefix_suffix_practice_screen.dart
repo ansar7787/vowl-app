@@ -1,12 +1,12 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -35,6 +35,7 @@ class PrefixSuffixPracticeScreen extends StatefulWidget {
 
 class _PrefixSuffixPracticeScreenState
     extends State<PrefixSuffixPracticeScreen> {
+  final ScrollController _scrollController = ScrollController();
   int _currentIndex = 0;
   List<Map<String, dynamic>> _rawQuests = [];
   bool _isLoading = true;
@@ -53,30 +54,25 @@ class _PrefixSuffixPracticeScreenState
 
   @override
   void dispose() {
+    _scrollController.dispose();
     TtsSpeakerButtonWidget.stopAll();
     _controller.dispose();
     super.dispose();
   }
 
-  int get _batchStart => ((widget.level - 1) ~/ 10) * 10 + 1;
-  int get _batchEnd => _batchStart + 9;
-
   Future<void> _loadCurriculum() async {
-    final batchFile =
-        'assets/curriculum/vocabulary/prefixSuffix_practice_${_batchStart}_$_batchEnd.json';
     try {
-      final jsonString = await rootBundle.loadString(batchFile);
-      final data = jsonDecode(jsonString) as Map<String, dynamic>;
-      final quests = (data['quests'] as List<dynamic>)
-          .cast<Map<String, dynamic>>();
-
-      final filtered = quests
-          .where((q) => (q['level'] as int? ?? widget.level) == widget.level)
-          .toList();
+      final loaded = await VocabularyPhaseCurriculumLoader.loadRawLevelQuests(
+        gameType: 'prefixSuffix',
+        phase: 'practice',
+        level: widget.level,
+        policy: EmptyLevelPolicy.customFallback,
+        customFallback: _buildFallbackQuests,
+      );
 
       if (mounted) {
         setState(() {
-          _rawQuests = filtered.isNotEmpty ? filtered : _buildFallbackQuests();
+          _rawQuests = loaded;
           _isLoading = false;
         });
       }
@@ -122,21 +118,12 @@ class _PrefixSuffixPracticeScreenState
   }
 
   void _completePhase() {
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'prefixSuffix',
       level: widget.level,
       phase: 'practice',
     );
-    if (mounted) {
-      try {
-        context.pushReplacement(
-          '/game?category=vocabulary&gameType=prefixSuffix&level=${widget.level}',
-        );
-      } catch (_) {
-        context.pop();
-      }
-    }
   }
 
   void _nextWord() {
@@ -147,6 +134,7 @@ class _PrefixSuffixPracticeScreenState
         _showHint = false;
         _controller.clearSlot();
       });
+      VocabularyScrollbar.resetOffset(context, _scrollController);
     } else {
       _completePhase();
     }
@@ -208,9 +196,12 @@ class _PrefixSuffixPracticeScreenState
               : 'Start Mastery',
           isActionEnabled: isUnlocked,
           onComplete: isUnlocked ? _nextWord : () {},
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-            child: Column(
+          child: VocabularyScrollbar(
+            controller: _scrollController,
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+              child: Column(
               children: [
                 // Vault Clue Banner
                 PrefixSuffixClueBanner(
@@ -349,6 +340,7 @@ class _PrefixSuffixPracticeScreenState
                   ),
                 SizedBox(height: 20.h),
               ],
+            ),
             ),
           ),
         );

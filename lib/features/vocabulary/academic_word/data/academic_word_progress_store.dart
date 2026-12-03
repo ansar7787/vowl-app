@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_json_prefs_helper.dart';
 
 /// Persisted review metadata for an Academic Word the learner previously missed.
 @immutable
@@ -91,13 +92,16 @@ class AcademicWordProgressStore {
       final prefs = await _prefsProvider();
       totalCleanClears.value = prefs.getInt(_clearsKey) ?? 0;
       bestStreak.value = prefs.getInt(_bestStreakKey) ?? 0;
-      final raw = prefs.getString(_weakKey);
-      if (raw != null && raw.isNotEmpty) {
-        final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final decoded = VocabularyJsonPrefsHelper.readJsonMap(prefs, _weakKey);
+      if (decoded != null) {
         final parsed = <String, WeakAcademicWordRecord>{};
         decoded.forEach((k, v) {
           if (v is Map<String, dynamic>) {
             parsed[k] = WeakAcademicWordRecord.fromJson(v);
+          } else if (v is Map) {
+            parsed[k] = WeakAcademicWordRecord.fromJson(
+              Map<String, dynamic>.from(v),
+            );
           }
         });
         weakWords.value = parsed;

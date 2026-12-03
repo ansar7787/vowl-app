@@ -64,6 +64,7 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
   final ValueNotifier<bool> _audioRevealedNotifier = ValueNotifier(false);
   final ContextualUsageWeakPairsStore _weakPairsStore =
       ContextualUsageWeakPairsStore();
+  VocabularyQuest? _lastQuest;
   bool _wasLoaded = false;
 
   @override
@@ -104,11 +105,25 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
   }
 
   void _onBlocStateChanged(BuildContext context, VocabularyState state) {
+    if (state is VocabularyLoading) {
+      lastProcessedIndex = -1;
+      _lastQuest = null;
+      _wasLoaded = false;
+      _cardIndexNotifier.value = 0;
+      _comboStreakNotifier.value = 0;
+      _audioRevealedNotifier.value = false;
+      timerKey?.currentState?.stop();
+      onVocabularyStateChanged(context, state);
+      return;
+    }
     if (state is VocabularyLoaded && !_wasLoaded) {
       _wasLoaded = true;
+      _lastQuest = state.currentQuestOrNull ?? _lastQuest;
       _cardIndexNotifier.value = 0;
       _comboStreakNotifier.value = 0;
       timerKey?.currentState?.start();
+    } else if (state is VocabularyLoaded) {
+      _lastQuest = state.currentQuestOrNull ?? _lastQuest;
     } else if (state is! VocabularyLoaded) {
       _wasLoaded = false;
     }
@@ -207,12 +222,16 @@ class _ContextualUsageScreenState extends State<ContextualUsageScreen>
     final theme = LevelThemeHelper.getTheme('vocabulary', level: widget.level);
 
     return BlocConsumer<VocabularyBloc, VocabularyState>(
-      listenWhen: vocabularyListenWhen,
+      listenWhen: (prev, curr) =>
+          curr is VocabularyLoading || vocabularyListenWhen(prev, curr),
       listener: _onBlocStateChanged,
       builder: (context, state) {
+        if (state is VocabularyLoaded && state.currentQuestOrNull != null) {
+          _lastQuest = state.currentQuestOrNull;
+        }
         final quest = state is VocabularyLoaded
-            ? state.currentQuestOrNull
-            : null;
+            ? (state.currentQuestOrNull ?? _lastQuest)
+            : _lastQuest;
         final hintUsed = state is VocabularyLoaded ? state.hintUsed : false;
 
         return ListenableBuilder(

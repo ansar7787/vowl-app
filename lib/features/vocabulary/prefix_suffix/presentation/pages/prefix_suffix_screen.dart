@@ -16,6 +16,7 @@ import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart'
 import 'package:vowl/features/vocabulary/presentation/layout/vocabulary_base_layout.dart';
 import 'package:vowl/features/vocabulary/presentation/mixins/vocabulary_game_screen_mixin.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/features/vocabulary/prefix_suffix/presentation/controllers/prefix_suffix_controller.dart';
 import 'package:vowl/features/vocabulary/prefix_suffix/presentation/widgets/prefix_suffix_combo_hud.dart';
 import 'package:vowl/features/vocabulary/prefix_suffix/presentation/widgets/prefix_suffix_precision_slicer.dart';
@@ -66,6 +67,7 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
   String getCompletionTitle(BuildContext context) => 'Level Complete!';
 
   late final PrefixSuffixController _controller;
+  final ScrollController _scrollController = ScrollController();
   VocabularyQuest? _currentQuest;
   int _lastProcessedIndex = -1;
 
@@ -87,6 +89,7 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
         });
       }
     }
+    initGameLifecycle();
     initVocabularyGame();
   }
 
@@ -102,6 +105,7 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
 
   @override
   void dispose() {
+    _scrollController.dispose();
     TtsSpeakerButtonWidget.stopAll();
     _controller.dispose();
     disposeVocabularyGame();
@@ -229,10 +233,17 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final theme = LevelThemeHelper.getTheme('vocabulary', level: widget.level);
     return BlocConsumer<VocabularyBloc, VocabularyState>(
-      listenWhen: vocabularyListenWhen,
+      listenWhen: (prev, curr) =>
+          curr is VocabularyLoading || vocabularyListenWhen(prev, curr),
       listener: (context, state) {
         onVocabularyStateChanged(context, state);
-        if (state is VocabularyGameOver || state is VocabularyGameComplete) {
+        if (state is VocabularyLoading) {
+          _lastProcessedIndex = -1;
+          _currentQuest = null;
+          _controller.stopMasteryTimer();
+          _controller.resetForNextQuest();
+        } else if (state is VocabularyGameOver ||
+            state is VocabularyGameComplete) {
           _controller.stopMasteryTimer();
         } else if (state is VocabularyLoaded) {
           final isNew = state.currentIndex != _lastProcessedIndex;
@@ -315,7 +326,6 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
               onHint: quest == null
                   ? null
                   : () {
-                      dispatchHintUsed();
                       if (di.sl.isRegistered<TtsService>()) {
                         final w = quest.word ?? '';
                         if (w.isNotEmpty) di.sl<TtsService>().speak(w);
@@ -324,47 +334,51 @@ class _PrefixSuffixScreenState extends State<PrefixSuffixScreen>
               hasStage2: false,
               child: quest == null
                   ? VocabularyPhaseShimmer(primaryColor: theme.primaryColor)
-                  : SingleChildScrollView(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 8.h,
-                      ),
-                      child: Column(
-                        children: [
-                          PrefixSuffixComboHud(
-                            timeFraction: _controller.timeFraction,
-                            secondsRemaining: _controller.secondsRemaining,
-                            comboMultiplier: _controller.comboMultiplier,
-                            currentStreak: _controller.streak,
-                          ),
-                          SizedBox(height: 16.h),
-                          Text(
-                            quest.instruction,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.2,
-                              color: isDark
-                                  ? AppColors.slate50
-                                  : AppColors.slate900,
+                  : VocabularyScrollbar(
+                      controller: _scrollController,
+                      child: SingleChildScrollView(
+                        controller: _scrollController,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 8.h,
+                        ),
+                        child: Column(
+                          children: [
+                            PrefixSuffixComboHud(
+                              timeFraction: _controller.timeFraction,
+                              secondsRemaining: _controller.secondsRemaining,
+                              comboMultiplier: _controller.comboMultiplier,
+                              currentStreak: _controller.streak,
                             ),
-                          ),
-                          SizedBox(height: 16.h),
-                          PrefixSuffixPrecisionSlicer(
-                            word: word,
-                            correctCutIndex: correctCutIndex,
-                            secondaryCutIndex: _calculateSecondaryCutIndex(
-                              quest,
+                            SizedBox(height: 16.h),
+                            Text(
+                              quest.instruction,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.2,
+                                color: isDark
+                                    ? AppColors.slate50
+                                    : AppColors.slate900,
+                              ),
                             ),
-                            isSliced: _controller.isSliced,
-                            isWrongCut: _controller.isWrongCut,
-                            isAnswered: isAns,
-                            onSlice: (seam) => _handleSlice(seam, quest),
-                          ),
-                          SizedBox(height: 16.h),
-                        ],
+                            SizedBox(height: 16.h),
+                            PrefixSuffixPrecisionSlicer(
+                              word: word,
+                              correctCutIndex: correctCutIndex,
+                              secondaryCutIndex: _calculateSecondaryCutIndex(
+                                quest,
+                              ),
+                              isSliced: _controller.isSliced,
+                              isWrongCut: _controller.isWrongCut,
+                              isAnswered: isAns,
+                              onSlice: (seam) => _handleSlice(seam, quest),
+                            ),
+                            SizedBox(height: 16.h),
+                          ],
+                        ),
                       ),
                     ),
             );

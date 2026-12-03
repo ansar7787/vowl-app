@@ -6,6 +6,7 @@ import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_tim
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/academic_word/academic_word_constants.dart';
 import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
@@ -46,7 +47,11 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
 
   final AcademicWordMasteryController _controller =
       AcademicWordMasteryController();
-  final AcademicWordProgressStore _progressStore = AcademicWordProgressStore();
+  late final bool _ownsProgressStore =
+      !di.sl.isRegistered<AcademicWordProgressStore>();
+  late final AcademicWordProgressStore _progressStore = _ownsProgressStore
+      ? AcademicWordProgressStore()
+      : di.sl<AcademicWordProgressStore>();
   final ValueNotifier<int> _shakeCount = ValueNotifier(0);
   late ThemeResult _cachedTheme;
   VocabularyQuest? _lastQuest;
@@ -80,7 +85,9 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
   void dispose() {
     AcademicWordTts.stop();
     _shakeCount.dispose();
-    _progressStore.dispose();
+    if (_ownsProgressStore) {
+      _progressStore.dispose();
+    }
     _controller.dispose();
     disposeVocabularyGame();
     super.dispose();
@@ -95,6 +102,17 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
   }
 
   void _onStateChange(BuildContext context, VocabularyState state) {
+    if (state is VocabularyLoading) {
+      lastProcessedIndex = -1;
+      _lastQuest = null;
+      isAnsweredNotifier.value = false;
+      isCorrectNotifier.value = null;
+      isFirstStagePassedNotifier.value = false;
+      AcademicWordTts.stop();
+      _controller.resetForQuestion();
+      onVocabularyStateChanged(context, state);
+      return;
+    }
     if (state is VocabularyLoaded) {
       final isNewQuest =
           state.currentIndex != lastProcessedIndex ||
@@ -245,6 +263,7 @@ class _AcademicWordScreenState extends State<AcademicWordScreen>
   Widget build(BuildContext context) {
     return BlocConsumer<VocabularyBloc, VocabularyState>(
       listenWhen: (prev, curr) =>
+          curr is VocabularyLoading ||
           vocabularyListenWhen(prev, curr) ||
           (prev is VocabularyLoaded &&
               curr is VocabularyLoaded &&

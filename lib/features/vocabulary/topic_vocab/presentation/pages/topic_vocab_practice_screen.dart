@@ -1,14 +1,12 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-import 'package:vowl/core/presentation/widgets/game_scrollbar.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
@@ -41,6 +39,13 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
   final Map<int, List<String>> _placedWords = {};
   List<String> _poolWords = [];
   String? _coachingMessage;
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   late final HapticService _hapticService = di.sl.isRegistered<HapticService>()
       ? di.sl<HapticService>()
@@ -55,20 +60,17 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     _loadCurriculum();
   }
 
-  int get _batchStart => ((widget.level - 1) ~/ 10) * 10 + 1;
-  int get _batchEnd => _batchStart + 9;
-
   Future<void> _loadCurriculum() async {
-    final batchPath =
-        'assets/curriculum/vocabulary/topicVocab_practice_${_batchStart}_$_batchEnd.json';
     try {
-      final jsonString = await rootBundle.loadString(batchPath);
-      final data = jsonDecode(jsonString) as Map<String, dynamic>;
-      final rawQuests = (data['quests'] as List<dynamic>)
-          .cast<Map<String, dynamic>>();
+      final rawQuests =
+          await VocabularyPhaseCurriculumLoader.loadRawLevelQuests(
+            gameType: 'topicVocab',
+            phase: 'practice',
+            level: widget.level,
+            policy: EmptyLevelPolicy.returnEmpty,
+          );
 
       final filtered = rawQuests
-          .where((q) => (q['level'] as int? ?? widget.level) == widget.level)
           .map((q) => TopicPracticeQuest.fromJson(q))
           .toList();
 
@@ -249,22 +251,14 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
         _currentIndex++;
         _initBoardForCurrentQuest();
       });
+      VocabularyScrollbar.resetOffset(context, _scrollController);
     } else {
-      PhaseProgressRecorder.recordPhaseCompleted(
+      VocabularyPhaseNavigator.completePhase(
         context,
         gameType: 'topicVocab',
         level: widget.level,
         phase: 'practice',
       );
-      if (mounted) {
-        try {
-          context.pushReplacement(
-            '/game?category=vocabulary&gameType=topicVocab&level=${widget.level}',
-          );
-        } catch (_) {
-          Navigator.of(context).pop();
-        }
-      }
     }
   }
 
@@ -304,10 +298,10 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
       onComplete: _handleNext,
       onHint: _handleHint,
       isHintAvailable: !isDone,
-      child: GameScrollbar(
-        thumbColor: accentColor.withValues(alpha: 0.55),
-        thickness: 3.5.w,
+      child: VocabularyScrollbar(
+        controller: _scrollController,
         child: SingleChildScrollView(
+          controller: _scrollController,
           physics: const BouncingScrollPhysics(),
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
           child: Column(

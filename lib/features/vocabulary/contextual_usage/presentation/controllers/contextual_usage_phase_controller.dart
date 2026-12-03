@@ -4,6 +4,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_phase_models.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/controllers/contextual_usage_weak_pairs_store.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
 
 export 'contextual_usage_phase_models.dart';
 export 'contextual_usage_weak_pairs_store.dart';
@@ -63,11 +64,12 @@ class ContextualUsagePhaseController {
   List<ContextualUsageLearnItem> learnItems = const [];
   List<ContextualUsagePracticeItem> practiceItems = const [];
 
-  int get _batchStart => ((level - 1) ~/ 10) * 10 + 1;
-  int get _batchEnd => _batchStart + 9;
-
   String assetPathForPhase(String phase) =>
-      'assets/curriculum/vocabulary/contextualUsage_${phase}_${_batchStart}_$_batchEnd.json';
+      VocabularyPhaseCurriculumLoader.batchAssetPath(
+        gameType: 'contextualUsage',
+        phase: phase,
+        level: level,
+      );
 
   Future<void> loadLearn({
     List<ContextualUsageLearnItem>? initialItems,

@@ -1,6 +1,6 @@
-import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
 
 /// Production-grade data service dedicated to resolving, parsing, and caching
 /// Word Formation curriculum quests for Learn and Practice phases.
@@ -13,49 +13,40 @@ class WordFormationCurriculumService {
 
   factory WordFormationCurriculumService({AssetBundle? bundle}) {
     if (bundle != null) {
-      _instance._bundle = bundle;
+      return WordFormationCurriculumService._internal(bundle: bundle);
     }
     return _instance;
   }
 
-  WordFormationCurriculumService._internal();
+  WordFormationCurriculumService._internal({AssetBundle? bundle})
+    : _bundle = bundle ?? rootBundle;
 
-  AssetBundle _bundle = rootBundle;
+  final AssetBundle _bundle;
 
-  // In-memory cache to eliminate redundant disk reads across phase transitions
+  // In-memory cache to preserve object identity on repeated reads for a level
   final Map<String, List<PhasedQuest>> _cache = {};
-  final Map<String, List<PhasedQuest>> _batchCache = {};
 
   /// Loads curriculum quests for the Learn phase.
   Future<List<PhasedQuest>> getLearnQuests(int level) async {
-    final batchIndex = ((level - 1) ~/ 10) + 1;
-    final startLevel = (batchIndex - 1) * 10 + 1;
-    final endLevel = batchIndex * 10;
-    final cacheKey = 'learn_${startLevel}_${endLevel}_level_$level';
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final range = VocabularyPhaseCurriculumLoader.batchRange(safeLevel);
+    final cacheKey = 'learn_${range.start}_${range.end}_level_$safeLevel';
 
     if (_cache.containsKey(cacheKey)) {
       return _cache[cacheKey]!;
     }
 
-    final batchKey = 'learn_${startLevel}_$endLevel';
-    if (_batchCache.containsKey(batchKey)) {
-      final all = _batchCache[batchKey]!;
-      final levelQuests = all.where((q) => q.level == level).toList();
-      final result = levelQuests.isNotEmpty ? levelQuests : all;
-      _cache[cacheKey] = result;
-      return result;
-    }
-
     try {
-      final path =
-          'assets/curriculum/vocabulary/wordFormation_learn_${startLevel}_$endLevel.json';
-      final jsonStr = await _bundle.loadString(path);
-      final data = jsonDecode(jsonStr) as Map<String, dynamic>;
-      final batch = PhasedQuestBatch.fromJson(data);
-      _batchCache[batchKey] = batch.quests;
-
-      final levelQuests = batch.quests.where((q) => q.level == level).toList();
-      final result = levelQuests.isNotEmpty ? levelQuests : batch.quests;
+      final result = await VocabularyPhaseCurriculumLoader.loadPhasedQuests(
+        gameType: 'wordFormation',
+        phase: 'learn',
+        level: safeLevel,
+        policy: EmptyLevelPolicy.fallbackToAllInBatch,
+        bundle: _bundle,
+      );
+      if (result.isEmpty) {
+        return _buildLearnFallback(level);
+      }
       _cache[cacheKey] = result;
       return result;
     } catch (_) {
@@ -65,34 +56,25 @@ class WordFormationCurriculumService {
 
   /// Loads curriculum quests for the Practice phase.
   Future<List<PhasedQuest>> getPracticeQuests(int level) async {
-    final batchIndex = ((level - 1) ~/ 10) + 1;
-    final startLevel = (batchIndex - 1) * 10 + 1;
-    final endLevel = batchIndex * 10;
-    final cacheKey = 'practice_${startLevel}_${endLevel}_level_$level';
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final range = VocabularyPhaseCurriculumLoader.batchRange(safeLevel);
+    final cacheKey = 'practice_${range.start}_${range.end}_level_$safeLevel';
 
     if (_cache.containsKey(cacheKey)) {
       return _cache[cacheKey]!;
     }
 
-    final batchKey = 'practice_${startLevel}_$endLevel';
-    if (_batchCache.containsKey(batchKey)) {
-      final all = _batchCache[batchKey]!;
-      final levelQuests = all.where((q) => q.level == level).toList();
-      final result = levelQuests.isNotEmpty ? levelQuests : all;
-      _cache[cacheKey] = result;
-      return result;
-    }
-
     try {
-      final path =
-          'assets/curriculum/vocabulary/wordFormation_practice_${startLevel}_$endLevel.json';
-      final jsonStr = await _bundle.loadString(path);
-      final data = jsonDecode(jsonStr) as Map<String, dynamic>;
-      final batch = PhasedQuestBatch.fromJson(data);
-      _batchCache[batchKey] = batch.quests;
-
-      final levelQuests = batch.quests.where((q) => q.level == level).toList();
-      final result = levelQuests.isNotEmpty ? levelQuests : batch.quests;
+      final result = await VocabularyPhaseCurriculumLoader.loadPhasedQuests(
+        gameType: 'wordFormation',
+        phase: 'practice',
+        level: safeLevel,
+        policy: EmptyLevelPolicy.fallbackToAllInBatch,
+        bundle: _bundle,
+      );
+      if (result.isEmpty) {
+        return _buildPracticeFallback(level);
+      }
       _cache[cacheKey] = result;
       return result;
     } catch (_) {
@@ -103,7 +85,7 @@ class WordFormationCurriculumService {
   /// Clears in-memory cache.
   void clearCache() {
     _cache.clear();
-    _batchCache.clear();
+    VocabularyPhaseCurriculumLoader.clearCache();
   }
 
   List<PhasedQuest> _buildLearnFallback(int level) {

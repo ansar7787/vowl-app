@@ -2,12 +2,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -33,6 +33,8 @@ class FlashcardsLearnScreen extends StatefulWidget {
 class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
   final ValueNotifier<bool> _isFlippedNotifier = ValueNotifier<bool>(false);
   final ValueNotifier<bool> _isSpeakingNotifier = ValueNotifier<bool>(false);
+  final ScrollController _scrollController = ScrollController();
+  final ScrollController _contrastScrollController = ScrollController();
   Timer? _speechTimer;
 
   List<PhasedQuest> _quests = const [];
@@ -61,6 +63,8 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
   @override
   void dispose() {
     _speechTimer?.cancel();
+    _scrollController.dispose();
+    _contrastScrollController.dispose();
     _isFlippedNotifier.dispose();
     _isSpeakingNotifier.dispose();
     super.dispose();
@@ -117,6 +121,7 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
         _currentIndex--;
         _isFlippedNotifier.value = false;
       });
+      VocabularyScrollbar.resetOffset(context, _scrollController);
     }
   }
 
@@ -133,6 +138,7 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
         _currentIndex++;
         _isFlippedNotifier.value = false;
       });
+      VocabularyScrollbar.resetOffset(context, _scrollController);
     } else if (!_showContrastMatrix && _quests.length > 1) {
       setState(() {
         _showContrastMatrix = true;
@@ -143,17 +149,12 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
   }
 
   void _finishLearnPhase() {
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'flashcards',
       level: widget.level,
       phase: 'learn',
     );
-    final target =
-        '/practice?category=vocabulary&gameType=flashcards&level=${widget.level}';
-    try {
-      context.pushReplacement(target);
-    } catch (_) {}
   }
 
   @override
@@ -190,14 +191,18 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
         level: widget.level,
         actionLabel: 'Start Practice',
         onComplete: _finishLearnPhase,
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-          child: FlashcardClusterContrastCard(
-            quests: _quests,
-            isDark: isDark,
-            onProceed: _finishLearnPhase,
-            onBackToCards: () => setState(() => _showContrastMatrix = false),
+        child: VocabularyScrollbar(
+          controller: _contrastScrollController,
+          child: SingleChildScrollView(
+            controller: _contrastScrollController,
+            physics: const BouncingScrollPhysics(),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            child: FlashcardClusterContrastCard(
+              quests: _quests,
+              isDark: isDark,
+              onProceed: _finishLearnPhase,
+              onBackToCards: () => setState(() => _showContrastMatrix = false),
+            ),
           ),
         ),
       );
@@ -226,8 +231,11 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
         ),
       ],
       onComplete: _nextWord,
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
+      child: VocabularyScrollbar(
+        controller: _scrollController,
+        child: SingleChildScrollView(
+          controller: _scrollController,
+          physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -353,6 +361,7 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

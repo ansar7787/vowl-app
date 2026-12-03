@@ -7,6 +7,7 @@ import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -51,6 +52,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen>
       context.tr('games.level_complete_caps', fallback: 'LEVEL COMPLETE!');
 
   late final FlashcardMasteryController _controller;
+  final ScrollController _scrollController = ScrollController();
   late ThemeResult _theme;
   VocabularyQuest? _lastQuest;
 
@@ -105,6 +107,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen>
       },
     );
 
+    initGameLifecycle();
     initVocabularyGame();
   }
 
@@ -122,6 +125,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen>
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _controller.dispose();
     disposeVocabularyGame();
     super.dispose();
@@ -186,16 +190,20 @@ class _FlashcardsScreenState extends State<FlashcardsScreen>
                     )
                   : Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: SingleChildScrollView(
-                        physics: const BouncingScrollPhysics(),
-                        child: FlashcardSpeedSlamView(
-                          key: ValueKey(quest.id),
-                          quest: quest,
-                          controller: _controller,
-                          isDark: isDark,
-                          onAdvanceToStage2: () {
-                            if (mounted) setState(() {});
-                          },
+                      child: VocabularyScrollbar(
+                        controller: _scrollController,
+                        child: SingleChildScrollView(
+                          controller: _scrollController,
+                          physics: const BouncingScrollPhysics(),
+                          child: FlashcardSpeedSlamView(
+                            key: ValueKey(quest.id),
+                            quest: quest,
+                            controller: _controller,
+                            isDark: isDark,
+                            onAdvanceToStage2: () {
+                              if (mounted) setState(() {});
+                            },
+                          ),
                         ),
                       ),
                     ),
@@ -207,6 +215,13 @@ class _FlashcardsScreenState extends State<FlashcardsScreen>
   }
 
   void _onBlocState(BuildContext context, VocabularyState state) {
+    if (state is VocabularyLoading) {
+      lastProcessedIndex = -1;
+      _lastQuest = null;
+      _controller.reset(isRetry: false);
+      onVocabularyStateChanged(context, state);
+      return;
+    }
     if (state is VocabularyLoaded) {
       final isNew = state.currentIndex != lastProcessedIndex;
       final isRetry =

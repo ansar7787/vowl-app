@@ -60,6 +60,7 @@ import 'package:vowl/features/listening/domain/usecases/get_listening_quests.dar
 import 'package:vowl/features/listening/presentation/bloc/listening_bloc.dart';
 
 // Vocabulary
+import 'package:vowl/features/vocabulary/academic_word/data/academic_word_progress_store.dart';
 import 'package:vowl/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 import 'package:vowl/features/vocabulary/data/repositories/vocabulary_repository_impl.dart';
 import 'package:vowl/features/vocabulary/data/datasources/vocabulary_remote_data_source.dart';
@@ -375,6 +376,9 @@ void _initListening(GetIt sl) {
 // ── Vocabulary ────────────────────────────────────────────────────────────────
 
 void _initVocabulary(GetIt sl) {
+  sl.registerLazySingleton<AcademicWordProgressStore>(
+    () => AcademicWordProgressStore(),
+  );
   sl.registerLazySingleton<VocabularyRemoteDataSource>(
     () => VocabularyRemoteDataSourceImpl(
       sl<FirebaseFirestore>(),

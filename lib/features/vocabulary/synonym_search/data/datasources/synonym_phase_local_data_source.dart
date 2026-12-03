@@ -1,6 +1,5 @@
-import 'dart:convert';
-
 import 'package:flutter/services.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
 import 'package:vowl/features/vocabulary/synonym_search/data/datasources/synonym_weak_words_store.dart';
 import 'package:vowl/features/vocabulary/synonym_search/presentation/models/synonym_phase_models.dart';
 
@@ -16,33 +15,49 @@ class SynonymPhaseLocalDataSource {
 
   /// Computes the 10-level batch filename prefix (e.g. `1_10`, `11_20`).
   static String batchSuffixForLevel(int level) {
-    final safeLevel = level < 1 ? 1 : level;
-    final batchStart = ((safeLevel - 1) ~/ 10) * 10 + 1;
-    final batchEnd = batchStart + 9;
-    return '${batchStart}_$batchEnd';
+    final range = VocabularyPhaseCurriculumLoader.batchRange(level);
+    return '${range.start}_${range.end}';
   }
 
   static String learnAssetPath(int level) =>
-      'assets/curriculum/vocabulary/synonymSearch_learn_${batchSuffixForLevel(level)}.json';
+      VocabularyPhaseCurriculumLoader.batchAssetPath(
+        gameType: 'synonymSearch',
+        phase: 'learn',
+        level: level,
+      );
 
   static String practiceAssetPath(int level) =>
-      'assets/curriculum/vocabulary/synonymSearch_practice_${batchSuffixForLevel(level)}.json';
+      VocabularyPhaseCurriculumLoader.batchAssetPath(
+        gameType: 'synonymSearch',
+        phase: 'practice',
+        level: level,
+      );
 
   /// Loads and parses Learn Phase pairs for [level].
   Future<List<SynonymLearnItem>> loadLearnItems(int level) async {
-    final rawJson = await _bundle.loadString(learnAssetPath(level));
-    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final decoded = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+      gameType: 'synonymSearch',
+      phase: 'learn',
+      level: safeLevel,
+      bundle: _bundle,
+    );
     final batch = SynonymLearnBatch.fromJson(decoded);
-    final items = batch.itemsForLevel(level);
+    final items = batch.itemsForLevel(safeLevel);
     return items.isNotEmpty ? items : [SynonymLearnItem.fallback(level)];
   }
 
   /// Loads, parses, and interleaves Practice Phase drills for [level].
   Future<List<SynonymPracticeExercise>> loadPracticeExercises(int level) async {
-    final rawJson = await _bundle.loadString(practiceAssetPath(level));
-    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final decoded = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+      gameType: 'synonymSearch',
+      phase: 'practice',
+      level: safeLevel,
+      bundle: _bundle,
+    );
     final batch = SynonymPracticeBatch.fromJson(decoded);
-    return batch.buildInterleavedExercisesForLevel(level);
+    return batch.buildInterleavedExercisesForLevel(safeLevel);
   }
 
   /// Loads Practice drills for [level], appends due weak-word contrast reviews,

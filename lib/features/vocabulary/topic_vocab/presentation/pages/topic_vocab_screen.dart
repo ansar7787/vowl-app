@@ -91,6 +91,7 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
     if (di.sl.isRegistered<TtsService>()) {
       unawaited(di.sl<TtsService>().preWarm());
     }
+    initGameLifecycle();
     initVocabularyGame();
   }
 
@@ -234,8 +235,19 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
     final accentColor = theme.primaryColor;
 
     return BlocConsumer<VocabularyBloc, VocabularyState>(
-      listenWhen: vocabularyListenWhen,
+      listenWhen: (prev, curr) =>
+          curr is VocabularyLoading || vocabularyListenWhen(prev, curr),
       listener: (context, state) {
+        if (state is VocabularyLoading) {
+          lastProcessedIndex = -1;
+          _currentQuest = null;
+          _countdownTimer?.cancel();
+          _bonusTimer?.cancel();
+          _controller?.dispose();
+          _controller = null;
+          onVocabularyStateChanged(context, state);
+          return;
+        }
         if (state is VocabularyLoaded) {
           final isNew = state.currentIndex != lastProcessedIndex;
           final isRetry =

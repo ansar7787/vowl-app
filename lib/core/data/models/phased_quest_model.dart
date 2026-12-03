@@ -1,4 +1,5 @@
 import 'package:meta/meta.dart';
+import 'package:vowl/features/vocabulary/domain/utils/vocabulary_parse_utils.dart';
 
 /// Single educational card used in the Learn phase.
 @immutable
@@ -147,13 +148,8 @@ class PhasedQuest {
       .toList();
   String? get correctAnswer => rawExtra['correctAnswer'] as String?;
   String? get explanation => rawExtra['explanation'] as String?;
-  static String getCefrForLevel(int level) {
-    if (level <= 40) return 'A2';
-    if (level <= 80) return 'B1';
-    if (level <= 120) return 'B2';
-    if (level <= 160) return 'C1';
-    return 'C2';
-  }
+  static String getCefrForLevel(int level) =>
+      VocabularyParseUtils.cefrForLevel(level);
 
   String? get cefr => rawExtra['cefr'] as String?;
   String get cefrLevel {
@@ -164,7 +160,7 @@ class PhasedQuest {
 
   factory PhasedQuest.fromJson(Map<String, dynamic> json) => PhasedQuest(
     id: json['id'] as String? ?? '',
-    level: json['level'] as int? ?? 1,
+    level: VocabularyParseUtils.asInt(json['level'], fallback: 1),
     conceptTitle: json['conceptTitle'] as String?,
     visualAnchor: json['visualAnchor'] as String?,
     word: json['word'] as String?,

@@ -183,11 +183,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Word Pairs: heavy traffic'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('HEAVY'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('HEAVY'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Next (1/2)'));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('SET'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('SET'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Start Practice'));

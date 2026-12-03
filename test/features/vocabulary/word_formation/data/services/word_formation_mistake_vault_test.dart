@@ -57,5 +57,34 @@ void main() {
       final record = await vault.getRecord('DECIDE');
       expect(record, isNull);
     });
+
+    test('caps tracked roots at 50 and evicts oldest root keys', () async {
+      for (var i = 0; i < 55; i++) {
+        await vault.recordMistake('ROOT_$i');
+      }
+
+      final prefs = await SharedPreferences.getInstance();
+      final tracked = prefs.getStringList('wf_vault_tracked_roots') ?? [];
+      expect(tracked.length, WordFormationMistakeVault.maxTrackedRoots);
+
+      // Oldest 5 entries were evicted and their per-root keys removed.
+      for (var i = 0; i < 5; i++) {
+        expect(prefs.getString('wf_vault_root_ROOT_$i'), isNull);
+        expect(await vault.getRecord('ROOT_$i'), isNull);
+      }
+      // Newest entries remain intact.
+      expect(await vault.getRecord('ROOT_54'), isNotNull);
+    });
+
+    test('recovers safely when stored root JSON is corrupted', () async {
+      SharedPreferences.setMockInitialValues({
+        'wf_vault_tracked_roots': ['BAD'],
+        'wf_vault_root_BAD': '{corrupt-json',
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final localVault = WordFormationMistakeVault(prefs);
+      expect(await localVault.getRecord('BAD'), isNull);
+      expect(await localVault.getDueReviewRoots(), isEmpty);
+    });
   });
 }

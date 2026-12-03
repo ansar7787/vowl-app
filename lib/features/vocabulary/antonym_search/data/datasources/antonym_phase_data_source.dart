@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_models.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_models.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
 
 /// Contract for loading Antonym Search Learn and Practice phase data.
 abstract class AntonymPhaseDataSource {
@@ -20,12 +21,10 @@ abstract class AntonymPhaseDataSource {
 class AssetAntonymPhaseDataSource implements AntonymPhaseDataSource {
   const AssetAntonymPhaseDataSource();
 
-  /// Parses raw Learn JSON batch string into level-matched [AntonymLearnPair]s.
-  static List<AntonymLearnPair> parseLearnBatch(
-    String rawJson,
+  static List<AntonymLearnPair> _parseLearnDecoded(
+    Map<String, dynamic> decoded,
     int targetLevel,
   ) {
-    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
     final rawList = decoded['quests'] as List<dynamic>? ?? const [];
     final all = rawList
         .whereType<Map<String, dynamic>>()
@@ -36,12 +35,19 @@ class AssetAntonymPhaseDataSource implements AntonymPhaseDataSource {
     return matched.isNotEmpty ? matched : all;
   }
 
-  /// Parses raw Practice JSON batch string into level-matched exercises.
-  static List<PracticeExerciseItem> parsePracticeBatch(
+  /// Parses raw Learn JSON batch string into level-matched [AntonymLearnPair]s.
+  static List<AntonymLearnPair> parseLearnBatch(
     String rawJson,
     int targetLevel,
   ) {
     final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+    return _parseLearnDecoded(decoded, targetLevel);
+  }
+
+  static List<PracticeExerciseItem> _parsePracticeDecoded(
+    Map<String, dynamic> decoded,
+    int targetLevel,
+  ) {
     final quests = decoded['quests'] as List<dynamic>? ?? const [];
     final all = <PracticeExerciseItem>[];
     final matched = <PracticeExerciseItem>[];
@@ -60,11 +66,13 @@ class AssetAntonymPhaseDataSource implements AntonymPhaseDataSource {
     return matched.isNotEmpty ? matched : all;
   }
 
-  String _batchPath(String phase, int level) {
-    final batchIndex = ((level - 1) ~/ 10) + 1;
-    final start = (batchIndex - 1) * 10 + 1;
-    final end = batchIndex * 10;
-    return 'assets/curriculum/vocabulary/antonymSearch_${phase}_${start}_$end.json';
+  /// Parses raw Practice JSON batch string into level-matched exercises.
+  static List<PracticeExerciseItem> parsePracticeBatch(
+    String rawJson,
+    int targetLevel,
+  ) {
+    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+    return _parsePracticeDecoded(decoded, targetLevel);
   }
 
   @override
@@ -73,10 +81,16 @@ class AssetAntonymPhaseDataSource implements AntonymPhaseDataSource {
     AssetBundle? bundle,
   }) async {
     try {
-      final raw = await (bundle ?? rootBundle).loadString(
-        _batchPath('learn', level),
+      final decoded = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+        gameType: 'antonymSearch',
+        phase: 'learn',
+        level: level,
+        bundle: bundle,
       );
-      final loaded = parseLearnBatch(raw, level);
+      final loaded = _parseLearnDecoded(
+        decoded,
+        VocabularyPhaseCurriculumLoader.clampLevel(level),
+      );
       return loaded.isNotEmpty ? loaded : _fallbackLearnPairs(level);
     } catch (_) {
       return _fallbackLearnPairs(level);
@@ -89,10 +103,16 @@ class AssetAntonymPhaseDataSource implements AntonymPhaseDataSource {
     AssetBundle? bundle,
   }) async {
     try {
-      final raw = await (bundle ?? rootBundle).loadString(
-        _batchPath('practice', level),
+      final decoded = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+        gameType: 'antonymSearch',
+        phase: 'practice',
+        level: level,
+        bundle: bundle,
       );
-      final loaded = parsePracticeBatch(raw, level);
+      final loaded = _parsePracticeDecoded(
+        decoded,
+        VocabularyPhaseCurriculumLoader.clampLevel(level),
+      );
       return loaded.isNotEmpty ? loaded : _fallbackPracticeExercises();
     } catch (_) {
       return _fallbackPracticeExercises();

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_learn_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_learn_stepper_card.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 
 /// Interactive Learn Phase screen for Idioms: "Metaphor Story Stepper".
 class IdiomsLearnScreen extends StatefulWidget {
@@ -29,6 +29,8 @@ class IdiomsLearnScreen extends StatefulWidget {
 
 class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
   late final IdiomsLearnController _controller;
+  final ScrollController _scrollController = ScrollController();
+  int _lastItemIndex = 0;
 
   @override
   void initState() {
@@ -38,26 +40,35 @@ class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
       repository: widget.repository,
       assetLoader: widget.assetLoader,
     );
+    _controller.currentIndex.addListener(_handleCardChanged);
     _controller.preWarmTts();
     _controller.load();
   }
 
+  void _handleCardChanged() {
+    if (_controller.currentIndex.value != _lastItemIndex) {
+      _lastItemIndex = _controller.currentIndex.value;
+      if (mounted) {
+        VocabularyScrollbar.resetOffset(context, _scrollController);
+      }
+    }
+  }
+
   @override
   void dispose() {
+    _controller.currentIndex.removeListener(_handleCardChanged);
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
 
   void _finishLearnPhase() {
     _controller.stopTts();
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'idioms',
       level: widget.level,
       phase: 'learn',
-    );
-    context.pushReplacement(
-      '/practice?category=vocabulary&gameType=idioms&level=${widget.level}',
     );
   }
 
@@ -123,6 +134,7 @@ class _IdiomsLearnScreenState extends State<IdiomsLearnScreen> {
                   isSpeaking: _controller.isSpeaking.value,
                   nudgeReaction: _controller.nudgeReaction.value,
                   primaryColor: theme.primaryColor,
+                  scrollController: _scrollController,
                   onBeatTap: _controller.jumpToBeat,
                   onSpeak: _controller.speak,
                   onSelectReaction: _controller.selectReaction,

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
 
 /// A testable word candidate inside a Learn-phase naturalness check.
 @immutable
@@ -241,54 +242,48 @@ class CollocationPracticeItem {
 class CollocationsCurriculumLoader {
   const CollocationsCurriculumLoader._();
 
-  static String batchAssetPath(String phase, int level) {
-    final safeLevel = level < 1 ? 1 : level;
-    final batchStart = ((safeLevel - 1) ~/ 10) * 10 + 1;
-    final batchEnd = batchStart + 9;
-    return 'assets/curriculum/vocabulary/collocations_${phase}_${batchStart}_$batchEnd.json';
-  }
+  static String batchAssetPath(String phase, int level) =>
+      VocabularyPhaseCurriculumLoader.batchAssetPath(
+        gameType: 'collocations',
+        phase: phase,
+        level: level,
+      );
 
   static Future<List<CollocationLearnItem>> loadLearnItems(
     int level, {
     AssetBundle? bundle,
   }) async {
-    final activeBundle = bundle ?? rootBundle;
-    final path = batchAssetPath('learn', level);
-    final raw = await activeBundle.loadString(path);
-    final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    final quests = (decoded['quests'] as List<dynamic>? ?? const [])
-        .map(
-          (e) => CollocationLearnItem.fromJson(
-            Map<String, dynamic>.from(e as Map),
-          ),
-        )
-        .where((q) => q.level == level)
-        .toList();
-    if (quests.isEmpty) {
-      throw StateError('No learn collocations found for level $level.');
-    }
-    return quests;
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final rawQuests =
+        await VocabularyPhaseCurriculumLoader.loadRawLevelQuests(
+          gameType: 'collocations',
+          phase: 'learn',
+          level: safeLevel,
+          missingLevelDefault: 1,
+          policy: EmptyLevelPolicy.throwError,
+          emptyErrorMessage:
+              'No learn collocations found for level $safeLevel.',
+          bundle: bundle,
+        );
+    return rawQuests.map(CollocationLearnItem.fromJson).toList();
   }
 
   static Future<List<CollocationPracticeItem>> loadPracticeItems(
     int level, {
     AssetBundle? bundle,
   }) async {
-    final activeBundle = bundle ?? rootBundle;
-    final path = batchAssetPath('practice', level);
-    final raw = await activeBundle.loadString(path);
-    final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    final quests = (decoded['quests'] as List<dynamic>? ?? const [])
-        .map(
-          (e) => CollocationPracticeItem.fromJson(
-            Map<String, dynamic>.from(e as Map),
-          ),
-        )
-        .where((q) => q.level == level)
-        .toList();
-    if (quests.isEmpty) {
-      throw StateError('No practice collocations found for level $level.');
-    }
-    return quests;
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final rawQuests =
+        await VocabularyPhaseCurriculumLoader.loadRawLevelQuests(
+          gameType: 'collocations',
+          phase: 'practice',
+          level: safeLevel,
+          missingLevelDefault: 1,
+          policy: EmptyLevelPolicy.throwError,
+          emptyErrorMessage:
+              'No practice collocations found for level $safeLevel.',
+          bundle: bundle,
+        );
+    return rawQuests.map(CollocationPracticeItem.fromJson).toList();
   }
 }

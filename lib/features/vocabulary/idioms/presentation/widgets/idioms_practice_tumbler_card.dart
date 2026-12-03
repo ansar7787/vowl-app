@@ -8,6 +8,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_chrome.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 
 /// Practice Phase Drill 1: "Idiom Reel Lock" — inline cyclable word reels.
 class IdiomsPracticeTumblerCard extends StatelessWidget {
@@ -24,6 +25,7 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
   final Color primaryColor;
   final bool isRetryRound;
   final int retryCount;
+  final ScrollController? scrollController;
   final void Function(int reelIndex, int delta) onCycleReel;
   final ValueChanged<String>? onSpeak;
   final VoidCallback onRevealAnswer;
@@ -43,6 +45,7 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
     required this.primaryColor,
     this.isRetryRound = false,
     this.retryCount = 0,
+    this.scrollController,
     required this.onCycleReel,
     this.onSpeak,
     required this.onRevealAnswer,
@@ -54,11 +57,14 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
     final src = drill.source;
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+    return VocabularyScrollbar(
+      controller: scrollController,
+      child: SingleChildScrollView(
+        controller: scrollController,
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           IdiomsPracticeHeader(
             index: index,
             totalCount: totalCount,
@@ -154,6 +160,7 @@ class IdiomsPracticeTumblerCard extends StatelessWidget {
           ],
           SizedBox(height: 20.h),
         ],
+      ),
       ),
     );
   }

@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -39,6 +39,7 @@ class PhrasalVerbsPracticeScreen extends StatefulWidget {
 class _PhrasalVerbsPracticeScreenState
     extends State<PhrasalVerbsPracticeScreen> {
   late final PhrasalVerbsPracticeController _controller;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -54,28 +55,22 @@ class _PhrasalVerbsPracticeScreenState
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
 
   void _handleComplete() {
     if (!_controller.nextExercise()) {
-      PhaseProgressRecorder.recordPhaseCompleted(
+      VocabularyPhaseNavigator.completePhase(
         context,
         gameType: 'phrasalVerbs',
         level: widget.level,
         phase: 'practice',
+        onOverrideComplete: widget.onCompleted,
       );
-      if (widget.onCompleted != null) {
-        widget.onCompleted!();
-        return;
-      }
-      final router = GoRouter.maybeOf(context);
-      if (router != null) {
-        router.pushReplacement(
-          '/game?category=vocabulary&gameType=phrasalVerbs&level=${widget.level}',
-        );
-      }
+    } else {
+      VocabularyScrollbar.resetOffset(context, _scrollController);
     }
   }
 
@@ -172,9 +167,12 @@ class _PhrasalVerbsPracticeScreenState
       DailyPairExercise _ => 'Daily pair',
     };
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-      child: ValueListenableBuilder<int>(
+    return VocabularyScrollbar(
+      controller: _scrollController,
+      child: SingleChildScrollView(
+        controller: _scrollController,
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+        child: ValueListenableBuilder<int>(
         valueListenable: _controller.shakeCount,
         builder: (context, shakeCount, _) {
           return ShakeableWrapper(
@@ -299,6 +297,7 @@ class _PhrasalVerbsPracticeScreenState
             ),
           );
         },
+      ),
       ),
     );
   }

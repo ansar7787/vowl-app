@@ -1,10 +1,9 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_weak_vault.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_bottom_sheet_frame.dart';
 
 /// Modal bottom sheet showing missed context-clue words and clue-strategy accuracy.
 class ContextCluesVaultSheet extends StatelessWidget {
@@ -24,38 +23,22 @@ class ContextCluesVaultSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = isDark ? AppColors.slate900 : Colors.white;
-    final mediaQuery = MediaQuery.of(context);
-    final bottomInset = mediaQuery.viewPadding.bottom > 0
-        ? mediaQuery.viewPadding.bottom
-        : mediaQuery.padding.bottom;
-    final bottomPadding = math.max(20.0, 20.h) + bottomInset;
+    final mq = MediaQuery.of(context);
+    final bottomInset = mq.viewPadding.bottom > 0
+        ? mq.viewPadding.bottom
+        : mq.padding.bottom;
+    final bottomPadding = (20.h < 20.0 ? 20.0 : 20.h) + bottomInset;
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: mediaQuery.size.height * 0.85),
-      child: Container(
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        ),
-        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, bottomPadding),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Center(
-                child: Container(
-                  width: 40.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: isDark ? AppColors.slate700 : AppColors.slate300,
-                    borderRadius: BorderRadius.circular(2.r),
-                  ),
-                ),
-              ),
-              SizedBox(height: 14.h),
-              Row(
+    return VocabularyBottomSheetFrame(
+      maxHeightFraction: 0.85,
+      dragHandleBottomSpacing: 14,
+      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, bottomPadding),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
@@ -247,7 +230,6 @@ class ContextCluesVaultSheet extends StatelessWidget {
                 ),
             ],
           ),
-        ),
       ),
     );
   }

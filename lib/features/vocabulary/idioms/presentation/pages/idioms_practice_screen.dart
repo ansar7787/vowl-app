@@ -1,10 +1,9 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/data/idioms_repository.dart';
@@ -12,6 +11,7 @@ import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_blind_card.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_scene_card.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_tumbler_card.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 
 /// Guided Practice Phase screen for Idioms: "Idiom Reel Lock & Native Usage Filter".
 class IdiomsPracticeScreen extends StatefulWidget {
@@ -34,6 +34,9 @@ class IdiomsPracticeScreen extends StatefulWidget {
 
 class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
   late final IdiomsPracticeController _controller;
+  final ScrollController _scrollController = ScrollController();
+  int _lastDrillIndex = 0;
+  bool _lastIsRetryRound = false;
 
   @override
   void initState() {
@@ -44,26 +47,40 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
       assetLoader: widget.assetLoader,
       random: widget.random,
     );
+    _controller.currentIndex.addListener(_handleDrillChanged);
+    _controller.isRetryRound.addListener(_handleDrillChanged);
     _controller.preWarmTts();
     _controller.load();
   }
 
+  void _handleDrillChanged() {
+    final idx = _controller.currentIndex.value;
+    final retry = _controller.isRetryRound.value;
+    if (idx != _lastDrillIndex || retry != _lastIsRetryRound) {
+      _lastDrillIndex = idx;
+      _lastIsRetryRound = retry;
+      if (mounted) {
+        VocabularyScrollbar.resetOffset(context, _scrollController);
+      }
+    }
+  }
+
   @override
   void dispose() {
+    _controller.currentIndex.removeListener(_handleDrillChanged);
+    _controller.isRetryRound.removeListener(_handleDrillChanged);
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
 
   void _finishPracticePhase() {
     _controller.stopTts();
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
       gameType: 'idioms',
       level: widget.level,
       phase: 'practice',
-    );
-    context.pushReplacement(
-      '/game?category=vocabulary&gameType=idioms&level=${widget.level}',
     );
   }
 
@@ -144,6 +161,7 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
                   primaryColor: theme.primaryColor,
                   isRetryRound: _controller.isRetryRound.value,
                   retryCount: _controller.retryCount.value,
+                  scrollController: _scrollController,
                   onCycleReel: _controller.cycleReel,
                   onSpeak: _controller.speak,
                   onRevealAnswer: _controller.revealAnswer,
@@ -164,6 +182,7 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
                   missCount: _controller.missCount.value,
                   shakeCount: _controller.shakeCount.value,
                   primaryColor: theme.primaryColor,
+                  scrollController: _scrollController,
                   onTypedChanged: _controller.setTypedAnswer,
                   onToggleMaskClue: _controller.toggleMaskClue,
                   onSubmitInput: () => _controller.handlePrimaryAction(
@@ -186,6 +205,7 @@ class _IdiomsPracticeScreenState extends State<IdiomsPracticeScreen> {
                   primaryColor: theme.primaryColor,
                   isRetryRound: _controller.isRetryRound.value,
                   retryCount: _controller.retryCount.value,
+                  scrollController: _scrollController,
                   onSelectScene: _controller.selectScene,
                   onSpeak: _controller.speak,
                   onRevealAnswer: _controller.revealAnswer,

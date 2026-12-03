@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
@@ -37,6 +37,7 @@ class ContextCluesPracticeScreen extends StatefulWidget {
 class _ContextCluesPracticeScreenState
     extends State<ContextCluesPracticeScreen> {
   late final ContextCluesPracticeController _controller;
+  final ScrollController _scrollController = ScrollController();
   bool _didStartLoad = false;
 
   @override
@@ -65,6 +66,7 @@ class _ContextCluesPracticeScreenState
   @override
   void dispose() {
     ContextCluesTtsHelper.stopAll();
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -79,15 +81,14 @@ class _ContextCluesPracticeScreenState
     _hapticSelection();
     ContextCluesTtsHelper.stopAll();
     final moved = _controller.advance();
-    if (!moved) {
-      PhaseProgressRecorder.recordPhaseCompleted(
+    if (moved) {
+      VocabularyScrollbar.resetOffset(context, _scrollController);
+    } else {
+      VocabularyPhaseNavigator.completePhase(
         context,
         gameType: 'contextClues',
         level: widget.level,
         phase: 'practice',
-      );
-      context.pushReplacement(
-        '/game?category=vocabulary&gameType=contextClues&level=${widget.level}',
       );
     }
   }
@@ -150,11 +151,14 @@ class _ContextCluesPracticeScreenState
                   onRetry: _reloadLevel,
                   onExit: () => Navigator.of(context).maybePop(),
                 )
-              : SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 12.h,
-                  ),
+              : VocabularyScrollbar(
+                  controller: _scrollController,
+                  child: SingleChildScrollView(
+                    controller: _scrollController,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 12.h,
+                    ),
                   child: item.isClueWire
                       ? PracticeClueWireBoard(
                           item: item,
@@ -195,6 +199,7 @@ class _ContextCluesPracticeScreenState
                             _controller.selectRepairWord(word);
                           },
                         ),
+                ),
                 ),
         );
       },

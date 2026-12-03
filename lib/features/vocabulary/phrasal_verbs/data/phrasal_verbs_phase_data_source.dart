@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
+import 'package:vowl/features/vocabulary/data/services/vocabulary_phase_curriculum_loader.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_phase_models.dart';
 
 /// Contract for loading Phrasal Verbs Learn & Practice curriculum items.
@@ -20,20 +21,17 @@ class AssetPhrasalVerbsPhaseDataSource implements PhrasalVerbsPhaseDataSource {
   const AssetPhrasalVerbsPhaseDataSource();
 
   /// Computes the asset path for [phase] ('learn' or 'practice') and [level].
-  static String batchPath(String phase, int level) {
-    final safeLevel = level < 1 ? 1 : level;
-    final batchIndex = ((safeLevel - 1) ~/ 10) + 1;
-    final start = (batchIndex - 1) * 10 + 1;
-    final end = batchIndex * 10;
-    return 'assets/curriculum/vocabulary/phrasalVerbs_${phase}_${start}_$end.json';
-  }
+  static String batchPath(String phase, int level) =>
+      VocabularyPhaseCurriculumLoader.batchAssetPath(
+        gameType: 'phrasalVerbs',
+        phase: phase,
+        level: level,
+      );
 
-  /// Parses raw Learn JSON string and returns items matching [targetLevel].
-  static List<PhrasalLearnItem> parseLearnBatch(
-    String rawJson,
+  static List<PhrasalLearnItem> _parseLearnDecoded(
+    Map<String, dynamic> decoded,
     int targetLevel,
   ) {
-    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
     final rawQuests = decoded['quests'] as List<dynamic>? ?? const [];
     final all = rawQuests
         .whereType<Map<String, dynamic>>()
@@ -46,12 +44,19 @@ class AssetPhrasalVerbsPhaseDataSource implements PhrasalVerbsPhaseDataSource {
     return matched.isNotEmpty ? matched : all;
   }
 
-  /// Parses raw Practice JSON string and returns exercises matching [targetLevel].
-  static List<PhrasalPracticeExercise> parsePracticeBatch(
+  /// Parses raw Learn JSON string and returns items matching [targetLevel].
+  static List<PhrasalLearnItem> parseLearnBatch(
     String rawJson,
     int targetLevel,
   ) {
     final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+    return _parseLearnDecoded(decoded, targetLevel);
+  }
+
+  static List<PhrasalPracticeExercise> _parsePracticeDecoded(
+    Map<String, dynamic> decoded,
+    int targetLevel,
+  ) {
     final rawQuests = decoded['quests'] as List<dynamic>? ?? const [];
     final all = <PhrasalPracticeExercise>[];
     final matched = <PhrasalPracticeExercise>[];
@@ -75,17 +80,29 @@ class AssetPhrasalVerbsPhaseDataSource implements PhrasalVerbsPhaseDataSource {
     return matched.isNotEmpty ? matched : all;
   }
 
+  /// Parses raw Practice JSON string and returns exercises matching [targetLevel].
+  static List<PhrasalPracticeExercise> parsePracticeBatch(
+    String rawJson,
+    int targetLevel,
+  ) {
+    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+    return _parsePracticeDecoded(decoded, targetLevel);
+  }
+
   @override
   Future<List<PhrasalLearnItem>> loadLearnItems(
     int level, {
     AssetBundle? bundle,
   }) async {
-    final path = batchPath('learn', level);
-    final raw = await (bundle ?? rootBundle).loadString(path);
-    if (raw.trim().isEmpty) {
-      throw FormatException('Empty Learn curriculum file at $path');
-    }
-    final items = parseLearnBatch(raw, level);
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final path = batchPath('learn', safeLevel);
+    final decoded = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+      gameType: 'phrasalVerbs',
+      phase: 'learn',
+      level: safeLevel,
+      bundle: bundle,
+    );
+    final items = _parseLearnDecoded(decoded, safeLevel);
     if (items.isEmpty) {
       throw StateError('No Learn items found for level $level in $path');
     }
@@ -97,12 +114,15 @@ class AssetPhrasalVerbsPhaseDataSource implements PhrasalVerbsPhaseDataSource {
     int level, {
     AssetBundle? bundle,
   }) async {
-    final path = batchPath('practice', level);
-    final raw = await (bundle ?? rootBundle).loadString(path);
-    if (raw.trim().isEmpty) {
-      throw FormatException('Empty Practice curriculum file at $path');
-    }
-    final exercises = parsePracticeBatch(raw, level);
+    final safeLevel = VocabularyPhaseCurriculumLoader.clampLevel(level);
+    final path = batchPath('practice', safeLevel);
+    final decoded = await VocabularyPhaseCurriculumLoader.loadBatchMap(
+      gameType: 'phrasalVerbs',
+      phase: 'practice',
+      level: safeLevel,
+      bundle: bundle,
+    );
+    final exercises = _parsePracticeDecoded(decoded, safeLevel);
     if (exercises.isEmpty) {
       throw StateError('No Practice exercises found for level $level in $path');
     }

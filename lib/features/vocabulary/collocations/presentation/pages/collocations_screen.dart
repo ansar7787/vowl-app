@@ -8,6 +8,7 @@ import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_tim
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_mastery_controller.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/controllers/collocations_tts_helper.dart';
 import 'package:vowl/features/vocabulary/collocations/presentation/widgets/collocation_double_lock_board.dart';
@@ -46,6 +47,7 @@ class _CollocationsScreenState extends State<CollocationsScreen>
   String getCompletionTitle(BuildContext context) => 'LEVEL COMPLETE!';
 
   late final CollocationsMasteryController _controller;
+  final ScrollController _scrollController = ScrollController();
   VocabularyQuest? _lastQuest;
 
   @override
@@ -61,6 +63,7 @@ class _CollocationsScreenState extends State<CollocationsScreen>
   @override
   void dispose() {
     CollocationsTtsHelper.stopAll();
+    _scrollController.dispose();
     _controller.dispose();
     disposeVocabularyGame();
     super.dispose();
@@ -164,11 +167,14 @@ class _CollocationsScreenState extends State<CollocationsScreen>
                       builder: (context, constraints) {
                         final isCompact = constraints.maxHeight < 480;
 
-                        return SingleChildScrollView(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: isCompact ? 8.h : 12.h,
-                          ),
+                        return VocabularyScrollbar(
+                          controller: _scrollController,
+                          child: SingleChildScrollView(
+                            controller: _scrollController,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16.w,
+                              vertical: isCompact ? 8.h : 12.h,
+                            ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
@@ -236,6 +242,7 @@ class _CollocationsScreenState extends State<CollocationsScreen>
                               ),
                             ],
                           ),
+                        ),
                         );
                       },
                     ),

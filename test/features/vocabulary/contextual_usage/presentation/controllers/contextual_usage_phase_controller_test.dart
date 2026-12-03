@@ -241,5 +241,35 @@ void main() {
         expect(sceneWithAudio.audioAsset, 'audio/sample.mp3');
       },
     );
+
+    test(
+      'weak pairs store retains high-miss older pairs when capped at 15 entries',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        final store = ContextualUsageWeakPairsStore(prefs: prefs);
+        final t0 = DateTime.utc(2026, 1, 1);
+
+        for (var i = 0; i < 3; i++) {
+          await store.recordMistake(
+            wordPair: const ['CHRONIC', 'FREQUENT'],
+            tip: 'Persistent vs repeated',
+            now: t0.add(Duration(minutes: i)),
+          );
+        }
+        for (var i = 0; i < 16; i++) {
+          await store.recordMistake(
+            wordPair: ['WORD$i', 'OTHER$i'],
+            tip: 'Tip $i',
+            now: t0.add(Duration(hours: 1 + i)),
+          );
+        }
+
+        final retained = await store.loadWeakPairs();
+        expect(retained.length, 15);
+        expect(retained.first.pairKey, 'CHRONIC|FREQUENT');
+        expect(retained.first.missCount, 3);
+      },
+    );
   });
 }

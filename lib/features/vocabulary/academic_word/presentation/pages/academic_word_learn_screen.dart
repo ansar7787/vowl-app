@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_progress_recorder.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -43,7 +43,11 @@ class AcademicWordLearnScreen extends StatefulWidget {
 
 class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
   late final AcademicWordLearnController _controller;
-  final AcademicWordProgressStore _progressStore = AcademicWordProgressStore();
+  late final bool _ownsProgressStore =
+      !di.sl.isRegistered<AcademicWordProgressStore>();
+  late final AcademicWordProgressStore _progressStore = _ownsProgressStore
+      ? AcademicWordProgressStore()
+      : di.sl<AcademicWordProgressStore>();
   final ScrollController _scrollController = ScrollController();
   Timer? _syllableTimer;
 
@@ -75,7 +79,9 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
     _syllableTimer?.cancel();
     AcademicWordTts.stop();
     _scrollController.dispose();
-    _progressStore.dispose();
+    if (_ownsProgressStore) {
+      _progressStore.dispose();
+    }
     _controller.dispose();
     super.dispose();
   }
@@ -131,19 +137,13 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
     }
 
     _hapticFeedback(true);
-    PhaseProgressRecorder.recordPhaseCompleted(
+    VocabularyPhaseNavigator.completePhase(
       context,
+      category: AcademicWordConstants.category,
       gameType: AcademicWordConstants.gameType,
       level: widget.level,
       phase: 'learn',
-    );
-    if (widget.onPhaseComplete != null) {
-      widget.onPhaseComplete!();
-      return;
-    }
-    context.pushReplacement(
-      '/practice?category=${AcademicWordConstants.category}'
-      '&gameType=${AcademicWordConstants.gameType}&level=${widget.level}',
+      onOverrideComplete: widget.onPhaseComplete,
     );
   }
 
@@ -288,13 +288,15 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
       ],
     );
 
-    return SingleChildScrollView(
+    return VocabularyScrollbar(
       controller: _scrollController,
-      padding: EdgeInsets.symmetric(
-        horizontal: AcademicWordConstants.horizontalPadding.w,
-        vertical: 12.h,
-      ),
-      child: Column(
+      child: SingleChildScrollView(
+        controller: _scrollController,
+        padding: EdgeInsets.symmetric(
+          horizontal: AcademicWordConstants.horizontalPadding.w,
+          vertical: 12.h,
+        ),
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _LearnProgressPills(
@@ -313,6 +315,7 @@ class _AcademicWordLearnScreenState extends State<AcademicWordLearnScreen> {
                 ),
           SizedBox(height: 16.h),
         ],
+      ),
       ),
     );
   }

@@ -1,11 +1,10 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_bottom_sheet_frame.dart';
 import 'package:vowl/features/vocabulary/synonym_search/presentation/controllers/synonym_tts_helper.dart';
 import 'package:vowl/features/vocabulary/synonym_search/presentation/models/synonym_phase_models.dart';
 import 'package:vowl/features/vocabulary/synonym_search/presentation/widgets/synonym_translatable_block.dart';
@@ -167,10 +166,6 @@ class SynonymPracticeLearnPeekSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final mq = MediaQuery.of(context);
-    final bottomInset = mq.viewPadding.bottom > 0
-        ? mq.viewPadding.bottom
-        : mq.padding.bottom;
     final surface = isDark ? AppColors.slate900 : Colors.white;
     final naturalExample = item.makeovers
         .where((m) => m.isNaturalSwap)
@@ -186,19 +181,19 @@ class SynonymPracticeLearnPeekSheet extends StatelessWidget {
       if (naturalExample != null && naturalExample.isNotEmpty) naturalExample,
     ].join('\n\n');
 
-    return Container(
-      constraints: BoxConstraints(maxHeight: mq.size.height * 0.78),
-      padding: EdgeInsets.fromLTRB(
-        20.w,
-        14.h,
-        20.w,
-        math.max(16.0, 16.h) + bottomInset,
-      ),
-      decoration: BoxDecoration(
-        color: surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        border: Border.all(color: SynonymUiTokens.subtleBorder(isDark)),
-      ),
+    final bottomPadding = VocabularyBottomSheetFrame.safeBottomPadding(
+      context,
+      minBase: 16,
+      extra: 16,
+    );
+
+    return VocabularyBottomSheetFrame(
+      maxHeightFraction: 0.78,
+      backgroundColor: surface,
+      padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, bottomPadding),
+      border: Border.all(color: SynonymUiTokens.subtleBorder(isDark)),
+      dragHandleColor: SynonymUiTokens.subtleBorder(isDark),
+      dragHandleBottomSpacing: 14,
       child: SynonymTranslatableArea(
         textToTranslate: translateSource,
         primaryColor: primaryColor,
@@ -207,17 +202,6 @@ class SynonymPracticeLearnPeekSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Container(
-                width: 40.w,
-                height: 4.h,
-                decoration: BoxDecoration(
-                  color: SynonymUiTokens.subtleBorder(isDark),
-                  borderRadius: BorderRadius.circular(4.r),
-                ),
-              ),
-            ),
-            SizedBox(height: 14.h),
             Row(
               children: [
                 Expanded(

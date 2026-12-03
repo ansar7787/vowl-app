@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/widgets/translate_button_widget.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_bottom_sheet_frame.dart';
 
 /// Bottom sheet dialog providing quick contextual definitions, pronunciation,
 /// and 1-click offline AI translation when a learner long-presses a word tile in the matrix.
@@ -61,40 +62,28 @@ class _TopicWordPeekSheetState extends State<TopicWordPeekSheet> {
         : mediaQuery.padding.bottom;
     final bottomPadding = 20.h + bottomInset;
 
-    return Container(
+    return VocabularyBottomSheetFrame(
+      maxHeightFraction: null,
+      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
       padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, bottomPadding),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        border: Border.all(
-          color: widget.accentColor.withValues(alpha: 0.25),
-          width: 1.5,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 20.r,
-            offset: const Offset(0, -4),
-          ),
-        ],
+      dragHandleWidth: 36,
+      dragHandleColor: isDark ? Colors.white24 : Colors.black12,
+      dragHandleBottomSpacing: 16,
+      border: Border.all(
+        color: widget.accentColor.withValues(alpha: 0.25),
+        width: 1.5,
       ),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withValues(alpha: 0.3),
+          blurRadius: 20.r,
+          offset: const Offset(0, -4),
+        ),
+      ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Drag handle
-          Center(
-            child: Container(
-              width: 36.w,
-              height: 4.h,
-              decoration: BoxDecoration(
-                color: isDark ? Colors.white24 : Colors.black12,
-                borderRadius: BorderRadius.circular(2.r),
-              ),
-            ),
-          ),
-          SizedBox(height: 16.h),
-
           // Word Header + Pronunciation + Translate Button
           Row(
             children: [
