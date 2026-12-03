@@ -148,46 +148,52 @@ class AcademicMasteryClaimCard extends StatelessWidget {
           ),
         ),
         if (!stage1Locked && options.isNotEmpty) ...[
-          SizedBox(height: 12.h),
+          if (onToggleListenOnly != null || onToggleBlindRecall != null) ...[
+            SizedBox(height: 6.h),
+            Row(
+              children: [
+                if (onToggleListenOnly != null)
+                  Expanded(
+                    child: AcademicMasteryModeChip(
+                      key: const Key('academic_mastery_toggle_listen_btn'),
+                      icon: listenOnlyMode
+                          ? Icons.visibility_rounded
+                          : Icons.headphones_rounded,
+                      label: listenOnlyMode ? 'Show Text' : 'Listen Only',
+                      active: listenOnlyMode,
+                      primaryColor: primaryColor,
+                      onTap: onToggleListenOnly!,
+                    ),
+                  ),
+                if (onToggleListenOnly != null && onToggleBlindRecall != null)
+                  SizedBox(width: 8.w),
+                if (onToggleBlindRecall != null)
+                  Expanded(
+                    child: AcademicMasteryModeChip(
+                      key: const Key('academic_mastery_toggle_recall_btn'),
+                      icon: blindRecallMode
+                          ? Icons.grid_view_rounded
+                          : Icons.keyboard_alt_rounded,
+                      label: blindRecallMode ? 'Word Choices' : 'Spell It',
+                      active: blindRecallMode,
+                      primaryColor: primaryColor,
+                      onTap: onToggleBlindRecall!,
+                    ),
+                  ),
+              ],
+            ),
+            SizedBox(height: 4.h),
+          ] else
+            SizedBox(height: 12.h),
           Text(
-            'Step 1: Choose the word that fits the blank',
+            blindRecallMode
+                ? 'Step 1: Spell the missing word'
+                : 'Step 1: Choose the word that fits the blank',
             style: AcademicWordType.caption(
               AcademicWordPalette.secondaryText(isDark),
             ),
           ),
-          if (onToggleListenOnly != null || onToggleBlindRecall != null) ...[
-            SizedBox(height: 2.h),
-            Wrap(
-              spacing: 8.w,
-              runSpacing: 0,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                if (onToggleListenOnly != null)
-                  AcademicMasteryModeChip(
-                    key: const Key('academic_mastery_toggle_listen_btn'),
-                    icon: listenOnlyMode
-                        ? Icons.visibility_rounded
-                        : Icons.headphones_rounded,
-                    label: listenOnlyMode ? 'Show Text' : 'Listen Only',
-                    active: listenOnlyMode,
-                    primaryColor: primaryColor,
-                    onTap: onToggleListenOnly!,
-                  ),
-                if (onToggleBlindRecall != null)
-                  AcademicMasteryModeChip(
-                    key: const Key('academic_mastery_toggle_recall_btn'),
-                    icon: blindRecallMode
-                        ? Icons.grid_view_rounded
-                        : Icons.keyboard_alt_rounded,
-                    label: blindRecallMode ? 'Word Choices' : 'Spell It',
-                    active: blindRecallMode,
-                    primaryColor: primaryColor,
-                    onTap: onToggleBlindRecall!,
-                  ),
-              ],
-            ),
-          ],
-          SizedBox(height: 6.h),
+          SizedBox(height: 8.h),
           if (blindRecallMode && onSubmitBlindWord != null)
             AcademicMasteryBlindRecall(
               targetWord: quest.correctAnswer ?? quest.word ?? '',

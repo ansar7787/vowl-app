@@ -320,26 +320,31 @@ class AcademicMasteryModeChip extends StatelessWidget {
           alignment: Alignment.center,
           color: Colors.transparent,
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+            width: double.infinity,
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
             decoration: BoxDecoration(
               color: c.withValues(alpha: isDark ? 0.2 : 0.1),
-              borderRadius: BorderRadius.circular(20.r),
+              borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
                 color: c.withValues(alpha: active ? 0.55 : 0.28),
               ),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Icon(icon, size: 14.r, color: c),
-                SizedBox(width: 6.w),
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: AcademicWordType.label(c),
-                ),
-              ],
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Icon(icon, size: 15.r, color: c),
+                  SizedBox(width: 6.w),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: AcademicWordType.label(c),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

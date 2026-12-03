@@ -340,14 +340,16 @@ void main() {
           find.byKey(const Key('academic_mastery_option_0')),
         );
         expect(optBox.height, greaterThanOrEqualTo(48.0));
-        final listenBtnBox = tester.getSize(
+        final listenBtnRect = tester.getRect(
           find.byKey(const Key('academic_mastery_toggle_listen_btn')),
         );
-        expect(listenBtnBox.height, greaterThanOrEqualTo(48.0));
-        final recallBtnBox = tester.getSize(
+        expect(listenBtnRect.height, greaterThanOrEqualTo(48.0));
+        final recallBtnRect = tester.getRect(
           find.byKey(const Key('academic_mastery_toggle_recall_btn')),
         );
-        expect(recallBtnBox.height, greaterThanOrEqualTo(48.0));
+        expect(recallBtnRect.height, greaterThanOrEqualTo(48.0));
+        // Mode toggle buttons stay on the same single horizontal row (never column-wrapped)
+        expect(listenBtnRect.top, equals(recallBtnRect.top));
       },
     );
   }
