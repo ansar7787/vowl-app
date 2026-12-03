@@ -103,7 +103,7 @@ class _TopicBlueprintTreeState extends State<TopicBlueprintTree> {
           SizedBox(height: 10.h),
 
           // Contrast Insight
-          if (contrastInsight != null && contrastInsight!.isNotEmpty) ...[
+          if (contrastInsight != null && contrastInsight.isNotEmpty) ...[
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               decoration: BoxDecoration(
@@ -125,7 +125,7 @@ class _TopicBlueprintTreeState extends State<TopicBlueprintTree> {
                   SizedBox(width: 8.w),
                   Expanded(
                     child: Text(
-                      contrastInsight!,
+                      contrastInsight,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
