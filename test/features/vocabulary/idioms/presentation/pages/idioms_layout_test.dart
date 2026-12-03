@@ -26,6 +26,7 @@ import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/pages/idioms_learn_screen.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/pages/idioms_mastery_screen.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/pages/idioms_practice_screen.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_mastery_situation_card.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
 
 class _MockVocabularyBloc extends MockBloc<VocabularyEvent, VocabularyState>
@@ -318,4 +319,46 @@ void main() {
       );
     });
   }
+
+  testWidgets(
+    'Mastery swipe card fills full width, centers text, and snaps cleanly back to center',
+    (tester) async {
+      const size = Size(390, 844);
+      await verifyNoOverflowOrEllipsis(
+        tester,
+        size,
+        const IdiomsMasteryScreen(level: 8),
+      );
+
+      final situationRect = tester.getRect(
+        find.byType(IdiomsMasterySituationCard),
+      );
+      final frontCardFinder = find.byKey(
+        const ValueKey('idioms_mastery_front_card'),
+      );
+      final frontCardRect = tester.getRect(frontCardFinder);
+      final guideTextRect = tester.getRect(
+        find.text('Does this fit the sentence?'),
+      );
+
+      expect(frontCardRect.left, closeTo(situationRect.left, 1.0));
+      expect(frontCardRect.right, closeTo(situationRect.right, 1.0));
+      expect(frontCardRect.center.dx, closeTo(size.width / 2, 1.0));
+      expect(guideTextRect.center.dx, closeTo(frontCardRect.center.dx, 2.0));
+
+      // Drag right slightly below threshold -> CHOOSE stamp appears, then snaps back to center.
+      final gesture = await tester.startGesture(frontCardRect.center);
+      await gesture.moveBy(const Offset(24, 0));
+      await tester.pump();
+      await gesture.moveBy(const Offset(36, 0));
+      await tester.pump();
+      expect(find.text('CHOOSE'), findsOneWidget);
+      await gesture.up();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 220));
+
+      final snappedRect = tester.getRect(frontCardFinder);
+      expect(snappedRect.center.dx, closeTo(frontCardRect.center.dx, 1.0));
+    },
+  );
 }

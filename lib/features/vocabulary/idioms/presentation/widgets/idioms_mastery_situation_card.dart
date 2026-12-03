@@ -306,6 +306,7 @@ class IdiomsMasteryActionButtons extends StatelessWidget {
       children: [
         Expanded(
           child: ScaleButton(
+            debounceDuration: const Duration(milliseconds: 120),
             onTap: isAnswered ? null : onSwipeLeftPass,
             child: Container(
               constraints: BoxConstraints(minHeight: 52.h),
@@ -349,6 +350,7 @@ class IdiomsMasteryActionButtons extends StatelessWidget {
         SizedBox(width: 12.w),
         Expanded(
           child: ScaleButton(
+            debounceDuration: const Duration(milliseconds: 120),
             onTap: isAnswered ? null : onSwipeRightLock,
             child: Container(
               constraints: BoxConstraints(minHeight: 52.h),

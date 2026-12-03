@@ -358,7 +358,7 @@ void main() {
             await tester.ensureVisible(find.text('Skip'));
             await tester.pump();
             await tester.tap(find.text('Skip'));
-            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 150));
           }
           await tester.ensureVisible(find.text('Choose'));
           await tester.pump();

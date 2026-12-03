@@ -264,9 +264,10 @@ void main() {
         streamController.add(errState);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 600));
+        await tester.pump(const Duration(milliseconds: 50));
         expect(find.byType(GameErrorView), findsOneWidget);
         await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
       },
     );
 
@@ -287,14 +288,14 @@ void main() {
         ) {
           await tester.ensureVisible(find.text('Skip'));
           await tester.tap(find.text('Skip'));
-          await tester.pump(const Duration(milliseconds: 50));
+          await tester.pump(const Duration(milliseconds: 150));
         }
         expect(find.text('PIECE OF CAKE'), findsOneWidget);
 
         // Tap Choose on PIECE OF CAKE -> submits true
         await tester.ensureVisible(find.text('Choose'));
         await tester.tap(find.text('Choose'));
-        await tester.pump(const Duration(milliseconds: 50));
+        await tester.pump(const Duration(milliseconds: 150));
         verify(
           () => mockVocabularyBloc.add(const SubmitAnswer(true)),
         ).called(1);
