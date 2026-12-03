@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_in_app_keyboard.dart';
 
 /// Active-recall typed input for Mastery Beat 1 when Blind Recall mode is active.
 class MasteryBlindRecallInput extends StatefulWidget {
@@ -74,7 +75,11 @@ class _MasteryBlindRecallInputState extends State<MasteryBlindRecallInput> {
           TextField(
             controller: _textController,
             enabled: widget.enabled,
-            textCapitalization: TextCapitalization.characters,
+            keyboardType: TextInputType.none,
+            showCursor: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            textCapitalization: TextCapitalization.none,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _submit(),
             style: TextStyle(
@@ -168,6 +173,30 @@ class _MasteryBlindRecallInputState extends State<MasteryBlindRecallInput> {
               ),
             ],
           ),
+          if (widget.enabled) ...[
+            SizedBox(height: 10.h),
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _textController,
+              builder: (context, value, _) {
+                final isMidnight =
+                    isDark &&
+                    Theme.of(context).scaffoldBackgroundColor == Colors.black;
+                return VocabularyInAppKeyboard(
+                  onKeyTap: (ch) =>
+                      VocabularyInAppKeyboard.insertText(_textController, ch),
+                  onBackspace: () =>
+                      VocabularyInAppKeyboard.deleteBackward(_textController),
+                  onSubmit: _submit,
+                  canSubmit: value.text.trim().isNotEmpty,
+                  enabled: widget.enabled,
+                  isDark: isDark,
+                  isMidnight: isMidnight,
+                  lowercase: true,
+                  keyPrefix: 'phrasal_mastery_qwerty',
+                );
+              },
+            ),
+          ],
         ],
       ),
     );

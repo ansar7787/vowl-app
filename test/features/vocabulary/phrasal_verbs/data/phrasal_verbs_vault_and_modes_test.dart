@@ -295,4 +295,167 @@ void main() {
       expect(checkBottom, lessThanOrEqualTo(640 - 48));
     },
   );
+
+  testWidgets(
+    'MasteryBlindRecallInput uses VocabularyInAppKeyboard (TextInputType.none) and submits uppercase',
+    (tester) async {
+      String? submitted;
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(390, 844),
+          builder: (_, _) => MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: MasteryBlindRecallInput(
+                  primaryColor: Colors.teal,
+                  enabled: true,
+                  onSubmitParticle: (p) => submitted = p,
+                  onSwitchToChips: () {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.keyboardType, TextInputType.none);
+
+      await tester.ensureVisible(
+        find.byKey(const Key('phrasal_mastery_qwerty_u')),
+      );
+      await tester.tap(find.byKey(const Key('phrasal_mastery_qwerty_u')));
+      await tester.tap(find.byKey(const Key('phrasal_mastery_qwerty_x')));
+      await tester.tap(
+        find.byKey(const Key('phrasal_mastery_qwerty_backspace')),
+      );
+      await tester.tap(find.byKey(const Key('phrasal_mastery_qwerty_p')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('phrasal_mastery_qwerty_submit')));
+      await tester.pump();
+
+      expect(submitted, 'UP');
+    },
+  );
+
+  testWidgets(
+    'LearnVaultQuizSheet types multi-word phrase via VocabularyInAppKeyboard with Spacebar',
+    (tester) async {
+      String? mastered;
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(390, 844),
+          builder: (_, _) => MaterialApp(
+            home: Scaffold(
+              body: LearnVaultQuizSheet(
+                entries: const [
+                  TrickyVerbEntry(
+                    phrase: 'WAKE UP',
+                    clue: 'awaken',
+                    example: 'Please wake up early.',
+                    level: 1,
+                    misses: 1,
+                  ),
+                ],
+                primaryColor: Colors.teal,
+                onSpeak: (_) {},
+                onMastered: (p) => mastered = p,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.keyboardType, TextInputType.none);
+      expect(field.autocorrect, isFalse);
+      expect(field.enableSuggestions, isFalse);
+
+      for (final keySuffix in ['w', 'a', 'k', 'e', 'space', 'u', 'p']) {
+        final keyFinder = find.byKey(Key('phrasal_vault_qwerty_$keySuffix'));
+        await tester.ensureVisible(keyFinder);
+        await tester.tap(keyFinder);
+        await tester.pump();
+      }
+      await tester.tap(find.byKey(const Key('phrasal_vault_qwerty_submit')));
+      await tester.pump();
+
+      expect(mastered, 'WAKE UP');
+    },
+  );
+
+  testWidgets(
+    'In-app keyboards render without overflow at 320x568 1.5x text scale and support apostrophe/hyphen',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(
+            size: Size(320, 568),
+            textScaler: TextScaler.linear(1.5),
+          ),
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder: (_, _) => MaterialApp(
+              home: Scaffold(
+                body: LearnVaultQuizSheet(
+                  entries: const [
+                    TrickyVerbEntry(
+                      phrase: "DON'T-GIVE",
+                      clue: 'persist',
+                      example: 'Never give in.',
+                      level: 1,
+                      misses: 1,
+                    ),
+                  ],
+                  primaryColor: Colors.teal,
+                  onSpeak: (_) {},
+                  onMastered: (_) {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+
+      for (final suffix in ['d', 'o', 'n', 'apostrophe', 't', 'hyphen', 'g']) {
+        final finder = find.byKey(Key('phrasal_vault_qwerty_$suffix'));
+        await tester.ensureVisible(finder);
+        await tester.tap(finder);
+        await tester.pump();
+      }
+      final vaultField = tester.widget<TextField>(find.byType(TextField));
+      expect(vaultField.controller?.text, "don't-g");
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(
+            size: Size(320, 568),
+            textScaler: TextScaler.linear(1.5),
+          ),
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder: (_, _) => MaterialApp(
+              home: Scaffold(
+                body: SingleChildScrollView(
+                  child: MasteryBlindRecallInput(
+                    primaryColor: Colors.teal,
+                    enabled: true,
+                    onSubmitParticle: (_) {},
+                    onSwitchToChips: () {},
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

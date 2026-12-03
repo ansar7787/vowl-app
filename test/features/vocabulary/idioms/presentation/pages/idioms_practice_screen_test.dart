@@ -299,5 +299,122 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Start test'), findsOneWidget);
     });
+
+    testWidgets(
+      'Recall mode types multi-word idiom using in-app QWERTY keyboard with Spacebar',
+      (tester) async {
+        const blindJson = '''
+        {
+          "gameType": "idioms",
+          "phase": "practice",
+          "quests": [
+            {
+              "id": "P_KB",
+              "level": 1,
+              "cefr": "A2",
+              "difficulty": 1,
+              "word": "HOT TEA",
+              "exercises": [
+                {
+                  "exerciseType": "blindRecall",
+                  "interactionType": "typeRecall",
+                  "word": "HOT TEA",
+                  "question": "Type the phrase:",
+                  "sentencePrefix": "Enjoy some",
+                  "sentenceSuffix": ".",
+                  "correctAnswer": "HOT TEA",
+                  "hint": "Two short words.",
+                  "feedbackIfWrong": "Say hot tea."
+                }
+              ]
+            }
+          ]
+        }
+        ''';
+
+        await tester.pumpWidget(
+          wrap(
+            IdiomsPracticeScreen(
+              level: 1,
+              assetLoader: (_) async => blindJson,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final field = tester.widget<TextField>(find.byType(TextField));
+        expect(field.keyboardType, TextInputType.none);
+        expect(field.autocorrect, isFalse);
+        expect(field.enableSuggestions, isFalse);
+
+        for (final suffix in ['h', 'o', 't', 'space', 't', 'e', 'a']) {
+          final keyFinder = find.byKey(Key('idioms_blind_qwerty_$suffix'));
+          await tester.ensureVisible(keyFinder);
+          await tester.tap(keyFinder);
+          await tester.pump();
+        }
+
+        await tester.tap(find.byKey(const Key('idioms_blind_qwerty_submit')));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Start test'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Recall mode with in-app keyboard renders cleanly on 320x568 at 1.4x text scale',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1.0;
+        tester.platformDispatcher.textScaleFactorTestValue = 1.4;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+        const blindJson = '''
+        {
+          "gameType": "idioms",
+          "phase": "practice",
+          "quests": [
+            {
+              "id": "P_SM",
+              "level": 1,
+              "cefr": "A2",
+              "difficulty": 1,
+              "word": "HOT TEA",
+              "exercises": [
+                {
+                  "exerciseType": "blindRecall",
+                  "interactionType": "typeRecall",
+                  "word": "HOT TEA",
+                  "question": "Type the phrase:",
+                  "sentencePrefix": "Enjoy some",
+                  "sentenceSuffix": ".",
+                  "correctAnswer": "HOT TEA",
+                  "hint": "Two short words.",
+                  "feedbackIfWrong": "Say hot tea."
+                }
+              ]
+            }
+          ]
+        }
+        ''';
+
+        await tester.pumpWidget(
+          wrap(
+            IdiomsPracticeScreen(
+              level: 1,
+              assetLoader: (_) async => blindJson,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(
+          find.byKey(const Key('idioms_blind_qwerty_space')),
+          findsOneWidget,
+        );
+      },
+    );
   });
 }

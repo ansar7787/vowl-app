@@ -5,6 +5,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/data/phrasal_verbs_vault_store.dart';
 import 'package:vowl/features/vocabulary/phrasal_verbs/presentation/widgets/phrasal_translate_bar.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_bottom_sheet_frame.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_in_app_keyboard.dart';
 
 /// Focused mini-quiz sheet for reviewing saved tricky phrasal verbs.
 class LearnVaultQuizSheet extends StatefulWidget {
@@ -191,7 +192,12 @@ class _LearnVaultQuizSheetState extends State<LearnVaultQuizSheet> {
             SizedBox(height: 12.h),
             TextField(
               controller: _controller,
-              textCapitalization: TextCapitalization.characters,
+              enabled: _isCorrect != true,
+              keyboardType: TextInputType.none,
+              showCursor: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              textCapitalization: TextCapitalization.none,
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _checkAnswer(),
               style: TextStyle(
@@ -300,6 +306,30 @@ class _LearnVaultQuizSheetState extends State<LearnVaultQuizSheet> {
                 ],
               ],
             ),
+            if (_isCorrect != true) ...[
+              SizedBox(height: 10.h),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _controller,
+                builder: (context, value, _) {
+                  final isMidnight =
+                      isDark &&
+                      Theme.of(context).scaffoldBackgroundColor == Colors.black;
+                  return VocabularyInAppKeyboard(
+                    onKeyTap: (ch) =>
+                        VocabularyInAppKeyboard.insertText(_controller, ch),
+                    onBackspace: () =>
+                        VocabularyInAppKeyboard.deleteBackward(_controller),
+                    onSubmit: _checkAnswer,
+                    canSubmit: value.text.trim().isNotEmpty,
+                    isDark: isDark,
+                    isMidnight: isMidnight,
+                    lowercase: true,
+                    showSpaceRow: true,
+                    keyPrefix: 'phrasal_vault_qwerty',
+                  );
+                },
+              ),
+            ],
           ],
         ),
       ),

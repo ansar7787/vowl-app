@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/in_app_qwerty_keyboard.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/theme/contextual_usage_tokens.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_in_app_keyboard.dart';
 
 /// Active recall typing input for Practice Step 2 using a zero-lag in-app
 /// QWERTY keyboard (disabling OS autocomplete cheats) plus a first-letter hint
@@ -43,40 +43,6 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
     widget.onSubmit(text);
   }
 
-  void _insertLetter(String letter) {
-    final current = _ctrl.text;
-    final sel = _ctrl.selection;
-    final start = sel.isValid ? sel.start : current.length;
-    final end = sel.isValid ? sel.end : current.length;
-    final nextText = current.replaceRange(start, end, letter);
-    _ctrl.value = TextEditingValue(
-      text: nextText,
-      selection: TextSelection.collapsed(offset: start + letter.length),
-    );
-  }
-
-  void _deleteBackward() {
-    final current = _ctrl.text;
-    if (current.isEmpty) return;
-    final sel = _ctrl.selection;
-    final start = sel.isValid ? sel.start : current.length;
-    final end = sel.isValid ? sel.end : current.length;
-    if (start != end) {
-      final nextText = current.replaceRange(start, end, '');
-      _ctrl.value = TextEditingValue(
-        text: nextText,
-        selection: TextSelection.collapsed(offset: start),
-      );
-      return;
-    }
-    if (start <= 0) return;
-    final nextText = current.replaceRange(start - 1, start, '');
-    _ctrl.value = TextEditingValue(
-      text: nextText,
-      selection: TextSelection.collapsed(offset: start - 1),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final isMidnight =
@@ -102,6 +68,9 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
                     controller: _ctrl,
                     keyboardType: TextInputType.none,
                     showCursor: true,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    textCapitalization: TextCapitalization.none,
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => _handleCheck(),
                     style: ContextualUsageTokens.title(
@@ -168,17 +137,16 @@ class _PracticeSeamRecallInputState extends State<PracticeSeamRecallInput> {
               ],
             ),
             SizedBox(height: 10.h),
-            MediaQuery.withClampedTextScaling(
-              maxScaleFactor: 1.15,
-              child: InAppQwertyKeyboard(
-                onKeyTap: _insertLetter,
-                onBackspace: _deleteBackward,
-                onSubmit: _handleCheck,
-                canSubmit: hasText,
-                isDark: widget.isDark,
-                isMidnight: isMidnight,
-                lowercase: true,
-              ),
+            VocabularyInAppKeyboard(
+              onKeyTap: (letter) =>
+                  VocabularyInAppKeyboard.insertText(_ctrl, letter),
+              onBackspace: () =>
+                  VocabularyInAppKeyboard.deleteBackward(_ctrl),
+              onSubmit: _handleCheck,
+              canSubmit: hasText,
+              isDark: widget.isDark,
+              isMidnight: isMidnight,
+              lowercase: true,
             ),
             if (widget.onShowChoices != null) ...[
               SizedBox(height: 6.h),

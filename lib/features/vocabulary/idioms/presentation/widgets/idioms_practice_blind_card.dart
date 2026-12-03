@@ -7,6 +7,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_practice_controller.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_practice_chrome.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_in_app_keyboard.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 
 /// Practice Phase Drill 3: "Recall" — produce the idiom without seeing options.
@@ -177,6 +178,11 @@ class _IdiomsPracticeBlindCardState extends State<IdiomsPracticeBlindCard> {
                   TextField(
                     controller: _textController,
                     enabled: !(widget.hasChecked && widget.isCorrect),
+                    keyboardType: TextInputType.none,
+                    showCursor: true,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    textCapitalization: TextCapitalization.none,
                     textInputAction: TextInputAction.done,
                     onChanged: widget.onTypedChanged,
                     onSubmitted: (_) => widget.onSubmitInput(),
@@ -192,6 +198,36 @@ class _IdiomsPracticeBlindCardState extends State<IdiomsPracticeBlindCard> {
               ),
             ),
           ),
+          if (!(widget.hasChecked && widget.isCorrect)) ...[
+            SizedBox(height: 12.h),
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _textController,
+              builder: (context, value, _) {
+                final isMidnight =
+                    isDark &&
+                    Theme.of(context).scaffoldBackgroundColor == Colors.black;
+                return VocabularyInAppKeyboard(
+                  onKeyTap: (ch) => VocabularyInAppKeyboard.insertText(
+                    _textController,
+                    ch,
+                    onChanged: widget.onTypedChanged,
+                  ),
+                  onBackspace: () => VocabularyInAppKeyboard.deleteBackward(
+                    _textController,
+                    onChanged: widget.onTypedChanged,
+                  ),
+                  onSubmit: widget.onSubmitInput,
+                  canSubmit: value.text.trim().isNotEmpty,
+                  enabled: !(widget.hasChecked && widget.isCorrect),
+                  isDark: isDark,
+                  isMidnight: isMidnight,
+                  lowercase: true,
+                  showSpaceRow: true,
+                  keyPrefix: 'idioms_blind_qwerty',
+                );
+              },
+            ),
+          ],
           if (widget.hasChecked && widget.feedbackText != null) ...[
             SizedBox(height: 12.h),
             IdiomsPracticeFeedbackBanner(
