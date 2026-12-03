@@ -255,6 +255,7 @@ class AcademicMasteryListenPrompt extends StatelessWidget {
                 minWidth: AcademicWordConstants.minTouchTarget,
                 minHeight: AcademicWordConstants.minTouchTarget,
               ),
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: primaryColor.withValues(alpha: isDark ? 0.22 : 0.12),
                 borderRadius: BorderRadius.circular(
@@ -278,6 +279,70 @@ class AcademicMasteryListenPrompt extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Sleek centered mode-toggle pill (`Listen Only` / `Spell It`) keeping 48dp hit target.
+class AcademicMasteryModeChip extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool active;
+  final Color primaryColor;
+  final VoidCallback onTap;
+
+  const AcademicMasteryModeChip({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.primaryColor,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final c = active ? AcademicWordPalette.infoIndigo : primaryColor;
+    return Semantics(
+      button: true,
+      toggled: active,
+      label: label,
+      child: ScaleButton(
+        debounceDuration: const Duration(milliseconds: 120),
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(
+            minWidth: AcademicWordConstants.minTouchTarget,
+            minHeight: AcademicWordConstants.minTouchTarget,
+          ),
+          alignment: Alignment.center,
+          color: Colors.transparent,
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+            decoration: BoxDecoration(
+              color: c.withValues(alpha: isDark ? 0.2 : 0.1),
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(
+                color: c.withValues(alpha: active ? 0.55 : 0.28),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(icon, size: 14.r, color: c),
+                SizedBox(width: 6.w),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: AcademicWordType.label(c),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

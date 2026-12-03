@@ -340,6 +340,14 @@ void main() {
           find.byKey(const Key('academic_mastery_option_0')),
         );
         expect(optBox.height, greaterThanOrEqualTo(48.0));
+        final listenBtnBox = tester.getSize(
+          find.byKey(const Key('academic_mastery_toggle_listen_btn')),
+        );
+        expect(listenBtnBox.height, greaterThanOrEqualTo(48.0));
+        final recallBtnBox = tester.getSize(
+          find.byKey(const Key('academic_mastery_toggle_recall_btn')),
+        );
+        expect(recallBtnBox.height, greaterThanOrEqualTo(48.0));
       },
     );
   }
