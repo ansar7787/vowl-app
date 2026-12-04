@@ -67,7 +67,9 @@ class SignUpNameInput extends StatelessWidget {
               }
             },
             textInputAction: TextInputAction.next,
+            textCapitalization: TextCapitalization.words,
             keyboardType: TextInputType.name,
+            scrollPadding: EdgeInsets.only(bottom: 120.h),
             inputFormatters: [
               FilteringTextInputFormatter.allow(
                 RegExp(r"[\p{L}\s\-']", unicode: true),
@@ -158,6 +160,7 @@ class SignUpEmailInput extends StatelessWidget {
             autofillHints: const [AutofillHints.email],
             autocorrect: false,
             enableSuggestions: false,
+            scrollPadding: EdgeInsets.only(bottom: 120.h),
             style: TextStyle(color: contrastColor),
             decoration: buildAuthDecoration(
               context: context,
@@ -246,6 +249,7 @@ class SignUpPasswordInput extends StatelessWidget {
                 autocorrect: false,
                 enableSuggestions: false,
                 maxLength: 128,
+                scrollPadding: EdgeInsets.only(bottom: 120.h),
                 buildCounter:
                     (
                       context, {

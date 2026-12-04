@@ -77,6 +77,7 @@ class LoginEmailInput extends StatelessWidget {
             autofillHints: const [AutofillHints.email],
             autocorrect: false,
             enableSuggestions: false,
+            scrollPadding: EdgeInsets.only(bottom: 120.h),
             style: TextStyle(color: contrastColor),
             decoration: buildAuthDecoration(
               context: context,
@@ -159,6 +160,7 @@ class LoginPasswordInput extends StatelessWidget {
             autocorrect: false,
             enableSuggestions: false,
             maxLength: 128,
+            scrollPadding: EdgeInsets.only(bottom: 120.h),
             buildCounter:
                 (
                   context, {
@@ -280,6 +282,7 @@ class GoogleLoginButton extends StatelessWidget {
             onPressed: state.isSubmitting
                 ? null
                 : () {
+                    FocusManager.instance.primaryFocus?.unfocus();
                     if (onValidate != null && !onValidate!()) {
                       onValidationError?.call();
                       return;

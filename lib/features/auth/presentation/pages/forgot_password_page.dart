@@ -56,6 +56,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
   final ValueNotifier<int> _emailShake = ValueNotifier(0);
 
   void _submitForm(BuildContext context) {
+    FocusManager.instance.primaryFocus?.unfocus();
     if (_formKey.currentState?.validate() ?? false) {
       TextInput.finishAutofillContext();
       context.read<ForgotPasswordCubit>().sendPasswordResetEmail();
@@ -142,6 +143,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                               builder: (context, constraints) {
                                 return SingleChildScrollView(
                                   physics: const BouncingScrollPhysics(),
+                                  keyboardDismissBehavior:
+                                      ScrollViewKeyboardDismissBehavior.onDrag,
                                   padding: EdgeInsets.only(
                                     bottom:
                                         MediaQuery.of(
@@ -158,191 +161,201 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                                         horizontal: AppSpacing.spacious,
                                         vertical: 10.h,
                                       ),
-                                      child: Form(
-                                        key: _formKey,
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            AuthBrandHeader(
-                                              title: context.tr(
-                                                'auth.reset_password_title',
-                                                fallback: 'Reset your password',
+                                      child: AutofillGroup(
+                                        child: Form(
+                                          key: _formKey,
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              AuthBrandHeader(
+                                                title: context.tr(
+                                                  'auth.reset_password_title',
+                                                  fallback:
+                                                      'Reset your password',
+                                                ),
+                                                subtitle: context.tr(
+                                                  'auth_companion.default_forgot',
+                                                  fallback:
+                                                      'We will send a secure recovery link',
+                                                ),
                                               ),
-                                              defaultSubtitle: context.tr(
-                                                'auth_companion.default_forgot',
-                                                fallback:
-                                                    'We will send a secure recovery link',
-                                              ),
-                                              emailFocus: _emailFocus,
-                                              emailFocusedSubtitle: context.tr(
-                                                'auth_companion.email_focus_forgot',
-                                                fallback:
-                                                    'Enter the email linked to your account',
-                                              ),
-                                            ),
-                                            SizedBox(height: 24.h),
-                                            HolographicCard(
-                                              borderRadius: 28,
-                                              child: state.isSuccess
-                                                  ? Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .stretch,
-                                                      children: [
-                                                        Icon(
-                                                          Icons
-                                                              .mark_email_read_outlined,
-                                                          size: 64.sp,
-                                                          color: Colors
-                                                              .greenAccent,
-                                                        ),
-                                                        SizedBox(height: 16.h),
-                                                        Text(
-                                                          context.tr(
-                                                            'auth.reset_link_sent_title',
-                                                            fallback:
-                                                                'Check your email',
+                                              SizedBox(height: 24.h),
+                                              HolographicCard(
+                                                borderRadius: 28,
+                                                child: state.isSuccess
+                                                    ? Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .stretch,
+                                                        children: [
+                                                          Icon(
+                                                            Icons
+                                                                .mark_email_read_outlined,
+                                                            size: 64.sp,
+                                                            color: Colors
+                                                                .greenAccent,
                                                           ),
-                                                          style: TextStyle(
-                                                            fontFamily:
-                                                                'Outfit',
-                                                            fontSize: 24.sp,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color:
-                                                                contrastColor,
+                                                          SizedBox(
+                                                            height: 16.h,
                                                           ),
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                        ),
-                                                        SizedBox(height: 16.h),
-                                                        Text(
-                                                          context.tr(
-                                                            'auth.reset_link_sent_desc',
-                                                            fallback:
-                                                                'We have sent a password reset link to your email address.',
+                                                          Text(
+                                                            context.tr(
+                                                              'auth.reset_link_sent_title',
+                                                              fallback:
+                                                                  'Check your email',
+                                                            ),
+                                                            style: TextStyle(
+                                                              fontFamily:
+                                                                  'Outfit',
+                                                              fontSize: 24.sp,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                              color:
+                                                                  contrastColor,
+                                                            ),
+                                                            textAlign: TextAlign
+                                                                .center,
                                                           ),
-                                                          style: TextStyle(
-                                                            fontFamily:
-                                                                'Outfit',
-                                                            fontSize: 14.sp,
-                                                            color: contrastColor
-                                                                .withValues(
-                                                                  alpha: 0.8,
+                                                          SizedBox(
+                                                            height: 16.h,
+                                                          ),
+                                                          Text(
+                                                            context.tr(
+                                                              'auth.reset_link_sent_desc',
+                                                              fallback:
+                                                                  'We have sent a password reset link to your email address.',
+                                                            ),
+                                                            style: TextStyle(
+                                                              fontFamily:
+                                                                  'Outfit',
+                                                              fontSize: 14.sp,
+                                                              color: contrastColor
+                                                                  .withValues(
+                                                                    alpha: 0.8,
+                                                                  ),
+                                                              height: 1.5,
+                                                            ),
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                          ),
+                                                          SizedBox(
+                                                            height: 32.h,
+                                                          ),
+                                                          ElevatedButton(
+                                                            onPressed: () {
+                                                              if (context
+                                                                  .canPop()) {
+                                                                context.pop();
+                                                              } else {
+                                                                context.go(
+                                                                  AppRouter
+                                                                      .loginRoute,
+                                                                );
+                                                              }
+                                                            },
+                                                            style: ElevatedButton.styleFrom(
+                                                              minimumSize:
+                                                                  const Size(
+                                                                    double
+                                                                        .infinity,
+                                                                    56,
+                                                                  ),
+                                                            ),
+                                                            child: FittedBox(
+                                                              fit: BoxFit
+                                                                  .scaleDown,
+                                                              child: Text(
+                                                                context.tr(
+                                                                  'auth.back_to_login',
+                                                                  fallback:
+                                                                      'Back to Login',
                                                                 ),
-                                                            height: 1.5,
-                                                          ),
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                        ),
-                                                        SizedBox(height: 32.h),
-                                                        ElevatedButton(
-                                                          onPressed: () {
-                                                            if (context
-                                                                .canPop()) {
-                                                              context.pop();
-                                                            } else {
-                                                              context.go(
-                                                                AppRouter
-                                                                    .loginRoute,
-                                                              );
-                                                            }
-                                                          },
-                                                          style: ElevatedButton.styleFrom(
-                                                            minimumSize:
-                                                                const Size(
-                                                                  double
-                                                                      .infinity,
-                                                                  56,
-                                                                ),
-                                                          ),
-                                                          child: FittedBox(
-                                                            fit: BoxFit
-                                                                .scaleDown,
-                                                            child: Text(
-                                                              context.tr(
-                                                                'auth.back_to_login',
-                                                                fallback:
-                                                                    'Back to Login',
                                                               ),
                                                             ),
                                                           ),
-                                                        ),
-                                                      ],
-                                                    )
-                                                  : Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .stretch,
-                                                      children: [
-                                                        Text(
-                                                          context.tr(
-                                                            'auth.forgot_password_instructions',
-                                                            fallback:
-                                                                'Enter your email address and we will send you a link to reset your password.',
+                                                        ],
+                                                      )
+                                                    : Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .stretch,
+                                                        children: [
+                                                          Text(
+                                                            context.tr(
+                                                              'auth.forgot_password_instructions',
+                                                              fallback:
+                                                                  'Enter your email address and we will send you a link to reset your password.',
+                                                            ),
+                                                            style: TextStyle(
+                                                              fontFamily:
+                                                                  'Outfit',
+                                                              fontSize: 14.sp,
+                                                              color: contrastColor
+                                                                  .withValues(
+                                                                    alpha: 0.8,
+                                                                  ),
+                                                              height: 1.5,
+                                                            ),
+                                                            textAlign: TextAlign
+                                                                .center,
                                                           ),
-                                                          style: TextStyle(
-                                                            fontFamily:
-                                                                'Outfit',
-                                                            fontSize: 14.sp,
-                                                            color: contrastColor
-                                                                .withValues(
-                                                                  alpha: 0.8,
-                                                                ),
-                                                            height: 1.5,
+                                                          SizedBox(
+                                                            height: 32.h,
                                                           ),
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                        ),
-                                                        SizedBox(height: 32.h),
-                                                        ValueListenableBuilder<
-                                                          int
-                                                        >(
-                                                          valueListenable:
-                                                              _emailShake,
-                                                          builder:
-                                                              (
-                                                                context,
-                                                                shakeCount,
-                                                                child,
-                                                              ) {
-                                                                return ShakeableWrapper(
-                                                                  shakeCount:
-                                                                      shakeCount,
-                                                                  child: child!,
-                                                                );
-                                                              },
-                                                          child: ForgotPasswordEmailInput(
-                                                            fieldKey: _emailKey,
-                                                            focusNode:
-                                                                _emailFocus,
-                                                            contrastColor:
-                                                                contrastColor,
-                                                            onSubmitted: () =>
+                                                          ValueListenableBuilder<
+                                                            int
+                                                          >(
+                                                            valueListenable:
+                                                                _emailShake,
+                                                            builder:
+                                                                (
+                                                                  context,
+                                                                  shakeCount,
+                                                                  child,
+                                                                ) {
+                                                                  return ShakeableWrapper(
+                                                                    shakeCount:
+                                                                        shakeCount,
+                                                                    child:
+                                                                        child!,
+                                                                  );
+                                                                },
+                                                            child: ForgotPasswordEmailInput(
+                                                              fieldKey:
+                                                                  _emailKey,
+                                                              focusNode:
+                                                                  _emailFocus,
+                                                              contrastColor:
+                                                                  contrastColor,
+                                                              onSubmitted: () =>
+                                                                  _submitForm(
+                                                                    context,
+                                                                  ),
+                                                            ),
+                                                          ),
+                                                          SizedBox(
+                                                            height: 24.h,
+                                                          ),
+                                                          SendResetLinkButton(
+                                                            isSubmitting: state
+                                                                .isSubmitting,
+                                                            onPressed: () =>
                                                                 _submitForm(
                                                                   context,
                                                                 ),
                                                           ),
-                                                        ),
-                                                        SizedBox(height: 24.h),
-                                                        SendResetLinkButton(
-                                                          isSubmitting: state
-                                                              .isSubmitting,
-                                                          onPressed: () =>
-                                                              _submitForm(
-                                                                context,
-                                                              ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                            ),
-                                            SizedBox(height: 16.h),
-                                            RememberPasswordFooter(
-                                              secondaryColor: secondaryColor,
-                                            ),
-                                            SizedBox(height: 24.h),
-                                          ],
+                                                        ],
+                                                      ),
+                                              ),
+                                              SizedBox(height: 16.h),
+                                              RememberPasswordFooter(
+                                                secondaryColor: secondaryColor,
+                                              ),
+                                              SizedBox(height: 24.h),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),

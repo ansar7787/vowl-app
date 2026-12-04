@@ -31,6 +31,7 @@ void main() {
     sl.registerFactory<LoginCubit>(() => mockLoginCubit);
 
     when(() => mockLoginCubit.state).thenReturn(const LoginState());
+    when(() => mockLoginCubit.logInWithGoogle()).thenAnswer((_) async {});
     when(() => mockAuthBloc.state).thenReturn(const AuthState.unknown());
     when(
       () => mockThemeCubit.state,
@@ -73,7 +74,7 @@ void main() {
     expect(find.text('Continue with Google'), findsOneWidget);
   });
 
-  testWidgets('should show focus-reactive subtitle when focusing inputs', (
+  testWidgets('should keep header static and dismiss keyboard on button tap', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(800, 600);
@@ -84,18 +85,28 @@ void main() {
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pump();
 
-    expect(
-      find.text('Sign in to continue your English progress'),
-      findsOneWidget,
-    );
+    expect(find.text('Sign in to continue your progress'), findsOneWidget);
 
     final fields = find.byType(TextFormField);
     await tester.tap(fields.at(1));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
 
-    expect(find.text('Credentials are encrypted end-to-end'), findsOneWidget);
-    expect(find.byIcon(Icons.verified_user_outlined), findsOneWidget);
+    expect(find.text('Sign in to continue your progress'), findsOneWidget);
+    expect(FocusManager.instance.primaryFocus is FocusScopeNode, isFalse);
+
+    await tester.tap(find.text('Log In').last);
+    await tester.pump();
+
+    expect(FocusManager.instance.primaryFocus is FocusScopeNode, isTrue);
+
+    await tester.tap(fields.at(0));
+    await tester.pump();
+    expect(FocusManager.instance.primaryFocus is FocusScopeNode, isFalse);
+
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pump();
+
+    expect(FocusManager.instance.primaryFocus is FocusScopeNode, isTrue);
   });
 
   testWidgets('should show error message when LoginState has error', (

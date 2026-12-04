@@ -82,6 +82,7 @@ class ForgotPasswordEmailInput extends StatelessWidget {
         autofillHints: const [AutofillHints.email],
         autocorrect: false,
         enableSuggestions: false,
+        scrollPadding: const EdgeInsets.only(bottom: 120),
         style: TextStyle(color: contrastColor),
         decoration: buildAuthDecoration(
           context: context,
@@ -189,6 +190,7 @@ class RememberPasswordFooter extends StatelessWidget {
         ),
         TextButton(
           onPressed: () {
+            FocusManager.instance.primaryFocus?.unfocus();
             if (context.canPop()) {
               context.pop();
             } else {

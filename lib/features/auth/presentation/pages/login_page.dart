@@ -55,6 +55,7 @@ class _LoginViewState extends State<LoginView> {
   final ValueNotifier<int> _passwordShake = ValueNotifier(0);
 
   void _submitForm(BuildContext context) {
+    FocusManager.instance.primaryFocus?.unfocus();
     if (_formKey.currentState?.validate() ?? false) {
       TextInput.finishAutofillContext();
       context.read<LoginCubit>().logInWithCredentials();
@@ -177,6 +178,8 @@ class _LoginViewState extends State<LoginView> {
                               builder: (context, constraints) {
                                 return SingleChildScrollView(
                                   physics: const BouncingScrollPhysics(),
+                                  keyboardDismissBehavior:
+                                      ScrollViewKeyboardDismissBehavior.onDrag,
                                   padding: EdgeInsets.only(
                                     bottom:
                                         MediaQuery.of(
@@ -193,210 +196,217 @@ class _LoginViewState extends State<LoginView> {
                                         horizontal: AppSpacing.spacious,
                                         vertical: 10.h,
                                       ),
-                                      child: Form(
-                                        key: _formKey,
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            AuthBrandHeader(
-                                              title: context.tr(
-                                                'auth.welcome_back_title',
-                                                fallback: 'Welcome back',
+                                      child: AutofillGroup(
+                                        child: Form(
+                                          key: _formKey,
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              AuthBrandHeader(
+                                                title: context.tr(
+                                                  'auth.welcome_back_title',
+                                                  fallback: 'Welcome back',
+                                                ),
+                                                subtitle: context.tr(
+                                                  'auth_companion.default_login',
+                                                  fallback:
+                                                      'Sign in to continue your progress',
+                                                ),
                                               ),
-                                              defaultSubtitle: context.tr(
-                                                'auth_companion.default_login',
-                                                fallback:
-                                                    'Sign in to continue your English progress',
-                                              ),
-                                              emailFocus: _emailFocus,
-                                              passwordFocus: _passwordFocus,
-                                              emailFocusedSubtitle: context.tr(
-                                                'auth_companion.email_focus_signin',
-                                                fallback:
-                                                    'Enter the email linked to your account',
-                                              ),
-                                              passwordFocusedSubtitle: context.tr(
-                                                'auth_companion.password_focus',
-                                                fallback:
-                                                    'Credentials are encrypted end-to-end',
-                                              ),
-                                            ),
-                                            SizedBox(height: 24.h),
-                                            HolographicCard(
-                                              borderRadius: 28,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.stretch,
-                                                children: [
-                                                  ValueListenableBuilder<int>(
-                                                    valueListenable:
-                                                        _emailShake,
-                                                    builder:
-                                                        (
-                                                          context,
-                                                          shakeCount,
-                                                          child,
-                                                        ) {
-                                                          return ShakeableWrapper(
-                                                            shakeCount:
-                                                                shakeCount,
-                                                            child: child!,
-                                                          );
-                                                        },
-                                                    child: LoginEmailInput(
-                                                      fieldKey: _emailKey,
-                                                      focusNode: _emailFocus,
-                                                      onSubmitted: () =>
-                                                          _passwordFocus
-                                                              .requestFocus(),
+                                              SizedBox(height: 24.h),
+                                              HolographicCard(
+                                                borderRadius: 28,
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment
+                                                          .stretch,
+                                                  children: [
+                                                    ValueListenableBuilder<int>(
+                                                      valueListenable:
+                                                          _emailShake,
+                                                      builder:
+                                                          (
+                                                            context,
+                                                            shakeCount,
+                                                            child,
+                                                          ) {
+                                                            return ShakeableWrapper(
+                                                              shakeCount:
+                                                                  shakeCount,
+                                                              child: child!,
+                                                            );
+                                                          },
+                                                      child: LoginEmailInput(
+                                                        fieldKey: _emailKey,
+                                                        focusNode: _emailFocus,
+                                                        onSubmitted: () =>
+                                                            _passwordFocus
+                                                                .requestFocus(),
+                                                      ),
                                                     ),
-                                                  ),
-                                                  SizedBox(height: 16.h),
-                                                  ValueListenableBuilder<int>(
-                                                    valueListenable:
-                                                        _passwordShake,
-                                                    builder:
-                                                        (
-                                                          context,
-                                                          shakeCount,
-                                                          child,
-                                                        ) {
-                                                          return ShakeableWrapper(
-                                                            shakeCount:
-                                                                shakeCount,
-                                                            child: child!,
+                                                    SizedBox(height: 16.h),
+                                                    ValueListenableBuilder<int>(
+                                                      valueListenable:
+                                                          _passwordShake,
+                                                      builder:
+                                                          (
+                                                            context,
+                                                            shakeCount,
+                                                            child,
+                                                          ) {
+                                                            return ShakeableWrapper(
+                                                              shakeCount:
+                                                                  shakeCount,
+                                                              child: child!,
+                                                            );
+                                                          },
+                                                      child: LoginPasswordInput(
+                                                        fieldKey: _passwordKey,
+                                                        focusNode:
+                                                            _passwordFocus,
+                                                        onSubmitted: () =>
+                                                            _submitForm(
+                                                              context,
+                                                            ),
+                                                      ),
+                                                    ),
+                                                    Align(
+                                                      // AlignmentDirectional.centerEnd,
+                                                      // not Alignment.centerRight —
+                                                      // the latter is a physical
+                                                      // (non-mirroring) alignment
+                                                      // that would stay pinned to
+                                                      // the visual right even in
+                                                      // Arabic, where this link
+                                                      // should sit on the visual
+                                                      // left (the "end" of the
+                                                      // line in an RTL layout).
+                                                      alignment:
+                                                          AlignmentDirectional
+                                                              .centerEnd,
+                                                      child: TextButton(
+                                                        onPressed: () {
+                                                          FocusManager
+                                                              .instance
+                                                              .primaryFocus
+                                                              ?.unfocus();
+                                                          context.push(
+                                                            AppRouter
+                                                                .forgotPasswordRoute,
                                                           );
                                                         },
-                                                    child: LoginPasswordInput(
-                                                      fieldKey: _passwordKey,
-                                                      focusNode: _passwordFocus,
-                                                      onSubmitted: () =>
+                                                        style: TextButton.styleFrom(
+                                                          minimumSize:
+                                                              const Size(
+                                                                48,
+                                                                48,
+                                                              ),
+                                                          splashFactory: NoSplash
+                                                              .splashFactory,
+                                                          overlayColor: Colors
+                                                              .transparent,
+                                                        ),
+                                                        child: FittedBox(
+                                                          fit: BoxFit.scaleDown,
+                                                          child: Text(
+                                                            context.tr(
+                                                              'auth.forgot_password_question',
+                                                              fallback:
+                                                                  'Forgot your password?',
+                                                            ),
+                                                            style:
+                                                                const TextStyle(
+                                                                  fontFamily:
+                                                                      'Outfit',
+                                                                  color: Color(
+                                                                    0xFF6366F1,
+                                                                  ),
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w700,
+                                                                ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(height: 8.h),
+                                                    LoginButton(
+                                                      onPressed: () =>
                                                           _submitForm(context),
                                                     ),
-                                                  ),
-                                                  Align(
-                                                    // AlignmentDirectional.centerEnd,
-                                                    // not Alignment.centerRight —
-                                                    // the latter is a physical
-                                                    // (non-mirroring) alignment
-                                                    // that would stay pinned to
-                                                    // the visual right even in
-                                                    // Arabic, where this link
-                                                    // should sit on the visual
-                                                    // left (the "end" of the
-                                                    // line in an RTL layout).
-                                                    alignment:
-                                                        AlignmentDirectional
-                                                            .centerEnd,
-                                                    child: TextButton(
-                                                      onPressed: () => context.push(
-                                                        AppRouter
-                                                            .forgotPasswordRoute,
-                                                      ),
-                                                      style: TextButton.styleFrom(
-                                                        minimumSize: const Size(
-                                                          48,
-                                                          48,
+                                                    SizedBox(height: 16.h),
+                                                    const GoogleLoginButton(),
+                                                  ],
+                                                ),
+                                              ),
+                                              SizedBox(height: 16.h),
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  // FittedBox ensures the text
+                                                  // scales down on narrow devices
+                                                  // instead of overflowing.
+                                                  Flexible(
+                                                    child: FittedBox(
+                                                      fit: BoxFit.scaleDown,
+                                                      alignment:
+                                                          Alignment.centerLeft,
+                                                      child: Text(
+                                                        context.tr(
+                                                          'auth.no_account_prompt',
+                                                          fallback:
+                                                              'New to Vowl?',
                                                         ),
-                                                        splashFactory: NoSplash
-                                                            .splashFactory,
-                                                        overlayColor:
-                                                            Colors.transparent,
-                                                      ),
-                                                      child: FittedBox(
-                                                        fit: BoxFit.scaleDown,
-                                                        child: Text(
-                                                          context.tr(
-                                                            'auth.forgot_password_question',
-                                                            fallback:
-                                                                'Forgot your password?',
-                                                          ),
-                                                          style:
-                                                              const TextStyle(
-                                                                fontFamily:
-                                                                    'Outfit',
-                                                                color: Color(
-                                                                  0xFF6366F1,
-                                                                ),
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w700,
-                                                              ),
+                                                        style: TextStyle(
+                                                          fontFamily: 'Outfit',
+                                                          color: secondaryColor,
+                                                          fontWeight:
+                                                              FontWeight.w600,
                                                         ),
                                                       ),
                                                     ),
                                                   ),
-                                                  SizedBox(height: 8.h),
-                                                  LoginButton(
-                                                    onPressed: () =>
-                                                        _submitForm(context),
-                                                  ),
-                                                  SizedBox(height: 16.h),
-                                                  const GoogleLoginButton(),
-                                                ],
-                                              ),
-                                            ),
-                                            SizedBox(height: 16.h),
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                // FittedBox ensures the text
-                                                // scales down on narrow devices
-                                                // instead of overflowing.
-                                                Flexible(
-                                                  child: FittedBox(
-                                                    fit: BoxFit.scaleDown,
-                                                    alignment:
-                                                        Alignment.centerLeft,
+                                                  TextButton(
+                                                    onPressed: () {
+                                                      FocusManager
+                                                          .instance
+                                                          .primaryFocus
+                                                          ?.unfocus();
+                                                      context.push(
+                                                        AppRouter.signupRoute,
+                                                      );
+                                                    },
+                                                    style: TextButton.styleFrom(
+                                                      minimumSize: const Size(
+                                                        48,
+                                                        48,
+                                                      ),
+                                                      splashFactory: NoSplash
+                                                          .splashFactory,
+                                                      overlayColor:
+                                                          Colors.transparent,
+                                                    ),
                                                     child: Text(
                                                       context.tr(
-                                                        'auth.no_account_prompt',
-                                                        fallback:
-                                                            'New to Vowl?',
+                                                        'auth.signup',
+                                                        fallback: 'Sign Up',
                                                       ),
-                                                      style: TextStyle(
+                                                      style: const TextStyle(
                                                         fontFamily: 'Outfit',
-                                                        color: secondaryColor,
+                                                        color:
+                                                            AppColors.indigo500,
                                                         fontWeight:
-                                                            FontWeight.w600,
+                                                            FontWeight.w900,
                                                       ),
                                                     ),
                                                   ),
-                                                ),
-                                                TextButton(
-                                                  onPressed: () => context.push(
-                                                    AppRouter.signupRoute,
-                                                  ),
-                                                  style: TextButton.styleFrom(
-                                                    minimumSize: const Size(
-                                                      48,
-                                                      48,
-                                                    ),
-                                                    splashFactory:
-                                                        NoSplash.splashFactory,
-                                                    overlayColor:
-                                                        Colors.transparent,
-                                                  ),
-                                                  child: Text(
-                                                    context.tr(
-                                                      'auth.signup',
-                                                      fallback: 'Sign Up',
-                                                    ),
-                                                    style: const TextStyle(
-                                                      fontFamily: 'Outfit',
-                                                      color:
-                                                          AppColors.indigo500,
-                                                      fontWeight:
-                                                          FontWeight.w900,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            SizedBox(height: 24.h),
-                                          ],
+                                                ],
+                                              ),
+                                              SizedBox(height: 24.h),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
