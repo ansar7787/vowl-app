@@ -71,7 +71,7 @@ void main() {
       await tester.pumpWidget(buildTestableWidget());
       await tester.pump();
 
-      expect(find.text('Speak English With Confidence'), findsOneWidget);
+      expect(find.text('Speak & Play English'), findsOneWidget);
       expect(find.text('1 of 4'), findsOneWidget);
       expect(find.text('Skip'), findsOneWidget);
       expect(find.text('Continue'), findsOneWidget);
@@ -110,21 +110,21 @@ void main() {
 
         // Slide 2
         expect(find.text('2 of 4'), findsOneWidget);
-        expect(find.text('Translate & Learn 50+ Languages'), findsOneWidget);
+        expect(find.text('Translate & Learn'), findsOneWidget);
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
 
         // Slide 3
         expect(find.text('3 of 4'), findsOneWidget);
-        expect(find.text('Build an Unbreakable Habit'), findsOneWidget);
+        expect(find.text('Build a Daily Habit'), findsOneWidget);
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
 
         // Slide 4
         expect(find.text('4 of 4'), findsOneWidget);
-        expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
+        expect(find.text('Play 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
 
         // Tap Get Started
@@ -134,5 +134,77 @@ void main() {
         expect(OnboardingService.isCompletedCached, isTrue);
       },
     );
+
+    testWidgets('tapping top progress segment jumps directly to target slide', (
+      tester,
+    ) async {
+      await tester.pumpWidget(buildTestableWidget());
+      await tester.pump();
+
+      expect(find.text('1 of 4'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Go to slide 3'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 520));
+
+      expect(find.text('3 of 4'), findsOneWidget);
+      expect(find.text('Build a Daily Habit'), findsOneWidget);
+    });
+
+    testWidgets('tapping Log In link completes onboarding', (tester) async {
+      await OnboardingService.resetOnboarding();
+      expect(OnboardingService.isCompletedCached, isFalse);
+
+      await tester.pumpWidget(buildTestableWidget());
+      await tester.pump();
+
+      await tester.tap(find.text('Log In'));
+      await tester.pump(const Duration(milliseconds: 750));
+
+      expect(OnboardingService.isCompletedCached, isTrue);
+    });
+
+    testWidgets('auto-swipes to next slide when idle and pauses on touch hold', (
+      tester,
+    ) async {
+      VowlMotion.lowAnimationModeOverride.value = false;
+      await tester.pumpWidget(buildTestableWidget());
+      await tester.pump();
+
+      expect(find.text('1 of 4'), findsOneWidget);
+
+      // Hold down on the slide for 5 seconds -> should pause auto-advance.
+      final center = tester.getCenter(find.byType(PageView));
+      final gesture = await tester.startGesture(center);
+      await tester.pump(const Duration(milliseconds: 5200));
+      expect(find.text('1 of 4'), findsOneWidget);
+
+      // Release pointer, flush frame to start ticker, then wait for auto-advance.
+      await gesture.up();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 5000));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 550));
+
+      expect(find.text('2 of 4'), findsOneWidget);
+      expect(find.text('Translate & Learn'), findsOneWidget);
+    });
+
+    testWidgets('renders cleanly on compact 360x640 screen without overflow', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(buildTestableWidget());
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Voice\nPractice'), findsOneWidget);
+      expect(find.text('Word\nPuzzles'), findsOneWidget);
+      expect(find.text('US & UK\nVoices'), findsOneWidget);
+    });
   });
 }

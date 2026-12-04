@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
@@ -8,6 +9,15 @@ import 'package:vowl/features/onboarding/onboarding_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    final loader = FontLoader('Outfit')
+      ..addFont(rootBundle.load('assets/fonts/Outfit-Regular.ttf'))
+      ..addFont(rootBundle.load('assets/fonts/Outfit-SemiBold.ttf'))
+      ..addFont(rootBundle.load('assets/fonts/Outfit-Bold.ttf'))
+      ..addFont(rootBundle.load('assets/fonts/Outfit-ExtraBold.ttf'));
+    await loader.load();
+  });
 
   Widget buildScreenHarness({
     required Size physicalSize,
@@ -62,28 +72,28 @@ void main() {
         await tester.pump();
 
         // Slide 1
-        expect(find.text('Speak English With Confidence'), findsOneWidget);
+        expect(find.text('Speak & Play English'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Advance to Slide 2
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Translate & Learn 50+ Languages'), findsOneWidget);
+        expect(find.text('Translate & Learn'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Advance to Slide 3
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Build an Unbreakable Habit'), findsOneWidget);
+        expect(find.text('Build a Daily Habit'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Advance to Slide 4
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
+        expect(find.text('Play 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
@@ -106,28 +116,28 @@ void main() {
         await tester.pump();
 
         // Slide 1
-        expect(find.text('Speak English With Confidence'), findsOneWidget);
+        expect(find.text('Speak & Play English'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Advance to Slide 2
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Translate & Learn 50+ Languages'), findsOneWidget);
+        expect(find.text('Translate & Learn'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Advance to Slide 3
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Build an Unbreakable Habit'), findsOneWidget);
+        expect(find.text('Build a Daily Habit'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Advance to Slide 4
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
+        expect(find.text('Play 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
@@ -149,25 +159,25 @@ void main() {
         );
         await tester.pump();
 
-        expect(find.text('Speak English With Confidence'), findsOneWidget);
+        expect(find.text('Speak & Play English'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Translate & Learn 50+ Languages'), findsOneWidget);
+        expect(find.text('Translate & Learn'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Build an Unbreakable Habit'), findsOneWidget);
+        expect(find.text('Build a Daily Habit'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
+        expect(find.text('Play 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
@@ -189,25 +199,25 @@ void main() {
         );
         await tester.pump();
 
-        expect(find.text('Speak English With Confidence'), findsOneWidget);
+        expect(find.text('Speak & Play English'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Translate & Learn 50+ Languages'), findsOneWidget);
+        expect(find.text('Translate & Learn'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Build an Unbreakable Habit'), findsOneWidget);
+        expect(find.text('Build a Daily Habit'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
+        expect(find.text('Play 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
@@ -229,25 +239,25 @@ void main() {
         );
         await tester.pump();
 
-        expect(find.text('Speak English With Confidence'), findsOneWidget);
+        expect(find.text('Speak & Play English'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Translate & Learn 50+ Languages'), findsOneWidget);
+        expect(find.text('Translate & Learn'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Build an Unbreakable Habit'), findsOneWidget);
+        expect(find.text('Build a Daily Habit'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
+        expect(find.text('Play 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
@@ -269,25 +279,25 @@ void main() {
         );
         await tester.pump();
 
-        expect(find.text('Speak English With Confidence'), findsOneWidget);
+        expect(find.text('Speak & Play English'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Translate & Learn 50+ Languages'), findsOneWidget);
+        expect(find.text('Translate & Learn'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Build an Unbreakable Habit'), findsOneWidget);
+        expect(find.text('Build a Daily Habit'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Clash in Real-Time 1v1 Duels'), findsOneWidget);
+        expect(find.text('Play 1v1 Duels'), findsOneWidget);
         expect(find.text('Get Started'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
@@ -385,37 +395,37 @@ void main() {
       await tester.pump();
 
       // Slide 1 features
-      expect(find.text('Voice Practice'), findsOneWidget);
-      expect(find.text('Word Puzzles'), findsOneWidget);
-      expect(find.text('US & UK Voices'), findsOneWidget);
+      expect(find.text('Voice\nPractice'), findsOneWidget);
+      expect(find.text('Word\nPuzzles'), findsOneWidget);
+      expect(find.text('US & UK\nVoices'), findsOneWidget);
 
       // Slide 2 features
       await tester.tap(find.text('Continue'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Offline Translator'), findsOneWidget);
-      expect(find.text('Daily 10 Words'), findsOneWidget);
-      expect(find.text('Offline Mode'), findsOneWidget);
+      expect(find.text('Offline\nTranslate'), findsOneWidget);
+      expect(find.text('Daily 10\nWords'), findsOneWidget);
+      expect(find.text('Works\nOffline'), findsOneWidget);
 
       // Slide 3 features
       await tester.tap(find.text('Continue'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Streak Shields'), findsOneWidget);
-      expect(find.text('Outfits & Badges'), findsOneWidget);
-      expect(find.text('Spaced Memory'), findsOneWidget);
+      expect(find.text('Streak\nShields'), findsOneWidget);
+      expect(find.text('Outfits\n& Badges'), findsOneWidget);
+      expect(find.text('Word\nReview'), findsOneWidget);
 
       // Slide 4 features
       await tester.tap(find.text('Continue'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Real-Time Arena'), findsOneWidget);
-      expect(find.text('Lightning Rounds'), findsOneWidget);
-      expect(find.text('Trophies & Coins'), findsOneWidget);
+      expect(find.text('Live 1v1\nMatches'), findsOneWidget);
+      expect(find.text('Timed\nRounds'), findsOneWidget);
+      expect(find.text('Ranks\n& Coins'), findsOneWidget);
     });
 
     testWidgets(
-      'tapping feature pill toggles selection checkmark and reaction',
+      'feature highlights render inside uniform equal-size cards without toggle checkmarks',
       (tester) async {
         await tester.pumpWidget(
           buildScreenHarness(
@@ -425,21 +435,30 @@ void main() {
         );
         await tester.pump();
 
-        final pillFinder = find.text('Voice Practice');
-        expect(pillFinder, findsOneWidget);
+        expect(find.text('Voice\nPractice'), findsOneWidget);
+        expect(find.text('Word\nPuzzles'), findsOneWidget);
+        expect(find.text('US & UK\nVoices'), findsOneWidget);
         expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
 
-        // Tap pill to select
-        await tester.tap(pillFinder);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 250));
-        expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
-        expect(tester.takeException(), isNull);
+        // Verify all 3 cards have identical width & height.
+        final cardFinder = find.descendant(
+          of: find.byType(IntrinsicHeight),
+          matching: find.byType(Container),
+        );
+        final cardSizes = cardFinder
+            .evaluate()
+            .map((e) => tester.getSize(find.byElementPredicate((el) => el == e)))
+            .where((s) => s.height >= 96 && s.width > 70)
+            .toList();
+        expect(cardSizes.length, 3);
+        expect(cardSizes[0].width, closeTo(cardSizes[1].width, 0.5));
+        expect(cardSizes[1].width, closeTo(cardSizes[2].width, 0.5));
+        expect(cardSizes[0].height, closeTo(cardSizes[1].height, 0.5));
+        expect(cardSizes[1].height, closeTo(cardSizes[2].height, 0.5));
 
-        // Tap pill again to deselect
-        await tester.tap(pillFinder);
+        // Tapping an informational highlight does not turn it into a checked button.
+        await tester.tap(find.text('Voice\nPractice'));
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 250));
         expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
         expect(tester.takeException(), isNull);
       },
@@ -466,7 +485,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('tapping indicator dot navigates directly to target slide', (
+    testWidgets('tapping top progress segment navigates directly to target slide', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -478,22 +497,23 @@ void main() {
       await tester.pump();
 
       // On Slide 1
-      expect(find.text('Speak English With Confidence'), findsOneWidget);
+      expect(find.text('Speak & Play English'), findsOneWidget);
 
-      // Tap dot 3 (index 2)
-      final dot3Finder = find.bySemanticsLabel('Go to slide 3');
-      expect(dot3Finder, findsOneWidget);
-      await tester.tap(dot3Finder);
+      // Tap segment 3 (index 2)
+      final segment3Finder = find.bySemanticsLabel('Go to slide 3');
+      expect(segment3Finder, findsOneWidget);
+      await tester.tap(segment3Finder);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
 
-      expect(find.text('Build an Unbreakable Habit'), findsOneWidget);
+      expect(find.text('Build a Daily Habit'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('pills retain active selection state across slide swiping', (
+    testWidgets('auto-swipes across slides and stays gracefully on final slide', (
       tester,
     ) async {
+      VowlMotion.lowAnimationModeOverride.value = false;
       await tester.pumpWidget(
         buildScreenHarness(
           physicalSize: const Size(390, 844),
@@ -502,27 +522,263 @@ void main() {
       );
       await tester.pump();
 
-      // Select pill on Slide 1
-      final pillFinder = find.text('Voice Practice');
-      await tester.tap(pillFinder);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 250));
-      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+      expect(find.text('1 of 4'), findsOneWidget);
 
-      // Advance to Slide 2
-      await tester.tap(find.text('Continue'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Offline Translator'), findsOneWidget);
+      // Advance through Slide 1 -> 2 -> 3 -> 4 automatically.
+      for (final expectedCounter in ['2 of 4', '3 of 4', '4 of 4']) {
+        await tester.pump(const Duration(milliseconds: 5000));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 550));
+        await tester.pump();
+        expect(find.text(expectedCounter), findsOneWidget);
+      }
 
-      // Swipe back to Slide 1
-      await tester.tap(find.bySemanticsLabel('Go to slide 1'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-
-      // Assert Slide 1 retained selection checkmark
-      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+      // Waiting another full cycle on Slide 4 stays on Slide 4 cleanly.
+      await tester.pump(const Duration(milliseconds: 5000));
+      expect(find.text('4 of 4'), findsOneWidget);
+      expect(find.text('Get Started'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets(
+      'illustration top spacing and image-to-title gap are identical across all 4 slides',
+      (tester) async {
+        await tester.pumpWidget(
+          buildScreenHarness(
+            physicalSize: const Size(390, 844),
+            disableAnimations: true,
+          ),
+        );
+        await tester.pump();
+
+        expect(find.byIcon(Icons.arrow_forward_rounded), findsNothing);
+        expect(find.byIcon(Icons.rocket_launch_rounded), findsNothing);
+
+        final slide1Top = tester
+            .getTopLeft(find.byType(OnboardingIllustration))
+            .dy;
+        final slide1ImgBottom = tester
+            .getBottomLeft(find.byType(OnboardingIllustration))
+            .dy;
+        final slide1TitleTop = tester
+            .getTopLeft(find.text('Speak & Play English'))
+            .dy;
+        final slide1Gap = slide1TitleTop - slide1ImgBottom;
+
+        final slideTitles = [
+          'Translate & Learn',
+          'Build a Daily Habit',
+          'Play 1v1 Duels',
+        ];
+
+        for (int idx = 0; idx < slideTitles.length; idx++) {
+          await tester.tap(find.text('Continue'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+
+          final activeIllustration = find.byType(OnboardingIllustration).last;
+          final currentTop = tester.getTopLeft(activeIllustration).dy;
+          final currentImgBottom = tester.getBottomLeft(activeIllustration).dy;
+          final currentTitleTop = tester.getTopLeft(find.text(slideTitles[idx])).dy;
+          final currentGap = currentTitleTop - currentImgBottom;
+
+          expect(
+            currentTop,
+            closeTo(slide1Top, 0.01),
+            reason: 'Slide ${idx + 2} illustration top offset must match Slide 1',
+          );
+          expect(
+            currentGap,
+            closeTo(slide1Gap, 0.01),
+            reason: 'Slide ${idx + 2} image-to-title gap must match Slide 1',
+          );
+        }
+
+        expect(find.byIcon(Icons.arrow_forward_rounded), findsNothing);
+        expect(find.byIcon(Icons.rocket_launch_rounded), findsNothing);
+        expect(find.byIcon(Icons.person_rounded), findsNothing);
+        // Only OnboardingIllustration wraps its SVG stage in FittedBox; zero text uses FittedBox.
+        expect(
+          find.descendant(
+            of: find.byType(Text),
+            matching: find.byType(FittedBox),
+          ),
+          findsNothing,
+        );
+        expect(
+          find.ancestor(
+            of: find.text('Continue'),
+            matching: find.byType(FittedBox),
+          ),
+          findsNothing,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'top (Vowl header to image) and bottom (cards to CTA) spacing are balanced and overflow-free at 2.0x text scale',
+      (tester) async {
+        tester.view.physicalSize = const Size(360 * 2, 780 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() => tester.view.resetPhysicalSize());
+
+        await tester.pumpWidget(
+          buildScreenHarness(
+            physicalSize: const Size(360, 780),
+            textScale: 1.0,
+            disableAnimations: true,
+          ),
+        );
+        await tester.pump();
+
+        final pageViewTop = tester.getTopLeft(find.byType(PageView)).dy;
+        final imgTop =
+            tester.getTopLeft(find.byType(OnboardingIllustration)).dy - 6.0;
+        final topOuterSpace = imgTop - pageViewTop;
+
+        final pageViewBottom = tester.getBottomLeft(find.byType(PageView)).dy;
+        final cardsBottom = tester.getBottomLeft(find.byType(IntrinsicHeight)).dy;
+        final bottomOuterSpace = pageViewBottom - cardsBottom;
+
+        // Top outer gap inside PageView and bottom outer gap match symmetrically.
+        expect((topOuterSpace - bottomOuterSpace).abs(), lessThanOrEqualTo(4.0));
+
+        // Verify extreme 2.0x accessibility text scale still produces zero overflow.
+        await tester.pumpWidget(
+          buildScreenHarness(
+            physicalSize: const Size(360, 780),
+            textScale: 2.0,
+            disableAnimations: true,
+          ),
+        );
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'dark and midnight modes render cleanly and titles/subtitles/cards keep 1/2/2 line rhythm in Outfit',
+      (tester) async {
+        // Test Dark & Midnight themes
+        for (final scaffoldBg in [const Color(0xFF0F172A), Colors.black]) {
+          await tester.pumpWidget(
+            ScreenUtilInit(
+              designSize: const Size(390, 844),
+              builder: (context, child) => MediaQuery(
+                data: const MediaQueryData(
+                  size: Size(360, 640),
+                  disableAnimations: true,
+                ),
+                child: MaterialApp(
+                  theme: ThemeData.dark().copyWith(
+                    scaffoldBackgroundColor: scaffoldBg,
+                  ),
+                  home: OnboardingScreen(
+                    onSkip: () {},
+                    onGetStarted: () {},
+                    onLogin: () {},
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.pump();
+          expect(tester.takeException(), isNull);
+        }
+
+        // Verify exact 1-line title, 2-line subtitle, and 2-line card text metrics in Outfit on 360x640.
+        tester.view.physicalSize = const Size(360 * 2, 640 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() => tester.view.resetPhysicalSize());
+
+        await tester.pumpWidget(
+          buildScreenHarness(
+            physicalSize: const Size(360, 640),
+            textScale: 1.0,
+            disableAnimations: true,
+          ),
+        );
+        await tester.pump();
+
+        final slideData = [
+          (
+            'Speak & Play English',
+            'Practice speaking, listening, and word puzzles across 100 guided games.',
+            ['Voice\nPractice', 'Word\nPuzzles', 'US & UK\nVoices'],
+          ),
+          (
+            'Translate & Learn',
+            'Translate 50+ languages offline and practice 10 new words every day.',
+            ['Offline\nTranslate', 'Daily 10\nWords', 'Works\nOffline'],
+          ),
+          (
+            'Build a Daily Habit',
+            'Save your streak with shields, dress up Vowly, and review past words.',
+            ['Streak\nShields', 'Outfits\n& Badges', 'Word\nReview'],
+          ),
+          (
+            'Play 1v1 Duels',
+            'Face real players in timed 1v1 word rounds to climb ranks and win coins.',
+            ['Live 1v1\nMatches', 'Timed\nRounds', 'Ranks\n& Coins'],
+          ),
+        ];
+
+        for (int i = 0; i < slideData.length; i++) {
+          final (title, subtitle, cards) = slideData[i];
+          if (i > 0) {
+            await tester.tap(find.text('Continue'));
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 500));
+          }
+
+          final titleBox = tester.renderObject(find.text(title)) as dynamic;
+          final titleLines =
+              (titleBox.text as InlineSpan)
+                  .toPlainText(); // verify widget exists
+          expect(titleLines, title);
+          final titlePainter = TextPainter(
+            text: TextSpan(
+              text: title,
+              style: tester.widget<Text>(find.text(title)).style,
+            ),
+            textDirection: TextDirection.ltr,
+          )..layout(maxWidth: 318);
+          expect(
+            titlePainter.computeLineMetrics().length,
+            1,
+            reason: 'Slide ${i + 1} title "$title" must be 1 line',
+          );
+
+          final subPainter = TextPainter(
+            text: TextSpan(
+              text: subtitle,
+              style: tester.widget<Text>(find.text(subtitle)).style,
+            ),
+            textDirection: TextDirection.ltr,
+          )..layout(maxWidth: 312);
+          expect(
+            subPainter.computeLineMetrics().length,
+            2,
+            reason: 'Slide ${i + 1} subtitle must be 2 lines',
+          );
+
+          for (final cardLabel in cards) {
+            final cardPainter = TextPainter(
+              text: TextSpan(
+                text: cardLabel,
+                style: tester.widget<Text>(find.text(cardLabel)).style,
+              ),
+              textDirection: TextDirection.ltr,
+            )..layout(maxWidth: 80);
+            expect(
+              cardPainter.computeLineMetrics().length,
+              2,
+              reason: 'Card "$cardLabel" must be 2 lines',
+            );
+          }
+        }
+      },
+    );
   });
 }

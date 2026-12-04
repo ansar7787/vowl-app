@@ -3,8 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// Buddy head avatar used by the Duel scene (slide 4).
+/// Buddy head avatar and Vowl brand mark used by the Duel scene (slide 4).
 const String kVowlyHead = 'assets/images/vowly_head.webp';
+const String kVowlLogo = 'assets/images/vowl_logo.webp';
 
 /// Every illustration is authored on a 360×320 stage. Each slide is a stack of
 /// full-stage SVG layers (`assets/illustrations/onb_<slide>_<layer>.svg`), so a
@@ -441,9 +442,18 @@ class _DuelScene extends StatelessWidget {
   Widget build(BuildContext context) {
     final both = Listenable.merge([entrance, ambient]);
 
-    const person = ColoredBox(
+    const fallbackAvatar = ColoredBox(
       color: Color(0xFFEEF2FF),
       child: Icon(Icons.person_rounded, size: 36, color: Color(0xFFA78BFA)),
+    );
+
+    final opponentBadge = ColoredBox(
+      color: const Color(0xFFEEF2FF),
+      child: Image.asset(
+        kVowlLogo,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => fallbackAvatar,
+      ),
     );
 
     return Stack(
@@ -492,7 +502,7 @@ class _DuelScene extends StatelessWidget {
                   top: _oppTop,
                   width: 54,
                   height: 54,
-                  child: const ClipOval(child: person),
+                  child: ClipOval(child: opponentBadge),
                 ),
               ],
             ),
