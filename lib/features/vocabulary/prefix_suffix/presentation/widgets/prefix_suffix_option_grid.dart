@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -92,12 +91,7 @@ class PrefixSuffixOptionGrid extends StatelessWidget {
       duration: const Duration(milliseconds: 180),
       opacity: opacity,
       child: ScaleButton(
-        onTap: isUnlocked
-            ? null
-            : () {
-                HapticFeedback.selectionClick();
-                onSelect(option);
-              },
+        onTap: isUnlocked ? null : () => onSelect(option),
         debounceDuration: const Duration(milliseconds: 180),
         child: Container(
           width: 136.w,

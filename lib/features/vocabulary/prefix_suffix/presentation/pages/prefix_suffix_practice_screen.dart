@@ -287,7 +287,7 @@ class _PrefixSuffixPracticeScreenState
                       icon: Icon(
                         Icons.lightbulb_outline_rounded,
                         size: 18.sp,
-                        color: AppColors.amber500,
+                        color: isDark ? AppColors.amber400 : AppColors.amber600,
                       ),
                       label: Text(
                         _showHint ? 'Hint: $hint' : 'Need a hint?',
@@ -295,7 +295,9 @@ class _PrefixSuffixPracticeScreenState
                           fontFamily: 'Inter',
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.amber500,
+                          color: isDark
+                              ? AppColors.amber400
+                              : AppColors.amber600,
                         ),
                       ),
                     ),
