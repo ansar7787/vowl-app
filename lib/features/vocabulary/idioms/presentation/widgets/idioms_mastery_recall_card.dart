@@ -56,7 +56,15 @@ class _IdiomsMasteryRecallCardState extends State<IdiomsMasteryRecallCard> {
   @override
   void didUpdateWidget(covariant IdiomsMasteryRecallCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.quest.id != widget.quest.id) {
+    final clearedOnRetry =
+        widget.typedAnswer.isEmpty && _textController.text.isNotEmpty;
+    final resetFromAnswered =
+        oldWidget.isAnswered &&
+        !widget.isAnswered &&
+        widget.typedAnswer != _textController.text;
+    if (oldWidget.quest.id != widget.quest.id ||
+        clearedOnRetry ||
+        resetFromAnswered) {
       _textController.text = widget.typedAnswer;
       _textController.selection = TextSelection.collapsed(
         offset: widget.typedAnswer.length,

@@ -77,6 +77,9 @@ class _IdiomsScreenState extends State<IdiomsScreen>
     if (_lastQuest != null) {
       _controller.loadQuest(_lastQuest!, forceReset: true);
     }
+    if (mounted) {
+      VocabularyScrollbar.resetOffset(context, _scrollController);
+    }
   }
 
   void _handleCorrectLock() {
@@ -159,9 +162,7 @@ class _IdiomsScreenState extends State<IdiomsScreen>
               hasStage2: false,
               onContinue: () {
                 _controller.stopTts();
-                if (_scrollController.hasClients) {
-                  _scrollController.jumpTo(0);
-                }
+                VocabularyScrollbar.resetOffset(context, _scrollController);
                 dispatchNextQuestion();
               },
               onHint: () => _controller.activateHint(quest),

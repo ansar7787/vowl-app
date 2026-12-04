@@ -417,5 +417,77 @@ void main() {
         expect(captured.toLowerCase(), isNot(contains('piece of cake')));
       },
     );
+
+    testWidgets(
+      'Final Recall TRY AGAIN clears old typed text and re-enables submission',
+      (tester) async {
+        const finalState = VocabularyLoaded(
+          quests: [quest1, quest1],
+          currentIndex: 1,
+          livesRemaining: 3,
+        );
+        when(() => mockVocabularyBloc.state).thenReturn(finalState);
+
+        await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('idioms_mastery_qwerty_x')),
+        );
+        await tester.tap(find.byKey(const ValueKey('idioms_mastery_qwerty_x')));
+        await tester.pump(const Duration(milliseconds: 20));
+        await tester.ensureVisible(find.text('Check Answer'));
+        await tester.tap(find.text('Check Answer'));
+        await tester.pump(const Duration(milliseconds: 250));
+        verify(
+          () => mockVocabularyBloc.add(const SubmitAnswer(false)),
+        ).called(1);
+
+        const wrongFeedback = VocabularyLoaded(
+          quests: [quest1, quest1],
+          currentIndex: 1,
+          livesRemaining: 2,
+          answerStatus: AnswerStatus.incorrect,
+        );
+        when(() => mockVocabularyBloc.state).thenReturn(wrongFeedback);
+        streamController.add(wrongFeedback);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(find.text('TRY AGAIN'), findsOneWidget);
+        await tester.tap(find.text('TRY AGAIN'));
+        verify(() => mockVocabularyBloc.add(const NextQuestion())).called(1);
+
+        const retryState = VocabularyLoaded(
+          quests: [quest1, quest1],
+          currentIndex: 1,
+          livesRemaining: 2,
+          answerStatus: AnswerStatus.unanswered,
+        );
+        when(() => mockVocabularyBloc.state).thenReturn(retryState);
+        streamController.add(retryState);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        final field = tester.widget<TextField>(find.byType(TextField));
+        expect(field.controller?.text ?? '', isEmpty);
+
+        // Retrying after clearing allows entering the real answer cleanly.
+        for (final ch in 'piece of cake'.split('')) {
+          final keyFinder = ch == ' '
+              ? find.byKey(const ValueKey('idioms_mastery_qwerty_space'))
+              : find.byKey(ValueKey('idioms_mastery_qwerty_$ch'));
+          await tester.ensureVisible(keyFinder);
+          await tester.tap(keyFinder);
+          await tester.pump(const Duration(milliseconds: 20));
+        }
+        await tester.ensureVisible(find.text('Check Answer'));
+        await tester.tap(find.text('Check Answer'));
+        await tester.pump(const Duration(milliseconds: 200));
+        verify(
+          () => mockVocabularyBloc.add(const SubmitAnswer(true)),
+        ).called(1);
+      },
+    );
   });
 }

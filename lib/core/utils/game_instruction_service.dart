@@ -1229,11 +1229,11 @@ class GameInstructionService {
       title: "Idioms",
       icon: Icons.forum_rounded,
       objective:
-          "Read the situation, swipe left to skip idioms that don't fit, and swipe right to choose the right one before time runs out.",
+          "Swipe left to skip idioms that don't fit, swipe right to choose the match, and finish with a timed recall.",
       rules: [
         "Read the situation clue",
         "Swipe left to skip, right to choose",
-        "Keep all 3 lives to earn 3 stars",
+        "Type the final idiom from memory",
       ],
       actionText: "Start Round",
       tip:
