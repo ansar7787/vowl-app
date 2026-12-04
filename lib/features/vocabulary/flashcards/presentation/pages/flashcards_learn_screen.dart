@@ -33,6 +33,7 @@ class FlashcardsLearnScreen extends StatefulWidget {
 class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
   final ValueNotifier<bool> _isFlippedNotifier = ValueNotifier<bool>(false);
   final ValueNotifier<bool> _isSpeakingNotifier = ValueNotifier<bool>(false);
+  final ValueNotifier<int> _ttsInterruptNotifier = ValueNotifier<int>(0);
   final ScrollController _scrollController = ScrollController();
   final ScrollController _contrastScrollController = ScrollController();
   Timer? _speechTimer;
@@ -67,6 +68,7 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
     _contrastScrollController.dispose();
     _isFlippedNotifier.dispose();
     _isSpeakingNotifier.dispose();
+    _ttsInterruptNotifier.dispose();
     super.dispose();
   }
 
@@ -83,6 +85,8 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
   }
 
   void _speakText(String text, {double rate = 0.44}) {
+    // Cancel any active STT session before TTS speaks so speaker audio never leaks into the mic.
+    _ttsInterruptNotifier.value++;
     if (di.sl.isRegistered<TtsService>()) {
       try {
         _speechTimer?.cancel();
@@ -332,6 +336,7 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
                             isSpeaking: isSpeaking,
                             isDark: isDark,
                             onFlip: _flipCard,
+                            ttsInterruptSignal: _ttsInterruptNotifier,
                             clusterIndex: _currentIndex,
                             clusterTotal: _quests.length,
                             onSpeakSyllable: (syllable) =>

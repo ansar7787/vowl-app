@@ -83,7 +83,8 @@
     "today": "今天",
     "total_experience": "总经验",
     "upcoming_milestones_header": "即将到来的里程碑",
-    "your_balance": "余额: {0}"
+    "your_balance": "余额: {0}",
+    "completed": "已完成"
   },
   "auth": {
     "and": "和",
@@ -167,7 +168,15 @@
     "verified_confirmation_semantic": "检查电子邮件是否已验证",
     "verify_email_description": "我们已向您的邮箱发送了验证链接。请点击该链接以验证您的账户。",
     "verify_email_icon_label": "验证邮箱",
-    "verify_email_title": "检查你的收件箱"
+    "verify_email_title": "检查你的收件箱",
+    "cannot_open_email_app": "无法打开邮箱应用，请手动查看您的收件箱。",
+    "open_email_app": "打开邮箱应用",
+    "open_email_app_semantic": "打开默认邮箱应用",
+    "password_reset_sent": "重置密码链接已发送至您的邮箱。",
+    "sending_verification_link": "正在发送验证链接...",
+    "stream_error": "同步账户时连接中断，请重试。",
+    "verification_link_sent_badge": "验证链接已发送至您的收件箱！",
+    "verification_send_failed_badge": "无法自动发送，请点击下方重新发送。"
   },
   "auth_companion": {
     "default_forgot": "让我们让你重回正轨。",
@@ -243,30 +252,30 @@
   "category_map": {
     "cheer_boom": "准备好第 {} 关了吗？出发！",
     "cheer_breathtaking": "第 {} 关时间到！",
+    "cheer_do_this": "我们开始吧！",
     "cheer_genius": "第 {} 关，我们来啦！",
+    "cheer_got_this": "你一定可以的！",
+    "cheer_here_we_go": "第 {} 关，我们来啦！",
     "cheer_impressed": "{} 已经准备好啦！",
+    "cheer_looking_good": "状态很好！来玩吧！",
     "cheer_magic": "状态很好！来玩吧！",
     "cheer_momentum": "势头不错！继续加油！",
+    "cheer_next_up": "太棒了！接下来是第 {} 关！",
+    "cheer_on_a_roll": "势头不错！继续加油！",
+    "cheer_ready": "准备好第 {} 关了吗？出发！",
     "cheer_rock": "干得好！下一关在等你！",
     "cheer_smart": "太棒了！接下来是第 {} 关！",
+    "cheer_time_for": "第 {} 关时间到！",
     "cheer_unstoppable": "你一定可以的！",
+    "cheer_waiting": "干得好！下一关在等你！",
     "cheer_winning": "我们开始吧！",
+    "cheer_with_you": "{} 已经准备好啦！",
     "default_companion_name": "伴侣",
     "first_level_greeting": "嗨！我是 {}。我们开始第 1 关吧！",
     "golden_keys_label": "金钥匙，{0} 键",
     "mascot_marker_action": "从你的吉祥物那里获得欢呼",
     "master_previous_levels": "掌握前一关卡以解锁",
-    "star_vault_label": "星之金库，{0} 颗星",
-    "cheer_do_this": "我们开始吧！",
-    "cheer_got_this": "你一定可以的！",
-    "cheer_here_we_go": "第 {} 关，我们来啦！",
-    "cheer_looking_good": "状态很好！来玩吧！",
-    "cheer_next_up": "太棒了！接下来是第 {} 关！",
-    "cheer_on_a_roll": "势头不错！继续加油！",
-    "cheer_ready": "准备好第 {} 关了吗？出发！",
-    "cheer_time_for": "第 {} 关时间到！",
-    "cheer_waiting": "干得好！下一关在等你！",
-    "cheer_with_you": "{} 已经准备好啦！"
+    "star_vault_label": "星之金库，{0} 颗星"
   },
   "coin_history": {
     "ad_reward": "广告奖励",
@@ -300,7 +309,11 @@
     "spin_reward": "旋转奖励",
     "streak_milestone_reward": "连胜里程碑 ({})",
     "vip_gift": "VIP 礼物",
-    "weekly_league_reward": "每周联赛奖励"
+    "weekly_league_reward": "每周联赛奖励",
+    "arena_duel_perfect": "1v1 竞技场完胜奖励",
+    "badge_reward": "徽章奖励",
+    "trophy_reward": "奖杯奖励 – {0}",
+    "trophy_reward_default": "奖杯奖励"
   },
   "common": {
     "all": "全部",
@@ -352,7 +365,12 @@
     "translate": "翻译",
     "xp_suffix": "XP",
     "yes": "是",
-    "skip": "跳过"
+    "skip": "跳过",
+    "edit": "编辑",
+    "network_offline_banner": "无网络连接，请检查网络后重试。",
+    "pause": "暂停游戏",
+    "quit_to_map": "返回地图",
+    "share": "分享"
   },
   "connectivity": {
     "go_premium": "使用高级功能离线播放",
@@ -381,6 +399,20 @@
     "watch_ad_cached_desc": "已保存在设备上 · 可离线播放",
     "watch_ad_continue": "观看广告获得 +3 级",
     "no_internet_title": "连接中断"
+  },
+  "daily_challenges": {
+    "checking": "Checking...",
+    "completed_desc": "You solved today's daily challenge!",
+    "load_error": "Unable to load today's challenge",
+    "practice": "PRACTICE",
+    "practice_another": "Practice Another Word",
+    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
+    "practice_complete_title": "Practice Complete!",
+    "practice_done_desc": "Great stroke practice! Ready for more?",
+    "practice_mode": "Practice Mode",
+    "rewards_earned": "Rewards Earned",
+    "streak_count": "{0} Day Streak",
+    "target_word": "Target"
   },
   "daily_words": {
     "come_back_tomorrow": "干得好！你完成了第 {} 课。",
@@ -445,7 +477,9 @@
     "watch_ad_button": "观看广告以赚取{}金币",
     "ways_to_earn": "赚钱的方法",
     "where_to_spend": "花在哪里",
-    "hints_unlimited": "无限提示"
+    "hints_unlimited": "无限提示",
+    "adventure_store_subtitle": "购买精通能力、智慧卷轴等",
+    "treasury_title": "Vowl 宝库"
   },
   "error": {
     "return_to_base": "返回基地",
@@ -939,7 +973,26 @@
     "unlock_final_2_levels": "解锁最后两个关卡！",
     "unlock_final_level": "解锁最终关卡！",
     "vip_bonus_line": "VIP 会员特权：已应用 3 倍金币奖励！",
-    "life_nudge": "集中注意力！如果你需要帮助保住最后一条命，就使用提示。"
+    "life_nudge": "集中注意力！如果你需要帮助保住最后一条命，就使用提示。",
+    "briefing_tooltip": "关卡说明",
+    "correct_answer": "正确答案",
+    "correct_answer_caps": "正确答案",
+    "dialect_note_caps": "方言说明",
+    "game_paused": "游戏已暂停",
+    "how_to_play": "玩法说明",
+    "pause_subtitle": "计时器已暂停，您当前的分数安全。",
+    "pvp_subtitle": "30 金币入场 · 7 轮实时五项全能对决",
+    "pvp_title": "1v1 对决",
+    "quick_resume": "快速继续",
+    "required_points": "要点要求",
+    "required_points_caps": "要点要求",
+    "restart_level": "重新开始",
+    "resume": "继续游戏",
+    "sample_answer": "参考答案",
+    "sample_answer_caps": "参考答案",
+    "start_play": "开始",
+    "view_briefing": "关卡规则与目标",
+    "vocabulary_caps": "核心词汇"
   },
   "general": {
     "all": "全部",
@@ -1101,6 +1154,7 @@
     "tools_arcade_vault": "街机金库",
     "tools_brain_game": "脑力游戏",
     "tools_challenge": "挑战",
+    "tools_daily_all_learned": "今天已掌握全部10个单词！",
     "tools_daily_desc": "今天学了10个新单词",
     "tools_daily_new": "今日更新",
     "tools_daily_tag": "今天",
@@ -1152,7 +1206,23 @@
     "levels_to_reach_milestone_short": "{} 级别以达到下一个目标",
     "level_to_reach_milestone_short": "再升一级即可达到下一个目标",
     "milestone_completed_short": "目标完成 • 继续精通",
-    "tools_daily_all_learned": "今天已掌握全部10个单词！"
+    "arena_unlock_subtitle": "完成上方的第一课，即可解锁 9 大主题竞技场与 AI 工具中心！",
+    "arena_unlock_title": "2 级解锁技能竞技场与工具",
+    "chest_coins_claimed_snackbar": "太棒了！您获得了 +{0} 金币！",
+    "coins_label": "可用金币：{0}",
+    "curriculum_completed": "课程已全部精通！",
+    "curriculum_mastery_subtitle": "全球进度与排名",
+    "curriculum_mastery_title": "课程精通度",
+    "daily_words_hint": "双击打开每日词汇",
+    "play": "开始",
+    "remaining_to_stage_target": "距离下一目标还差 {0}",
+    "show_all_features": "立即探索全部功能 →",
+    "stage_advanced": "高级",
+    "stage_foundation": "基础",
+    "stage_intermediate": "中级",
+    "stage_mastery": "精通",
+    "streak_label": "当前连胜：{0} 天",
+    "unranked": "暂无排名"
   },
   "instructions": {
     "academicWord": {
@@ -2348,7 +2418,8 @@
       "tip": "Tip: If you're stuck, look for words that share subtle sensory or contextual relationships!",
       "title": "Cluster Fusion",
       "topic_dictionary": "Word Meanings",
-      "words_in_batch": "Progress"
+      "words_in_batch": "Progress",
+      "matrix_hint": "在时间结束前融合匹配的主题词组！"
     },
     "transport": {
       "actionText": "启动引擎",
@@ -2524,9 +2595,7 @@
     "unranked_countdown": "下次更新播放次数 ({})",
     "updated_at": "已更新 {}",
     "updates_info": "排行榜每4小时自动刷新。完成任务以提升你的排名！",
-    "xp": "XP",
-    "you": "你",
-    "your_standing": "你的地位",
+    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!",
     "live_sync": "实时同步",
     "syncing": "正在同步...",
     "sync_success": "排行榜已更新最新积分！",
@@ -2534,7 +2603,31 @@
     "live_sync_tooltip": "同步排行榜",
     "league_leader": "联赛领跑者",
     "defending": "卫冕",
-    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!"
+    "xp": "XP",
+    "you": "你",
+    "your_standing": "你的地位",
+    "all_time_subtitle_short": "历史总榜",
+    "champion_sub_1": "您在本周全球联赛中排名 #1！",
+    "champion_sub_2": "精彩冲刺！您夺得了领奖台第 2 名。",
+    "champion_sub_3": "表现出色！您登上了领奖台铜牌位。",
+    "champion_sub_top10": "您在本周发挥出色，跻身前 10 精英！",
+    "champion_title_1": "联赛冠军",
+    "champion_title_2": "银牌亚军",
+    "champion_title_3": "铜牌领奖台",
+    "champion_title_top10": "本周前十",
+    "claim_and_celebrate": "领取并庆祝",
+    "empty_subtitle": "完成课程即可登上排行榜！",
+    "empty_title": "暂无排名",
+    "find_me_label": "滚动到我的排名 (#{0})",
+    "hall_of_fame": "名人堂",
+    "last_week_champions_title": "上周冠军榜",
+    "rewards_and_winners": "奖励与得主",
+    "share_victory": "分享胜利卡片",
+    "sync_countdown_tooltip": "距下次更新还有 {0}，点击立即同步。",
+    "unranked_info": "完成课程即可加入全球排行榜！",
+    "weekly_league": "每周联赛",
+    "weekly_subtitle_short": "本周排行榜",
+    "weekly_xp": "每周 XP"
   },
   "listening": {
     "games": {
@@ -2638,7 +2731,19 @@
     "streak_reminder_title": "保持你的连胜",
     "tts_failed": "音频目前不可用。",
     "weekly_motivation_body": "通过一次快速练习开始你充满活力的一周。",
-    "weekly_motivation_title": "周日复习课"
+    "weekly_motivation_title": "周日复习课",
+    "daily_words_body": "只需 2 分钟。点击解锁今日词汇。",
+    "daily_words_multiple_due": "{0} 等 {1} 个单词今天可进行间隔复习！",
+    "daily_words_pair_due": "{0} 今天可进行间隔复习！",
+    "daily_words_review_title": "间隔重复复习 📚",
+    "daily_words_single_due": "“{0}”今天适合间隔复习！让记忆更牢固。",
+    "daily_words_streak_body": "每日词汇正在等待。只需 2 分钟！",
+    "daily_words_streak_title": "保持你的 {0} 天连胜记录！🔥",
+    "daily_words_title": "你的 10 个单词已准备好！📚",
+    "leaderboard_body": "其他学习者正在赚取 XP，保住你的排名！",
+    "leaderboard_title": "冲击排行榜 🏆",
+    "league_reset_body": "前三名最高可得 3 天免费 VIP！立即稳固你的排名。",
+    "league_reset_title": "每周联赛结算：仅剩 4 小时！🏆"
   },
   "onboarding": {
     "continue": "继续",
@@ -2711,9 +2816,13 @@
     "feature_vip_loot": "每日100免费奖励金币",
     "feature_world_accents": "专业语音工作室 (0.5x–1.5x 语速与慢速模式)",
     "feature_zero_ads": "零广告",
+    "feature_arena_refuel": "即时1v1对战竞技场补给（无广告）",
     "free_trial": "开始免费试用",
+    "hero_badge": "100% 无广告 • 20,000+ 关卡",
     "hero_subtitle": "20,000 个无广告关卡搭配专业语音工作室\n助你自信开口说英语",
     "hero_title": "无限增长。",
+    "pillar_levels": "20,000 个关卡",
+    "pillar_levels_sub": "已解锁 100 款游戏",
     "need_help": "需要帮助吗？",
     "no_network": "没有网络连接。请检查您的网络并重试。",
     "payment_google_play": "谷歌 Play 计费",
@@ -2753,12 +2862,25 @@
     "payment_verifying_notice": "已收到付款（参考编号：{0}）。您的交易已被银行确认，但服务器同步延迟。您的Pro权限将很快激活。请不要重复付款。",
     "start_questing": "继续学习",
     "continue_learning": "继续学习",
-    "feature_arena_refuel": "即时1v1对战竞技场补给（无广告）",
-    "hero_badge": "100% 无广告 • 20,000+ 关卡",
-    "pillar_levels": "20,000 个关卡",
-    "pillar_levels_sub": "已解锁 100 款游戏",
     "pillar_accents": "专业语音工作室",
-    "pillar_accents_sub": "语速与慢速模式"
+    "pillar_accents_sub": "语速与慢速模式",
+    "chai_anchor": "半杯茶的价格 ☕",
+    "days_remaining": "剩余 {0} 天",
+    "error_product_unavailable": "商品暂不可用，请稍后重试。",
+    "error_session_expired": "会话已过期，请重启应用。",
+    "expiring_today": "今日到期",
+    "feature_offline_translator": "50+ 语言离线翻译器",
+    "membership_expired_notice": "您的 Pro 会员已于 {0} 到期。请在下方续费以恢复 VIP 权益！",
+    "one_day_remaining": "剩余 1 天",
+    "payment_app_store": "App Store",
+    "pillar_offline": "离线模式",
+    "pillar_offline_sub": "随时随地学习",
+    "pillar_zero_ads": "无广告",
+    "pillar_zero_ads_sub": "游戏与 1v1 竞技场",
+    "pro_member": "Pro 会员",
+    "show_less": "收起",
+    "status_active": "已激活",
+    "view_all_12": "查看全部 12 项"
   },
   "profile": {
     "picture_updated": "头像已成功更新！",
@@ -2845,7 +2967,29 @@
     "store": "商店",
     "premium_store": "高级商店",
     "arena_pvp_title": "1对1单词竞技场",
-    "arena_pvp_subtitle": "实时词汇对决"
+    "arena_pvp_subtitle": "实时词汇对决",
+    "activate_code_action": "激活邀请码",
+    "activate_invite_code": "点击中心激活",
+    "ambassador_program": "邀请有奖",
+    "ambassador_title": "邀请好友赚取 VIP",
+    "code_copied": "邀请码已复制到剪贴板！",
+    "copy": "复制",
+    "duel_losses": "负场",
+    "duel_today": "今日",
+    "duel_win_rate": "胜率",
+    "duel_wins": "胜场",
+    "explore_trophy_room": "查看全部奖杯室",
+    "get_code": "获取邀请码",
+    "level_tag": "等级 {0}",
+    "mascot_buddy": "伙伴",
+    "tab_journey": "历程",
+    "tab_trophies": "奖杯",
+    "tab_vault": "金库",
+    "total_xp_compact": "共 {0} XP",
+    "upgrade_short": "VIP",
+    "vip_gift_already_claimed": "今日 VIP 奖励已领取！明天再来。",
+    "vip_gift_claimed": "已领取 +100 VIP 奖励金币！",
+    "your_referral_code": "您的邀请码"
   },
   "quest_archive": {
     "completed": "已完成：{}%",
@@ -2884,6 +3028,7 @@
     "estimated_duration": "~{} 分钟",
     "finish_button": "完成",
     "part_cancelled": "任务部分已取消。你可以重试或退出。",
+    "practice_again": "再次练习",
     "progress_label": "进度：{}百分比",
     "reward_bounty": "+{} 经验 • {} 金币",
     "start_part_button": "开始部分 {}",
@@ -2892,8 +3037,7 @@
     "step_completed": "已完成",
     "step_indicator": "步骤 {} 的 {}",
     "step_locked": "接下来",
-    "track_briefing": "跟踪路线图",
-    "practice_again": "再次练习"
+    "track_briefing": "跟踪路线图"
   },
   "quest_sequences": {
     "category_skill_enhance": "类别技能增强",
@@ -3019,7 +3163,34 @@
     "language_selection_subtitle": "应用界面语言",
     "badge_new": "新",
     "voice_test": "试听",
-    "voice_playing": "播放中"
+    "voice_playing": "播放中",
+    "accessibility_motion": "无障碍与动态效果",
+    "account_storage_privacy": "账户、存储与隐私",
+    "appearance_theme": "外观与主题",
+    "audio_speech_studio": "音频与语音工作室",
+    "battery_optimization": "后台推送与电池",
+    "battery_optimization_subtitle": "确保 Xiaomi、POCO 与 Samsung 及时收到提醒",
+    "cache_size_desc": "{0} MB 临时文件",
+    "clear": "清除",
+    "clear_cache_subtitle": "清理图片和临时数据",
+    "delete_account_subtitle": "永久清除所有进度、统计和账户数据",
+    "haptic_feedback": "触觉反馈",
+    "haptic_feedback_subtitle": "交互时的触觉震动",
+    "help_center_subtitle": "联系支持团队并发送反馈",
+    "languages_title": "语言与本地化",
+    "security_password_subtitle": "发送密码重置恢复邮件",
+    "theme_auto_dark": "自动（深色）",
+    "theme_auto_light": "自动（浅色）",
+    "theme_dark": "深色",
+    "theme_dark_sub": "深石板灰",
+    "theme_light": "浅色",
+    "theme_light_sub": "始终明亮",
+    "theme_midnight": "午夜",
+    "theme_midnight_sub": "纯净 OLED 纯黑",
+    "theme_status_manual": "手动外观已锁定。点击系统以重新同步。",
+    "theme_status_system": "正在自动与设备设置同步 ({0})",
+    "theme_system": "系统",
+    "theme_system_sub": "跟随设备"
   },
   "settings_dialogs": {
     "account_deleted_success": "您的账户已成功删除。",
@@ -3054,7 +3225,10 @@
     "sign_out_confirm": "登出",
     "sign_out_title": "注销?",
     "type_delete": "在下方输入“DELETE”以确认删除账户。",
-    "yes_disable": "是的，禁用"
+    "yes_disable": "是的，禁用",
+    "battery_optimization_body": "Xiaomi、Redmi、POCO 和 Samsung 设备会限制后台闹钟以省电，可能导致连胜提醒延迟。\n\n为确保按时收到提醒：\n• 打开应用信息设置\n• 将省电模式设为“无限制”\n• 开启“自启动”（如支持）",
+    "battery_optimization_title": "通知可靠性",
+    "open_app_settings": "打开应用设置"
   },
   "snackbar": {
     "error": "错误",
@@ -3173,7 +3347,16 @@
     "your_stars": "你的星星",
     "toll_need_key_desc_1": "你需要1把金钥匙来解锁最终关卡 {0}。",
     "toll_need_key_desc_2": "你需要1把黄金钥匙才能解锁最后两个关卡。",
-    "vault_stars": "金库之星"
+    "vault_stars": "金库之星",
+    "coins_payment_note": "金币一次性购买，付款后立即到账。",
+    "explorer_pack": "探索者礼包",
+    "master_pack": "大师礼包",
+    "pack": "金币礼包",
+    "payment_verifying_notice": "已收到付款 (单号: {0})。您的银行已确认交易，但服务器同步略有延迟，商品将很快发放，请勿重复支付。",
+    "processing": "正在处理购买...",
+    "starter_pack": "新手礼包",
+    "subtitle": "购买金币礼包，加速学习进度！",
+    "title": "金币商店"
   },
   "story": {
     "adventure_log": "冒险日志",
@@ -3964,7 +4147,13 @@
     "this_week": "本周",
     "time_remaining_hours": "{0}h {1}m 剩余来保持你的连胜！",
     "time_remaining_minutes": "{0}m 留下来保持你的连胜！",
-    "watch_ad_free": "观看广告以免费获得此项"
+    "watch_ad_free": "观看广告以免费获得此项",
+    "max_shields_reached": "已达上限 (2/2 护盾)。",
+    "repair_no_broken": "没有需要修复的中断连胜。",
+    "repair_restore_prev": "恢复昨天丢失的 {0} 天连胜火焰。",
+    "repair_streak_active": "您的火焰正旺！仅在连胜中断时需要。",
+    "restore_label": "恢复",
+    "shield_max_reached": "已达上限 (2/2 护盾)。"
   },
   "streak_boosters": {
     "subtitle": "购买冻结和经验倍率",
@@ -3983,10 +4172,10 @@
     "yesterday": "昨天"
   },
   "toll_gate": {
-    "unlock_failed_desc": "出现了问题，您的密钥未被使用。请再试一次。",
-    "unlock_failed_title": "解锁失败",
     "toll_gate_badge": "TOLL GATE",
     "unlock_button": "UNLOCK",
+    "unlock_failed_desc": "出现了问题，您的密钥未被使用。请再试一次。",
+    "unlock_failed_title": "解锁失败",
     "unlock_short": "UNLOCK"
   },
   "translation": {
@@ -4099,7 +4288,9 @@
     "words_count": "{} 字",
     "download_ready_msg": "{0} 已下载，准备离线使用。",
     "fast_offline_desc": "快速离线翻译 • 每种语言一次性设置",
-    "pack_deleted": "{0} 包已移除。"
+    "pack_deleted": "{0} 包已移除。",
+    "daily_quota_desc": "您已用完今天 {0} 次免费扫描！观看 1 次短广告或开通 Vowl Premium 享无限扫描。",
+    "daily_quota_title": "今日已用扫描 ({0}/{1})"
   },
   "vocabulary": {
     "analyzing": "正在分析对象...",
@@ -4174,7 +4365,9 @@
     "status_bar_text": "状态正常",
     "sync_ready": "同步就绪",
     "tab_boutique": "精品店",
-    "tab_companion": "伴侣"
+    "tab_companion": "伴侣",
+    "feedback_insufficient_coins_accessory": "金币不足，无法解锁此配饰。",
+    "feedback_insufficient_coins_mascot": "金币不足，无法解锁此伙伴。"
   },
   "welcome_showcase": {
     "continue_btn": "继续",
@@ -4225,20 +4418,6 @@
     "no_results": "未找到匹配的单词。",
     "search_hint": "搜索已学单词...",
     "title": "词汇库"
-  },
-  "daily_challenges": {
-    "checking": "Checking...",
-    "completed_desc": "You solved today's daily challenge!",
-    "load_error": "Unable to load today's challenge",
-    "practice": "PRACTICE",
-    "practice_another": "Practice Another Word",
-    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
-    "practice_complete_title": "Practice Complete!",
-    "practice_done_desc": "Great stroke practice! Ready for more?",
-    "practice_mode": "Practice Mode",
-    "rewards_earned": "Rewards Earned",
-    "streak_count": "{0} Day Streak",
-    "target_word": "Target"
   },
   "arena": {
     "error_offline": "1v1 Arena Duels require an active internet connection. Please check your network and try again.",
@@ -4539,5 +4718,15 @@
     "translate_meaning_label": "Translate explanation",
     "back_to_english": "Back to English",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_subtitle": "探索最新任务、优化功能与速度提升！",
+    "available_title": "发现新版本！",
+    "default_notes": "• 性能优化与更流畅的动画\n• 稳定性提升与体验细节打磨\n• 问题修复，保持学习顺畅",
+    "maybe_later": "稍后再说",
+    "required_subtitle": "需要重要更新以保障您的进度同步与安全。",
+    "required_title": "需要更新",
+    "update_now": "立即更新",
+    "whats_new": "更新内容"
   }
 }

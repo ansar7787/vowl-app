@@ -54,9 +54,11 @@ class TrophyDossierSheet extends StatefulWidget {
     required bool isPinned,
     required VoidCallback onTogglePin,
   }) {
-    Haptics.vibrate(
-      metadata.isLegendary ? HapticsType.heavy : HapticsType.light,
-    );
+    try {
+      Haptics.vibrate(
+        metadata.isLegendary ? HapticsType.heavy : HapticsType.light,
+      ).catchError((_) {});
+    } catch (_) {}
 
     return showModalBottomSheet(
       context: context,
@@ -116,7 +118,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
       _claimErrorMessage = null;
     });
     _pulseController.repeat(reverse: true);
-    Haptics.vibrate(HapticsType.selection);
+    try {
+      Haptics.vibrate(HapticsType.selection).catchError((_) {});
+    } catch (_) {}
     debugPrint(
       '[TrophyDossierSheet] Claiming bounty for trophy: "${widget.metadata.id}" (${widget.metadata.name})',
     );
@@ -127,7 +131,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
         result.fold(
           (failure) {
             debugPrint('[TrophyDossierSheet] Claim failed: ${failure.message}');
-            Haptics.vibrate(HapticsType.error);
+            try {
+              Haptics.vibrate(HapticsType.error).catchError((_) {});
+            } catch (_) {}
             if (mounted) {
               final errorText = failure.message == 'trophy-already-claimed'
                   ? 'This trophy bounty has already been claimed.'
@@ -148,7 +154,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
             debugPrint(
               '[TrophyDossierSheet] Claim SUCCESS! +${widget.metadata.xpReward} XP, +${widget.metadata.coinReward} Coins',
             );
-            Haptics.vibrate(HapticsType.success);
+            try {
+              Haptics.vibrate(HapticsType.success).catchError((_) {});
+            } catch (_) {}
             try {
               if (di.sl.isRegistered<SoundService>()) {
                 di.sl<SoundService>().playCoinTally(count: 10);
@@ -212,7 +220,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
   Future<void> _handleShare() async {
     if (_isSharing) return;
     setState(() => _isSharing = true);
-    Haptics.vibrate(HapticsType.success);
+    try {
+      Haptics.vibrate(HapticsType.success).catchError((_) {});
+    } catch (_) {}
 
     try {
       await SocialShareRasterizer.captureAndShare(
@@ -227,6 +237,7 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
   }
 
   void _handlePracticeNow() {
+    final router = GoRouter.of(context);
     Navigator.of(context).pop();
     const validCategories = {
       'speaking',
@@ -241,9 +252,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
     };
     final cat = widget.metadata.category.toLowerCase().trim();
     if (validCategories.contains(cat)) {
-      context.push('${AppRouter.categoryGamesRoute}?category=$cat');
+      router.push('${AppRouter.categoryGamesRoute}?category=$cat');
     } else {
-      context.go(AppRouter.gamesRoute);
+      router.go(AppRouter.gamesRoute);
     }
   }
 
@@ -361,7 +372,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                           : LucideIcons.lock,
                                       size: 12.r,
                                       color: isEarnedEffective
-                                          ? const Color(0xFF10B981)
+                                          ? (isDark
+                                                ? AppColors.emerald400
+                                                : AppColors.emerald600)
                                           : textSecondary,
                                     ),
                                     SizedBox(width: 5.w),
@@ -373,7 +386,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                         fontWeight: FontWeight.w900,
                                         letterSpacing: 1.0,
                                         color: isEarnedEffective
-                                            ? const Color(0xFF10B981)
+                                            ? (isDark
+                                                  ? AppColors.emerald400
+                                                  : const Color(0xFF047857))
                                             : textSecondary,
                                       ),
                                     ),
@@ -389,18 +404,14 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                   decoration: BoxDecoration(
                                     color: isDark
                                         ? AppColors.gold.withValues(alpha: 0.15)
-                                        : const Color(
-                                            0xFFB45309,
-                                          ).withValues(alpha: 0.12),
+                                        : AppColors.amber100,
                                     borderRadius: BorderRadius.circular(12.r),
                                     border: Border.all(
                                       color: isDark
                                           ? AppColors.gold.withValues(
                                               alpha: 0.4,
                                             )
-                                          : const Color(
-                                              0xFFB45309,
-                                            ).withValues(alpha: 0.35),
+                                          : AppColors.amber500,
                                     ),
                                   ),
                                   child: Text(
@@ -411,7 +422,7 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                       fontWeight: FontWeight.w900,
                                       color: isDark
                                           ? AppColors.gold
-                                          : const Color(0xFFB45309),
+                                          : AppColors.slate900,
                                       letterSpacing: 1.0,
                                     ),
                                   ),
@@ -478,7 +489,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                       fontSize: 12.sp,
                                       fontWeight: FontWeight.w900,
                                       color: isEarnedEffective
-                                          ? const Color(0xFF10B981)
+                                          ? (isDark
+                                                ? AppColors.emerald400
+                                                : const Color(0xFF047857))
                                           : (isDark
                                                 ? Colors.white
                                                 : AppColors.slate800),
@@ -490,14 +503,16 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(10.r),
                                 child: LinearProgressIndicator(
-                                  value: progressRatio,
+                                  value: progressRatio.clamp(0.0, 1.0),
                                   minHeight: 8.h,
                                   backgroundColor: isDark
                                       ? Colors.white.withValues(alpha: 0.08)
                                       : Colors.black.withValues(alpha: 0.06),
                                   valueColor: AlwaysStoppedAnimation<Color>(
                                     isEarnedEffective
-                                        ? const Color(0xFF10B981)
+                                        ? (isDark
+                                              ? AppColors.emerald400
+                                              : const Color(0xFF047857))
                                         : AppColors.indigo500,
                                   ),
                                 ),
@@ -514,7 +529,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                   label: 'XP REWARD',
                                   value: '+${widget.metadata.xpReward} XP',
                                   icon: LucideIcons.zap,
-                                  color: AppColors.indigo500,
+                                  color: isDark
+                                      ? AppColors.indigo400
+                                      : AppColors.indigo600,
                                   isDark: isDark,
                                   borderColor: borderColor,
                                 ),
@@ -525,7 +542,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                   label: 'COIN REWARD',
                                   value: '+${widget.metadata.coinReward} Coins',
                                   icon: LucideIcons.coins,
-                                  color: const Color(0xFFF59E0B),
+                                  color: isDark
+                                      ? AppColors.goldLight
+                                      : AppColors.goldInk,
                                   isDark: isDark,
                                   borderColor: borderColor,
                                 ),
@@ -563,7 +582,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                             Icon(
                               LucideIcons.alertCircle,
                               size: 15.sp,
-                              color: AppColors.rose500,
+                              color: isDark
+                                  ? const Color(0xFFFB7185)
+                                  : const Color(0xFFBE123C),
                             ),
                             SizedBox(width: 8.w),
                             Expanded(
@@ -573,7 +594,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                   fontFamily: 'Outfit',
                                   fontSize: 11.5.sp,
                                   fontWeight: FontWeight.w600,
-                                  color: AppColors.rose500,
+                                  color: isDark
+                                      ? const Color(0xFFFB7185)
+                                      : const Color(0xFFBE123C),
                                 ),
                               ),
                             ),
@@ -593,12 +616,12 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                             gradient: LinearGradient(
                               colors: _isClaiming
                                   ? [
+                                      const Color(0xFF047857),
                                       const Color(0xFF059669),
-                                      const Color(0xFF10B981),
                                     ]
                                   : [
-                                      const Color(0xFF10B981),
                                       const Color(0xFF059669),
+                                      const Color(0xFF047857),
                                     ],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
@@ -671,7 +694,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                             Icon(
                               LucideIcons.checkCircle2,
                               size: 16.sp,
-                              color: const Color(0xFF10B981),
+                              color: isDark
+                                  ? AppColors.emerald400
+                                  : AppColors.emerald600,
                             ),
                             SizedBox(width: 6.w),
                             Flexible(
@@ -683,7 +708,9 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                   fontFamily: 'Outfit',
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w800,
-                                  color: const Color(0xFF10B981),
+                                  color: isDark
+                                      ? AppColors.emerald400
+                                      : const Color(0xFF047857),
                                 ),
                               ),
                             ),
@@ -700,7 +727,11 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                             height: 48.h,
                             child: OutlinedButton.icon(
                               onPressed: () {
-                                Haptics.vibrate(HapticsType.light);
+                                try {
+                                  Haptics.vibrate(
+                                    HapticsType.light,
+                                  ).catchError((_) {});
+                                } catch (_) {}
                                 setState(() => _isPinned = !_isPinned);
                                 widget.onTogglePin();
                               },
@@ -882,7 +913,7 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                       fontFamily: 'Outfit',
                       fontSize: 8.sp,
                       fontWeight: FontWeight.w800,
-                      color: isDark ? Colors.white54 : Colors.black54,
+                      color: isDark ? Colors.white60 : AppColors.slate600,
                       letterSpacing: 0.5,
                     ),
                   ),

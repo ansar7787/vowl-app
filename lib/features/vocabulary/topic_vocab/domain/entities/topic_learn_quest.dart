@@ -18,7 +18,8 @@ class TopicWordDetail {
       word: json['word'] as String? ?? '',
       ipa: json['ipa'] as String? ?? '',
       definition: json['def'] as String? ?? json['definition'] as String? ?? '',
-      collocation: json['coll'] as String? ?? json['collocation'] as String? ?? '',
+      collocation:
+          json['coll'] as String? ?? json['collocation'] as String? ?? '',
     );
   }
 }
@@ -41,9 +42,11 @@ class TopicCategory {
   factory TopicCategory.fromJson(Map<String, dynamic> json) {
     final rawWords = (json['words'] as List<dynamic>?) ?? [];
     return TopicCategory(
-      name: json['name'] as String? ?? json['categoryName'] as String? ?? 'Topic',
+      name:
+          json['name'] as String? ?? json['categoryName'] as String? ?? 'Topic',
       emoji: json['emoji'] as String? ?? '📌',
-      description: json['desc'] as String? ?? json['description'] as String? ?? '',
+      description:
+          json['desc'] as String? ?? json['description'] as String? ?? '',
       words: rawWords
           .map((w) => TopicWordDetail.fromJson(w as Map<String, dynamic>))
           .toList(),

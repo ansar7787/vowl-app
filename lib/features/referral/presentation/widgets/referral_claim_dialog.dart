@@ -135,9 +135,7 @@ class _ReferralClaimDialogState extends State<ReferralClaimDialog> {
                   hintStyle: TextStyle(
                     fontSize: 14.sp,
                     letterSpacing: 0.5,
-                    color: isDark
-                        ? AppColors.slate600
-                        : const Color(0xFF94A3B8),
+                    color: isDark ? AppColors.slate400 : AppColors.slate500,
                   ),
                   prefixIcon: Icon(
                     LucideIcons.tag,
@@ -177,7 +175,9 @@ class _ReferralClaimDialogState extends State<ReferralClaimDialog> {
                   style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w500,
-                    color: AppColors.rose500,
+                    color: isDark
+                        ? const Color(0xFFFB7185)
+                        : const Color(0xFFBE123C),
                   ),
                 ),
               ],

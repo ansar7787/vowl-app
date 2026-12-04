@@ -1,13 +1,14 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/antonym_translatable_area.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_reality_panel.dart';
 
-/// Interactive Before/After split-curtain card comparing opposing real-life scenes.
+/// Interactive swipe/tab comparison card contrasting opposing words cleanly.
 class LearnSplitCurtainCard extends StatefulWidget {
   final AntonymLearnPair pair;
   final double curtainFraction;
@@ -32,8 +33,86 @@ class LearnSplitCurtainCard extends StatefulWidget {
   State<LearnSplitCurtainCard> createState() => _LearnSplitCurtainCardState();
 }
 
-class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
+class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard>
+    with SingleTickerProviderStateMixin {
+  /// 0.0 = Word (`left`), 1.0 = Opposite (`right`).
+  late final AnimationController _slideController;
+  late double _targetSlide;
   bool _isDragging = false;
+  bool _dragStartedOpposite = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _targetSlide = widget.curtainFraction < 0.5 ? 1.0 : 0.0;
+    _slideController = AnimationController(
+      vsync: this,
+      value: _targetSlide,
+      duration: const Duration(milliseconds: 240),
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant LearnSplitCurtainCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.pair != widget.pair) {
+      _isDragging = false;
+      _targetSlide = widget.curtainFraction < 0.5 ? 1.0 : 0.0;
+      _slideController.value = _targetSlide;
+      return;
+    }
+    if (!_isDragging &&
+        oldWidget.curtainFraction != widget.curtainFraction &&
+        (widget.curtainFraction == 0.0 || widget.curtainFraction == 1.0)) {
+      final nextTarget = widget.curtainFraction < 0.5 ? 1.0 : 0.0;
+      if (_targetSlide != nextTarget) {
+        _animateToTarget(nextTarget);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _slideController.dispose();
+    super.dispose();
+  }
+
+  bool get _reduceMotion =>
+      VowlMotion.lowAnimationModeOverride.value ||
+      (mounted && MediaQuery.disableAnimationsOf(context));
+
+  void _animateToTarget(double target) {
+    _targetSlide = target;
+    if (_reduceMotion) {
+      _slideController.value = target;
+      return;
+    }
+    _slideController.animateTo(
+      target,
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  void _selectSide(bool showOpposite) {
+    _animateToTarget(showOpposite ? 1.0 : 0.0);
+    widget.onSnapSide(showOpposite);
+  }
+
+  void _handleHorizontalDragEnd(DragEndDetails details) {
+    _isDragging = false;
+    final velocity = details.primaryVelocity ?? 0.0;
+    final bool showOpposite;
+    if (velocity.abs() > 260) {
+      // Natural carousel physics: swipe left (negative dx velocity) reveals Opposite.
+      showOpposite = velocity < 0;
+    } else {
+      showOpposite = _dragStartedOpposite
+          ? _slideController.value >= 0.65
+          : _slideController.value >= 0.35;
+    }
+    _selectSide(showOpposite);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,13 +120,17 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
     final showOpposite = widget.curtainFraction < 0.5;
     final left = widget.pair.leftSide;
     final right = widget.pair.rightSide;
+    final badgeDoneColor = isDark ? AppColors.emerald400 : AppColors.emerald600;
+    final badgeTodoColor = isDark
+        ? AppColors.amber200
+        : const Color(0xFF92400E);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AntonymTranslatableArea(
           textToTranslate: widget.pair.sceneContext,
-          primaryColor: AppColors.indigo500,
+          primaryColor: isDark ? AppColors.indigo400 : AppColors.indigo600,
           buttonSize: 18,
           builder: (context, translateAction, translatedBanner) => Container(
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
@@ -92,7 +175,9 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                                         fontFamily: 'Outfit',
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.indigo500,
+                                        color: isDark
+                                            ? AppColors.indigo400
+                                            : AppColors.indigo600,
                                       ),
                                     ),
                                     Container(
@@ -105,7 +190,9 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                                             (widget.hasExploredOpposite
                                                     ? AppColors.emerald500
                                                     : AppColors.amber500)
-                                                .withValues(alpha: 0.12),
+                                                .withValues(
+                                                  alpha: isDark ? 0.16 : 0.12,
+                                                ),
                                         borderRadius: BorderRadius.circular(
                                           8.r,
                                         ),
@@ -125,10 +212,8 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
                                           fontSize: 11.5.sp,
                                           fontWeight: FontWeight.w600,
                                           color: widget.hasExploredOpposite
-                                              ? AppColors.emerald500
-                                              : (isDark
-                                                    ? AppColors.amber200
-                                                    : AppColors.amber900),
+                                              ? badgeDoneColor
+                                              : badgeTodoColor,
                                         ),
                                       ),
                                     ),
@@ -161,176 +246,109 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
           ),
         ),
         SizedBox(height: 12.h),
-        Row(
-          children: [
-            Expanded(
-              child: LearnPoleButton(
-                label: left.word,
-                isActive: !showOpposite,
-                activeColor: AppColors.emerald500,
-                isDark: isDark,
-                onTap: () => widget.onSnapSide(false),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 6.w),
-              child: Semantics(
-                button: true,
-                label: 'Flip between ${left.word} and ${right.word}',
-                child: ScaleButton(
-                  onTap: () => widget.onSnapSide(!showOpposite),
-                  child: Container(
-                    width: 40.r,
-                    height: 40.r,
-                    decoration: BoxDecoration(
-                      color: isDark ? AppColors.slate900 : Colors.white,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: isDark ? AppColors.slate700 : AppColors.slate300,
-                      ),
-                    ),
-                    child: Icon(
-                      Icons.compare_arrows_rounded,
-                      size: 20.r,
-                      color: AppColors.indigo500,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Expanded(
-              child: LearnPoleButton(
-                label: right.word,
-                isActive: showOpposite,
-                activeColor: AppColors.rose500,
-                isDark: isDark,
-                onTap: () => widget.onSnapSide(true),
-              ),
-            ),
-          ],
+        LearnPoleSegmentedControl(
+          leftLabel: left.word,
+          rightLabel: right.word,
+          showOpposite: showOpposite,
+          isDark: isDark,
+          onSelectSide: _selectSide,
         ),
         SizedBox(height: 12.h),
         LayoutBuilder(
           builder: (context, constraints) {
             final cardWidth = constraints.maxWidth;
-            final dividerX = (widget.curtainFraction * cardWidth).clamp(
-              14.0,
-              cardWidth - 14.0,
+            final wordPanel = LearnRealityPanel(
+              key: ValueKey('learn_left_${left.word}'),
+              side: left,
+              badgeText: context.tr(
+                'antonym_search_ui.learn_base_badge',
+                fallback: 'Word',
+              ),
+              isOpposite: false,
+              isDark: isDark,
+              onSpeakWord: () => widget.onSpeak(left.word),
+              onSpeakSentence: () => widget.onSpeak(left.sentence),
+            );
+            final oppositePanel = LearnRealityPanel(
+              key: ValueKey('learn_right_${right.word}'),
+              side: right,
+              badgeText: context.tr(
+                'antonym_search_ui.learn_opposite_badge',
+                fallback: 'Opposite',
+              ),
+              isOpposite: true,
+              isDark: isDark,
+              onSpeakWord: () => widget.onSpeak(right.word),
+              onSpeakSentence: () => widget.onSpeak(right.sentence),
             );
 
             return Semantics(
               label:
-                  'Split comparison card between ${left.word} and ${right.word}. Drag horizontally or tap word buttons above to switch.',
+                  'Comparison card between ${left.word} and ${right.word}. Swipe left or right or tap word tabs above to switch.',
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onHorizontalDragStart: (_) => _isDragging = true,
+                dragStartBehavior: DragStartBehavior.down,
+                onHorizontalDragStart: (_) {
+                  _isDragging = true;
+                  _dragStartedOpposite = _slideController.value >= 0.5;
+                },
                 onHorizontalDragUpdate: (details) {
                   if (cardWidth <= 0) return;
-                  final next =
-                      widget.curtainFraction + (details.delta.dx / cardWidth);
-                  widget.onDragUpdateFraction(next);
+                  final nextSlide =
+                      (_slideController.value - (details.delta.dx / cardWidth))
+                          .clamp(0.0, 1.0);
+                  _slideController.value = nextSlide;
+                  widget.onDragUpdateFraction(1.0 - nextSlide);
                 },
-                onHorizontalDragEnd: (_) {
-                  _isDragging = false;
-                  widget.onDragEnd();
-                },
+                onHorizontalDragEnd: _handleHorizontalDragEnd,
                 onHorizontalDragCancel: () {
                   _isDragging = false;
-                  widget.onDragEnd();
+                  _selectSide(
+                    _dragStartedOpposite
+                        ? _slideController.value >= 0.65
+                        : _slideController.value >= 0.35,
+                  );
                 },
-                child: RepaintBoundary(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20.r),
-                    child: Stack(
-                      children: [
-                        IgnorePointer(
-                          ignoring: !showOpposite,
-                          child: LearnRealityPanel(
-                            side: right,
-                            badgeText: context.tr(
-                              'antonym_search_ui.learn_opposite_badge',
-                              fallback: 'Opposite',
-                            ),
-                            accent: AppColors.rose500,
-                            isDark: isDark,
-                            onSpeakWord: () => widget.onSpeak(right.word),
-                            onSpeakSentence: () =>
-                                widget.onSpeak(right.sentence),
-                          ),
-                        ),
-                        IgnorePointer(
-                          ignoring: showOpposite,
-                          child: AnimatedOpacity(
-                            duration: _isDragging
-                                ? Duration.zero
-                                : const Duration(milliseconds: 220),
-                            opacity: widget.curtainFraction <= 0.02 ? 0.0 : 1.0,
-                            child: ClipRect(
-                              clipper: _HorizontalCurtainClipper(
-                                widget.curtainFraction,
-                              ),
-                              child: LearnRealityPanel(
-                                side: left,
-                                badgeText: context.tr(
-                                  'antonym_search_ui.learn_base_badge',
-                                  fallback: 'Word',
-                                ),
-                                accent: AppColors.emerald500,
-                                isDark: isDark,
-                                onSpeakWord: () => widget.onSpeak(left.word),
-                                onSpeakSentence: () =>
-                                    widget.onSpeak(left.sentence),
+                child: AnimatedBuilder(
+                  animation: _slideController,
+                  builder: (context, _) {
+                    final t = _slideController.value;
+                    final settledWord = t <= 0.001;
+                    final settledOpposite = t >= 0.999;
+                    final isSliding = !settledWord && !settledOpposite;
+
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(18.r),
+                      child: Stack(
+                        children: [
+                          Offstage(
+                            offstage: settledOpposite,
+                            child: IgnorePointer(
+                              ignoring: isSliding || settledOpposite,
+                              child: FractionalTranslation(
+                                translation: settledWord
+                                    ? Offset.zero
+                                    : Offset(-t * 1.04, 0),
+                                child: wordPanel,
                               ),
                             ),
                           ),
-                        ),
-                        Positioned(
-                          left: dividerX - 24.w,
-                          top: 0,
-                          bottom: 0,
-                          width: 48.w,
-                          child: IgnorePointer(
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                Container(
-                                  width: 3.w,
-                                  color: Colors.white.withValues(alpha: 0.9),
-                                ),
-                                Container(
-                                  width: 38.r,
-                                  height: 38.r,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: showOpposite
-                                        ? AppColors.rose500
-                                        : AppColors.emerald500,
-                                    border: Border.all(
-                                      color: Colors.white,
-                                      width: 2.5,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withValues(
-                                          alpha: 0.25,
-                                        ),
-                                        blurRadius: 10,
-                                      ),
-                                    ],
-                                  ),
-                                  child: Icon(
-                                    Icons.drag_indicator_rounded,
-                                    color: Colors.white,
-                                    size: 18.r,
-                                  ),
-                                ),
-                              ],
+                          Offstage(
+                            offstage: settledWord,
+                            child: IgnorePointer(
+                              ignoring: isSliding || settledWord,
+                              child: FractionalTranslation(
+                                translation: settledOpposite
+                                    ? Offset.zero
+                                    : Offset((1.0 - t) * 1.04, 0),
+                                child: oppositePanel,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
               ),
             );
@@ -354,21 +372,4 @@ class _LearnSplitCurtainCardState extends State<LearnSplitCurtainCard> {
       ],
     );
   }
-}
-
-class _HorizontalCurtainClipper extends CustomClipper<Rect> {
-  final double fraction;
-  const _HorizontalCurtainClipper(this.fraction);
-
-  @override
-  Rect getClip(Size size) => Rect.fromLTWH(
-    0,
-    0,
-    (size.width * fraction).clamp(0.0, size.width),
-    size.height,
-  );
-
-  @override
-  bool shouldReclip(covariant _HorizontalCurtainClipper oldClipper) =>
-      oldClipper.fraction != fraction;
 }

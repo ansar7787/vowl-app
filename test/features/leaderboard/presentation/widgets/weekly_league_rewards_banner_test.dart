@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -121,7 +122,7 @@ void main() {
       expect(find.text('4-10th'), findsOneWidget);
       expect(find.text('Top 10'), findsOneWidget);
       expect(find.text('+100'), findsOneWidget);
-      expect(find.byIcon(Icons.monetization_on_rounded), findsWidgets);
+      expect(find.byIcon(LucideIcons.coins), findsWidgets);
 
       // Unclaimed banner
       expect(find.text('Rank #1 Last Week!'), findsOneWidget);
@@ -159,6 +160,38 @@ void main() {
       expect(find.text('7d VIP · '), findsOneWidget);
       expect(find.text('+500'), findsNWidgets(2)); // in grid and in user card
       expect(find.text('Claim'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'keeps Claim button active when onClaimReward fails instead of falsely showing Claimed',
+    (tester) async {
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      var attempts = 0;
+      await tester.pumpWidget(
+        buildTestWidget(
+          WeeklyLeagueRewardsBanner(
+            currentUser: unclaimedUser,
+            onClaimReward: (rank, vipDays, coins, weekKey) async {
+              attempts++;
+              throw StateError('network_offline');
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final claimFinder = find.text('Claim');
+      expect(claimFinder, findsOneWidget);
+      await tester.tap(claimFinder);
+      await tester.pumpAndSettle();
+
+      expect(attempts, 1);
+      expect(find.text('Claim'), findsOneWidget);
+      expect(find.text('Claimed'), findsNothing);
     },
   );
 }

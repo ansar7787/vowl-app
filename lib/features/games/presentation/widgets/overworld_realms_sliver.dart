@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +9,8 @@ import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/category_games_logic.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
@@ -63,7 +67,10 @@ class OverworldRealmsSliver extends StatelessWidget {
               isDark: isDark,
               isMidnight: isMidnight,
             );
-            final subtitle = _categorySubtitles[category] ?? 'Language practice';
+            final subtitle = context.tr(
+              'games.${category.serializedName}.subtitle',
+              fallback: _categorySubtitles[category] ?? 'Language practice',
+            );
 
             return Padding(
               padding: EdgeInsets.only(bottom: 12.h),
@@ -107,22 +114,33 @@ class OverworldRealmCard extends StatelessWidget {
     required this.onTap,
   });
 
+  Color _accessibleAccent(Color base) {
+    final hsl = HSLColor.fromColor(base);
+    if (isDark) {
+      return hsl
+          .withLightness(math.max(hsl.lightness, 0.72))
+          .withSaturation(math.min(hsl.saturation, 0.85))
+          .toColor();
+    }
+    return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final displayColor = theme.primaryColor;
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final baseColor = CategoryColors.forCategory(category.name);
+    final accentColor = _accessibleAccent(baseColor);
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final goldAccent = isDark ? AppColors.goldLight : AppColors.goldSolid;
     final isMastered =
         stats.totalLevels > 0 && stats.completedLevels >= stats.totalLevels;
     final rankTitle = CategoryGamesLogic.getRank(context, stats.progress);
 
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : Colors.white);
-
+    final cardBg = tokens.surface;
     final borderColor = isMastered
-        ? const Color(0xFFFFB300).withValues(alpha: 0.55)
-        : (isDark
-            ? displayColor.withValues(alpha: 0.25)
-            : displayColor.withValues(alpha: 0.20));
+        ? goldAccent.withValues(alpha: isDark ? 0.55 : 0.70)
+        : accentColor.withValues(alpha: isDark ? 0.25 : 0.20);
 
     final titleText = context.tr(
       'games.${category.serializedName}.title',
@@ -136,7 +154,9 @@ class OverworldRealmCard extends StatelessWidget {
       child: ScaleButton(
         scaleDown: 0.98,
         onTap: () {
-          HapticFeedback.lightImpact();
+          try {
+            HapticFeedback.lightImpact();
+          } catch (_) {}
           onTap();
         },
         child: Container(
@@ -160,16 +180,18 @@ class OverworldRealmCard extends StatelessWidget {
             child: Stack(
               children: [
                 // 1. Subtle Thematic Corner Radial Glow
-                Positioned(
-                  right: -16.w,
+                PositionedDirectional(
+                  end: -16.w,
                   top: -16.h,
-                  child: Container(
-                    width: 90.r,
-                    height: 90.r,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: displayColor.withValues(
-                        alpha: isDark ? 0.12 : 0.08,
+                  child: ExcludeSemantics(
+                    child: Container(
+                      width: 90.r,
+                      height: 90.r,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: baseColor.withValues(
+                          alpha: isDark ? 0.14 : 0.08,
+                        ),
                       ),
                     ),
                   ),
@@ -188,17 +210,19 @@ class OverworldRealmCard extends StatelessWidget {
                             width: 44.r,
                             height: 44.r,
                             decoration: BoxDecoration(
-                              color: displayColor.withValues(alpha: 0.14),
+                              color: baseColor.withValues(
+                                alpha: isDark ? 0.20 : 0.12,
+                              ),
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: displayColor.withValues(alpha: 0.30),
+                                color: accentColor.withValues(alpha: 0.30),
                                 width: 1.0,
                               ),
                             ),
                             child: Center(
                               child: Icon(
                                 theme.icon,
-                                color: displayColor,
+                                color: accentColor,
                                 size: 22.r,
                               ),
                             ),
@@ -220,9 +244,7 @@ class OverworldRealmCard extends StatelessWidget {
                                           fontSize: 13.5.sp,
                                           fontWeight: FontWeight.w900,
                                           letterSpacing: 0.6,
-                                          color: isDark
-                                              ? Colors.white
-                                              : AppColors.slate900,
+                                          color: tokens.textPrimary,
                                         ),
                                       ),
                                     ),
@@ -234,19 +256,33 @@ class OverworldRealmCard extends StatelessWidget {
                                       ),
                                       decoration: BoxDecoration(
                                         color: isMastered
-                                            ? const Color(0xFFFFB300).withValues(alpha: 0.16)
-                                            : displayColor.withValues(alpha: 0.12),
-                                        borderRadius: BorderRadius.circular(6.r),
+                                            ? (isDark
+                                                  ? goldInk.withValues(
+                                                      alpha: 0.16,
+                                                    )
+                                                  : AppColors.amber100)
+                                            : baseColor.withValues(
+                                                alpha: isDark ? 0.20 : 0.12,
+                                              ),
+                                        border: isMastered && !isDark
+                                            ? Border.all(
+                                                color: AppColors.amber500,
+                                                width: 0.8,
+                                              )
+                                            : null,
+                                        borderRadius: BorderRadius.circular(
+                                          6.r,
+                                        ),
                                       ),
                                       child: Text(
                                         isMastered ? 'MASTERED' : rankTitle,
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
-                                          fontSize: 9.sp,
+                                          fontSize: 10.5.sp,
                                           fontWeight: FontWeight.w900,
                                           color: isMastered
-                                              ? const Color(0xFFFFB300)
-                                              : displayColor,
+                                              ? goldInk
+                                              : accentColor,
                                         ),
                                       ),
                                     ),
@@ -261,9 +297,7 @@ class OverworldRealmCard extends StatelessWidget {
                                     fontFamily: 'Outfit',
                                     fontSize: 11.sp,
                                     fontWeight: FontWeight.w500,
-                                    color: isDark
-                                        ? AppColors.slate400
-                                        : AppColors.slate600,
+                                    color: tokens.textSecondary,
                                   ),
                                 ),
                               ],
@@ -278,13 +312,17 @@ class OverworldRealmCard extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(4.r),
                         child: LinearProgressIndicator(
-                          value: stats.progress,
+                          value: stats.progress <= 0
+                              ? 0.0
+                              : stats.progress.clamp(0.04, 1.0),
                           minHeight: 5.h,
                           backgroundColor: isDark
-                              ? Colors.white.withValues(alpha: 0.08)
-                              : AppColors.slate100,
+                              ? Colors.white.withValues(alpha: 0.12)
+                              : AppColors.slate200,
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            isMastered ? const Color(0xFFFFB300) : displayColor,
+                            isMastered
+                                ? (isDark ? goldInk : AppColors.amber500)
+                                : accentColor,
                           ),
                         ),
                       ),
@@ -308,9 +346,7 @@ class OverworldRealmCard extends StatelessWidget {
                                       fontFamily: 'Outfit',
                                       fontSize: 11.sp,
                                       fontWeight: FontWeight.w700,
-                                      color: isDark
-                                          ? Colors.white70
-                                          : AppColors.slate700,
+                                      color: tokens.textSecondary,
                                     ),
                                   ),
                                   SizedBox(width: 8.w),
@@ -318,7 +354,7 @@ class OverworldRealmCard extends StatelessWidget {
                                     width: 3.r,
                                     height: 3.r,
                                     decoration: BoxDecoration(
-                                      color: isDark ? Colors.white30 : AppColors.slate400,
+                                      color: tokens.textTertiary,
                                       shape: BoxShape.circle,
                                     ),
                                   ),
@@ -326,7 +362,7 @@ class OverworldRealmCard extends StatelessWidget {
                                   Icon(
                                     Icons.star_rounded,
                                     size: 14.r,
-                                    color: const Color(0xFFFFB300),
+                                    color: goldInk,
                                   ),
                                   SizedBox(width: 2.w),
                                   Text(
@@ -335,7 +371,7 @@ class OverworldRealmCard extends StatelessWidget {
                                       fontFamily: 'Outfit',
                                       fontSize: 11.sp,
                                       fontWeight: FontWeight.w800,
-                                      color: const Color(0xFFFFB300),
+                                      color: goldInk,
                                     ),
                                   ),
                                 ],
@@ -353,14 +389,16 @@ class OverworldRealmCard extends StatelessWidget {
                                   fontSize: 11.sp,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: 0.4,
-                                  color: displayColor,
+                                  color: accentColor,
                                 ),
                               ),
                               SizedBox(width: 2.w),
                               Icon(
-                                LucideIcons.chevronRight,
+                                isRtl
+                                    ? LucideIcons.chevronLeft
+                                    : LucideIcons.chevronRight,
                                 size: 14.r,
-                                color: displayColor,
+                                color: accentColor,
                               ),
                             ],
                           ),

@@ -211,7 +211,9 @@ class PremiumFailureOverlay extends StatelessWidget {
                       'Hi, I made a payment but my premium was not activated. Please help.',
                 },
               );
-              launchUrl(uri);
+              try {
+                launchUrl(uri).catchError((_) => false);
+              } catch (_) {}
             },
             child: Text(
               'support@vowl.app',
@@ -301,17 +303,21 @@ class PremiumFailureOverlay extends StatelessWidget {
                       color: Colors.white,
                     ),
                     SizedBox(width: 6.w),
-                    Text(
-                      context
-                          .tr('premium.retry_button', fallback: 'RETRY')
-                          .toUpperCase(),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        color: Colors.white,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 13.5.sp,
-                        letterSpacing: 1.0,
+                    Flexible(
+                      child: Text(
+                        context
+                            .tr('premium.retry_button', fallback: 'RETRY')
+                            .toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 13.5.sp,
+                          letterSpacing: 1.0,
+                        ),
                       ),
                     ),
                   ],

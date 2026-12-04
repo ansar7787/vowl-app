@@ -97,9 +97,9 @@ class TrophyMedallionArtwork extends StatelessWidget {
             center: Alignment(-0.2, -0.3),
             radius: 0.85,
             colors: [
-              Color(0xFFFDE68A), // Radiant Gold
-              Color(0xFFB45309), // Deep Amber
-              Color(0xFF78350F), // Rich molten bronze
+              Color(0xFFFEF08A), // Bright Crown Highlight
+              AppColors.goldLight, // Radiant 24k Gold
+              AppColors.goldSolid, // Deep Championship Gold Rim
             ],
           ),
           border: Border.all(

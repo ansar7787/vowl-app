@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -27,20 +28,22 @@ class HomeArenaDuelCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final coinIconColor =
+        isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
 
     final borderColor = isMidnight
         ? AppColors.indigo500.withValues(alpha: 0.28)
         : (isDark
               ? AppColors.indigo500.withValues(alpha: 0.24)
               : AppColors.indigo500.withValues(alpha: 0.16));
-    final textPrimary = isDark ? Colors.white : AppColors.slate900;
-    final textSecondary = isDark ? AppColors.slate400 : AppColors.slate600;
     final dividerColor = isMidnight
         ? Colors.white.withValues(alpha: 0.08)
-        : (isDark ? Colors.white.withValues(alpha: 0.07) : AppColors.slate100);
+        : (isDark ? Colors.white.withValues(alpha: 0.07) : tokens.borderSubtle);
 
     final totalDuels = user.duelWins + user.duelLosses;
     final titleText = context.tr(
@@ -75,11 +78,11 @@ class HomeArenaDuelCard extends StatelessWidget {
           },
           child: Container(
             width: double.infinity,
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 11.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             decoration: BoxDecoration(
               color: isMidnight
                   ? AppColors.midnightSurface
-                  : (isDark ? const Color(0xFF141A29) : Colors.white),
+                  : (isDark ? const Color(0xFF131A29) : tokens.surface),
               borderRadius: BorderRadius.circular(22.r),
               border: Border.all(color: borderColor, width: 1.0),
               boxShadow: [
@@ -141,7 +144,7 @@ class HomeArenaDuelCard extends StatelessWidget {
                                     fontSize: 15.sp,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: -0.2,
-                                    color: textPrimary,
+                                    color: tokens.textPrimary,
                                     height: 1.15,
                                   ),
                                 ),
@@ -159,7 +162,7 @@ class HomeArenaDuelCard extends StatelessWidget {
                                 fontFamily: 'Outfit',
                                 fontSize: 12.sp,
                                 fontWeight: FontWeight.w500,
-                                color: textSecondary,
+                                color: tokens.textSecondary,
                                 height: 1.22,
                               ),
                             ),
@@ -181,9 +184,7 @@ class HomeArenaDuelCard extends StatelessWidget {
                               ? Icons.chevron_left_rounded
                               : Icons.chevron_right_rounded,
                           size: 18.r,
-                          color: isDark
-                              ? AppColors.indigo400
-                              : AppColors.indigo500,
+                          color: indigoAccent,
                         ),
                       ),
                     ],
@@ -204,18 +205,18 @@ class HomeArenaDuelCard extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         _MetaPill(
-                          icon: Icons.paid_rounded,
-                          iconColor: AppColors.amber500,
+                          icon: LucideIcons.coins,
+                          iconColor: coinIconColor,
                           text: stakesText,
                           textColor: isDark
-                              ? AppColors.amber400
-                              : AppColors.amber600,
-                          backgroundColor: AppColors.amber500.withValues(
-                            alpha: isDark ? 0.14 : 0.10,
-                          ),
-                          borderColor: AppColors.amber500.withValues(
-                            alpha: isDark ? 0.28 : 0.22,
-                          ),
+                              ? AppColors.slate200
+                              : AppColors.slate700,
+                          backgroundColor: isDark
+                              ? Colors.white.withValues(alpha: 0.05)
+                              : tokens.surfaceVariant,
+                          borderColor: isDark
+                              ? Colors.white.withValues(alpha: 0.10)
+                              : tokens.border,
                         ),
                         if (totalDuels > 0)
                           _MetaPill(
@@ -227,13 +228,11 @@ class HomeArenaDuelCard extends StatelessWidget {
                               ],
                               fallback: '${user.duelWins}W · ${user.duelLosses}L',
                             ),
-                            textColor: isDark
-                                ? AppColors.emerald400
-                                : AppColors.emerald600,
+                            textColor: emeraldAccent,
                             backgroundColor: AppColors.emerald500.withValues(
                               alpha: isDark ? 0.14 : 0.10,
                             ),
-                            borderColor: AppColors.emerald500.withValues(
+                            borderColor: emeraldAccent.withValues(
                               alpha: isDark ? 0.28 : 0.22,
                             ),
                           ),

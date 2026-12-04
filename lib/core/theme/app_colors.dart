@@ -89,8 +89,23 @@ class AppColors {
   /// Amber 900 — reward container (dark mode).
   static const Color amber900 = Color(0xFF78350F);
 
-  /// Gold — achievement stars, victory.
+  /// Gold — achievement stars, victory, 24k shimmer highlight.
   static const Color gold = Color(0xFFFFD700);
+
+  /// Gold Gradient — real-world 24k gold sheen matching the #1 avatar border.
+  static const List<Color> goldGradient = [gold, amber500];
+
+  /// Gold Solid — warm gold body color paired with [gold] for bars, borders & Light icons.
+  static const Color goldSolid = amber500;
+
+  /// Gold Light — warm 24k gold highlight for Dark & Midnight mode text/icons.
+  static const Color goldLight = amber400;
+
+  /// Gold Ink — high-contrast warm gold text on Light card surfaces (~3.85:1 bold UI).
+  static const Color goldInk = Color(0xFFB47800);
+
+  /// Gold Shadow — warm deep-gold shadow behind crisp white ink on [goldGradient].
+  static const Color goldShadow = Color(0x737C4A00);
 
   /// Orange 500 — gradient pair for gold CTA.
   static const Color orange500 = Color(0xFFFFA500);

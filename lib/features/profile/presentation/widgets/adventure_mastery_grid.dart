@@ -117,7 +117,7 @@ class AdventureMasteryGrid extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 12.sp,
             fontWeight: FontWeight.w900,
-            color: isDark ? Colors.white38 : AppColors.slate500,
+            color: isDark ? AppColors.slate400 : AppColors.slate600,
             letterSpacing: 1.5,
           ),
         ),
@@ -163,6 +163,21 @@ class AdventureMasteryGrid extends StatelessWidget {
               );
             }
 
+            final bool isLightAccent = cat.color.computeLuminance() > 0.18;
+            final catGraphic = (!isDark && cat.color.computeLuminance() > 0.28)
+                ? AppColors.goldSolid
+                : ((!isDark && cat.color == _LocalPalette.color06b6d4)
+                      ? const Color(0xFF0E7490)
+                      : ((!isDark && cat.color == AppColors.emerald500)
+                            ? AppColors.emerald600
+                            : cat.color));
+            final catInk = (!isDark && isLightAccent)
+                ? AppColors.goldInk
+                : cat.color;
+            final catProgressBar = (!isDark && cat.color == AppColors.gold)
+                ? AppColors.goldSolid
+                : cat.color;
+
             return Semantics(
               label:
                   '${cat.name}, ${cat.progress}% ${context.tr('adventure.progress', fallback: 'progress')}, $levelLabel, ${cat.levelsCompleted} ${context.tr('adventure.levels', fallback: 'levels')}',
@@ -184,10 +199,14 @@ class AdventureMasteryGrid extends StatelessWidget {
                           Container(
                             padding: EdgeInsets.all(8.r),
                             decoration: BoxDecoration(
-                              color: cat.color.withValues(alpha: 0.1),
+                              color: catGraphic.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(12.r),
                             ),
-                            child: Icon(cat.icon, size: 18.r, color: cat.color),
+                            child: Icon(
+                              cat.icon,
+                              size: 18.r,
+                              color: catGraphic,
+                            ),
                           ),
                           const Spacer(),
                           Text(
@@ -196,7 +215,7 @@ class AdventureMasteryGrid extends StatelessWidget {
                               fontFamily: 'Outfit',
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w900,
-                              color: cat.color,
+                              color: catInk,
                             ),
                           ),
                         ],
@@ -204,6 +223,8 @@ class AdventureMasteryGrid extends StatelessWidget {
                       const Spacer(),
                       Text(
                         cat.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,
@@ -213,7 +234,7 @@ class AdventureMasteryGrid extends StatelessWidget {
                       ),
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Row(
                           children: [
                             Text(
@@ -222,7 +243,9 @@ class AdventureMasteryGrid extends StatelessWidget {
                                 fontFamily: 'Outfit',
                                 fontSize: 9.sp,
                                 fontWeight: FontWeight.w600,
-                                color: isDark ? Colors.white38 : Colors.black38,
+                                color: isDark
+                                    ? AppColors.slate400
+                                    : AppColors.slate600,
                               ),
                             ),
                             Text(
@@ -231,7 +254,9 @@ class AdventureMasteryGrid extends StatelessWidget {
                                 fontFamily: 'Outfit',
                                 fontSize: 9.sp,
                                 fontWeight: FontWeight.w800,
-                                color: cat.color.withValues(alpha: 0.7),
+                                color: !isDark && isLightAccent
+                                    ? AppColors.slate700
+                                    : cat.color,
                               ),
                             ),
                           ],
@@ -242,8 +267,12 @@ class AdventureMasteryGrid extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6.r),
                         child: LinearProgressIndicator(
                           value: cat.progress / 100,
-                          backgroundColor: cat.color.withValues(alpha: 0.1),
-                          valueColor: AlwaysStoppedAnimation<Color>(cat.color),
+                          backgroundColor: catProgressBar.withValues(
+                            alpha: 0.12,
+                          ),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            catProgressBar,
+                          ),
                           minHeight: 6.r,
                         ),
                       ),

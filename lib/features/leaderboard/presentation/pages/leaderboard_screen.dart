@@ -1,6 +1,6 @@
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'dart:async';
@@ -107,10 +107,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     children: [
                       if (widget.showBackButton ?? false) ...[
                         Padding(
-                          padding: EdgeInsets.only(
+                          padding: EdgeInsetsDirectional.only(
                             top: 6.h,
-                            left: 12.w,
-                            right: AppSpacing.screen,
+                            start: 12.w,
+                            end: AppSpacing.screen,
                             bottom: 4.h,
                           ),
                           child: Row(
@@ -135,7 +135,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                                       minHeight: 44.r,
                                       minWidth: 44.r,
                                     ),
-                                    alignment: Alignment.centerLeft,
+                                    alignment: AlignmentDirectional.centerStart,
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
@@ -313,7 +313,9 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
     final rankIndex = users.indexWhere((u) => u.id == widget.currentUser?.id);
 
     if (rankIndex < 0) {
-      HapticFeedback.lightImpact();
+      try {
+        HapticFeedback.lightImpact();
+      } catch (_) {}
       CustomSnackBar.show(
         context: context,
         message: context.tr(
@@ -325,7 +327,9 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
       return;
     }
 
-    HapticFeedback.mediumImpact();
+    try {
+      HapticFeedback.mediumImpact();
+    } catch (_) {}
 
     if (!_scrollController.hasClients) return;
     final position = _scrollController.positions.isNotEmpty
@@ -347,15 +351,32 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
     final screenHeight = MediaQuery.sizeOf(context).height;
     final podiumHeight = (screenHeight * 0.24).clamp(185.0, 210.0);
     final isWeekly = widget.timeframe == LeaderboardTimeframe.thisWeek;
-    final bannerHeight = isWeekly ? 106.h : 0.0;
+    final me = widget.currentUser;
+    final prevWeekKey = WeeklyLeagueRewardHelper.getPreviousWeekKey();
+    final curWeekKey = WeeklyLeagueRewardHelper.getCurrentWeekKey();
+    final isEligibleWeek =
+        me != null &&
+        (me.previousRankWeekKey == null ||
+            me.previousRankWeekKey == prevWeekKey ||
+            me.previousRankWeekKey == curWeekKey);
+    final hasLastWeekSpot =
+        me != null &&
+        (widget.state.lastWeekWinners.any((w) => w['id'] == me.id) ||
+            (isEligibleWeek &&
+                me.previousRank != null &&
+                me.previousRank! >= 1 &&
+                me.previousRank! <= 10));
+    final bannerHeight = isWeekly ? (hasLastWeekSpot ? 245.h : 168.h) : 0.0;
     final overtakeHudHeight = widget.currentUser != null ? 96.h : 0.0;
+    final textScale = MediaQuery.textScalerOf(context).scale(14.0) / 14.0;
+    final extraScaleHeight = math.max(0.0, textScale - 1.0) * 28.h;
 
     final switchHeight = 48.h + 18.h;
     final topPadding = 8.h;
 
     // Exact cumulative overhead before rank 4-N SliverList:
     // topPadding + header(~52.h) + switch(66.h) + banner + spacing(14.h) + podium + spacing(12.h)
-    // + stickyHeaderMaxExtent(122.h) + spacing(6.h) + overtakeHud + sectionDivider(38.h)
+    // + stickyHeaderMaxExtent(126.h + extraScaleHeight) + spacing(6.h) + overtakeHud + sectionDivider(38.h)
     final overhead =
         topPadding +
         52.h +
@@ -364,7 +385,8 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
         14.h +
         podiumHeight +
         12.h +
-        122.h +
+        126.h +
+        extraScaleHeight +
         6.h +
         overtakeHudHeight +
         38.h;
@@ -417,7 +439,7 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
     final currentUser = widget.currentUser;
     if (currentUser == null) return;
 
-    await WeeklyLeagueRewardHelper.claimReward(
+    final claimed = await WeeklyLeagueRewardHelper.claimReward(
       context: context,
       user: currentUser,
       rank: rank,
@@ -426,6 +448,9 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
       weekKey: weekKey,
       showCelebrationDialog: true,
     );
+    if (!claimed) {
+      throw StateError('weekly_league_claim_failed');
+    }
   }
 
   void _handleTileTap(UserEntity user, int rank, bool isMe) {
@@ -449,9 +474,11 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
         currentUserRank: myRank > 0 ? myRank : null,
         isWeekly: isWeekly,
         onStartDuel: () {
-          if (di.sl.isRegistered<HapticService>()) {
-            di.sl<HapticService>().selection();
-          }
+          try {
+            if (di.sl.isRegistered<HapticService>()) {
+              di.sl<HapticService>().selection();
+            }
+          } catch (_) {}
           context.go(AppRouter.gamesRoute);
         },
         onShareChallenge: () =>
@@ -477,6 +504,7 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -504,41 +532,45 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
           slivers: [
             SliverFillRemaining(
               child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.emoji_events_outlined,
-                      size: 48,
-                      color: Colors.grey,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'No rankings yet',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? Colors.white
-                            : Colors.black,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.emoji_events_outlined,
+                        size: 48.r,
+                        color: tokens.textSecondary,
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      context.tr(
-                        'leaderboard.empty_subtitle',
-                        fallback:
-                            'Complete lessons to appear on the leaderboard!',
+                      SizedBox(height: 16.h),
+                      Text(
+                        context.tr(
+                          'leaderboard.empty_title',
+                          fallback: 'No rankings yet',
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.bold,
+                          color: tokens.textPrimary,
+                        ),
                       ),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 14,
-                        color: Colors.grey,
+                      SizedBox(height: 8.h),
+                      Text(
+                        context.tr(
+                          'leaderboard.empty_subtitle',
+                          fallback:
+                              'Complete lessons to appear on the leaderboard!',
+                        ),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 14.sp,
+                          color: tokens.textSecondary,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -552,6 +584,8 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
     final rankIndex = users.indexWhere((u) => u.id == widget.currentUser?.id);
     final showFindMe = rankIndex >= 6; // Only show if not naturally visible
+    final textScale = MediaQuery.textScalerOf(context).scale(14.0) / 14.0;
+    final extraScaleHeight = math.max(0.0, textScale - 1.0) * 28.h;
 
     return Stack(
       children: [
@@ -596,6 +630,7 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
                           completer: completer,
                         ),
                       );
+                      context.read<AuthBloc>().add(const AuthRefreshUser());
                       await completer.future;
                     },
                   ),
@@ -606,9 +641,9 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
               if (widget.onTimeframeChanged != null)
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: EdgeInsets.only(
-                      left: AppSpacing.screen,
-                      right: AppSpacing.screen,
+                    padding: EdgeInsetsDirectional.only(
+                      start: AppSpacing.screen,
+                      end: AppSpacing.screen,
                       top: 14.h,
                       bottom: 4.h,
                     ),
@@ -654,8 +689,8 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
               SliverPersistentHeader(
                 pinned: true,
                 delegate: _StickyRankCardDelegate(
-                  minHeight: 70.h,
-                  maxHeight: 122.h,
+                  minHeight: 74.h + (extraScaleHeight * 0.6),
+                  maxHeight: 126.h + extraScaleHeight,
                   isWeekly: isWeekly,
                   child: LeaderboardRankCard(
                     allUsers: users,
@@ -696,9 +731,7 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
                             end: Alignment.bottomCenter,
                             colors: [
                               AppColors.indigo500.withValues(alpha: 0.8),
-                              IllustrationColors.brightBlue.withValues(
-                                alpha: 0.4,
-                              ),
+                              AppColors.blue500.withValues(alpha: 0.4),
                             ],
                           ),
                           borderRadius: BorderRadius.circular(2.r),
@@ -774,16 +807,20 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
                                     : AppColors.slate500,
                               ),
                               SizedBox(width: 4.w),
-                              Text(
-                                'Contender Zone · Push for Top 10',
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 0.8,
-                                  color: isDark
-                                      ? AppColors.slate400
-                                      : AppColors.slate500,
+                              Flexible(
+                                child: Text(
+                                  'Contender Zone · Push for Top 10',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 10.5.sp,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.6,
+                                    color: isDark
+                                        ? AppColors.slate300
+                                        : AppColors.slate600,
+                                  ),
                                 ),
                               ),
                               SizedBox(width: 8.w),
@@ -844,7 +881,7 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
                         key: ValueKey('rank_tile_${user.id}'),
                         child: animatedTile,
                       );
-                    }, childCount: widget.state.users.length - 3),
+                    }, childCount: math.max(0, users.length - 3)),
                   ),
                 )
               else
@@ -945,11 +982,11 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
 
         // "Find Me" FAB — only visible when user's rank is deep in the list
         if (showFindMe)
-          Positioned(
+          PositionedDirectional(
             bottom:
                 (widget.showBackButton ? 24.h : 104.h) +
                 MediaQuery.paddingOf(context).bottom,
-            right: AppSpacing.screen,
+            end: AppSpacing.screen,
             child: Semantics(
               button: true,
               label: context.tr(
@@ -968,8 +1005,8 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
                           colors: [
-                            AppColors.indigo500,
-                            IllustrationColors.brightBlue,
+                            AppColors.indigo600,
+                            Color(0xFF2563EB),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(24.r),
@@ -1100,10 +1137,10 @@ class _StickyRankCardDelegate extends SliverPersistentHeaderDelegate {
               ),
               // Bottom shadow/divider — only visible when pinned
               if (isPinned)
-                Positioned(
+                PositionedDirectional(
                   bottom: 0,
-                  left: 0,
-                  right: 0,
+                  start: 0,
+                  end: 0,
                   child: Container(
                     height: 1,
                     decoration: BoxDecoration(
@@ -1151,6 +1188,10 @@ class _LeaderboardErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final errorInk = isDark
+        ? const Color(0xFFFCA5A5)
+        : const Color(0xFFDC2626);
     return Center(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 32.w),
@@ -1160,7 +1201,7 @@ class _LeaderboardErrorView extends StatelessWidget {
             Icon(
               Icons.cloud_off_rounded,
               size: 48.r,
-              color: Colors.red.withValues(alpha: 0.6),
+              color: errorInk.withValues(alpha: 0.8),
             ),
             SizedBox(height: 16.h),
             Text(
@@ -1168,21 +1209,25 @@ class _LeaderboardErrorView extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 14.sp,
-                color: Colors.red,
+                color: errorInk,
                 fontWeight: FontWeight.w600,
               ),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 24.h),
-            TextButton.icon(
-              onPressed: onRetry,
-              icon: const Icon(Icons.refresh_rounded),
-              label: Text(
-                context.tr('common.retry', fallback: 'Retry'),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14.sp,
+            Semantics(
+              button: true,
+              label: context.tr('common.retry', fallback: 'Retry'),
+              child: TextButton.icon(
+                onPressed: onRetry,
+                icon: const Icon(Icons.refresh_rounded),
+                label: Text(
+                  context.tr('common.retry', fallback: 'Retry'),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14.sp,
+                  ),
                 ),
               ),
             ),
@@ -1208,137 +1253,151 @@ class _LeaderboardHeroSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
     final isWeekly = timeframe == LeaderboardTimeframe.thisWeek;
+    final weeklyLabel = context.tr(
+      'leaderboard.weekly_league',
+      fallback: 'Weekly League',
+    );
+    final hallOfFameLabel = context.tr(
+      'leaderboard.hall_of_fame',
+      fallback: 'Hall of Fame',
+    );
 
     return Container(
       height: 48.h,
       padding: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
-        color: isMidnight
-            ? AppColors.midnightSurface
-            : (isDark ? const Color(0xFF0F172A) : AppColors.slate100),
+        color: tokens.surfaceVariant,
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(
-          color: isMidnight
-              ? Colors.white.withValues(alpha: 0.12)
-              : (isDark
-                    ? Colors.white.withValues(alpha: 0.08)
-                    : AppColors.slate200),
-          width: 1,
-        ),
+        border: Border.all(color: tokens.border, width: 1),
       ),
       child: Row(
         children: [
           Expanded(
-            child: GestureDetector(
-              onTap: () {
-                if (isWeekly) return;
-                HapticFeedback.lightImpact();
-                onChanged(LeaderboardTimeframe.thisWeek);
-              },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeOutCubic,
-                decoration: BoxDecoration(
-                  gradient: isWeekly
-                      ? const LinearGradient(
-                          colors: [Color(0xFF6366F1), Color(0xFF4F46E5)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        )
-                      : null,
-                  color: isWeekly ? null : Colors.transparent,
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
-                alignment: Alignment.center,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        LucideIcons.zap,
-                        size: 15.sp,
-                        color: isWeekly
-                            ? Colors.white
-                            : (isDark ? Colors.white60 : AppColors.slate600),
-                      ),
-                      SizedBox(width: 6.w),
-                      Text(
-                        context.tr(
-                          'leaderboard.weekly_league',
-                          fallback: 'Weekly League',
+            child: Semantics(
+              button: true,
+              selected: isWeekly,
+              label: weeklyLabel,
+              child: GestureDetector(
+                onTap: () {
+                  if (isWeekly) return;
+                  try {
+                    HapticFeedback.lightImpact();
+                  } catch (_) {}
+                  onChanged(LeaderboardTimeframe.thisWeek);
+                },
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOutCubic,
+                  decoration: BoxDecoration(
+                    color: isWeekly ? AppColors.indigo600 : Colors.transparent,
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  alignment: Alignment.center,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          LucideIcons.zap,
+                          size: 15.sp,
+                          color: isWeekly ? Colors.white : tokens.textSecondary,
                         ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontWeight: FontWeight.w800,
-                          fontSize: 13.sp,
-                          color: isWeekly
-                              ? Colors.white
-                              : (isDark ? Colors.white70 : AppColors.slate700),
-                          letterSpacing: 0.3,
+                        SizedBox(width: 6.w),
+                        Text(
+                          weeklyLabel,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontWeight: FontWeight.w800,
+                            fontSize: 13.sp,
+                            color: isWeekly
+                                ? Colors.white
+                                : tokens.textSecondary,
+                            letterSpacing: 0.3,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
           ),
           Expanded(
-            child: GestureDetector(
-              onTap: () {
-                if (!isWeekly) return;
-                HapticFeedback.lightImpact();
-                onChanged(LeaderboardTimeframe.allTime);
-              },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeOutCubic,
-                decoration: BoxDecoration(
-                  gradient: !isWeekly
-                      ? const LinearGradient(
-                          colors: [Color(0xFFF59E0B), Color(0xFFD97706)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        )
-                      : null,
-                  color: !isWeekly ? null : Colors.transparent,
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
-                alignment: Alignment.center,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        LucideIcons.trophy,
-                        size: 15.sp,
-                        color: !isWeekly
-                            ? Colors.white
-                            : (isDark ? Colors.white60 : AppColors.slate600),
-                      ),
-                      SizedBox(width: 6.w),
-                      Text(
-                        context.tr(
-                          'leaderboard.hall_of_fame',
-                          fallback: 'Hall of Fame',
-                        ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontWeight: FontWeight.w800,
-                          fontSize: 13.sp,
+            child: Semantics(
+              button: true,
+              selected: !isWeekly,
+              label: hallOfFameLabel,
+              child: GestureDetector(
+                onTap: () {
+                  if (!isWeekly) return;
+                  try {
+                    HapticFeedback.lightImpact();
+                  } catch (_) {}
+                  onChanged(LeaderboardTimeframe.allTime);
+                },
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOutCubic,
+                  decoration: BoxDecoration(
+                    gradient: !isWeekly
+                        ? const LinearGradient(
+                            colors: AppColors.goldGradient,
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          )
+                        : null,
+                    color: !isWeekly ? null : Colors.transparent,
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  alignment: Alignment.center,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          LucideIcons.trophy,
+                          size: 15.sp,
                           color: !isWeekly
                               ? Colors.white
-                              : (isDark ? Colors.white70 : AppColors.slate700),
-                          letterSpacing: 0.3,
+                              : tokens.textSecondary,
+                          shadows: !isWeekly
+                              ? const [
+                                  Shadow(
+                                    color: AppColors.goldShadow,
+                                    offset: Offset(0, 1),
+                                    blurRadius: 2,
+                                  ),
+                                ]
+                              : null,
                         ),
-                      ),
-                    ],
+                        SizedBox(width: 6.w),
+                        Text(
+                          hallOfFameLabel,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontWeight: FontWeight.w800,
+                            fontSize: 13.sp,
+                            color: !isWeekly
+                                ? Colors.white
+                                : tokens.textSecondary,
+                            shadows: !isWeekly
+                                ? const [
+                                    Shadow(
+                                      color: AppColors.goldShadow,
+                                      offset: Offset(0, 1),
+                                      blurRadius: 2,
+                                    ),
+                                  ]
+                                : null,
+                            letterSpacing: 0.3,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

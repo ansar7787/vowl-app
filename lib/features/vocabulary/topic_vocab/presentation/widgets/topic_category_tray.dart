@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_translatable_area.dart';
 
 /// A guided semantic category tray for the Practice Phase.
 /// Displays the category name, emoji, active selection indicator,
@@ -48,14 +49,14 @@ class TopicCategoryTray extends StatelessWidget {
     final borderColor = isCompleted
         ? AppColors.emerald500
         : isActive
-            ? accentColor
-            : (isDark ? AppColors.slate700 : AppColors.slate200);
+        ? accentColor
+        : (isDark ? AppColors.slate700 : AppColors.slate200);
 
     final backgroundColor = isCompleted
         ? AppColors.emerald500.withValues(alpha: isDark ? 0.12 : 0.06)
         : isActive
-            ? accentColor.withValues(alpha: isDark ? 0.10 : 0.05)
-            : (isDark ? AppColors.slate800 : Colors.white);
+        ? accentColor.withValues(alpha: isDark ? 0.10 : 0.05)
+        : (isDark ? AppColors.slate800 : Colors.white);
 
     return ScaleButton(
       onTap: isCompleted ? null : onTap,
@@ -89,17 +90,15 @@ class TopicCategoryTray extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: emoji.isNotEmpty
-                      ? Text(
-                          emoji,
-                          style: TextStyle(fontSize: 15.sp),
-                        )
+                      ? Text(emoji, style: TextStyle(fontSize: 15.sp))
                       : Icon(
                           isCompleted
                               ? Icons.check_circle_rounded
                               : Icons.category_rounded,
                           size: 16.r,
-                          color:
-                              isCompleted ? AppColors.emerald500 : accentColor,
+                          color: isCompleted
+                              ? AppColors.emerald500
+                              : accentColor,
                         ),
                 ),
                 SizedBox(width: 8.w),
@@ -122,8 +121,8 @@ class TopicCategoryTray extends StatelessWidget {
                     color: isCompleted
                         ? AppColors.emerald500
                         : (isActive
-                            ? accentColor
-                            : (isDark ? Colors.white10 : Colors.black12)),
+                              ? accentColor
+                              : (isDark ? Colors.white10 : Colors.black12)),
                     borderRadius: BorderRadius.circular(10.r),
                   ),
                   child: Row(
@@ -155,16 +154,42 @@ class TopicCategoryTray extends StatelessWidget {
             ),
 
             // Clue or Explanation subtitle
-            if (isCompleted && explanation != null && explanation!.isNotEmpty) ...[
+            if (isCompleted &&
+                explanation != null &&
+                explanation!.isNotEmpty) ...[
               SizedBox(height: 6.h),
-              Text(
-                explanation!,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white70 : Colors.black87,
-                ),
+              VocabularyTranslatableArea(
+                textToTranslate: explanation!,
+                resetKey: '$categoryName|${explanation!}',
+                primaryColor: AppColors.emerald500,
+                buttonSize: 15,
+                bannerMargin: EdgeInsets.only(top: 5.h),
+                builder: (context, translateAction, translatedBanner) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              explanation!,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w500,
+                                color: isDark ? Colors.white70 : Colors.black87,
+                              ),
+                            ),
+                          ),
+                          translateAction,
+                        ],
+                      ),
+                      ?translatedBanner,
+                    ],
+                  );
+                },
               ),
             ] else if (clue != null && clue!.isNotEmpty) ...[
               SizedBox(height: 4.h),
@@ -172,9 +197,9 @@ class TopicCategoryTray extends StatelessWidget {
                 clue!,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.sp,
+                  fontSize: 11.5.sp,
                   fontWeight: FontWeight.w400,
-                  color: isDark ? Colors.white54 : Colors.black54,
+                  color: isDark ? AppColors.slate300 : AppColors.slate600,
                 ),
               ),
             ],
@@ -208,7 +233,9 @@ class TopicCategoryTray extends StatelessWidget {
             ),
 
             // Real-world Collocations spotlight
-            if (isCompleted && collocations != null && collocations!.isNotEmpty) ...[
+            if (isCompleted &&
+                collocations != null &&
+                collocations!.isNotEmpty) ...[
               SizedBox(height: 8.h),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -228,7 +255,9 @@ class TopicCategoryTray extends StatelessWidget {
                         fontSize: 11.5.sp,
                         fontStyle: FontStyle.italic,
                         fontWeight: FontWeight.w500,
-                        color: isDark ? Colors.white70 : const Color(0xFF334155),
+                        color: isDark
+                            ? Colors.white70
+                            : const Color(0xFF334155),
                       ),
                     ),
                   ),
@@ -276,38 +305,51 @@ class _PlacedWordChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          GestureDetector(
-            onTap: onTap,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.volume_up_rounded,
-                  size: 14.r,
-                  color: isCompleted ? AppColors.emerald500 : accentColor,
-                ),
-                SizedBox(width: 4.w),
-                Text(
-                  word,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white : Colors.black87,
+          Flexible(
+            child: GestureDetector(
+              onTap: onTap,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.volume_up_rounded,
+                    size: 14.r,
+                    color: isCompleted ? AppColors.emerald500 : accentColor,
                   ),
-                ),
-              ],
+                  SizedBox(width: 4.w),
+                  Flexible(
+                    child: Text(
+                      word,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? Colors.white : Colors.black87,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           if (onRemove != null) ...[
-            SizedBox(width: 6.w),
-            GestureDetector(
-              onTap: onRemove,
-              behavior: HitTestBehavior.opaque,
-              child: Icon(
-                Icons.cancel_rounded,
-                size: 15.r,
-                color: isDark ? Colors.white38 : Colors.black38,
+            SizedBox(width: 4.w),
+            Semantics(
+              button: true,
+              label: 'Remove $word',
+              child: GestureDetector(
+                onTap: onRemove,
+                behavior: HitTestBehavior.opaque,
+                child: Padding(
+                  padding: EdgeInsets.all(2.r),
+                  child: Icon(
+                    Icons.cancel_rounded,
+                    size: 16.r,
+                    color: isDark ? Colors.white54 : Colors.black45,
+                  ),
+                ),
               ),
             ),
           ],
@@ -319,14 +361,12 @@ class _PlacedWordChip extends StatelessWidget {
       return chip;
     }
 
-    return chip
-        .animate()
-        .scale(
-          begin: const Offset(0.85, 0.85),
-          end: const Offset(1, 1),
-          duration: 180.ms,
-          curve: Curves.easeOutBack,
-        );
+    return chip.animate().scale(
+      begin: const Offset(0.85, 0.85),
+      end: const Offset(1, 1),
+      duration: 180.ms,
+      curve: Curves.easeOutBack,
+    );
   }
 }
 
@@ -334,10 +374,7 @@ class _EmptyWordSlot extends StatelessWidget {
   final bool isActive;
   final Color accentColor;
 
-  const _EmptyWordSlot({
-    required this.isActive,
-    required this.accentColor,
-  });
+  const _EmptyWordSlot({required this.isActive, required this.accentColor});
 
   @override
   Widget build(BuildContext context) {

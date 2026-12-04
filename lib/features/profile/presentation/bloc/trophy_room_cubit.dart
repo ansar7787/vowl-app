@@ -250,7 +250,7 @@ class TrophyRoomCubit extends Cubit<TrophyRoomState> {
             .where((b) => state.allEarnedBadges.contains(b))
             .take(3)
             .toList();
-        if (validSaved.isNotEmpty) {
+        if (validSaved.isNotEmpty && !isClosed) {
           emit(state.copyWith(pinnedBadgeIds: validSaved));
         }
       }

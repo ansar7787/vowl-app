@@ -23,12 +23,20 @@ import 'package:vowl/features/vocabulary/presentation/layout/vocabulary_base_lay
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/pages/topic_vocab_screen.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_vocab_mind_map.dart';
 
-class MockVocabularyBloc extends MockBloc<VocabularyEvent, VocabularyState> implements VocabularyBloc {}
+class MockVocabularyBloc extends MockBloc<VocabularyEvent, VocabularyState>
+    implements VocabularyBloc {}
+
 class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
-class MockEconomyBloc extends MockBloc<EconomyEvent, EconomyState> implements EconomyBloc {}
+
+class MockEconomyBloc extends MockBloc<EconomyEvent, EconomyState>
+    implements EconomyBloc {}
+
 class MockHapticService extends Mock implements HapticService {}
+
 class MockSoundService extends Mock implements SoundService {}
+
 class MockTtsService extends Mock implements TtsService {}
+
 class MockLocaleService extends Mock implements LocaleService {}
 
 void main() {
@@ -49,10 +57,20 @@ void main() {
     difficulty: 1,
     topicEmoji: '🏷️',
     topicBuckets: const ['Intense Heat', 'Extreme Cold'],
-    options: const ['Boiling', 'Scorching', 'Steaming', 'Freezing', 'Icy', 'Chilly'],
+    options: const [
+      'Boiling',
+      'Scorching',
+      'Steaming',
+      'Freezing',
+      'Icy',
+      'Chilly',
+    ],
     correctAnswer:
         'Intense Heat:Boiling, Intense Heat:Scorching, Intense Heat:Steaming, Extreme Cold:Freezing, Extreme Cold:Icy, Extreme Cold:Chilly',
-    relatedWords: const ['Boiling: Liquid heated to 100C', 'Freezing: Ice at 0C'],
+    relatedWords: const [
+      'Boiling: Liquid heated to 100C',
+      'Freezing: Ice at 0C',
+    ],
     explanation: 'Heat terms vs Cold terms.',
   );
 
@@ -101,7 +119,9 @@ void main() {
     when(() => mockHapticService.success()).thenAnswer((_) async {});
 
     when(() => mockSoundService.playCorrect()).thenAnswer((_) async {});
-    when(() => mockSoundService.playCorrect(comboStep: any(named: 'comboStep'))).thenAnswer((_) async {});
+    when(
+      () => mockSoundService.playCorrect(comboStep: any(named: 'comboStep')),
+    ).thenAnswer((_) async {});
     when(() => mockSoundService.playWrong()).thenAnswer((_) async {});
     when(() => mockSoundService.playSoftWrong()).thenAnswer((_) async {});
     when(() => mockSoundService.stopAudio()).thenAnswer((_) async {});
@@ -109,8 +129,13 @@ void main() {
 
     when(() => mockTtsService.stop()).thenAnswer((_) async {});
     when(() => mockTtsService.preWarm()).thenAnswer((_) async {});
-    when(() => mockTtsService.speak(any(), rate: any(named: 'rate'), locale: any(named: 'locale')))
-        .thenAnswer((_) async {});
+    when(
+      () => mockTtsService.speak(
+        any(),
+        rate: any(named: 'rate'),
+        locale: any(named: 'locale'),
+      ),
+    ).thenAnswer((_) async {});
 
     when(() => mockAuthBloc.state).thenReturn(
       AuthState.authenticated(
@@ -122,10 +147,14 @@ void main() {
         ),
       ),
     );
-    when(() => mockAuthBloc.stream).thenAnswer((_) => const Stream<AuthState>.empty());
+    when(
+      () => mockAuthBloc.stream,
+    ).thenAnswer((_) => const Stream<AuthState>.empty());
 
     when(() => mockEconomyBloc.state).thenReturn(const EconomyState());
-    when(() => mockEconomyBloc.stream).thenAnswer((_) => const Stream<EconomyState>.empty());
+    when(
+      () => mockEconomyBloc.stream,
+    ).thenAnswer((_) => const Stream<EconomyState>.empty());
 
     await di.sl.reset();
     di.sl.registerSingleton<HapticService>(mockHapticService);
@@ -159,18 +188,30 @@ void main() {
   }
 
   group('TopicVocabScreen Layout & States', () {
-    testWidgets('displays ShimmerLoading during VocabularyLoading state', (tester) async {
-      when(() => mockVocabularyBloc.state).thenReturn(const VocabularyLoading());
+    testWidgets('displays ShimmerLoading during VocabularyLoading state', (
+      tester,
+    ) async {
+      when(
+        () => mockVocabularyBloc.state,
+      ).thenReturn(const VocabularyLoading());
 
-      await tester.pumpWidget(buildTestableWidget(const TopicVocabScreen(level: 1)));
+      await tester.pumpWidget(
+        buildTestableWidget(const TopicVocabScreen(level: 1)),
+      );
       await tester.pump();
       expect(find.byType(ShimmerLoading), findsWidgets);
     });
 
-    testWidgets('displays GameErrorView on VocabularyError with retry button', (tester) async {
-      when(() => mockVocabularyBloc.state).thenReturn(const VocabularyError('Network Failure'));
+    testWidgets('displays GameErrorView on VocabularyError with retry button', (
+      tester,
+    ) async {
+      when(
+        () => mockVocabularyBloc.state,
+      ).thenReturn(const VocabularyError('Network Failure'));
 
-      await tester.pumpWidget(buildTestableWidget(const TopicVocabScreen(level: 1)));
+      await tester.pumpWidget(
+        buildTestableWidget(const TopicVocabScreen(level: 1)),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
@@ -180,55 +221,71 @@ void main() {
       await tester.tap(find.text('TRY AGAIN'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
-      verify(() => mockVocabularyBloc.add(any(that: isA<FetchVocabularyQuests>()))).called(2);
+      verify(
+        () => mockVocabularyBloc.add(any(that: isA<FetchVocabularyQuests>())),
+      ).called(2);
     });
 
-    testWidgets('renders TopicVocabMindMap inside feedback when answer is submitted', (tester) async {
-      await tester.pumpWidget(buildTestableWidget(const TopicVocabScreen(level: 1)));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+    testWidgets(
+      'renders TopicVocabMindMap inside feedback when answer is submitted',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(const TopicVocabScreen(level: 1)),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
 
-      // Emit answered state
-      vocabularyStreamController.add(
-        VocabularyLoaded(
+        // Emit answered state
+        vocabularyStreamController.add(
+          VocabularyLoaded(
+            quests: [testQuest],
+            currentIndex: 0,
+            livesRemaining: 3,
+            answerStatus: AnswerStatus.correct,
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.byType(TopicVocabMindMap), findsOneWidget);
+        expect(find.textContaining('Boiling'), findsWidgets);
+      },
+    );
+
+    testWidgets(
+      'renders TRY AGAIN on incorrect answer and onContinue dispatches RetryCurrentQuestion',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(const TopicVocabScreen(level: 1)),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        final incorrectState = VocabularyLoaded(
           quests: [testQuest],
           currentIndex: 0,
-          livesRemaining: 3,
-          answerStatus: AnswerStatus.correct,
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+          livesRemaining: 2,
+          answerStatus: AnswerStatus.incorrect,
+          isFinalFailure: false,
+        );
+        when(() => mockVocabularyBloc.state).thenReturn(incorrectState);
+        vocabularyStreamController.add(incorrectState);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.byType(TopicVocabMindMap), findsOneWidget);
-      expect(find.textContaining('Boiling'), findsWidgets);
-    });
+        expect(find.text('TRY AGAIN'), findsOneWidget);
 
-    testWidgets('renders TRY AGAIN on incorrect answer and onContinue dispatches RetryCurrentQuestion', (tester) async {
-      await tester.pumpWidget(buildTestableWidget(const TopicVocabScreen(level: 1)));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+        final baseLayout = tester.widget<VocabularyBaseLayout>(
+          find.byType(VocabularyBaseLayout),
+        );
+        baseLayout.onContinue();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
 
-      final incorrectState = VocabularyLoaded(
-        quests: [testQuest],
-        currentIndex: 0,
-        livesRemaining: 2,
-        answerStatus: AnswerStatus.incorrect,
-        isFinalFailure: false,
-      );
-      when(() => mockVocabularyBloc.state).thenReturn(incorrectState);
-      vocabularyStreamController.add(incorrectState);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(find.text('TRY AGAIN'), findsOneWidget);
-
-      final baseLayout = tester.widget<VocabularyBaseLayout>(find.byType(VocabularyBaseLayout));
-      baseLayout.onContinue();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      verify(() => mockVocabularyBloc.add(any(that: isA<RetryCurrentQuestion>()))).called(1);
-    });
+        verify(
+          () => mockVocabularyBloc.add(any(that: isA<RetryCurrentQuestion>())),
+        ).called(1);
+      },
+    );
   });
 }

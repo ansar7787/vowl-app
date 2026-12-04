@@ -131,6 +131,7 @@ class _PodiumSlot extends StatelessWidget {
         ? maxHeight * 0.50
         : (rank == 2 ? maxHeight * 0.40 : maxHeight * 0.34);
     final colors = _rankColors(rank);
+    final badgeColors = _badgeColors(rank);
     final levelsCleared = user.totalLevelsCompleted;
     final score = isWeekly ? user.currentWeeklyExp : user.totalExp;
     final scoreLabel = isWeekly
@@ -143,8 +144,14 @@ class _PodiumSlot extends StatelessWidget {
     final safeDisplayName = user.getSafeDisplayName(
       fallback: context.tr('leaderboard.player', fallback: 'Player'),
     );
+    final scoreColor = rank == 1
+        ? (isDark ? AppColors.goldLight : AppColors.goldInk)
+        : rank == 2
+        ? (isDark ? AppColors.slate200 : AppColors.slate700)
+        : (isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C));
 
     final slotContent = Semantics(
+      button: onUserTap != null,
       // FIX (HIGH-5): Screen readers now announce the rank, player name,
       // levels cleared, and XP for each podium position.
       // FIX (HIGH-2): "Player" fallback localised via context.tr().
@@ -182,7 +189,7 @@ class _PodiumSlot extends StatelessWidget {
                 ),
               ),
 
-              // Rank badge (#1, #2, #3)
+              // Rank badge (#1, #2, #3) with WCAG-AA contrast
               Positioned(
                 bottom: -5.h,
                 child: Container(
@@ -191,7 +198,7 @@ class _PodiumSlot extends StatelessWidget {
                     vertical: 2.5.h,
                   ),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: colors),
+                    gradient: LinearGradient(colors: badgeColors),
                     borderRadius: BorderRadius.circular(10.r),
                     border: Border.all(
                       color: Colors.white.withValues(alpha: 0.35),
@@ -205,6 +212,15 @@ class _PodiumSlot extends StatelessWidget {
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
+                      shadows: rank == 1
+                          ? const [
+                              Shadow(
+                                color: AppColors.goldShadow,
+                                offset: Offset(0, 1),
+                                blurRadius: 2,
+                              ),
+                            ]
+                          : null,
                     ),
                   ),
                 ),
@@ -212,16 +228,16 @@ class _PodiumSlot extends StatelessWidget {
 
               // "YOU" badge — only visible when current user is on podium
               if (isMe)
-                Positioned(
+                PositionedDirectional(
                   top: -2.h,
-                  right: -4.w,
+                  end: -4.w,
                   child: Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: 6.w,
                       vertical: 2.h,
                     ),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(colors: colors),
+                      gradient: LinearGradient(colors: badgeColors),
                       borderRadius: BorderRadius.circular(8.r),
                       border: Border.all(
                         color: Colors.white.withValues(alpha: 0.3),
@@ -232,10 +248,19 @@ class _PodiumSlot extends StatelessWidget {
                       context.tr('leaderboard.you', fallback: 'You'),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 8.5.sp,
+                        fontSize: 10.5.sp,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
-                        letterSpacing: 0.5,
+                        shadows: rank == 1
+                            ? const [
+                                Shadow(
+                                  color: AppColors.goldShadow,
+                                  offset: Offset(0, 1),
+                                  blurRadius: 2,
+                                ),
+                              ]
+                            : null,
+                        letterSpacing: 0.4,
                       ),
                     ),
                   ),
@@ -254,13 +279,15 @@ class _PodiumSlot extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  colors[0].withValues(alpha: 0.25),
-                  colors[1].withValues(alpha: 0.08),
+                  colors[0].withValues(alpha: isDark ? 0.24 : 0.16),
+                  colors[1].withValues(alpha: isDark ? 0.10 : 0.06),
                 ],
               ),
               borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
               border: Border.all(
-                color: colors[0].withValues(alpha: 0.2),
+                color: colors[rank == 1 ? 1 : 0].withValues(
+                  alpha: isDark ? 0.35 : 0.30,
+                ),
                 width: 1,
               ),
             ),
@@ -289,18 +316,20 @@ class _PodiumSlot extends StatelessWidget {
                               height: 1.1,
                             ),
                             maxLines: 1,
-                            minFontSize: 7,
+                            minFontSize: 8,
                             softWrap: false,
                             textAlign: TextAlign.center,
                           ),
                         ),
                         if (user.isPremium)
                           Padding(
-                            padding: EdgeInsets.only(left: 4.w),
+                            padding: EdgeInsetsDirectional.only(start: 4.w),
                             child: Icon(
                               Icons.verified_rounded,
-                              color: AppColors.amber500,
-                              size: isFirst ? 12.r : 10.r,
+                              color: isDark
+                                  ? AppColors.goldLight
+                                  : AppColors.goldSolid,
+                              size: isFirst ? 12.r : 11.r,
                             ),
                           ),
                       ],
@@ -314,16 +343,12 @@ class _PodiumSlot extends StatelessWidget {
                           child: AutoSizeText(
                             '$score $scoreLabel',
                             maxLines: 1,
-                            minFontSize: 7,
+                            minFontSize: 8,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: isFirst ? 10.5.sp : 9.sp,
+                              fontSize: 10.5.sp,
                               fontWeight: FontWeight.w900,
-                              color: rank == 2
-                                  ? (isDark
-                                        ? _LocalPalette.colorc0c0c0
-                                        : AppColors.slate700)
-                                  : colors[0].withValues(alpha: 0.9),
+                              color: scoreColor,
                               height: 1.1,
                             ),
                           ),
@@ -335,6 +360,7 @@ class _PodiumSlot extends StatelessWidget {
                       _buildRankChangeIndicator(
                         user.previousRank ?? rank,
                         rank,
+                        isDark,
                       ),
                     ],
                   ],
@@ -349,9 +375,11 @@ class _PodiumSlot extends StatelessWidget {
     final interactiveSlot = GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
-        if (di.sl.isRegistered<HapticService>()) {
-          di.sl<HapticService>().selection();
-        }
+        try {
+          if (di.sl.isRegistered<HapticService>()) {
+            di.sl<HapticService>().selection();
+          }
+        } catch (_) {}
         onUserTap?.call(user, rank, isMe);
       },
       child: slotContent,
@@ -381,47 +409,55 @@ class _PodiumSlot extends StatelessWidget {
         );
   }
 
-  Widget _buildRankChangeIndicator(int previousRank, int currentRank) {
+  Widget _buildRankChangeIndicator(
+    int previousRank,
+    int currentRank,
+    bool isDark,
+  ) {
     final diff = previousRank - currentRank;
     if (diff > 0) {
+      final emeraldInk = isDark
+          ? AppColors.emerald400
+          : const Color(0xFF047857);
       return Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Icon(
             Icons.arrow_drop_up_rounded,
-            color: AppColors.emerald500,
-            size: 11.r,
+            color: emeraldInk,
+            size: 12.r,
           ),
           Text(
             '$diff',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 7.sp,
+              fontSize: 10.5.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.emerald500,
+              color: emeraldInk,
               height: 1.0,
             ),
           ),
         ],
       );
     } else if (diff < 0) {
+      final redInk = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
       return Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Icon(
             Icons.arrow_drop_down_rounded,
-            color: AppColors.red500,
-            size: 11.r,
+            color: redInk,
+            size: 12.r,
           ),
           Text(
             '${diff.abs()}',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 7.sp,
+              fontSize: 10.5.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.red500,
+              color: redInk,
               height: 1.0,
             ),
           ),
@@ -432,15 +468,28 @@ class _PodiumSlot extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 4.w,
+            width: 5.w,
             height: 1.5.h,
             decoration: BoxDecoration(
-              color: Colors.grey.withValues(alpha: 0.6),
+              color: isDark ? AppColors.slate400 : AppColors.slate500,
               borderRadius: BorderRadius.circular(1.r),
             ),
           ),
         ],
       );
+    }
+  }
+
+  static List<Color> _badgeColors(int rank) {
+    switch (rank) {
+      case 1:
+        return AppColors.goldGradient;
+      case 2:
+        return const [Color(0xFF475569), Color(0xFF334155)];
+      case 3:
+        return const [Color(0xFFC2410C), Color(0xFFB45309)];
+      default:
+        return const [AppColors.indigo600, Color(0xFF1D4ED8)];
     }
   }
 

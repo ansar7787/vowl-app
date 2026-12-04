@@ -265,16 +265,20 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           decoration: BoxDecoration(
-            color: Colors.amber.shade500.withValues(alpha: 0.12),
+            color: AppColors.goldSolid.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
-              color: Colors.amber.shade500.withValues(alpha: 0.35),
+              color: AppColors.goldSolid.withValues(alpha: 0.35),
             ),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(LucideIcons.coins, size: 20.r, color: Colors.amber.shade400),
+              Icon(
+                LucideIcons.coins,
+                size: 20.r,
+                color: isDark ? AppColors.goldLight : AppColors.goldSolid,
+              ),
               SizedBox(width: 8.w),
               Text(
                 '+10 COINS ADDED',
@@ -282,7 +286,7 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
                   fontFamily: 'Outfit',
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w900,
-                  color: isDark ? Colors.amber.shade300 : AppColors.amber500,
+                  color: isDark ? AppColors.goldLight : AppColors.goldInk,
                 ),
               ),
             ],

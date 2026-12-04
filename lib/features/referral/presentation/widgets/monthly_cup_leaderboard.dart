@@ -136,13 +136,13 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                   Icon(
                     LucideIcons.trophy,
                     size: 20.sp,
-                    color: const Color(0xFFF59E0B),
+                    color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                   ),
                   SizedBox(width: 8.w),
                   Flexible(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Text(
                         'Monthly Cup',
                         maxLines: 1,
@@ -163,10 +163,14 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
               decoration: BoxDecoration(
-                color: const Color(0xFFF59E0B).withValues(alpha: 0.12),
+                color: isDark
+                    ? AppColors.goldSolid.withValues(alpha: 0.14)
+                    : const Color(0xFFFEF9C3),
                 borderRadius: BorderRadius.circular(6.r),
                 border: Border.all(
-                  color: const Color(0xFFF59E0B).withValues(alpha: 0.25),
+                  color: isDark
+                      ? AppColors.goldSolid.withValues(alpha: 0.35)
+                      : AppColors.goldSolid.withValues(alpha: 0.55),
                   width: 1.0,
                 ),
               ),
@@ -177,7 +181,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                   fontSize: 9.sp,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.5,
-                  color: const Color(0xFFF59E0B),
+                  color: isDark ? AppColors.goldLight : AppColors.goldInk,
                 ),
               ),
             ),
@@ -204,14 +208,16 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                   Flexible(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
                             LucideIcons.gift,
                             size: 14.sp,
-                            color: const Color(0xFFF59E0B),
+                            color: isDark
+                                ? AppColors.goldLight
+                                : AppColors.goldSolid,
                           ),
                           SizedBox(width: 6.w),
                           Text(
@@ -231,7 +237,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                   SizedBox(width: 8.w),
                   FittedBox(
                     fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerEnd,
                     child: Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 9.w,
@@ -250,9 +256,11 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                           Container(
                             width: 6.r,
                             height: 6.r,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: AppColors.emerald500,
+                              color: isDark
+                                  ? AppColors.emerald400
+                                  : AppColors.emerald600,
                             ),
                           ),
                           SizedBox(width: 4.w),
@@ -262,7 +270,9 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                               fontFamily: 'Outfit',
                               fontSize: 10.5.sp,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.emerald500,
+                              color: isDark
+                                  ? AppColors.emerald400
+                                  : const Color(0xFF047857),
                             ),
                           ),
                           Padding(
@@ -308,7 +318,12 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                       icon: LucideIcons.trophy,
                       primaryText: '1 Mo VIP',
                       secondaryText: 'Full Access',
-                      accentColor: const Color(0xFFF59E0B),
+                      accentColor: isDark
+                          ? AppColors.goldLight
+                          : AppColors.goldSolid,
+                      rankTextColor: isDark
+                          ? AppColors.goldLight
+                          : AppColors.goldInk,
                       isDark: isDark,
                     ),
                   ),
@@ -319,7 +334,9 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                       icon: LucideIcons.medal,
                       primaryText: '1 Wk VIP',
                       secondaryText: 'Full Access',
-                      accentColor: const Color(0xFF94A3B8),
+                      accentColor: isDark
+                          ? AppColors.slate200
+                          : AppColors.slate600,
                       isDark: isDark,
                     ),
                   ),
@@ -330,7 +347,9 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                       icon: LucideIcons.award,
                       primaryText: '3d VIP',
                       coinAmount: 500,
-                      accentColor: const Color(0xFFD97706),
+                      accentColor: isDark
+                          ? const Color(0xFFFDBA74)
+                          : const Color(0xFFC2410C),
                       isDark: isDark,
                     ),
                   ),
@@ -369,12 +388,28 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
           Container(
             padding: EdgeInsets.all(12.w),
             decoration: BoxDecoration(
-              color: AppColors.amber500,
-              borderRadius: BorderRadius.circular(14.r),
+              color: surfaceColor,
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color: (isDark ? AppColors.goldLight : AppColors.goldSolid)
+                    .withValues(alpha: isDark ? 0.35 : 0.45),
+                width: 1.5,
+              ),
             ),
             child: Row(
               children: [
-                Icon(LucideIcons.gift, size: 20.sp, color: Colors.white),
+                Container(
+                  padding: EdgeInsets.all(8.r),
+                  decoration: BoxDecoration(
+                    color: AppColors.goldSolid.withValues(alpha: 0.14),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    LucideIcons.gift,
+                    size: 18.sp,
+                    color: isDark ? AppColors.goldLight : AppColors.goldSolid,
+                  ),
+                ),
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Column(
@@ -385,14 +420,15 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                         style: TextStyle(
                           fontSize: 12.5.sp,
                           fontWeight: FontWeight.w800,
-                          color: Colors.white,
+                          color: textPrimary,
                         ),
                       ),
                       Text(
                         'You placed in the Ambassador Cup!',
                         style: TextStyle(
                           fontSize: 10.5.sp,
-                          color: Colors.white.withValues(alpha: 0.85),
+                          fontWeight: FontWeight.w600,
+                          color: textSecondary,
                         ),
                       ),
                     ],
@@ -403,26 +439,34 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                       ? null
                       : widget.onClaimPastMonth,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xFFD97706),
+                    backgroundColor: AppColors.goldSolid,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
                     padding: EdgeInsets.symmetric(
                       horizontal: 14.w,
                       vertical: 8.h,
                     ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
                   ),
                   child: widget.isClaimingPastMonth
                       ? const VowlMicroLoader(
                           size: 14,
-                          color: Color(0xFFD97706),
+                          color: Colors.white,
                         )
                       : Text(
                           'Claim',
                           style: TextStyle(
                             fontSize: 12.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w900,
+                            shadows: const [
+                              Shadow(
+                                color: AppColors.goldShadow,
+                                offset: Offset(0, 1),
+                                blurRadius: 2,
+                              ),
+                            ],
                           ),
                         ),
                 ),
@@ -470,7 +514,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                 Icon(
                   LucideIcons.trophy,
                   size: 28.sp,
-                  color: AppColors.amber500,
+                  color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                 ),
                 SizedBox(height: 8.h),
                 Text(
@@ -622,7 +666,9 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.5,
                       color: widget.myMonthlyReferrals >= 1
-                          ? AppColors.emerald500
+                          ? (isDark
+                                ? AppColors.emerald400
+                                : const Color(0xFF047857))
                           : textSecondary,
                     ),
                   ),
@@ -665,7 +711,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
               child: Icon(
                 LucideIcons.checkCircle2,
                 size: 16.r,
-                color: AppColors.emerald500,
+                color: isDark ? AppColors.emerald400 : AppColors.emerald600,
               ),
             ),
             SizedBox(width: 10.w),
@@ -675,7 +721,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                 children: [
                   FittedBox(
                     fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Text(
                       'You are Qualified for Monthly Prizes!',
                       maxLines: 1,
@@ -683,7 +729,9 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w800,
-                        color: isDark ? Colors.white : AppColors.emerald600,
+                        color: isDark
+                            ? Colors.white
+                            : const Color(0xFF047857),
                       ),
                     ),
                   ),
@@ -707,7 +755,9 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
               decoration: BoxDecoration(
-                color: AppColors.emerald500,
+                color: isDark
+                    ? AppColors.emerald600
+                    : const Color(0xFF047857),
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Text(
@@ -758,7 +808,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                   children: [
                     FittedBox(
                       fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Text(
                         '1 Referral Needed to Enter Prize Pool',
                         maxLines: 1,
@@ -831,14 +881,27 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
     );
   }
 
+  static List<Color> _badgeColors(int rank) {
+    switch (rank) {
+      case 1:
+        return AppColors.goldGradient;
+      case 2:
+        return const [Color(0xFF475569), Color(0xFF334155)];
+      case 3:
+        return const [Color(0xFFC2410C), Color(0xFFB45309)];
+      default:
+        return const [AppColors.indigo600, Color(0xFF1D4ED8)];
+    }
+  }
+
   static List<Color> _rankColors(int rank) {
     switch (rank) {
       case 1:
-        return const [Color(0xFFFFD700), Color(0xFFFFA500)]; // Gold
+        return const [AppColors.gold, AppColors.amber500]; // Gold ring
       case 2:
         return const [Color(0xFFE0E0E0), Color(0xFFB0B0B0)]; // Silver
       case 3:
-        return const [Color(0xFFCD7F32), Color(0xFFA3713B)]; // Bronze
+        return const [Color(0xFFCD7F32), Color(0xFF9A3412)]; // Bronze
       default:
         return const [AppColors.slate400, AppColors.slate600];
     }
@@ -926,10 +989,26 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
   }) {
     final hasReferrals = item.referralCount >= 1;
     final colors = _rankColors(rank);
+    final badgeColors = _badgeColors(rank);
     final avatarSize = isCenter ? 54.r : 44.r;
     final avatarUrl = isMe
         ? (widget.currentUserPhotoUrl ?? item.photoUrl)
         : item.photoUrl;
+    const badgeFg = Colors.white;
+    final badgeShadows = rank == 1
+        ? const [
+            Shadow(
+              color: AppColors.goldShadow,
+              offset: Offset(0, 1),
+              blurRadius: 2,
+            ),
+          ]
+        : null;
+    final refPillInk = rank == 1
+        ? (isDark ? AppColors.goldLight : AppColors.goldInk)
+        : rank == 2
+        ? (isDark ? AppColors.slate200 : AppColors.slate700)
+        : (isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C));
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
@@ -968,7 +1047,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: colors),
+                  gradient: LinearGradient(colors: badgeColors),
                   borderRadius: BorderRadius.circular(10.r),
                   border: Border.all(
                     color: Colors.white.withValues(alpha: 0.35),
@@ -976,7 +1055,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: colors[0].withValues(alpha: 0.35),
+                      color: badgeColors[0].withValues(alpha: 0.35),
                       blurRadius: 4,
                       offset: const Offset(0, 2),
                     ),
@@ -988,7 +1067,8 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                     fontFamily: 'Outfit',
                     fontSize: 10.5.sp,
                     fontWeight: FontWeight.w900,
-                    color: Colors.white,
+                    color: badgeFg,
+                    shadows: badgeShadows,
                   ),
                 ),
               ),
@@ -1002,7 +1082,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: colors),
+                    gradient: LinearGradient(colors: badgeColors),
                     borderRadius: BorderRadius.circular(8.r),
                     border: Border.all(
                       color: Colors.white.withValues(alpha: 0.3),
@@ -1015,7 +1095,8 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                       fontFamily: 'Outfit',
                       fontSize: 8.sp,
                       fontWeight: FontWeight.w900,
-                      color: Colors.white,
+                      color: badgeFg,
+                      shadows: badgeShadows,
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -1097,7 +1178,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                         Icon(
                           hasReferrals ? LucideIcons.unlock : LucideIcons.lock,
                           size: 9.sp,
-                          color: hasReferrals ? colors[0] : textSecondary,
+                          color: hasReferrals ? refPillInk : textSecondary,
                         ),
                         SizedBox(width: 3.w),
                         Text(
@@ -1106,7 +1187,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                             fontFamily: 'Outfit',
                             fontSize: 9.5.sp,
                             fontWeight: FontWeight.w800,
-                            color: hasReferrals ? colors[0] : textSecondary,
+                            color: hasReferrals ? refPillInk : textSecondary,
                           ),
                         ),
                       ],
@@ -1128,6 +1209,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
     String? secondaryText,
     int? coinAmount,
     required Color accentColor,
+    Color? rankTextColor,
     required bool isDark,
   }) {
     final isMidnight =
@@ -1135,6 +1217,8 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
     final columnBg = isMidnight
         ? const Color(0xFF0F1523)
         : (isDark ? const Color(0xFF1A2338) : const Color(0xFFF8FAFC));
+    final iconTint = accentColor;
+    final rankTextInk = rankTextColor ?? accentColor;
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
@@ -1155,7 +1239,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 11.sp, color: accentColor),
+                Icon(icon, size: 11.sp, color: iconTint),
                 SizedBox(width: 3.w),
                 Text(
                   rankLabel,
@@ -1163,7 +1247,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                     fontFamily: 'Outfit',
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w900,
-                    color: accentColor,
+                    color: rankTextInk,
                   ),
                 ),
               ],
@@ -1189,7 +1273,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                   Icon(
                     LucideIcons.coins,
                     size: 11.sp,
-                    color: const Color(0xFFF59E0B),
+                    color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                   ),
                   SizedBox(width: 2.w),
                   Text(
@@ -1198,7 +1282,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                       fontFamily: 'Outfit',
                       fontSize: 10.sp,
                       fontWeight: FontWeight.w900,
-                      color: const Color(0xFFF59E0B),
+                      color: isDark ? AppColors.goldLight : AppColors.goldInk,
                       height: 1.1,
                     ),
                   ),
@@ -1233,11 +1317,11 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
     final bool hasReferrals = item.referralCount >= 1;
     final int rank = item.rank;
     final tierColor = rank <= 5
-        ? AppColors.indigo500
+        ? (isDark ? AppColors.indigo400 : AppColors.indigo600)
         : rank <= 10
-        ? AppColors.blue500
+        ? (isDark ? const Color(0xFF60A5FA) : const Color(0xFF2563EB))
         : rank <= 25
-        ? const Color(0xFF06B6D4)
+        ? (isDark ? const Color(0xFF06B6D4) : const Color(0xFF0E7490))
         : (isDark ? AppColors.slate400 : AppColors.slate600);
 
     return Container(
@@ -1324,7 +1408,9 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                             fontFamily: 'Outfit',
                             fontSize: 8.sp,
                             fontWeight: FontWeight.w900,
-                            color: const Color(0xFF60A5FA),
+                            color: isDark
+                                ? const Color(0xFF60A5FA)
+                                : AppColors.indigo600,
                           ),
                         ),
                       ),

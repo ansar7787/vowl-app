@@ -30,7 +30,9 @@ void main() {
   });
 
   group('TopicFusionTimer', () {
-    testWidgets('renders remaining seconds and linear progress', (tester) async {
+    testWidgets('renders remaining seconds and linear progress', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         buildTestableWidget(
           const TopicFusionTimer(
@@ -47,7 +49,9 @@ void main() {
       expect(find.text('+5s'), findsNothing);
     });
 
-    testWidgets('renders bonus time badge when bonusSecondsAdded > 0', (tester) async {
+    testWidgets('renders bonus time badge when bonusSecondsAdded > 0', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         buildTestableWidget(
           const TopicFusionTimer(
@@ -64,7 +68,9 @@ void main() {
       expect(find.text('+5s'), findsOneWidget);
     });
 
-    testWidgets('renders urgent timer state when remainingSeconds <= 5', (tester) async {
+    testWidgets('renders urgent timer state when remainingSeconds <= 5', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         buildTestableWidget(
           const TopicFusionTimer(
@@ -80,7 +86,9 @@ void main() {
       expect(find.byIcon(Icons.timer_outlined), findsOneWidget);
     });
 
-    testWidgets('renders combo streak badge when comboMultiplier > 1', (tester) async {
+    testWidgets('renders combo streak badge when comboMultiplier > 1', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         buildTestableWidget(
           const TopicFusionTimer(

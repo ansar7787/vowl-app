@@ -209,7 +209,7 @@ class ReferralStatsCard extends StatelessWidget {
                           fontWeight: FontWeight.w900,
                           color: isDark
                               ? AppColors.slate400
-                              : AppColors.slate500,
+                              : AppColors.slate600,
                         ),
                       ),
                       SizedBox(height: 2.h),
@@ -220,7 +220,9 @@ class ReferralStatsCard extends StatelessWidget {
                           fontSize: 19.sp,
                           letterSpacing: 1.5,
                           fontWeight: FontWeight.w900,
-                          color: AppColors.indigo500,
+                          color: isDark
+                              ? AppColors.indigo400
+                              : AppColors.indigo600,
                         ),
                       ),
                     ],
@@ -228,7 +230,9 @@ class ReferralStatsCard extends StatelessWidget {
                 ),
                 ScaleButton(
                   onTap: () {
-                    di.sl<HapticService>().selection();
+                    if (di.sl.isRegistered<HapticService>()) {
+                      di.sl<HapticService>().selection();
+                    }
                     onCopy();
                   },
                   child: Container(
@@ -255,8 +259,12 @@ class ReferralStatsCard extends StatelessWidget {
                           isCopied ? Icons.check_rounded : Icons.copy_rounded,
                           size: 14.r,
                           color: isCopied
-                              ? AppColors.emerald500
-                              : AppColors.indigo500,
+                              ? (isDark
+                                    ? AppColors.emerald400
+                                    : AppColors.emerald600)
+                              : (isDark
+                                    ? AppColors.indigo400
+                                    : AppColors.indigo600),
                         ),
                         SizedBox(width: 5.w),
                         Text(
@@ -266,8 +274,12 @@ class ReferralStatsCard extends StatelessWidget {
                             fontSize: 11.5.sp,
                             fontWeight: FontWeight.w900,
                             color: isCopied
-                                ? AppColors.emerald500
-                                : AppColors.indigo500,
+                                ? (isDark
+                                      ? AppColors.emerald400
+                                      : const Color(0xFF047857))
+                                : (isDark
+                                      ? AppColors.indigo400
+                                      : AppColors.indigo600),
                           ),
                         ),
                       ],
@@ -285,12 +297,16 @@ class ReferralStatsCard extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
             decoration: BoxDecoration(
               color: hasActivePremium
-                  ? AppColors.amber500.withValues(alpha: 0.10)
+                  ? (isDark
+                        ? AppColors.goldSolid.withValues(alpha: 0.12)
+                        : const Color(0xFFFEF9C3))
                   : AppColors.indigo500.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
                 color: hasActivePremium
-                    ? AppColors.amber500.withValues(alpha: 0.25)
+                    ? (isDark
+                          ? AppColors.goldSolid.withValues(alpha: 0.30)
+                          : AppColors.goldSolid.withValues(alpha: 0.55))
                     : AppColors.indigo500.withValues(alpha: 0.20),
                 width: 1.0,
               ),
@@ -301,8 +317,8 @@ class ReferralStatsCard extends StatelessWidget {
                   hasActivePremium ? Icons.star_rounded : Icons.bolt_rounded,
                   size: 16.r,
                   color: hasActivePremium
-                      ? AppColors.amber500
-                      : AppColors.indigo500,
+                      ? (isDark ? AppColors.goldLight : AppColors.goldSolid)
+                      : (isDark ? AppColors.indigo400 : AppColors.indigo600),
                 ),
                 SizedBox(width: 8.w),
                 Expanded(
@@ -315,9 +331,7 @@ class ReferralStatsCard extends StatelessWidget {
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w700,
                       color: hasActivePremium
-                          ? (isDark
-                                ? const Color(0xFFFCD34D)
-                                : const Color(0xFFB45309))
+                          ? (isDark ? AppColors.goldLight : AppColors.goldInk)
                           : (isDark
                                 ? const Color(0xFFA5B4FC)
                                 : const Color(0xFF4338CA)),
@@ -333,7 +347,9 @@ class ReferralStatsCard extends StatelessWidget {
           // ── 5. Primary Share Action Button ──
           ScaleButton(
             onTap: () {
-              di.sl<HapticService>().light();
+              if (di.sl.isRegistered<HapticService>()) {
+                di.sl<HapticService>().light();
+              }
               onShare();
             },
             child: Container(
@@ -391,7 +407,7 @@ class ReferralStatsCard extends StatelessWidget {
                   Icon(
                     Icons.check_circle_rounded,
                     size: 15.r,
-                    color: AppColors.emerald500,
+                    color: isDark ? AppColors.emerald400 : AppColors.emerald600,
                   ),
                   SizedBox(width: 8.w),
                   Expanded(
@@ -401,7 +417,7 @@ class ReferralStatsCard extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white : const Color(0xFF065F46),
+                        color: isDark ? Colors.white : const Color(0xFF047857),
                       ),
                     ),
                   ),
@@ -413,10 +429,14 @@ class ReferralStatsCard extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               decoration: BoxDecoration(
-                color: AppColors.amber500.withValues(alpha: 0.12),
+                color: isDark
+                    ? AppColors.goldSolid.withValues(alpha: 0.12)
+                    : const Color(0xFFFEF9C3),
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(
-                  color: AppColors.amber500.withValues(alpha: 0.25),
+                  color: isDark
+                      ? AppColors.goldSolid.withValues(alpha: 0.30)
+                      : AppColors.goldSolid.withValues(alpha: 0.55),
                   width: 1.0,
                 ),
               ),
@@ -425,7 +445,7 @@ class ReferralStatsCard extends StatelessWidget {
                   Icon(
                     Icons.schedule_rounded,
                     size: 15.r,
-                    color: AppColors.amber500,
+                    color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                   ),
                   SizedBox(width: 8.w),
                   Expanded(
@@ -439,8 +459,8 @@ class ReferralStatsCard extends StatelessWidget {
                             fontSize: 11.5.sp,
                             fontWeight: FontWeight.w900,
                             color: isDark
-                                ? const Color(0xFFFCD34D)
-                                : const Color(0xFFB45309),
+                                ? AppColors.goldLight
+                                : AppColors.goldInk,
                           ),
                         ),
                         SizedBox(height: 1.h),
@@ -464,7 +484,9 @@ class ReferralStatsCard extends StatelessWidget {
           ] else ...[
             ScaleButton(
               onTap: () {
-                di.sl<HapticService>().selection();
+                if (di.sl.isRegistered<HapticService>()) {
+                  di.sl<HapticService>().selection();
+                }
                 onEnterCode();
               },
               child: Container(
@@ -485,7 +507,9 @@ class ReferralStatsCard extends StatelessWidget {
                       Icon(
                         Icons.redeem_rounded,
                         size: 15.r,
-                        color: AppColors.indigo500,
+                        color: isDark
+                            ? AppColors.indigo400
+                            : AppColors.indigo600,
                       ),
                       SizedBox(width: 6.w),
                       Text(
@@ -494,7 +518,9 @@ class ReferralStatsCard extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 11.5.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.indigo500,
+                          color: isDark
+                              ? AppColors.indigo400
+                              : AppColors.indigo600,
                         ),
                       ),
                     ],
@@ -517,6 +543,17 @@ class ReferralStatsCard extends StatelessWidget {
     required bool isDark,
     required Color borderColor,
   }) {
+    final isAmberAccent = accentColor == AppColors.amber500;
+    final iconColor = isAmberAccent
+        ? (isDark ? AppColors.goldLight : AppColors.goldSolid)
+        : (isDark && accentColor == AppColors.indigo500
+              ? AppColors.indigo400
+              : accentColor);
+    final subtitleColor = !isDark
+        ? (isAmberAccent ? AppColors.goldInk : AppColors.indigo600)
+        : (accentColor == AppColors.indigo500
+              ? AppColors.indigo400
+              : AppColors.goldLight);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: BoxDecoration(
@@ -531,7 +568,7 @@ class ReferralStatsCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 14.r, color: accentColor),
+              Icon(icon, size: 14.r, color: iconColor),
               SizedBox(width: 5.w),
               Expanded(
                 child: Text(
@@ -566,7 +603,7 @@ class ReferralStatsCard extends StatelessWidget {
               fontFamily: 'Outfit',
               fontSize: 10.sp,
               fontWeight: FontWeight.w700,
-              color: accentColor,
+              color: subtitleColor,
             ),
           ),
         ],

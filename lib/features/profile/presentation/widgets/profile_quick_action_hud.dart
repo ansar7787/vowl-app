@@ -29,7 +29,7 @@ import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 ///    for premium users, keys are hidden and replaced with `Icons.storefront_rounded` opening `PremiumStoreBottomSheet`.
 /// 3. **Daily Streak Pod**: Displays active streak; taps into the Streak Screen (`/streak`).
 /// 4. **VIP / Daily Reward**: 1-tap claim pill when available, or instant VIP status / upgrade navigation.
-class ProfileQuickActionHud extends StatelessWidget {
+class ProfileQuickActionHud extends StatefulWidget {
   /// Authenticated user entity.
   final UserEntity user;
 
@@ -37,7 +37,56 @@ class ProfileQuickActionHud extends StatelessWidget {
   const ProfileQuickActionHud({super.key, required this.user});
 
   @override
+  State<ProfileQuickActionHud> createState() => _ProfileQuickActionHudState();
+}
+
+class _ProfileQuickActionHudState extends State<ProfileQuickActionHud> {
+  bool _awaitingVipClaim = false;
+
+  EconomyBloc? _maybeReadEconomyBloc(BuildContext context) {
+    try {
+      return context.read<EconomyBloc>();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void _triggerSelectionHaptic() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      }
+    } catch (_) {}
+  }
+
+  void _triggerLightHaptic() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().light();
+      }
+    } catch (_) {}
+  }
+
+  void _triggerSuccessHaptic() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().success();
+      }
+    } catch (_) {}
+  }
+
+  void _triggerErrorHaptic() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().error();
+      }
+    } catch (_) {}
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final user = widget.user;
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -46,7 +95,15 @@ class ProfileQuickActionHud extends StatelessWidget {
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
     final isVipReady = user.isVipGiftAvailable;
 
-    return Padding(
+    final emeraldInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
+    final amberInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final amberGraphic = isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final flameInk = isDark
+        ? const Color(0xFFFB923C)
+        : const Color(0xFFEA580C);
+    final economyBloc = _maybeReadEconomyBloc(context);
+
+    final hudContent = Padding(
       padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
       child: Row(
         children: [
@@ -56,13 +113,13 @@ class ProfileQuickActionHud extends StatelessWidget {
               context: context,
               borderColor: borderColor,
               onTap: () {
-                di.sl<HapticService>().selection();
+                _triggerSelectionHaptic();
                 context.push(AppRouter.questCoinsRoute);
               },
-              icon: Icons.monetization_on_rounded,
-              iconColor: AppColors.emerald500,
+              icon: LucideIcons.coins,
+              iconColor: emeraldInk,
               label: '${user.coins}',
-              labelColor: Theme.of(context).colorScheme.onSurface,
+              labelColor: tokens.textPrimary,
               semanticsLabel: 'Coins: ${user.coins}',
             ),
           ),
@@ -75,15 +132,15 @@ class ProfileQuickActionHud extends StatelessWidget {
                     context: context,
                     borderColor: borderColor,
                     onTap: () {
-                      di.sl<HapticService>().selection();
+                      _triggerSelectionHaptic();
                       PremiumStoreBottomSheet.show(
                         context: context,
                       );
                     },
                     icon: Icons.storefront_rounded,
-                    iconColor: AppColors.amber500,
+                    iconColor: amberGraphic,
                     label: context.tr('profile.store', fallback: 'Store'),
-                    labelColor: AppColors.amber500,
+                    labelColor: amberInk,
                     semanticsLabel: context.tr(
                       'profile.premium_store',
                       fallback: 'Premium Store',
@@ -93,15 +150,15 @@ class ProfileQuickActionHud extends StatelessWidget {
                     context: context,
                     borderColor: borderColor,
                     onTap: () {
-                      di.sl<HapticService>().selection();
+                      _triggerSelectionHaptic();
                       KeyShopBottomSheet.show(
                         context: context,
                       );
                     },
                     icon: Icons.key_rounded,
-                    iconColor: AppColors.amber500,
+                    iconColor: amberGraphic,
                     label: '${user.keys}',
-                    labelColor: AppColors.amber500,
+                    labelColor: amberInk,
                     semanticsLabel: 'Keys: ${user.keys}',
                   ),
           ),
@@ -113,13 +170,13 @@ class ProfileQuickActionHud extends StatelessWidget {
               context: context,
               borderColor: borderColor,
               onTap: () {
-                di.sl<HapticService>().selection();
+                _triggerSelectionHaptic();
                 context.push(AppRouter.streakRoute);
               },
               icon: Icons.local_fire_department_rounded,
-              iconColor: AppColors.rose500,
+              iconColor: flameInk,
               label: '${user.currentStreak}d',
-              labelColor: Theme.of(context).colorScheme.onSurface,
+              labelColor: tokens.textPrimary,
               semanticsLabel: 'Streak: ${user.currentStreak} days',
             ),
           ),
@@ -131,10 +188,56 @@ class ProfileQuickActionHud extends StatelessWidget {
               context: context,
               borderColor: borderColor,
               isVipReady: isVipReady,
+              economyBloc: economyBloc,
             ),
           ),
         ],
       ),
+    );
+
+    if (economyBloc == null) {
+      return hudContent;
+    }
+
+    return BlocListener<EconomyBloc, EconomyState>(
+      bloc: economyBloc,
+      listenWhen: (prev, curr) =>
+          _awaitingVipClaim &&
+          !curr.isLoading &&
+          (curr.message != null || prev.isLoading),
+      listener: (context, economyState) {
+        if (!_awaitingVipClaim) return;
+        _awaitingVipClaim = false;
+        final errorMsg = economyState.message;
+        if (errorMsg != null && errorMsg.isNotEmpty) {
+          _triggerErrorHaptic();
+          CustomSnackBar.show(
+            context: context,
+            message: context.tr(
+              errorMsg,
+              fallback: 'Could not claim VIP bonus right now. Please try again.',
+            ),
+            type: CustomSnackBarType.error,
+          );
+        } else {
+          _triggerSuccessHaptic();
+          try {
+            if (di.sl.isRegistered<SoundService>()) {
+              di.sl<SoundService>().playCoinTally(count: 6);
+            }
+          } catch (_) {}
+          CustomSnackBar.show(
+            context: context,
+            message: context.tr(
+              'profile.vip_gift_claimed',
+              fallback: 'Claimed +100 VIP bonus coins!',
+            ),
+            type: CustomSnackBarType.success,
+          );
+        }
+        if (mounted) setState(() {});
+      },
+      child: hudContent,
     );
   }
 
@@ -179,15 +282,17 @@ class ProfileQuickActionHud extends StatelessWidget {
               Icon(icon, color: iconColor, size: 16.r),
               SizedBox(width: 4.5.w),
               Flexible(
-                child: AutoSizeText(
-                  label,
-                  maxLines: 1,
-                  minFontSize: 9,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w900,
-                    color: labelColor,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w900,
+                      color: labelColor,
+                    ),
                   ),
                 ),
               ),
@@ -202,7 +307,9 @@ class ProfileQuickActionHud extends StatelessWidget {
     required BuildContext context,
     required Color borderColor,
     required bool isVipReady,
+    required EconomyBloc? economyBloc,
   }) {
+    final user = widget.user;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -211,64 +318,95 @@ class ProfileQuickActionHud extends StatelessWidget {
         : (isDark
               ? AppColors.midnightNavy
               : Colors.black.withValues(alpha: 0.035));
+    final amberInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final amberGraphic = isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
 
     if (isVipReady) {
-      final shouldAnimate = !VowlMotion.shouldReduceMotion(context);
+      final isBusy = _awaitingVipClaim || (economyBloc?.state.isLoading ?? false);
+      final shouldAnimate = !isBusy && !VowlMotion.shouldReduceMotion(context);
       final containerWidget = Container(
         height: 42.h,
         alignment: Alignment.center,
         padding: EdgeInsets.symmetric(horizontal: 6.w),
         decoration: BoxDecoration(
-          color: AppColors.amber500,
+          gradient: const LinearGradient(
+            colors: AppColors.goldGradient,
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColors.amber600, width: 1.0),
+          border: Border.all(
+            color: AppColors.gold.withValues(alpha: 0.45),
+            width: 1.0,
+          ),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(LucideIcons.sparkles, color: Colors.black, size: 14.r),
-            SizedBox(width: 3.5.w),
-            Flexible(
-              child: AutoSizeText(
-                '+100',
-                maxLines: 1,
-                minFontSize: 9,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.black,
-                  letterSpacing: 0.5,
+        child: isBusy
+            ? SizedBox(
+                width: 16.r,
+                height: 16.r,
+                child: const CircularProgressIndicator(
+                  strokeWidth: 2.0,
+                  color: Colors.white,
                 ),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    LucideIcons.sparkles,
+                    color: Colors.white,
+                    size: 14.r,
+                    shadows: const [
+                      Shadow(
+                        color: AppColors.goldShadow,
+                        offset: Offset(0, 1),
+                        blurRadius: 2,
+                      ),
+                    ],
+                  ),
+                  SizedBox(width: 3.5.w),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '+100',
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                          shadows: const [
+                            Shadow(
+                              color: AppColors.goldShadow,
+                              offset: Offset(0, 1),
+                              blurRadius: 2,
+                            ),
+                          ],
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
       );
 
       return Semantics(
         button: true,
         label: 'Claim Daily VIP Reward +100 Coins',
         child: ScaleButton(
-          onTap: () {
-            di.sl<HapticService>().success();
-            if (di.sl.isRegistered<SoundService>()) {
-              di.sl<SoundService>().playCoinTally(count: 6);
-            }
-            context.read<EconomyBloc>().add(
-              const EconomyClaimVipGiftRequested(),
-            );
-            CustomSnackBar.show(
-              context: context,
-              message: context.tr(
-                'profile.vip_gift_claimed',
-                fallback: 'Claimed +100 VIP bonus coins!',
-              ),
-              type: CustomSnackBarType.success,
-            );
-          },
+          onTap: isBusy
+              ? null
+              : () {
+                  if (economyBloc == null) return;
+                  _triggerLightHaptic();
+                  setState(() => _awaitingVipClaim = true);
+                  economyBloc.add(const EconomyClaimVipGiftRequested());
+                },
           child: shouldAnimate
               ? containerWidget
                     .animate(onPlay: (c) => c.repeat(reverse: true))
@@ -288,10 +426,10 @@ class ProfileQuickActionHud extends StatelessWidget {
       child: ScaleButton(
         onTap: () {
           if (!user.isPremium) {
-            di.sl<HapticService>().selection();
+            _triggerSelectionHaptic();
             context.push(AppRouter.premiumRoute);
           } else {
-            di.sl<HapticService>().light();
+            _triggerLightHaptic();
             CustomSnackBar.show(
               context: context,
               message: context.tr(
@@ -307,9 +445,14 @@ class ProfileQuickActionHud extends StatelessWidget {
           alignment: Alignment.center,
           padding: EdgeInsets.symmetric(horizontal: 6.w),
           decoration: BoxDecoration(
-            color: podBg,
+            color: (user.isPremium && !isDark) ? AppColors.amber100 : podBg,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: borderColor, width: 1.0),
+            border: Border.all(
+              color: (user.isPremium && !isDark)
+                  ? AppColors.amber400
+                  : borderColor,
+              width: 1.0,
+            ),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -320,9 +463,7 @@ class ProfileQuickActionHud extends StatelessWidget {
                 user.isPremium
                     ? Icons.verified_rounded
                     : Icons.workspace_premium_rounded,
-                color: user.isPremium
-                    ? AppColors.amber500
-                    : AppColors.indigo500,
+                color: user.isPremium ? amberGraphic : indigoInk,
                 size: 15.r,
               ),
               SizedBox(width: 4.w),
@@ -332,14 +473,12 @@ class ProfileQuickActionHud extends StatelessWidget {
                       ? 'VIP'
                       : context.tr('profile.upgrade_short', fallback: 'VIP'),
                   maxLines: 1,
-                  minFontSize: 9,
+                  minFontSize: 11,
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w800,
-                    color: user.isPremium
-                        ? AppColors.amber500
-                        : AppColors.indigo500,
+                    color: user.isPremium ? amberInk : indigoInk,
                   ),
                 ),
               ),

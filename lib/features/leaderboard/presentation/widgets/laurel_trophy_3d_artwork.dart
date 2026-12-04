@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 
 /// 3D metallic laurel trophy & medallion artwork with radial ambient rays,
 /// specular sheen, and tier-specific heraldry (Rank 1 Gold Trophy, Rank 2 Silver,
@@ -167,7 +168,7 @@ class LaurelTrophy3DArtwork extends StatelessWidget {
                               Icon(
                                 LucideIcons.star,
                                 size: (size * 0.14).r,
-                                color: const Color(0xFF78350F),
+                                color: colors.textColor,
                               ),
                               Text(
                                 '#1',
@@ -175,7 +176,7 @@ class LaurelTrophy3DArtwork extends StatelessWidget {
                                   fontFamily: 'Outfit',
                                   fontSize: (size * 0.12).sp,
                                   fontWeight: FontWeight.w900,
-                                  color: const Color(0xFF78350F),
+                                  color: colors.textColor,
                                   height: 1.0,
                                 ),
                               ),
@@ -232,7 +233,7 @@ class LaurelTrophy3DArtwork extends StatelessWidget {
                 fontFamily: 'Outfit',
                 fontSize: (size * 0.065).sp,
                 fontWeight: FontWeight.w900,
-                color: const Color(0xFF78350F),
+                color: colors.textColor,
                 letterSpacing: 1.2,
               ),
             ),
@@ -405,9 +406,9 @@ class LaurelTrophy3DArtwork extends StatelessWidget {
     switch (rank) {
       case 1:
         return const _TierPalette(
-          highlight: Color(0xFFFFF59D),
-          primary: Color(0xFFFFD54F),
-          shadow: Color(0xFFD97706),
+          highlight: AppColors.gold,
+          primary: AppColors.goldLight,
+          shadow: AppColors.amber500,
           textColor: Color(0xFF78350F),
         );
       case 2:
@@ -419,9 +420,9 @@ class LaurelTrophy3DArtwork extends StatelessWidget {
         );
       case 3:
         return const _TierPalette(
-          highlight: Color(0xFFFFE0B2),
-          primary: Color(0xFFD97706),
-          shadow: Color(0xFF78350F),
+          highlight: Color(0xFFFDBA74),
+          primary: Color(0xFFCD7F32),
+          shadow: Color(0xFF8C4A19),
           textColor: Color(0xFF451A03),
         );
       default:

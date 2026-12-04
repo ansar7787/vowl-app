@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/constants/app_constants.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -83,9 +84,11 @@ class GlobalProgressCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final completed = user.totalLevelsCompleted;
     final progress = totalLevels > 0
         ? (completed / totalLevels).clamp(0.0, 1.0)
@@ -104,15 +107,15 @@ class GlobalProgressCard extends StatelessWidget {
     final rankLabel = globalRank != null
         ? context.tr('home.rank_label', fallback: 'Rank')
         : context.tr('home.unranked', fallback: 'Unranked');
+    final totalClearedText = context.tr(
+      'home.total_levels_cleared',
+      fallback: 'Total Levels Cleared',
+    );
 
     Widget card = Semantics(
       button: true,
-      label: context.tr(
-        'home.quest_journey_progress_label',
-        fallback:
-            '$title. $completed of $totalLevels levels completed. $rankLabel $rankText.',
-        args: [completed.toString(), totalLevels.toString(), percentage],
-      ),
+      label:
+          '$title. $totalClearedText: $completed / $totalLevels ($percentage%). $rankLabel $rankText.',
       child: ScaleButton(
         onTap: () {
           _triggerHaptic();
@@ -126,14 +129,14 @@ class GlobalProgressCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: isMidnight
                 ? AppColors.midnightSurface
-                : (isDark ? const Color(0xFF131A29) : Colors.white),
+                : (isDark ? const Color(0xFF131A29) : tokens.surface),
             borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
               color: isMidnight
-                  ? Colors.white.withValues(alpha: 0.12)
+                  ? Colors.white.withValues(alpha: 0.14)
                   : (isDark
                         ? Colors.white.withValues(alpha: 0.08)
-                        : AppColors.slate100),
+                        : tokens.border),
               width: 1.r,
             ),
           ),
@@ -149,12 +152,12 @@ class GlobalProgressCard extends StatelessWidget {
                     height: 38.r,
                     decoration: BoxDecoration(
                       color: AppColors.indigo500.withValues(
-                        alpha: isDark ? 0.14 : 0.09,
+                        alpha: isDark ? 0.16 : 0.10,
                       ),
                       borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
-                        color: AppColors.indigo500.withValues(
-                          alpha: isDark ? 0.30 : 0.20,
+                        color: indigoAccent.withValues(
+                          alpha: isDark ? 0.32 : 0.22,
                         ),
                         width: 1.r,
                       ),
@@ -162,7 +165,7 @@ class GlobalProgressCard extends StatelessWidget {
                     child: Center(
                       child: Icon(
                         Icons.alt_route_rounded,
-                        color: AppColors.indigo500,
+                        color: indigoAccent,
                         size: 20.r,
                       ),
                     ),
@@ -178,7 +181,7 @@ class GlobalProgressCard extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 14.5.sp,
                             fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white : AppColors.slate900,
+                            color: tokens.textPrimary,
                             letterSpacing: -0.2,
                             height: 1.15,
                           ),
@@ -192,9 +195,7 @@ class GlobalProgressCard extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 11.sp,
                             fontWeight: FontWeight.w600,
-                            color: isDark
-                                ? AppColors.slate400
-                                : AppColors.slate500,
+                            color: tokens.textSecondary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -212,12 +213,12 @@ class GlobalProgressCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.indigo500.withValues(
-                        alpha: isDark ? 0.12 : 0.08,
+                        alpha: isDark ? 0.14 : 0.09,
                       ),
                       borderRadius: BorderRadius.circular(100.r),
                       border: Border.all(
-                        color: AppColors.indigo500.withValues(
-                          alpha: isDark ? 0.28 : 0.18,
+                        color: indigoAccent.withValues(
+                          alpha: isDark ? 0.30 : 0.20,
                         ),
                         width: 1.r,
                       ),
@@ -231,7 +232,7 @@ class GlobalProgressCard extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w900,
-                            color: AppColors.indigo500,
+                            color: indigoAccent,
                             height: 1,
                           ),
                           maxLines: 1,
@@ -243,18 +244,18 @@ class GlobalProgressCard extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 10.5.sp,
                             fontWeight: FontWeight.w700,
-                            color: isDark
-                                ? AppColors.slate400
-                                : AppColors.slate500,
+                            color: tokens.textSecondary,
                             height: 1,
                           ),
                           maxLines: 1,
                         ),
                         SizedBox(width: 2.w),
                         Icon(
-                          Icons.chevron_right_rounded,
+                          isRtl
+                              ? Icons.chevron_left_rounded
+                              : Icons.chevron_right_rounded,
                           size: 14.r,
-                          color: AppColors.indigo500,
+                          color: indigoAccent,
                         ),
                       ],
                     ),
@@ -280,7 +281,7 @@ class GlobalProgressCard extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 22.sp,
                             fontWeight: FontWeight.w900,
-                            color: AppColors.indigo500,
+                            color: indigoAccent,
                             height: 1,
                           ),
                         ),
@@ -296,9 +297,7 @@ class GlobalProgressCard extends StatelessWidget {
                               fontFamily: 'Outfit',
                               fontSize: 11.5.sp,
                               fontWeight: FontWeight.w700,
-                              color: isDark
-                                  ? AppColors.slate400
-                                  : AppColors.slate500,
+                              color: tokens.textSecondary,
                               height: 1,
                             ),
                             maxLines: 1,
@@ -316,7 +315,7 @@ class GlobalProgressCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.indigo500.withValues(
-                        alpha: isDark ? 0.14 : 0.09,
+                        alpha: isDark ? 0.16 : 0.10,
                       ),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
@@ -330,7 +329,7 @@ class GlobalProgressCard extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.indigo500,
+                        color: indigoAccent,
                         height: 1.1,
                       ),
                       maxLines: 1,
@@ -343,68 +342,78 @@ class GlobalProgressCard extends StatelessWidget {
 
               // Solid Precision Progress Track (Zero Gradients)
               RepaintBoundary(
-                child: Stack(
-                  children: [
-                    Container(
-                      height: 7.h,
-                      width: double.infinity,
+                child: Container(
+                  height: 7.h,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.08)
+                        : AppColors.slate200,
+                    borderRadius: BorderRadius.circular(100.r),
+                  ),
+                  child: FractionallySizedBox(
+                    alignment: AlignmentDirectional.centerStart,
+                    widthFactor: completed == 0
+                        ? 0.0
+                        : progress.clamp(0.02, 1.0),
+                    child: Container(
                       decoration: BoxDecoration(
-                        color: isDark
-                            ? Colors.white.withValues(alpha: 0.07)
-                            : Colors.black.withValues(alpha: 0.05),
-                        borderRadius: BorderRadius.circular(4.r),
+                        color: indigoAccent,
+                        borderRadius: BorderRadius.circular(100.r),
                       ),
                     ),
-                    FractionallySizedBox(
-                      widthFactor: progress.clamp(0.015, 1.0),
-                      child: Container(
-                        height: 7.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.indigo500,
-                          borderRadius: BorderRadius.circular(4.r),
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
 
               SizedBox(height: 10.h),
 
               // Milestone Sub-Footer
-              Row(
-                children: [
-                  Icon(
-                    Icons.shield_outlined,
-                    size: 13.r,
-                    color: AppColors.indigo500,
-                  ),
-                  SizedBox(width: 4.w),
-                  Flexible(
-                    child: Text(
-                      'Stage ${_getCurriculumStageNumber(completed)}: ${_getCurriculumStageName(context, completed)}',
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8.w,
+                  runSpacing: 4.h,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.shield_outlined,
+                          size: 13.r,
+                          color: indigoAccent,
+                        ),
+                        SizedBox(width: 4.w),
+                        Flexible(
+                          child: Text(
+                            'Stage ${_getCurriculumStageNumber(completed)}: ${_getCurriculumStageName(context, completed)}',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w800,
+                              color: indigoAccent,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      _getMilestoneRemainingText(context, completed),
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.indigo500,
+                        fontWeight: FontWeight.w600,
+                        color: tokens.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                  SizedBox(width: 8.w),
-                  Text(
-                    _getMilestoneRemainingText(context, completed),
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w600,
-                      color: isDark ? AppColors.slate400 : AppColors.slate500,
-                    ),
-                    maxLines: 1,
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),

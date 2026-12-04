@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
@@ -442,7 +443,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.paid_rounded, color: primaryColor, size: 12.r),
+              Icon(LucideIcons.coins, color: primaryColor, size: 12.r),
               SizedBox(width: 2.w),
               Text(
                 NumberFormat.decimalPattern().format(user.coins),
@@ -764,7 +765,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
         : isOwned
         ? context.tr('vowl_mascot.sync_ready', fallback: 'READY')
         : (canAfford
-              ? '$price 🪙'
+              ? '$price coins'
               : context.tr('vowl_mascot.locked_label', fallback: 'Locked'));
 
     // ── Avatar widget ──────────────────────────────────────────────────
@@ -994,7 +995,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                               children: [
                                 Icon(
                                   canAfford
-                                      ? Icons.paid_rounded
+                                      ? LucideIcons.coins
                                       : Icons.lock_rounded,
                                   color: canAfford
                                       ? (isDark
@@ -1365,7 +1366,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                                   );
                                 }
                               },
-                        icon: Icons.paid_rounded,
+                        icon: LucideIcons.coins,
                         primaryColor: primaryColor,
                       ),
               ),

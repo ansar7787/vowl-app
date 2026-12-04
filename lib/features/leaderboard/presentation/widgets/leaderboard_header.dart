@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -56,7 +56,9 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
 
   Future<void> _handleSync() async {
     if (_isSyncing) return;
-    HapticFeedback.mediumImpact();
+    try {
+      HapticFeedback.mediumImpact();
+    } catch (_) {}
 
     if (widget.onSync == null) {
       _showUpdateInfo();
@@ -99,7 +101,9 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
   }
 
   void _showUpdateInfo() {
-    HapticFeedback.lightImpact();
+    try {
+      HapticFeedback.lightImpact();
+    } catch (_) {}
     final countdown = LeaderboardCountdownHelper.getRemainingFormatted();
     CustomSnackBar.show(
       context: context,
@@ -129,9 +133,11 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final countdown = LeaderboardCountdownHelper.getRemainingFormatted();
     final subtitle = _getSubtitle(context);
+    final syncAccent = isDark ? AppColors.blue300 : AppColors.indigo600;
 
     final header = Semantics(
       // Announce title, subtitle, and next update countdown.
@@ -147,10 +153,9 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
                 padding: EdgeInsets.all(8.r),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [
-                      IllustrationColors.premiumGold,
-                      AppColors.amber500,
-                    ],
+                    colors: AppColors.goldGradient,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(12.r),
                 ),
@@ -158,6 +163,13 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
                   Icons.leaderboard_rounded,
                   color: Colors.white,
                   size: 18.r,
+                  shadows: const [
+                    Shadow(
+                      color: AppColors.goldShadow,
+                      offset: Offset(0, 1),
+                      blurRadius: 2,
+                    ),
+                  ],
                 ),
               ),
               SizedBox(width: 12.w),
@@ -171,7 +183,7 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
                         Flexible(
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
+                            alignment: AlignmentDirectional.centerStart,
                             child: Text(
                               context.tr(
                                 'leaderboard.title',
@@ -181,7 +193,7 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
                                 fontFamily: 'Outfit',
                                 fontSize: 22.sp,
                                 fontWeight: FontWeight.w900,
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: tokens.textPrimary,
                                 letterSpacing: 1,
                               ),
                               maxLines: 1,
@@ -202,25 +214,17 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
                             child: Container(
                               padding: EdgeInsets.symmetric(
                                 horizontal: 9.w,
-                                vertical: 4.h,
+                                vertical: 5.h,
                               ),
                               decoration: BoxDecoration(
-                                color: isDark
-                                    ? AppColors.indigo500.withValues(
-                                        alpha: 0.20,
-                                      )
-                                    : AppColors.indigo500.withValues(
-                                        alpha: 0.08,
-                                      ),
+                                color: syncAccent.withValues(
+                                  alpha: isDark ? 0.20 : 0.10,
+                                ),
                                 borderRadius: BorderRadius.circular(20.r),
                                 border: Border.all(
-                                  color: isDark
-                                      ? AppColors.indigo500.withValues(
-                                          alpha: 0.4,
-                                        )
-                                      : AppColors.indigo500.withValues(
-                                          alpha: 0.2,
-                                        ),
+                                  color: syncAccent.withValues(
+                                    alpha: isDark ? 0.40 : 0.25,
+                                  ),
                                   width: 1,
                                 ),
                               ),
@@ -231,9 +235,7 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
                                     turns: _syncAnimController,
                                     child: Icon(
                                       Icons.update_rounded,
-                                      color: isDark
-                                          ? AppColors.blue300
-                                          : AppColors.indigo500,
+                                      color: syncAccent,
                                       size: 13.r,
                                     ),
                                   ),
@@ -253,11 +255,9 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
                                             ),
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: 10.sp,
+                                        fontSize: 10.5.sp,
                                         fontWeight: FontWeight.w800,
-                                        color: isDark
-                                            ? AppColors.blue300
-                                            : AppColors.indigo500,
+                                        color: syncAccent,
                                         letterSpacing: 0.1,
                                       ),
                                       maxLines: 1,
@@ -277,7 +277,7 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
                         fontFamily: 'Outfit',
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white60 : AppColors.slate600,
+                        color: tokens.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

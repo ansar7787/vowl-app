@@ -65,9 +65,11 @@ class ReferralRepositoryImpl implements ReferralRepository {
       if (existingQuery.docs.isNotEmpty) {
         final existingCode = existingQuery.docs.first.id.toUpperCase();
         // Sync back to user doc if missing
-        await _firestore.collection('users').doc(user.id).update({
-          'referralCode': existingCode,
-        });
+        await _firestore
+            .collection('users')
+            .doc(user.id)
+            .update({'referralCode': existingCode})
+            .timeout(_kNetworkTimeout);
         return existingCode;
       }
 
@@ -287,7 +289,8 @@ class ReferralRepositoryImpl implements ReferralRepository {
       await _firestore
           .collection('referrals')
           .doc(cleanCode)
-          .update(referralUpdates);
+          .update(referralUpdates)
+          .timeout(_kNetworkTimeout);
     } catch (e) {
       debugPrint(
         '[ReferralRepositoryImpl] onFriendCompletedLevelOne error: $e',

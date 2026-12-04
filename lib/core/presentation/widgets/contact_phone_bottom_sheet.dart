@@ -162,7 +162,7 @@ class _ContactPhoneBottomSheetState extends State<ContactPhoneBottomSheet> {
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
-                            color: isDark ? Colors.white60 : AppColors.slate500,
+                            color: isDark ? Colors.white60 : AppColors.slate600,
                           ),
                         ),
                       ],
@@ -222,7 +222,7 @@ class _ContactPhoneBottomSheetState extends State<ContactPhoneBottomSheet> {
                     fontFamily: 'Outfit',
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w400,
-                    color: isDark ? Colors.white30 : AppColors.slate400,
+                    color: isDark ? AppColors.slate400 : AppColors.slate500,
                     letterSpacing: 0.2,
                   ),
                   suffixIcon: _controller.text.isNotEmpty
@@ -313,7 +313,7 @@ class _ContactPhoneBottomSheetState extends State<ContactPhoneBottomSheet> {
                       fontWeight: FontWeight.w700,
                       color: isValid
                           ? Colors.white
-                          : (isDark ? Colors.white38 : AppColors.slate400),
+                          : (isDark ? AppColors.slate400 : AppColors.slate600),
                     ),
                   ),
                 ),
@@ -332,7 +332,7 @@ class _ContactPhoneBottomSheetState extends State<ContactPhoneBottomSheet> {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
-                      color: isDark ? Colors.white54 : AppColors.slate500,
+                      color: isDark ? AppColors.slate400 : AppColors.slate600,
                     ),
                   ),
                 ),

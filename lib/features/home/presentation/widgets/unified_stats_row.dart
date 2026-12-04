@@ -2,10 +2,12 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -98,7 +100,10 @@ class UnifiedStatsRow extends StatelessWidget {
                 label: context.tr('home.streak', fallback: 'STREAK'),
                 value: '${currentUser.currentStreak}',
                 icon: Icons.local_fire_department_rounded,
-                color: IllustrationColors.warmOrange,
+                color: isDark
+                    ? const Color(0xFFFB923C)
+                    : const Color(0xFFEA580C),
+                haloColor: IllustrationColors.warmOrange,
                 route: AppRouter.streakRoute,
               ),
             ),
@@ -108,8 +113,9 @@ class UnifiedStatsRow extends StatelessWidget {
                 context,
                 label: context.tr('home.coins', fallback: 'COINS'),
                 value: _formatNumber(currentUser.coins),
-                icon: Icons.paid_rounded,
-                color: AppColors.emerald500,
+                icon: LucideIcons.coins,
+                color: isDark ? AppColors.emerald400 : AppColors.emerald600,
+                haloColor: AppColors.emerald500,
                 route: AppRouter.questCoinsRoute,
               ),
             ),
@@ -120,7 +126,10 @@ class UnifiedStatsRow extends StatelessWidget {
                 label: context.tr('home.badges', fallback: 'BADGES'),
                 value: '${currentUser.badges.length}',
                 icon: Icons.emoji_events_rounded,
-                color: AppColors.amber500,
+                color: isDark
+                    ? AppColors.goldLight
+                    : AppColors.goldSolid,
+                haloColor: AppColors.goldSolid,
                 route: AppRouter.trophyRoomRoute,
               ),
             ),
@@ -131,7 +140,8 @@ class UnifiedStatsRow extends StatelessWidget {
                 label: context.tr('home.rank_label', fallback: 'Rank'),
                 value: globalRank != null ? '#$globalRank' : '—',
                 icon: Icons.public_rounded,
-                color: AppColors.indigo500,
+                color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+                haloColor: AppColors.indigo500,
                 route: '${AppRouter.leaderboardRoute}?tab=global',
                 extra: LeaderboardTimeframe.allTime,
                 isLoadingValue: isRankLoading,
@@ -151,6 +161,7 @@ class UnifiedStatsRow extends StatelessWidget {
   }
 
   String _formatNumber(int n) {
+    if (n < 0) return '0';
     if (n >= 10000) return '${(n / 1000).toStringAsFixed(0)}k';
     if (n >= 1000) return '${(n / 1000).toStringAsFixed(1)}k';
     return n.toString();
@@ -162,11 +173,15 @@ class UnifiedStatsRow extends StatelessWidget {
     required String value,
     required IconData icon,
     required Color color,
+    required Color haloColor,
     required String route,
     Object? extra,
     bool isLoadingValue = false,
   }) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
+    final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
     final valueWidget = isLoadingValue
         ? Padding(
@@ -184,7 +199,7 @@ class UnifiedStatsRow extends StatelessWidget {
               fontFamily: 'Outfit',
               fontSize: 16.sp,
               fontWeight: FontWeight.w900,
-              color: isDark ? Colors.white : AppColors.slate900,
+              color: tokens.textPrimary,
               letterSpacing: -0.3,
               height: 1.1,
             ),
@@ -207,14 +222,18 @@ class UnifiedStatsRow extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 2.w),
             decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.02)
-                  : AppColors.slate100,
+              color: isMidnight
+                  ? Colors.white.withValues(alpha: 0.05)
+                  : (isDark
+                        ? Colors.white.withValues(alpha: 0.04)
+                        : tokens.surfaceVariant),
               borderRadius: BorderRadius.circular(16.r),
               border: Border.all(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.04)
-                    : Colors.black.withValues(alpha: 0.03),
+                color: isMidnight
+                    ? Colors.white.withValues(alpha: 0.09)
+                    : (isDark
+                          ? Colors.white.withValues(alpha: 0.07)
+                          : tokens.borderSubtle),
                 width: 1,
               ),
             ),
@@ -227,7 +246,7 @@ class UnifiedStatsRow extends StatelessWidget {
                   width: 30.r,
                   height: 30.r,
                   decoration: BoxDecoration(
-                    color: color.withValues(alpha: isDark ? 0.14 : 0.09),
+                    color: haloColor.withValues(alpha: isDark ? 0.16 : 0.10),
                     shape: BoxShape.circle,
                   ),
                   child: Center(
@@ -238,7 +257,9 @@ class UnifiedStatsRow extends StatelessWidget {
 
                 // Metric numeric value
                 AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 250),
+                  duration: reduceMotion
+                      ? Duration.zero
+                      : const Duration(milliseconds: 250),
                   child: valueWidget,
                 ),
                 SizedBox(height: 2.h),
@@ -250,7 +271,7 @@ class UnifiedStatsRow extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 10.5.sp,
                     fontWeight: FontWeight.w800,
-                    color: isDark ? AppColors.slate400 : AppColors.slate500,
+                    color: tokens.textSecondary,
                     letterSpacing: 0.6,
                   ),
                   maxLines: 1,
@@ -266,9 +287,9 @@ class UnifiedStatsRow extends StatelessWidget {
   }
 
   Widget _buildShimmerShelf(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
 
     return Container(
       width: double.infinity,
@@ -276,14 +297,14 @@ class UnifiedStatsRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: isMidnight
             ? AppColors.midnightSurface
-            : (isDark ? const Color(0xFF131A29) : Colors.white),
+            : (isDark ? const Color(0xFF131A29) : tokens.surface),
         borderRadius: BorderRadius.circular(22.r),
         border: Border.all(
           color: isMidnight
-              ? Colors.white.withValues(alpha: 0.12)
+              ? Colors.white.withValues(alpha: 0.14)
               : (isDark
                     ? Colors.white.withValues(alpha: 0.08)
-                    : AppColors.slate100),
+                    : tokens.border),
         ),
       ),
       child: Row(

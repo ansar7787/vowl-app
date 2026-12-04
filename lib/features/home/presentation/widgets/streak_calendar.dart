@@ -47,7 +47,7 @@ class StreakCalendar extends StatelessWidget {
                 child: Icon(
                   LucideIcons.calendarDays,
                   size: 14.r,
-                  color: isDark ? Colors.blueAccent : Colors.blue,
+                  color: isDark ? Colors.blueAccent : const Color(0xFF0284C7),
                 ),
               ),
               SizedBox(width: 10.w),
@@ -58,9 +58,7 @@ class StreakCalendar extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w900,
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.6)
-                        : Colors.black.withValues(alpha: 0.6),
+                    color: isDark ? AppColors.slate300 : AppColors.slate700,
                     letterSpacing: 1.5,
                   ),
                   maxLines: 1,
@@ -94,7 +92,9 @@ class StreakCalendar extends StatelessWidget {
                         children: [
                           Icon(
                             Icons.security_rounded,
-                            color: AppColors.emerald500,
+                            color: isDark
+                                ? AppColors.emerald400
+                                : AppColors.emerald600,
                             size: 12.r,
                           ),
                           SizedBox(width: 4.w),
@@ -107,7 +107,9 @@ class StreakCalendar extends StatelessWidget {
                               fontFamily: 'Outfit',
                               fontSize: 9.sp,
                               fontWeight: FontWeight.w900,
-                              color: AppColors.emerald500,
+                              color: isDark
+                                  ? AppColors.emerald400
+                                  : const Color(0xFF047857),
                               letterSpacing: 0.5,
                             ),
                             maxLines: 1,
@@ -130,7 +132,7 @@ class StreakCalendar extends StatelessWidget {
           SizedBox(height: 12.h),
           FittedBox(
             fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               context.tr(
                 'streak.heatmap_description',
@@ -141,7 +143,7 @@ class StreakCalendar extends StatelessWidget {
                 fontFamily: 'Outfit',
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
-                color: isDark ? Colors.white54 : AppColors.slate500,
+                color: isDark ? Colors.white60 : AppColors.slate600,
               ),
             ),
           ),
@@ -188,15 +190,18 @@ class StreakCalendar extends StatelessWidget {
     final now = DateTime.now();
     final history = user.dailyXpHistory;
 
-    // Calculate start: align to Monday of the current week
-    final todayWeekday = now.weekday; // 1=Mon, 7=Sun
-    final startDate = now.subtract(
-      Duration(days: todayWeekday - 1),
-    ); // This Monday
+    // Calculate start: align to Monday of the current week at local midnight
+    final nowAtMidnight = DateTime(now.year, now.month, now.day);
+    final todayWeekday = nowAtMidnight.weekday; // 1=Mon, 7=Sun
+    final startDate = DateTime(
+      nowAtMidnight.year,
+      nowAtMidnight.month,
+      nowAtMidnight.day - (todayWeekday - 1),
+    );
 
     // Day name headers
     final dayHeaders = List.generate(7, (i) {
-      final d = startDate.add(Duration(days: i));
+      final d = DateTime(startDate.year, startDate.month, startDate.day + i);
       return DateFormat('E', locale).format(d);
     });
 
@@ -215,9 +220,7 @@ class StreakCalendar extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w700,
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.4)
-                          : Colors.black.withValues(alpha: 0.4),
+                      color: isDark ? AppColors.slate400 : AppColors.slate600,
                       letterSpacing: 1.0,
                     ),
                     maxLines: 1,
@@ -231,14 +234,18 @@ class StreakCalendar extends StatelessWidget {
         // 1 row of 7 days
         Row(
           children: List.generate(7, (dayOfWeek) {
-            final day = startDate.add(Duration(days: dayOfWeek));
+            final day = DateTime(
+              startDate.year,
+              startDate.month,
+              startDate.day + dayOfWeek,
+            );
             final dateKey = DateFormat('yyyy-MM-dd').format(day);
             final xp = history[dateKey] ?? 0;
             final isToday =
-                day.day == now.day &&
-                day.month == now.month &&
-                day.year == now.year;
-            final isFuture = day.isAfter(now);
+                day.day == nowAtMidnight.day &&
+                day.month == nowAtMidnight.month &&
+                day.year == nowAtMidnight.year;
+            final isFuture = day.isAfter(nowAtMidnight);
 
             final isStreakDay = computeIsStreakDay(
               day: day,
@@ -316,7 +323,7 @@ class StreakCalendar extends StatelessWidget {
               ],
             )
           : const LinearGradient(
-              colors: [IllustrationColors.warmOrange, AppColors.red500],
+              colors: [Color(0xFFFB923C), Color(0xFFEA580C)],
             );
     }
 
@@ -389,14 +396,12 @@ class StreakCalendar extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Outfit',
             fontSize: 9.sp,
-            fontWeight: isToday ? FontWeight.w900 : FontWeight.w500,
+            fontWeight: isToday ? FontWeight.w900 : FontWeight.w600,
             color: isToday
-                ? Colors.blueAccent
+                ? (isDark ? AppColors.blue300 : const Color(0xFF1D4ED8))
                 : (isFuture
-                      ? (isDark
-                            ? Colors.white.withValues(alpha: 0.15)
-                            : Colors.black.withValues(alpha: 0.2))
-                      : null),
+                      ? (isDark ? AppColors.slate400 : AppColors.slate500)
+                      : (isDark ? AppColors.slate200 : AppColors.slate800)),
           ),
           maxLines: 1,
         ),

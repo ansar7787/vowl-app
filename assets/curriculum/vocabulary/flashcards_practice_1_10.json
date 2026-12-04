@@ -9,43 +9,27 @@
       "id": "VOC_FC_L1_Q1_PRAC",
       "level": 1,
       "cefr": "A2",
-      "word": "AUTHENTIC",
+      "word": "ACCEPT",
       "exerciseType": "chunkWeaver",
-      "sentence": "The museum verified that the ancient artifact was completely _____.",
-      "example": "The museum verified that the ancient artifact was completely _____.",
-      "targetCollocation": "authentic cuisine",
-      "correctAnswer": "AUTHENTIC",
-      "scrambledChunks": [
-        "TION",
-        "TIC",
-        "IC",
-        "AU",
-        "THEN"
-      ],
-      "collocationPrompt": "Pair 'authentic' with its natural partner:",
-      "collocationOptions": [
-        "authentic replica",
-        "authentic counterfeit",
-        "authentic cuisine"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "Genuine, real, and true to original traditions.",
-      "feedbackIfWrong": "'AUTHENTIC' naturally pairs with 'authentic cuisine', not 'authentic replica'.",
+      "sentence": "The shop does not _____ credit cards, so bring some cash with you.",
+      "example": "The shop does not _____ credit cards, so bring some cash with you.",
+      "targetCollocation": "accept an offer",
+      "correctAnswer": "ACCEPT",
+      "scrambledChunks": ["CEPT", "MENT", "AC"],
+      "collocationPrompt": "Pair 'accept' with its natural partner:",
+      "collocationOptions": ["accept an offer", "accept to pay", "accept of the plan"],
+      "correctCollocationIndex": 0,
+      "hint": "Verb: what a shop does with your card, or what you do with a job offer.",
+      "feedbackIfWrong": "'Accept an offer' takes a direct object, while 'accept to pay' is wrong because we say 'agree to pay'.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The museum verified that the ancient artifact was completely _____.",
-          "correctAnswer": "AUTHENTIC",
-          "options": [
-            "TION",
-            "TIC",
-            "IC",
-            "AU",
-            "THEN"
-          ],
-          "hint": "Genuine, real, and true to original traditions.",
-          "feedbackIfWrong": "'AUTHENTIC' naturally pairs with 'authentic cuisine', not 'authentic replica'."
+          "sentence": "The shop does not _____ credit cards, so bring some cash with you.",
+          "correctAnswer": "ACCEPT",
+          "options": ["CEPT", "MENT", "AC"],
+          "hint": "Verb: what a shop does with your card, or what you do with a job offer.",
+          "feedbackIfWrong": "'Accept an offer' takes a direct object, while 'accept to pay' is wrong because we say 'agree to pay'."
         }
       ]
     },
@@ -53,43 +37,27 @@
       "id": "VOC_FC_L1_Q2_PRAC",
       "level": 1,
       "cefr": "A2",
-      "word": "GENUINE",
+      "word": "RECEIVE",
       "exerciseType": "chunkWeaver",
-      "sentence": "She expressed _____ concern for the welfare of her community.",
-      "example": "She expressed _____ concern for the welfare of her community.",
-      "targetCollocation": "genuine interest",
-      "correctAnswer": "GENUINE",
-      "scrambledChunks": [
-        "TION",
-        "U",
-        "GEN",
-        "IC",
-        "INE"
-      ],
-      "collocationPrompt": "Pair 'genuine' with its natural partner:",
-      "collocationOptions": [
-        "genuine fraud",
-        "genuine synthetic",
-        "genuine interest"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "Truly what something is said to be; sincere and honest.",
-      "feedbackIfWrong": "'GENUINE' naturally pairs with 'genuine interest', not 'genuine speed'.",
+      "sentence": "I did not _____ your message until after the meeting had already finished.",
+      "example": "I did not _____ your message until after the meeting had already finished.",
+      "targetCollocation": "receive an email",
+      "correctAnswer": "RECEIVE",
+      "scrambledChunks": ["CEIVE", "ABLE", "RE"],
+      "collocationPrompt": "Pair 'receive' with its natural partner:",
+      "collocationOptions": ["receive an exam", "receive an email", "receive a risk"],
+      "correctCollocationIndex": 1,
+      "hint": "Verb: what happens when a parcel or a text reaches you from someone else.",
+      "feedbackIfWrong": "'Receive an email' is natural because you get it from someone, but we say 'take an exam', not 'receive an exam'.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "She expressed _____ concern for the welfare of her community.",
-          "correctAnswer": "GENUINE",
-          "options": [
-            "TION",
-            "U",
-            "GEN",
-            "IC",
-            "INE"
-          ],
-          "hint": "Truly what something is said to be; sincere and honest.",
-          "feedbackIfWrong": "'GENUINE' naturally pairs with 'genuine interest', not 'genuine speed'."
+          "sentence": "I did not _____ your message until after the meeting had already finished.",
+          "correctAnswer": "RECEIVE",
+          "options": ["CEIVE", "ABLE", "RE"],
+          "hint": "Verb: what happens when a parcel or a text reaches you from someone else.",
+          "feedbackIfWrong": "'Receive an email' is natural because you get it from someone, but we say 'take an exam', not 'receive an exam'."
         }
       ]
     },
@@ -97,45 +65,27 @@
       "id": "VOC_FC_L1_Q3_PRAC",
       "level": 1,
       "cefr": "A2",
-      "word": "LEGITIMATE",
+      "word": "REFUSE",
       "exerciseType": "chunkWeaver",
-      "sentence": "The committee accepted the refund request as a _____ claim.",
-      "example": "The committee accepted the refund request as a _____ claim.",
-      "targetCollocation": "legitimate concern",
-      "correctAnswer": "LEGITIMATE",
-      "scrambledChunks": [
-        "GIT",
-        "I",
-        "IC",
-        "LE",
-        "TION",
-        "MATE"
-      ],
-      "collocationPrompt": "Pair 'legitimate' with its natural partner:",
-      "collocationOptions": [
-        "legitimate weather",
-        "legitimate concern",
-        "legitimate flavor"
-      ],
-      "correctCollocationIndex": 1,
-      "hint": "Conforming to the law, rules, or valid logic.",
-      "feedbackIfWrong": "'LEGITIMATE' naturally pairs with 'legitimate concern', not 'legitimate weather'.",
+      "sentence": "My neighbor will _____ to move his car, even after three polite reminders.",
+      "example": "My neighbor will _____ to move his car, even after three polite reminders.",
+      "targetCollocation": "refuse to answer",
+      "correctAnswer": "REFUSE",
+      "scrambledChunks": ["FUSE", "ED", "RE"],
+      "collocationPrompt": "Pair 'refuse' with its natural partner:",
+      "collocationOptions": ["refuse answering", "refuse of help", "refuse to answer"],
+      "correctCollocationIndex": 2,
+      "hint": "Verb + to-infinitive: what you do when you say 'no way' to a request.",
+      "feedbackIfWrong": "'Refuse to answer' needs a to-infinitive, so 'refuse answering' sounds wrong.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The committee accepted the refund request as a _____ claim.",
-          "correctAnswer": "LEGITIMATE",
-          "options": [
-            "GIT",
-            "I",
-            "IC",
-            "LE",
-            "TION",
-            "MATE"
-          ],
-          "hint": "Conforming to the law, rules, or valid logic.",
-          "feedbackIfWrong": "'LEGITIMATE' naturally pairs with 'legitimate concern', not 'legitimate weather'."
+          "sentence": "My neighbor will _____ to move his car, even after three polite reminders.",
+          "correctAnswer": "REFUSE",
+          "options": ["FUSE", "ED", "RE"],
+          "hint": "Verb + to-infinitive: what you do when you say 'no way' to a request.",
+          "feedbackIfWrong": "'Refuse to answer' needs a to-infinitive, so 'refuse answering' sounds wrong."
         }
       ]
     },
@@ -143,43 +93,27 @@
       "id": "VOC_FC_L2_Q1_PRAC",
       "level": 2,
       "cefr": "A2",
-      "word": "RESILIENT",
+      "word": "PROTECT",
       "exerciseType": "chunkWeaver",
-      "sentence": "Local businesses proved remarkably _____ during the economic downturn.",
-      "example": "Local businesses proved remarkably _____ during the economic downturn.",
-      "targetCollocation": "resilient economy",
-      "correctAnswer": "RESILIENT",
-      "scrambledChunks": [
-        "IENT",
-        "RE",
-        "TION",
-        "SIL",
-        "IC"
-      ],
-      "collocationPrompt": "Pair 'resilient' with its natural partner:",
-      "collocationOptions": [
-        "resilient clock",
-        "resilient coffee",
-        "resilient economy"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "Able to recover quickly from difficult conditions.",
-      "feedbackIfWrong": "'RESILIENT' naturally pairs with 'resilient economy', not 'resilient clock'.",
+      "sentence": "Wearing a helmet can _____ children from serious harm when they ride bikes.",
+      "example": "Wearing a helmet can _____ children from serious harm when they ride bikes.",
+      "targetCollocation": "protect your skin",
+      "correctAnswer": "PROTECT",
+      "scrambledChunks": ["TECT", "IZE", "PRO"],
+      "collocationPrompt": "Pair 'protect' with its natural partner:",
+      "collocationOptions": ["protect your skin", "protect of danger", "protect for sunburn"],
+      "correctCollocationIndex": 0,
+      "hint": "Verb: you do this to a baby with a car seat, or to skin with sun cream.",
+      "feedbackIfWrong": "'Protect your skin' works because protect takes a direct object, but 'protect of danger' uses a wrong preposition.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "Local businesses proved remarkably _____ during the economic downturn.",
-          "correctAnswer": "RESILIENT",
-          "options": [
-            "IENT",
-            "RE",
-            "TION",
-            "SIL",
-            "IC"
-          ],
-          "hint": "Able to recover quickly from difficult conditions.",
-          "feedbackIfWrong": "'RESILIENT' naturally pairs with 'resilient economy', not 'resilient clock'."
+          "sentence": "Wearing a helmet can _____ children from serious harm when they ride bikes.",
+          "correctAnswer": "PROTECT",
+          "options": ["TECT", "IZE", "PRO"],
+          "hint": "Verb: you do this to a baby with a car seat, or to skin with sun cream.",
+          "feedbackIfWrong": "'Protect your skin' works because protect takes a direct object, but 'protect of danger' uses a wrong preposition."
         }
       ]
     },
@@ -187,43 +121,27 @@
       "id": "VOC_FC_L2_Q2_PRAC",
       "level": 2,
       "cefr": "A2",
-      "word": "PERSISTENT",
+      "word": "PREVENT",
       "exerciseType": "chunkWeaver",
-      "sentence": "Through _____ effort, the research team solved the decade-old mystery.",
-      "example": "Through _____ effort, the research team solved the decade-old mystery.",
-      "targetCollocation": "persistent effort",
-      "correctAnswer": "PERSISTENT",
-      "scrambledChunks": [
-        "ENT",
-        "SIST",
-        "TION",
-        "IC",
-        "PER"
-      ],
-      "collocationPrompt": "Pair 'persistent' with its natural partner:",
-      "collocationOptions": [
-        "persistent river",
-        "persistent effort",
-        "persistent glass"
-      ],
+      "sentence": "A small fence will _____ the dog from running out onto the road.",
+      "example": "A small fence will _____ the dog from running out onto the road.",
+      "targetCollocation": "prevent a fire",
+      "correctAnswer": "PREVENT",
+      "scrambledChunks": ["VENT", "IZE", "PRE"],
+      "collocationPrompt": "Pair 'prevent' with its natural partner:",
+      "collocationOptions": ["prevent him to go", "prevent a fire", "prevent from fire"],
       "correctCollocationIndex": 1,
-      "hint": "Continuing firmly in a course of action despite difficulty.",
-      "feedbackIfWrong": "'PERSISTENT' naturally pairs with 'persistent effort', not 'persistent glass'.",
+      "hint": "Verb: you act before trouble starts, often followed by 'from' plus -ing.",
+      "feedbackIfWrong": "'Prevent a fire' is natural, but we never say 'prevent him to go'; use 'prevent him from going'.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "Through _____ effort, the research team solved the decade-old mystery.",
-          "correctAnswer": "PERSISTENT",
-          "options": [
-            "ENT",
-            "SIST",
-            "TION",
-            "IC",
-            "PER"
-          ],
-          "hint": "Continuing firmly in a course of action despite difficulty.",
-          "feedbackIfWrong": "'PERSISTENT' naturally pairs with 'persistent effort', not 'persistent glass'."
+          "sentence": "A small fence will _____ the dog from running out onto the road.",
+          "correctAnswer": "PREVENT",
+          "options": ["VENT", "IZE", "PRE"],
+          "hint": "Verb: you act before trouble starts, often followed by 'from' plus -ing.",
+          "feedbackIfWrong": "'Prevent a fire' is natural, but we never say 'prevent him to go'; use 'prevent him from going'."
         }
       ]
     },
@@ -231,43 +149,27 @@
       "id": "VOC_FC_L2_Q3_PRAC",
       "level": 2,
       "cefr": "A2",
-      "word": "TENACIOUS",
+      "word": "AVOID",
       "exerciseType": "chunkWeaver",
-      "sentence": "The defense attorney was known for her _____ cross-examinations.",
-      "example": "The defense attorney was known for her _____ cross-examinations.",
-      "targetCollocation": "tenacious grip",
-      "correctAnswer": "TENACIOUS",
-      "scrambledChunks": [
-        "TION",
-        "IC",
-        "TE",
-        "CIOUS",
-        "NA"
-      ],
-      "collocationPrompt": "Pair 'tenacious' with its natural partner:",
-      "collocationOptions": [
-        "tenacious water",
-        "tenacious speed",
-        "tenacious grip"
-      ],
+      "sentence": "He tried to _____ his boss in the corridor after the awkward meeting.",
+      "example": "He tried to _____ his boss in the corridor after the awkward meeting.",
+      "targetCollocation": "avoid the traffic",
+      "correctAnswer": "AVOID",
+      "scrambledChunks": ["VOID", "IVE", "A"],
+      "collocationPrompt": "Pair 'avoid' with its natural partner:",
+      "collocationOptions": ["avoid to drive", "avoid of traffic", "avoid the traffic"],
       "correctCollocationIndex": 2,
-      "hint": "Holding fast; characterized by keeping a firm grip.",
-      "feedbackIfWrong": "'TENACIOUS' naturally pairs with 'tenacious grip', not 'tenacious water'.",
+      "hint": "Verb + -ing: you keep your distance from a person, place or problem.",
+      "feedbackIfWrong": "'Avoid the traffic' is natural, but 'avoid to drive' is wrong because avoid takes an -ing form.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The defense attorney was known for her _____ cross-examinations.",
-          "correctAnswer": "TENACIOUS",
-          "options": [
-            "TION",
-            "IC",
-            "TE",
-            "CIOUS",
-            "NA"
-          ],
-          "hint": "Holding fast; characterized by keeping a firm grip.",
-          "feedbackIfWrong": "'TENACIOUS' naturally pairs with 'tenacious grip', not 'tenacious water'."
+          "sentence": "He tried to _____ his boss in the corridor after the awkward meeting.",
+          "correctAnswer": "AVOID",
+          "options": ["VOID", "IVE", "A"],
+          "hint": "Verb + -ing: you keep your distance from a person, place or problem.",
+          "feedbackIfWrong": "'Avoid the traffic' is natural, but 'avoid to drive' is wrong because avoid takes an -ing form."
         }
       ]
     },
@@ -275,45 +177,27 @@
       "id": "VOC_FC_L3_Q1_PRAC",
       "level": 3,
       "cefr": "A2",
-      "word": "INNOVATIVE",
+      "word": "COMPLAIN",
       "exerciseType": "chunkWeaver",
-      "sentence": "The startup introduced an _____ approach to renewable energy storage.",
-      "example": "The startup introduced an _____ approach to renewable energy storage.",
-      "targetCollocation": "innovative approach",
-      "correctAnswer": "INNOVATIVE",
-      "scrambledChunks": [
-        "IC",
-        "IN",
-        "NO",
-        "VA",
-        "TION",
-        "TIVE"
-      ],
-      "collocationPrompt": "Pair 'innovative' with its natural partner:",
-      "collocationOptions": [
-        "innovative gravity",
-        "innovative history",
-        "innovative approach"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "Featuring new methods, advanced ideas, and creative solutions.",
-      "feedbackIfWrong": "'INNOVATIVE' naturally pairs with 'innovative approach', not 'innovative gravity'.",
+      "sentence": "You should _____ to the airline if they lose your bag.",
+      "example": "You should _____ to the airline if they lose your bag.",
+      "targetCollocation": "complain about the noise",
+      "correctAnswer": "COMPLAIN",
+      "scrambledChunks": ["PLAIN", "ISH", "COM"],
+      "collocationPrompt": "Pair 'complain' with its natural partner:",
+      "collocationOptions": ["complain about the noise", "complain for the noise", "complain the noise"],
+      "correctCollocationIndex": 0,
+      "hint": "Verb: you do this to a manager when the service is bad.",
+      "feedbackIfWrong": "'Complain about the noise' is correct because 'about' names the problem, while 'for' is the wrong preposition.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The startup introduced an _____ approach to renewable energy storage.",
-          "correctAnswer": "INNOVATIVE",
-          "options": [
-            "IC",
-            "IN",
-            "NO",
-            "VA",
-            "TION",
-            "TIVE"
-          ],
-          "hint": "Featuring new methods, advanced ideas, and creative solutions.",
-          "feedbackIfWrong": "'INNOVATIVE' naturally pairs with 'innovative approach', not 'innovative gravity'."
+          "sentence": "You should _____ to the airline if they lose your bag.",
+          "correctAnswer": "COMPLAIN",
+          "options": ["PLAIN", "ISH", "COM"],
+          "hint": "Verb: you do this to a manager when the service is bad.",
+          "feedbackIfWrong": "'Complain about the noise' is correct because 'about' names the problem, while 'for' is the wrong preposition."
         }
       ]
     },
@@ -321,45 +205,27 @@
       "id": "VOC_FC_L3_Q2_PRAC",
       "level": 3,
       "cefr": "A2",
-      "word": "PIONEERING",
+      "word": "ARGUE",
       "exerciseType": "chunkWeaver",
-      "sentence": "The professor conducted _____ work in genetic medicine.",
-      "example": "The professor conducted _____ work in genetic medicine.",
-      "targetCollocation": "pioneering work",
-      "correctAnswer": "PIONEERING",
-      "scrambledChunks": [
-        "O",
-        "ING",
-        "NEER",
-        "IC",
-        "PI",
-        "TION"
-      ],
-      "collocationPrompt": "Pair 'pioneering' with its natural partner:",
-      "collocationOptions": [
-        "pioneering stone",
-        "pioneering sunset",
-        "pioneering work"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "Involving new ideas or methods; breaking entirely new ground.",
-      "feedbackIfWrong": "'PIONEERING' naturally pairs with 'pioneering work', not 'pioneering stone'.",
+      "sentence": "Please don't _____ with the referee; he has already made up his mind.",
+      "example": "Please don't _____ with the referee; he has already made up his mind.",
+      "targetCollocation": "argue with a friend",
+      "correctAnswer": "ARGUE",
+      "scrambledChunks": ["GUE", "MENT", "AR"],
+      "collocationPrompt": "Pair 'argue' with its natural partner:",
+      "collocationOptions": ["argue a friend", "argue with a friend", "argue to a friend"],
+      "correctCollocationIndex": 1,
+      "hint": "Verb: two people, two opinions, and raised voices.",
+      "feedbackIfWrong": "'Argue with a friend' is natural because 'with' links the two people, but 'argue a friend' leaves it out.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The professor conducted _____ work in genetic medicine.",
-          "correctAnswer": "PIONEERING",
-          "options": [
-            "O",
-            "ING",
-            "NEER",
-            "IC",
-            "PI",
-            "TION"
-          ],
-          "hint": "Involving new ideas or methods; breaking entirely new ground.",
-          "feedbackIfWrong": "'PIONEERING' naturally pairs with 'pioneering work', not 'pioneering stone'."
+          "sentence": "Please don't _____ with the referee; he has already made up his mind.",
+          "correctAnswer": "ARGUE",
+          "options": ["GUE", "MENT", "AR"],
+          "hint": "Verb: two people, two opinions, and raised voices.",
+          "feedbackIfWrong": "'Argue with a friend' is natural because 'with' links the two people, but 'argue a friend' leaves it out."
         }
       ]
     },
@@ -367,47 +233,27 @@
       "id": "VOC_FC_L3_Q3_PRAC",
       "level": 3,
       "cefr": "A2",
-      "word": "REVOLUTIONARY",
+      "word": "DISAGREE",
       "exerciseType": "chunkWeaver",
-      "sentence": "The new battery architecture represents a _____ breakthrough.",
-      "example": "The new battery architecture represents a _____ breakthrough.",
-      "targetCollocation": "revolutionary breakthrough",
-      "correctAnswer": "REVOLUTIONARY",
-      "scrambledChunks": [
-        "LU",
-        "ARY",
-        "TION",
-        "REV",
-        "O",
-        "TION",
-        "IC"
-      ],
-      "collocationPrompt": "Pair 'revolutionary' with its natural partner:",
-      "collocationOptions": [
-        "revolutionary silence",
-        "revolutionary breakthrough",
-        "revolutionary tree"
-      ],
-      "correctCollocationIndex": 1,
-      "hint": "Involving or causing a complete or dramatic change.",
-      "feedbackIfWrong": "'REVOLUTIONARY' naturally pairs with 'revolutionary breakthrough', not 'revolutionary tree'.",
+      "sentence": "I'm sorry, but I completely _____ with what the article says.",
+      "example": "I'm sorry, but I completely _____ with what the article says.",
+      "targetCollocation": "disagree with someone",
+      "correctAnswer": "DISAGREE",
+      "scrambledChunks": ["GREE", "OUS", "DIS", "IVE", "A"],
+      "collocationPrompt": "Pair 'disagree' with its natural partner:",
+      "collocationOptions": ["disagree to someone", "disagree of the idea", "disagree with someone"],
+      "correctCollocationIndex": 2,
+      "hint": "Verb: you say it when your opinion is different, usually followed by 'with' and a person.",
+      "feedbackIfWrong": "'Disagree with someone' is natural, but 'disagree to someone' uses the wrong preposition.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The new battery architecture represents a _____ breakthrough.",
-          "correctAnswer": "REVOLUTIONARY",
-          "options": [
-            "LU",
-            "ARY",
-            "TION",
-            "REV",
-            "O",
-            "TION",
-            "IC"
-          ],
-          "hint": "Involving or causing a complete or dramatic change.",
-          "feedbackIfWrong": "'REVOLUTIONARY' naturally pairs with 'revolutionary breakthrough', not 'revolutionary tree'."
+          "sentence": "I'm sorry, but I completely _____ with what the article says.",
+          "correctAnswer": "DISAGREE",
+          "options": ["GREE", "OUS", "DIS", "IVE", "A"],
+          "hint": "Verb: you say it when your opinion is different, usually followed by 'with' and a person.",
+          "feedbackIfWrong": "'Disagree with someone' is natural, but 'disagree to someone' uses the wrong preposition."
         }
       ]
     },
@@ -415,45 +261,27 @@
       "id": "VOC_FC_L4_Q1_PRAC",
       "level": 4,
       "cefr": "A2",
-      "word": "COLLABORATE",
+      "word": "REPAIR",
       "exerciseType": "chunkWeaver",
-      "sentence": "International scientists will _____ on the vaccine trials.",
-      "example": "International scientists will _____ on the vaccine trials.",
-      "targetCollocation": "collaborate closely",
-      "correctAnswer": "COLLABORATE",
-      "scrambledChunks": [
-        "IC",
-        "O",
-        "COL",
-        "LAB",
-        "RATE",
-        "TION"
-      ],
-      "collocationPrompt": "Pair 'collaborate' with its natural partner:",
-      "collocationOptions": [
-        "collaborate alone",
-        "collaborate closely",
-        "collaborate secretly with enemies"
-      ],
-      "correctCollocationIndex": 1,
-      "hint": "Work jointly on an activity, especially to produce something.",
-      "feedbackIfWrong": "'COLLABORATE' naturally pairs with 'collaborate closely', not 'collaborate alone'.",
+      "sentence": "Dad used glue to _____ the crack in the plastic bowl.",
+      "example": "Dad used glue to _____ the crack in the plastic bowl.",
+      "targetCollocation": "repair a bicycle",
+      "correctAnswer": "REPAIR",
+      "scrambledChunks": ["PAIR", "NESS", "RE"],
+      "collocationPrompt": "Pair 'repair' with its natural partner:",
+      "collocationOptions": ["repair a bicycle", "repair a dinner", "repair a decision"],
+      "correctCollocationIndex": 0,
+      "hint": "Verb: you do this to a broken phone, a flat tire or a road.",
+      "feedbackIfWrong": "'Repair a bicycle' fits because repair means fix, while 'repair a dinner' is a trap with 'prepare'.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "International scientists will _____ on the vaccine trials.",
-          "correctAnswer": "COLLABORATE",
-          "options": [
-            "IC",
-            "O",
-            "COL",
-            "LAB",
-            "RATE",
-            "TION"
-          ],
-          "hint": "Work jointly on an activity, especially to produce something.",
-          "feedbackIfWrong": "'COLLABORATE' naturally pairs with 'collaborate closely', not 'collaborate alone'."
+          "sentence": "Dad used glue to _____ the crack in the plastic bowl.",
+          "correctAnswer": "REPAIR",
+          "options": ["PAIR", "NESS", "RE"],
+          "hint": "Verb: you do this to a broken phone, a flat tire or a road.",
+          "feedbackIfWrong": "'Repair a bicycle' fits because repair means fix, while 'repair a dinner' is a trap with 'prepare'."
         }
       ]
     },
@@ -461,45 +289,27 @@
       "id": "VOC_FC_L4_Q2_PRAC",
       "level": 4,
       "cefr": "A2",
-      "word": "COOPERATE",
+      "word": "REPLACE",
       "exerciseType": "chunkWeaver",
-      "sentence": "Witnesses were urged to _____ fully with the authorities.",
-      "example": "Witnesses were urged to _____ fully with the authorities.",
-      "targetCollocation": "cooperate fully",
-      "correctAnswer": "COOPERATE",
-      "scrambledChunks": [
-        "OP",
-        "ATE",
-        "ER",
-        "TION",
-        "IC",
-        "CO"
-      ],
-      "collocationPrompt": "Pair 'cooperate' with its natural partner:",
-      "collocationOptions": [
-        "cooperate gravity",
-        "cooperate solo",
-        "cooperate fully"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "Act jointly; work toward the same end or comply with requests.",
-      "feedbackIfWrong": "'COOPERATE' naturally pairs with 'cooperate fully', not 'cooperate solo'.",
+      "sentence": "The school will _____ all the old computers with faster laptops next year.",
+      "example": "The school will _____ all the old computers with faster laptops next year.",
+      "targetCollocation": "replace a battery",
+      "correctAnswer": "REPLACE",
+      "scrambledChunks": ["PLACE", "IVE", "RE"],
+      "collocationPrompt": "Pair 'replace' with its natural partner:",
+      "collocationOptions": ["replace to a battery", "replace a battery", "replace of a battery"],
+      "correctCollocationIndex": 1,
+      "hint": "Verb + with: you swap an old thing for a new one.",
+      "feedbackIfWrong": "'Replace a battery' works because replace takes a direct object, while 'replace to' and 'replace of' are wrong patterns.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "Witnesses were urged to _____ fully with the authorities.",
-          "correctAnswer": "COOPERATE",
-          "options": [
-            "OP",
-            "ATE",
-            "ER",
-            "TION",
-            "IC",
-            "CO"
-          ],
-          "hint": "Act jointly; work toward the same end or comply with requests.",
-          "feedbackIfWrong": "'COOPERATE' naturally pairs with 'cooperate fully', not 'cooperate solo'."
+          "sentence": "The school will _____ all the old computers with faster laptops next year.",
+          "correctAnswer": "REPLACE",
+          "options": ["PLACE", "IVE", "RE"],
+          "hint": "Verb + with: you swap an old thing for a new one.",
+          "feedbackIfWrong": "'Replace a battery' works because replace takes a direct object, while 'replace to' and 'replace of' are wrong patterns."
         }
       ]
     },
@@ -507,45 +317,27 @@
       "id": "VOC_FC_L4_Q3_PRAC",
       "level": 4,
       "cefr": "A2",
-      "word": "COORDINATE",
+      "word": "REMOVE",
       "exerciseType": "chunkWeaver",
-      "sentence": "She was tasked to _____ the logistics for the world summit.",
-      "example": "She was tasked to _____ the logistics for the world summit.",
-      "targetCollocation": "coordinate efforts",
-      "correctAnswer": "COORDINATE",
-      "scrambledChunks": [
-        "IC",
-        "OR",
-        "DI",
-        "NATE",
-        "TION",
-        "CO"
-      ],
-      "collocationPrompt": "Pair 'coordinate' with its natural partner:",
-      "collocationOptions": [
-        "coordinate efforts",
-        "coordinate dreams",
-        "coordinate weather"
-      ],
-      "correctCollocationIndex": 0,
-      "hint": "Bring the different elements of a complex activity into an efficient relationship.",
-      "feedbackIfWrong": "'COORDINATE' naturally pairs with 'coordinate efforts', not 'coordinate weather'.",
+      "sentence": "Lemon juice can help _____ the dark mark from a white shirt.",
+      "example": "Lemon juice can help _____ the dark mark from a white shirt.",
+      "targetCollocation": "remove a stain",
+      "correctAnswer": "REMOVE",
+      "scrambledChunks": ["MOVE", "IVE", "RE"],
+      "collocationPrompt": "Pair 'remove' with its natural partner:",
+      "collocationOptions": ["remove away a stain", "remove for a stain", "remove a stain"],
+      "correctCollocationIndex": 2,
+      "hint": "Verb: you take a stain, a lid or a name away from where it was.",
+      "feedbackIfWrong": "'Remove a stain' is natural, but 'remove away' repeats the idea since remove already means take away.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "She was tasked to _____ the logistics for the world summit.",
-          "correctAnswer": "COORDINATE",
-          "options": [
-            "IC",
-            "OR",
-            "DI",
-            "NATE",
-            "TION",
-            "CO"
-          ],
-          "hint": "Bring the different elements of a complex activity into an efficient relationship.",
-          "feedbackIfWrong": "'COORDINATE' naturally pairs with 'coordinate efforts', not 'coordinate weather'."
+          "sentence": "Lemon juice can help _____ the dark mark from a white shirt.",
+          "correctAnswer": "REMOVE",
+          "options": ["MOVE", "IVE", "RE"],
+          "hint": "Verb: you take a stain, a lid or a name away from where it was.",
+          "feedbackIfWrong": "'Remove a stain' is natural, but 'remove away' repeats the idea since remove already means take away."
         }
       ]
     },
@@ -553,43 +345,27 @@
       "id": "VOC_FC_L5_Q1_PRAC",
       "level": 5,
       "cefr": "A2",
-      "word": "PERSPECTIVE",
+      "word": "ILLNESS",
       "exerciseType": "chunkWeaver",
-      "sentence": "Living in another country gave her a broader global _____.",
-      "example": "Living in another country gave her a broader global _____.",
-      "targetCollocation": "fresh perspective",
-      "correctAnswer": "PERSPECTIVE",
-      "scrambledChunks": [
-        "SPEC",
-        "TIVE",
-        "IC",
-        "TION",
-        "PER"
-      ],
-      "collocationPrompt": "Pair 'perspective' with its natural partner:",
-      "collocationOptions": [
-        "perspective coin",
-        "perspective temperature",
-        "fresh perspective"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "A particular attitude toward or way of regarding something.",
-      "feedbackIfWrong": "'PERSPECTIVE' naturally pairs with 'fresh perspective', not 'perspective temperature'.",
+      "sentence": "He stayed home during his _____ and drank lots of tea.",
+      "example": "He stayed home during his _____ and drank lots of tea.",
+      "targetCollocation": "a serious illness",
+      "correctAnswer": "ILLNESS",
+      "scrambledChunks": ["NESS", "FUL", "ILL"],
+      "collocationPrompt": "Pair 'illness' with its natural partner:",
+      "collocationOptions": ["a serious illness", "a heavy illness", "a high illness"],
+      "correctCollocationIndex": 0,
+      "hint": "Noun: the time when you feel sick, not the germ itself.",
+      "feedbackIfWrong": "'A serious illness' is natural, but 'heavy' and 'high' are wrong adjectives for illness.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "Living in another country gave her a broader global _____.",
-          "correctAnswer": "PERSPECTIVE",
-          "options": [
-            "SPEC",
-            "TIVE",
-            "IC",
-            "TION",
-            "PER"
-          ],
-          "hint": "A particular attitude toward or way of regarding something.",
-          "feedbackIfWrong": "'PERSPECTIVE' naturally pairs with 'fresh perspective', not 'perspective temperature'."
+          "sentence": "He stayed home during his _____ and drank lots of tea.",
+          "correctAnswer": "ILLNESS",
+          "options": ["NESS", "FUL", "ILL"],
+          "hint": "Noun: the time when you feel sick, not the germ itself.",
+          "feedbackIfWrong": "'A serious illness' is natural, but 'heavy' and 'high' are wrong adjectives for illness."
         }
       ]
     },
@@ -597,43 +373,27 @@
       "id": "VOC_FC_L5_Q2_PRAC",
       "level": 5,
       "cefr": "A2",
-      "word": "PERCEPTION",
+      "word": "DISEASE",
       "exerciseType": "chunkWeaver",
-      "sentence": "Public _____ of artificial intelligence shifted dramatically this year.",
-      "example": "Public _____ of artificial intelligence shifted dramatically this year.",
-      "targetCollocation": "public perception",
-      "correctAnswer": "PERCEPTION",
-      "scrambledChunks": [
-        "PER",
-        "IC",
-        "TION",
-        "CEP",
-        "TION"
-      ],
-      "collocationPrompt": "Pair 'perception' with its natural partner:",
-      "collocationOptions": [
-        "liquid perception",
-        "public perception",
-        "perception speed"
-      ],
+      "sentence": "Mosquitoes can spread a dangerous _____ in some warm parts of the world.",
+      "example": "Mosquitoes can spread a dangerous _____ in some warm parts of the world.",
+      "targetCollocation": "heart disease",
+      "correctAnswer": "DISEASE",
+      "scrambledChunks": ["EASE", "IVE", "DIS"],
+      "collocationPrompt": "Pair 'disease' with its natural partner:",
+      "collocationOptions": ["heart illness", "heart disease", "heart injury"],
       "correctCollocationIndex": 1,
-      "hint": "The ability to see, hear, or become aware of something through the senses or mind.",
-      "feedbackIfWrong": "'PERCEPTION' naturally pairs with 'public perception', not 'liquid perception'.",
+      "hint": "Noun: something like malaria or diabetes that spreads or lasts for years.",
+      "feedbackIfWrong": "'Heart disease' is the fixed phrase, while 'heart illness' sounds wrong for a named condition.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "Public _____ of artificial intelligence shifted dramatically this year.",
-          "correctAnswer": "PERCEPTION",
-          "options": [
-            "PER",
-            "IC",
-            "TION",
-            "CEP",
-            "TION"
-          ],
-          "hint": "The ability to see, hear, or become aware of something through the senses or mind.",
-          "feedbackIfWrong": "'PERCEPTION' naturally pairs with 'public perception', not 'liquid perception'."
+          "sentence": "Mosquitoes can spread a dangerous _____ in some warm parts of the world.",
+          "correctAnswer": "DISEASE",
+          "options": ["EASE", "IVE", "DIS"],
+          "hint": "Noun: something like malaria or diabetes that spreads or lasts for years.",
+          "feedbackIfWrong": "'Heart disease' is the fixed phrase, while 'heart illness' sounds wrong for a named condition."
         }
       ]
     },
@@ -641,41 +401,27 @@
       "id": "VOC_FC_L5_Q3_PRAC",
       "level": 5,
       "cefr": "A2",
-      "word": "INSIGHT",
+      "word": "INJURY",
       "exerciseType": "chunkWeaver",
-      "sentence": "The survey provided valuable _____ into consumer habits.",
-      "example": "The survey provided valuable _____ into consumer habits.",
-      "targetCollocation": "valuable insight",
-      "correctAnswer": "INSIGHT",
-      "scrambledChunks": [
-        "TION",
-        "IN",
-        "SIGHT",
-        "IC"
-      ],
-      "collocationPrompt": "Pair 'insight' with its natural partner:",
-      "collocationOptions": [
-        "insight clock",
-        "valuable insight",
-        "insight water"
-      ],
-      "correctCollocationIndex": 1,
-      "hint": "The capacity to gain an accurate and deep intuitive understanding.",
-      "feedbackIfWrong": "'INSIGHT' naturally pairs with 'valuable insight', not 'insight water'.",
+      "sentence": "Luckily, nobody in the car suffered a serious _____ in the crash.",
+      "example": "Luckily, nobody in the car suffered a serious _____ in the crash.",
+      "targetCollocation": "a knee injury",
+      "correctAnswer": "INJURY",
+      "scrambledChunks": ["JU", "ING", "RY", "IN"],
+      "collocationPrompt": "Pair 'injury' with its natural partner:",
+      "collocationOptions": ["a knee illness", "a knee sickness", "a knee injury"],
+      "correctCollocationIndex": 2,
+      "hint": "Noun: a cut, break or bruise you get from a fall or a crash.",
+      "feedbackIfWrong": "'A knee injury' is correct because injuries come from accidents, while 'knee illness' would mean sickness.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The survey provided valuable _____ into consumer habits.",
-          "correctAnswer": "INSIGHT",
-          "options": [
-            "TION",
-            "IN",
-            "SIGHT",
-            "IC"
-          ],
-          "hint": "The capacity to gain an accurate and deep intuitive understanding.",
-          "feedbackIfWrong": "'INSIGHT' naturally pairs with 'valuable insight', not 'insight water'."
+          "sentence": "Luckily, nobody in the car suffered a serious _____ in the crash.",
+          "correctAnswer": "INJURY",
+          "options": ["JU", "ING", "RY", "IN"],
+          "hint": "Noun: a cut, break or bruise you get from a fall or a crash.",
+          "feedbackIfWrong": "'A knee injury' is correct because injuries come from accidents, while 'knee illness' would mean sickness."
         }
       ]
     },
@@ -683,45 +429,27 @@
       "id": "VOC_FC_L6_Q1_PRAC",
       "level": 6,
       "cefr": "A2",
-      "word": "SIGNIFICANT",
+      "word": "EMPLOYER",
       "exerciseType": "chunkWeaver",
-      "sentence": "There has been a _____ increase in international student applications.",
-      "example": "There has been a _____ increase in international student applications.",
-      "targetCollocation": "significant impact",
-      "correctAnswer": "SIGNIFICANT",
-      "scrambledChunks": [
-        "CANT",
-        "TION",
-        "NIF",
-        "I",
-        "SIG",
-        "IC"
-      ],
-      "collocationPrompt": "Pair 'significant' with its natural partner:",
-      "collocationOptions": [
-        "significant impact",
-        "significant mirror",
-        "significant salt"
-      ],
+      "sentence": "The company is a fair _____ and pays all its staff on time.",
+      "example": "The company is a fair _____ and pays all its staff on time.",
+      "targetCollocation": "work for an employer",
+      "correctAnswer": "EMPLOYER",
+      "scrambledChunks": ["PLOY", "NESS", "ER", "EM"],
+      "collocationPrompt": "Pair 'employer' with its natural partner:",
+      "collocationOptions": ["work for an employer", "work to an employer", "work at an employer"],
       "correctCollocationIndex": 0,
-      "hint": "Sufficiently great or important to be worthy of attention.",
-      "feedbackIfWrong": "'SIGNIFICANT' naturally pairs with 'significant impact', not 'significant salt'.",
+      "hint": "Noun: the person or firm that signs your pay slip.",
+      "feedbackIfWrong": "'Work for an employer' is natural, but 'work to' and 'work at' do not show who pays you.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "There has been a _____ increase in international student applications.",
-          "correctAnswer": "SIGNIFICANT",
-          "options": [
-            "CANT",
-            "TION",
-            "NIF",
-            "I",
-            "SIG",
-            "IC"
-          ],
-          "hint": "Sufficiently great or important to be worthy of attention.",
-          "feedbackIfWrong": "'SIGNIFICANT' naturally pairs with 'significant impact', not 'significant salt'."
+          "sentence": "The company is a fair _____ and pays all its staff on time.",
+          "correctAnswer": "EMPLOYER",
+          "options": ["PLOY", "NESS", "ER", "EM"],
+          "hint": "Noun: the person or firm that signs your pay slip.",
+          "feedbackIfWrong": "'Work for an employer' is natural, but 'work to' and 'work at' do not show who pays you."
         }
       ]
     },
@@ -729,43 +457,27 @@
       "id": "VOC_FC_L6_Q2_PRAC",
       "level": 6,
       "cefr": "A2",
-      "word": "SUBSTANTIAL",
+      "word": "EMPLOYEE",
       "exerciseType": "chunkWeaver",
-      "sentence": "The charity received a _____ donation from an anonymous benefactor.",
-      "example": "The charity received a _____ donation from an anonymous benefactor.",
-      "targetCollocation": "substantial amount",
-      "correctAnswer": "SUBSTANTIAL",
-      "scrambledChunks": [
-        "STAN",
-        "TION",
-        "IC",
-        "TIAL",
-        "SUB"
-      ],
-      "collocationPrompt": "Pair 'substantial' with its natural partner:",
-      "collocationOptions": [
-        "substantial breeze",
-        "substantial amount",
-        "substantial second"
-      ],
+      "sentence": "The company welcomed its hundredth _____ with flowers and a small cake.",
+      "example": "The company welcomed its hundredth _____ with flowers and a small cake.",
+      "targetCollocation": "a new employee",
+      "correctAnswer": "EMPLOYEE",
+      "scrambledChunks": ["EE", "EM", "NESS", "PLOY"],
+      "collocationPrompt": "Pair 'employee' with its natural partner:",
+      "collocationOptions": ["a new employed", "a new employee", "a new employing"],
       "correctCollocationIndex": 1,
-      "hint": "Of considerable importance, size, or worth.",
-      "feedbackIfWrong": "'SUBSTANTIAL' naturally pairs with 'substantial amount', not 'substantial breeze'.",
+      "hint": "Noun: someone on the payroll, such as a cashier or a nurse.",
+      "feedbackIfWrong": "'A new employee' names the worker, but 'employed' is an adjective and cannot follow 'a new'.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The charity received a _____ donation from an anonymous benefactor.",
-          "correctAnswer": "SUBSTANTIAL",
-          "options": [
-            "STAN",
-            "TION",
-            "IC",
-            "TIAL",
-            "SUB"
-          ],
-          "hint": "Of considerable importance, size, or worth.",
-          "feedbackIfWrong": "'SUBSTANTIAL' naturally pairs with 'substantial amount', not 'substantial breeze'."
+          "sentence": "The company welcomed its hundredth _____ with flowers and a small cake.",
+          "correctAnswer": "EMPLOYEE",
+          "options": ["EE", "EM", "NESS", "PLOY"],
+          "hint": "Noun: someone on the payroll, such as a cashier or a nurse.",
+          "feedbackIfWrong": "'A new employee' names the worker, but 'employed' is an adjective and cannot follow 'a new'."
         }
       ]
     },
@@ -773,47 +485,27 @@
       "id": "VOC_FC_L6_Q3_PRAC",
       "level": 6,
       "cefr": "A2",
-      "word": "CONSIDERABLE",
+      "word": "COLLEAGUE",
       "exerciseType": "chunkWeaver",
-      "sentence": "The project required a _____ amount of engineering expertise.",
-      "example": "The project required a _____ amount of engineering expertise.",
-      "targetCollocation": "considerable amount",
-      "correctAnswer": "CONSIDERABLE",
-      "scrambledChunks": [
-        "IC",
-        "SID",
-        "A",
-        "BLE",
-        "CON",
-        "TION",
-        "ER"
-      ],
-      "collocationPrompt": "Pair 'considerable' with its natural partner:",
-      "collocationOptions": [
-        "considerable cloud",
-        "considerable amount",
-        "considerable sugar"
-      ],
-      "correctCollocationIndex": 1,
-      "hint": "Notably large in size, amount, or extent.",
-      "feedbackIfWrong": "'CONSIDERABLE' naturally pairs with 'considerable amount', not 'considerable cloud'.",
+      "sentence": "I invited every _____ from my department to the farewell party on Friday.",
+      "example": "I invited every _____ from my department to the farewell party on Friday.",
+      "targetCollocation": "a former colleague",
+      "correctAnswer": "COLLEAGUE",
+      "scrambledChunks": ["LEAGUE", "ISH", "COL"],
+      "collocationPrompt": "Pair 'colleague' with its natural partner:",
+      "collocationOptions": ["a former college", "a formal colleague", "a former colleague"],
+      "correctCollocationIndex": 2,
+      "hint": "Noun: someone at the next desk, in the same workplace, but not your boss.",
+      "feedbackIfWrong": "'A former colleague' means someone you once worked with, while 'college' is a look-alike for a school.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The project required a _____ amount of engineering expertise.",
-          "correctAnswer": "CONSIDERABLE",
-          "options": [
-            "IC",
-            "SID",
-            "A",
-            "BLE",
-            "CON",
-            "TION",
-            "ER"
-          ],
-          "hint": "Notably large in size, amount, or extent.",
-          "feedbackIfWrong": "'CONSIDERABLE' naturally pairs with 'considerable amount', not 'considerable cloud'."
+          "sentence": "I invited every _____ from my department to the farewell party on Friday.",
+          "correctAnswer": "COLLEAGUE",
+          "options": ["LEAGUE", "ISH", "COL"],
+          "hint": "Noun: someone at the next desk, in the same workplace, but not your boss.",
+          "feedbackIfWrong": "'A former colleague' means someone you once worked with, while 'college' is a look-alike for a school."
         }
       ]
     },
@@ -821,45 +513,27 @@
       "id": "VOC_FC_L7_Q1_PRAC",
       "level": 7,
       "cefr": "A2",
-      "word": "ACCELERATE",
+      "word": "NERVOUS",
       "exerciseType": "chunkWeaver",
-      "sentence": "The government announced urgent measures to _____ economic recovery.",
-      "example": "The government announced urgent measures to _____ economic recovery.",
-      "targetCollocation": "accelerate growth",
-      "correctAnswer": "ACCELERATE",
-      "scrambledChunks": [
-        "ER",
-        "AC",
-        "TION",
-        "ATE",
-        "IC",
-        "CEL"
-      ],
-      "collocationPrompt": "Pair 'accelerate' with its natural partner:",
-      "collocationOptions": [
-        "accelerate growth",
-        "accelerate backward",
-        "accelerate stone"
-      ],
+      "sentence": "My hands shake when I'm _____ before a driving test.",
+      "example": "My hands shake when I'm _____ before a driving test.",
+      "targetCollocation": "nervous about a speech",
+      "correctAnswer": "NERVOUS",
+      "scrambledChunks": ["VOUS", "ISH", "NER"],
+      "collocationPrompt": "Pair 'nervous' with its natural partner:",
+      "collocationOptions": ["nervous about a speech", "nervous to a speech", "nervous with a speech"],
       "correctCollocationIndex": 0,
-      "hint": "Begin to move more quickly or cause something to happen faster.",
-      "feedbackIfWrong": "'ACCELERATE' naturally pairs with 'accelerate growth', not 'accelerate stone'.",
+      "hint": "Adjective: the shaky, butterflies-in-the-stomach feeling before a test or speech.",
+      "feedbackIfWrong": "'Nervous about a speech' uses 'about' for the cause, while 'to' and 'with' do not fit.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The government announced urgent measures to _____ economic recovery.",
-          "correctAnswer": "ACCELERATE",
-          "options": [
-            "ER",
-            "AC",
-            "TION",
-            "ATE",
-            "IC",
-            "CEL"
-          ],
-          "hint": "Begin to move more quickly or cause something to happen faster.",
-          "feedbackIfWrong": "'ACCELERATE' naturally pairs with 'accelerate growth', not 'accelerate stone'."
+          "sentence": "My hands shake when I'm _____ before a driving test.",
+          "correctAnswer": "NERVOUS",
+          "options": ["VOUS", "ISH", "NER"],
+          "hint": "Adjective: the shaky, butterflies-in-the-stomach feeling before a test or speech.",
+          "feedbackIfWrong": "'Nervous about a speech' uses 'about' for the cause, while 'to' and 'with' do not fit."
         }
       ]
     },
@@ -867,43 +541,27 @@
       "id": "VOC_FC_L7_Q2_PRAC",
       "level": 7,
       "cefr": "A2",
-      "word": "EXPEDITE",
+      "word": "WORRIED",
       "exerciseType": "chunkWeaver",
-      "sentence": "You can pay an extra fee to _____ passport processing.",
-      "example": "You can pay an extra fee to _____ passport processing.",
-      "targetCollocation": "expedite the process",
-      "correctAnswer": "EXPEDITE",
-      "scrambledChunks": [
-        "PE",
-        "DITE",
-        "TION",
-        "IC",
-        "EX"
-      ],
-      "collocationPrompt": "Pair 'expedite' with its natural partner:",
-      "collocationOptions": [
-        "expedite mountain",
-        "expedite tree",
-        "expedite the process"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "Make an action or process happen sooner or be accomplished more quickly.",
-      "feedbackIfWrong": "'EXPEDITE' naturally pairs with 'expedite the process', not 'expedite tree'.",
+      "sentence": "I'm getting _____ because the plane should have landed an hour ago.",
+      "example": "I'm getting _____ because the plane should have landed an hour ago.",
+      "targetCollocation": "worried about money",
+      "correctAnswer": "WORRIED",
+      "scrambledChunks": ["RIED", "ING", "WOR"],
+      "collocationPrompt": "Pair 'worried' with its natural partner:",
+      "collocationOptions": ["worried with money", "worried about money", "worried of money"],
+      "correctCollocationIndex": 1,
+      "hint": "Adjective: your mind keeps going back to a problem you can't solve yet.",
+      "feedbackIfWrong": "'Worried about money' is natural, but 'worried of' and 'worried with' use the wrong preposition.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "You can pay an extra fee to _____ passport processing.",
-          "correctAnswer": "EXPEDITE",
-          "options": [
-            "PE",
-            "DITE",
-            "TION",
-            "IC",
-            "EX"
-          ],
-          "hint": "Make an action or process happen sooner or be accomplished more quickly.",
-          "feedbackIfWrong": "'EXPEDITE' naturally pairs with 'expedite the process', not 'expedite tree'."
+          "sentence": "I'm getting _____ because the plane should have landed an hour ago.",
+          "correctAnswer": "WORRIED",
+          "options": ["RIED", "ING", "WOR"],
+          "hint": "Adjective: your mind keeps going back to a problem you can't solve yet.",
+          "feedbackIfWrong": "'Worried about money' is natural, but 'worried of' and 'worried with' use the wrong preposition."
         }
       ]
     },
@@ -911,45 +569,27 @@
       "id": "VOC_FC_L7_Q3_PRAC",
       "level": 7,
       "cefr": "A2",
-      "word": "INTENSIFY",
+      "word": "SURPRISED",
       "exerciseType": "chunkWeaver",
-      "sentence": "Competition in the smartphone market continues to _____.",
-      "example": "Competition in the smartphone market continues to _____.",
-      "targetCollocation": "intensify efforts",
-      "correctAnswer": "INTENSIFY",
-      "scrambledChunks": [
-        "TION",
-        "FY",
-        "IN",
-        "TEN",
-        "SI",
-        "IC"
-      ],
-      "collocationPrompt": "Pair 'intensify' with its natural partner:",
-      "collocationOptions": [
-        "intensify napkin",
-        "intensify floor",
-        "intensify efforts"
-      ],
+      "sentence": "We were all _____ when the quiet student won the national prize.",
+      "example": "We were all _____ when the quiet student won the national prize.",
+      "targetCollocation": "surprised by the news",
+      "correctAnswer": "SURPRISED",
+      "scrambledChunks": ["PRISED", "LY", "SUR"],
+      "collocationPrompt": "Pair 'surprised' with its natural partner:",
+      "collocationOptions": ["surprised on the news", "surprised of the news", "surprised by the news"],
       "correctCollocationIndex": 2,
-      "hint": "Become or make more intense, strong, or focused.",
-      "feedbackIfWrong": "'INTENSIFY' naturally pairs with 'intensify efforts', not 'intensify floor'.",
+      "hint": "Adjective: it describes you, not the news; compare 'surprising'.",
+      "feedbackIfWrong": "'Surprised by the news' works because 'by' shows the cause, while 'on' and 'of' do not.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "Competition in the smartphone market continues to _____.",
-          "correctAnswer": "INTENSIFY",
-          "options": [
-            "TION",
-            "FY",
-            "IN",
-            "TEN",
-            "SI",
-            "IC"
-          ],
-          "hint": "Become or make more intense, strong, or focused.",
-          "feedbackIfWrong": "'INTENSIFY' naturally pairs with 'intensify efforts', not 'intensify floor'."
+          "sentence": "We were all _____ when the quiet student won the national prize.",
+          "correctAnswer": "SURPRISED",
+          "options": ["PRISED", "LY", "SUR"],
+          "hint": "Adjective: it describes you, not the news; compare 'surprising'.",
+          "feedbackIfWrong": "'Surprised by the news' works because 'by' shows the cause, while 'on' and 'of' do not."
         }
       ]
     },
@@ -957,45 +597,27 @@
       "id": "VOC_FC_L8_Q1_PRAC",
       "level": 8,
       "cefr": "A2",
-      "word": "COMPREHENSIVE",
+      "word": "USUAL",
       "exerciseType": "chunkWeaver",
-      "sentence": "The handbook provides a _____ guide to corporate finance.",
-      "example": "The handbook provides a _____ guide to corporate finance.",
-      "targetCollocation": "comprehensive study",
-      "correctAnswer": "COMPREHENSIVE",
-      "scrambledChunks": [
-        "PRE",
-        "TION",
-        "HEN",
-        "IC",
-        "COM",
-        "SIVE"
-      ],
-      "collocationPrompt": "Pair 'comprehensive' with its natural partner:",
-      "collocationOptions": [
-        "comprehensive coffee",
-        "comprehensive pencil",
-        "comprehensive study"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "Including or dealing with all or nearly all elements or aspects.",
-      "feedbackIfWrong": "'COMPREHENSIVE' naturally pairs with 'comprehensive study', not 'comprehensive pencil'.",
+      "sentence": "As _____, the café opens at seven, and the first customer arrives early.",
+      "example": "As _____, the café opens at seven, and the first customer arrives early.",
+      "targetCollocation": "more than usual",
+      "correctAnswer": "USUAL",
+      "scrambledChunks": ["AL", "ISH", "U", "SU"],
+      "collocationPrompt": "Pair 'usual' with its natural partner:",
+      "collocationOptions": ["more than usual", "more of usual", "more as usual"],
+      "correctCollocationIndex": 0,
+      "hint": "Adjective: it describes your normal habit or place, often after 'as' or 'my'.",
+      "feedbackIfWrong": "'More than usual' compares with the normal amount, but 'more of' and 'more as' are not used.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The handbook provides a _____ guide to corporate finance.",
-          "correctAnswer": "COMPREHENSIVE",
-          "options": [
-            "PRE",
-            "TION",
-            "HEN",
-            "IC",
-            "COM",
-            "SIVE"
-          ],
-          "hint": "Including or dealing with all or nearly all elements or aspects.",
-          "feedbackIfWrong": "'COMPREHENSIVE' naturally pairs with 'comprehensive study', not 'comprehensive pencil'."
+          "sentence": "As _____, the café opens at seven, and the first customer arrives early.",
+          "correctAnswer": "USUAL",
+          "options": ["AL", "ISH", "U", "SU"],
+          "hint": "Adjective: it describes your normal habit or place, often after 'as' or 'my'.",
+          "feedbackIfWrong": "'More than usual' compares with the normal amount, but 'more of' and 'more as' are not used."
         }
       ]
     },
@@ -1003,43 +625,27 @@
       "id": "VOC_FC_L8_Q2_PRAC",
       "level": 8,
       "cefr": "A2",
-      "word": "EXHAUSTIVE",
+      "word": "TYPICAL",
       "exerciseType": "chunkWeaver",
-      "sentence": "After an _____ investigation, the safety inspectors cleared the aircraft.",
-      "example": "After an _____ investigation, the safety inspectors cleared the aircraft.",
-      "targetCollocation": "exhaustive search",
-      "correctAnswer": "EXHAUSTIVE",
-      "scrambledChunks": [
-        "IC",
-        "TIVE",
-        "HAUS",
-        "TION",
-        "EX"
-      ],
-      "collocationPrompt": "Pair 'exhaustive' with its natural partner:",
-      "collocationOptions": [
-        "exhaustive search",
-        "exhaustive cloud",
-        "exhaustive glass"
-      ],
-      "correctCollocationIndex": 0,
-      "hint": "Examining, including, or considering all elements or aspects fully.",
-      "feedbackIfWrong": "'EXHAUSTIVE' naturally pairs with 'exhaustive search', not 'exhaustive glass'.",
+      "sentence": "It's _____ of my brother to forget his keys and arrive late.",
+      "example": "It's _____ of my brother to forget his keys and arrive late.",
+      "targetCollocation": "a typical day",
+      "correctAnswer": "TYPICAL",
+      "scrambledChunks": ["CAL", "ISH", "TYP", "I"],
+      "collocationPrompt": "Pair 'typical' with its natural partner:",
+      "collocationOptions": ["a typically day", "a typical day", "a typic day"],
+      "correctCollocationIndex": 1,
+      "hint": "Adjective: it shows what is normal for a kind of person, day or place.",
+      "feedbackIfWrong": "'A typical day' describes a normal one, but 'typically' is an adverb and 'typic' is not a word.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "After an _____ investigation, the safety inspectors cleared the aircraft.",
-          "correctAnswer": "EXHAUSTIVE",
-          "options": [
-            "IC",
-            "TIVE",
-            "HAUS",
-            "TION",
-            "EX"
-          ],
-          "hint": "Examining, including, or considering all elements or aspects fully.",
-          "feedbackIfWrong": "'EXHAUSTIVE' naturally pairs with 'exhaustive search', not 'exhaustive glass'."
+          "sentence": "It's _____ of my brother to forget his keys and arrive late.",
+          "correctAnswer": "TYPICAL",
+          "options": ["CAL", "ISH", "TYP", "I"],
+          "hint": "Adjective: it shows what is normal for a kind of person, day or place.",
+          "feedbackIfWrong": "'A typical day' describes a normal one, but 'typically' is an adverb and 'typic' is not a word."
         }
       ]
     },
@@ -1047,43 +653,27 @@
       "id": "VOC_FC_L8_Q3_PRAC",
       "level": 8,
       "cefr": "A2",
-      "word": "EXTENSIVE",
+      "word": "ORDINARY",
       "exerciseType": "chunkWeaver",
-      "sentence": "The historic mansion underwent _____ renovations before reopening.",
-      "example": "The historic mansion underwent _____ renovations before reopening.",
-      "targetCollocation": "extensive research",
-      "correctAnswer": "EXTENSIVE",
-      "scrambledChunks": [
-        "TION",
-        "IC",
-        "SIVE",
-        "TEN",
-        "EX"
-      ],
-      "collocationPrompt": "Pair 'extensive' with its natural partner:",
-      "collocationOptions": [
-        "extensive hour",
-        "extensive research",
-        "extensive spoon"
-      ],
-      "correctCollocationIndex": 1,
-      "hint": "Covering or affecting a large area; having great range or breadth.",
-      "feedbackIfWrong": "'EXTENSIVE' naturally pairs with 'extensive research', not 'extensive spoon'.",
+      "sentence": "She wanted a quiet life, not a famous one, just an _____ life.",
+      "example": "She wanted a quiet life, not a famous one, just an _____ life.",
+      "targetCollocation": "ordinary people",
+      "correctAnswer": "ORDINARY",
+      "scrambledChunks": ["NAR", "IC", "OR", "Y", "DI"],
+      "collocationPrompt": "Pair 'ordinary' with its natural partner:",
+      "collocationOptions": ["ordinary of people", "ordinary peoples", "ordinary people"],
+      "correctCollocationIndex": 2,
+      "hint": "Adjective: plain and normal with nothing special, often after 'an' or 'just'.",
+      "feedbackIfWrong": "'Ordinary people' is a fixed phrase, but 'peoples' means nations and 'ordinary of' is not used.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The historic mansion underwent _____ renovations before reopening.",
-          "correctAnswer": "EXTENSIVE",
-          "options": [
-            "TION",
-            "IC",
-            "SIVE",
-            "TEN",
-            "EX"
-          ],
-          "hint": "Covering or affecting a large area; having great range or breadth.",
-          "feedbackIfWrong": "'EXTENSIVE' naturally pairs with 'extensive research', not 'extensive spoon'."
+          "sentence": "She wanted a quiet life, not a famous one, just an _____ life.",
+          "correctAnswer": "ORDINARY",
+          "options": ["NAR", "IC", "OR", "Y", "DI"],
+          "hint": "Adjective: plain and normal with nothing special, often after 'an' or 'just'.",
+          "feedbackIfWrong": "'Ordinary people' is a fixed phrase, but 'peoples' means nations and 'ordinary of' is not used."
         }
       ]
     },
@@ -1091,43 +681,27 @@
       "id": "VOC_FC_L9_Q1_PRAC",
       "level": 9,
       "cefr": "A2",
-      "word": "DETERMINED",
+      "word": "SUDDENLY",
       "exerciseType": "chunkWeaver",
-      "sentence": "She was _____ to master spoken English before her foreign exchange semester.",
-      "example": "She was _____ to master spoken English before her foreign exchange semester.",
-      "targetCollocation": "determined effort",
-      "correctAnswer": "DETERMINED",
-      "scrambledChunks": [
-        "IC",
-        "DE",
-        "MINED",
-        "TER",
-        "TION"
-      ],
-      "collocationPrompt": "Pair 'determined' with its natural partner:",
-      "collocationOptions": [
-        "determined spoon",
-        "determined effort",
-        "determined river"
-      ],
-      "correctCollocationIndex": 1,
-      "hint": "Having made a firm decision and being resolved not to change it.",
-      "feedbackIfWrong": "'DETERMINED' naturally pairs with 'determined effort', not 'determined river'.",
+      "sentence": "The sky turned dark and it _____ began to rain heavily.",
+      "example": "The sky turned dark and it _____ began to rain heavily.",
+      "targetCollocation": "suddenly stop",
+      "correctAnswer": "SUDDENLY",
+      "scrambledChunks": ["LY", "ISH", "SUD", "DEN"],
+      "collocationPrompt": "Pair 'suddenly' with its natural partner:",
+      "collocationOptions": ["suddenly stop", "all suddenly", "at suddenly"],
+      "correctCollocationIndex": 0,
+      "hint": "Adverb: it describes an action that happens quickly, with no warning.",
+      "feedbackIfWrong": "'Suddenly stop' uses the adverb to describe a verb, while 'all suddenly' is a mix-up of 'all of a sudden'.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "She was _____ to master spoken English before her foreign exchange semester.",
-          "correctAnswer": "DETERMINED",
-          "options": [
-            "IC",
-            "DE",
-            "MINED",
-            "TER",
-            "TION"
-          ],
-          "hint": "Having made a firm decision and being resolved not to change it.",
-          "feedbackIfWrong": "'DETERMINED' naturally pairs with 'determined effort', not 'determined river'."
+          "sentence": "The sky turned dark and it _____ began to rain heavily.",
+          "correctAnswer": "SUDDENLY",
+          "options": ["LY", "ISH", "SUD", "DEN"],
+          "hint": "Adverb: it describes an action that happens quickly, with no warning.",
+          "feedbackIfWrong": "'Suddenly stop' uses the adverb to describe a verb, while 'all suddenly' is a mix-up of 'all of a sudden'."
         }
       ]
     },
@@ -1135,43 +709,27 @@
       "id": "VOC_FC_L9_Q2_PRAC",
       "level": 9,
       "cefr": "A2",
-      "word": "RESOLUTE",
+      "word": "IMMEDIATELY",
       "exerciseType": "chunkWeaver",
-      "sentence": "The leadership remained _____ in the face of strong public criticism.",
-      "example": "The leadership remained _____ in the face of strong public criticism.",
-      "targetCollocation": "resolute stand",
-      "correctAnswer": "RESOLUTE",
-      "scrambledChunks": [
-        "LUTE",
-        "RES",
-        "IC",
-        "TION",
-        "O"
-      ],
-      "collocationPrompt": "Pair 'resolute' with its natural partner:",
-      "collocationOptions": [
-        "resolute soup",
-        "resolute ceiling",
-        "resolute stand"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "Admirably purposeful, determined, and unwavering.",
-      "feedbackIfWrong": "'RESOLUTE' naturally pairs with 'resolute stand', not 'resolute ceiling'.",
+      "sentence": "She read the message and _____ picked up the phone to call him back.",
+      "example": "She read the message and _____ picked up the phone to call him back.",
+      "targetCollocation": "leave immediately",
+      "correctAnswer": "IMMEDIATELY",
+      "scrambledChunks": ["ATE", "NESS", "IM", "LY", "DI", "ME"],
+      "collocationPrompt": "Pair 'immediately' with its natural partner:",
+      "collocationOptions": ["leave immediate", "leave immediately", "leave at immediately"],
+      "correctCollocationIndex": 1,
+      "hint": "Adverb: you do it at once, without waiting even a minute.",
+      "feedbackIfWrong": "'Leave immediately' means leave at once, but 'immediate' is an adjective and cannot describe 'leave'.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The leadership remained _____ in the face of strong public criticism.",
-          "correctAnswer": "RESOLUTE",
-          "options": [
-            "LUTE",
-            "RES",
-            "IC",
-            "TION",
-            "O"
-          ],
-          "hint": "Admirably purposeful, determined, and unwavering.",
-          "feedbackIfWrong": "'RESOLUTE' naturally pairs with 'resolute stand', not 'resolute ceiling'."
+          "sentence": "She read the message and _____ picked up the phone to call him back.",
+          "correctAnswer": "IMMEDIATELY",
+          "options": ["ATE", "NESS", "IM", "LY", "DI", "ME"],
+          "hint": "Adverb: you do it at once, without waiting even a minute.",
+          "feedbackIfWrong": "'Leave immediately' means leave at once, but 'immediate' is an adjective and cannot describe 'leave'."
         }
       ]
     },
@@ -1179,43 +737,27 @@
       "id": "VOC_FC_L9_Q3_PRAC",
       "level": 9,
       "cefr": "A2",
-      "word": "DECISIVE",
+      "word": "RECENTLY",
       "exerciseType": "chunkWeaver",
-      "sentence": "The captain made a _____ move that secured victory in the final minutes.",
-      "example": "The captain made a _____ move that secured victory in the final minutes.",
-      "targetCollocation": "decisive victory",
-      "correctAnswer": "DECISIVE",
-      "scrambledChunks": [
-        "CI",
-        "IC",
-        "TION",
-        "SIVE",
-        "DE"
-      ],
-      "collocationPrompt": "Pair 'decisive' with its natural partner:",
-      "collocationOptions": [
-        "decisive victory",
-        "decisive window",
-        "decisive flavor"
-      ],
-      "correctCollocationIndex": 0,
-      "hint": "Settling an issue; producing a definite result; showing the ability to make decisions quickly.",
-      "feedbackIfWrong": "'DECISIVE' naturally pairs with 'decisive victory', not 'decisive window'.",
+      "sentence": "I haven't seen him _____, so I don't know how he is now.",
+      "example": "I haven't seen him _____, so I don't know how he is now.",
+      "targetCollocation": "until recently",
+      "correctAnswer": "RECENTLY",
+      "scrambledChunks": ["LY", "CENT", "ISH", "RE"],
+      "collocationPrompt": "Pair 'recently' with its natural partner:",
+      "collocationOptions": ["since recently", "by recently", "until recently"],
+      "correctCollocationIndex": 2,
+      "hint": "Adverb: used with 'have' or the past tense for events not long ago.",
+      "feedbackIfWrong": "'Until recently' means up to a short time ago, but 'since recently' and 'by recently' are not English.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "The captain made a _____ move that secured victory in the final minutes.",
-          "correctAnswer": "DECISIVE",
-          "options": [
-            "CI",
-            "IC",
-            "TION",
-            "SIVE",
-            "DE"
-          ],
-          "hint": "Settling an issue; producing a definite result; showing the ability to make decisions quickly.",
-          "feedbackIfWrong": "'DECISIVE' naturally pairs with 'decisive victory', not 'decisive window'."
+          "sentence": "I haven't seen him _____, so I don't know how he is now.",
+          "correctAnswer": "RECENTLY",
+          "options": ["LY", "CENT", "ISH", "RE"],
+          "hint": "Adverb: used with 'have' or the past tense for events not long ago.",
+          "feedbackIfWrong": "'Until recently' means up to a short time ago, but 'since recently' and 'by recently' are not English."
         }
       ]
     },
@@ -1223,45 +765,27 @@
       "id": "VOC_FC_L10_Q1_PRAC",
       "level": 10,
       "cefr": "A2",
-      "word": "EFFICIENCY",
+      "word": "REQUEST",
       "exerciseType": "chunkWeaver",
-      "sentence": "Automation significantly improved the manufacturing line's operational _____.",
-      "example": "Automation significantly improved the manufacturing line's operational _____.",
-      "targetCollocation": "operational efficiency",
-      "correctAnswer": "EFFICIENCY",
-      "scrambledChunks": [
-        "CY",
-        "TION",
-        "IC",
-        "EF",
-        "FI",
-        "CIEN"
-      ],
-      "collocationPrompt": "Pair 'efficiency' with its natural partner:",
-      "collocationOptions": [
-        "efficiency sugar",
-        "operational efficiency",
-        "efficiency cloud"
-      ],
-      "correctCollocationIndex": 1,
-      "hint": "The ability to achieve maximum productivity with minimum wasted effort.",
-      "feedbackIfWrong": "'EFFICIENCY' naturally pairs with 'operational efficiency', not 'efficiency sugar'.",
+      "sentence": "I sent a polite _____ for a refund, but nobody replied.",
+      "example": "I sent a polite _____ for a refund, but nobody replied.",
+      "targetCollocation": "make a request",
+      "correctAnswer": "REQUEST",
+      "scrambledChunks": ["QUEST", "IVE", "RE"],
+      "collocationPrompt": "Pair 'request' with its natural partner:",
+      "collocationOptions": ["make a request", "give a request", "do a request"],
+      "correctCollocationIndex": 0,
+      "hint": "Noun: what you make when you politely ask for something, like a song.",
+      "feedbackIfWrong": "'Make a request' is the fixed verb pattern, while 'give' and 'do' are wrong verbs for request.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "Automation significantly improved the manufacturing line's operational _____.",
-          "correctAnswer": "EFFICIENCY",
-          "options": [
-            "CY",
-            "TION",
-            "IC",
-            "EF",
-            "FI",
-            "CIEN"
-          ],
-          "hint": "The ability to achieve maximum productivity with minimum wasted effort.",
-          "feedbackIfWrong": "'EFFICIENCY' naturally pairs with 'operational efficiency', not 'efficiency sugar'."
+          "sentence": "I sent a polite _____ for a refund, but nobody replied.",
+          "correctAnswer": "REQUEST",
+          "options": ["QUEST", "IVE", "RE"],
+          "hint": "Noun: what you make when you politely ask for something, like a song.",
+          "feedbackIfWrong": "'Make a request' is the fixed verb pattern, while 'give' and 'do' are wrong verbs for request."
         }
       ]
     },
@@ -1269,47 +793,27 @@
       "id": "VOC_FC_L10_Q2_PRAC",
       "level": 10,
       "cefr": "A2",
-      "word": "OPTIMIZATION",
+      "word": "INVITATION",
       "exerciseType": "chunkWeaver",
-      "sentence": "Code _____ reduced the application's memory consumption by forty percent.",
-      "example": "Code _____ reduced the application's memory consumption by forty percent.",
-      "targetCollocation": "search engine optimization",
-      "correctAnswer": "OPTIMIZATION",
-      "scrambledChunks": [
-        "MI",
-        "TION",
-        "TION",
-        "IC",
-        "OP",
-        "ZA",
-        "TI"
-      ],
-      "collocationPrompt": "Pair 'optimization' with its natural partner:",
-      "collocationOptions": [
-        "optimization river",
-        "optimization shadow",
-        "search engine optimization"
-      ],
-      "correctCollocationIndex": 2,
-      "hint": "The action of making the best or most effective use of a situation or resource.",
-      "feedbackIfWrong": "'OPTIMIZATION' naturally pairs with 'search engine optimization', not 'optimization river'.",
+      "sentence": "Thank you for the _____, but I already have plans on Saturday.",
+      "example": "Thank you for the _____, but I already have plans on Saturday.",
+      "targetCollocation": "an invitation to dinner",
+      "correctAnswer": "INVITATION",
+      "scrambledChunks": ["TA", "ABLE", "IN", "TION", "VI"],
+      "collocationPrompt": "Pair 'invitation' with its natural partner:",
+      "collocationOptions": ["an invitation of dinner", "an invitation to dinner", "an invitation at dinner"],
+      "correctCollocationIndex": 1,
+      "hint": "Noun: the card or message that says 'please come to my party'.",
+      "feedbackIfWrong": "'An invitation to dinner' uses 'to' after invitation, while 'of' and 'at' are wrong prepositions.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "Code _____ reduced the application's memory consumption by forty percent.",
-          "correctAnswer": "OPTIMIZATION",
-          "options": [
-            "MI",
-            "TION",
-            "TION",
-            "IC",
-            "OP",
-            "ZA",
-            "TI"
-          ],
-          "hint": "The action of making the best or most effective use of a situation or resource.",
-          "feedbackIfWrong": "'OPTIMIZATION' naturally pairs with 'search engine optimization', not 'optimization river'."
+          "sentence": "Thank you for the _____, but I already have plans on Saturday.",
+          "correctAnswer": "INVITATION",
+          "options": ["TA", "ABLE", "IN", "TION", "VI"],
+          "hint": "Noun: the card or message that says 'please come to my party'.",
+          "feedbackIfWrong": "'An invitation to dinner' uses 'to' after invitation, while 'of' and 'at' are wrong prepositions."
         }
       ]
     },
@@ -1317,47 +821,27 @@
       "id": "VOC_FC_L10_Q3_PRAC",
       "level": 10,
       "cefr": "A2",
-      "word": "PRODUCTIVITY",
+      "word": "PERMISSION",
       "exerciseType": "chunkWeaver",
-      "sentence": "Flexible working hours contributed to a notable rise in staff _____.",
-      "example": "Flexible working hours contributed to a notable rise in staff _____.",
-      "targetCollocation": "boost productivity",
-      "correctAnswer": "PRODUCTIVITY",
-      "scrambledChunks": [
-        "TION",
-        "PRO",
-        "TIV",
-        "I",
-        "TY",
-        "IC",
-        "DUC"
-      ],
-      "collocationPrompt": "Pair 'productivity' with its natural partner:",
-      "collocationOptions": [
-        "productivity napkin",
-        "boost productivity",
-        "productivity storm"
-      ],
-      "correctCollocationIndex": 1,
-      "hint": "The effectiveness of productive effort, especially in industry.",
-      "feedbackIfWrong": "'PRODUCTIVITY' naturally pairs with 'boost productivity', not 'productivity napkin'.",
+      "sentence": "Nobody may park here without _____ from the building manager.",
+      "example": "Nobody may park here without _____ from the building manager.",
+      "targetCollocation": "ask for permission",
+      "correctAnswer": "PERMISSION",
+      "scrambledChunks": ["SION", "IVE", "PER", "MIS"],
+      "collocationPrompt": "Pair 'permission' with its natural partner:",
+      "collocationOptions": ["ask for a permission", "ask to permission", "ask for permission"],
+      "correctCollocationIndex": 2,
+      "hint": "Noun, uncountable: what you ask a teacher for before leaving class early.",
+      "feedbackIfWrong": "'Ask for permission' is correct because permission is uncountable, so 'a permission' is wrong.",
       "exercises": [
         {
           "exerciseType": "chunkWeaver",
           "interactionType": "typing",
-          "sentence": "Flexible working hours contributed to a notable rise in staff _____.",
-          "correctAnswer": "PRODUCTIVITY",
-          "options": [
-            "TION",
-            "PRO",
-            "TIV",
-            "I",
-            "TY",
-            "IC",
-            "DUC"
-          ],
-          "hint": "The effectiveness of productive effort, especially in industry.",
-          "feedbackIfWrong": "'PRODUCTIVITY' naturally pairs with 'boost productivity', not 'productivity napkin'."
+          "sentence": "Nobody may park here without _____ from the building manager.",
+          "correctAnswer": "PERMISSION",
+          "options": ["SION", "IVE", "PER", "MIS"],
+          "hint": "Noun, uncountable: what you ask a teacher for before leaving class early.",
+          "feedbackIfWrong": "'Ask for permission' is correct because permission is uncountable, so 'a permission' is wrong."
         }
       ]
     }

@@ -45,7 +45,7 @@ class AdventureRecentActivities extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 12.sp,
             fontWeight: FontWeight.w900,
-            color: isDark ? Colors.white38 : AppColors.slate500,
+            color: isDark ? AppColors.slate400 : AppColors.slate600,
             letterSpacing: 1.5,
           ),
         ),
@@ -61,7 +61,7 @@ class AdventureRecentActivities extends StatelessWidget {
                 ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  color: isDark ? Colors.white24 : Colors.black26,
+                  color: isDark ? AppColors.slate400 : AppColors.slate600,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
                 ),
@@ -78,6 +78,15 @@ class AdventureRecentActivities extends StatelessWidget {
             itemBuilder: (context, index) {
               final activity = activities[index];
               final meta = _getActivityMeta(activity, context);
+              final iconColor = (!isDark && meta.color == AppColors.amber500)
+                  ? AppColors.goldSolid
+                  : ((!isDark && meta.color == AppColors.emerald500)
+                        ? AppColors.emerald600
+                        : ((!isDark && meta.color == AppColors.teal500)
+                              ? const Color(0xFF0D9488)
+                              : (isDark && meta.color == AppColors.amber500
+                                    ? AppColors.goldLight
+                                    : meta.color)));
 
               final xpEarned = activity['xpEarned'] as int? ?? 0;
               final coinsEarned = activity['coinsEarned'] as int? ?? 0;
@@ -107,7 +116,7 @@ class AdventureRecentActivities extends StatelessWidget {
                         color: meta.color.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10.r),
                       ),
-                      child: Icon(meta.icon, size: 16.r, color: meta.color),
+                      child: Icon(meta.icon, size: 16.r, color: iconColor),
                     ),
                     SizedBox(width: 12.r),
                     Expanded(
@@ -133,19 +142,22 @@ class AdventureRecentActivities extends StatelessWidget {
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w600,
                               color: isDark
-                                  ? AppColors.emerald500
-                                  : AppColors.emerald600,
+                                  ? AppColors.emerald400
+                                  : const Color(0xFF047857),
                             ),
                           ),
                         ],
                       ),
                     ),
+                    SizedBox(width: 8.w),
                     Text(
                       _formatRelativeTime(context, activity['timestamp']),
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 10.sp,
-                        color: isDark ? Colors.white24 : Colors.black26,
+                        color: isDark
+                            ? AppColors.slate400
+                            : AppColors.slate600,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

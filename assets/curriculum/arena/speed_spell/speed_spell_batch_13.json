@@ -1,206 +1,22 @@
-{
-  "mechanic": "speed_spell",
-  "batch": 1,
-  "challenges": [
-    {
-      "id": "ARENA_SP_B1_C1",
-      "prompt": "Fill the blanks — meaning: 'extremely large in size'",
-      "correctAnswer": "enormous",
-      "displayMask": "e_o_m_us",
-      "missingLetters": ["n", "r", "o"],
-      "missingPositions": [1, 3, 5],
-      "explanation": "Enormous: e-N-o-R-m-O-us. Three missing letters: n, r, o.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C2",
-      "prompt": "Fill the blanks — meaning: 'a person who watches an event'",
-      "correctAnswer": "spectator",
-      "displayMask": "sp_ct_t_r",
-      "missingLetters": ["e", "a", "o"],
-      "missingPositions": [2, 5, 7],
-      "explanation": "Spectator: sp-E-ct-A-t-O-r. Someone who watches a performance or game.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C3",
-      "prompt": "Fill the blanks — meaning: 'to make something clear or easy to understand'",
-      "correctAnswer": "clarify",
-      "displayMask": "cl_r_fy",
-      "missingLetters": ["a", "i"],
-      "missingPositions": [2, 4],
-      "explanation": "Clarify: cl-A-r-I-fy. To explain something so it's easily understood.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C4",
-      "prompt": "Fill the blanks — meaning: 'a building where students learn'",
-      "correctAnswer": "school",
-      "displayMask": "sc_o_l",
-      "missingLetters": ["h", "o"],
-      "missingPositions": [2, 4],
-      "explanation": "School: sc-H-o-O-l. An institution for educating children.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C5",
-      "prompt": "Fill the blanks — meaning: 'the season between summer and winter'",
-      "correctAnswer": "autumn",
-      "displayMask": "a_t_mn",
-      "missingLetters": ["u", "u"],
-      "missingPositions": [1, 3],
-      "explanation": "Autumn: a-U-t-U-mn. Also called 'fall' in American English.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C6",
-      "prompt": "Fill the blanks — meaning: 'a person who designs buildings'",
-      "correctAnswer": "architect",
-      "displayMask": "ar_hi_e_t",
-      "missingLetters": ["c", "t", "c"],
-      "missingPositions": [2, 5, 7],
-      "explanation": "Architect: ar-C-hi-T-e-C-t. From Greek 'arkhitekton'.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SP_B1_C7",
-      "prompt": "Fill the blanks — meaning: 'happening every day'",
-      "correctAnswer": "daily",
-      "displayMask": "d_i_y",
-      "missingLetters": ["a", "l"],
-      "missingPositions": [1, 3],
-      "explanation": "Daily: d-A-i-L-y. Done, produced, or occurring every day.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C8",
-      "prompt": "Fill the blanks — meaning: 'the ability to understand and share another person's feelings'",
-      "correctAnswer": "empathy",
-      "displayMask": "e_p_t_y",
-      "missingLetters": ["m", "a", "h"],
-      "missingPositions": [1, 3, 5],
-      "explanation": "Empathy: e-M-p-A-t-H-y. Understanding others' emotional states.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C9",
-      "prompt": "Fill the blanks — meaning: 'a small body of still water'",
-      "correctAnswer": "puddle",
-      "displayMask": "p_d_le",
-      "missingLetters": ["u", "d"],
-      "missingPositions": [1, 3],
-      "explanation": "Puddle: p-U-d-D-le. A small pool of liquid on a surface.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C10",
-      "prompt": "Fill the blanks — meaning: 'to find the answer to a problem'",
-      "correctAnswer": "solve",
-      "displayMask": "s_l_e",
-      "missingLetters": ["o", "v"],
-      "missingPositions": [1, 3],
-      "explanation": "Solve: s-O-l-V-e. To find a solution to a question or problem.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C11",
-      "prompt": "Fill the blanks — meaning: 'a device used to measure temperature'",
-      "correctAnswer": "thermometer",
-      "displayMask": "th_rm_me_er",
-      "missingLetters": ["e", "o", "t"],
-      "missingPositions": [2, 5, 8],
-      "explanation": "Thermometer: th-E-rm-O-me-T-er. From Greek 'thermos' (hot) + 'metron' (measure).",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SP_B1_C12",
-      "prompt": "Fill the blanks — meaning: 'a written or spoken request for someone to come'",
-      "correctAnswer": "invitation",
-      "displayMask": "inv_ta_i_n",
-      "missingLetters": ["i", "t", "o"],
-      "missingPositions": [3, 6, 8],
-      "explanation": "Invitation: inv-I-ta-T-i-O-n. A request to attend an event.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C13",
-      "prompt": "Fill the blanks — meaning: 'the act of choosing between options'",
-      "correctAnswer": "decision",
-      "displayMask": "d_ci_i_n",
-      "missingLetters": ["e", "s", "o"],
-      "missingPositions": [1, 4, 6],
-      "explanation": "Decision: d-E-ci-S-i-O-n. The act or process of deciding something.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C14",
-      "prompt": "Fill the blanks — meaning: 'a large area of salt water'",
-      "correctAnswer": "ocean",
-      "displayMask": "o_e_n",
-      "missingLetters": ["c", "a"],
-      "missingPositions": [1, 3],
-      "explanation": "Ocean: o-C-e-A-n. A vast body of salt water covering most of the earth.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C15",
-      "prompt": "Fill the blanks — meaning: 'to become aware of something through the senses'",
-      "correctAnswer": "perceive",
-      "displayMask": "p_rc_iv_",
-      "missingLetters": ["e", "e", "e"],
-      "missingPositions": [1, 4, 7],
-      "explanation": "Perceive: p-E-rc-E-iv-E. To become aware of through sight, hearing, or touch.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SP_B1_C16",
-      "prompt": "Fill the blanks — meaning: 'a tropical fruit with a hard shell and white flesh'",
-      "correctAnswer": "coconut",
-      "displayMask": "c_c_n_t",
-      "missingLetters": ["o", "o", "u"],
-      "missingPositions": [1, 3, 5],
-      "explanation": "Coconut: c-O-c-O-n-U-t. A large brown seed of a tropical palm.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C17",
-      "prompt": "Fill the blanks — meaning: 'a systematic plan of action'",
-      "correctAnswer": "strategy",
-      "displayMask": "str_te_y",
-      "missingLetters": ["a", "g"],
-      "missingPositions": [3, 6],
-      "explanation": "Strategy: str-A-te-G-y. A plan designed to achieve a long-term goal.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C18",
-      "prompt": "Fill the blanks — meaning: 'the opposite of success'",
-      "correctAnswer": "failure",
-      "displayMask": "f_il_re",
-      "missingLetters": ["a", "u"],
-      "missingPositions": [1, 4],
-      "explanation": "Failure: f-A-il-U-re. Lack of success or the act of not achieving.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C19",
-      "prompt": "Fill the blanks — meaning: 'a formal statement saying something is true'",
-      "correctAnswer": "certificate",
-      "displayMask": "c_rt_fi_at_",
-      "missingLetters": ["e", "i", "c", "e"],
-      "missingPositions": [1, 4, 7, 10],
-      "explanation": "Certificate: c-E-rt-I-fi-C-at-E. An official document confirming something.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SP_B1_C20",
-      "prompt": "Fill the blanks — meaning: 'the feeling of wanting to know something'",
-      "correctAnswer": "curiosity",
-      "displayMask": "c_ri_si_y",
-      "missingLetters": ["u", "o", "t"],
-      "missingPositions": [1, 4, 7],
-      "explanation": "Curiosity: c-U-ri-O-si-T-y. A strong desire to know or learn something.",
-      "difficulty": "medium"
-    }
-  ]
-}
+{"mechanic":"speed_spell","batch":13,"challenges":[
+{"id":"ARENA_SP_B13_C1","prompt":"Fill the blanks — meaning: 'a child of your aunt or uncle'","correctAnswer":"cousin","displayMask":"c_usi_","missingLetters":["o","n"],"missingPositions":[1,5],"explanation":"Cousin: c-O-usi-N. A child of your aunt or uncle.","difficulty":"easy"},
+{"id":"ARENA_SP_B13_C2","prompt":"Fill the blanks — meaning: 'having the ability to do something'","correctAnswer":"capable","displayMask":"c_p_b_e","missingLetters":["a","a","l"],"missingPositions":[1,3,5],"explanation":"Capable: c-A-p-A-b-L-e. Having the ability to do something.","difficulty":"medium"},
+{"id":"ARENA_SP_B13_C3","prompt":"Fill the blanks — meaning: 'strong commitment to a purpose'","correctAnswer":"dedication","displayMask":"de_ica_i_n","missingLetters":["d","t","o"],"missingPositions":[2,6,8],"explanation":"Dedication: de-D-ica-T-i-O-n. Strong commitment to a purpose.","difficulty":"hard"},
+{"id":"ARENA_SP_B13_C4","prompt":"Fill the blanks — meaning: 'a breakfast food made from grain'","correctAnswer":"cereal","displayMask":"cer_a_","missingLetters":["e","l"],"missingPositions":[3,5],"explanation":"Cereal: cer-E-a-L. A breakfast food made from grain.","difficulty":"easy"},
+{"id":"ARENA_SP_B13_C5","prompt":"Fill the blanks — meaning: 'certain to happen; unavoidable'","correctAnswer":"inevitable","displayMask":"in_v_t_b_e","missingLetters":["e","i","a","l"],"missingPositions":[2,4,6,8],"explanation":"Inevitable: in-E-v-I-t-A-b-L-e. Certain to happen; unavoidable.","difficulty":"hard"},
+{"id":"ARENA_SP_B13_C6","prompt":"Fill the blanks — meaning: 'relating to the methods of studying nature'","correctAnswer":"scientific","displayMask":"s_ient_fi_","missingLetters":["c","i","c"],"missingPositions":[1,6,9],"explanation":"Scientific: s-C-ient-I-fi-C. Relating to the methods of studying nature.","difficulty":"hard"},
+{"id":"ARENA_SP_B13_C7","prompt":"Fill the blanks — meaning: 'the part of a shirt that covers the arm'","correctAnswer":"sleeve","displayMask":"s_e_ve","missingLetters":["l","e"],"missingPositions":[1,3],"explanation":"Sleeve: s-L-e-E-ve. The part of a shirt that covers the arm.","difficulty":"easy"},
+{"id":"ARENA_SP_B13_C8","prompt":"Fill the blanks — meaning: 'a job or profession'","correctAnswer":"occupation","displayMask":"o_c_p_t_on","missingLetters":["c","u","a","i"],"missingPositions":[1,3,5,7],"explanation":"Occupation: o-C-c-U-p-A-t-I-on. A job or profession.","difficulty":"hard"},
+{"id":"ARENA_SP_B13_C9","prompt":"Fill the blanks — meaning: 'feeling thankful'","correctAnswer":"grateful","displayMask":"gr_t_fu_","missingLetters":["a","e","l"],"missingPositions":[2,4,7],"explanation":"Grateful: gr-A-t-E-fu-L. Feeling thankful.","difficulty":"medium"},
+{"id":"ARENA_SP_B13_C10","prompt":"Fill the blanks — meaning: 'facts and skills gained through learning'","correctAnswer":"knowledge","displayMask":"k_ow_edg_","missingLetters":["n","l","e"],"missingPositions":[1,4,8],"explanation":"Knowledge: k-N-ow-L-edg-E. Facts and skills gained through learning.","difficulty":"hard"},
+{"id":"ARENA_SP_B13_C11","prompt":"Fill the blanks — meaning: 'easily seen or understood'","correctAnswer":"obvious","displayMask":"o_vi_u_","missingLetters":["b","o","s"],"missingPositions":[1,4,6],"explanation":"Obvious: o-B-vi-O-u-S. Easily seen or understood.","difficulty":"medium"},
+{"id":"ARENA_SP_B13_C12","prompt":"Fill the blanks — meaning: 'to officially accept or agree to'","correctAnswer":"approve","displayMask":"ap_r_v_","missingLetters":["p","o","e"],"missingPositions":[2,4,6],"explanation":"Approve: ap-P-r-O-v-E. To officially accept or agree to.","difficulty":"medium"},
+{"id":"ARENA_SP_B13_C13","prompt":"Fill the blanks — meaning: 'a strong-smelling bulb used in cooking'","correctAnswer":"garlic","displayMask":"g_rli_","missingLetters":["a","c"],"missingPositions":[1,5],"explanation":"Garlic: g-A-rli-C. A strong-smelling bulb used in cooking.","difficulty":"easy"},
+{"id":"ARENA_SP_B13_C14","prompt":"Fill the blanks — meaning: 'against the law'","correctAnswer":"illegal","displayMask":"i_l_ga_","missingLetters":["l","e","l"],"missingPositions":[1,3,6],"explanation":"Illegal: i-L-l-E-ga-L. Against the law.","difficulty":"medium"},
+{"id":"ARENA_SP_B13_C15","prompt":"Fill the blanks — meaning: 'a particular form of something'","correctAnswer":"version","displayMask":"v_r_io_","missingLetters":["e","s","n"],"missingPositions":[1,3,6],"explanation":"Version: v-E-r-S-io-N. A particular form of something.","difficulty":"medium"},
+{"id":"ARENA_SP_B13_C16","prompt":"Fill the blanks — meaning: 'a part of a tree growing from the trunk'","correctAnswer":"branch","displayMask":"b_an_h","missingLetters":["r","c"],"missingPositions":[1,4],"explanation":"Branch: b-R-an-C-h. A part of a tree growing from the trunk.","difficulty":"easy"},
+{"id":"ARENA_SP_B13_C17","prompt":"Fill the blanks — meaning: 'a field of fruit trees'","correctAnswer":"orchard","displayMask":"o_ch_rd","missingLetters":["r","a"],"missingPositions":[1,4],"explanation":"Orchard: o-R-ch-A-rd. A field of fruit trees.","difficulty":"easy"},
+{"id":"ARENA_SP_B13_C18","prompt":"Fill the blanks — meaning: 'to succeed in dealing with a problem'","correctAnswer":"overcome","displayMask":"o_e_com_","missingLetters":["v","r","e"],"missingPositions":[1,3,7],"explanation":"Overcome: o-V-e-R-com-E. To succeed in dealing with a problem.","difficulty":"medium"},
+{"id":"ARENA_SP_B13_C19","prompt":"Fill the blanks — meaning: 'a talk given to teach students'","correctAnswer":"lecture","displayMask":"l_c_ur_","missingLetters":["e","t","e"],"missingPositions":[1,3,6],"explanation":"Lecture: l-E-c-T-ur-E. A talk given to teach students.","difficulty":"medium"},
+{"id":"ARENA_SP_B13_C20","prompt":"Fill the blanks — meaning: 'a particular way of viewing things'","correctAnswer":"perspective","displayMask":"p_r_p_c_ive","missingLetters":["e","s","e","t"],"missingPositions":[1,3,5,7],"explanation":"Perspective: p-E-r-S-p-E-c-T-ive. A particular way of viewing things.","difficulty":"hard"}
+]}

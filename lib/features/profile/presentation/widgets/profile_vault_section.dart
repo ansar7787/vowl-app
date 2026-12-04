@@ -34,8 +34,26 @@ class ProfileVaultSection extends StatelessWidget {
   /// Creates a [ProfileVaultSection] for [user].
   const ProfileVaultSection({super.key, required this.user});
 
+  void _triggerSelectionHaptic() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      }
+    } catch (_) {}
+  }
+
+  void _triggerSuccessHaptic() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().success();
+      }
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -43,7 +61,10 @@ class ProfileVaultSection extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.12)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
 
-    final code = user.referralCode ?? 'VOWL-HERO';
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final rawCode = user.referralCode?.trim() ?? '';
+    final hasReferralCode = rawCode.isNotEmpty;
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
@@ -60,112 +81,120 @@ class ProfileVaultSection extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ScaleButton(
-                  onTap: () {
-                    di.sl<HapticService>().selection();
-                    context.push(AppRouter.referralRoute);
-                  },
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.all(10.r),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [AppColors.indigo500, AppColors.violet500],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
+                Semantics(
+                  button: true,
+                  label: context.tr(
+                    'profile.ambassador_title',
+                    fallback: 'Invite Friends, Earn VIP',
+                  ),
+                  child: ScaleButton(
+                    onTap: () {
+                      _triggerSelectionHaptic();
+                      context.push(AppRouter.referralRoute);
+                    },
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.all(10.r),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [
+                                AppColors.indigo600,
+                                Color(0xFF4338CA),
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius: BorderRadius.circular(14.r),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.indigo500.withValues(
+                                  alpha: 0.25,
+                                ),
+                                blurRadius: 8,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
                           ),
-                          borderRadius: BorderRadius.circular(14.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.indigo500.withValues(
-                                alpha: 0.25,
-                              ),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
+                          child: Icon(
+                            Icons.card_giftcard_rounded,
+                            color: Colors.white,
+                            size: 20.r,
+                          ),
                         ),
-                        child: Icon(
-                          Icons.card_giftcard_rounded,
-                          color: Colors.white,
-                          size: 20.r,
-                        ),
-                      ),
-                      SizedBox(width: 12.w),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              context.tr(
-                                'profile.ambassador_program',
-                                fallback: 'INVITE & EARN',
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.tr(
+                                  'profile.ambassador_program',
+                                  fallback: 'INVITE & EARN',
+                                ),
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 11.sp,
+                                  fontWeight: FontWeight.w900,
+                                  color: indigoInk,
+                                  letterSpacing: 1.2,
+                                ),
                               ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 11.sp,
-                                fontWeight: FontWeight.w900,
-                                color: isDark
-                                    ? AppColors.indigo400
-                                    : AppColors.indigo600,
-                                letterSpacing: 1.2,
+                              SizedBox(height: 2.h),
+                              Text(
+                                context.tr(
+                                  'profile.ambassador_title',
+                                  fallback: 'Invite Friends, Earn VIP',
+                                ),
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.w900,
+                                  color: tokens.textPrimary,
+                                  letterSpacing: -0.3,
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 2.h),
-                            Text(
-                              context.tr(
-                                'profile.ambassador_title',
-                                fallback: 'Invite Friends, Earn VIP',
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 10.w,
+                            vertical: 6.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? Colors.white.withValues(alpha: 0.06)
+                                : AppColors.slate100,
+                            borderRadius: BorderRadius.circular(20.r),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'Hub',
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 11.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: isDark
+                                      ? AppColors.slate200
+                                      : AppColors.slate700,
+                                ),
                               ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.w900,
-                                color: Theme.of(context).colorScheme.onSurface,
-                                letterSpacing: -0.3,
+                              SizedBox(width: 4.w),
+                              Icon(
+                                isRtl
+                                    ? Icons.arrow_back_ios_new_rounded
+                                    : Icons.arrow_forward_ios_rounded,
+                                size: 10.r,
+                                color: tokens.textSecondary,
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 6.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? Colors.white.withValues(alpha: 0.06)
-                              : AppColors.slate100,
-                          borderRadius: BorderRadius.circular(20.r),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              'Hub',
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 11.sp,
-                                fontWeight: FontWeight.w800,
-                                color: isDark
-                                    ? AppColors.slate300
-                                    : AppColors.slate700,
-                              ),
-                            ),
-                            SizedBox(width: 4.w),
-                            Icon(
-                              Icons.arrow_forward_ios_rounded,
-                              size: 10.r,
-                              color: isDark
-                                  ? AppColors.slate400
-                                  : AppColors.slate600,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 SizedBox(height: 12.h),
@@ -179,11 +208,11 @@ class ProfileVaultSection extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.indigo500.withValues(
-                      alpha: isDark ? 0.12 : 0.08,
+                      alpha: isDark ? 0.14 : 0.08,
                     ),
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
-                      color: AppColors.indigo500.withValues(alpha: 0.20),
+                      color: AppColors.indigo500.withValues(alpha: 0.22),
                     ),
                   ),
                   child: Row(
@@ -191,13 +220,13 @@ class ProfileVaultSection extends StatelessWidget {
                       Icon(
                         Icons.auto_awesome_rounded,
                         size: 14.r,
-                        color: AppColors.indigo500,
+                        color: indigoInk,
                       ),
                       SizedBox(width: 8.w),
                       Expanded(
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: Text.rich(
                             TextSpan(
                               children: [
@@ -211,7 +240,7 @@ class ProfileVaultSection extends StatelessWidget {
                                     child: Icon(
                                       LucideIcons.coins,
                                       size: 13.r,
-                                      color: AppColors.amber500,
+                                      color: goldInk,
                                     ),
                                   ),
                                 ),
@@ -237,7 +266,7 @@ class ProfileVaultSection extends StatelessWidget {
                 ),
                 SizedBox(height: 12.h),
 
-                // Dedicated Full-Width Invite Code Box (Zero Ellipsis Guaranteed)
+                // Dedicated Full-Width Invite Code Box
                 Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 14.w,
@@ -248,11 +277,7 @@ class ProfileVaultSection extends StatelessWidget {
                         ? Colors.white.withValues(alpha: 0.04)
                         : const Color(0xFFF8FAFC),
                     borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.08)
-                          : AppColors.slate200,
-                    ),
+                    border: Border.all(color: tokens.border),
                   ),
                   child: Row(
                     children: [
@@ -267,74 +292,103 @@ class ProfileVaultSection extends StatelessWidget {
                               ),
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 9.5.sp,
+                                fontSize: 10.5.sp,
                                 fontWeight: FontWeight.w900,
-                                color: isDark
-                                    ? AppColors.slate400
-                                    : AppColors.slate500,
-                                letterSpacing: 0.8,
+                                color: tokens.textSecondary,
+                                letterSpacing: 0.7,
                               ),
                             ),
                             SizedBox(height: 2.h),
                             Text(
-                              code,
+                              hasReferralCode
+                                  ? rawCode
+                                  : context.tr(
+                                      'profile.activate_invite_code',
+                                      fallback: 'Tap Hub to activate',
+                                    ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 17.sp,
+                                fontSize: hasReferralCode ? 17.sp : 14.sp,
                                 fontWeight: FontWeight.w900,
-                                letterSpacing: 1.5,
-                                color: AppColors.indigo500,
+                                letterSpacing: hasReferralCode ? 1.5 : 0.2,
+                                color: indigoInk,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      ScaleButton(
-                        onTap: () {
-                          Clipboard.setData(ClipboardData(text: code));
-                          di.sl<HapticService>().success();
-                          CustomSnackBar.show(
-                            context: context,
-                            message: context.tr(
-                              'profile.code_copied',
-                              fallback: 'Invite code copied to clipboard!',
+                      Semantics(
+                        button: true,
+                        label: hasReferralCode
+                            ? context.tr('profile.copy', fallback: 'Copy')
+                            : context.tr(
+                                'profile.activate_code_action',
+                                fallback: 'Activate code',
+                              ),
+                        child: ScaleButton(
+                          onTap: () {
+                            if (!hasReferralCode) {
+                              _triggerSelectionHaptic();
+                              context.push(AppRouter.referralRoute);
+                              return;
+                            }
+                            try {
+                              Clipboard.setData(ClipboardData(text: rawCode));
+                            } catch (_) {}
+                            _triggerSuccessHaptic();
+                            CustomSnackBar.show(
+                              context: context,
+                              message: context.tr(
+                                'profile.code_copied',
+                                fallback: 'Invite code copied to clipboard!',
+                              ),
+                              type: CustomSnackBarType.success,
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12.w,
+                              vertical: 8.h,
                             ),
-                            type: CustomSnackBarType.success,
-                          );
-                        },
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12.w,
-                            vertical: 8.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.indigo500.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(10.r),
-                            border: Border.all(
-                              color: AppColors.indigo500.withValues(
-                                alpha: 0.25,
+                            decoration: BoxDecoration(
+                              color: indigoInk.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(10.r),
+                              border: Border.all(
+                                color: indigoInk.withValues(alpha: 0.28),
                               ),
                             ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.copy_rounded,
-                                color: AppColors.indigo500,
-                                size: 14.r,
-                              ),
-                              SizedBox(width: 5.w),
-                              Text(
-                                context.tr('profile.copy', fallback: 'Copy'),
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 11.5.sp,
-                                  fontWeight: FontWeight.w900,
-                                  color: AppColors.indigo500,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  hasReferralCode
+                                      ? Icons.copy_rounded
+                                      : Icons.open_in_new_rounded,
+                                  color: indigoInk,
+                                  size: 14.r,
                                 ),
-                              ),
-                            ],
+                                SizedBox(width: 5.w),
+                                Text(
+                                  hasReferralCode
+                                      ? context.tr(
+                                          'profile.copy',
+                                          fallback: 'Copy',
+                                        )
+                                      : context.tr(
+                                          'profile.get_code',
+                                          fallback: 'Get Code',
+                                        ),
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 11.5.sp,
+                                    fontWeight: FontWeight.w900,
+                                    color: indigoInk,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -348,66 +402,79 @@ class ProfileVaultSection extends StatelessWidget {
                   children: [
                     Expanded(
                       flex: 3,
-                      child: ScaleButton(
-                        onTap: () async {
-                          di.sl<HapticService>().selection();
-                          await SharePlus.instance.share(
-                            ShareParams(
-                              text:
-                                  'Practice English with me on Vowl! Use my invite code $code to unlock 100 Bonus Coins and 1 Day of VIP access:\n${AppUrls.invite(code)}',
-                              subject: 'Join me on Vowl!',
-                            ),
-                          );
-                        },
-                        child: Container(
-                          height: 38.h,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [
-                                AppColors.indigo500,
-                                AppColors.violet500,
-                              ],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            borderRadius: BorderRadius.circular(12.r),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.indigo500.withValues(
-                                  alpha: 0.30,
+                      child: Semantics(
+                        button: true,
+                        label: context.tr(
+                          'common.share',
+                          fallback: 'Share Link',
+                        ),
+                        child: ScaleButton(
+                          onTap: () async {
+                            _triggerSelectionHaptic();
+                            if (!hasReferralCode) {
+                              context.push(AppRouter.referralRoute);
+                              return;
+                            }
+                            try {
+                              await SharePlus.instance.share(
+                                ShareParams(
+                                  text:
+                                      'Practice English with me on Vowl! Use my invite code $rawCode to unlock 100 Bonus Coins and 1 Day of VIP access:\n${AppUrls.invite(rawCode)}',
+                                  subject: 'Join me on Vowl!',
                                 ),
-                                blurRadius: 6,
-                                offset: const Offset(0, 2),
+                              );
+                            } catch (_) {}
+                          },
+                          child: Container(
+                            height: 38.h,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                colors: [
+                                  AppColors.indigo600,
+                                  Color(0xFF4338CA),
+                                ],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
                               ),
-                            ],
-                          ),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                SizedBox(width: 8.w),
-                                Icon(
-                                  Icons.share_rounded,
-                                  color: Colors.white,
-                                  size: 14.r,
-                                ),
-                                SizedBox(width: 5.w),
-                                Text(
-                                  context.tr(
-                                    'common.share',
-                                    fallback: 'Share Link',
+                              borderRadius: BorderRadius.circular(12.r),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.indigo500.withValues(
+                                    alpha: 0.28,
                                   ),
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white,
-                                  ),
+                                  blurRadius: 6,
+                                  offset: const Offset(0, 2),
                                 ),
-                                SizedBox(width: 8.w),
                               ],
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(width: 8.w),
+                                  Icon(
+                                    Icons.share_rounded,
+                                    color: Colors.white,
+                                    size: 14.r,
+                                  ),
+                                  SizedBox(width: 5.w),
+                                  Text(
+                                    context.tr(
+                                      'common.share',
+                                      fallback: 'Share Link',
+                                    ),
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  SizedBox(width: 8.w),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -416,51 +483,51 @@ class ProfileVaultSection extends StatelessWidget {
                     SizedBox(width: 8.w),
                     Expanded(
                       flex: 4,
-                      child: ScaleButton(
-                        onTap: () {
-                          di.sl<HapticService>().selection();
-                          context.push(AppRouter.referralRoute, extra: 1);
-                        },
-                        child: Container(
-                          height: 38.h,
-                          padding: EdgeInsets.symmetric(horizontal: 8.w),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: isDark
-                                ? Colors.white.withValues(alpha: 0.05)
-                                : AppColors.slate100,
-                            borderRadius: BorderRadius.circular(12.r),
-                            border: Border.all(
+                      child: Semantics(
+                        button: true,
+                        label: user.totalReferralsCount > 0
+                            ? '${user.totalReferralsCount} Joined · Cup'
+                            : 'Monthly Cup',
+                        child: ScaleButton(
+                          onTap: () {
+                            _triggerSelectionHaptic();
+                            context.push(AppRouter.referralRoute, extra: 1);
+                          },
+                          child: Container(
+                            height: 38.h,
+                            padding: EdgeInsets.symmetric(horizontal: 8.w),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
                               color: isDark
-                                  ? Colors.white.withValues(alpha: 0.08)
-                                  : AppColors.slate200,
+                                  ? Colors.white.withValues(alpha: 0.05)
+                                  : AppColors.slate100,
+                              borderRadius: BorderRadius.circular(12.r),
+                              border: Border.all(color: tokens.border),
                             ),
-                          ),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.emoji_events_rounded,
-                                  color: AppColors.amber500,
-                                  size: 15.r,
-                                ),
-                                SizedBox(width: 5.w),
-                                Text(
-                                  user.totalReferralsCount > 0
-                                      ? '${user.totalReferralsCount} Joined • Cup'
-                                      : 'Monthly Cup',
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 11.5.sp,
-                                    fontWeight: FontWeight.w800,
-                                    color: isDark
-                                        ? Colors.white
-                                        : AppColors.slate800,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.emoji_events_rounded,
+                                    color: goldInk,
+                                    size: 15.r,
                                   ),
-                                ),
-                              ],
+                                  SizedBox(width: 5.w),
+                                  Text(
+                                    user.totalReferralsCount > 0
+                                        ? '${user.totalReferralsCount} Joined • Cup'
+                                        : 'Monthly Cup',
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 11.5.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: tokens.textPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -477,19 +544,26 @@ class ProfileVaultSection extends StatelessWidget {
           if (user.isPremium)
             ProfileFeatureCard(
               iconContent: Icon(
-                Icons.monetization_on_rounded,
+                LucideIcons.coins,
                 color: Colors.white,
                 size: 24.r,
+                shadows: const [
+                  Shadow(
+                    color: AppColors.goldShadow,
+                    offset: Offset(0, 1),
+                    blurRadius: 2,
+                  ),
+                ],
               ),
-              color: AppColors.amber500,
-              shadowColor: AppColors.amber600,
+              color: AppColors.goldSolid,
+              shadowColor: AppColors.amber500,
               title: context.tr('store.title', fallback: 'Coin Store'),
               subtitle: context.tr(
                 'store.subtitle',
                 fallback: 'Get coin packs to power up your progress!',
               ),
               onTap: () {
-                di.sl<HapticService>().selection();
+                _triggerSelectionHaptic();
                 PremiumStoreBottomSheet.show(context: context);
               },
             )
@@ -498,7 +572,11 @@ class ProfileVaultSection extends StatelessWidget {
               iconContent: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.key_rounded, color: Colors.white, size: 20.r),
+                  Icon(
+                    Icons.key_rounded,
+                    color: AppColors.slate900,
+                    size: 20.r,
+                  ),
                   SizedBox(width: 8.w),
                   Text(
                     '${user.keys}',
@@ -506,13 +584,13 @@ class ProfileVaultSection extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w900,
-                      color: Colors.white,
+                      color: AppColors.slate900,
                     ),
                   ),
                 ],
               ),
-              color: Colors.amber,
-              shadowColor: Colors.amber.withValues(alpha: 0.9),
+              color: AppColors.amber400,
+              shadowColor: AppColors.amber500,
               title: context.tr(
                 'profile.golden_keys_title',
                 fallback: 'Golden Keys',
@@ -522,7 +600,7 @@ class ProfileVaultSection extends StatelessWidget {
                 fallback: 'Get more keys to unlock gates instantly!',
               ),
               onTap: () {
-                di.sl<HapticService>().selection();
+                _triggerSelectionHaptic();
                 KeyShopBottomSheet.show(context: context);
               },
             ),
@@ -536,8 +614,8 @@ class ProfileVaultSection extends StatelessWidget {
                 color: Colors.white,
                 size: 24,
               ),
-              color: AppColors.emerald500,
-              shadowColor: const Color(0xFF059669),
+              color: const Color(0xFF059669),
+              shadowColor: const Color(0xFF047857),
               title: context.tr(
                 'profile.premium_active',
                 fallback: 'Premium Active',
@@ -548,7 +626,7 @@ class ProfileVaultSection extends StatelessWidget {
                     'Unlimited lives, double streak protection & VIP perks.',
               ),
               onTap: () {
-                di.sl<HapticService>().selection();
+                _triggerSelectionHaptic();
                 context.push(AppRouter.premiumRoute);
               },
             )
@@ -559,7 +637,7 @@ class ProfileVaultSection extends StatelessWidget {
                 color: Colors.white,
                 size: 24,
               ),
-              color: AppColors.indigo500,
+              color: AppColors.indigo600,
               shadowColor: _LocalPalette.color4f46e5,
               title: context.tr(
                 'profile.upgrade_to_premium',
@@ -571,7 +649,7 @@ class ProfileVaultSection extends StatelessWidget {
                     'Unlock all features, remove limits & enjoy VIP gifts.',
               ),
               onTap: () {
-                di.sl<HapticService>().selection();
+                _triggerSelectionHaptic();
                 context.push(AppRouter.premiumRoute);
               },
             ),

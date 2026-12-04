@@ -2,21 +2,13 @@ import 'package:intl/intl.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
-import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/core/utils/locale_service.dart';
-
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color color06b6d4 = Color(0xFF06B6D4);
-  static const Color color60a5fa = Color(0xFF60A5FA);
-}
 
 /// List row tile representing a single ranked user with badge styling and score breakdown.
 class LeaderboardRankTile extends StatelessWidget {
@@ -37,25 +29,29 @@ class LeaderboardRankTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final score = isWeekly ? user.currentWeeklyExp : user.totalExp;
     final scoreLabel = isWeekly
         ? context.tr('leaderboard.weekly_xp', fallback: 'Weekly XP')
         : context.tr('leaderboard.xp', fallback: 'XP');
     final tierColor = rank <= 5
-        ? AppColors.indigo500
+        ? (isDark ? AppColors.indigo400 : AppColors.indigo600)
         : rank <= 10
-        ? AppColors.blue500
+        ? (isDark ? AppColors.blue300 : const Color(0xFF1D4ED8))
         : rank <= 25
-        ? _LocalPalette.color06b6d4
-        : (isDark ? AppColors.slate400 : AppColors.slate700);
+        ? (isDark ? const Color(0xFF22D3EE) : const Color(0xFF0E7490))
+        : (isDark ? AppColors.slate300 : AppColors.slate700);
     final displayName = user.getSafeDisplayName(
       fallback: context.tr('leaderboard.player', fallback: 'Player'),
     );
+    final badgeAccent = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final flameInk = isDark ? const Color(0xFFFB923C) : const Color(0xFFEA580C);
+    final verifiedInk =
+        isDark ? AppColors.goldLight : AppColors.goldSolid;
 
     return Semantics(
+      button: onTap != null,
       // FIX (HIGH-5): Full rank information announced for screen readers.
       // Includes rank, name, XP, streak, levels, and self-identification.
       label:
@@ -66,7 +62,7 @@ class LeaderboardRankTile extends StatelessWidget {
           '${isMe ? " ${context.tr('leaderboard.this_is_you', fallback: 'This is you!')}" : ""}',
       child: GlassTile(
         padding: EdgeInsets.zero,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(22.r),
         // PERF: blur: 0 disables BackdropFilter in the scroll list.
         // With 50+ tiles, each BackdropFilter creates an offscreen render
         // target — catastrophic on low-end devices. The glass overlay
@@ -75,22 +71,16 @@ class LeaderboardRankTile extends StatelessWidget {
         showShadow: false,
         borderColor: isMe
             ? (isDark
-                  ? AppColors.blue500.withValues(alpha: 0.6)
-                  : AppColors.indigo500.withValues(alpha: 0.5))
-            : (isMidnight
-                  ? Colors.white.withValues(alpha: 0.12)
-                  : (isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : AppTheme.borderLight)),
-        color: isMidnight
-            ? AppColors.midnightSurface
-            : (isDark ? AppColors.midnightNavy : Colors.white),
+                  ? AppColors.blue300.withValues(alpha: 0.6)
+                  : AppColors.indigo600.withValues(alpha: 0.5))
+            : tokens.border,
+        color: tokens.surface,
         borderWidth: 1.0,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(22.r),
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: AppSpacing.cardCompact,
@@ -100,11 +90,11 @@ class LeaderboardRankTile extends StatelessWidget {
                 children: [
                   // Rank number & Change Indicator side-by-side (adaptive width for Weekly vs Global)
                   SizedBox(
-                    width: isWeekly ? 50.w : 28.w,
+                    width: isWeekly ? 52.w : 30.w,
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: isWeekly
-                          ? Alignment.centerLeft
+                          ? AlignmentDirectional.centerStart
                           : Alignment.center,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -117,9 +107,7 @@ class LeaderboardRankTile extends StatelessWidget {
                               fontSize: isWeekly ? 19.sp : 21.sp,
                               fontWeight: FontWeight.w900,
                               letterSpacing: -0.6,
-                              color: isDark
-                                  ? tierColor.withValues(alpha: 0.9)
-                                  : tierColor.withValues(alpha: 0.8),
+                              color: tierColor,
                             ),
                           ),
                           if (isWeekly) ...[
@@ -127,6 +115,7 @@ class LeaderboardRankTile extends StatelessWidget {
                             _buildRankChangeIndicator(
                               user.previousRank ?? rank,
                               rank,
+                              isDark,
                             ),
                           ],
                         ],
@@ -154,17 +143,14 @@ class LeaderboardRankTile extends StatelessWidget {
                             Flexible(
                               child: FittedBox(
                                 fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
+                                alignment: AlignmentDirectional.centerStart,
                                 child: Text(
                                   displayName,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 13.sp,
                                     fontWeight: FontWeight.w900,
-                                    color:
-                                        MeshGradientBackground.getContrastColor(
-                                          context,
-                                        ),
+                                    color: tokens.textPrimary,
                                   ),
                                   maxLines: 1,
                                 ),
@@ -172,16 +158,16 @@ class LeaderboardRankTile extends StatelessWidget {
                             ),
                             if (user.isPremium)
                               Padding(
-                                padding: EdgeInsets.only(left: 4.w),
+                                padding: EdgeInsetsDirectional.only(start: 4.w),
                                 child: Icon(
                                   Icons.verified_rounded,
-                                  color: AppColors.amber500,
+                                  color: verifiedInk,
                                   size: 14.r,
                                 ),
                               ),
                             if (isMe)
                               Padding(
-                                padding: EdgeInsets.only(left: 6.w),
+                                padding: EdgeInsetsDirectional.only(start: 6.w),
                                 child: ExcludeSemantics(
                                   // Already covered by the parent Semantics label.
                                   child: Container(
@@ -190,9 +176,9 @@ class LeaderboardRankTile extends StatelessWidget {
                                       vertical: 2.h,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: const Color(
-                                        0xFF6366F1,
-                                      ).withValues(alpha: 0.2),
+                                      color: badgeAccent.withValues(
+                                        alpha: isDark ? 0.20 : 0.12,
+                                      ),
                                       borderRadius: BorderRadius.circular(6.r),
                                     ),
                                     child: Text(
@@ -202,10 +188,10 @@ class LeaderboardRankTile extends StatelessWidget {
                                       ),
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: 8.5.sp,
+                                        fontSize: 10.5.sp,
                                         fontWeight: FontWeight.w900,
-                                        color: _LocalPalette.color60a5fa,
-                                        letterSpacing: 0.5,
+                                        color: badgeAccent,
+                                        letterSpacing: 0.4,
                                       ),
                                     ),
                                   ),
@@ -222,11 +208,9 @@ class LeaderboardRankTile extends StatelessWidget {
                                 'Lv. ${user.level} · ${user.currentStreak}d',
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  fontSize: 10.sp,
+                                  fontSize: 10.5.sp,
                                   fontWeight: FontWeight.w700,
-                                  color: isDark
-                                      ? AppColors.slate400
-                                      : AppColors.slate600,
+                                  color: tokens.textSecondary,
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -235,7 +219,7 @@ class LeaderboardRankTile extends StatelessWidget {
                             Icon(
                               LucideIcons.flame,
                               size: 12.r,
-                              color: IllustrationColors.warmOrange,
+                              color: flameInk,
                             ),
                           ],
                         ),
@@ -246,17 +230,17 @@ class LeaderboardRankTile extends StatelessWidget {
                   Container(
                     constraints: BoxConstraints(
                       minWidth: 52.w,
-                      maxWidth: 90.w,
+                      maxWidth: 94.w,
                     ),
                     padding: EdgeInsets.symmetric(
                       horizontal: 8.w,
                       vertical: 5.h,
                     ),
                     decoration: BoxDecoration(
-                      color: tierColor.withValues(alpha: 0.08),
+                      color: tierColor.withValues(alpha: isDark ? 0.14 : 0.08),
                       borderRadius: BorderRadius.circular(10.r),
                       border: Border.all(
-                        color: tierColor.withValues(alpha: 0.25),
+                        color: tierColor.withValues(alpha: 0.28),
                       ),
                     ),
                     child: FittedBox(
@@ -294,7 +278,11 @@ class LeaderboardRankTile extends StatelessWidget {
     return NumberFormat('#,###').format(value);
   }
 
-  Widget _buildRankChangeIndicator(int previousRank, int currentRank) {
+  Widget _buildRankChangeIndicator(
+    int previousRank,
+    int currentRank,
+    bool isDark,
+  ) {
     final diff = previousRank - currentRank;
     final bool improved = diff > 0;
     final bool dropped = diff < 0;
@@ -302,14 +290,14 @@ class LeaderboardRankTile extends StatelessWidget {
     final Color bgColor;
 
     if (improved) {
-      color = AppColors.emerald500;
-      bgColor = AppColors.emerald500.withValues(alpha: 0.14);
+      color = isDark ? AppColors.emerald400 : const Color(0xFF047857);
+      bgColor = color.withValues(alpha: 0.14);
     } else if (dropped) {
-      color = AppColors.red500;
-      bgColor = AppColors.red500.withValues(alpha: 0.14);
+      color = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
+      bgColor = color.withValues(alpha: 0.14);
     } else {
-      color = Colors.grey;
-      bgColor = Colors.grey.withValues(alpha: 0.12);
+      color = isDark ? AppColors.slate300 : AppColors.slate600;
+      bgColor = color.withValues(alpha: 0.12);
     }
 
     return Container(
@@ -341,7 +329,7 @@ class LeaderboardRankTile extends StatelessWidget {
               '${diff.abs()}',
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 9.sp,
+                fontSize: 10.5.sp,
                 fontWeight: FontWeight.w900,
                 color: color,
                 height: 1.0,

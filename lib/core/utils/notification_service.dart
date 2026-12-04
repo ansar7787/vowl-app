@@ -1032,13 +1032,18 @@ class NotificationService {
       } else {
         final sample = dueWords.take(2).join(', ');
         final remaining = dueWords.length - 2;
-        body = _t(
-          'notifications.daily_words_multiple_due',
-          args: [sample, remaining.toString()],
-          fallback: remaining > 0
-              ? '$sample, and $remaining more words are ready for spaced review today!'
-              : '$sample are ready for spaced review today!',
-        );
+        body = remaining > 0
+            ? _t(
+                'notifications.daily_words_multiple_due',
+                args: [sample, remaining.toString()],
+                fallback:
+                    '$sample, and $remaining more words are ready for spaced review today!',
+              )
+            : _t(
+                'notifications.daily_words_pair_due',
+                args: [sample],
+                fallback: '$sample are ready for spaced review today!',
+              );
       }
     } else if (streak != null && streak > 0) {
       title = _t(

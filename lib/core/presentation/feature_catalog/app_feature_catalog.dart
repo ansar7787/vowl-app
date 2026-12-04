@@ -511,7 +511,7 @@ class AppFeatureCatalog {
           'Weekly competitive tiers with global player rankings and rewards',
       badge: 'Leagues',
       icon: LucideIcons.trophy,
-      accentColor: AppColors.amber600,
+      accentColor: AppColors.goldSolid,
       category: FeatureCategory.gaming,
       route: AppRouter.leaderboardRoute,
       keywords: [

@@ -7,9 +7,8 @@ import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_tts_helper.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
 import 'package:vowl/features/vocabulary/presentation/layout/vocabulary_base_layout.dart';
@@ -17,6 +16,8 @@ import 'package:vowl/features/vocabulary/presentation/mixins/vocabulary_game_scr
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/controllers/topic_vocab_controller.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_fusion_timer.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_matrix_grid.dart';
+import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_practice_celebration_card.dart';
+import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_word_peek_sheet.dart';
 
 /// High-stakes Mastery Phase evaluation screen for Topic Vocab ("Cluster Fusion").
 /// Learners must identify and fuse all topical clusters before the timer runs out.
@@ -57,10 +58,12 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
   int _totalSeconds = 45;
   int _remainingSeconds = 45;
   bool _isPaused = false;
+  String? _dismissedHintQuestId;
 
   @override
   void onGamePaused() {
     super.onGamePaused();
+    VocabularyTtsHelper.stopAll(stopService: true);
     _isPaused = true;
   }
 
@@ -88,15 +91,14 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
         _initQuestState(_currentQuest!);
       }
     }
-    if (di.sl.isRegistered<TtsService>()) {
-      unawaited(di.sl<TtsService>().preWarm());
-    }
+    unawaited(VocabularyTtsHelper.preWarmConfiguredLanguages());
     initGameLifecycle();
     initVocabularyGame();
   }
 
   @override
   void onQuestionReset() {
+    VocabularyTtsHelper.stopAll(stopService: true);
     if (_currentQuest != null) {
       _initQuestState(_currentQuest!, forceReset: true);
     }
@@ -104,6 +106,7 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
 
   @override
   void dispose() {
+    VocabularyTtsHelper.stopAll(stopService: true);
     _countdownTimer?.cancel();
     _bonusTimer?.cancel();
     _controller?.dispose();
@@ -140,6 +143,7 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
 
   void _handleTimeExpired() {
     if (isAnsweredNotifier.value) return;
+    VocabularyTtsHelper.stopAll(stopService: true);
     hapticService.error();
     _controller?.autoSolve();
     if (_currentQuest != null) {
@@ -155,10 +159,15 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
     _controller?.dispose();
     _bonusTimer?.cancel();
     _bonusSeconds = 0;
+    _dismissedHintQuestId = null;
     _totalSeconds = _computeTotalSeconds(quest);
     _remainingSeconds = _totalSeconds;
 
     final clusters = TopicClusterGroup.parseClusters(quest);
+    final inferredClusterSize =
+        clusters.isNotEmpty && clusters.first.words.isNotEmpty
+        ? clusters.first.words.length
+        : 3;
     final initialTiles = quest.options != null && quest.options!.isNotEmpty
         ? List<String>.from(quest.options!)
         : null;
@@ -166,7 +175,7 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
     _controller =
         TopicVocabController(
           targetClusters: clusters,
-          targetClusterSize: 3,
+          targetClusterSize: inferredClusterSize,
           initialTiles: initialTiles,
           hapticService: hapticService,
         )..addListener(() {
@@ -174,6 +183,44 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
         });
 
     _startTimer();
+  }
+
+  String? _lookupWordDefinition(VocabularyQuest quest, String word) {
+    final related = quest.relatedWords;
+    if (related == null || related.isEmpty) return null;
+    final lowerWord = word.trim().toLowerCase();
+    for (final entry in related) {
+      final match = RegExp(r'^(.*?)(?:[:\-])(.*)$').firstMatch(entry);
+      if (match == null) continue;
+      final key = match.group(1)?.trim().toLowerCase() ?? '';
+      final value = match.group(2)?.trim() ?? '';
+      if (key == lowerWord && value.isNotEmpty) {
+        return value;
+      }
+    }
+    return null;
+  }
+
+  Future<void> _handleTileLongPress(
+    String word,
+    VocabularyQuest quest,
+    Color accentColor,
+  ) async {
+    if (isAnsweredNotifier.value) return;
+    final wasPaused = _isPaused;
+    _isPaused = true;
+    final definition =
+        _lookupWordDefinition(quest, word) ??
+        'Find the shared theme connecting this word to its group.';
+    await TopicWordPeekSheet.show(
+      context,
+      word: word,
+      definition: definition,
+      accentColor: accentColor,
+    );
+    if (mounted) {
+      _isPaused = wasPaused;
+    }
   }
 
   void _handleFuse() {
@@ -199,11 +246,13 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
       });
 
       if (_controller!.isComplete) {
+        VocabularyTtsHelper.stopAll(stopService: true);
         _countdownTimer?.cancel();
         submitCorrectAnswer();
       }
     } else {
       if (_currentQuest != null && _controller!.failedAttempts >= 3) {
+        VocabularyTtsHelper.stopAll(stopService: true);
         _countdownTimer?.cancel();
         _controller?.autoSolve();
         submitWrongAnswer(
@@ -217,6 +266,7 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
   }
 
   void _handleContinue(VocabularyLoaded state) {
+    VocabularyTtsHelper.stopAll(stopService: true);
     if (isCorrectNotifier.value == false &&
         !state.isFinalFailure &&
         state.livesRemaining > 0) {
@@ -338,10 +388,10 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
                 if (state is VocabularyLoaded) {
                   _handleContinue(state);
                 } else {
+                  VocabularyTtsHelper.stopAll(stopService: true);
                   dispatchNextQuestion();
                 }
               },
-              onHint: dispatchHintUsed,
               child: quest == null
                   ? VocabularyPhaseShimmer(primaryColor: accentColor)
                   : Column(
@@ -353,7 +403,21 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
                           bonusSecondsAdded: _bonusSeconds,
                           comboMultiplier: _controller?.comboMultiplier ?? 1,
                         ),
-                        SizedBox(height: 12.h),
+                        if (state is VocabularyLoaded &&
+                            state.hintUsed &&
+                            !isAnsweredNotifier.value &&
+                            (quest.hint?.trim().isNotEmpty ?? false) &&
+                            _dismissedHintQuestId != quest.id) ...[
+                          SizedBox(height: 6.h),
+                          TopicPracticeCoachingBanner(
+                            message: quest.hint!.trim(),
+                            isHint: true,
+                            onDismiss: () => setState(
+                              () => _dismissedHintQuestId = quest.id,
+                            ),
+                          ),
+                        ] else
+                          SizedBox(height: 12.h),
                         Expanded(
                           child: _controller != null
                               ? TopicMatrixGrid(
@@ -363,6 +427,12 @@ class _TopicVocabScreenState extends State<TopicVocabScreen>
                                   isAnswered: isAnsweredNotifier.value,
                                   instruction: quest.instruction,
                                   topicEmoji: quest.topicEmoji,
+                                  onTileLongPress: (word) =>
+                                      _handleTileLongPress(
+                                        word,
+                                        quest,
+                                        accentColor,
+                                      ),
                                 )
                               : const SizedBox.shrink(),
                         ),

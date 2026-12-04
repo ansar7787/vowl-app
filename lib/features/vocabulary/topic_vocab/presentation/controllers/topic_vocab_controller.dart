@@ -70,8 +70,9 @@ class TopicClusterGroup {
     final buckets = quest.topicBuckets ?? <String>[];
     final options = quest.options ?? <String>[];
     final bucketCount = buckets.isNotEmpty ? buckets.length : 1;
-    final perBucket =
-        options.isNotEmpty ? (options.length / bucketCount).ceil() : 0;
+    final perBucket = options.isNotEmpty
+        ? (options.length / bucketCount).ceil()
+        : 0;
 
     final result = <TopicClusterGroup>[];
     for (var i = 0; i < buckets.length; i++) {
@@ -133,7 +134,8 @@ class TopicVocabController extends ChangeNotifier {
 
   List<String> get remainingTiles => List.unmodifiable(_remainingTiles);
   Set<String> get selectedTiles => Set.unmodifiable(_selectedTiles);
-  List<TopicClusterGroup> get targetClusters => List.unmodifiable(_targetClusters);
+  List<TopicClusterGroup> get targetClusters =>
+      List.unmodifiable(_targetClusters);
   List<TopicClusterGroup> get fusedClusters =>
       List.unmodifiable(_fusedClusters);
   bool get isOneAway => _isOneAway;

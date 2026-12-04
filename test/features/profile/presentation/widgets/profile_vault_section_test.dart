@@ -118,5 +118,25 @@ void main() {
       expect(find.text('3 Joined • Cup →'), findsNothing);
       expect(find.textContaining('→'), findsNothing);
     });
+
+    testWidgets(
+      'does not render or copy fake VOWL-HERO code when user referralCode is null or empty',
+      (tester) async {
+        final noCodeUser = UserEntity(
+          id: 'user_no_code',
+          email: 'nocode@vowl.app',
+          displayName: 'New Hero',
+          referralCode: null,
+          totalReferralsCount: 0,
+        );
+
+        await tester.pumpWidget(buildSubject(user: noCodeUser));
+        await tester.pumpAndSettle();
+
+        expect(find.text('VOWL-HERO'), findsNothing);
+        expect(find.text('Tap Hub to activate'), findsOneWidget);
+        expect(find.text('Get Code'), findsOneWidget);
+      },
+    );
   });
 }

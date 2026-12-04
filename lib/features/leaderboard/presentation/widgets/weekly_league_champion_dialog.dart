@@ -8,7 +8,6 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -98,7 +97,9 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
     )..repeat();
 
     // Trigger celebratory haptic feedback and fanfare on mount
-    HapticFeedback.heavyImpact();
+    try {
+      HapticFeedback.heavyImpact();
+    } catch (_) {}
     if (di.sl.isRegistered<SoundService>()) {
       di.sl<SoundService>().playLevelComplete();
     }
@@ -110,16 +111,16 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
     super.dispose();
   }
 
-  Color get _accentColor {
+  Color _accessibleAccent(bool isDark) {
     switch (widget.rank) {
       case 1:
-        return IllustrationColors.premiumGold;
+        return isDark ? AppColors.goldLight : AppColors.goldInk;
       case 2:
-        return const Color(0xFFC0C0C0);
+        return isDark ? AppColors.slate200 : AppColors.slate600;
       case 3:
-        return const Color(0xFFCD7F32);
+        return isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C);
       default:
-        return AppColors.indigo500;
+        return isDark ? AppColors.blue300 : AppColors.indigo600;
     }
   }
 
@@ -177,7 +178,9 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
     if (_isClaiming) return;
     setState(() => _isClaiming = true);
 
-    HapticFeedback.mediumImpact();
+    try {
+      HapticFeedback.mediumImpact();
+    } catch (_) {}
     if (di.sl.isRegistered<SoundService>()) {
       di.sl<SoundService>().playCoinTally(count: 12);
     }
@@ -192,7 +195,9 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
   }
 
   void _handleShare() {
-    HapticFeedback.lightImpact();
+    try {
+      HapticFeedback.lightImpact();
+    } catch (_) {}
     final data = ShareCardData.fromRank(
       userName: widget.user.safeDisplayName,
       userPhotoUrl: widget.user.photoUrl,
@@ -211,10 +216,13 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
+    final accentColor = _accessibleAccent(isDark);
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+
     final cardBg = isMidnight
         ? AppColors.midnightSurface
         : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = _accentColor.withValues(alpha: 0.35);
+    final borderColor = accentColor.withValues(alpha: 0.35);
 
     final now = DateTime.now();
     final bool isCurrentlyVip =
@@ -262,7 +270,7 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
                 border: Border.all(color: borderColor, width: 2.w),
                 boxShadow: [
                   BoxShadow(
-                    color: _accentColor.withValues(alpha: 0.3),
+                    color: accentColor.withValues(alpha: 0.3),
                     blurRadius: 40,
                     spreadRadius: 2,
                     offset: const Offset(0, 10),
@@ -282,20 +290,26 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
                     children: [
                       // Top Close Button
                       Align(
-                        alignment: Alignment.topRight,
-                        child: GestureDetector(
-                          onTap: () => Navigator.of(context).pop(),
-                          child: Container(
-                            padding: EdgeInsets.all(6.r),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: (isDark ? Colors.white : Colors.black)
-                                  .withValues(alpha: 0.08),
-                            ),
-                            child: Icon(
-                              Icons.close_rounded,
-                              size: 18.r,
-                              color: isDark ? Colors.white70 : AppColors.slate700,
+                        alignment: AlignmentDirectional.topEnd,
+                        child: Semantics(
+                          button: true,
+                          label: context.tr('common.close', fallback: 'Close'),
+                          child: GestureDetector(
+                            onTap: () => Navigator.of(context).pop(),
+                            child: Container(
+                              padding: EdgeInsets.all(6.r),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: (isDark ? Colors.white : Colors.black)
+                                    .withValues(alpha: 0.08),
+                              ),
+                              child: Icon(
+                                Icons.close_rounded,
+                                size: 18.r,
+                                color: isDark
+                                    ? Colors.white70
+                                    : AppColors.slate700,
+                              ),
                             ),
                           ),
                         ),
@@ -322,7 +336,7 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
                           fontFamily: 'Outfit',
                           fontSize: 22.sp,
                           fontWeight: FontWeight.w900,
-                          color: _accentColor,
+                          color: accentColor,
                           letterSpacing: 1.1,
                         ),
                       ),
@@ -348,7 +362,7 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
                       if (widget.vipDays > 0) ...[
                         _buildRewardRow(
                           icon: LucideIcons.sparkles,
-                          iconColor: IllustrationColors.premiumGold,
+                          iconColor: goldInk,
                           title: isCurrentlyVip
                               ? '+${widget.vipDays} Days VIP Extended!'
                               : '+${widget.vipDays} Days Full VIP Unlocked!',
@@ -362,8 +376,8 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
 
                       if (widget.coins > 0) ...[
                         _buildRewardRow(
-                          icon: Icons.monetization_on_rounded,
-                          iconColor: AppColors.amber500,
+                          icon: LucideIcons.coins,
+                          iconColor: goldInk,
                           title: '+${widget.coins} Quest Coins',
                           subtitle:
                               'Added directly to your treasury for power-ups & hints',
@@ -377,7 +391,7 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
                         icon: widget.rank == 1
                             ? LucideIcons.trophy
                             : LucideIcons.medal,
-                        iconColor: _accentColor,
+                        iconColor: accentColor,
                         title: widget.rank == 1
                             ? 'Golden Champion Avatar Aura'
                             : (widget.rank <= 3
@@ -406,7 +420,7 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
                           width: double.infinity,
                           height: 52.h,
                           decoration: BoxDecoration(
-                            color: AppColors.indigo500,
+                            color: AppColors.indigo600,
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                           alignment: Alignment.center,

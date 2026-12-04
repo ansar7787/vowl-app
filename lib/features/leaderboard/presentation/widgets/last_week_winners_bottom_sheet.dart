@@ -8,7 +8,6 @@ import 'package:vowl/core/presentation/widgets/user_avatar.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
 import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -202,15 +201,18 @@ class _LastWeekWinnersBottomSheetState
     if (_isClaiming) return;
     setState(() => _isClaiming = true);
 
-    if (di.sl.isRegistered<HapticService>()) {
-      di.sl<HapticService>().selection();
-    }
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      }
+    } catch (_) {}
 
     try {
+      bool claimed = true;
       if (widget.onClaimReward != null) {
         await widget.onClaimReward!(rank, vipDays, coins, targetWeekKey);
       } else {
-        await WeeklyLeagueRewardHelper.claimReward(
+        claimed = await WeeklyLeagueRewardHelper.claimReward(
           context: context,
           user: user,
           rank: rank,
@@ -220,11 +222,13 @@ class _LastWeekWinnersBottomSheetState
           showCelebrationDialog: true,
         );
       }
-      if (mounted) {
+      if (claimed && mounted) {
         setState(() {
           _locallyClaimedWeekKeys.add(targetWeekKey);
         });
       }
+    } catch (_) {
+      // Keep reward unclaimed so user can retry after failure.
     } finally {
       if (mounted) {
         setState(() => _isClaiming = false);
@@ -348,13 +352,13 @@ class _LastWeekWinnersBottomSheetState
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFF59E0B), Color(0xFFD97706)],
+                      colors: AppColors.goldGradient,
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFF59E0B).withValues(alpha: 0.3),
+                        color: AppColors.goldSolid.withValues(alpha: 0.28),
                         blurRadius: 10,
                         offset: const Offset(0, 3),
                       ),
@@ -364,6 +368,13 @@ class _LastWeekWinnersBottomSheetState
                     LucideIcons.trophy,
                     size: 18.sp,
                     color: Colors.white,
+                    shadows: const [
+                      Shadow(
+                        color: AppColors.goldShadow,
+                        offset: Offset(0, 1),
+                        blurRadius: 2,
+                      ),
+                    ],
                   ),
                 ),
                 SizedBox(width: 10.w),
@@ -401,23 +412,29 @@ class _LastWeekWinnersBottomSheetState
                     ],
                   ),
                 ),
-                GestureDetector(
-                  onTap: () {
-                    HapticFeedback.lightImpact();
-                    Navigator.of(context).pop();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.all(6.r),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: (isDark ? Colors.white : Colors.black).withValues(
-                        alpha: 0.06,
+                Semantics(
+                  button: true,
+                  label: context.tr('common.close', fallback: 'Close'),
+                  child: GestureDetector(
+                    onTap: () {
+                      try {
+                        HapticFeedback.lightImpact();
+                      } catch (_) {}
+                      Navigator.of(context).pop();
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(6.r),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: (isDark ? Colors.white : Colors.black).withValues(
+                          alpha: 0.06,
+                        ),
                       ),
-                    ),
-                    child: Icon(
-                      Icons.close_rounded,
-                      size: 18.r,
-                      color: textSecondary,
+                      child: Icon(
+                        Icons.close_rounded,
+                        size: 18.r,
+                        color: textSecondary,
+                      ),
                     ),
                   ),
                 ),
@@ -496,14 +513,16 @@ class _LastWeekWinnersBottomSheetState
             // Got it button
             ScaleButton(
               onTap: () {
-                HapticFeedback.lightImpact();
+                try {
+                  HapticFeedback.lightImpact();
+                } catch (_) {}
                 Navigator.of(context).pop();
               },
               child: Container(
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(vertical: 12.h),
                 decoration: BoxDecoration(
-                  color: AppColors.indigo500,
+                  color: AppColors.indigo600,
                   borderRadius: BorderRadius.circular(14.r),
                 ),
                 alignment: Alignment.center,
@@ -538,22 +557,31 @@ class _LastWeekWinnersBottomSheetState
   }) {
     final Color accentColor;
     final IconData icon;
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final goldGraphic =
+        isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final silverInk = isDark ? AppColors.slate200 : AppColors.slate600;
+    final bronzeInk = isDark
+        ? const Color(0xFFFDBA74)
+        : const Color(0xFFC2410C);
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final liveInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
 
     switch (rank) {
       case 1:
-        accentColor = IllustrationColors.premiumGold;
+        accentColor = goldInk;
         icon = LucideIcons.trophy;
         break;
       case 2:
-        accentColor = const Color(0xFFC0C0C0);
+        accentColor = silverInk;
         icon = LucideIcons.medal;
         break;
       case 3:
-        accentColor = const Color(0xFFCD7F32);
+        accentColor = bronzeInk;
         icon = LucideIcons.award;
         break;
       default:
-        accentColor = AppColors.indigo500;
+        accentColor = indigoInk;
         icon = LucideIcons.zap;
     }
 
@@ -620,7 +648,7 @@ class _LastWeekWinnersBottomSheetState
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.sp,
+                        fontSize: 10.5.sp,
                         fontWeight: FontWeight.w900,
                         color: accentColor,
                         letterSpacing: 0.5,
@@ -642,7 +670,7 @@ class _LastWeekWinnersBottomSheetState
                     SizedBox(height: 2.h),
                     FittedBox(
                       fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -671,9 +699,9 @@ class _LastWeekWinnersBottomSheetState
                             ),
                           ],
                           Icon(
-                            Icons.monetization_on_rounded,
+                            LucideIcons.coins,
                             size: 11.5.sp,
-                            color: const Color(0xFFF59E0B),
+                            color: goldGraphic,
                           ),
                           SizedBox(width: 2.w),
                           Text(
@@ -682,7 +710,7 @@ class _LastWeekWinnersBottomSheetState
                               fontFamily: 'Outfit',
                               fontSize: 10.5.sp,
                               fontWeight: FontWeight.w900,
-                              color: const Color(0xFFF59E0B),
+                              color: goldInk,
                             ),
                           ),
                         ],
@@ -710,9 +738,9 @@ class _LastWeekWinnersBottomSheetState
                     ),
               child: Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(vertical: 9.h),
+                padding: EdgeInsets.symmetric(vertical: 10.h),
                 decoration: BoxDecoration(
-                  color: AppColors.indigo500,
+                  color: AppColors.indigo600,
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 alignment: Alignment.center,
@@ -745,7 +773,7 @@ class _LastWeekWinnersBottomSheetState
                               ),
                             ),
                             Icon(
-                              Icons.monetization_on_rounded,
+                              LucideIcons.coins,
                               size: 12.5.sp,
                               color: const Color(0xFFFDE68A),
                             ),
@@ -769,12 +797,12 @@ class _LastWeekWinnersBottomSheetState
             Container(
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
               decoration: BoxDecoration(
-                color: AppColors.emerald500.withValues(
+                color: liveInk.withValues(
                   alpha: isDark ? 0.18 : 0.12,
                 ),
                 borderRadius: BorderRadius.circular(10.r),
                 border: Border.all(
-                  color: AppColors.emerald500.withValues(alpha: 0.45),
+                  color: liveInk.withValues(alpha: 0.45),
                   width: 1.w,
                 ),
               ),
@@ -789,7 +817,7 @@ class _LastWeekWinnersBottomSheetState
                         fontFamily: 'Outfit',
                         fontSize: 11.5.sp,
                         fontWeight: FontWeight.w900,
-                        color: AppColors.emerald500,
+                        color: liveInk,
                       ),
                     ),
                     if (vipDays > 0) ...[
@@ -799,14 +827,14 @@ class _LastWeekWinnersBottomSheetState
                           fontFamily: 'Outfit',
                           fontSize: 11.5.sp,
                           fontWeight: FontWeight.w900,
-                          color: AppColors.emerald500,
+                          color: liveInk,
                         ),
                       ),
                     ],
                     Icon(
-                      Icons.monetization_on_rounded,
+                      LucideIcons.coins,
                       size: 12.sp,
-                      color: AppColors.emerald500,
+                      color: liveInk,
                     ),
                     SizedBox(width: 2.w),
                     Text(
@@ -815,7 +843,7 @@ class _LastWeekWinnersBottomSheetState
                         fontFamily: 'Outfit',
                         fontSize: 11.5.sp,
                         fontWeight: FontWeight.w900,
-                        color: AppColors.emerald500,
+                        color: liveInk,
                       ),
                     ),
                   ],
@@ -845,25 +873,37 @@ class _LastWeekWinnersBottomSheetState
     final String rankLabel;
     final IconData rankIcon;
     final bool isPodium = rank <= 3;
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final goldGraphic =
+        isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final flameInk = isDark
+        ? const Color(0xFFFB923C)
+        : const Color(0xFFEA580C);
+    final silverInk = isDark ? AppColors.slate200 : AppColors.slate600;
+    final bronzeInk = isDark
+        ? const Color(0xFFFDBA74)
+        : const Color(0xFFC2410C);
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final liveInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
 
     switch (rank) {
       case 1:
-        rankColor = IllustrationColors.premiumGold;
+        rankColor = goldInk;
         rankLabel = '1st';
         rankIcon = LucideIcons.trophy;
         break;
       case 2:
-        rankColor = const Color(0xFFC0C0C0);
+        rankColor = silverInk;
         rankLabel = '2nd';
         rankIcon = LucideIcons.medal;
         break;
       case 3:
-        rankColor = const Color(0xFFCD7F32);
+        rankColor = bronzeInk;
         rankLabel = '3rd';
         rankIcon = LucideIcons.award;
         break;
       default:
-        rankColor = AppColors.indigo500;
+        rankColor = indigoInk;
         rankLabel = '#$rank';
         rankIcon = LucideIcons.zap;
     }
@@ -977,9 +1017,9 @@ class _LastWeekWinnersBottomSheetState
                           'YOU',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 8.5.sp,
+                            fontSize: 10.5.sp,
                             fontWeight: FontWeight.w900,
-                            color: rank == 1 ? Colors.black : Colors.white,
+                            color: Colors.white,
                             letterSpacing: 0.3,
                           ),
                         ),
@@ -994,7 +1034,7 @@ class _LastWeekWinnersBottomSheetState
                     Icon(
                       LucideIcons.flame,
                       size: 11.sp,
-                      color: AppColors.amber500,
+                      color: flameInk,
                     ),
                     SizedBox(width: 3.w),
                     Flexible(
@@ -1022,10 +1062,10 @@ class _LastWeekWinnersBottomSheetState
             Container(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
               decoration: BoxDecoration(
-                color: AppColors.emerald500.withValues(alpha: 0.15),
+                color: liveInk.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(8.r),
                 border: Border.all(
-                  color: AppColors.emerald500.withValues(alpha: 0.4),
+                  color: liveInk.withValues(alpha: 0.4),
                   width: 1,
                 ),
               ),
@@ -1033,9 +1073,9 @@ class _LastWeekWinnersBottomSheetState
                 'Claimed',
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 9.5.sp,
+                  fontSize: 10.5.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.emerald500,
+                  color: liveInk,
                 ),
               ),
             ),
@@ -1043,10 +1083,10 @@ class _LastWeekWinnersBottomSheetState
             Container(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
               decoration: BoxDecoration(
-                color: rankColor.withValues(alpha: 0.15),
+                color: rankColor.withValues(alpha: isDark ? 0.15 : 0.10),
                 borderRadius: BorderRadius.circular(8.r),
                 border: Border.all(
-                  color: rankColor.withValues(alpha: 0.35),
+                  color: rankColor.withValues(alpha: 0.30),
                   width: 1,
                 ),
               ),
@@ -1058,25 +1098,25 @@ class _LastWeekWinnersBottomSheetState
                       '${WeeklyLeagueRewardHelper.getVipDays(rank)}d VIP · ',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 9.5.sp,
+                        fontSize: 10.5.sp,
                         fontWeight: FontWeight.w800,
                         color: rankColor,
                       ),
                     ),
                   ],
                   Icon(
-                    Icons.monetization_on_rounded,
-                    size: 11.sp,
-                    color: const Color(0xFFF59E0B),
+                    LucideIcons.coins,
+                    size: 11.5.sp,
+                    color: goldGraphic,
                   ),
                   SizedBox(width: 2.w),
                   Text(
                     '+${WeeklyLeagueRewardHelper.getCoins(rank)}',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 9.5.sp,
+                      fontSize: 10.5.sp,
                       fontWeight: FontWeight.w900,
-                      color: const Color(0xFFF59E0B),
+                      color: goldInk,
                     ),
                   ),
                 ],
@@ -1163,7 +1203,7 @@ class _LastWeekWinnersBottomSheetState
           _buildTierRow(
             title: '1st Place',
             rank: 1,
-            color: IllustrationColors.premiumGold,
+            color: isDark ? AppColors.goldLight : AppColors.goldInk,
             icon: LucideIcons.trophy,
             isDark: isDark,
             auraBadge: 'Champion Aura',
@@ -1172,7 +1212,7 @@ class _LastWeekWinnersBottomSheetState
           _buildTierRow(
             title: '2nd Place',
             rank: 2,
-            color: const Color(0xFFC0C0C0),
+            color: isDark ? AppColors.slate200 : AppColors.slate600,
             icon: LucideIcons.medal,
             isDark: isDark,
             auraBadge: 'Silver Medal',
@@ -1181,7 +1221,7 @@ class _LastWeekWinnersBottomSheetState
           _buildTierRow(
             title: '3rd Place',
             rank: 3,
-            color: const Color(0xFFCD7F32),
+            color: isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C),
             icon: LucideIcons.award,
             isDark: isDark,
             auraBadge: 'Bronze Podium',
@@ -1190,7 +1230,7 @@ class _LastWeekWinnersBottomSheetState
           _buildTierRow(
             title: 'Ranks 4-10',
             rank: 4,
-            color: AppColors.indigo500,
+            color: isDark ? AppColors.blue300 : AppColors.indigo600,
             icon: LucideIcons.zap,
             isDark: isDark,
             auraBadge: 'Finisher Ribbon',
@@ -1248,7 +1288,9 @@ class _LastWeekWinnersBottomSheetState
       decoration: BoxDecoration(
         color: color.withValues(alpha: isDark ? 0.12 : 0.08),
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: color.withValues(alpha: 0.25)),
+        border: Border.all(
+          color: color.withValues(alpha: 0.25),
+        ),
       ),
       child: Row(
         children: [
@@ -1267,7 +1309,7 @@ class _LastWeekWinnersBottomSheetState
           Expanded(
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -1276,25 +1318,29 @@ class _LastWeekWinnersBottomSheetState
                       '${vipDays}d VIP · ',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.sp,
+                        fontSize: 10.5.sp,
                         fontWeight: FontWeight.w700,
                         color: isDark ? Colors.white70 : AppColors.slate700,
                       ),
                     ),
                   ],
                   Icon(
-                    Icons.monetization_on_rounded,
+                    LucideIcons.coins,
                     size: 11.5.sp,
-                    color: const Color(0xFFF59E0B),
+                    color: isDark
+                        ? AppColors.goldLight
+                        : AppColors.goldSolid,
                   ),
                   SizedBox(width: 2.w),
                   Text(
                     '+$coins',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 10.sp,
+                      fontSize: 10.5.sp,
                       fontWeight: FontWeight.w900,
-                      color: const Color(0xFFF59E0B),
+                      color: isDark
+                          ? AppColors.goldLight
+                          : AppColors.goldInk,
                     ),
                   ),
                   if (auraBadge != null) ...[
@@ -1302,7 +1348,7 @@ class _LastWeekWinnersBottomSheetState
                       ' · $auraBadge',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.sp,
+                        fontSize: 10.5.sp,
                         fontWeight: FontWeight.w700,
                         color: isDark ? Colors.white70 : AppColors.slate700,
                       ),

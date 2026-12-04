@@ -30,6 +30,13 @@ class PremiumPlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final accentColor = plan.getColorFromHex();
+    final isLightAccent = accentColor.computeLuminance() > 0.18;
+    final textAccent = (!isDark && isLightAccent)
+        ? AppColors.slate900
+        : accentColor;
+    final tagForegroundColor = isLightAccent
+        ? AppColors.slate900
+        : Colors.white;
     final isGooglePlay = googlePlayPrice != null;
 
     final currencyFormat = NumberFormat.simpleCurrency(
@@ -153,7 +160,7 @@ class PremiumPlanCard extends StatelessWidget {
                                     fontFamily: 'Outfit',
                                     color: isDark
                                         ? Colors.white60
-                                        : Colors.black54,
+                                        : AppColors.slate600,
                                     fontSize: 12.sp,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -179,9 +186,7 @@ class PremiumPlanCard extends StatelessWidget {
                                         '$pricePerDayFormatted/${context.tr('premium.per_day', fallback: 'day')}$chaiSuffix',
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
-                                          color: accentColor.withValues(
-                                            alpha: 0.9,
-                                          ),
+                                          color: textAccent,
                                           fontSize: 11.sp,
                                           fontWeight: FontWeight.w700,
                                         ),
@@ -210,13 +215,13 @@ class PremiumPlanCard extends StatelessWidget {
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
                                       color: isDark
-                                          ? Colors.white30
-                                          : Colors.black38,
+                                          ? AppColors.slate400
+                                          : AppColors.slate600,
                                       fontSize: 14.sp,
                                       decoration: TextDecoration.lineThrough,
                                       decorationColor: isDark
-                                          ? Colors.white54
-                                          : Colors.black54,
+                                          ? AppColors.slate400
+                                          : AppColors.slate600,
                                     ),
                                   ),
                                 ),
@@ -254,7 +259,9 @@ class PremiumPlanCard extends StatelessWidget {
                                     '${context.tr('premium.save', fallback: 'Save')} $savingsPercent%',
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      color: AppColors.emerald500,
+                                      color: isDark
+                                          ? AppColors.emerald400
+                                          : const Color(0xFF047857),
                                       fontSize: 9.sp,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: 0.5,
@@ -282,12 +289,7 @@ class PremiumPlanCard extends StatelessWidget {
                               vertical: 6.h,
                             ),
                             decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  accentColor,
-                                  accentColor.withValues(alpha: 0.8),
-                                ],
-                              ),
+                              color: accentColor,
                               borderRadius: BorderRadius.circular(20.r),
                               boxShadow: [
                                 BoxShadow(
@@ -303,7 +305,7 @@ class PremiumPlanCard extends StatelessWidget {
                                 plan.tag,
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  color: Colors.white,
+                                  color: tagForegroundColor,
                                   fontSize: 10.sp,
                                   fontWeight: FontWeight.bold,
                                   letterSpacing: 1,

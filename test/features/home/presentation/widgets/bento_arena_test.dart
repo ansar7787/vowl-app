@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -66,6 +68,7 @@ void main() {
     required UserEntity user,
     bool collapsed = true,
     ThemeMode themeMode = ThemeMode.dark,
+    bool isMidnight = false,
     double width = 390,
     double height = 844,
   }) {
@@ -99,7 +102,9 @@ void main() {
         routerConfig: router,
         themeMode: themeMode,
         theme: ThemeData.light(),
-        darkTheme: ThemeData.dark(),
+        darkTheme: ThemeData.dark().copyWith(
+          scaffoldBackgroundColor: isMidnight ? Colors.black : null,
+        ),
       ),
     );
   }
@@ -122,6 +127,7 @@ void main() {
     ),
     bool collapsed = true,
     ThemeMode themeMode = ThemeMode.dark,
+    bool isMidnight = false,
     double width = 390,
     double height = 1200,
   }) async {
@@ -135,6 +141,7 @@ void main() {
         user: user,
         collapsed: collapsed,
         themeMode: themeMode,
+        isMidnight: isMidnight,
         width: width,
         height: height,
       ),
@@ -308,5 +315,99 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('Vocabulary Arena'), findsOneWidget);
     });
+  });
+
+  group('BentoArena - Spacing, Contrast & Midnight Token Alignment', () {
+    testWidgets(
+      'maintains exact 12.h gap above Discipline Bubble Dock without double-stacking',
+      (tester) async {
+        await pumpSubject(tester, user: baseUser);
+
+        final writingCellFinder = find
+            .ancestor(
+              of: find.text('Writing'),
+              matching: find.byType(ScaleButton),
+            )
+            .first;
+        final writingBottom = tester.getBottomLeft(writingCellFinder).dy;
+
+        final dockContainerFinder = find
+            .ancestor(
+              of: find.text('More Arenas'),
+              matching: find.byType(Container),
+            )
+            .first;
+        final dockTop = tester.getTopLeft(dockContainerFinder).dy;
+
+        expect(dockTop - writingBottom, closeTo(12.0, 0.5));
+      },
+    );
+
+    testWidgets(
+      'unifies Discipline Bubble Dock surface across Dark, Midnight, and Light modes',
+      (tester) async {
+        await pumpSubject(tester, user: baseUser, themeMode: ThemeMode.dark);
+        final darkDock = tester.widget<Container>(
+          find
+              .ancestor(
+                of: find.text('More Arenas'),
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        expect(
+          (darkDock.decoration! as BoxDecoration).color,
+          const Color(0xFF131A29),
+        );
+
+        await pumpSubject(
+          tester,
+          user: baseUser,
+          themeMode: ThemeMode.dark,
+          isMidnight: true,
+        );
+        final midnightDock = tester.widget<Container>(
+          find
+              .ancestor(
+                of: find.text('More Arenas'),
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        expect(
+          (midnightDock.decoration! as BoxDecoration).color,
+          AppColors.midnightSurface,
+        );
+
+        await pumpSubject(tester, user: baseUser, themeMode: ThemeMode.light);
+        final lightDock = tester.widget<Container>(
+          find
+              .ancestor(
+                of: find.text('More Arenas'),
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        final lightBorder =
+            (lightDock.decoration! as BoxDecoration).border! as Border;
+        expect(lightBorder.top.color, AppColors.slate200);
+      },
+    );
+
+    testWidgets(
+      'uses accessible contrast-lifted category tints in dark mode',
+      (tester) async {
+        await pumpSubject(tester, user: baseUser, themeMode: ThemeMode.dark);
+
+        final focusText = tester.widget<Text>(find.text('CURRENT FOCUS'));
+        final focusColor = focusText.style!.color!;
+        expect(focusColor.computeLuminance(), greaterThan(0.30));
+
+        final seeAllText = tester.widget<Text>(
+          find.text('See All 9 Categories'),
+        );
+        expect(seeAllText.style!.color, AppColors.indigo400);
+      },
+    );
   });
 }

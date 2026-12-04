@@ -14,7 +14,7 @@ import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -251,6 +251,18 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
 
   @override
   Widget build(BuildContext context) {
+    final currentUserId = context.select<AuthBloc, String?>(
+      (bloc) => bloc.state.user?.id,
+    );
+    if (currentUserId != _lastUserId) {
+      _lastUserId = currentUserId;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(() => _isClaimedLocally = false);
+        _verifyLocalClaimStatus();
+      });
+    }
+
     final isRewardAvailable = context.select<EconomyBloc, bool>(
       (bloc) => bloc.state.isDailyRewardAvailable,
     );
@@ -261,10 +273,15 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
       return const SizedBox.shrink();
     }
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
+    _collapseController.duration = reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 380);
+    final goldAccent = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final goldGraphic = isDark ? AppColors.goldLight : AppColors.goldSolid;
 
     // Main Card Widget wrapped in Semantics for accessibility
     Widget cardContent = Semantics(
@@ -281,7 +298,7 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
         decoration: BoxDecoration(
           color: isMidnight
               ? AppColors.midnightSurface
-              : (isDark ? const Color(0xFF131A29) : Colors.white),
+              : (isDark ? const Color(0xFF131A29) : tokens.surface),
           gradient: isDark
               ? LinearGradient(
                   colors: isMidnight
@@ -294,10 +311,10 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
             color: isMidnight
-                ? Colors.white.withValues(alpha: 0.12)
+                ? Colors.white.withValues(alpha: 0.14)
                 : (isDark
                       ? Colors.white.withValues(alpha: 0.08)
-                      : AppColors.slate200),
+                      : tokens.border),
             width: 1.0,
           ),
         ),
@@ -305,18 +322,18 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
           alignment: Alignment.center,
           clipBehavior: Clip.none,
           children: [
-            // Subtle warm glow accent along the left edge
-            Positioned(
-              left: 0,
+            // Subtle warm glow accent along the leading edge
+            PositionedDirectional(
+              start: 0,
               top: 0,
               bottom: 0,
               child: Container(
                 width: 3.5.r,
                 decoration: BoxDecoration(
-                  color: AppColors.amber500,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(20.r),
-                    bottomLeft: Radius.circular(20.r),
+                  color: AppColors.goldSolid,
+                  borderRadius: BorderRadiusDirectional.only(
+                    topStart: Radius.circular(20.r),
+                    bottomStart: Radius.circular(20.r),
                   ),
                 ),
               ),
@@ -328,8 +345,8 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
               onTap: _handleClaim,
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: AppSpacing.cardCompact,
-                  vertical: 8.h,
+                  horizontal: AppSpacing.card,
+                  vertical: 10.h,
                 ),
                 child: Row(
                   children: [
@@ -338,19 +355,19 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                       width: 34.r,
                       height: 34.r,
                       decoration: BoxDecoration(
-                        color: AppColors.amber500.withValues(
+                        color: AppColors.goldSolid.withValues(
                           alpha: isDark ? 0.16 : 0.10,
                         ),
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppColors.amber500.withValues(alpha: 0.35),
+                          color: goldGraphic.withValues(alpha: 0.45),
                           width: 1,
                         ),
                       ),
                       child: Center(
                         child: Icon(
                           LucideIcons.gift,
-                          color: AppColors.amber500,
+                          color: goldGraphic,
                           size: 16.r,
                         ),
                       ),
@@ -381,20 +398,18 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                                     fontFamily: 'Outfit',
                                     fontSize: 13.sp,
                                     fontWeight: FontWeight.w800,
-                                    color: isDark
-                                        ? Colors.white
-                                        : AppColors.slate900,
+                                    color: tokens.textPrimary,
                                     letterSpacing: 0.4,
                                   ),
                                   maxLines: 1,
-                                  minFontSize: 9,
+                                  minFontSize: 10,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                               SizedBox(width: 4.w),
                               Icon(
                                 LucideIcons.sparkles,
-                                color: AppColors.amber500,
+                                color: goldGraphic,
                                 size: 11.r,
                               ),
                             ],
@@ -414,13 +429,11 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                                   ? FontWeight.w800
                                   : FontWeight.w500,
                               color: _awardedCoins != null
-                                  ? AppColors.amber500
-                                  : (isDark
-                                        ? AppColors.slate400
-                                        : AppColors.slate600),
+                                  ? goldAccent
+                                  : tokens.textSecondary,
                             ),
                             maxLines: 1,
-                            minFontSize: 9,
+                            minFontSize: 10,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ],
@@ -438,17 +451,14 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                         ),
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
-                            colors: [
-                              IllustrationColors.warmOrange,
-                              AppColors.amber500,
-                            ],
+                            colors: AppColors.goldGradient,
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           ),
                           borderRadius: BorderRadius.circular(12.r),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.amber500.withValues(alpha: 0.3),
+                              color: AppColors.goldSolid.withValues(alpha: 0.30),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -458,7 +468,14 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                             ? Icon(
                                 LucideIcons.check,
                                 size: 14.r,
-                                color: Colors.black,
+                                color: Colors.white,
+                                shadows: const [
+                                  Shadow(
+                                    color: AppColors.goldShadow,
+                                    offset: Offset(0, 1),
+                                    blurRadius: 2,
+                                  ),
+                                ],
                               )
                             : Text(
                                 context.tr(
@@ -469,7 +486,14 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                                   fontFamily: 'Outfit',
                                   fontSize: 11.5.sp,
                                   fontWeight: FontWeight.w900,
-                                  color: Colors.black,
+                                  color: Colors.white,
+                                  shadows: const [
+                                    Shadow(
+                                      color: AppColors.goldShadow,
+                                      offset: Offset(0, 1),
+                                      blurRadius: 2,
+                                    ),
+                                  ],
                                   letterSpacing: 0.8,
                                 ),
                               ),

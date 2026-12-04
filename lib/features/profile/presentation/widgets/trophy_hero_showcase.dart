@@ -67,10 +67,11 @@ class TrophyHeroShowcase extends StatelessWidget {
                 height: 5.r,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.gold,
+                  color: isDark ? AppColors.gold : AppColors.amber500,
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.gold.withValues(alpha: 0.6),
+                      color: (isDark ? AppColors.gold : AppColors.amber500)
+                          .withValues(alpha: 0.5),
                       blurRadius: 4,
                       spreadRadius: 1,
                     ),
@@ -182,7 +183,9 @@ class TrophyHeroShowcase extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
-        Haptics.vibrate(HapticsType.light);
+        try {
+          Haptics.vibrate(HapticsType.light).catchError((_) {});
+        } catch (_) {}
         TrophyDossierSheet.show(
           context: context,
           metadata: metadata,
@@ -205,7 +208,7 @@ class TrophyHeroShowcase extends StatelessWidget {
                 fontSize: isMain ? 8.5.sp : 8.sp,
                 fontWeight: FontWeight.w900,
                 color: isMain
-                    ? AppColors.gold
+                    ? (isDark ? AppColors.gold : AppColors.slate900)
                     : (isDark ? Colors.white70 : AppColors.slate700),
                 letterSpacing: 1.0,
               ),
@@ -247,12 +250,13 @@ class TrophyHeroShowcase extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(6.r),
               color: isMain
-                  ? AppColors.gold
+                  ? (isDark ? AppColors.gold : AppColors.amber400)
                   : (isDark ? const Color(0xFF1E293B) : AppColors.slate300),
               boxShadow: [
                 if (isMain)
                   BoxShadow(
-                    color: AppColors.gold.withValues(alpha: 0.35),
+                    color: (isDark ? AppColors.gold : AppColors.amber400)
+                        .withValues(alpha: 0.35),
                     blurRadius: 10,
                     offset: const Offset(0, 2),
                   ),
@@ -274,7 +278,7 @@ class TrophyHeroShowcase extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 8.sp,
             fontWeight: FontWeight.w800,
-            color: isDark ? Colors.white30 : Colors.black26,
+            color: isDark ? AppColors.slate400 : AppColors.slate600,
           ),
         ),
         SizedBox(height: 6.h),
@@ -296,7 +300,7 @@ class TrophyHeroShowcase extends StatelessWidget {
           child: Center(
             child: Icon(
               Icons.add_rounded,
-              color: isDark ? Colors.white24 : Colors.black26,
+              color: isDark ? AppColors.slate400 : AppColors.slate600,
               size: 20.r,
             ),
           ),
@@ -308,7 +312,7 @@ class TrophyHeroShowcase extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 8.5.sp,
             fontWeight: FontWeight.w700,
-            color: isDark ? Colors.white30 : Colors.black38,
+            color: isDark ? AppColors.slate400 : AppColors.slate600,
           ),
         ),
         SizedBox(height: 4.h),

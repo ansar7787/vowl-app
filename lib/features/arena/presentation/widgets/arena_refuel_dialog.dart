@@ -100,12 +100,12 @@ class ArenaRefuelDialog extends StatelessWidget {
                   width: 48.r,
                   height: 48.r,
                   decoration: BoxDecoration(
-                    color: AppColors.amber500.withValues(
+                    color: AppColors.goldSolid.withValues(
                       alpha: isDark ? 0.16 : 0.12,
                     ),
                     borderRadius: BorderRadius.circular(14.r),
                     border: Border.all(
-                      color: AppColors.amber500.withValues(alpha: 0.30),
+                      color: AppColors.goldSolid.withValues(alpha: 0.35),
                       width: 1.0,
                     ),
                   ),
@@ -113,7 +113,7 @@ class ArenaRefuelDialog extends StatelessWidget {
                     child: Icon(
                       LucideIcons.coins,
                       size: 24.r,
-                      color: isDark ? AppColors.amber400 : AppColors.amber600,
+                      color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                     ),
                   ),
                 ),
@@ -178,8 +178,8 @@ class ArenaRefuelDialog extends StatelessWidget {
                               fontSize: 15.sp,
                               fontWeight: FontWeight.w800,
                               color: isDark
-                                  ? AppColors.amber400
-                                  : AppColors.amber600,
+                                  ? AppColors.goldLight
+                                  : AppColors.goldInk,
                             ),
                           ),
                         ],

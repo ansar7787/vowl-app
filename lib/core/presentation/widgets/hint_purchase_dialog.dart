@@ -46,7 +46,9 @@ class HintPurchaseDialog {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (user.coins < cost) {
-      di.sl<HapticService>().light();
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().light();
+      }
       CustomSnackBar.show(
         context: context,
         message: context.tr(
@@ -77,12 +79,12 @@ class HintPurchaseDialog {
                 Container(
                   padding: EdgeInsets.all(20.r),
                   decoration: BoxDecoration(
-                    color: AppColors.amber500.withValues(alpha: 0.1),
+                    color: AppColors.goldSolid.withValues(alpha: 0.12),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.lightbulb_rounded,
-                    color: AppColors.amber500,
+                    color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                     size: 40.r,
                   ),
                 ).animate().scale(delay: 100.ms).fadeIn(),
@@ -107,7 +109,7 @@ class HintPurchaseDialog {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 14.sp,
-                    color: isDark ? Colors.white70 : AppColors.slate500,
+                    color: isDark ? Colors.white70 : AppColors.slate600,
                     height: 1.5,
                   ),
                 ),
@@ -127,7 +129,7 @@ class HintPurchaseDialog {
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontWeight: FontWeight.w800,
-                            color: isDark ? Colors.white38 : AppColors.slate400,
+                            color: isDark ? Colors.white60 : AppColors.slate600,
                             letterSpacing: 1,
                           ),
                         ),
@@ -154,7 +156,7 @@ class HintPurchaseDialog {
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontWeight: FontWeight.w900,
-                            color: Colors.white,
+                            color: AppColors.slate900,
                             letterSpacing: 1,
                           ),
                         ),

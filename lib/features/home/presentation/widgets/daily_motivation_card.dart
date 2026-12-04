@@ -1,35 +1,126 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' as intl;
+import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
-import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/home/presentation/widgets/bento_arena.dart';
 
-/// Lifecycle of the daily hoot content.
+/// Lifecycle of the daily calendar note content.
 enum _HootStatus { loading, ready, fallback }
 
-/// Daily motivation card presenting linguistic tips, calendar trivia, and language notes.
+/// Daily editorial card presenting linguistic tips, date-reading notes, and
+/// contextual curriculum links at the bottom of the Home dashboard.
 ///
-/// Styled as an editorial journal card with:
-/// - Real calendar date and curated theme tags.
-/// - Left-aligned, readable typography with zero clipping and zero ellipses.
-/// - Dynamic topic practice navigation with haptic feedback.
+/// Features:
+/// - Loads `assets/curriculum/calendar/vowl_calendar.json` with date-specific,
+///   annual, and monthly rotation, refreshing cleanly at midnight and resume.
+/// - Maps every calendar theme/title accurately to a real [QuestType] pillar
+///   (Grammar, Reading, Roleplay, Vocabulary, etc.) instead of falling through
+///   to dead branches.
+/// - Aligns with Vowl's `22.r` geometry, [AppColorTokens] (`context.tokens`),
+///   `>= 10.5.sp` typography, WCAG-AA dark/light contrast, RTL directionality,
+///   and shared [ShimmerLoading] placeholders.
 class DailyMotivationCard extends StatefulWidget {
-  /// Current consecutive day streak tally.
-  final int streakCount;
+  /// Creates a [DailyMotivationCard].
+  const DailyMotivationCard({super.key});
 
-  /// Creates a [DailyMotivationCard] for [streakCount].
-  const DailyMotivationCard({super.key, required this.streakCount});
+  /// Resolves the calendar topic title/body into a real curriculum [QuestType].
+  ///
+  /// Covers explicit skill names first, then every monthly, annual, and
+  /// date-specific theme from `vowl_calendar.json`, defaulting to
+  /// [QuestType.reading] for date-comprehension trivia.
+  @visibleForTesting
+  static QuestType resolveTargetCategory(String title, [String body = '']) {
+    final normalizedTitle = title.toLowerCase();
+    final normalizedBody = body.toLowerCase();
+
+    if (normalizedTitle.contains('vocabulary') ||
+        normalizedTitle.contains('word') ||
+        normalizedTitle.contains('short form') ||
+        normalizedTitle.contains('abbreviation')) {
+      return QuestType.vocabulary;
+    }
+    if (normalizedTitle.contains('grammar') ||
+        normalizedTitle.contains('format') ||
+        normalizedTitle.contains('rule') ||
+        normalizedTitle.contains('order') ||
+        normalizedTitle.contains('day or month') ||
+        normalizedTitle.contains('date vs weekday') ||
+        normalizedTitle.contains('weekday and date') ||
+        normalizedTitle.contains('relative date') ||
+        normalizedTitle.contains('update the year') ||
+        normalizedTitle.contains('dates and days')) {
+      return QuestType.grammar;
+    }
+    if (normalizedTitle.contains('counting') ||
+        normalizedTitle.contains('deadline')) {
+      return QuestType.reading;
+    }
+    if (normalizedTitle.contains('roleplay') ||
+        normalizedTitle.contains('conversation') ||
+        normalizedTitle.contains('appointment') ||
+        normalizedTitle.contains('school and work') ||
+        normalizedTitle.contains('conflict') ||
+        normalizedTitle.contains('recurring') ||
+        normalizedTitle.contains('planning') ||
+        normalizedTitle.contains('thursday')) {
+      return QuestType.roleplay;
+    }
+    if (normalizedTitle.contains('writing') ||
+        normalizedTitle.contains('write') ||
+        normalizedTitle.contains('comma')) {
+      return QuestType.writing;
+    }
+    if (normalizedTitle.contains('speaking') ||
+        normalizedTitle.contains('speak')) {
+      return QuestType.speaking;
+    }
+    if (normalizedTitle.contains('listening') ||
+        normalizedTitle.contains('listen')) {
+      return QuestType.listening;
+    }
+    if (normalizedTitle.contains('accent') ||
+        normalizedTitle.contains('pronunciation')) {
+      return QuestType.accent;
+    }
+    if (normalizedTitle.contains('reading') ||
+        normalizedTitle.contains('month') ||
+        normalizedTitle.contains('week') ||
+        normalizedTitle.contains('year') ||
+        normalizedTitle.contains('date') ||
+        normalizedTitle.contains('day') ||
+        normalizedTitle.contains('calendar')) {
+      return QuestType.reading;
+    }
+
+    if (normalizedBody.contains('short form') ||
+        normalizedBody.contains('meaning')) {
+      return QuestType.vocabulary;
+    }
+    if (normalizedBody.contains('comma') ||
+        normalizedBody.contains('capital letter')) {
+      return QuestType.grammar;
+    }
+
+    return QuestType.reading;
+  }
 
   @override
   State<DailyMotivationCard> createState() => _DailyMotivationCardState();
@@ -50,7 +141,7 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
   static const String _fallbackQuote =
       "A day name and a date are different things: 'Monday' is the weekday, "
       "and 'March 9' tells you which Monday.";
-  static const String _fallbackTitle = "Calendar Tip";
+  static const String _fallbackTitle = 'Calendar Tip';
 
   bool _initialized = false;
 
@@ -59,7 +150,7 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
     super.initState();
     _entranceController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 400),
+      duration: const Duration(milliseconds: 350),
     );
     _fadeIn = CurvedAnimation(
       parent: _entranceController,
@@ -125,9 +216,18 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
 
   String _formatToday(String locale, DateTime now) {
     try {
-      return DateFormat('EEEE, d MMM', locale).format(now);
+      return intl.DateFormat('EEEE, d MMM', locale).format(now);
     } catch (_) {
-      return DateFormat('EEEE, d MMM', 'en').format(now);
+      return intl.DateFormat('EEEE, d MMM', 'en').format(now);
+    }
+  }
+
+  void _revealContent() {
+    if (!mounted) return;
+    if (VowlMotion.shouldReduceMotion(context)) {
+      _entranceController.value = 1.0;
+    } else {
+      _entranceController.forward();
     }
   }
 
@@ -180,7 +280,7 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
       _hootTitle.value = title ?? _fallbackTitle;
       _hootText.value = (text == null || text.isEmpty) ? _fallbackQuote : text;
       _status.value = foundNothing ? _HootStatus.fallback : _HootStatus.ready;
-      _entranceController.forward();
+      _revealContent();
     } catch (e, stack) {
       if (kDebugMode) {
         debugPrint(
@@ -191,39 +291,46 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
       _hootTitle.value = _fallbackTitle;
       _hootText.value = _fallbackQuote;
       _status.value = _HootStatus.fallback;
-      _entranceController.forward();
+      _revealContent();
     }
   }
 
-  void _handleNavigation() {
+  Color _accessibleAccent(Color base, bool isDark) {
+    final hsl = HSLColor.fromColor(base);
+    if (isDark) {
+      return hsl
+          .withLightness(math.max(hsl.lightness, 0.72))
+          .withSaturation(math.min(hsl.saturation, 0.85))
+          .toColor();
+    }
+    return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
+  }
+
+  String _localizedCategoryDisplay(BuildContext context, QuestType type) {
+    final key = type == QuestType.eliteMastery ? 'elite' : type.name;
+    final fallback = BentoArena.formatCategoryTitle(type);
+    final raw = context.tr('categories.$key', fallback: fallback).trim();
+    if (raw.isEmpty) return fallback;
+    return raw
+        .split(' ')
+        .where((w) => w.isNotEmpty)
+        .map((w) => w[0].toUpperCase() + w.substring(1).toLowerCase())
+        .join(' ');
+  }
+
+  void _triggerSelectionHaptic() {
     try {
       di.sl<HapticService>().selection();
     } catch (_) {
       HapticFeedback.lightImpact();
     }
+  }
 
-    final title = _hootTitle.value?.toLowerCase() ?? '';
-    String route = AppRouter.libraryRoute;
-
-    if (title.contains('vocabulary') || title.contains('word')) {
-      route = '${AppRouter.categoryGamesRoute}?category=vocabulary';
-    } else if (title.contains('grammar')) {
-      route = '${AppRouter.categoryGamesRoute}?category=grammar';
-    } else if (title.contains('reading')) {
-      route = '${AppRouter.categoryGamesRoute}?category=reading';
-    } else if (title.contains('writing')) {
-      route = '${AppRouter.categoryGamesRoute}?category=writing';
-    } else if (title.contains('speaking') || title.contains('speak')) {
-      route = '${AppRouter.categoryGamesRoute}?category=speaking';
-    } else if (title.contains('listening') || title.contains('listen')) {
-      route = '${AppRouter.categoryGamesRoute}?category=listening';
-    } else if (title.contains('accent') || title.contains('pronunciation')) {
-      route = '${AppRouter.categoryGamesRoute}?category=accent';
-    } else if (title.contains('roleplay') || title.contains('conversation')) {
-      route = '${AppRouter.categoryGamesRoute}?category=roleplay';
-    }
-
-    context.push(route);
+  void _handleNavigation(QuestType targetCategory) {
+    _triggerSelectionHaptic();
+    context.push(
+      '${AppRouter.categoryGamesRoute}?category=${Uri.encodeQueryComponent(targetCategory.name)}',
+    );
   }
 
   @override
@@ -231,323 +338,368 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
     return ListenableBuilder(
       listenable: Listenable.merge([_hootTitle, _hootText, _status]),
       builder: (context, _) {
-        final theme = Theme.of(context);
-        final isDark = theme.brightness == Brightness.dark;
-        final isMidnight =
-            isDark && theme.scaffoldBackgroundColor == Colors.black;
+        final tokens = context.tokens;
+        final isDark = context.isDark;
+        final isMidnight = context.isMidnight;
+        final cardBorderColor = isMidnight
+            ? Colors.white.withValues(alpha: 0.12)
+            : (isDark ? Colors.white.withValues(alpha: 0.08) : tokens.border);
+
+        final cardDecoration = BoxDecoration(
+          color: tokens.surface,
+          gradient: isDark
+              ? LinearGradient(
+                  colors: isMidnight
+                      ? const [Color(0xFF0B0F19), Color(0xFF060910)]
+                      : const [Color(0xFF131A29), Color(0xFF0D1320)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )
+              : null,
+          borderRadius: BorderRadius.circular(22.r),
+          border: Border.all(color: cardBorderColor, width: 1.0),
+          boxShadow: [
+            if (!isDark)
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.03),
+                blurRadius: 10,
+                offset: const Offset(0, 3),
+              ),
+          ],
+        );
+
+        if (_status.value == _HootStatus.loading) {
+          return RepaintBoundary(
+            child: _buildCardSkeleton(cardDecoration),
+          );
+        }
+
+        final isRtl = Directionality.of(context) == TextDirection.rtl;
         final locale = Localizations.localeOf(context).toString();
         final now = DateTime.now();
         final dateString = _formatToday(locale, now);
         final title = _hootTitle.value ?? _fallbackTitle;
-        final quoteText = _hootText.value ?? _fallbackQuote;
+        final noteText = _hootText.value ?? _fallbackQuote;
 
-        return Semantics(
-          button: true,
-          label: '$title. $quoteText. Double tap to explore topic.',
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(16.r),
-            decoration: BoxDecoration(
-              color: isMidnight
-                  ? AppColors.midnightSurface
-                  : (isDark ? const Color(0xFF111827) : Colors.white),
-              borderRadius: BorderRadius.circular(20.r),
-              border: Border.all(
-                color: isMidnight
-                    ? Colors.white.withValues(alpha: 0.12)
-                    : (isDark
-                          ? Colors.white.withValues(alpha: 0.08)
-                          : AppColors.slate100),
-                width: 1.r,
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // 1. Header Row: Date & Topic Tag
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        final targetCategory = DailyMotivationCard.resolveTargetCategory(
+          title,
+          noteText,
+        );
+        final baseCategoryColor = CategoryColors.forCategory(
+          targetCategory.name,
+        );
+        final accentColor = _accessibleAccent(baseCategoryColor, isDark);
+
+        final practiceWord = context.tr(
+          'antonym_search_ui.practice_title',
+          fallback: 'Practice',
+        );
+        final categoryDisplay = _localizedCategoryDisplay(
+          context,
+          targetCategory,
+        );
+        final ctaLabel = '$practiceWord $categoryDisplay';
+        final footerNoteLabel = context.tr(
+          'home.hoot_of_wisdom',
+          fallback: 'Hoot of Wisdom',
+        );
+
+        return RepaintBoundary(
+          child: Semantics(
+            container: true,
+            explicitChildNodes: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _handleNavigation(targetCategory),
+              child: Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(16.r),
+                decoration: cardDecoration,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Date Badge
-                    Expanded(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.calendar_today_rounded,
-                            size: 13.r,
-                            color: isDark
-                                ? const Color(0xFF94A3B8)
-                                : const Color(0xFF64748B),
+                    // 1. Header Row: Date & Topic Pill (both overflow-guarded)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Flexible(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.calendar_today_rounded,
+                                size: 13.5.r,
+                                color: tokens.textSecondary,
+                              ),
+                              SizedBox(width: 6.w),
+                              Flexible(
+                                child: Text(
+                                  dateString,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: tokens.textSecondary,
+                                    letterSpacing: -0.1,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           ),
-                          SizedBox(width: 6.w),
-                          Flexible(
-                            child: Text(
-                              dateString,
+                        ),
+                        SizedBox(width: 8.w),
+                        Flexible(
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 8.5.w,
+                              vertical: 3.5.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: accentColor.withValues(
+                                alpha: isDark ? 0.16 : 0.09,
+                              ),
+                              borderRadius: BorderRadius.circular(100.r),
+                              border: Border.all(
+                                color: accentColor.withValues(
+                                  alpha: isDark ? 0.32 : 0.22,
+                                ),
+                                width: 1.r,
+                              ),
+                            ),
+                            child: AutoSizeText(
+                              title.toUpperCase(),
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 11.5.sp,
-                                fontWeight: FontWeight.w700,
-                                color: isDark
-                                    ? const Color(0xFF94A3B8)
-                                    : const Color(0xFF64748B),
-                                letterSpacing: -0.1,
+                                fontSize: 10.5.sp,
+                                fontWeight: FontWeight.w800,
+                                color: accentColor,
+                                letterSpacing: 0.5,
                               ),
                               maxLines: 1,
+                              minFontSize: 9,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                        ],
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(height: 12.h),
+
+                    // 2. Editorial Note Body
+                    FadeTransition(
+                      opacity: _fadeIn,
+                      child: Text(
+                        noteText,
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.5.sp,
+                          fontWeight: FontWeight.w600,
+                          height: 1.45,
+                          color: tokens.textPrimary,
+                        ),
+                        softWrap: true,
                       ),
                     ),
 
-                    SizedBox(width: 8.w),
+                    SizedBox(height: 14.h),
 
-                    // Topic Pill
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 7.w,
-                        vertical: 2.5.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.indigo500.withValues(
-                          alpha: isDark ? 0.18 : 0.10,
-                        ),
-                        borderRadius: BorderRadius.circular(6.r),
-                        border: Border.all(
-                          color: AppColors.indigo500.withValues(
-                            alpha: isDark ? 0.32 : 0.20,
+                    // 3. Footer Row: Companion Mascot Identity & Category CTA
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Semantics(
+                                button: true,
+                                label: context.tr(
+                                  'home.mascot_semantics_label',
+                                  fallback: 'Companion mascot: {0}',
+                                  args: [footerNoteLabel],
+                                ),
+                                child: VowlBuddyBadge(
+                                  size: 26.r,
+                                  mascotSize: 19.r,
+                                  onTap: () {
+                                    _triggerSelectionHaptic();
+                                    context.push(AppRouter.vowlMascotRoute);
+                                  },
+                                ),
+                              ),
+                              SizedBox(width: 8.w),
+                              Flexible(
+                                child: Text(
+                                  footerNoteLabel,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 11.5.sp,
+                                    fontWeight: FontWeight.w600,
+                                    color: tokens.textSecondary,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           ),
-                          width: 1.r,
                         ),
-                      ),
-                      child: Text(
-                        title.toUpperCase(),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 9.5.sp,
-                          fontWeight: FontWeight.w800,
-                          color: isDark
-                              ? const Color(0xFFA5B4FC)
-                              : const Color(0xFF4F46E5),
-                          letterSpacing: 0.6,
+                        SizedBox(width: 8.w),
+                        Semantics(
+                          button: true,
+                          label: '$ctaLabel. $title.',
+                          child: ScaleButton(
+                            onTap: () => _handleNavigation(targetCategory),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 11.w,
+                                vertical: 6.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: accentColor.withValues(
+                                  alpha: isDark ? 0.16 : 0.09,
+                                ),
+                                borderRadius: BorderRadius.circular(10.r),
+                                border: Border.all(
+                                  color: accentColor.withValues(
+                                    alpha: isDark ? 0.32 : 0.22,
+                                  ),
+                                  width: 1.r,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      ctaLabel,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 11.5.sp,
+                                        fontWeight: FontWeight.w800,
+                                        color: accentColor,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  SizedBox(width: 4.w),
+                                  Icon(
+                                    isRtl
+                                        ? Icons.arrow_back_ios_new_rounded
+                                        : Icons.arrow_forward_ios_rounded,
+                                    size: 10.5.r,
+                                    color: accentColor,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      ],
                     ),
                   ],
                 ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 
-                SizedBox(height: 12.h),
-
-                // 2. Editorial Quote Body (Left-aligned, zero ellipses, zero overflow)
-                _status.value == _HootStatus.loading
-                    ? _buildShimmer(isDark)
-                    : FadeTransition(
-                        opacity: _fadeIn,
-                        child: Text(
-                          '"$quoteText"',
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 13.5.sp,
-                            fontWeight: FontWeight.w600,
-                            height: 1.45,
-                            color: isDark
-                                ? const Color(0xFFF1F5F9)
-                                : const Color(0xFF1E293B),
-                          ),
-                          softWrap: true,
-                        ),
-                      ),
-
-                SizedBox(height: 14.h),
-
-                // 3. Footer Row: Mascot Identity & Action Button
+  /// Full-card skeleton mirroring the loaded header, 3-line editorial note,
+  /// companion badge, and practice pill so nothing flashes fallback text.
+  Widget _buildCardSkeleton(BoxDecoration cardDecoration) {
+    return ExcludeSemantics(
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(16.r),
+        decoration: cardDecoration,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Header skeleton: Calendar icon + date bar | Topic pill
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Identity
-                    Expanded(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          VowlBuddyBadge(
-                            size: 24.r,
-                            mascotSize: 18.r,
-                            onTap: () {
-                              di.sl<HapticService>().selection();
-                              context.push(AppRouter.vowlMascotRoute);
-                            },
-                          ),
-                          SizedBox(width: 7.w),
-                          Flexible(
-                            child: Text(
-                              context.tr(
-                                'home.daily_note_footer',
-                                fallback: 'Daily Language Note',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 11.sp,
-                                fontWeight: FontWeight.w600,
-                                color: isDark
-                                    ? const Color(0xFF94A3B8)
-                                    : const Color(0xFF64748B),
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
+                    ShimmerLoading.rounded(
+                      width: 14.r,
+                      height: 14.r,
+                      borderRadius: 4,
                     ),
-
-                    SizedBox(width: 8.w),
-
-                    // Action Button
-                    ScaleButton(
-                      onTap: _handleNavigation,
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 5.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.indigo500.withValues(
-                            alpha: isDark ? 0.16 : 0.10,
-                          ),
-                          borderRadius: BorderRadius.circular(8.r),
-                          border: Border.all(
-                            color: AppColors.indigo500.withValues(
-                              alpha: isDark ? 0.30 : 0.22,
-                            ),
-                            width: 1.r,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              context.tr(
-                                'home.practice_topic',
-                                fallback: 'Practice Topic',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 11.sp,
-                                fontWeight: FontWeight.w800,
-                                color: isDark
-                                    ? const Color(0xFFA5B4FC)
-                                    : const Color(0xFF4F46E5),
-                              ),
-                            ),
-                            SizedBox(width: 3.w),
-                            Icon(
-                              Icons.arrow_forward_ios_rounded,
-                              size: 9.r,
-                              color: isDark
-                                  ? const Color(0xFFA5B4FC)
-                                  : const Color(0xFF4F46E5),
-                            ),
-                          ],
-                        ),
-                      ),
+                    SizedBox(width: 6.w),
+                    ShimmerLoading.rounded(
+                      width: 104.w,
+                      height: 13.h,
+                      borderRadius: 6,
                     ),
                   ],
+                ),
+                ShimmerLoading.rounded(
+                  width: 92.w,
+                  height: 22.h,
+                  borderRadius: 100,
                 ),
               ],
             ),
-          ),
-        );
-      },
-    );
-  }
+            SizedBox(height: 14.h),
 
-  Widget _buildShimmer(bool isDark) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _ShimmerBlock(width: double.infinity, height: 16.h, isDark: isDark),
-        SizedBox(height: 6.h),
-        _ShimmerBlock(width: 220.w, height: 16.h, isDark: isDark),
-      ],
-    );
-  }
-}
-
-class _ShimmerBlock extends StatefulWidget {
-  final double width;
-  final double height;
-  final bool isDark;
-
-  const _ShimmerBlock({
-    required this.width,
-    required this.height,
-    required this.isDark,
-  });
-
-  @override
-  State<_ShimmerBlock> createState() => _ShimmerBlockState();
-}
-
-class _ShimmerBlockState extends State<_ShimmerBlock>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    );
-    if (!VowlMotion.lowAnimationModeOverride.value) {
-      _controller.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final baseColor = widget.isDark
-        ? Colors.white.withValues(alpha: 0.05)
-        : Colors.black.withValues(alpha: 0.05);
-    final highlightColor = widget.isDark
-        ? Colors.white.withValues(alpha: 0.12)
-        : Colors.black.withValues(alpha: 0.08);
-
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) {
-        final t = _controller.value;
-        return ShaderMask(
-          blendMode: BlendMode.srcATop,
-          shaderCallback: (bounds) {
-            return LinearGradient(
-              begin: Alignment(-1.0 + 3.0 * t, 0),
-              end: Alignment(0.0 + 3.0 * t, 0),
-              colors: [baseColor, highlightColor, baseColor],
-              stops: const [0.0, 0.5, 1.0],
-            ).createShader(bounds);
-          },
-          child: Container(
-            width: widget.width,
-            height: widget.height,
-            decoration: BoxDecoration(
-              color: baseColor,
-              borderRadius: BorderRadius.circular(6.r),
+            // 3-line editorial body skeleton matching 13.5sp / 1.45 line height
+            ShimmerLoading.rounded(
+              width: double.infinity,
+              height: 14.h,
+              borderRadius: 6,
             ),
-          ),
-        );
-      },
+            SizedBox(height: 7.h),
+            ShimmerLoading.rounded(
+              width: double.infinity,
+              height: 14.h,
+              borderRadius: 6,
+            ),
+            SizedBox(height: 7.h),
+            ShimmerLoading.rounded(
+              width: 185.w,
+              height: 14.h,
+              borderRadius: 6,
+            ),
+            SizedBox(height: 16.h),
+
+            // Footer skeleton: Buddy circle + note label | Practice CTA pill
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ShimmerLoading.circular(width: 26.r, height: 26.r),
+                    SizedBox(width: 8.w),
+                    ShimmerLoading.rounded(
+                      width: 96.w,
+                      height: 12.h,
+                      borderRadius: 6,
+                    ),
+                  ],
+                ),
+                ShimmerLoading.rounded(
+                  width: 112.w,
+                  height: 28.h,
+                  borderRadius: 10,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

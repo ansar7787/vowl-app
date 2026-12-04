@@ -16,8 +16,10 @@ class TopicPracticeCluster {
 
   factory TopicPracticeCluster.fromJson(Map<String, dynamic> json) {
     final rawWords = (json['words'] as List<dynamic>?) ?? [];
-    final rawColls = (json['collocations'] as List<dynamic>?) ??
-        (json['colls'] as List<dynamic>?) ?? [];
+    final rawColls =
+        (json['collocations'] as List<dynamic>?) ??
+        (json['colls'] as List<dynamic>?) ??
+        [];
     return TopicPracticeCluster(
       categoryName: json['categoryName'] as String? ?? 'Category',
       emoji: json['emoji'] as String? ?? '✨',
@@ -93,14 +95,7 @@ class TopicPracticeQuest {
       boards: const [
         TopicPracticeBoard(
           targetClusterSize: 3,
-          tiles: [
-            'Anchor',
-            'Pillar',
-            'Bedrock',
-            'Vortex',
-            'Ripple',
-            'Current',
-          ],
+          tiles: ['Anchor', 'Pillar', 'Bedrock', 'Vortex', 'Ripple', 'Current'],
           clusters: [
             TopicPracticeCluster(
               categoryName: 'Core Words',

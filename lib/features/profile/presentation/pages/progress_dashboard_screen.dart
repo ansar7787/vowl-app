@@ -141,9 +141,9 @@ class _WeeklyXpChart extends StatelessWidget {
     final now = DateTime.now();
     final history = user.dailyXpHistory;
 
-    // Build 7-day data
+    // Build 7-day data (calendar-day safe across DST)
     final days = List.generate(7, (i) {
-      final day = now.subtract(Duration(days: 6 - i));
+      final day = DateTime(now.year, now.month, now.day - (6 - i));
       final key = DateFormat('yyyy-MM-dd').format(day);
       return _DayXp(
         day: day,
@@ -180,7 +180,7 @@ class _WeeklyXpChart extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 10.w),
-              Flexible(
+              Expanded(
                 child: AutoSizeText(
                   context.tr(
                     'report.weekly_xp_trend',
@@ -190,16 +190,14 @@ class _WeeklyXpChart extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w900,
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.6)
-                        : Colors.black.withValues(alpha: 0.6),
+                    color: isDark ? Colors.white70 : AppColors.slate600,
                     letterSpacing: 1.5,
                   ),
                   maxLines: 1,
                   minFontSize: 6,
                 ),
               ),
-              const Spacer(),
+              SizedBox(width: 8.w),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                 decoration: BoxDecoration(
@@ -212,7 +210,9 @@ class _WeeklyXpChart extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w900,
-                    color: AppColors.emerald500,
+                    color: isDark
+                        ? AppColors.emerald400
+                        : const Color(0xFF047857),
                   ),
                   maxLines: 1,
                   minFontSize: 8,
@@ -231,7 +231,7 @@ class _WeeklyXpChart extends StatelessWidget {
               fontFamily: 'Outfit',
               fontSize: 12.sp,
               fontWeight: FontWeight.w500,
-              color: isDark ? Colors.white54 : AppColors.slate500,
+              color: isDark ? Colors.white60 : AppColors.slate600,
             ),
           ),
           SizedBox(height: 20.h),
@@ -267,10 +267,12 @@ class _WeeklyXpChart extends StatelessWidget {
                                   fontSize: 9.sp,
                                   fontWeight: FontWeight.w800,
                                   color: day.isToday
-                                      ? AppColors.indigo500
+                                      ? (isDark
+                                            ? AppColors.indigo400
+                                            : AppColors.indigo600)
                                       : (isDark
-                                            ? Colors.white54
-                                            : Colors.black45),
+                                            ? AppColors.slate400
+                                            : AppColors.slate600),
                                 ),
                               ),
                             ),
@@ -319,10 +321,12 @@ class _WeeklyXpChart extends StatelessWidget {
                                   ? FontWeight.w900
                                   : FontWeight.w600,
                               color: day.isToday
-                                  ? AppColors.indigo500
+                                  ? (isDark
+                                        ? AppColors.indigo400
+                                        : AppColors.indigo600)
                                   : (isDark
-                                        ? Colors.white.withValues(alpha: 0.4)
-                                        : Colors.black.withValues(alpha: 0.4)),
+                                        ? AppColors.slate400
+                                        : AppColors.slate600),
                             ),
                             maxLines: 1,
                           ),
@@ -418,34 +422,34 @@ class _CategoryMasteryOverview extends StatelessWidget {
                 child: Icon(
                   Icons.donut_large_rounded,
                   size: 14.r,
-                  color: AppColors.emerald500,
+                  color: isDark ? AppColors.emerald400 : AppColors.emerald600,
                 ),
               ),
               SizedBox(width: 10.w),
-              Flexible(
+              Expanded(
                 child: AutoSizeText(
                   context.tr('report.total_mastery', fallback: 'TOTAL MASTERY'),
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w900,
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.6)
-                        : Colors.black.withValues(alpha: 0.6),
+                    color: isDark ? Colors.white70 : AppColors.slate600,
                     letterSpacing: 1.5,
                   ),
                   maxLines: 1,
                   minFontSize: 6,
                 ),
               ),
-              const Spacer(),
+              SizedBox(width: 8.w),
               AutoSizeText(
                 '$overallPercent%',
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w900,
-                  color: AppColors.emerald500,
+                  color: isDark
+                      ? AppColors.emerald400
+                      : const Color(0xFF047857),
                 ),
                 maxLines: 1,
                 minFontSize: 12,
@@ -463,7 +467,7 @@ class _CategoryMasteryOverview extends StatelessWidget {
               fontFamily: 'Outfit',
               fontSize: 12.sp,
               fontWeight: FontWeight.w500,
-              color: isDark ? Colors.white54 : AppColors.slate500,
+              color: isDark ? Colors.white60 : AppColors.slate600,
             ),
           ),
           SizedBox(height: 16.h),
@@ -514,9 +518,18 @@ class _CategoryMasteryOverview extends StatelessWidget {
 
   Widget _buildCategoryChip(BuildContext context, _CategoryProgress cat) {
     final percent = (cat.progress * 100).toInt();
+    final isLightColor = cat.color.computeLuminance() > 0.18;
+    final chipIconColor = (!isDark && cat.color.computeLuminance() > 0.25)
+        ? AppColors.goldSolid
+        : cat.color;
+    final chipPercentColor = (!isDark && isLightColor)
+        ? AppColors.goldInk
+        : cat.color;
     return ScaleButton(
       onTap: () {
-        di.sl<HapticService>().selection();
+        if (di.sl.isRegistered<HapticService>()) {
+          di.sl<HapticService>().selection();
+        }
         context.push(
           '${AppRouter.categoryGamesRoute}?category=${Uri.encodeQueryComponent(cat.type.name)}',
         );
@@ -531,7 +544,7 @@ class _CategoryMasteryOverview extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(cat.icon, color: cat.color, size: 14.r),
+            Icon(cat.icon, color: chipIconColor, size: 14.r),
             SizedBox(width: 6.w),
             Text(
               _formatTitle(
@@ -551,7 +564,7 @@ class _CategoryMasteryOverview extends StatelessWidget {
                 fontFamily: 'Outfit',
                 fontSize: 10.sp,
                 fontWeight: FontWeight.w900,
-                color: cat.color,
+                color: chipPercentColor,
               ),
             ),
           ],
@@ -669,9 +682,7 @@ class _ContinueLearningSection extends StatelessWidget {
             Icon(
               Icons.play_circle_outline_rounded,
               size: 48.r,
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.2)
-                  : Colors.black.withValues(alpha: 0.1),
+              color: isDark ? AppColors.slate400 : AppColors.slate500,
             ),
             SizedBox(height: 12.h),
             Text(
@@ -683,7 +694,7 @@ class _ContinueLearningSection extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 14.sp,
-                color: isDark ? Colors.white54 : Colors.black45,
+                color: isDark ? AppColors.slate400 : AppColors.slate600,
               ),
             ),
           ],
@@ -699,13 +710,13 @@ class _ContinueLearningSection extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(6.r),
               decoration: BoxDecoration(
-                color: AppColors.amber500.withValues(alpha: 0.1),
+                color: AppColors.goldSolid.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.play_arrow_rounded,
                 size: 14.r,
-                color: AppColors.amber500,
+                color: isDark ? AppColors.goldLight : AppColors.goldSolid,
               ),
             ),
             SizedBox(width: 10.w),
@@ -719,9 +730,7 @@ class _ContinueLearningSection extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w900,
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.6)
-                      : Colors.black.withValues(alpha: 0.6),
+                  color: isDark ? Colors.white70 : AppColors.slate600,
                   letterSpacing: 1.5,
                 ),
                 maxLines: 1,
@@ -754,10 +763,19 @@ class _ContinueLearningSection extends StatelessWidget {
     final missionPercent = ((game.completedCount.clamp(0, 200)) / 200 * 100)
         .toInt();
     final displayColor = game.color;
+    final isLightDisplayColor = displayColor.computeLuminance() > 0.25;
+    final playButtonColor = (!isDark && isLightDisplayColor)
+        ? AppColors.goldSolid
+        : displayColor;
+    final statusTextColor = (!isDark && displayColor.computeLuminance() > 0.18)
+        ? AppColors.goldInk
+        : displayColor;
 
     return ScaleButton(
       onTap: () {
-        di.sl<HapticService>().selection();
+        if (di.sl.isRegistered<HapticService>()) {
+          di.sl<HapticService>().selection();
+        }
         context.push(
           '${AppRouter.levelsRoute}?category=${Uri.encodeQueryComponent(game.categoryName)}&gameType=${Uri.encodeQueryComponent(game.subtype.name)}',
         );
@@ -787,7 +805,11 @@ class _ContinueLearningSection extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Icon(game.icon, color: Colors.white, size: 24.r),
+              child: Icon(
+                game.icon,
+                color: isLightDisplayColor ? AppColors.slate900 : Colors.white,
+                size: 24.r,
+              ),
             ),
             SizedBox(width: 14.w),
             // Info
@@ -836,7 +858,7 @@ class _ContinueLearningSection extends StatelessWidget {
                   SizedBox(height: 4.h),
                   FittedBox(
                     fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Text(
                       game.isMastered
                           ? '${context.tr('category_games.mastered', fallback: 'Mastered')} · 100%'
@@ -853,7 +875,7 @@ class _ContinueLearningSection extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 10.sp,
                         fontWeight: FontWeight.w700,
-                        color: displayColor.withValues(alpha: 0.7),
+                        color: statusTextColor,
                       ),
                     ),
                   ),
@@ -870,7 +892,7 @@ class _ContinueLearningSection extends StatelessWidget {
               ),
               child: Icon(
                 Icons.play_arrow_rounded,
-                color: displayColor,
+                color: playButtonColor,
                 size: 18.r,
               ),
             ),

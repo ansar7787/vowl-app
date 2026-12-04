@@ -83,7 +83,8 @@
     "today": "hoje",
     "total_experience": "EXPERIÊNCIA TOTAL",
     "upcoming_milestones_header": "PRÓXIMOS MARCOS",
-    "your_balance": "Saldo: {0}"
+    "your_balance": "Saldo: {0}",
+    "completed": "Concluído"
   },
   "auth": {
     "and": "e",
@@ -167,7 +168,15 @@
     "verified_confirmation_semantic": "Verifique se o e-mail foi verificado",
     "verify_email_description": "Enviamos um link de verificação para o seu e-mail. Por favor, clique no link para verificar sua conta.",
     "verify_email_icon_label": "Verificar e-mail",
-    "verify_email_title": "Verifique sua caixa de entrada"
+    "verify_email_title": "Verifique sua caixa de entrada",
+    "cannot_open_email_app": "Não foi possível abrir o app de e-mail. Verifique sua caixa de entrada manualmente.",
+    "open_email_app": "Abrir app de e-mail",
+    "open_email_app_semantic": "Abrir aplicativo de e-mail padrão",
+    "password_reset_sent": "Link de redefinição de senha enviado para o seu e-mail.",
+    "sending_verification_link": "Enviando link de verificação...",
+    "stream_error": "Conexão interrompida ao sincronizar sua conta. Tente novamente.",
+    "verification_link_sent_badge": "Link de verificação enviado para sua caixa de entrada!",
+    "verification_send_failed_badge": "Não foi possível enviar automaticamente. Toque em Reenviar abaixo."
   },
   "auth_companion": {
     "default_forgot": "Vamos colocar você de volta nos trilhos.",
@@ -300,7 +309,11 @@
     "spin_reward": "Recompensa de Giro",
     "streak_milestone_reward": "Marco de Sequência ({})",
     "vip_gift": "Presente VIP",
-    "weekly_league_reward": "Recompensa da Liga Semanal"
+    "weekly_league_reward": "Recompensa da Liga Semanal",
+    "arena_duel_perfect": "Recompensa por vitória perfeita na Arena 1v1",
+    "badge_reward": "Recompensa de emblema",
+    "trophy_reward": "Recompensa de troféu – {0}",
+    "trophy_reward_default": "Recompensa de troféu"
   },
   "common": {
     "all": "Tudo",
@@ -352,7 +365,12 @@
     "translate": "Traduzir",
     "xp_suffix": "XP",
     "yes": "Sim",
-    "skip": "Pular"
+    "skip": "Pular",
+    "edit": "Editar",
+    "network_offline_banner": "Sem conexão com a internet. Verifique sua rede e tente novamente.",
+    "pause": "Pausar jogo",
+    "quit_to_map": "VOLTAR AO MAPA",
+    "share": "Compartilhar"
   },
   "connectivity": {
     "go_premium": "Jogar offline com Premium",
@@ -381,6 +399,20 @@
     "watch_ad_cached_desc": "Salvo no dispositivo · Toca offline",
     "watch_ad_continue": "ASSISTA AO ANÚNCIO PARA +3 NÍVEIS",
     "no_internet_title": "Conexão Interrompida"
+  },
+  "daily_challenges": {
+    "checking": "Checking...",
+    "completed_desc": "You solved today's daily challenge!",
+    "load_error": "Unable to load today's challenge",
+    "practice": "PRACTICE",
+    "practice_another": "Practice Another Word",
+    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
+    "practice_complete_title": "Practice Complete!",
+    "practice_done_desc": "Great stroke practice! Ready for more?",
+    "practice_mode": "Practice Mode",
+    "rewards_earned": "Rewards Earned",
+    "streak_count": "{0} Day Streak",
+    "target_word": "Target"
   },
   "daily_words": {
     "come_back_tomorrow": "Ótimo trabalho! Você terminou a Lição {}.",
@@ -445,7 +477,9 @@
     "watch_ad_button": "Assista ao anúncio para ganhar {} moedas",
     "ways_to_earn": "Maneiras de Ganhar",
     "where_to_spend": "Onde Gastar",
-    "hints_unlimited": "Dicas ilimitadas"
+    "hints_unlimited": "Dicas ilimitadas",
+    "adventure_store_subtitle": "Compre maestrias, Pergaminho da Sabedoria e mais",
+    "treasury_title": "Tesouro Vowl"
   },
   "error": {
     "return_to_base": "RETORNAR À BASE",
@@ -939,7 +973,26 @@
     "unlock_final_2_levels": "Desbloqueie os 2 Níveis Finais!",
     "unlock_final_level": "Desbloquear Nível Final!",
     "vip_bonus_line": "Benefício de Membro VIP: Bônus de 3x Moedas Aplicado!",
-    "life_nudge": "Foque! Use uma dica se precisar de ajuda para salvar sua última vida."
+    "life_nudge": "Foque! Use uma dica se precisar de ajuda para salvar sua última vida.",
+    "briefing_tooltip": "Detalhes da fase",
+    "correct_answer": "Resposta correta",
+    "correct_answer_caps": "RESPOSTA CORRETA",
+    "dialect_note_caps": "NOTA DE DIALETO",
+    "game_paused": "JOGO PAUSADO",
+    "how_to_play": "COMO JOGAR",
+    "pause_subtitle": "O cronômetro está pausado. Sua pontuação atual está segura.",
+    "pvp_subtitle": "Entrada 30 moedas · Duelo pentatlo ao vivo de 7 rodadas",
+    "pvp_title": "Duelo 1v1",
+    "quick_resume": "RETOMADA RÁPIDA",
+    "required_points": "Pontos necessários",
+    "required_points_caps": "PONTOS NECESSÁRIOS",
+    "restart_level": "REINICIAR FASE",
+    "resume": "CONTINUAR JOGANDO",
+    "sample_answer": "Resposta de exemplo",
+    "sample_answer_caps": "RESPOSTA DE EXEMPLO",
+    "start_play": "JOGAR",
+    "view_briefing": "Regras e objetivos da fase",
+    "vocabulary_caps": "VOCABULÁRIO"
   },
   "general": {
     "all": "Tudo",
@@ -1101,6 +1154,7 @@
     "tools_arcade_vault": "COFRE DE ARCADE",
     "tools_brain_game": "Jogo de Cérebro",
     "tools_challenge": "Desafio",
+    "tools_daily_all_learned": "Todas as 10 palavras dominadas hoje!",
     "tools_daily_desc": "10 novas palavras hoje",
     "tools_daily_new": "Novo Hoje",
     "tools_daily_tag": "HOJE",
@@ -1152,7 +1206,23 @@
     "levels_to_reach_milestone_short": "{} níveis para alcançar o próximo objetivo",
     "level_to_reach_milestone_short": "1 nível para atingir o próximo objetivo",
     "milestone_completed_short": "Objetivo concluído • Continue dominando",
-    "tools_daily_all_learned": "Todas as 10 palavras dominadas hoje!"
+    "arena_unlock_subtitle": "Complete sua primeira lição acima para desbloquear a Arena Bento de 9 disciplinas e ferramentas de IA!",
+    "arena_unlock_title": "Arena de Habilidades e Ferramentas no nível 2",
+    "chest_coins_claimed_snackbar": "Incrível! Você recebeu +{0} moedas!",
+    "coins_label": "Moedas disponíveis: {0}",
+    "curriculum_completed": "Currículo dominado!",
+    "curriculum_mastery_subtitle": "Jornada global e classificação",
+    "curriculum_mastery_title": "Domínio do currículo",
+    "daily_words_hint": "Toque duas vezes para abrir Palavras Diárias",
+    "play": "Jogar",
+    "remaining_to_stage_target": "{0} para a próxima meta",
+    "show_all_features": "Explorar todos os recursos agora →",
+    "stage_advanced": "Avançado",
+    "stage_foundation": "Base",
+    "stage_intermediate": "Intermediário",
+    "stage_mastery": "Maestria",
+    "streak_label": "Sequência atual: {0} dias",
+    "unranked": "Sem ranking"
   },
   "instructions": {
     "academicWord": {
@@ -2348,7 +2418,8 @@
       "tip": "Tip: If you're stuck, look for words that share subtle sensory or contextual relationships!",
       "title": "Cluster Fusion",
       "topic_dictionary": "Word Meanings",
-      "words_in_batch": "Progress"
+      "words_in_batch": "Progress",
+      "matrix_hint": "Una os grupos temáticos correspondentes antes que o tempo acabe!"
     },
     "transport": {
       "actionText": "Ligar o motor",
@@ -2524,9 +2595,7 @@
     "unranked_countdown": "Contagens de reproduções na próxima atualização ({})",
     "updated_at": "Atualizado {}",
     "updates_info": "As classificações são atualizadas automaticamente a cada 4 horas. Complete missões para aumentar sua posição!",
-    "xp": "XP",
-    "you": "Você",
-    "your_standing": "Sua Posição",
+    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!",
     "live_sync": "Sincronização ao vivo",
     "syncing": "Sincronizando...",
     "sync_success": "Classificação atualizada com as pontuações mais recentes!",
@@ -2534,7 +2603,31 @@
     "live_sync_tooltip": "Sincronizar classificação",
     "league_leader": "LÍDER DA LIGA",
     "defending": "Defendendo",
-    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!"
+    "xp": "XP",
+    "you": "Você",
+    "your_standing": "Sua Posição",
+    "all_time_subtitle_short": "Classificação geral",
+    "champion_sub_1": "Você dominou a liga semanal global em #1!",
+    "champion_sub_2": "Ótima corrida! Você garantiu o 2º lugar no pódio.",
+    "champion_sub_3": "Esforço espetacular! Você conquistou o bronze no pódio.",
+    "champion_sub_top10": "Você venceu a semana e terminou entre os 10 melhores!",
+    "champion_title_1": "CAMPEÃO DA LIGA",
+    "champion_title_2": "VICE DE PRATA",
+    "champion_title_3": "PÓDIO DE BRONZE",
+    "champion_title_top10": "TOP 10 DA SEMANA",
+    "claim_and_celebrate": "Resgatar e celebrar",
+    "empty_subtitle": "Conclua lições para aparecer no ranking!",
+    "empty_title": "Ainda sem classificações",
+    "find_me_label": "Ir para minha posição (#{0})",
+    "hall_of_fame": "Hall da Fama",
+    "last_week_champions_title": "Campeões da semana passada",
+    "rewards_and_winners": "Prêmios e vencedores",
+    "share_victory": "Compartilhar cartão de vitória",
+    "sync_countdown_tooltip": "Próxima atualização em {0}. Toque para sincronizar agora.",
+    "unranked_info": "Conclua lições para entrar no ranking global!",
+    "weekly_league": "Liga Semanal",
+    "weekly_subtitle_short": "Classificação desta semana",
+    "weekly_xp": "XP Semanal"
   },
   "listening": {
     "games": {
@@ -2638,7 +2731,19 @@
     "streak_reminder_title": "Mantenha sua sequência",
     "tts_failed": "Áudio não disponível no momento.",
     "weekly_motivation_body": "Comece sua semana com força com uma sessão rápida de prática.",
-    "weekly_motivation_title": "Sessão de revisão de domingo"
+    "weekly_motivation_title": "Sessão de revisão de domingo",
+    "daily_words_body": "Leva apenas 2 minutos. Toque para liberar o vocabulário de hoje.",
+    "daily_words_multiple_due": "{0} e mais {1} palavras estão prontas para revisão hoje!",
+    "daily_words_pair_due": "{0} estão prontas para revisão hoje!",
+    "daily_words_review_title": "Revisão espaçada 📚",
+    "daily_words_single_due": "\"{0}\" está pronta para revisão espaçada hoje! Mantenha sua memória afiada.",
+    "daily_words_streak_body": "Suas palavras diárias estão esperando. Leva só 2 minutos!",
+    "daily_words_streak_title": "Mantenha sua sequência de {0} dias! 🔥",
+    "daily_words_title": "Suas 10 palavras estão prontas! 📚",
+    "leaderboard_body": "Outros alunos estão ganhando XP. Defenda sua posição!",
+    "leaderboard_title": "Suba no ranking 🏆",
+    "league_reset_body": "O pódio garante até 3 dias de VIP grátis! Garanta sua posição agora.",
+    "league_reset_title": "Reinício da Liga Semanal: faltam 4 horas! 🏆"
   },
   "onboarding": {
     "continue": "Continuar",
@@ -2711,9 +2816,13 @@
     "feature_vip_loot": "100 Moedas Bônus Gratuitas Diariamente",
     "feature_world_accents": "Estúdio de Voz Pro (Velocidade 0.5x–1.5x e Lento)",
     "feature_zero_ads": "ZERO ANÚNCIOS",
+    "feature_arena_refuel": "Reabastecimento instantâneo da Arena 1v1 (zero anúncios)",
     "free_trial": "Iniciar Teste Gratuito",
+    "hero_badge": "100% SEM ANÚNCIOS • MAIS DE 20.000 NÍVEIS",
     "hero_subtitle": "20.000 níveis sem anúncios com o Estúdio de Voz Pro\nTudo o que você precisa para falar com confiança",
     "hero_title": "Crescimento Ilimitado.",
+    "pillar_levels": "20.000 Níveis",
+    "pillar_levels_sub": "100 jogos desbloqueados",
     "need_help": "Precisa de ajuda?",
     "no_network": "Sem conexão com a internet. Por favor, verifique sua rede e tente novamente.",
     "payment_google_play": "Faturamento do Google Play",
@@ -2753,12 +2862,25 @@
     "payment_verifying_notice": "Pagamento recebido (Ref: {0}). Sua transação foi confirmada pelo seu banco, mas a sincronização do servidor está atrasada. Seu acesso Pro será ativado em breve. Por favor, não pague novamente.",
     "start_questing": "Continuar Aprendendo",
     "continue_learning": "Continuar Aprendendo",
-    "feature_arena_refuel": "Reabastecimento instantâneo da Arena 1v1 (zero anúncios)",
-    "hero_badge": "100% SEM ANÚNCIOS • MAIS DE 20.000 NÍVEIS",
-    "pillar_levels": "20.000 Níveis",
-    "pillar_levels_sub": "100 jogos desbloqueados",
     "pillar_accents": "Estúdio de Voz",
-    "pillar_accents_sub": "Ritmo e Modo Lento"
+    "pillar_accents_sub": "Ritmo e Modo Lento",
+    "chai_anchor": "Meia xícara de chá ☕",
+    "days_remaining": "{0} dias restantes",
+    "error_product_unavailable": "Produto indisponível. Tente novamente mais tarde.",
+    "error_session_expired": "Sessão expirada. Reinicie o aplicativo.",
+    "expiring_today": "Expira hoje",
+    "feature_offline_translator": "Tradutor offline de 50+ idiomas",
+    "membership_expired_notice": "Sua assinatura Pro expirou em {0}. Renove abaixo para restaurar os benefícios VIP!",
+    "one_day_remaining": "1 dia restante",
+    "payment_app_store": "App Store",
+    "pillar_offline": "Modo offline",
+    "pillar_offline_sub": "Aprenda em qualquer lugar",
+    "pillar_zero_ads": "Sem anúncios",
+    "pillar_zero_ads_sub": "Jogos e Arena 1v1",
+    "pro_member": "Membro Pro",
+    "show_less": "Mostrar menos",
+    "status_active": "ATIVO",
+    "view_all_12": "Ver todos os 12"
   },
   "profile": {
     "picture_updated": "Foto do perfil atualizada com sucesso!",
@@ -2845,7 +2967,29 @@
     "store": "Loja",
     "premium_store": "Loja Premium",
     "arena_pvp_title": "ARENA DE PALAVRAS 1V1",
-    "arena_pvp_subtitle": "Duelos de vocabulário ao vivo"
+    "arena_pvp_subtitle": "Duelos de vocabulário ao vivo",
+    "activate_code_action": "Ativar código",
+    "activate_invite_code": "Toque no Hub para ativar",
+    "ambassador_program": "CONVIDE E GANHE",
+    "ambassador_title": "Convide amigos, ganhe VIP",
+    "code_copied": "Código de convite copiado!",
+    "copy": "Copiar",
+    "duel_losses": "Derrotas",
+    "duel_today": "Hoje",
+    "duel_win_rate": "Taxa de vitórias",
+    "duel_wins": "Vitórias",
+    "explore_trophy_room": "Explorar sala de troféus",
+    "get_code": "Obter código",
+    "level_tag": "NÍVEL {0}",
+    "mascot_buddy": "AMIGO",
+    "tab_journey": "Jornada",
+    "tab_trophies": "Troféus",
+    "tab_vault": "Cofre",
+    "total_xp_compact": "{0} XP total",
+    "upgrade_short": "VIP",
+    "vip_gift_already_claimed": "Recompensa diária VIP já resgatada! Volte amanhã.",
+    "vip_gift_claimed": "Resgatado +100 moedas bônus VIP!",
+    "your_referral_code": "SEU CÓDIGO DE CONVITE"
   },
   "quest_archive": {
     "completed": "CONCLUÍDO: {}%",
@@ -2884,6 +3028,7 @@
     "estimated_duration": "~{} min",
     "finish_button": "TERMINAR",
     "part_cancelled": "Parte da missão cancelada. Você pode tentar novamente ou sair.",
+    "practice_again": "PRATICAR NOVAMENTE",
     "progress_label": "Progresso: {} por cento",
     "reward_bounty": "+{} XP • {} Moedas",
     "start_part_button": "INICIAR PARTE {}",
@@ -2892,8 +3037,7 @@
     "step_completed": "CONCLUÍDO",
     "step_indicator": "Etapa {} de {}",
     "step_locked": "EM SEGUIDA",
-    "track_briefing": "MAPA DE ROTEIRO DE ACOMPANHAMENTO",
-    "practice_again": "PRATICAR NOVAMENTE"
+    "track_briefing": "MAPA DE ROTEIRO DE ACOMPANHAMENTO"
   },
   "quest_sequences": {
     "category_skill_enhance": "Aprimoramento de Habilidade de Categoria",
@@ -3019,7 +3163,34 @@
     "language_selection_subtitle": "Idioma da interface do aplicativo",
     "badge_new": "Novo",
     "voice_test": "Testar",
-    "voice_playing": "Tocando"
+    "voice_playing": "Tocando",
+    "accessibility_motion": "Acessibilidade e movimento",
+    "account_storage_privacy": "Conta, armazenamento e privacidade",
+    "appearance_theme": "Aparência e tema",
+    "audio_speech_studio": "Estúdio de áudio e fala",
+    "battery_optimization": "Entrega em segundo plano e bateria",
+    "battery_optimization_subtitle": "Garanta lembretes pontuais em Xiaomi, POCO e Samsung",
+    "cache_size_desc": "{0} MB de arquivos temporários",
+    "clear": "Limpar",
+    "clear_cache_subtitle": "Limpar imagens e dados temporários",
+    "delete_account_subtitle": "Apagar permanentemente todo o progresso, estatísticas e dados",
+    "haptic_feedback": "Resposta tátil",
+    "haptic_feedback_subtitle": "Vibração tátil nas interações",
+    "help_center_subtitle": "Falar com o suporte e enviar feedback",
+    "languages_title": "Idiomas e localização",
+    "security_password_subtitle": "Enviar e-mail de recuperação para redefinir senha",
+    "theme_auto_dark": "Auto (Escuro)",
+    "theme_auto_light": "Auto (Claro)",
+    "theme_dark": "Escuro",
+    "theme_dark_sub": "Ardósia escuro",
+    "theme_light": "Claro",
+    "theme_light_sub": "Sempre claro",
+    "theme_midnight": "Meia-noite",
+    "theme_midnight_sub": "Preto OLED puro",
+    "theme_status_manual": "Aparência manual bloqueada. Toque em Sistema para sincronizar.",
+    "theme_status_system": "Sincronizando automaticamente com o dispositivo ({0})",
+    "theme_system": "Sistema",
+    "theme_system_sub": "Igual ao dispositivo"
   },
   "settings_dialogs": {
     "account_deleted_success": "Sua conta foi excluída com sucesso.",
@@ -3054,7 +3225,10 @@
     "sign_out_confirm": "Sair",
     "sign_out_title": "Sair?",
     "type_delete": "Digite \"DELETE\" abaixo para confirmar a exclusão da conta.",
-    "yes_disable": "Sim, Desativar"
+    "yes_disable": "Sim, Desativar",
+    "battery_optimization_body": "Aparelhos Xiaomi, Redmi, POCO e Samsung restringem alarmes em segundo plano para economizar bateria, podendo atrasar lembretes de sequência.\n\nPara receber alertas no horário:\n• Abra as configurações do app\n• Defina Economia de bateria como \"Sem restrições\"\n• Ative \"Início automático\" (se disponível)",
+    "battery_optimization_title": "Confiabilidade das notificações",
+    "open_app_settings": "Abrir configurações do app"
   },
   "snackbar": {
     "error": "Erro",
@@ -3173,7 +3347,16 @@
     "your_stars": "Suas Estrelas",
     "toll_need_key_desc_1": "Você precisa de 1 Chave Dourada para desbloquear o nível final {0}.",
     "toll_need_key_desc_2": "Você precisa de 1 Chave Dourada para desbloquear os 2 últimos níveis.",
-    "vault_stars": "Estrelas do Cofre"
+    "vault_stars": "Estrelas do Cofre",
+    "coins_payment_note": "Pagamento único por moedas. Creditado imediatamente no seu saldo.",
+    "explorer_pack": "Pacote Explorador",
+    "master_pack": "Pacote Mestre",
+    "pack": "Pacote de moedas",
+    "payment_verifying_notice": "Pagamento recebido (Ref: {0}). Seu banco confirmou a transação, mas a sincronização do servidor atrasou. Seus itens serão adicionados em breve. Não pague novamente.",
+    "processing": "Processando compra...",
+    "starter_pack": "Pacote Inicial",
+    "subtitle": "Adquira pacotes de moedas para acelerar seu progresso!",
+    "title": "Loja de moedas"
   },
   "story": {
     "adventure_log": "DIÁRIO DE AVENTURA",
@@ -3964,7 +4147,13 @@
     "this_week": "ESTA SEMANA",
     "time_remaining_hours": "{0}h {1}m restantes para manter sua sequência!",
     "time_remaining_minutes": "{0}m saiu para manter sua sequência!",
-    "watch_ad_free": "Assista a um anúncio para obter isso de graça"
+    "watch_ad_free": "Assista a um anúncio para obter isso de graça",
+    "max_shields_reached": "Capacidade máxima atingida (2/2 escudos).",
+    "repair_no_broken": "Nenhuma sequência perdida para reparar.",
+    "repair_restore_prev": "Restaure sua chama perdida de {0} dias de ontem.",
+    "repair_streak_active": "Sua chama está acesa! Necessário apenas quando a sequência é perdida.",
+    "restore_label": "RESTAURAR",
+    "shield_max_reached": "Capacidade máxima atingida (2/2 escudos)."
   },
   "streak_boosters": {
     "subtitle": "Comprar congelamentos e multiplicadores de XP",
@@ -3983,10 +4172,10 @@
     "yesterday": "Ontem"
   },
   "toll_gate": {
-    "unlock_failed_desc": "Algo deu errado e sua chave não foi usada. Por favor, tente novamente.",
-    "unlock_failed_title": "DESBLOQUEIO FALHOU",
     "toll_gate_badge": "TOLL GATE",
     "unlock_button": "UNLOCK",
+    "unlock_failed_desc": "Algo deu errado e sua chave não foi usada. Por favor, tente novamente.",
+    "unlock_failed_title": "DESBLOQUEIO FALHOU",
     "unlock_short": "UNLOCK"
   },
   "translation": {
@@ -4099,7 +4288,9 @@
     "words_count": "{} palavras",
     "download_ready_msg": "{0} foi baixado e está pronto para uso offline.",
     "fast_offline_desc": "Tradução rápida offline • Configuração única por idioma",
-    "pack_deleted": "{0} pacote removido."
+    "pack_deleted": "{0} pacote removido.",
+    "daily_quota_desc": "Você usou suas {0} leituras diárias gratuitas! Assista a 1 anúncio rápido para um bônus ou tenha Leituras Ilimitadas com Vowl Premium.",
+    "daily_quota_title": "LEITURAS DIÁRIAS USADAS ({0}/{1})"
   },
   "vocabulary": {
     "analyzing": "Analisando objetos...",
@@ -4174,7 +4365,9 @@
     "status_bar_text": "Status OK",
     "sync_ready": "SINCRONIZAÇÃO PRONTA",
     "tab_boutique": "BOUTIQUE",
-    "tab_companion": "COMPANHEIRO"
+    "tab_companion": "COMPANHEIRO",
+    "feedback_insufficient_coins_accessory": "Moedas insuficientes para desbloquear este acessório.",
+    "feedback_insufficient_coins_mascot": "Moedas insuficientes para desbloquear este companheiro."
   },
   "welcome_showcase": {
     "continue_btn": "Continuar",
@@ -4225,20 +4418,6 @@
     "no_results": "Nenhuma palavra correspondente encontrada.",
     "search_hint": "Pesquisar palavras aprendidas...",
     "title": "Banco de Palavras"
-  },
-  "daily_challenges": {
-    "checking": "Checking...",
-    "completed_desc": "You solved today's daily challenge!",
-    "load_error": "Unable to load today's challenge",
-    "practice": "PRACTICE",
-    "practice_another": "Practice Another Word",
-    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
-    "practice_complete_title": "Practice Complete!",
-    "practice_done_desc": "Great stroke practice! Ready for more?",
-    "practice_mode": "Practice Mode",
-    "rewards_earned": "Rewards Earned",
-    "streak_count": "{0} Day Streak",
-    "target_word": "Target"
   },
   "arena": {
     "error_offline": "1v1 Arena Duels require an active internet connection. Please check your network and try again.",
@@ -4539,5 +4718,15 @@
     "translate_meaning_label": "Translate explanation",
     "back_to_english": "Back to English",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_subtitle": "Descubra as missões mais recentes, melhorias e ganhos de velocidade!",
+    "available_title": "Nova versão disponível!",
+    "default_notes": "• Melhorias de desempenho e animações mais suaves\n• Atualizações de estabilidade e acabamento visual\n• Correções para manter seu aprendizado fluido",
+    "maybe_later": "Mais tarde",
+    "required_subtitle": "Uma atualização crítica é necessária para manter seu progresso sincronizado e seguro.",
+    "required_title": "Atualização obrigatória",
+    "update_now": "Atualizar agora",
+    "whats_new": "Novidades"
   }
 }

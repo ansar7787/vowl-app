@@ -81,21 +81,43 @@ class CategoryOverworldMap extends StatelessWidget {
                 ? Offset(points[index + 1].dx, rowHeight)
                 : null;
 
-            final completedCount = user.completedLevels[game.name]?.length ?? 0;
             final totalLevels = CurriculumManifest.getLevels(game.name);
-            final isMastered = completedCount >= totalLevels;
-            final currentLevel = isMastered ? totalLevels : completedCount + 1;
+            final completed = user.completedLevels[game.name] ?? const <int>[];
+            final validCompleted = totalLevels > 0
+                ? completed.where((l) => l >= 1 && l <= totalLevels).toSet()
+                : const <int>{};
+            final completedCount = validCompleted.length;
+            final isMastered =
+                totalLevels > 0 && completedCount >= totalLevels;
+            int currentLevel = 1;
+            if (isMastered) {
+              currentLevel = totalLevels;
+            } else if (validCompleted.isNotEmpty) {
+              final highest = validCompleted.reduce(math.max);
+              if (highest < totalLevels) {
+                currentLevel = highest + 1;
+              } else {
+                for (int level = 1; level <= totalLevels; level++) {
+                  if (!validCompleted.contains(level)) {
+                    currentLevel = level;
+                    break;
+                  }
+                }
+              }
+            }
 
             final categoryStars = user.starRatings[game.name] ?? {};
             int gameplayStars = 0;
             categoryStars.forEach((key, value) {
-              if (key != 'magic_stars' && key != 'claimed_chests') {
+              final lvl = int.tryParse(key);
+              if (lvl != null && lvl >= 1 && lvl <= totalLevels) {
                 gameplayStars += value;
               }
             });
             final maxStars = totalLevels * 3;
             final isAllThreeStars = isMastered && gameplayStars >= maxStars;
-            final double progress = totalLevels > 0 ? (completedCount / totalLevels) : 0.0;
+            final double progress =
+                totalLevels > 0 ? (completedCount / totalLevels) : 0.0;
 
             return SizedBox(
               height: rowHeight,

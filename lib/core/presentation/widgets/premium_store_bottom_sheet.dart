@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
@@ -19,6 +20,7 @@ import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/constants/app_urls.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:vowl/core/services/in_app_purchase_service.dart';
 import 'package:intl/intl.dart';
@@ -50,7 +52,12 @@ class PremiumStoreBottomSheet extends StatefulWidget {
 }
 
 class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
-  final _paymentService = di.sl<PaymentService>();
+  late final PaymentService? _paymentService =
+      di.sl.isRegistered<PaymentService>() ? di.sl<PaymentService>() : null;
+  HapticService? get _haptic =>
+      di.sl.isRegistered<HapticService>() ? di.sl<HapticService>() : null;
+  AppLogger? get _logger =>
+      di.sl.isRegistered<AppLogger>() ? di.sl<AppLogger>() : null;
   bool _isProcessing = false;
   CoinPack? _pendingPack;
   List<CoinPack> _activePacks = [];
@@ -79,7 +86,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
   }
 
   void _handlePaymentTimeout() {
-    di.sl<HapticService>().error();
+    _haptic?.error();
     if (mounted) {
       _isProcessing = false;
       _pendingPack = null;
@@ -136,7 +143,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
   void initState() {
     super.initState();
     _useGooglePlay = !InAppPurchaseService.isUserInIndia;
-    _paymentService.init(
+    _paymentService?.init(
       onSuccess: _handlePaymentSuccess,
       onFailure: _handlePaymentFailure,
       onExternalWallet: _handleExternalWallet,
@@ -145,6 +152,14 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
   }
 
   Future<void> _loadDynamicPacks() async {
+    if (!di.sl.isRegistered<CoinPacksService>()) {
+      if (mounted) {
+        _activePacks = _fallbackPacks;
+        _isLoadingPacks = false;
+        _updateState();
+      }
+      return;
+    }
     try {
       final packs = await di.sl<CoinPacksService>().fetchPacks();
       if (mounted) {
@@ -153,7 +168,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
         _updateState();
       }
     } catch (e) {
-      di.sl<AppLogger>().warning(
+      _logger?.warning(
         'Failed to load dynamic coin packs, falling back to local defaults.',
       );
       if (mounted) {
@@ -185,9 +200,10 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
   void _handlePaymentSuccess(PaymentSuccessResponse response) async {
     _cancelPaymentTimeout();
     final pack = _pendingPack;
-    if (pack == null || !mounted) return;
+    final paymentService = _paymentService;
+    if (pack == null || paymentService == null || !mounted) return;
 
-    di.sl<HapticService>().success();
+    _haptic?.success();
     if (di.sl.isRegistered<SoundService>()) {
       di.sl<SoundService>().playCoinTally(count: 8);
     }
@@ -196,7 +212,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
 
     // 1. Initial attempt to verify coin purchase on backend
     try {
-      await _paymentService.verifyCoinPurchase(
+      await paymentService.verifyCoinPurchase(
         orderId: response.orderId ?? '',
         paymentId: response.paymentId ?? '',
         signature: response.signature ?? '',
@@ -223,7 +239,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
       }
       return;
     } catch (e, stackTrace) {
-      di.sl<AppLogger>().error(
+      _logger?.error(
         'Initial verifyCoinPurchase call failed, executing resilient verification',
         error: e,
         stackTrace: stackTrace,
@@ -238,7 +254,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
 
       final currentCoins = context.read<AuthBloc>().state.user?.coins ?? 0;
       if (currentCoins > initialCoins) {
-        di.sl<AppLogger>().debug(
+        _logger?.debug(
           'Coins updated in Firestore. Marking purchase as success.',
         );
         _isProcessing = false;
@@ -257,7 +273,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
 
       // Retry verification once with backoff (cloud function is idempotent)
       try {
-        await _paymentService.verifyCoinPurchase(
+        await paymentService.verifyCoinPurchase(
           orderId: response.orderId ?? '',
           paymentId: response.paymentId ?? '',
           signature: response.signature ?? '',
@@ -282,7 +298,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
           return;
         }
       } catch (retryError) {
-        di.sl<AppLogger>().error(
+        _logger?.error(
           'verifyCoinPurchase retry also failed',
           error: retryError,
         );
@@ -319,6 +335,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
           context: context,
           message: context.tr(
             'store.payment_verifying_notice',
+            args: [response.paymentId ?? 'N/A'],
             fallback:
                 'Payment received (Ref: ${response.paymentId}). Your transaction was confirmed by your bank, but server synchronization is delayed. Your items will be added shortly. Please do not pay again.',
           ),
@@ -337,7 +354,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
       _isProcessing = false;
       _updateState();
       if (response.code == Razorpay.PAYMENT_CANCELLED) {
-        di.sl<HapticService>().light();
+        _haptic?.light();
         CustomSnackBar.show(
           context: context,
           message: context.tr(
@@ -347,7 +364,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
           type: CustomSnackBarType.info,
         );
       } else {
-        di.sl<HapticService>().error();
+        _haptic?.error();
         CustomSnackBar.show(
           context: context,
           message:
@@ -379,7 +396,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
     final user = context.read<AuthBloc>().state.user;
     if (user == null) return;
 
-    di.sl<HapticService>().selection();
+    _haptic?.selection();
 
     _isProcessing = true;
     _updateState();
@@ -401,9 +418,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
         product = matching.first;
       } else {
         final coinMatches = iap.products
-            .where(
-              (p) => p.id.contains('${pack.coins}') || p.id.contains('coin'),
-            )
+            .where((p) => p.id.contains('${pack.coins}'))
             .toList();
         if (coinMatches.isNotEmpty) {
           product = coinMatches.first;
@@ -428,8 +443,9 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
 
       try {
         iap.onPurchaseSuccess = (purchase) {
+          _cancelPaymentTimeout();
           if (!mounted) return;
-          di.sl<HapticService>().success();
+          _haptic?.success();
           if (di.sl.isRegistered<SoundService>()) {
             di.sl<SoundService>().playCoinTally(count: 8);
           }
@@ -448,8 +464,9 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
           );
         };
         iap.onPurchaseError = (error) {
+          _cancelPaymentTimeout();
           if (!mounted) return;
-          di.sl<HapticService>().error();
+          _haptic?.error();
           _isProcessing = false;
           _updateState();
           _pendingPack = null;
@@ -460,11 +477,12 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
           );
         };
         iap.onPurchaseCanceled = (message) {
+          _cancelPaymentTimeout();
           if (!mounted) return;
           _isProcessing = false;
           _updateState();
           _pendingPack = null;
-          di.sl<HapticService>().light();
+          _haptic?.light();
           CustomSnackBar.show(
             context: context,
             message: context.tr(
@@ -475,6 +493,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
           );
         };
         await iap.buyProduct(product);
+        _startPaymentTimeout();
       } catch (e) {
         if (!mounted) return;
         _isProcessing = false;
@@ -492,8 +511,27 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
       return;
     }
 
+    final paymentService = _paymentService;
+    if (paymentService == null) {
+      if (!mounted) return;
+      _isProcessing = false;
+      _updateState();
+      _pendingPack = null;
+      CustomSnackBar.show(
+        context: context,
+        message: context.tr(
+          'store.checkout_error',
+          fallback: 'Could not open payment. Please try again.',
+        ),
+        type: CustomSnackBarType.error,
+      );
+      return;
+    }
+
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final prefs = di.sl.isRegistered<SharedPreferences>()
+          ? di.sl<SharedPreferences>()
+          : await SharedPreferences.getInstance();
       String contact = prefs.getString('user_payment_contact') ?? '';
       if (contact.isEmpty) {
         try {
@@ -521,12 +559,12 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
         _updateState();
       }
 
-      final orderData = await _paymentService.createOrder(packId: pack.id);
+      final orderData = await paymentService.createOrder(packId: pack.id);
       final orderId = orderData['orderId'] as String;
       final serverAmount = (orderData['amount'] as num).toDouble() / 100;
       final serverCurrency = orderData['currency'] as String? ?? 'INR';
 
-      final success = _paymentService.openCheckout(
+      final success = paymentService.openCheckout(
         amount: serverAmount,
         contact: contact,
         email: user.email,
@@ -553,7 +591,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
         }
       }
     } catch (e) {
-      di.sl<AppLogger>().error('Razorpay order creation failed', error: e);
+      _logger?.error('Razorpay order creation failed', error: e);
       if (mounted) {
         _isProcessing = false;
         _updateState();
@@ -574,7 +612,8 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
   IconData _getIconFromName(String iconName) {
     switch (iconName) {
       case 'monetization_on_rounded':
-        return Icons.monetization_on_rounded;
+      case 'coins':
+        return LucideIcons.coins;
       case 'explore_rounded':
         return Icons.explore_rounded;
       case 'diamond_rounded':
@@ -584,7 +623,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
       case 'card_giftcard_rounded':
         return Icons.card_giftcard_rounded;
       default:
-        return Icons.monetization_on_rounded;
+        return LucideIcons.coins;
     }
   }
 
@@ -604,257 +643,269 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
 
+    final reduceMotion = VowlMotion.shouldReduceMotion(context);
+
     return ValueListenableBuilder<int>(
       valueListenable: _stateHash,
       builder: (context, _, child) {
-        return PopScope(
-              canPop: !_isProcessing,
-              onPopInvokedWithResult: (didPop, result) {
-                if (didPop) return;
-                if (_isProcessing) {
-                  _cancelPaymentTimeout();
-                  _isProcessing = false;
-                  _pendingPack = null;
-                  _updateState();
-                  return;
-                }
-              },
-              child: Container(
-                height: MediaQuery.of(context).size.height * 0.85,
-                  decoration: BoxDecoration(
-                    color: isMidnight
-                        ? Colors.black
-                        : (isDark ? AppColors.slate900 : AppColors.white),
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(40.r),
+        final upsellCard = _buildPremiumUpsell(context, isDark);
+        final sectionLabel = Text(
+          context.tr(
+            'store.coins_and_keys_label',
+            fallback: 'COINS & KEYS',
+          ),
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w800,
+            color: isDark ? AppColors.slate400 : AppColors.slate600,
+            letterSpacing: 1.5,
+          ),
+        );
+        final sheetContent = PopScope(
+          canPop: !_isProcessing,
+          onPopInvokedWithResult: (didPop, result) {
+            if (didPop) return;
+            if (_isProcessing) {
+              _cancelPaymentTimeout();
+              _isProcessing = false;
+              _pendingPack = null;
+              _updateState();
+              return;
+            }
+          },
+          child: Container(
+            height: MediaQuery.of(context).size.height * 0.85,
+            decoration: BoxDecoration(
+              color: isMidnight
+                  ? Colors.black
+                  : (isDark ? AppColors.slate900 : AppColors.white),
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(40.r),
+              ),
+              border: Border(
+                top: BorderSide(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  width: 1,
+                ),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.4),
+                  blurRadius: 40,
+                  offset: const Offset(0, -10),
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                // Handle
+                Center(
+                  child: Container(
+                    margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
+                    width: 48.w,
+                    height: 5.h,
+                    decoration: BoxDecoration(
+                      color: isDark ? Colors.white24 : AppColors.slate300,
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
-                    border: Border(
-                      top: BorderSide(
-                        color: Colors.white.withValues(alpha: 0.2),
-                        width: 1,
-                      ),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.4),
-                        blurRadius: 40,
-                        offset: const Offset(0, -10),
-                      ),
-                    ],
                   ),
-                  child: Column(
+                ),
+
+                // Header
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: Row(
                     children: [
-                      // Handle
-                      Center(
-                        child: Container(
-                          margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
-                          width: 48.w,
-                          height: 5.h,
-                          decoration: BoxDecoration(
-                            color: isDark ? Colors.white24 : Colors.black12,
-                            borderRadius: BorderRadius.circular(10.r),
+                      Container(
+                        padding: EdgeInsets.all(12.r),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              AppColors.indigo500,
+                              AppColors.violet500,
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
                           ),
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        child: Icon(
+                          Icons.storefront_rounded,
+                          color: Colors.white,
+                          size: 28.r,
                         ),
                       ),
-
-                      // Header
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20.w),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.all(12.r),
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    AppColors.indigo500,
-                                    AppColors.violet500,
-                                  ],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
-                                borderRadius: BorderRadius.circular(16.r),
-                              ),
-                              child: Icon(
-                                Icons.storefront_rounded,
-                                color: Colors.white,
-                                size: 28.r,
-                              ),
-                            ),
-                            SizedBox(width: 16.w),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    context.tr(
-                                      'store.premium_store_label',
-                                      fallback: 'PREMIUM STORE',
-                                    ),
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.violet500,
-                                      letterSpacing: 2,
-                                    ),
-                                  ),
-                                  Text(
-                                    context.tr(
-                                      'store.stock_up',
-                                      fallback: 'Stock up on supplies!',
-                                    ),
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 22.sp,
-                                      fontWeight: FontWeight.w900,
-                                      color: isDark
-                                          ? Colors.white
-                                          : AppColors.slate900,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            ScaleButton(
-                              onTap: _isProcessing
-                                  ? null
-                                  : () => Navigator.pop(context),
-                              child: Container(
-                                padding: EdgeInsets.all(8.r),
-                                decoration: BoxDecoration(
-                                  color: isDark
-                                      ? Colors.white10
-                                      : Colors.black.withValues(alpha: 0.05),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(
-                                  Icons.close_rounded,
-                                  color: isDark
-                                      ? Colors.white70
-                                      : Colors.black54,
-                                  size: 20.r,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      SizedBox(height: 24.h),
-
-                      // Content
+                      SizedBox(width: 16.w),
                       Expanded(
-                        child: Stack(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            ListView(
-                              padding: EdgeInsets.symmetric(horizontal: 20.w),
-                              physics: const BouncingScrollPhysics(),
-                              children: [
-                                // Vowl Premium Subscription Upsell
-                                _buildPremiumUpsell(context, isDark)
-                                    .animate()
-                                    .fadeIn()
-                                    .moveX(begin: -20, end: 0, delay: 100.ms),
-
-                                SizedBox(height: 24.h),
-
-                                Text(
-                                  context.tr(
-                                    'store.coins_and_keys_label',
-                                    fallback: 'COINS & KEYS',
-                                  ),
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w800,
-                                    color: isDark
-                                        ? Colors.grey.withValues(alpha: 0.7)
-                                        : Colors.grey.shade600,
-                                    letterSpacing: 1.5,
-                                  ),
-                                ).animate().fadeIn(delay: 200.ms),
-
-                                SizedBox(height: 16.h),
-                                _buildPaymentMethodSelector(isDark),
-                                SizedBox(height: 8.h),
-
-                                if (_isLoadingPacks)
-                                  Column(
-                                    children: List.generate(
-                                      3,
-                                      (index) => Padding(
-                                        padding: EdgeInsets.only(bottom: 16.h),
-                                        child: ShimmerLoading.rounded(
-                                          width: double.infinity,
-                                          height: 100.h,
-                                          borderRadius: 24,
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                else
-                                  // Real coin packs
-                                  ...List.generate(_activePacks.length, (
-                                    index,
-                                  ) {
-                                    final pack = _activePacks[index];
-                                    return Padding(
-                                      padding: EdgeInsets.only(bottom: 16.h),
-                                      child: _buildPackCard(
-                                        context: context,
-                                        isDark: isDark,
-                                        pack: pack,
-                                        delay: 300 + (index * 100),
-                                      ),
-                                    );
-                                  }),
-
-                                SizedBox(height: 20.h),
-                                _buildTermsAndPolicy(context, isDark),
-                                SizedBox(
-                                  height:
-                                      36.h +
-                                      (MediaQuery.of(context).viewPadding.bottom > 0
-                                          ? MediaQuery.of(context).viewPadding.bottom
-                                          : MediaQuery.paddingOf(context).bottom),
-                                ),
-                              ],
-                            ),
-                            if (_isProcessing)
-                              Positioned.fill(
-                                child: Container(
-                                  color: Colors.black26,
-                                  child: Center(
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const CircularProgressIndicator(
-                                          color: Colors.white,
-                                        ),
-                                        SizedBox(height: 12.h),
-                                        Text(
-                                          'Processing purchase...',
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 14.sp,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
+                            Text(
+                              context.tr(
+                                'store.premium_store_label',
+                                fallback: 'PREMIUM STORE',
                               ),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.violet500,
+                                letterSpacing: 2,
+                              ),
+                            ),
+                            Text(
+                              context.tr(
+                                'store.stock_up',
+                                fallback: 'Stock up on supplies!',
+                              ),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 22.sp,
+                                fontWeight: FontWeight.w900,
+                                color: isDark
+                                    ? Colors.white
+                                    : AppColors.slate900,
+                              ),
+                            ),
                           ],
+                        ),
+                      ),
+                      ScaleButton(
+                        onTap: _isProcessing
+                            ? null
+                            : () => Navigator.pop(context),
+                        child: Container(
+                          padding: EdgeInsets.all(8.r),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? Colors.white10
+                                : Colors.black.withValues(alpha: 0.05),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.close_rounded,
+                            color: isDark
+                                ? Colors.white70
+                                : AppColors.slate600,
+                            size: 20.r,
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
-              )
-            .animate()
-            .fadeIn(duration: 300.ms)
-            .moveY(begin: 40, end: 0, curve: Curves.easeOutCubic);
+
+                SizedBox(height: 24.h),
+
+                // Content
+                Expanded(
+                  child: Stack(
+                    children: [
+                      ListView(
+                        padding: EdgeInsets.symmetric(horizontal: 20.w),
+                        physics: const BouncingScrollPhysics(),
+                        children: [
+                          // Vowl Premium Subscription Upsell
+                          reduceMotion
+                              ? upsellCard
+                              : upsellCard
+                                    .animate()
+                                    .fadeIn()
+                                    .moveX(begin: -20, end: 0, delay: 100.ms),
+
+                          SizedBox(height: 24.h),
+
+                          reduceMotion
+                              ? sectionLabel
+                              : sectionLabel.animate().fadeIn(delay: 200.ms),
+
+                          SizedBox(height: 16.h),
+                          _buildPaymentMethodSelector(isDark),
+                          SizedBox(height: 8.h),
+
+                          if (_isLoadingPacks)
+                            Column(
+                              children: List.generate(
+                                3,
+                                (index) => Padding(
+                                  padding: EdgeInsets.only(bottom: 16.h),
+                                  child: ShimmerLoading.rounded(
+                                    width: double.infinity,
+                                    height: 100.h,
+                                    borderRadius: 24,
+                                  ),
+                                ),
+                              ),
+                            )
+                          else
+                            // Real coin packs
+                            ...List.generate(_activePacks.length, (
+                              index,
+                            ) {
+                              final pack = _activePacks[index];
+                              return Padding(
+                                padding: EdgeInsets.only(bottom: 16.h),
+                                child: _buildPackCard(
+                                  context: context,
+                                  isDark: isDark,
+                                  pack: pack,
+                                  delay: 300 + (index * 100),
+                                ),
+                              );
+                            }),
+
+                          SizedBox(height: 20.h),
+                          _buildTermsAndPolicy(context, isDark),
+                          SizedBox(
+                            height:
+                                36.h +
+                                (MediaQuery.of(context).viewPadding.bottom > 0
+                                    ? MediaQuery.of(context).viewPadding.bottom
+                                    : MediaQuery.paddingOf(context).bottom),
+                          ),
+                        ],
+                      ),
+                      if (_isProcessing)
+                        Positioned.fill(
+                          child: Container(
+                            color: Colors.black54,
+                            child: Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const CircularProgressIndicator(
+                                    color: Colors.white,
+                                  ),
+                                  SizedBox(height: 12.h),
+                                  Text(
+                                    context.tr(
+                                      'store.processing',
+                                      fallback: 'Processing purchase...',
+                                    ),
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 14.sp,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+        return reduceMotion
+            ? sheetContent
+            : sheetContent
+                  .animate()
+                  .fadeIn(duration: 300.ms)
+                  .moveY(begin: 40, end: 0, curve: Curves.easeOutCubic);
       },
     );
   }
@@ -862,8 +913,9 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
   Widget _buildPremiumUpsell(BuildContext context, bool isDark) {
     return ScaleButton(
       onTap: () {
+        final router = GoRouter.of(context);
         Navigator.pop(context);
-        context.push(AppRouter.premiumRoute);
+        router.push(AppRouter.premiumRoute);
       },
       child: Container(
         padding: EdgeInsets.all(20.r),
@@ -913,7 +965,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w900,
-                      color: Colors.white70,
+                      color: Colors.white.withValues(alpha: 0.85),
                       letterSpacing: 2,
                     ),
                   ),
@@ -945,7 +997,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
   }
 
   Widget _buildTermsAndPolicy(BuildContext context, bool isDark) {
-    final muted = isDark ? Colors.white38 : Colors.black38;
+    final muted = isDark ? Colors.white60 : AppColors.slate600;
 
     return Column(
       children: [
@@ -971,11 +1023,16 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
             InkWell(
               borderRadius: BorderRadius.circular(4.r),
               onTap: () {
-                di.sl<HapticService>().selection();
+                _haptic?.selection();
                 final url = Uri.parse(
                   AppUrls.termsOfService,
                 );
-                launchUrl(url, mode: LaunchMode.externalApplication);
+                try {
+                  launchUrl(
+                    url,
+                    mode: LaunchMode.externalApplication,
+                  ).catchError((_) => false);
+                } catch (_) {}
               },
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
@@ -1002,11 +1059,16 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
             InkWell(
               borderRadius: BorderRadius.circular(4.r),
               onTap: () {
-                di.sl<HapticService>().selection();
+                _haptic?.selection();
                 final url = Uri.parse(
                   AppUrls.privacyPolicy,
                 );
-                launchUrl(url, mode: LaunchMode.externalApplication);
+                try {
+                  launchUrl(
+                    url,
+                    mode: LaunchMode.externalApplication,
+                  ).catchError((_) => false);
+                } catch (_) {}
               },
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
@@ -1033,11 +1095,16 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
             InkWell(
               borderRadius: BorderRadius.circular(4.r),
               onTap: () {
-                di.sl<HapticService>().selection();
+                _haptic?.selection();
                 final url = Uri.parse(
                   AppUrls.refundPolicy,
                 );
-                launchUrl(url, mode: LaunchMode.externalApplication);
+                try {
+                  launchUrl(
+                    url,
+                    mode: LaunchMode.externalApplication,
+                  ).catchError((_) => false);
+                } catch (_) {}
               },
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
@@ -1078,7 +1145,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
             ),
             style: TextStyle(
               fontFamily: 'Outfit',
-              color: isDark ? Colors.white54 : AppColors.slate500,
+              color: isDark ? AppColors.slate400 : AppColors.slate600,
               fontSize: 11.sp,
               fontWeight: FontWeight.w800,
               letterSpacing: 1.5,
@@ -1146,7 +1213,9 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                   fallback: 'Includes local taxes & fees',
                 ),
                 icon: Icons.play_arrow_rounded,
-                iconColor: AppColors.emerald500,
+                iconColor: isDark
+                    ? AppColors.emerald400
+                    : AppColors.emerald600,
                 isFirst: false,
                 isLast: true,
               ),
@@ -1171,7 +1240,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
     return GestureDetector(
       onTap: () {
         if (!isSelected) {
-          di.sl<HapticService>().selection();
+          _haptic?.selection();
           setState(() {
             _useGooglePlay = isGooglePlay;
           });
@@ -1218,7 +1287,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                     subtitle,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      color: isDark ? Colors.white60 : AppColors.slate500,
+                      color: isDark ? Colors.white60 : AppColors.slate600,
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w500,
                     ),
@@ -1265,6 +1334,10 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
   }) {
     final title = context.tr(pack.titleKey, fallback: pack.titleFallback);
     final color = _getColorFromHex(pack.colorHex);
+    final isLightColor =
+        ThemeData.estimateBrightnessForColor(color) == Brightness.light;
+    final buttonFgColor = isLightColor ? AppColors.slate900 : Colors.white;
+    final iconTint = (!isDark && isLightColor) ? AppColors.goldInk : color;
 
     return ScaleButton(
           onTap: _isProcessing ? null : () => _onPackTap(pack),
@@ -1324,7 +1397,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                         child: Center(
                           child: Icon(
                             _getIconFromName(pack.iconName),
-                            color: color,
+                            color: iconTint,
                             size: 32.r,
                           ),
                         ),
@@ -1351,8 +1424,10 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                             Row(
                               children: [
                                 Icon(
-                                  Icons.monetization_on_rounded,
-                                  color: Colors.amber,
+                                  LucideIcons.coins,
+                                  color: isDark
+                                      ? AppColors.goldLight
+                                      : AppColors.goldSolid,
                                   size: 14.r,
                                 ),
                                 SizedBox(width: 4.w),
@@ -1363,15 +1438,17 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w700,
                                     color: isDark
-                                        ? Colors.grey.shade300
-                                        : Colors.grey.withValues(alpha: 0.9),
+                                        ? AppColors.slate300
+                                        : AppColors.slate700,
                                   ),
                                 ),
                                 if (pack.keys > 0) ...[
                                   SizedBox(width: 12.w),
                                   Icon(
                                     Icons.key_rounded,
-                                    color: Colors.amber.withValues(alpha: 0.9),
+                                    color: isDark
+                                        ? AppColors.goldLight
+                                        : AppColors.goldSolid,
                                     size: 14.r,
                                   ),
                                   SizedBox(width: 4.w),
@@ -1382,8 +1459,8 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w700,
                                       color: isDark
-                                          ? Colors.grey.shade300
-                                          : Colors.grey.withValues(alpha: 0.9),
+                                          ? AppColors.slate300
+                                          : AppColors.slate700,
                                     ),
                                   ),
                                 ],
@@ -1434,7 +1511,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                                 fontFamily: 'Outfit',
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w800,
-                                color: Colors.white,
+                                color: buttonFgColor,
                               ),
                             );
                           },
@@ -1455,11 +1532,17 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                               vertical: 4.h,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.amber,
+                              gradient: const LinearGradient(
+                                colors: AppColors.goldGradient,
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
                               borderRadius: BorderRadius.circular(8.r),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.amber.withValues(alpha: 0.4),
+                                  color: AppColors.goldSolid.withValues(
+                                    alpha: 0.35,
+                                  ),
                                   blurRadius: 8,
                                   offset: const Offset(0, 4),
                                 ),
@@ -1472,6 +1555,13 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                                   Icons.local_fire_department_rounded,
                                   color: Colors.white,
                                   size: 12.r,
+                                  shadows: const [
+                                    Shadow(
+                                      color: AppColors.goldShadow,
+                                      offset: Offset(0, 1),
+                                      blurRadius: 2,
+                                    ),
+                                  ],
                                 ),
                                 SizedBox(width: 4.w),
                                 Text(
@@ -1484,6 +1574,13 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                                     fontSize: 10.sp,
                                     fontWeight: FontWeight.w900,
                                     color: Colors.white,
+                                    shadows: const [
+                                      Shadow(
+                                        color: AppColors.goldShadow,
+                                        offset: Offset(0, 1),
+                                        blurRadius: 2,
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],

@@ -192,7 +192,7 @@ class _TrophyRoomView extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white54 : Colors.black54,
+                  color: isDark ? Colors.white70 : AppColors.slate600,
                   letterSpacing: 1,
                 ),
               ),
@@ -216,7 +216,7 @@ class _TrophyRoomView extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white30 : Colors.black38,
+                        color: isDark ? AppColors.slate400 : AppColors.slate600,
                         height: 1.1,
                       ),
                     ),
@@ -336,18 +336,23 @@ class _TrophyRoomView extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final tabWidth = constraints.maxWidth / 2;
+          final isRtl = Directionality.of(context) == TextDirection.rtl;
           return Stack(
             children: [
               AnimatedPositioned(
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.easeOutCubic,
-                left: isLegendary ? tabWidth : 0,
+                left: isRtl
+                    ? (isLegendary ? 0 : tabWidth)
+                    : (isLegendary ? tabWidth : 0),
                 top: 0,
                 bottom: 0,
                 width: tabWidth,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: isLegendary ? AppColors.gold : AppColors.indigo500,
+                    color: isLegendary
+                        ? (isDark ? AppColors.gold : AppColors.amber400)
+                        : AppColors.indigo500,
                     borderRadius: BorderRadius.circular(24.r),
                     boxShadow: [
                       BoxShadow(
@@ -410,7 +415,9 @@ class _TrophyRoomView extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
-          Haptics.vibrate(HapticsType.light);
+          try {
+            Haptics.vibrate(HapticsType.light).catchError((_) {});
+          } catch (_) {}
           onTap();
         },
         child: Center(
@@ -423,7 +430,7 @@ class _TrophyRoomView extends StatelessWidget {
               fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
               color: isSelected
                   ? activeColor
-                  : (isDark ? Colors.white60 : Colors.black54),
+                  : (isDark ? Colors.white70 : AppColors.slate700),
             ),
             child: Text(title),
           ),
@@ -471,7 +478,9 @@ class _TrophyRoomView extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
-                Haptics.vibrate(HapticsType.light);
+                try {
+                  Haptics.vibrate(HapticsType.light).catchError((_) {});
+                } catch (_) {}
                 context.read<TrophyRoomCubit>().updateCategory(cat.$1);
               },
               child: AnimatedContainer(
@@ -547,7 +556,7 @@ class _TrophyRoomView extends StatelessWidget {
         Icon(
           Icons.info_outline_rounded,
           size: 16.r,
-          color: isDark ? Colors.white54 : Colors.black54,
+          color: isDark ? Colors.white70 : AppColors.slate600,
         ),
         SizedBox(width: 8.w),
         Expanded(
@@ -557,7 +566,7 @@ class _TrophyRoomView extends StatelessWidget {
               fontFamily: 'Outfit',
               fontSize: 12.sp,
               fontWeight: FontWeight.w600,
-              color: isDark ? Colors.white54 : Colors.black54,
+              color: isDark ? Colors.white70 : AppColors.slate600,
             ),
           ),
         ),
@@ -652,7 +661,9 @@ class _TrophyRoomView extends StatelessWidget {
     return ScaleButton(
       key: ValueKey('${state.currentFilter.name}_${badgeId}_$index'),
       onTap: () {
-        Haptics.vibrate(HapticsType.light);
+        try {
+          Haptics.vibrate(HapticsType.light).catchError((_) {});
+        } catch (_) {}
         TrophyDossierSheet.show(
           context: context,
           metadata: metadata,
@@ -730,7 +741,7 @@ class _TrophyRoomView extends StatelessWidget {
     final borderColor = isLegendary
         ? (isDark
               ? AppColors.gold.withValues(alpha: 0.35)
-              : const Color(0xFFD97706).withValues(alpha: 0.35))
+              : AppColors.goldSolid.withValues(alpha: 0.45))
         : (isMidnight
               ? Colors.white.withValues(alpha: 0.12)
               : (isDark
@@ -747,7 +758,9 @@ class _TrophyRoomView extends StatelessWidget {
     return ScaleButton(
       key: ValueKey('${state.currentFilter.name}_locked_$badgeId'),
       onTap: () {
-        Haptics.vibrate(HapticsType.light);
+        try {
+          Haptics.vibrate(HapticsType.light).catchError((_) {});
+        } catch (_) {}
         TrophyDossierSheet.show(
           context: context,
           metadata: metadata,
@@ -825,14 +838,10 @@ class _TrophyRoomView extends StatelessWidget {
       final Color categoryColor;
 
       if (isLocked) {
-        tierColor = isLegendary
-            ? (isDark
-                  ? AppColors.gold.withValues(alpha: 0.5)
-                  : const Color(0xFFB45309).withValues(alpha: 0.55))
-            : (isDark ? Colors.white38 : Colors.black38);
-        categoryColor = isDark ? Colors.white60 : Colors.black54;
+        tierColor = isDark ? AppColors.slate400 : AppColors.slate600;
+        categoryColor = isDark ? Colors.white70 : AppColors.slate700;
       } else if (isLegendary) {
-        tierColor = isDark ? AppColors.gold : const Color(0xFFB45309);
+        tierColor = isDark ? AppColors.gold : AppColors.slate900;
         categoryColor = isDark ? Colors.white : AppColors.slate900;
       } else {
         tierColor = visuals.tierBadgeColor;
@@ -891,7 +900,7 @@ class _TrophyRoomView extends StatelessWidget {
             fontSize: isLocked ? 9.5.sp : 11.sp,
             fontWeight: FontWeight.w900,
             color: isLocked
-                ? (isDark ? Colors.white60 : Colors.black54)
+                ? (isDark ? Colors.white70 : AppColors.slate700)
                 : (isDark ? Colors.white : AppColors.slate900),
             height: 1.1,
             shadows: (isDark && !isLocked)

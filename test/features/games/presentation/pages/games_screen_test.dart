@@ -447,4 +447,198 @@ void main() {
       expect(find.byType(GamesScreen), findsOneWidget);
     });
   });
+
+  group('GamesScreen - Production Logic & Accessibility Regressions', () {
+    testWidgets(
+      'Quick Resume prioritizes recentActivities unmastered quest over highest count',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1200);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final recentActivityUser = testUser.copyWith(
+          completedLevels: const {
+            'flashcards': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            'readAndAnswer': [1],
+          },
+          recentActivities: const [
+            {'type': 'quest', 'gameType': 'readAndAnswer'},
+          ],
+        );
+
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(recentActivityUser));
+
+        await tester.pumpWidget(createWidgetUnderTest());
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.text('READ & ANSWER'), findsOneWidget);
+        expect(find.textContaining('Level 2 /'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'new user shows 0.0 empty progress bars and ignores invalid duplicate levels',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1200);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        const freshUser = UserEntity(
+          id: 'new_user_1',
+          email: 'new@vowl.app',
+          displayName: 'Fresh Learner',
+        );
+
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(freshUser));
+
+        await tester.pumpWidget(createWidgetUnderTest());
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.text('SENTENCE BUILDER'), findsOneWidget);
+        expect(find.textContaining('Level 1 /'), findsOneWidget);
+        expect(find.text('(0 lvls)'), findsOneWidget);
+
+        final bars = tester.widgetList<LinearProgressIndicator>(
+          find.byType(LinearProgressIndicator),
+        );
+        expect(bars, isNotEmpty);
+        // Quick Resume (first) and Mastery Card (second) must both be strictly 0.0
+        expect(bars.first.value, equals(0.0));
+        expect(bars.elementAt(1).value, equals(0.0));
+
+        // Out-of-range & duplicate level IDs must not inflate tier count
+        final noisyUser = freshUser.copyWith(
+          completedLevels: const {
+            'readAndAnswer': [1, 1, 0, -3, 99999],
+          },
+        );
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(noisyUser));
+
+        await tester.pumpWidget(createWidgetUnderTest());
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.text('(1 lvls)'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'renders cleanly in Midnight AMOLED mode and RTL layout without overflow',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 640);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: MultiBlocProvider(
+              providers: [
+                BlocProvider<AuthBloc>.value(value: mockAuthBloc),
+                BlocProvider<EconomyBloc>.value(value: mockEconomyBloc),
+              ],
+              child: ScreenUtilInit(
+                designSize: const Size(390, 844),
+                minTextAdapt: true,
+                splitScreenMode: true,
+                builder: (context, child) => MaterialApp(
+                  theme: AppTheme.midnightTheme,
+                  home: const Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: GamesScreen(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(GamesScreen), findsOneWidget);
+        expect(find.text('1v1 Duel'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'search grid and empty search render with zero overflow at 320dp and 1.3x scale',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 1200);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(
+              size: Size(320, 1200),
+              textScaler: TextScaler.linear(1.3),
+            ),
+            child: createWidgetUnderTest(),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        // Search matching grid cards
+        await tester.enterText(find.byType(TextField), 'grammar');
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('GRAMMAR QUEST'), findsWidgets);
+
+        // Search empty state
+        await tester.enterText(find.byType(TextField), 'zzzz_nonexistent_quest');
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('No matching quests found'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Curriculum Mastery Master tier (350 levels) shows 150 to 500 instead of blank label',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1200);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        // 350 valid levels across non-legacy quests -> Master tier (300..500)
+        final masterUser = testUser.copyWith(
+          completedLevels: {
+            'grammarQuest': List.generate(100, (i) => i + 1),
+            'readAndAnswer': List.generate(100, (i) => i + 1),
+            'repeatSentence': List.generate(100, (i) => i + 1),
+            'sentenceBuilder': List.generate(50, (i) => i + 1),
+          },
+        );
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(masterUser));
+
+        await tester.pumpWidget(createWidgetUnderTest());
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.textContaining('Master Tier'), findsOneWidget);
+        expect(find.text('(350 lvls)'), findsOneWidget);
+        expect(find.text('150 to 500 👑'), findsOneWidget);
+      },
+    );
+  });
 }

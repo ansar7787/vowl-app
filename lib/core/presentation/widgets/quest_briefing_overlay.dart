@@ -490,18 +490,19 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
         : widget.tip;
 
     final bg = isMidnight
-        ? AppColors.amber500.withValues(alpha: 0.06)
+        ? AppColors.goldSolid.withValues(alpha: 0.06)
         : (isDark
-              ? AppColors.amber500.withValues(alpha: 0.08)
-              : const Color(0xFFFFFBEB)); // Amber-50
+              ? AppColors.goldSolid.withValues(alpha: 0.08)
+              : const Color(0xFFFEFCE8));
 
     final border = isMidnight
-        ? AppColors.amber500.withValues(alpha: 0.24)
+        ? AppColors.goldSolid.withValues(alpha: 0.24)
         : (isDark
-              ? AppColors.amber500.withValues(alpha: 0.22)
-              : const Color(0xFFFDE68A)); // Amber-200
+              ? AppColors.goldSolid.withValues(alpha: 0.22)
+              : const Color(0xFFFDE047));
 
-    final iconCol = isDark ? const Color(0xFFFBBF24) : const Color(0xFFB45309);
+    final iconCol = isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final tipLabelCol = isDark ? AppColors.goldLight : AppColors.goldInk;
     final textCol = isDark
         ? Colors.white.withValues(alpha: 0.90)
         : const Color(0xFF1E293B);
@@ -527,7 +528,7 @@ class _QuestBriefingOverlayState extends State<QuestBriefingOverlay> {
                     text: 'Pro-Tip: ',
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: iconCol,
+                      color: tipLabelCol,
                     ),
                   ),
                   TextSpan(

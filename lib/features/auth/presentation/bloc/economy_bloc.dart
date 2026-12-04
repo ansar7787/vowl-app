@@ -356,6 +356,9 @@ class EconomyBloc extends Bloc<EconomyEvent, EconomyState> {
     Emitter<EconomyState> emit,
   ) async {
     if (state.isLoading) return;
+    // Clear any stale message before checking connectivity so repeat offline
+    // taps always emit a fresh state transition and never lock loading UI.
+    emit(state.copyWith(isLoading: true, message: () => null));
     if (!(await _networkInfo.isConnected)) {
       emit(
         state.copyWith(
@@ -365,9 +368,8 @@ class EconomyBloc extends Bloc<EconomyEvent, EconomyState> {
       );
       return;
     }
-    emit(state.copyWith(isLoading: true));
     if (!_isAuthenticated) {
-      emit(state.copyWith(isLoading: false));
+      emit(state.copyWith(isLoading: false, message: () => null));
       return;
     }
     final result = await claimVipGift(const NoParams());
@@ -379,7 +381,7 @@ class EconomyBloc extends Bloc<EconomyEvent, EconomyState> {
         ),
       ),
       (_) {
-        emit(state.copyWith(isLoading: false));
+        emit(state.copyWith(isLoading: false, message: () => null));
         authBloc.add(const AuthRefreshUser());
       },
     );

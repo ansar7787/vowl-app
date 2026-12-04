@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -267,6 +268,54 @@ void main() {
         expect(find.text('Curriculum Mastery'), findsOneWidget);
         expect(find.text('#19'), findsOneWidget);
         expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'aligns progress bar from start edge, keeps 0% empty, and flips chevron in RTL',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final freshUser = buildUser(totalLevelsCompleted: 0);
+        await tester.pumpWidget(
+          ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder: (context, _) => MaterialApp(
+              theme: ThemeData.light(),
+              home: Scaffold(
+                body: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: GlobalProgressCard(user: freshUser, globalRank: null),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final progressBar = tester.widget<FractionallySizedBox>(
+          find.byType(FractionallySizedBox),
+        );
+        expect(progressBar.alignment, AlignmentDirectional.centerStart);
+        expect(progressBar.widthFactor, 0.0);
+
+        expect(find.byIcon(Icons.chevron_left_rounded), findsOneWidget);
+        expect(find.byIcon(Icons.chevron_right_rounded), findsNothing);
+
+        final cardContainer = tester.widget<Container>(
+          find
+              .descendant(
+                of: find.byType(GlobalProgressCard),
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        final border =
+            (cardContainer.decoration! as BoxDecoration).border! as Border;
+        expect(border.top.color, AppColors.slate200);
       },
     );
   });

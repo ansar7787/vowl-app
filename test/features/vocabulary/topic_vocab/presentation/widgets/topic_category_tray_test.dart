@@ -21,7 +21,9 @@ void main() {
   }
 
   group('TopicCategoryTray', () {
-    testWidgets('renders category name, emoji, slots, and triggers callbacks', (tester) async {
+    testWidgets('renders category name, emoji, slots, and triggers callbacks', (
+      tester,
+    ) async {
       bool tapped = false;
       String? removedWord;
       String? tappedWord;
@@ -69,7 +71,9 @@ void main() {
       expect(removedWord, 'Boiling');
     });
 
-    testWidgets('renders completed state with explanation and checkmark', (tester) async {
+    testWidgets('renders completed state with explanation and checkmark', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         buildTestableWidget(
           TopicCategoryTray(
@@ -90,7 +94,10 @@ void main() {
 
       expect(find.text('3/3'), findsOneWidget);
       expect(find.byIcon(Icons.check_rounded), findsOneWidget);
-      expect(find.text('Words describing high heat and vapor.'), findsOneWidget);
+      expect(
+        find.text('Words describing high heat and vapor.'),
+        findsOneWidget,
+      );
       expect(find.text('boiling water • scorching sun'), findsOneWidget);
       expect(find.byIcon(Icons.link_rounded), findsOneWidget);
     });

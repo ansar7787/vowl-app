@@ -208,178 +208,189 @@ class _AntonymSearchScreenState extends State<AntonymSearchScreen>
                               horizontal: 16.w,
                               vertical: isCompact ? 8.h : 12.h,
                             ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              SpeedChallengeTimer(
-                                key: timerKey,
-                                durationSeconds: timerSeconds,
-                                primaryColor: theme.primaryColor,
-                                onTimeUp: () => _handleTimeUp(quest),
-                              ),
-                              SizedBox(height: isCompact ? 8.h : 12.h),
-
-                              // ── Live Tactical Challenge Banner ──────────
-                              ValueListenableBuilder<String?>(
-                                valueListenable: _controller.selectedWord,
-                                builder: (context, selected, _) {
-                                  final hasSelected =
-                                      selected != null && selected.isNotEmpty;
-                                  return AnimatedContainer(
-                                    duration: const Duration(milliseconds: 160),
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 14.w,
-                                      vertical: isCompact ? 8.h : 10.h,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: hasSelected
-                                          ? theme.primaryColor.withValues(
-                                              alpha: isDark ? 0.16 : 0.08,
-                                            )
-                                          : (isDark
-                                                ? AppColors.slate900
-                                                : Colors.white),
-                                      borderRadius: BorderRadius.circular(12.r),
-                                      border: Border.all(
-                                        color: hasSelected
-                                            ? theme.primaryColor
-                                            : theme.primaryColor.withValues(
-                                                alpha: 0.3,
-                                              ),
-                                        width: hasSelected ? 1.8 : 1.2,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      hasSelected
-                                          ? context.tr(
-                                              'antonym_search_ui.mastery_target_prompt',
-                                              args: [selected],
-                                              fallback:
-                                                  'Select the opposite of "$selected"',
-                                            )
-                                          : context.tr(
-                                              'antonym_search_ui.mastery_default_banner',
-                                              fallback:
-                                                  'Match each word with its opposite',
-                                            ),
-                                      textAlign: TextAlign.center,
-                                      softWrap: true,
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: isCompact ? 13.sp : 14.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: hasSelected
-                                            ? (isDark
-                                                  ? Colors.white
-                                                  : theme.primaryColor)
-                                            : (isDark
-                                                  ? Colors.white
-                                                  : AppColors.slate900),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                              SizedBox(height: isCompact ? 8.h : 12.h),
-
-                              // ── Streak, Audio Toggle & Vault HUD Strip ──
-                              ListenableBuilder(
-                                listenable: Listenable.merge([
-                                  _controller.comboStreak,
-                                  _controller.totalPairsCount,
-                                  _controller.solvedPairs,
-                                  _controller.isTileVoiceEnabled,
-                                  _controller.weakPairs,
-                                ]),
-                                builder: (context, _) =>
-                                    MasterySolvedPairsStrip(
-                                      comboStreak:
-                                          _controller.comboStreak.value,
-                                      totalPairs:
-                                          _controller.totalPairsCount.value,
-                                      solvedPairs:
-                                          _controller.solvedPairs.value,
-                                      primaryColor: theme.primaryColor,
-                                      isTileVoiceEnabled:
-                                          _controller.isTileVoiceEnabled.value,
-                                      onToggleVoice:
-                                          _controller.toggleTileVoice,
-                                      weakPairsCount:
-                                          _controller.weakPairs.value.length,
-                                      onOpenVault: () => _openWeakVaultSheet(
-                                        theme.primaryColor,
-                                      ),
-                                    ),
-                              ),
-                              SizedBox(height: isCompact ? 10.h : 14.h),
-
-                              // ── Speed Pair Board Grid ───────────────────
-                              ListenableBuilder(
-                                listenable: Listenable.merge([
-                                  _controller.boardWords,
-                                  _controller.boardCues,
-                                  _controller.reviewHighlightWords,
-                                  _controller.selectedWord,
-                                  _controller.solvedWords,
-                                  _controller.hintHighlightedWords,
-                                  _controller.matchFlashWords,
-                                  _controller.mismatchFlashWords,
-                                  _controller.shakeCount,
-                                ]),
-                                builder: (context, _) => MasteryPairBoardGrid(
-                                  words: _controller.boardWords.value,
-                                  wordCues: _controller.boardCues.value,
-                                  reviewWords:
-                                      _controller.reviewHighlightWords.value,
-                                  selectedWord: _controller.selectedWord.value,
-                                  solvedWords: _controller.solvedWords.value,
-                                  hintWords:
-                                      _controller.hintHighlightedWords.value,
-                                  matchFlashWords:
-                                      _controller.matchFlashWords.value,
-                                  mismatchFlashWords:
-                                      _controller.mismatchFlashWords.value,
-                                  shakeCount: _controller.shakeCount.value,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                SpeedChallengeTimer(
+                                  key: timerKey,
+                                  durationSeconds: timerSeconds,
                                   primaryColor: theme.primaryColor,
-                                  isCompact: isCompact,
-                                  onTapWord: (word) => _controller.onTileTapped(
-                                    word,
-                                    onBoardCleared: _handleBoardCleared,
-                                    onMismatch: (first, second) =>
-                                        _handleMismatch(quest, first, second),
+                                  onTimeUp: () => _handleTimeUp(quest),
+                                ),
+                                SizedBox(height: isCompact ? 8.h : 12.h),
+
+                                // ── Live Tactical Challenge Banner ──────────
+                                ValueListenableBuilder<String?>(
+                                  valueListenable: _controller.selectedWord,
+                                  builder: (context, selected, _) {
+                                    final hasSelected =
+                                        selected != null && selected.isNotEmpty;
+                                    return AnimatedContainer(
+                                      duration: const Duration(
+                                        milliseconds: 160,
+                                      ),
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 14.w,
+                                        vertical: isCompact ? 8.h : 10.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: hasSelected
+                                            ? theme.primaryColor.withValues(
+                                                alpha: isDark ? 0.16 : 0.08,
+                                              )
+                                            : (isDark
+                                                  ? AppColors.slate900
+                                                  : Colors.white),
+                                        borderRadius: BorderRadius.circular(
+                                          12.r,
+                                        ),
+                                        border: Border.all(
+                                          color: hasSelected
+                                              ? theme.primaryColor
+                                              : theme.primaryColor.withValues(
+                                                  alpha: 0.3,
+                                                ),
+                                          width: hasSelected ? 1.8 : 1.2,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        hasSelected
+                                            ? context.tr(
+                                                'antonym_search_ui.mastery_target_prompt',
+                                                args: [selected],
+                                                fallback:
+                                                    'Select the opposite of "$selected"',
+                                              )
+                                            : context.tr(
+                                                'antonym_search_ui.mastery_default_banner',
+                                                fallback:
+                                                    'Match each word with its opposite',
+                                              ),
+                                        textAlign: TextAlign.center,
+                                        softWrap: true,
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: isCompact ? 13.sp : 14.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: hasSelected
+                                              ? (isDark
+                                                    ? Colors.white
+                                                    : theme.primaryColor)
+                                              : (isDark
+                                                    ? Colors.white
+                                                    : AppColors.slate900),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                                SizedBox(height: isCompact ? 8.h : 12.h),
+
+                                // ── Streak, Audio Toggle & Vault HUD Strip ──
+                                ListenableBuilder(
+                                  listenable: Listenable.merge([
+                                    _controller.comboStreak,
+                                    _controller.totalPairsCount,
+                                    _controller.solvedPairs,
+                                    _controller.isTileVoiceEnabled,
+                                    _controller.weakPairs,
+                                  ]),
+                                  builder: (context, _) =>
+                                      MasterySolvedPairsStrip(
+                                        comboStreak:
+                                            _controller.comboStreak.value,
+                                        totalPairs:
+                                            _controller.totalPairsCount.value,
+                                        solvedPairs:
+                                            _controller.solvedPairs.value,
+                                        primaryColor: theme.primaryColor,
+                                        isTileVoiceEnabled: _controller
+                                            .isTileVoiceEnabled
+                                            .value,
+                                        onToggleVoice:
+                                            _controller.toggleTileVoice,
+                                        weakPairsCount:
+                                            _controller.weakPairs.value.length,
+                                        onOpenVault: () => _openWeakVaultSheet(
+                                          theme.primaryColor,
+                                        ),
+                                      ),
+                                ),
+                                SizedBox(height: isCompact ? 10.h : 14.h),
+
+                                // ── Speed Pair Board Grid ───────────────────
+                                ListenableBuilder(
+                                  listenable: Listenable.merge([
+                                    _controller.boardWords,
+                                    _controller.boardCues,
+                                    _controller.reviewHighlightWords,
+                                    _controller.selectedWord,
+                                    _controller.solvedWords,
+                                    _controller.hintHighlightedWords,
+                                    _controller.matchFlashWords,
+                                    _controller.mismatchFlashWords,
+                                    _controller.shakeCount,
+                                  ]),
+                                  builder: (context, _) => MasteryPairBoardGrid(
+                                    words: _controller.boardWords.value,
+                                    wordCues: _controller.boardCues.value,
+                                    reviewWords:
+                                        _controller.reviewHighlightWords.value,
+                                    selectedWord:
+                                        _controller.selectedWord.value,
+                                    solvedWords: _controller.solvedWords.value,
+                                    hintWords:
+                                        _controller.hintHighlightedWords.value,
+                                    matchFlashWords:
+                                        _controller.matchFlashWords.value,
+                                    mismatchFlashWords:
+                                        _controller.mismatchFlashWords.value,
+                                    shakeCount: _controller.shakeCount.value,
+                                    primaryColor: theme.primaryColor,
+                                    isCompact: isCompact,
+                                    onTapWord: (word) =>
+                                        _controller.onTileTapped(
+                                          word,
+                                          onBoardCleared: _handleBoardCleared,
+                                          onMismatch: (first, second) =>
+                                              _handleMismatch(
+                                                quest,
+                                                first,
+                                                second,
+                                              ),
+                                        ),
                                   ),
                                 ),
-                              ),
 
-                              // ── Inline Hint / Mismatch Clue Banner ──────
-                              ValueListenableBuilder<String?>(
-                                valueListenable: _controller.statusBanner,
-                                builder: (context, banner, _) {
-                                  if (banner == null || banner.isEmpty) {
-                                    return const SizedBox.shrink();
-                                  }
-                                  return Padding(
-                                    padding: EdgeInsets.only(top: 10.h),
-                                    child: Text(
-                                      banner,
-                                      textAlign: TextAlign.center,
-                                      softWrap: true,
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 12.5.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: isDark
-                                            ? AppColors.amber200
-                                            : AppColors.amber900,
+                                // ── Inline Hint / Mismatch Clue Banner ──────
+                                ValueListenableBuilder<String?>(
+                                  valueListenable: _controller.statusBanner,
+                                  builder: (context, banner, _) {
+                                    if (banner == null || banner.isEmpty) {
+                                      return const SizedBox.shrink();
+                                    }
+                                    return Padding(
+                                      padding: EdgeInsets.only(top: 10.h),
+                                      child: Text(
+                                        banner,
+                                        textAlign: TextAlign.center,
+                                        softWrap: true,
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: 12.5.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: isDark
+                                              ? AppColors.amber200
+                                              : AppColors.amber900,
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                },
-                              ),
-                              SizedBox(height: 16.h),
-                            ],
+                                    );
+                                  },
+                                ),
+                                SizedBox(height: 16.h),
+                              ],
+                            ),
                           ),
-                        ),
                         );
                       },
                     ),

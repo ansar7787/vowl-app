@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -33,6 +34,7 @@ void main() {
     mockLocaleService = MockLocaleService();
 
     when(() => mockHapticService.selection()).thenAnswer((_) async {});
+    when(() => mockDailyWordsService.isInitialized).thenReturn(true);
     when(() => mockDailyWordsService.isTodayCompleted).thenReturn(false);
     when(() => mockDailyWordsService.currentDay).thenReturn(1);
 
@@ -202,5 +204,53 @@ void main() {
       expect(find.byType(DailyWordsSprintCard), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets(
+      'flips Start chevron in RTL and uses slate200 border with accessible amber in light mode',
+      (tester) async {
+        tester.view.physicalSize = const Size(393, 852);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(
+          ScreenUtilInit(
+            designSize: const Size(393, 852),
+            builder: (context, _) => MaterialApp(
+              theme: ThemeData.light(),
+              home: const Scaffold(
+                body: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Padding(
+                    padding: EdgeInsets.all(16),
+                    child: DailyWordsSprintCard(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byIcon(CupertinoIcons.chevron_back), findsOneWidget);
+        expect(find.byIcon(CupertinoIcons.chevron_forward), findsNothing);
+
+        final cardContainer = tester.widget<Container>(
+          find
+              .descendant(
+                of: find.byType(DailyWordsSprintCard),
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        final dec = cardContainer.decoration! as BoxDecoration;
+        expect(dec.borderRadius, BorderRadius.circular(22));
+        expect((dec.border! as Border).top.color, AppColors.slate200);
+        expect(
+          tester.widget<Text>(find.text('Start')).style!.color,
+          const Color(0xFFEA580C),
+        );
+      },
+    );
   });
 }

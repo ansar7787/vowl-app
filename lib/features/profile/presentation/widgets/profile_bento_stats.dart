@@ -4,6 +4,7 @@ import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:go_router/go_router.dart';
@@ -11,12 +12,21 @@ import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 
 class _LocalPalette {
   _LocalPalette._();
   static const Color color60a5fa = Color(0xFF60A5FA);
+}
+
+void _triggerSelectionHaptic() {
+  try {
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
+    }
+  } catch (_) {}
 }
 
 /// Bento grid layout presenting key profile statistics like streak, level, and gems.
@@ -29,8 +39,21 @@ class ProfileBentoStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final xpProgress = (user.totalExp % 100) / 100;
+    final xpProgress =
+        ((user.totalExp % UserGameConstants.kXpPerLevel) /
+                UserGameConstants.kXpPerLevel)
+            .clamp(0.0, 1.0);
+
+    final violetInk = isDark
+        ? const Color(0xFFC4B5FD)
+        : const Color(0xFF6D28D9);
+    final emeraldInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
+    final crimsonInk = isDark
+        ? const Color(0xFFFCA5A5)
+        : const Color(0xFFDC2626);
+    final blueInk = isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
 
     return Column(
       children: [
@@ -49,9 +72,9 @@ class ProfileBentoStats extends StatelessWidget {
             fallback: 'Tap to view rank details',
           ),
           icon: Icons.workspace_premium_rounded,
-          color: AppColors.violet500,
+          color: violetInk,
           onTap: () {
-            di.sl<HapticService>().selection();
+            _triggerSelectionHaptic();
             context.push(AppRouter.levelRoute);
           },
         ),
@@ -65,9 +88,12 @@ class ProfileBentoStats extends StatelessWidget {
                   fallback: 'Vowl Treasury',
                 ),
                 value: '${user.coins}',
-                icon: Icons.paid_rounded,
-                color: AppColors.emerald500,
-                onTap: () => context.push(AppRouter.questCoinsRoute),
+                icon: LucideIcons.coins,
+                color: emeraldInk,
+                onTap: () {
+                  _triggerSelectionHaptic();
+                  context.push(AppRouter.questCoinsRoute);
+                },
               ),
             ),
             SizedBox(width: 16.w),
@@ -83,8 +109,11 @@ class ProfileBentoStats extends StatelessWidget {
                   args: ['${user.currentStreak}'],
                 ),
                 icon: Icons.local_fire_department_rounded,
-                color: AppColors.red500,
-                onTap: () => context.push(AppRouter.streakRoute),
+                color: crimsonInk,
+                onTap: () {
+                  _triggerSelectionHaptic();
+                  context.push(AppRouter.streakRoute);
+                },
               ),
             ),
           ],
@@ -101,9 +130,9 @@ class ProfileBentoStats extends StatelessWidget {
             args: ['${user.totalExp}'],
           ),
           icon: Icons.auto_awesome_rounded,
-          color: AppColors.blue500,
+          color: blueInk,
           onTap: () {
-            di.sl<HapticService>().selection();
+            _triggerSelectionHaptic();
             context.push(AppRouter.adventureXPRoute);
           },
           bottomContent: Column(
@@ -116,28 +145,29 @@ class ProfileBentoStats extends StatelessWidget {
                     child: AutoSizeText(
                       context.tr(
                         'profile.progress_to_level',
-                        fallback: 'Progress to next level',
+                        fallback: 'Progress to Level {0}',
                         args: ['${user.level + 1}'],
                       ),
                       maxLines: 1,
-                      minFontSize: 6,
+                      minFontSize: 11,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w800,
-                        color: isDark ? Colors.white38 : Colors.black38,
+                        color: tokens.textSecondary,
                         letterSpacing: 0.5,
                       ),
                     ),
                   ),
+                  SizedBox(width: 8.w),
                   Text(
                     '${(xpProgress * 100).toInt()}%',
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w900,
-                      color: AppColors.blue500,
+                      color: blueInk,
                     ),
                   ),
                 ],
@@ -161,7 +191,7 @@ class ProfileBentoStats extends StatelessWidget {
                       AnimatedContainer(
                         duration: 800.ms,
                         height: 10.h,
-                        width: trackWidth * xpProgress.clamp(0.0, 1.0),
+                        width: trackWidth * xpProgress,
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
                             colors: [
@@ -205,6 +235,8 @@ class _BentoWideCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -212,89 +244,96 @@ class _BentoWideCard extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.12)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
 
-    return ScaleButton(
-      onTap: onTap,
-      child: GlassTile(
-        borderRadius: BorderRadius.circular(24.r),
-        padding: EdgeInsets.all(AppSpacing.card),
-        blur: 0,
-        showShadow: false,
-        glassOpacity: 1.0,
-        borderColor: cardBorderColor,
-        borderWidth: 1.0,
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(16.r),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
+    return Semantics(
+      button: true,
+      label: '$title, $value',
+      hint: subtitle,
+      child: ScaleButton(
+        onTap: onTap,
+        child: GlassTile(
+          borderRadius: BorderRadius.circular(24.r),
+          padding: EdgeInsets.all(AppSpacing.card),
+          blur: 0,
+          showShadow: false,
+          glassOpacity: 1.0,
+          borderColor: cardBorderColor,
+          borderWidth: 1.0,
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(16.r),
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(icon, color: color, size: 28.r),
                   ),
-                  child: Icon(icon, color: color, size: 28.r),
-                ),
-                SizedBox(width: 16.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AutoSizeText(
-                        title,
-                        maxLines: 1,
-                        minFontSize: 8,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w800,
-                          color: color,
-                          letterSpacing: 1.5,
-                        ),
-                      ),
-                      SizedBox(height: 4.h),
-                      AutoSizeText(
-                        value,
-                        maxLines: 1,
-                        minFontSize: 14,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 24.sp,
-                          fontWeight: FontWeight.w900,
-                          color: Theme.of(context).colorScheme.onSurface,
-                        ),
-                      ),
-                      if (subtitle != null) ...[
-                        SizedBox(height: 2.h),
+                  SizedBox(width: 16.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         AutoSizeText(
-                          subtitle!,
+                          title,
                           maxLines: 1,
-                          minFontSize: 8,
+                          minFontSize: 11,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                            color: isDark ? Colors.white38 : Colors.black38,
+                            fontWeight: FontWeight.w800,
+                            color: color,
+                            letterSpacing: 1.5,
                           ),
                         ),
+                        SizedBox(height: 4.h),
+                        AutoSizeText(
+                          value,
+                          maxLines: 1,
+                          minFontSize: 14,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 24.sp,
+                            fontWeight: FontWeight.w900,
+                            color: tokens.textPrimary,
+                          ),
+                        ),
+                        if (subtitle != null) ...[
+                          SizedBox(height: 2.h),
+                          AutoSizeText(
+                            subtitle!,
+                            maxLines: 1,
+                            minFontSize: 11,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
+                              color: tokens.textSecondary,
+                            ),
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: isDark ? Colors.white24 : Colors.black12,
-                  size: 28.r,
-                ),
+                  Icon(
+                    isRtl
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
+                    color: tokens.textSecondary.withValues(alpha: 0.55),
+                    size: 28.r,
+                  ),
+                ],
+              ),
+              if (bottomContent != null) ...[
+                SizedBox(height: 20.h),
+                bottomContent!,
               ],
-            ),
-            if (bottomContent != null) ...[
-              SizedBox(height: 20.h),
-              bottomContent!,
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -318,6 +357,7 @@ class _StatPod extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -325,62 +365,63 @@ class _StatPod extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.12)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
 
-    return ScaleButton(
-      onTap: () {
-        di.sl<HapticService>().selection();
-        onTap();
-      },
-      child: GlassTile(
-        borderRadius: BorderRadius.circular(24.r),
-        padding: EdgeInsets.all(AppSpacing.card),
-        blur: 0,
-        showShadow: false,
-        glassOpacity: 1.0,
-        borderColor: cardBorderColor,
-        borderWidth: 1.0,
-        child: SizedBox(
-          width: double.infinity,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                padding: EdgeInsets.all(12.r),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
+    return Semantics(
+      button: true,
+      label: '$title, $value',
+      child: ScaleButton(
+        onTap: onTap,
+        child: GlassTile(
+          borderRadius: BorderRadius.circular(24.r),
+          padding: EdgeInsets.all(AppSpacing.card),
+          blur: 0,
+          showShadow: false,
+          glassOpacity: 1.0,
+          borderColor: cardBorderColor,
+          borderWidth: 1.0,
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  padding: EdgeInsets.all(12.r),
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: color, size: 24.r),
                 ),
-                child: Icon(icon, color: color, size: 24.r),
-              ),
-              SizedBox(height: 12.h),
-              AutoSizeText(
-                value,
-                maxLines: 1,
-                minFontSize: 14,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 22.sp,
-                  fontWeight: FontWeight.w900,
-                  color: Theme.of(context).colorScheme.onSurface,
+                SizedBox(height: 12.h),
+                AutoSizeText(
+                  value,
+                  maxLines: 1,
+                  minFontSize: 14,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 22.sp,
+                    fontWeight: FontWeight.w900,
+                    color: tokens.textPrimary,
+                  ),
                 ),
-              ),
-              SizedBox(height: 4.h),
-              AutoSizeText(
-                title,
-                maxLines: 1,
-                minFontSize: 8,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w800,
-                  color: color,
-                  letterSpacing: 0.5,
+                SizedBox(height: 4.h),
+                AutoSizeText(
+                  title,
+                  maxLines: 1,
+                  minFontSize: 11,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w800,
+                    color: color,
+                    letterSpacing: 0.5,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

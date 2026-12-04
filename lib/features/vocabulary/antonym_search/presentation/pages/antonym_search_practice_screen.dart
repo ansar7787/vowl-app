@@ -207,221 +207,229 @@ class _AntonymSearchPracticeScreenState
                           horizontal: 16.w,
                           vertical: 12.h,
                         ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (_controller.showHint.value &&
-                              ex.hint.isNotEmpty) ...[
-                            AntonymTranslatableArea(
-                              textToTranslate: ex.hint,
-                              primaryColor: isDark
-                                  ? AppColors.amber400
-                                  : AppColors.amber600,
-                              buttonSize: 17,
-                              builder:
-                                  (
-                                    context,
-                                    translateAction,
-                                    translatedBanner,
-                                  ) => Container(
-                                    padding: EdgeInsets.all(12.w),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.amber500.withValues(
-                                        alpha: 0.12,
-                                      ),
-                                      borderRadius: BorderRadius.circular(12.r),
-                                      border: Border.all(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (_controller.showHint.value &&
+                                ex.hint.isNotEmpty) ...[
+                              AntonymTranslatableArea(
+                                textToTranslate: ex.hint,
+                                primaryColor: isDark
+                                    ? AppColors.amber400
+                                    : AppColors.amber600,
+                                buttonSize: 17,
+                                builder:
+                                    (
+                                      context,
+                                      translateAction,
+                                      translatedBanner,
+                                    ) => Container(
+                                      padding: EdgeInsets.all(12.w),
+                                      decoration: BoxDecoration(
                                         color: AppColors.amber500.withValues(
-                                          alpha: 0.35,
+                                          alpha: 0.12,
                                         ),
-                                      ),
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Expanded(
-                                              child: Text(
-                                                ex.hint,
-                                                softWrap: true,
-                                                style: TextStyle(
-                                                  fontFamily: 'Outfit',
-                                                  fontSize: 13.sp,
-                                                  fontWeight: FontWeight.w600,
-                                                  color: isDark
-                                                      ? AppColors.amber200
-                                                      : AppColors.amber900,
-                                                ),
-                                              ),
-                                            ),
-                                            SizedBox(width: 6.w),
-                                            TtsSpeakerButtonWidget(
-                                              text: ex.hint,
-                                              color: isDark
-                                                  ? AppColors.amber400
-                                                  : AppColors.amber600,
-                                              size: 14,
-                                            ),
-                                            SizedBox(width: 4.w),
-                                            translateAction,
-                                          ],
+                                        borderRadius: BorderRadius.circular(
+                                          12.r,
                                         ),
-                                        ?translatedBanner,
-                                      ],
-                                    ),
-                                  ),
-                            ),
-                            SizedBox(height: 12.h),
-                          ],
-                          if (ex.isStoryReverser)
-                            ListenableBuilder(
-                              listenable: Listenable.merge([
-                                _controller.activeSlotId,
-                                _controller.solvedSlots,
-                                _controller.storyShakeCount,
-                              ]),
-                              builder: (context, _) =>
-                                  PracticeStoryReverserView(
-                                    exercise: ex,
-                                    activeSlotId:
-                                        _controller.activeSlotId.value,
-                                    solvedSlots: _controller.solvedSlots.value,
-                                    shakeCount:
-                                        _controller.storyShakeCount.value,
-                                    isComplete: isComplete,
-                                    onSelectSlot: _controller.selectStorySlot,
-                                    onPickOption:
-                                        _controller.pickStoryReplacement,
-                                    onSpeakStory: () => _controller.speak(
-                                      _controller.buildCompletedStoryText(ex),
-                                    ),
-                                  ),
-                            )
-                          else
-                            ListenableBuilder(
-                              listenable: Listenable.merge([
-                                _controller.activeDialogueSlot,
-                                _controller.lockedDialogueIndices,
-                                _controller.dialogueShakeCount,
-                              ]),
-                              builder: (context, _) =>
-                                  PracticeCounterDialogueView(
-                                    exercise: ex,
-                                    placedWords: _controller.placedWords.value,
-                                    activeSlotIndex:
-                                        _controller.activeDialogueSlot.value,
-                                    lockedIndices:
-                                        _controller.lockedDialogueIndices.value,
-                                    shakeCount:
-                                        _controller.dialogueShakeCount.value,
-                                    isComplete: isComplete,
-                                    onTapPoolWord: _controller.tapPoolWord,
-                                    onSelectSlot:
-                                        _controller.selectDialogueSlot,
-                                    onSpeakLine: _controller.speak,
-                                    onSpeakReply: () => _controller.speak(
-                                      _controller.buildCompletedDialogueText(
-                                        ex,
-                                      ),
-                                    ),
-                                  ),
-                            ),
-                          ListenableBuilder(
-                            listenable: Listenable.merge([
-                              _controller.feedbackMessage,
-                              _controller.feedbackIsSuccess,
-                            ]),
-                            builder: (context, _) {
-                              final msg = _controller.feedbackMessage.value;
-                              if (msg == null || msg.isEmpty) {
-                                return const SizedBox.shrink();
-                              }
-                              final ok = _controller.feedbackIsSuccess.value;
-                              final accent = ok
-                                  ? AppColors.emerald500
-                                  : AppColors.rose500;
-                              return Padding(
-                                padding: EdgeInsets.only(top: 14.h),
-                                child: AntonymTranslatableArea(
-                                  textToTranslate: msg,
-                                  primaryColor: accent,
-                                  buttonSize: 17,
-                                  builder:
-                                      (
-                                        context,
-                                        translateAction,
-                                        translatedBanner,
-                                      ) => Container(
-                                        padding: EdgeInsets.all(14.w),
-                                        decoration: BoxDecoration(
-                                          color: accent.withValues(alpha: 0.12),
-                                          borderRadius: BorderRadius.circular(
-                                            14.r,
-                                          ),
-                                          border: Border.all(
-                                            color: accent.withValues(
-                                              alpha: 0.35,
-                                            ),
+                                        border: Border.all(
+                                          color: AppColors.amber500.withValues(
+                                            alpha: 0.35,
                                           ),
                                         ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.stretch,
-                                          children: [
-                                            Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Icon(
-                                                  ok
-                                                      ? Icons
-                                                            .check_circle_rounded
-                                                      : Icons
-                                                            .info_outline_rounded,
-                                                  color: accent,
-                                                  size: 20.r,
-                                                ),
-                                                SizedBox(width: 10.w),
-                                                Expanded(
-                                                  child: Text(
-                                                    msg,
-                                                    softWrap: true,
-                                                    style: TextStyle(
-                                                      fontFamily: 'Outfit',
-                                                      fontSize: 13.5.sp,
-                                                      height: 1.4,
-                                                      color: isDark
-                                                          ? Colors.white
-                                                          : AppColors.slate900,
-                                                    ),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                          Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  ex.hint,
+                                                  softWrap: true,
+                                                  style: TextStyle(
+                                                    fontFamily: 'Outfit',
+                                                    fontSize: 13.sp,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: isDark
+                                                        ? AppColors.amber200
+                                                        : AppColors.amber900,
                                                   ),
                                                 ),
-                                                SizedBox(width: 6.w),
-                                                TtsSpeakerButtonWidget(
-                                                  text: msg,
-                                                  color: accent,
-                                                  size: 16,
-                                                ),
-                                                SizedBox(width: 4.w),
-                                                translateAction,
-                                              ],
-                                            ),
-                                            ?translatedBanner,
-                                          ],
+                                              ),
+                                              SizedBox(width: 6.w),
+                                              TtsSpeakerButtonWidget(
+                                                text: ex.hint,
+                                                color: isDark
+                                                    ? AppColors.amber400
+                                                    : AppColors.amber600,
+                                                size: 14,
+                                              ),
+                                              SizedBox(width: 4.w),
+                                              translateAction,
+                                            ],
+                                          ),
+                                          ?translatedBanner,
+                                        ],
+                                      ),
+                                    ),
+                              ),
+                              SizedBox(height: 12.h),
+                            ],
+                            if (ex.isStoryReverser)
+                              ListenableBuilder(
+                                listenable: Listenable.merge([
+                                  _controller.activeSlotId,
+                                  _controller.solvedSlots,
+                                  _controller.storyShakeCount,
+                                ]),
+                                builder: (context, _) =>
+                                    PracticeStoryReverserView(
+                                      exercise: ex,
+                                      activeSlotId:
+                                          _controller.activeSlotId.value,
+                                      solvedSlots:
+                                          _controller.solvedSlots.value,
+                                      shakeCount:
+                                          _controller.storyShakeCount.value,
+                                      isComplete: isComplete,
+                                      onSelectSlot: _controller.selectStorySlot,
+                                      onPickOption:
+                                          _controller.pickStoryReplacement,
+                                      onSpeakStory: () => _controller.speak(
+                                        _controller.buildCompletedStoryText(ex),
+                                      ),
+                                    ),
+                              )
+                            else
+                              ListenableBuilder(
+                                listenable: Listenable.merge([
+                                  _controller.activeDialogueSlot,
+                                  _controller.lockedDialogueIndices,
+                                  _controller.dialogueShakeCount,
+                                ]),
+                                builder: (context, _) =>
+                                    PracticeCounterDialogueView(
+                                      exercise: ex,
+                                      placedWords:
+                                          _controller.placedWords.value,
+                                      activeSlotIndex:
+                                          _controller.activeDialogueSlot.value,
+                                      lockedIndices: _controller
+                                          .lockedDialogueIndices
+                                          .value,
+                                      shakeCount:
+                                          _controller.dialogueShakeCount.value,
+                                      isComplete: isComplete,
+                                      onTapPoolWord: _controller.tapPoolWord,
+                                      onSelectSlot:
+                                          _controller.selectDialogueSlot,
+                                      onSpeakLine: _controller.speak,
+                                      onSpeakReply: () => _controller.speak(
+                                        _controller.buildCompletedDialogueText(
+                                          ex,
                                         ),
                                       ),
-                                ),
-                              );
-                            },
-                          ),
-                          SizedBox(height: 16.h),
-                        ],
+                                    ),
+                              ),
+                            ListenableBuilder(
+                              listenable: Listenable.merge([
+                                _controller.feedbackMessage,
+                                _controller.feedbackIsSuccess,
+                              ]),
+                              builder: (context, _) {
+                                final msg = _controller.feedbackMessage.value;
+                                if (msg == null || msg.isEmpty) {
+                                  return const SizedBox.shrink();
+                                }
+                                final ok = _controller.feedbackIsSuccess.value;
+                                final accent = ok
+                                    ? AppColors.emerald500
+                                    : AppColors.rose500;
+                                return Padding(
+                                  padding: EdgeInsets.only(top: 14.h),
+                                  child: AntonymTranslatableArea(
+                                    textToTranslate: msg,
+                                    primaryColor: accent,
+                                    buttonSize: 17,
+                                    builder:
+                                        (
+                                          context,
+                                          translateAction,
+                                          translatedBanner,
+                                        ) => Container(
+                                          padding: EdgeInsets.all(14.w),
+                                          decoration: BoxDecoration(
+                                            color: accent.withValues(
+                                              alpha: 0.12,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              14.r,
+                                            ),
+                                            border: Border.all(
+                                              color: accent.withValues(
+                                                alpha: 0.35,
+                                              ),
+                                            ),
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.stretch,
+                                            children: [
+                                              Row(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Icon(
+                                                    ok
+                                                        ? Icons
+                                                              .check_circle_rounded
+                                                        : Icons
+                                                              .info_outline_rounded,
+                                                    color: accent,
+                                                    size: 20.r,
+                                                  ),
+                                                  SizedBox(width: 10.w),
+                                                  Expanded(
+                                                    child: Text(
+                                                      msg,
+                                                      softWrap: true,
+                                                      style: TextStyle(
+                                                        fontFamily: 'Outfit',
+                                                        fontSize: 13.5.sp,
+                                                        height: 1.4,
+                                                        color: isDark
+                                                            ? Colors.white
+                                                            : AppColors
+                                                                  .slate900,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  SizedBox(width: 6.w),
+                                                  TtsSpeakerButtonWidget(
+                                                    text: msg,
+                                                    color: accent,
+                                                    size: 16,
+                                                  ),
+                                                  SizedBox(width: 4.w),
+                                                  translateAction,
+                                                ],
+                                              ),
+                                              ?translatedBanner,
+                                            ],
+                                          ),
+                                        ),
+                                  ),
+                                );
+                              },
+                            ),
+                            SizedBox(height: 16.h),
+                          ],
+                        ),
                       ),
-                    ),
                     ),
             );
           },

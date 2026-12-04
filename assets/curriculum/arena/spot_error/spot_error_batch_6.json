@@ -1,206 +1,22 @@
-{
-  "mechanic": "spot_error",
-  "batch": 1,
-  "challenges": [
-    {
-      "id": "ARENA_SE_B1_C1",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["The", "students", "submitted", "they're", "assignments", "on", "time"],
-      "errorTokenIndex": 3,
-      "errorToken": "they're",
-      "correctedToken": "their",
-      "explanation": "'They're' means 'they are'. The possessive form needed here is 'their'.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SE_B1_C2",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["She", "speaks", "English", "more", "better", "than", "her", "sister"],
-      "errorTokenIndex": 3,
-      "errorToken": "more",
-      "correctedToken": "—remove 'more'—",
-      "explanation": "'Better' is already comparative. 'More better' is a double comparative error.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C3",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["I", "have", "less", "friends", "than", "my", "brother"],
-      "errorTokenIndex": 2,
-      "errorToken": "less",
-      "correctedToken": "fewer",
-      "explanation": "'Friends' is countable, so use 'fewer'. 'Less' is for uncountable nouns.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C4",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["He", "don't", "want", "to", "go", "outside", "today"],
-      "errorTokenIndex": 1,
-      "errorToken": "don't",
-      "correctedToken": "doesn't",
-      "explanation": "Third person singular 'He' requires 'doesn't', not 'don't'.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SE_B1_C5",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["We", "have", "been", "waiting", "since", "three", "hours"],
-      "errorTokenIndex": 4,
-      "errorToken": "since",
-      "correctedToken": "for",
-      "explanation": "Use 'for' with duration (three hours). 'Since' is for a point in time.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C6",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["The", "children", "was", "playing", "in", "the", "garden"],
-      "errorTokenIndex": 2,
-      "errorToken": "was",
-      "correctedToken": "were",
-      "explanation": "Plural subject 'children' requires 'were', not 'was'.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SE_B1_C7",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["She", "has", "went", "to", "the", "market", "already"],
-      "errorTokenIndex": 2,
-      "errorToken": "went",
-      "correctedToken": "gone",
-      "explanation": "Present perfect requires past participle 'gone', not past tense 'went'.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C8",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["Its", "important", "to", "arrive", "on", "time", "everyday"],
-      "errorTokenIndex": 0,
-      "errorToken": "Its",
-      "correctedToken": "It's",
-      "explanation": "'Its' is possessive. 'It's' (it is) is needed here as a subject + verb.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SE_B1_C9",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["The", "informations", "provided", "were", "very", "useful"],
-      "errorTokenIndex": 1,
-      "errorToken": "informations",
-      "correctedToken": "information",
-      "explanation": "'Information' is uncountable — it has no plural form.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SE_B1_C10",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["If", "I", "was", "you", "I", "would", "accept", "the", "offer"],
-      "errorTokenIndex": 2,
-      "errorToken": "was",
-      "correctedToken": "were",
-      "explanation": "Subjunctive mood: 'If I were you' is correct for hypothetical situations.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C11",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["She", "enjoyed", "to", "play", "tennis", "after", "school"],
-      "errorTokenIndex": 2,
-      "errorToken": "to",
-      "correctedToken": "—remove 'to'—",
-      "explanation": "'Enjoy' takes a gerund (playing), not an infinitive (to play).",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C12",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["Their", "going", "to", "the", "concert", "tonight"],
-      "errorTokenIndex": 0,
-      "errorToken": "Their",
-      "correctedToken": "They're",
-      "explanation": "'Their' is possessive. 'They're' (they are) is needed here.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SE_B1_C13",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["He", "suggested", "me", "to", "apply", "for", "the", "scholarship"],
-      "errorTokenIndex": 2,
-      "errorToken": "me",
-      "correctedToken": "that I",
-      "explanation": "'Suggest' takes a that-clause: 'He suggested that I apply', not 'suggested me to'.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SE_B1_C14",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["The", "news", "are", "very", "surprising", "this", "morning"],
-      "errorTokenIndex": 2,
-      "errorToken": "are",
-      "correctedToken": "is",
-      "explanation": "'News' is uncountable — always takes singular verb 'is'.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C15",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["Despite", "of", "the", "rain", "they", "continued", "walking"],
-      "errorTokenIndex": 1,
-      "errorToken": "of",
-      "correctedToken": "—remove 'of'—",
-      "explanation": "'Despite' doesn't take 'of'. Either 'despite the rain' or 'in spite of the rain'.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C16",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["Each", "of", "the", "students", "have", "submitted", "their", "work"],
-      "errorTokenIndex": 4,
-      "errorToken": "have",
-      "correctedToken": "has",
-      "explanation": "'Each' is singular — requires 'has', not 'have'.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C17",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["I", "am", "agree", "with", "your", "decision", "completely"],
-      "errorTokenIndex": 1,
-      "errorToken": "am",
-      "correctedToken": "—remove 'am'—",
-      "explanation": "'Agree' is a verb, not an adjective. Say 'I agree' not 'I am agree'.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SE_B1_C18",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["She", "made", "me", "to", "clean", "the", "entire", "kitchen"],
-      "errorTokenIndex": 3,
-      "errorToken": "to",
-      "correctedToken": "—remove 'to'—",
-      "explanation": "'Make' + object + bare infinitive (no 'to'). 'She made me clean'.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SE_B1_C19",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["They", "discussed", "about", "the", "new", "company", "policy"],
-      "errorTokenIndex": 2,
-      "errorToken": "about",
-      "correctedToken": "—remove 'about'—",
-      "explanation": "'Discuss' is transitive — no preposition needed. 'They discussed the policy'.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SE_B1_C20",
-      "instruction": "Tap the WRONG word",
-      "sentenceTokens": ["He", "is", "the", "most", "tallest", "player", "on", "the", "team"],
-      "errorTokenIndex": 3,
-      "errorToken": "most",
-      "correctedToken": "—remove 'most'—",
-      "explanation": "Double superlative: 'tallest' already is superlative. Remove 'most'.",
-      "difficulty": "easy"
-    }
-  ]
-}
+{"mechanic":"spot_error","batch":6,"challenges":[
+{"id":"ARENA_SE_B6_C1","instruction":"Tap the WRONG word","sentenceTokens":["My","uncle","work","in","a","bank","near","my","house"],"errorTokenIndex":2,"errorToken":"work","correctedToken":"works","explanation":"Third person singular present needs \"works\".","difficulty":"easy"},
+{"id":"ARENA_SE_B6_C2","instruction":"Tap the WRONG word","sentenceTokens":["I","will","can","help","you","tomorrow","morning"],"errorTokenIndex":2,"errorToken":"can","correctedToken":"—remove 'can'—","explanation":"\"Will\" is followed by a bare verb, not \"can\".","difficulty":"medium"},
+{"id":"ARENA_SE_B6_C3","instruction":"Tap the WRONG word","sentenceTokens":["At","dawn","the","sun","raised","above","the","hills"],"errorTokenIndex":4,"errorToken":"raised","correctedToken":"rose","explanation":"\"Rise\" has no object; its past is \"rose\".","difficulty":"hard"},
+{"id":"ARENA_SE_B6_C4","instruction":"Tap the WRONG word","sentenceTokens":["Tom","and","Ana","is","waiting","outside","the","shop"],"errorTokenIndex":3,"errorToken":"is","correctedToken":"are","explanation":"A plural subject needs \"are\".","difficulty":"easy"},
+{"id":"ARENA_SE_B6_C5","instruction":"Tap the WRONG word","sentenceTokens":["How","long","time","does","the","trip","take"],"errorTokenIndex":2,"errorToken":"time","correctedToken":"—remove 'time'—","explanation":"\"How long\" already asks about time, so \"time\" is extra.","difficulty":"medium"},
+{"id":"ARENA_SE_B6_C6","instruction":"Tap the WRONG word","sentenceTokens":["I","has","finished","all","my","homework","today"],"errorTokenIndex":1,"errorToken":"has","correctedToken":"have","explanation":"\"I\" takes \"have\".","difficulty":"easy"},
+{"id":"ARENA_SE_B6_C7","instruction":"Tap the WRONG word","sentenceTokens":["She","would","have","passed","if","she","has","studied","harder"],"errorTokenIndex":6,"errorToken":"has","correctedToken":"had","explanation":"Past unreal conditions need \"had\" in the if-clause.","difficulty":"hard"},
+{"id":"ARENA_SE_B6_C8","instruction":"Tap the WRONG word","sentenceTokens":["The","price","of","the","tickets","have","increased","this","year"],"errorTokenIndex":5,"errorToken":"have","correctedToken":"has","explanation":"The subject \"price\" is singular.","difficulty":"medium"},
+{"id":"ARENA_SE_B6_C9","instruction":"Tap the WRONG word","sentenceTokens":["Everything","in","these","boxes","are","very","old"],"errorTokenIndex":4,"errorToken":"are","correctedToken":"is","explanation":"\"Everything\" is singular.","difficulty":"medium"},
+{"id":"ARENA_SE_B6_C10","instruction":"Tap the WRONG word","sentenceTokens":["I","have","a","lot","of","works","to","finish","tonight"],"errorTokenIndex":5,"errorToken":"works","correctedToken":"work","explanation":"\"Work\" meaning tasks is uncountable.","difficulty":"medium"},
+{"id":"ARENA_SE_B6_C11","instruction":"Tap the WRONG word","sentenceTokens":["The","film","was","excited","and","we","loved","it"],"errorTokenIndex":3,"errorToken":"excited","correctedToken":"exciting","explanation":"Use \"exciting\" for what causes excitement.","difficulty":"medium"},
+{"id":"ARENA_SE_B6_C12","instruction":"Tap the WRONG word","sentenceTokens":["She","doesn't","likes","cold","coffee","in","the","morning"],"errorTokenIndex":2,"errorToken":"likes","correctedToken":"like","explanation":"After \"doesn't\" use the base verb.","difficulty":"easy"},
+{"id":"ARENA_SE_B6_C13","instruction":"Tap the WRONG word","sentenceTokens":["My","aunt","is","the","woman","whose","I","met","yesterday"],"errorTokenIndex":5,"errorToken":"whose","correctedToken":"whom","explanation":"\"Whom\" is the object of \"met\"; \"whose\" shows possession.","difficulty":"hard"},
+{"id":"ARENA_SE_B6_C14","instruction":"Tap the WRONG word","sentenceTokens":["How","many","water","do","you","drink","daily"],"errorTokenIndex":1,"errorToken":"many","correctedToken":"much","explanation":"Use \"much\" with uncountable nouns like \"water\".","difficulty":"easy"},
+{"id":"ARENA_SE_B6_C15","instruction":"Tap the WRONG word","sentenceTokens":["One","of","my","best","friends","are","a","pilot"],"errorTokenIndex":5,"errorToken":"are","correctedToken":"is","explanation":"The subject is \"One\", so the verb is singular.","difficulty":"hard"},
+{"id":"ARENA_SE_B6_C16","instruction":"Tap the WRONG word","sentenceTokens":["She","doesn't","have","some","close","friends","in","this","city"],"errorTokenIndex":3,"errorToken":"some","correctedToken":"any","explanation":"Use \"any\" in negative sentences.","difficulty":"medium"},
+{"id":"ARENA_SE_B6_C17","instruction":"Tap the WRONG word","sentenceTokens":["My","father","always","drives","very","careful","on","wet","roads"],"errorTokenIndex":5,"errorToken":"careful","correctedToken":"carefully","explanation":"Use the adverb \"carefully\" after a verb.","difficulty":"medium"},
+{"id":"ARENA_SE_B6_C18","instruction":"Tap the WRONG word","sentenceTokens":["Everyone","congratulated","me","for","my","graduation","yesterday"],"errorTokenIndex":3,"errorToken":"for","correctedToken":"on","explanation":"Use \"congratulate on\".","difficulty":"medium"},
+{"id":"ARENA_SE_B6_C19","instruction":"Tap the WRONG word","sentenceTokens":["He","is","more","older","than","his","wife"],"errorTokenIndex":2,"errorToken":"more","correctedToken":"—remove 'more'—","explanation":"\"Older\" is already comparative, so \"more\" is redundant.","difficulty":"easy"},
+{"id":"ARENA_SE_B6_C20","instruction":"Tap the WRONG word","sentenceTokens":["My","uncle","is","very","keen","in","cricket"],"errorTokenIndex":5,"errorToken":"in","correctedToken":"on","explanation":"Use \"keen on\".","difficulty":"medium"}
+]}

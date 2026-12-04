@@ -3,13 +3,16 @@ import 'dart:math' as math;
 import 'package:confetti/confetti.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:haptic_feedback/haptic_feedback.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
@@ -59,6 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
     [],
   );
   final GlobalKey _coinsHudKey = GlobalKey();
+  Timer? _coinSnackTimer;
 
   static const List<Color> _celebrationConfettiColors = [
     Color(0xFFFFD700), // Brilliant Gold
@@ -163,6 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    _coinSnackTimer?.cancel();
     _confettiController.dispose();
     _activeCoins.dispose();
     _globalRank.dispose();
@@ -170,10 +175,28 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  void _showCoinsClaimedSnackBar(int coins) {
+    if (!mounted) return;
+    CustomSnackBar.show(
+      context: context,
+      message: context.tr(
+        'home.chest_coins_claimed_snackbar',
+        fallback: 'Awesome! You received +{0} coins!',
+        args: [coins.toString()],
+      ),
+      type: CustomSnackBarType.success,
+    );
+  }
+
   void _spawnCoins({required Offset originOffset, required int coins}) {
-    if (!VowlMotion.shouldReduceMotion(context)) {
-      _confettiController.play();
+    final reduceMotion = VowlMotion.shouldReduceMotion(context);
+    if (reduceMotion) {
+      _activeCoins.value = [];
+      _showCoinsClaimedSnackBar(coins);
+      return;
     }
+
+    _confettiController.play();
 
     Offset targetOffset;
     final renderBox =
@@ -187,8 +210,12 @@ class _HomeScreenState extends State<HomeScreen> {
     } else {
       final screenWidth = MediaQuery.of(context).size.width;
       final topPadding = MediaQuery.of(context).padding.top;
-      // Fallback: Trio HUD is [Streak | Coins | Translate]. Coins center is around screenWidth - 105.w
-      targetOffset = Offset(screenWidth - 105.w, topPadding + 28.h);
+      final isRtl = Directionality.of(context) == TextDirection.rtl;
+      // Fallback: Trio HUD sits on the trailing edge of the hero header.
+      targetOffset = Offset(
+        isRtl ? 105.w : screenWidth - 105.w,
+        topPadding + 28.h,
+      );
     }
 
     final count = math.min(15, math.max(8, coins ~/ 3));
@@ -211,18 +238,11 @@ class _HomeScreenState extends State<HomeScreen> {
     _activeCoins.value = newCoins;
 
     // Clean up entire coin layer once the final coin has arrived and show success snackbar
-    Future.delayed(Duration(milliseconds: 950 + (count * 60)), () {
+    _coinSnackTimer?.cancel();
+    _coinSnackTimer = Timer(Duration(milliseconds: 950 + (count * 60)), () {
       if (mounted) {
         _activeCoins.value = [];
-        CustomSnackBar.show(
-          context: context,
-          message: context.tr(
-            'home.chest_coins_claimed_snackbar',
-            fallback: 'Awesome! You received +{0} coins!',
-            args: [coins.toString()],
-          ),
-          type: CustomSnackBarType.success,
-        );
+        _showCoinsClaimedSnackBar(coins);
       }
     });
   }
@@ -267,32 +287,55 @@ class _HomeScreenState extends State<HomeScreen> {
               (previous.user == null && previous.message != current.message),
           builder: (context, state) {
             if (state.user == null && state.message != null) {
+              final tokens = context.tokens;
+              final indigoAccent = context.isDark
+                  ? AppColors.indigo400
+                  : AppColors.indigo600;
               return Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.cloud_off_rounded,
-                      size: 48,
-                      color: Colors.grey,
-                    ),
-                    SizedBox(height: 16.h),
-                    Text(
-                      'Something went wrong',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 16.sp,
-                        color: Colors.grey,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.cloud_off_rounded,
+                        size: 48.r,
+                        color: tokens.textSecondary,
                       ),
-                    ),
-                    SizedBox(height: 8.h),
-                    TextButton.icon(
-                      onPressed: () =>
-                          context.read<AuthBloc>().add(const AuthReloadUser()),
-                      icon: const Icon(Icons.refresh),
-                      label: const Text('Try Again'),
-                    ),
-                  ],
+                      SizedBox(height: 16.h),
+                      Text(
+                        context.tr(
+                          'common.error',
+                          fallback: 'Something went wrong',
+                        ),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w700,
+                          color: tokens.textSecondary,
+                        ),
+                      ),
+                      SizedBox(height: 8.h),
+                      TextButton.icon(
+                        onPressed: () => context.read<AuthBloc>().add(
+                          const AuthReloadUser(),
+                        ),
+                        icon: Icon(Icons.refresh, color: indigoAccent),
+                        label: Text(
+                          context.tr(
+                            'games.try_again',
+                            fallback: 'Try Again',
+                          ),
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontWeight: FontWeight.w700,
+                            color: indigoAccent,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
             }
@@ -310,8 +353,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     context.read<EconomyBloc>().add(
                       const EconomyCheckDailyRewardRequested(),
                     );
-                    _fetchGlobalRank();
-                    await Future.delayed(const Duration(milliseconds: 600));
+                    await Future.wait([
+                      _fetchGlobalRank(),
+                      Future<void>.delayed(const Duration(milliseconds: 500)),
+                    ]);
                   },
                   color: AppColors.indigo500,
                   displacement: 40.h,
@@ -483,6 +528,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 onSeeAll: () =>
                                     context.push(AppRouter.libraryRoute),
                               ),
+                              SizedBox(height: 16.h),
                               BentoArena(user: user, collapsed: true),
                             ],
                           ),
@@ -524,9 +570,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         sliver: SliverList(
                           delegate: SliverChildListDelegate([
                             SizedBox(height: 24.h),
-                            DailyMotivationCard(
-                              streakCount: user.currentStreak,
-                            ),
+                            const DailyMotivationCard(),
                             SizedBox(
                               height:
                                   120.h +
@@ -585,7 +629,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _launchThemedQuest(BuildContext context, String questId) async {
     try {
-      Haptics.vibrate(HapticsType.medium);
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      } else {
+        Haptics.vibrate(HapticsType.medium);
+      }
     } catch (e) {
       if (kDebugMode) debugPrint('HomeScreen: haptics unavailable: $e');
     }
@@ -697,9 +745,9 @@ class _HomeFloatingCoinState extends State<_HomeFloatingCoin>
         ),
         child: Center(
           child: Icon(
-            Icons.paid_rounded,
+            LucideIcons.coins,
             color: Colors.white,
-            size: 15.r,
+            size: 14.r,
           ),
         ),
       ),

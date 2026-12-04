@@ -4,7 +4,8 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
@@ -132,9 +133,14 @@ class VowlCoinsScreen extends StatelessWidget {
                                 child: IconButton(
                                   padding: EdgeInsets.zero,
                                   iconSize: 18.r,
-                                  onPressed: () => context.canPop()
-                                      ? context.pop()
-                                      : context.go(AppRouter.profileRoute),
+                                  onPressed: () {
+                                    if (di.sl.isRegistered<HapticService>()) {
+                                      di.sl<HapticService>().selection();
+                                    }
+                                    context.canPop()
+                                        ? context.pop()
+                                        : context.go(AppRouter.profileRoute);
+                                  },
                                   icon: Icon(
                                     Icons.arrow_back_ios_new_rounded,
                                     color: isDark
@@ -146,7 +152,10 @@ class VowlCoinsScreen extends StatelessWidget {
                               SizedBox(width: 10.w),
                               Expanded(
                                 child: AutoSizeText(
-                                  'Vowl Treasury',
+                                  context.tr(
+                                    'economy.treasury_title',
+                                    fallback: 'Vowl Treasury',
+                                  ),
                                   maxLines: 1,
                                   minFontSize: 12,
                                   overflow: TextOverflow.ellipsis,
@@ -176,8 +185,10 @@ class VowlCoinsScreen extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Icon(
-                                      Icons.paid_rounded,
-                                      color: AppColors.emerald500,
+                                      LucideIcons.coins,
+                                      color: isDark
+                                          ? AppColors.emerald400
+                                          : AppColors.emerald600,
                                       size: 14.r,
                                     ),
                                     SizedBox(width: 4.w),
@@ -187,7 +198,9 @@ class VowlCoinsScreen extends StatelessWidget {
                                         fontFamily: 'Outfit',
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w800,
-                                        color: AppColors.emerald500,
+                                        color: isDark
+                                            ? AppColors.emerald400
+                                            : const Color(0xFF047857),
                                       ),
                                     ),
                                   ],
@@ -273,8 +286,11 @@ class VowlCoinsScreen extends StatelessWidget {
                                       'adventure.title',
                                       fallback: 'Adventure Store',
                                     ),
-                                    subtitle:
-                                        'Buy Masteries, Scroll of Wisdom & more',
+                                    subtitle: context.tr(
+                                      'economy.adventure_store_subtitle',
+                                      fallback:
+                                          'Buy Masteries, Scroll of Wisdom & more',
+                                    ),
                                     icon: Icons.storefront_rounded,
                                     color: AppColors.indigo500,
                                     onTap: () => context.push(
@@ -332,7 +348,9 @@ class VowlCoinsScreen extends StatelessWidget {
         context.read<EconomyBloc>().add(
           EconomyPurchaseHintRequested(cost, hintAmount: amount),
         );
-        di.sl<HapticService>().heavy(); // Premium haptic
+        if (di.sl.isRegistered<HapticService>()) {
+          di.sl<HapticService>().heavy(); // Premium haptic
+        }
         HintPurchaseDialog.showSuccessSnackbar(context, amount);
       },
     );
@@ -340,9 +358,12 @@ class VowlCoinsScreen extends StatelessWidget {
 
   Widget _buildBuyCoinsCard(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     return ScaleButton(
       onTap: () {
-        di.sl<HapticService>().selection();
+        if (di.sl.isRegistered<HapticService>()) {
+          di.sl<HapticService>().selection();
+        }
         PremiumStoreBottomSheet.show(context: context);
       },
       child: GlassTile(
@@ -392,15 +413,17 @@ class VowlCoinsScreen extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
-                      color: isDark ? Colors.white54 : Colors.black54,
+                      color: isDark ? Colors.white60 : AppColors.slate600,
                     ),
                   ),
                 ],
               ),
             ),
             Icon(
-              Icons.arrow_forward_ios_rounded,
-              color: isDark ? Colors.white38 : Colors.black38,
+              isRtl
+                  ? Icons.arrow_back_ios_new_rounded
+                  : Icons.arrow_forward_ios_rounded,
+              color: isDark ? AppColors.slate400 : AppColors.slate600,
               size: 16.r,
             ),
           ],
@@ -412,7 +435,10 @@ class VowlCoinsScreen extends StatelessWidget {
   Widget _buildCoinBalanceCard(BuildContext context, UserEntity user) {
     final int coins = user.coins;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final color = AppColors.emerald500; // Emerald Green for adult coins
+    final color = isDark ? AppColors.emerald400 : AppColors.emerald600;
+    final balanceTextColor = isDark
+        ? AppColors.emerald400
+        : const Color(0xFF047857);
 
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
@@ -494,7 +520,7 @@ class VowlCoinsScreen extends StatelessWidget {
                     ),
                   ),
                   child: Icon(
-                    Icons.monetization_on_rounded,
+                    LucideIcons.coins,
                     color: color,
                     size: 56.r,
                   ),
@@ -512,7 +538,7 @@ class VowlCoinsScreen extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w700,
-                      color: color,
+                      color: balanceTextColor,
                       letterSpacing: 2,
                     ),
                   )
@@ -525,7 +551,7 @@ class VowlCoinsScreen extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w700,
-                      color: color,
+                      color: balanceTextColor,
                       letterSpacing: 2,
                     ),
                   ).animate().fadeIn(delay: 400.ms),
@@ -560,7 +586,7 @@ class VowlCoinsScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ).animate().scale(begin: const Offset(0.9, 0.9)),
             SizedBox(height: 8.h),
-            _buildWeeklyEarnings(context, user, color),
+            _buildWeeklyEarnings(context, user, balanceTextColor),
             SizedBox(height: 20.h),
             _buildInventoryGlance(
               context,
@@ -664,7 +690,7 @@ class VowlCoinsScreen extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 12.sp,
             fontWeight: FontWeight.w800,
-            color: isDark ? Colors.white38 : AppColors.slate500,
+            color: isDark ? AppColors.slate400 : AppColors.slate600,
             letterSpacing: 1.2,
           ),
         ),
@@ -681,6 +707,7 @@ class VowlCoinsScreen extends StatelessWidget {
 
   Widget _buildActionItem(BuildContext context, _ActionItem item) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     return ScaleButton(
       onTap: item.onTap,
       child: GlassTile(
@@ -720,7 +747,7 @@ class VowlCoinsScreen extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
-                      color: isDark ? Colors.white54 : AppColors.slate500,
+                      color: isDark ? Colors.white60 : AppColors.slate600,
                     ),
                     maxLines: 2,
                     minFontSize: 8,
@@ -730,8 +757,8 @@ class VowlCoinsScreen extends StatelessWidget {
               ),
             ),
             Icon(
-              Icons.chevron_right_rounded,
-              color: isDark ? Colors.white24 : Colors.black12,
+              isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+              color: isDark ? AppColors.slate400 : AppColors.slate600,
             ),
           ],
         ),
@@ -751,11 +778,14 @@ class VowlCoinsScreen extends StatelessWidget {
     final weekAgo = now.subtract(const Duration(days: 7));
     int weeklyEarned = 0;
     for (final txn in user.coinHistory) {
-      final isEarned = txn['isEarned'] == true;
+      final amount = (txn['amount'] as num?)?.toInt() ?? 0;
+      final isEarned =
+          (txn['isEarned'] == true && amount >= 0) ||
+          (txn['isEarned'] == null && amount > 0);
       if (!isEarned) continue;
       final date = CoinLedgerHelper.parseTransactionDate(txn);
       if (date != null && date.isAfter(weekAgo)) {
-        weeklyEarned += ((txn['amount'] as num?)?.toInt() ?? 0).abs();
+        weeklyEarned += amount.abs();
       }
     }
 
@@ -800,7 +830,7 @@ class VowlCoinsScreen extends StatelessWidget {
         hints: _singleHintAmount,
         cost: _singleHintCost,
         icon: Icons.lightbulb_outline_rounded,
-        color: AppColors.amber400,
+        color: AppColors.goldLight,
         isBest: false,
       ),
       (
@@ -812,7 +842,7 @@ class VowlCoinsScreen extends StatelessWidget {
         hints: _hintsPerPack,
         cost: _hintPackCost,
         icon: Icons.lightbulb_rounded,
-        color: AppColors.amber500,
+        color: AppColors.goldSolid,
         isBest: false,
       ),
       (
@@ -824,7 +854,7 @@ class VowlCoinsScreen extends StatelessWidget {
         hints: _bulkHintAmount,
         cost: _bulkHintCost,
         icon: Icons.auto_awesome_rounded,
-        color: AppColors.amber500,
+        color: AppColors.goldSolid,
         isBest: true,
       ),
     ];
@@ -840,7 +870,7 @@ class VowlCoinsScreen extends StatelessWidget {
             children: [
               Icon(
                 Icons.lightbulb_rounded,
-                color: AppColors.amber500,
+                color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                 size: 18.r,
               ),
               SizedBox(width: 8.w),
@@ -863,6 +893,8 @@ class VowlCoinsScreen extends StatelessWidget {
           ...packs.map((pack) {
             final canAfford = user.coins >= pack.cost;
             final perUnit = (pack.cost / pack.hints).round();
+            final iconAccent = isDark ? pack.color : AppColors.goldSolid;
+            final priceAccent = isDark ? pack.color : AppColors.goldInk;
 
             return Padding(
               padding: EdgeInsets.only(bottom: 10.h),
@@ -870,7 +902,9 @@ class VowlCoinsScreen extends StatelessWidget {
                 onTap: canAfford
                     ? () => _purchaseHint(context, user, pack.cost, pack.hints)
                     : () {
-                        di.sl<HapticService>().light();
+                        if (di.sl.isRegistered<HapticService>()) {
+                          di.sl<HapticService>().light();
+                        }
                         CustomSnackBar.show(
                           context: context,
                           message: context.tr(
@@ -885,17 +919,21 @@ class VowlCoinsScreen extends StatelessWidget {
                   padding: EdgeInsets.all(14.r),
                   decoration: BoxDecoration(
                     color: canAfford
-                        ? pack.color.withValues(alpha: isDark ? 0.08 : 0.06)
+                        ? (isDark
+                              ? pack.color.withValues(alpha: 0.08)
+                              : const Color(0xFFFEFCE8))
                         : (isDark
                               ? Colors.white.withValues(alpha: 0.03)
-                              : Colors.black.withValues(alpha: 0.02)),
+                              : AppColors.slate100),
                     borderRadius: BorderRadius.circular(16.r),
                     border: Border.all(
                       color: canAfford
-                          ? pack.color.withValues(alpha: 0.2)
+                          ? (isDark
+                                ? pack.color.withValues(alpha: 0.25)
+                                : AppColors.goldSolid.withValues(alpha: 0.55))
                           : (isDark
-                                ? Colors.white.withValues(alpha: 0.05)
-                                : Colors.black.withValues(alpha: 0.04)),
+                                ? Colors.white.withValues(alpha: 0.08)
+                                : AppColors.slate200),
                     ),
                   ),
                   child: Row(
@@ -903,16 +941,20 @@ class VowlCoinsScreen extends StatelessWidget {
                       Container(
                         padding: EdgeInsets.all(8.r),
                         decoration: BoxDecoration(
-                          color: pack.color.withValues(
-                            alpha: canAfford ? 0.15 : 0.05,
-                          ),
+                          color: canAfford
+                              ? (isDark
+                                    ? pack.color.withValues(alpha: 0.15)
+                                    : const Color(0xFFFEF9C3))
+                              : (isDark
+                                    ? Colors.white.withValues(alpha: 0.05)
+                                    : AppColors.slate200),
                           borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: Icon(
                           pack.icon,
                           color: canAfford
-                              ? pack.color
-                              : (isDark ? Colors.white24 : Colors.black26),
+                              ? iconAccent
+                              : (isDark ? Colors.white38 : AppColors.slate500),
                           size: 20.r,
                         ),
                       ),
@@ -935,10 +977,10 @@ class VowlCoinsScreen extends StatelessWidget {
                                       color: canAfford
                                           ? (isDark
                                                 ? Colors.white
-                                                : AppColors.slate800)
+                                                : AppColors.slate900)
                                           : (isDark
-                                                ? Colors.white30
-                                                : Colors.black26),
+                                                ? Colors.white60
+                                                : AppColors.slate600),
                                     ),
                                   ),
                                 ),
@@ -951,7 +993,9 @@ class VowlCoinsScreen extends StatelessWidget {
                                         vertical: 2.h,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.emerald500,
+                                        color: isDark
+                                            ? AppColors.emerald600
+                                            : const Color(0xFF047857),
                                         borderRadius: BorderRadius.circular(
                                           6.r,
                                         ),
@@ -966,7 +1010,7 @@ class VowlCoinsScreen extends StatelessWidget {
                                           maxLines: 1,
                                           style: TextStyle(
                                             fontFamily: 'Outfit',
-                                            fontSize: 8.sp,
+                                            fontSize: 9.sp,
                                             fontWeight: FontWeight.w900,
                                             color: Colors.white,
                                           ),
@@ -988,11 +1032,11 @@ class VowlCoinsScreen extends StatelessWidget {
                                 fontWeight: FontWeight.w500,
                                 color: canAfford
                                     ? (isDark
-                                          ? Colors.white38
-                                          : AppColors.slate400)
+                                          ? AppColors.slate400
+                                          : AppColors.slate600)
                                     : (isDark
-                                          ? Colors.white12
-                                          : Colors.black12),
+                                          ? AppColors.slate400
+                                          : AppColors.slate500),
                               ),
                             ),
                           ],
@@ -1013,10 +1057,10 @@ class VowlCoinsScreen extends StatelessWidget {
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w800,
                                 color: canAfford
-                                    ? pack.color
+                                    ? priceAccent
                                     : (isDark
-                                          ? Colors.white.withValues(alpha: 0.2)
-                                          : Colors.black12),
+                                          ? Colors.white54
+                                          : AppColors.slate600),
                               ),
                             ),
                             if (!canAfford)
@@ -1032,11 +1076,11 @@ class VowlCoinsScreen extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  fontSize: 9.sp,
+                                  fontSize: 10.sp,
                                   fontWeight: FontWeight.w600,
-                                  color: const Color(
-                                    0xFFEF4444,
-                                  ).withValues(alpha: 0.7),
+                                  color: isDark
+                                      ? const Color(0xFFFCA5A5)
+                                      : const Color(0xFFDC2626),
                                 ),
                               ),
                           ],
@@ -1072,7 +1116,7 @@ class VowlCoinsScreen extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white38 : AppColors.slate500,
+                  color: isDark ? AppColors.slate400 : AppColors.slate600,
                   letterSpacing: 1.2,
                 ),
                 maxLines: 1,
@@ -1096,9 +1140,9 @@ class VowlCoinsScreen extends StatelessWidget {
                 ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 8.sp,
+                  fontSize: 9.5.sp,
                   fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white24 : Colors.black26,
+                  color: isDark ? Colors.white60 : AppColors.slate600,
                 ),
               ),
             ),
@@ -1133,7 +1177,7 @@ class VowlCoinsScreen extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white24 : AppColors.slate400,
+                      color: isDark ? AppColors.slate300 : AppColors.slate700,
                     ),
                   ),
                   SizedBox(height: 4.h),
@@ -1145,7 +1189,7 @@ class VowlCoinsScreen extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
-                      color: isDark ? Colors.white10 : AppColors.slate300,
+                      color: isDark ? AppColors.slate400 : AppColors.slate600,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -1157,10 +1201,10 @@ class VowlCoinsScreen extends StatelessWidget {
           ...recentHistory.asMap().entries.map((entry) {
             final idx = entry.key;
             final txn = entry.value;
-            final isEarned =
-                (txn['isEarned'] == true) ||
-                (txn['amount'] != null && (txn['amount'] as num) > 0);
             final amount = (txn['amount'] as num?)?.toInt() ?? 0;
+            final isEarned =
+                (txn['isEarned'] == true && amount >= 0) ||
+                (txn['isEarned'] == null && amount > 0);
             // Read 'titleKey' (the current schema) with 'title' as legacy
             // fallback — older entries written before the titleKey migration
             // stored raw English in 'title'.
@@ -1170,7 +1214,9 @@ class VowlCoinsScreen extends StatelessWidget {
                 'Transaction';
             final title = _localizeTransactionKey(context, rawKey, txn);
             final parsedDate = CoinLedgerHelper.parseTransactionDate(txn);
-            final color = isEarned ? AppColors.emerald500 : AppColors.red500;
+            final color = isEarned
+                ? (isDark ? AppColors.emerald400 : const Color(0xFF047857))
+                : (isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626));
             final formattedDate = parsedDate != null
                 ? _relativeTime(context, parsedDate)
                 : '';
@@ -1235,8 +1281,8 @@ class VowlCoinsScreen extends StatelessWidget {
                               fontSize: 9.sp,
                               fontWeight: FontWeight.w700,
                               color: isDark
-                                  ? Colors.white38
-                                  : AppColors.slate400,
+                                  ? Colors.white60
+                                  : AppColors.slate600,
                               letterSpacing: 1.2,
                             ),
                           ),
@@ -1257,7 +1303,7 @@ class VowlCoinsScreen extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.monetization_on_rounded,
+                          LucideIcons.coins,
                           color: color,
                           size: 14.r,
                         ),
@@ -1377,12 +1423,16 @@ class VowlCoinsScreen extends StatelessWidget {
         );
       case 'coin_history.trophy_reward':
       case 'coin_history.badge_reward':
-        return context.tr(
-          'coin_history.trophy_reward',
-          args: [trophyName],
-          fallback:
-              'Trophy Bounty${trophyName.isNotEmpty ? ' – $trophyName' : ''}',
-        );
+        return trophyName.isNotEmpty
+            ? context.tr(
+                'coin_history.trophy_reward',
+                args: [trophyName],
+                fallback: 'Trophy Bounty – $trophyName',
+              )
+            : context.tr(
+                'coin_history.trophy_reward_default',
+                fallback: 'Trophy Bounty',
+              );
       case 'coin_history.ad_reward':
         return context.tr('coin_history.ad_reward', fallback: 'Ad Reward');
       case 'coin_history.daily_gift':
@@ -1422,6 +1472,11 @@ class VowlCoinsScreen extends StatelessWidget {
         return context.tr(
           'coin_history.arena_duel_stake',
           fallback: '1v1 Arena Duel Stake',
+        );
+      case 'coin_history.arena_duel_perfect':
+        return context.tr(
+          'coin_history.arena_duel_perfect',
+          fallback: '1v1 Arena Perfect Victory Bounty',
         );
       case 'coin_history.arena_duel_win':
         return context.tr(

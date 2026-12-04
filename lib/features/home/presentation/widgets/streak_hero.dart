@@ -41,8 +41,12 @@ class StreakHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final streak = user.currentStreak;
     const color = IllustrationColors.warmOrange;
+    final flameInk = isDark
+        ? const Color(0xFFFB923C)
+        : const Color(0xFFEA580C);
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
     final hasPlayedToday = user.hasCompletedDailyGoal;
@@ -189,7 +193,7 @@ class StreakHero extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w900,
-                          color: color,
+                          color: isDark ? color : flameInk,
                           letterSpacing: 4,
                         ),
                       );
@@ -211,7 +215,7 @@ class StreakHero extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w800,
-                          color: color,
+                          color: isDark ? color : AppColors.slate900,
                           letterSpacing: 1.5,
                         ),
                       );
@@ -234,10 +238,14 @@ class StreakHero extends StatelessWidget {
                           vertical: 6.h,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.amber.withValues(alpha: 0.1),
+                          color: isDark
+                              ? Colors.amber.withValues(alpha: 0.1)
+                              : AppColors.amber100,
                           borderRadius: BorderRadius.circular(16.r),
                           border: Border.all(
-                            color: Colors.amber.withValues(alpha: 0.3),
+                            color: isDark
+                                ? Colors.amber.withValues(alpha: 0.3)
+                                : AppColors.amber500,
                           ),
                         ),
                         child: Row(
@@ -245,7 +253,7 @@ class StreakHero extends StatelessWidget {
                           children: [
                             Icon(
                               LucideIcons.alertTriangle,
-                              color: Colors.amber,
+                              color: isDark ? Colors.amber : flameInk,
                               size: 14.r,
                             ),
                             SizedBox(width: 10.w),
@@ -264,7 +272,9 @@ class StreakHero extends StatelessWidget {
                                       fontFamily: 'Outfit',
                                       fontSize: 11.sp,
                                       fontWeight: FontWeight.w700,
-                                      color: Colors.amber,
+                                      color: isDark
+                                          ? Colors.amber
+                                          : AppColors.slate900,
                                     ),
                                   );
                                 },

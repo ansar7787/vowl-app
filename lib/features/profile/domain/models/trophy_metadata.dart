@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 
 /// Achievement tier classification for badges in VOWL.
@@ -62,16 +63,16 @@ class TierVisuals {
     switch (tier) {
       case TrophyTier.novice:
         return TierVisuals(
-          ringColor: const Color(0xFFD97706), // Warm Bronze / Amber
+          ringColor: const Color(0xFFCD7F32), // Authentic Copper Bronze
           innerRingColor: isDark
-              ? const Color(0xFFB45309)
-              : const Color(0xFFF59E0B),
+              ? const Color(0xFF9A3412)
+              : const Color(0xFFC2410C),
           fillColor: isDark ? const Color(0xFF23160D) : const Color(0xFFFFF7ED),
           centerFillColor: isDark
               ? const Color(0xFF351F10)
               : const Color(0xFFFED7AA),
           iconColor: isDark ? const Color(0xFFFFD1A4) : const Color(0xFF9A3412),
-          glowColor: const Color(0xFFD97706),
+          glowColor: const Color(0xFFCD7F32),
           tierBadgeColor: isDark
               ? const Color(0xFFFB923C)
               : const Color(0xFFC2410C),
@@ -94,27 +95,31 @@ class TierVisuals {
         );
       case TrophyTier.expert:
         return TierVisuals(
-          ringColor: const Color(0xFFFFD700), // Radiant Gold
-          innerRingColor: const Color(0xFFD97706),
-          fillColor: isDark ? const Color(0xFF261D08) : const Color(0xFFFEF3C7),
+          ringColor: AppColors.gold, // Radiant Gold
+          innerRingColor: AppColors.goldSolid,
+          fillColor: isDark ? const Color(0xFF261D08) : const Color(0xFFFEF9C3),
           centerFillColor: isDark
               ? const Color(0xFF382909)
-              : const Color(0xFFFDE68A),
-          iconColor: isDark ? const Color(0xFFFFF9C4) : const Color(0xFFB45309),
-          glowColor: const Color(0xFFFFD700),
-          tierBadgeColor: const Color(0xFFFFD700),
+              : const Color(0xFFFEF08A),
+          iconColor: isDark ? const Color(0xFFFFF9C4) : const Color(0xFF6B4F00),
+          glowColor: AppColors.gold,
+          tierBadgeColor: isDark
+              ? AppColors.goldLight
+              : AppColors.goldInk,
         );
       case TrophyTier.master:
         return TierVisuals(
-          ringColor: const Color(0xFFFFD700), // Imperial Crown Gold
-          innerRingColor: const Color(0xFFB45309),
-          fillColor: isDark ? const Color(0xFF2E1A05) : const Color(0xFFFEF3C7),
+          ringColor: AppColors.gold, // Imperial Crown Gold
+          innerRingColor: AppColors.goldSolid,
+          fillColor: isDark ? const Color(0xFF2E1A05) : const Color(0xFFFEF9C3),
           centerFillColor: isDark
               ? const Color(0xFF452408)
-              : const Color(0xFFFDE68A),
-          iconColor: isDark ? const Color(0xFFFFF9C4) : const Color(0xFF78350F),
-          glowColor: const Color(0xFFFFD700),
-          tierBadgeColor: const Color(0xFFFFD700),
+              : const Color(0xFFFEF08A),
+          iconColor: isDark ? const Color(0xFFFFF9C4) : const Color(0xFF6B4F00),
+          glowColor: AppColors.gold,
+          tierBadgeColor: isDark
+              ? AppColors.goldLight
+              : AppColors.goldInk,
         );
       case TrophyTier.streak:
         return TierVisuals(
@@ -126,7 +131,9 @@ class TierVisuals {
               : const Color(0xFFFFD8CC),
           iconColor: isDark ? const Color(0xFFFFCC80) : const Color(0xFFC2410C),
           glowColor: const Color(0xFFFF5722),
-          tierBadgeColor: const Color(0xFFFF7043),
+          tierBadgeColor: isDark
+              ? const Color(0xFFFF7043)
+              : const Color(0xFF0F172A),
         );
       case TrophyTier.milestone:
         return TierVisuals(

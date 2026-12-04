@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -33,11 +34,13 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
 
   Future<void> _ensureServiceInitialized() async {
     if (di.sl.isRegistered<DailyWordsService>()) {
-      final service = di.sl<DailyWordsService>();
-      if (!service.isInitialized) {
-        await service.init();
-        if (mounted) setState(() {});
-      }
+      try {
+        final service = di.sl<DailyWordsService>();
+        if (!service.isInitialized) {
+          await service.init();
+          if (mounted) setState(() {});
+        }
+      } catch (_) {}
     }
   }
 
@@ -61,15 +64,36 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final bool isDone =
-        di.sl.isRegistered<DailyWordsService>() &&
-        di.sl<DailyWordsService>().isTodayCompleted;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
+    final orangeInk = isDark
+        ? const Color(0xFFFB923C)
+        : const Color(0xFFEA580C);
+    final orangeGraphic = isDark
+        ? const Color(0xFFFB923C)
+        : const Color(0xFFF97316);
+    final orangeTint = const Color(0xFFF97316).withValues(
+      alpha: isDark ? 0.16 : 0.10,
+    );
+    final orangeBorder = const Color(0xFFF97316).withValues(
+      alpha: isDark ? 0.35 : 0.35,
+    );
+
+    bool isDone = false;
+    if (di.sl.isRegistered<DailyWordsService>()) {
+      try {
+        isDone = di.sl<DailyWordsService>().isTodayCompleted;
+      } catch (_) {}
+    }
 
     final tagText = isDone
-        ? context.tr('home.tools_daily_completed', fallback: 'COMPLETED ✓')
+        ? context.tr(
+            'home.discovery_completed_today',
+            fallback: 'COMPLETED ✓',
+          )
         : context.tr('home.tools_daily_tag', fallback: 'TODAY');
 
     final titleText = context.tr(
@@ -82,6 +106,9 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
             fallback: 'All 10 words mastered today!',
           )
         : context.tr('home.tools_daily_desc', fallback: '10 new words today');
+    final cardBg = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? const Color(0xFF131A29) : tokens.surface);
 
     return Semantics(
       button: true,
@@ -96,18 +123,16 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
           decoration: BoxDecoration(
-            color: isMidnight
-                ? AppColors.midnightSurface
-                : (isDark ? const Color(0xFF131A29) : Colors.white),
-            borderRadius: BorderRadius.circular(18.r),
+            color: cardBg,
+            borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
               color: isDone
                   ? AppColors.emerald500.withValues(alpha: isDark ? 0.35 : 0.25)
                   : (isMidnight
-                        ? Colors.white.withValues(alpha: 0.12)
+                        ? Colors.white.withValues(alpha: 0.14)
                         : (isDark
                               ? Colors.white.withValues(alpha: 0.08)
-                              : AppColors.slate100)),
+                              : tokens.border)),
               width: 1.2.r,
             ),
             boxShadow: [
@@ -133,47 +158,37 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
                           ? AppColors.emerald500.withValues(
                               alpha: isDark ? 0.18 : 0.12,
                             )
-                          : AppColors.amber500.withValues(
-                              alpha: isDark ? 0.16 : 0.10,
-                            ),
+                          : orangeTint,
                       borderRadius: BorderRadius.circular(14.r),
                       border: Border.all(
                         color: isDone
-                            ? AppColors.emerald500.withValues(
+                            ? emeraldAccent.withValues(
                                 alpha: isDark ? 0.45 : 0.30,
                               )
-                            : AppColors.amber500.withValues(
-                                alpha: isDark ? 0.32 : 0.20,
-                              ),
+                            : orangeBorder,
                         width: 1.r,
                       ),
                     ),
                     child: Center(
                       child: Icon(
                         Icons.menu_book_rounded,
-                        color: isDone
-                            ? AppColors.emerald500
-                            : AppColors.amber500,
+                        color: isDone ? emeraldAccent : orangeGraphic,
                         size: 22.r,
                       ),
                     ),
                   ),
                   if (isDone)
-                    Positioned(
+                    PositionedDirectional(
                       top: -3.r,
-                      right: -3.r,
+                      end: -3.r,
                       child: Container(
                         width: 15.r,
                         height: 15.r,
                         decoration: BoxDecoration(
-                          color: AppColors.emerald500,
+                          color: AppColors.emerald600,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: isMidnight
-                                ? AppColors.midnightSurface
-                                : (isDark
-                                      ? const Color(0xFF131A29)
-                                      : Colors.white),
+                            color: cardBg,
                             width: 1.5.r,
                           ),
                         ),
@@ -197,30 +212,31 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 6.w,
-                        vertical: 1.5.h,
+                        vertical: 2.h,
                       ),
                       decoration: BoxDecoration(
                         color: isDone
                             ? AppColors.emerald500.withValues(
                                 alpha: isDark ? 0.20 : 0.12,
                               )
-                            : AppColors.amber500.withValues(
-                                alpha: isDark ? 0.20 : 0.12,
-                              ),
-                        borderRadius: BorderRadius.circular(5.r),
+                            : orangeTint,
+                        border: !isDone
+                            ? Border.all(color: orangeBorder, width: 1.r)
+                            : null,
+                        borderRadius: BorderRadius.circular(6.r),
                       ),
                       child: Text(
                         tagText.toUpperCase(),
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 9.sp,
-                          fontWeight: FontWeight.w900,
-                          color: isDone
-                              ? AppColors.emerald500
-                              : AppColors.amber500,
-                          letterSpacing: 0.6,
+                          fontSize: 10.5.sp,
+                          fontWeight: FontWeight.w800,
+                          color: isDone ? emeraldAccent : orangeInk,
+                          letterSpacing: 0.5,
                           height: 1.1,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     SizedBox(height: 3.h),
@@ -230,7 +246,7 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
                         fontFamily: 'Outfit',
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w800,
-                        color: isDark ? Colors.white : AppColors.slate900,
+                        color: tokens.textPrimary,
                         height: 1.15,
                       ),
                       maxLines: 1,
@@ -243,13 +259,7 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
                         fontWeight: isDone ? FontWeight.w600 : FontWeight.w500,
-                        color: isDone
-                            ? (isDark
-                                  ? AppColors.emerald400
-                                  : AppColors.emerald600)
-                            : (isDark
-                                  ? AppColors.slate400
-                                  : AppColors.slate600),
+                        color: isDone ? emeraldAccent : tokens.textSecondary,
                         height: 1.15,
                       ),
                       maxLines: 1,
@@ -274,7 +284,7 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
                   child: Center(
                     child: Icon(
                       Icons.check_circle_rounded,
-                      color: AppColors.emerald500,
+                      color: emeraldAccent,
                       size: 20.r,
                     ),
                   ),
@@ -286,35 +296,33 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
                     vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.amber500.withValues(
-                      alpha: isDark ? 0.16 : 0.10,
-                    ),
+                    color: orangeTint,
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
-                      color: AppColors.amber500.withValues(
-                        alpha: isDark ? 0.35 : 0.22,
-                      ),
-                      width: 1,
+                      color: orangeBorder,
+                      width: 1.r,
                     ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        context.tr('common.start', fallback: 'Start'),
+                        context.tr('home.start', fallback: 'Start'),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 11.5.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.amber500,
+                          color: orangeInk,
                           height: 1,
                         ),
                       ),
                       SizedBox(width: 3.w),
                       Icon(
-                        CupertinoIcons.chevron_forward,
+                        isRtl
+                            ? CupertinoIcons.chevron_back
+                            : CupertinoIcons.chevron_forward,
                         size: 12.r,
-                        color: AppColors.amber500,
+                        color: orangeInk,
                       ),
                     ],
                   ),

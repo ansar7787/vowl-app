@@ -41,9 +41,11 @@ class _ProfileArenaCardState extends State<ProfileArenaCard> {
     }
     _lastTapTime = now;
 
-    if (di.sl.isRegistered<HapticService>()) {
-      di.sl<HapticService>().selection();
-    }
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      }
+    } catch (_) {}
 
     final liveUser = context.read<AuthBloc>().state.user ?? widget.user;
 
@@ -56,12 +58,20 @@ class _ProfileArenaCardState extends State<ProfileArenaCard> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
+
+    final emeraldInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
+    final roseInk = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
+    final blueInk = isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
+    final amberInk = isDark ? AppColors.amber400 : tokens.textPrimary;
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
 
     final liveUser =
         context.select<AuthBloc, UserEntity?>((bloc) => bloc.state.user) ??
@@ -72,139 +82,153 @@ class _ProfileArenaCardState extends State<ProfileArenaCard> {
         ? ((liveUser.duelWins / totalDuels) * 100).toInt()
         : 0;
 
-    return ScaleButton(
-      onTap: () => _enterArena(context),
-      child: GlassTile(
-        borderRadius: BorderRadius.circular(24.r),
-        padding: EdgeInsets.all(16.r),
-        borderColor: borderColor,
-        borderWidth: 1.0,
-        blur: 0,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(10.r),
-                  decoration: BoxDecoration(
-                    color: AppColors.indigo500,
-                    borderRadius: BorderRadius.circular(14.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.indigo500.withValues(alpha: 0.30),
-                        blurRadius: 8,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: Icon(
-                    LucideIcons.swords,
-                    color: Colors.white,
-                    size: 20.r,
-                  ),
-                ),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.tr(
-                          'profile.arena_pvp_title',
-                          fallback: '1V1 WORD ARENA',
-                        ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w900,
-                          color: isDark
-                              ? AppColors.indigo400
-                              : AppColors.indigo600,
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                      Text(
-                        context.tr(
-                          'profile.arena_pvp_subtitle',
-                          fallback: 'Live Vocabulary Duels',
-                        ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 17.sp,
-                          fontWeight: FontWeight.w900,
-                          color: Theme.of(context).colorScheme.onSurface,
-                          letterSpacing: -0.4,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  size: 14.r,
-                  color: isDark ? Colors.white30 : Colors.black26,
-                ),
-              ],
-            ),
-            SizedBox(height: 14.h),
-            Container(
-              padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 8.w),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.04)
-                    : Colors.black.withValues(alpha: 0.03),
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(
-                  color: isMidnight
-                      ? Colors.white.withValues(alpha: 0.12)
-                      : (isDark
-                            ? Colors.white.withValues(alpha: 0.08)
-                            : AppColors.slate200),
-                  width: 1.0,
-                ),
-              ),
-              child: Row(
+    final arenaTitle = context.tr(
+      'profile.arena_pvp_title',
+      fallback: '1V1 WORD ARENA',
+    );
+    final arenaSubtitle = context.tr(
+      'profile.arena_pvp_subtitle',
+      fallback: 'Live Vocabulary Duels',
+    );
+
+    return Semantics(
+      button: true,
+      label: '$arenaTitle, $arenaSubtitle',
+      child: ScaleButton(
+        onTap: () => _enterArena(context),
+        child: GlassTile(
+          borderRadius: BorderRadius.circular(24.r),
+          padding: EdgeInsets.all(16.r),
+          borderColor: borderColor,
+          borderWidth: 1.0,
+          blur: 0,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Expanded(
-                    child: _statItem(
-                      context,
-                      context.tr('profile.duel_wins', fallback: 'Victories'),
-                      '${liveUser.duelWins}',
-                      AppColors.emerald500,
+                  Container(
+                    padding: EdgeInsets.all(10.r),
+                    decoration: BoxDecoration(
+                      color: AppColors.indigo600,
+                      borderRadius: BorderRadius.circular(14.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.indigo500.withValues(alpha: 0.25),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Icon(
+                      LucideIcons.swords,
+                      color: Colors.white,
+                      size: 20.r,
                     ),
                   ),
-                  _divider(isDark),
+                  SizedBox(width: 12.w),
                   Expanded(
-                    child: _statItem(
-                      context,
-                      context.tr('profile.duel_losses', fallback: 'Defeats'),
-                      '${liveUser.duelLosses}',
-                      AppColors.rose500,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          arenaTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w900,
+                            color: indigoInk,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
+                        Text(
+                          arenaSubtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 17.sp,
+                            fontWeight: FontWeight.w900,
+                            color: tokens.textPrimary,
+                            letterSpacing: -0.4,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  _divider(isDark),
-                  Expanded(
-                    child: _statItem(
-                      context,
-                      context.tr('profile.duel_win_rate', fallback: 'Win Rate'),
-                      '$winRate%',
-                      AppColors.blue500,
-                    ),
-                  ),
-                  _divider(isDark),
-                  Expanded(
-                    child: _statItem(
-                      context,
-                      context.tr('profile.duel_today', fallback: 'Today'),
-                      '${ArenaStatsScreen.calculateDailyDuelsPlayedToday(liveUser)}',
-                      AppColors.amber500,
-                    ),
+                  Icon(
+                    isRtl
+                        ? Icons.arrow_back_ios_new_rounded
+                        : Icons.arrow_forward_ios_rounded,
+                    size: 14.r,
+                    color: tokens.textSecondary.withValues(alpha: 0.7),
                   ),
                 ],
               ),
-            ),
-          ],
+              SizedBox(height: 14.h),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 8.w),
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? Colors.white.withValues(alpha: 0.04)
+                      : Colors.black.withValues(alpha: 0.03),
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: isMidnight
+                        ? Colors.white.withValues(alpha: 0.12)
+                        : (isDark
+                              ? Colors.white.withValues(alpha: 0.08)
+                              : AppColors.slate200),
+                    width: 1.0,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _statItem(
+                        context,
+                        context.tr('profile.duel_wins', fallback: 'Victories'),
+                        '${liveUser.duelWins}',
+                        emeraldInk,
+                      ),
+                    ),
+                    _divider(isDark),
+                    Expanded(
+                      child: _statItem(
+                        context,
+                        context.tr('profile.duel_losses', fallback: 'Defeats'),
+                        '${liveUser.duelLosses}',
+                        roseInk,
+                      ),
+                    ),
+                    _divider(isDark),
+                    Expanded(
+                      child: _statItem(
+                        context,
+                        context.tr(
+                          'profile.duel_win_rate',
+                          fallback: 'Win Rate',
+                        ),
+                        '$winRate%',
+                        blueInk,
+                      ),
+                    ),
+                    _divider(isDark),
+                    Expanded(
+                      child: _statItem(
+                        context,
+                        context.tr('profile.duel_today', fallback: 'Today'),
+                        '${ArenaStatsScreen.calculateDailyDuelsPlayedToday(liveUser)}',
+                        amberInk,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -250,11 +274,9 @@ class _ProfileArenaCardState extends State<ProfileArenaCard> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 10.sp,
+              fontSize: 10.5.sp,
               fontWeight: FontWeight.w600,
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.white54
-                  : Colors.black45,
+              color: context.tokens.textSecondary,
             ),
           ),
         ),

@@ -817,4 +817,56 @@ void main() {
       },
     );
   });
+
+  group('Group 14: Production Audit Regressions', () {
+    testWidgets(
+      'ProfileHeader and ProfileBentoStats both compute XP progress using kXpPerLevel (250)',
+      (tester) async {
+        // 350 total XP => Level 2, 100/250 = 40% (NOT 350%100 = 50%)
+        final user350 = testUser.copyWith(totalExp: 350);
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(user350));
+
+        await pumpProfileScreen(tester);
+
+        expect(find.text('40%'), findsNWidgets(2));
+        expect(find.text('50%'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'renders cleanly in RTL directionality at 320x568 @ 1.3x font scale across all 3 tabs',
+      (tester) async {
+        tester.view.physicalSize = const Size(320 * 2.0, 568 * 2.0);
+        tester.view.devicePixelRatio = 2.0;
+        tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+          tester.platformDispatcher.clearTextScaleFactorTestValue();
+        });
+
+        await tester.pumpWidget(
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: createWidgetUnderTest(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(AnimatedPositionedDirectional), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.text('Trophies'));
+        await tester.pumpAndSettle();
+        expect(find.byType(ProfileBadgesList), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.text('Vault'));
+        await tester.pumpAndSettle();
+        expect(find.text('INVITE & EARN'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  });
 }

@@ -305,7 +305,7 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
                 fontFamily: 'Outfit',
                 fontSize: 10.sp,
                 fontWeight: FontWeight.w800,
-                color: comboColor,
+                color: isDark ? comboColor : AppColors.slate900,
               ),
             ),
           ],

@@ -88,6 +88,10 @@ void main() {
         );
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.medal), findsOneWidget);
+        expect(
+          tester.widget<Text>(find.text('Claim')).style!.color,
+          Colors.white,
+        );
       },
     );
 

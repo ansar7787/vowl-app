@@ -133,6 +133,12 @@
             <action
                 android:name="android.intent.action.TTS_SERVICE"/>
         </intent>
+        <!-- Required on Android 11+ (API 30+) so speech_to_text can resolve
+             and bind device SpeechRecognizer services -->
+        <intent>
+            <action
+                android:name="android.speech.RecognitionService"/>
+        </intent>
         <intent>
             <action
                 android:name="android.intent.action.PROCESS_TEXT"/>

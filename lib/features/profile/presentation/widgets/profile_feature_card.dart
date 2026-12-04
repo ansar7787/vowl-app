@@ -43,6 +43,8 @@ class ProfileFeatureCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -50,85 +52,92 @@ class ProfileFeatureCard extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.12)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
 
-    return ScaleButton(
-      onTap: onTap,
-      child: GlassTile(
-        borderRadius: BorderRadius.circular(24.r),
-        padding: EdgeInsets.all(AppSpacing.card),
-        blur: 0,
-        showShadow: false,
-        glassOpacity: 1.0,
-        borderColor: cardBorderColor,
-        borderWidth: 1.0,
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(14.r),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [color, shadowColor],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
+    return Semantics(
+      button: true,
+      label: title,
+      hint: subtitle,
+      child: ScaleButton(
+        onTap: onTap,
+        child: GlassTile(
+          borderRadius: BorderRadius.circular(24.r),
+          padding: EdgeInsets.all(AppSpacing.card),
+          blur: 0,
+          showShadow: false,
+          glassOpacity: 1.0,
+          borderColor: cardBorderColor,
+          borderWidth: 1.0,
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(14.r),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [color, shadowColor],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(16.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: shadowColor.withValues(alpha: 0.35),
+                          blurRadius: 10.r,
+                          offset: Offset(0, 4.h),
+                        ),
+                      ],
                     ),
-                    borderRadius: BorderRadius.circular(16.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: shadowColor.withValues(alpha: 0.4),
-                        blurRadius: 12.r,
-                        offset: Offset(0, 4.h),
-                      ),
-                    ],
+                    child: iconContent,
                   ),
-                  child: iconContent,
-                ),
-                SizedBox(width: 16.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AutoSizeText(
-                        title,
-                        maxLines: 1,
-                        minFontSize: 12,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w800,
-                          color: Theme.of(context).colorScheme.onSurface,
+                  SizedBox(width: 16.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AutoSizeText(
+                          title,
+                          maxLines: 1,
+                          minFontSize: 12,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w800,
+                            color: tokens.textPrimary,
+                          ),
                         ),
-                      ),
-                      SizedBox(height: 4.h),
-                      AutoSizeText(
-                        subtitle,
-                        maxLines: 2,
-                        minFontSize: 8,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w500,
-                          color: isDark ? Colors.white60 : Colors.black54,
-                          height: 1.3,
+                        SizedBox(height: 4.h),
+                        AutoSizeText(
+                          subtitle,
+                          maxLines: 2,
+                          minFontSize: 11,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w500,
+                            color: tokens.textSecondary,
+                            height: 1.3,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: isDark ? Colors.white24 : Colors.black12,
-                  size: 28.r,
-                ),
+                  Icon(
+                    isRtl
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
+                    color: tokens.textSecondary.withValues(alpha: 0.55),
+                    size: 28.r,
+                  ),
+                ],
+              ),
+              if (bottomContent != null) ...[
+                SizedBox(height: 20.h),
+                bottomContent!,
               ],
-            ),
-            if (bottomContent != null) ...[
-              SizedBox(height: 20.h),
-              bottomContent!,
             ],
-          ],
+          ),
         ),
       ),
     );

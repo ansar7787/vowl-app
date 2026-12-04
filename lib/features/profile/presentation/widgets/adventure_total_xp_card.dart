@@ -23,8 +23,12 @@ class AdventureTotalXpCard extends StatelessWidget {
     final totalXP = user.totalExp;
     final currentLevel = user.level;
     final xpPerLevel = UserGameConstants.kXpPerLevel;
-    final xpInCurrentLevel = totalXP - ((currentLevel - 1) * xpPerLevel);
-    final progressToNext = (xpInCurrentLevel / xpPerLevel).clamp(0.0, 1.0);
+    final xpInCurrentLevel = xpPerLevel > 0
+        ? (totalXP - ((currentLevel - 1) * xpPerLevel)).clamp(0, xpPerLevel)
+        : 0;
+    final progressToNext = xpPerLevel > 0
+        ? (xpInCurrentLevel / xpPerLevel).clamp(0.0, 1.0)
+        : 0.0;
 
     return GlassTile(
       blur: 0,
@@ -58,7 +62,7 @@ class AdventureTotalXpCard extends StatelessWidget {
                 ),
                 child: Icon(
                   Icons.auto_fix_high_rounded,
-                  color: AppColors.indigo500,
+                  color: isDark ? AppColors.indigo400 : AppColors.indigo500,
                   size: 32.r,
                 ),
               ),
@@ -76,7 +80,9 @@ class AdventureTotalXpCard extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 10.sp,
                         fontWeight: FontWeight.w900,
-                        color: AppColors.indigo500,
+                        color: isDark
+                            ? AppColors.indigo400
+                            : AppColors.indigo600,
                         letterSpacing: 2,
                       ),
                     ),
@@ -94,14 +100,20 @@ class AdventureTotalXpCard extends StatelessWidget {
                     SizedBox(height: 4.r),
                     Row(
                       children: [
-                        Text(
-                          _getMotivationalText(context, user),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white38 : Colors.black38,
-                            letterSpacing: 0.5,
+                        Flexible(
+                          child: Text(
+                            _getMotivationalText(context, user),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w700,
+                              color: isDark
+                                  ? AppColors.slate400
+                                  : AppColors.slate600,
+                              letterSpacing: 0.5,
+                            ),
                           ),
                         ),
                         const Spacer(),
@@ -133,7 +145,7 @@ class AdventureTotalXpCard extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w900,
-                  color: AppColors.indigo500,
+                  color: isDark ? AppColors.indigo400 : AppColors.indigo600,
                 ),
               ),
               SizedBox(width: 12.r),
@@ -159,7 +171,7 @@ class AdventureTotalXpCard extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 10.sp,
                   fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white38 : Colors.black38,
+                  color: isDark ? AppColors.slate400 : AppColors.slate600,
                 ),
               ),
             ],

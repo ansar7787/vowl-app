@@ -20,6 +20,7 @@ import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers
 import 'package:vowl/features/vocabulary/antonym_search/presentation/pages/antonym_search_learn_screen.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/pages/antonym_search_practice_screen.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/antonym_translatable_area.dart';
+import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/learn_reality_panel.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/mastery_weak_vault_sheet.dart';
 
 class _MockTtsService extends Mock implements TtsService {}
@@ -218,6 +219,13 @@ void main() {
     testWidgets(
       'Learn screen pre-warms TTS and provides translate actions across Scene, Reality panels, Tip, and Confusable Note',
       (tester) async {
+        tester.view.physicalSize = const Size(780, 1688);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
         final raw = File(
           'assets/curriculum/vocabulary/antonymSearch_learn_1_10.json',
         ).readAsStringSync();
@@ -232,14 +240,37 @@ void main() {
 
         verify(() => mockTts.preWarm()).called(greaterThanOrEqualTo(1));
 
-        // Scene + Right/Left Reality Panels + Native Tip = 4 collapsed translate actions
-        expect(find.byType(TranslateButtonWidget), findsNWidgets(4));
+        // Scene + Active Word Reality panel + Native Tip = 3 collapsed translate actions
+        expect(find.byType(TranslateButtonWidget), findsNWidgets(3));
+
+        // Swipe left smoothly switches to Opposite side and marks both viewed
+        await tester.timedDrag(
+          find.byType(LearnRealityPanel),
+          const Offset(-240, 0),
+          const Duration(milliseconds: 220),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Opposite'), findsOneWidget);
+        expect(find.text('Both viewed ✓'), findsOneWidget);
+        expect(find.byType(TranslateButtonWidget), findsNWidgets(3));
+
+        // Swipe right returns cleanly to Word side
+        await tester.timedDrag(
+          find.byType(LearnRealityPanel),
+          const Offset(240, 0),
+          const Duration(milliseconds: 220),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Word'), findsOneWidget);
+        await tester.tap(find.text('STINGY'));
+        await tester.pumpAndSettle();
+        expect(find.text('Opposite'), findsOneWidget);
 
         // Expand Confusable Drawer adds its own TranslateButtonWidget + English speaker
         await tester.ensureVisible(find.text('Similar word: Frugal'));
         await tester.tap(find.text('Similar word: Frugal'));
         await tester.pumpAndSettle();
-        expect(find.byType(TranslateButtonWidget), findsNWidgets(5));
+        expect(find.byType(TranslateButtonWidget), findsNWidgets(4));
         expect(find.byType(TtsSpeakerButtonWidget), findsNWidgets(2));
       },
     );

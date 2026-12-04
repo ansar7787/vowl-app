@@ -8,7 +8,7 @@ import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_nav
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_tts_helper.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/domain/entities/topic_learn_quest.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_blueprint_tree.dart';
 
@@ -42,9 +42,7 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
   void initState() {
     super.initState();
     _pageController = PageController(initialPage: _currentIndex);
-    if (di.sl.isRegistered<TtsService>()) {
-      unawaited(di.sl<TtsService>().preWarm(locale: 'en-US'));
-    }
+    unawaited(VocabularyTtsHelper.preWarmConfiguredLanguages());
     if (widget.initialQuests != null && widget.initialQuests!.isNotEmpty) {
       _quests = List.from(widget.initialQuests!);
       _isLoading = false;
@@ -55,6 +53,7 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
 
   @override
   void dispose() {
+    VocabularyTtsHelper.stopAll(stopService: true);
     _pageController.dispose();
     super.dispose();
   }
@@ -156,6 +155,7 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
 
   void _handlePrevious() {
     _hapticService.light();
+    VocabularyTtsHelper.stopAll(stopService: true);
     if (_currentIndex > 0) {
       _pageController.previousPage(
         duration: const Duration(milliseconds: 300),
@@ -166,6 +166,7 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
 
   void _handleNext() {
     _hapticService.light();
+    VocabularyTtsHelper.stopAll(stopService: true);
     if (_currentIndex < _quests.length - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
@@ -215,40 +216,46 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
         children: [
           if (_quests.length > 1)
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 2.h),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(_quests.length, (idx) {
                   final isActive = idx == _currentIndex;
                   final isDone = idx < _currentIndex;
-                  return GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      _hapticService.selection();
-                      _pageController.animateToPage(
-                        idx,
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeOutCubic,
-                      );
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 4.w,
-                        vertical: 6.h,
-                      ),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 250),
-                        width: isActive ? 24.w : 8.w,
-                        height: 5.h,
-                        decoration: BoxDecoration(
-                          color: isActive
-                              ? accentColor
-                              : (isDone
-                                    ? accentColor.withValues(alpha: 0.45)
-                                    : (isDark
-                                          ? Colors.white24
-                                          : Colors.black12)),
-                          borderRadius: BorderRadius.circular(4.r),
+                  return Semantics(
+                    button: true,
+                    selected: isActive,
+                    label: 'Category page ${idx + 1} of ${_quests.length}',
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        _hapticService.selection();
+                        VocabularyTtsHelper.stopAll(stopService: true);
+                        _pageController.animateToPage(
+                          idx,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOutCubic,
+                        );
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 5.w,
+                          vertical: 10.h,
+                        ),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 250),
+                          width: isActive ? 24.w : 8.w,
+                          height: 5.h,
+                          decoration: BoxDecoration(
+                            color: isActive
+                                ? accentColor
+                                : (isDone
+                                      ? accentColor.withValues(alpha: 0.45)
+                                      : (isDark
+                                            ? Colors.white24
+                                            : Colors.black12)),
+                            borderRadius: BorderRadius.circular(4.r),
+                          ),
                         ),
                       ),
                     ),
@@ -263,6 +270,7 @@ class _TopicVocabLearnScreenState extends State<TopicVocabLearnScreen> {
               itemCount: _quests.length,
               onPageChanged: (index) {
                 _hapticService.selection();
+                VocabularyTtsHelper.stopAll(stopService: true);
                 setState(() {
                   _currentIndex = index;
                 });

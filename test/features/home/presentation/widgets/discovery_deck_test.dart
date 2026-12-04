@@ -3,12 +3,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/home/presentation/widgets/discovery_deck.dart';
+import 'package:vowl/features/home/presentation/widgets/home_section_header.dart';
 
 class MockHapticService extends Mock implements HapticService {}
 
@@ -81,6 +84,8 @@ void main() {
 
   Widget createTestWidget({
     Brightness brightness = Brightness.dark,
+    bool isMidnight = false,
+    TextDirection textDirection = TextDirection.ltr,
     double width = 390,
     double height = 844,
     double textScale = 1.0,
@@ -95,15 +100,20 @@ void main() {
         builder: (context, child) => MaterialApp(
           theme: ThemeData(
             brightness: brightness,
-            scaffoldBackgroundColor: brightness == Brightness.dark
-                ? const Color(0xFF0F172A)
-                : Colors.white,
+            scaffoldBackgroundColor: isMidnight
+                ? Colors.black
+                : (brightness == Brightness.dark
+                      ? const Color(0xFF0F172A)
+                      : Colors.white),
           ),
           home: Scaffold(
-            body: SingleChildScrollView(
-              child: DiscoveryDeck(
-                user: testUser,
-                onLaunchQuest: (id) => launchedQuests.add(id),
+            body: Directionality(
+              textDirection: textDirection,
+              child: SingleChildScrollView(
+                child: DiscoveryDeck(
+                  user: testUser,
+                  onLaunchQuest: (id) => launchedQuests.add(id),
+                ),
               ),
             ),
           ),
@@ -310,6 +320,163 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('COMPLETED TODAY ✓'), findsOneWidget);
+      },
+    );
+  });
+
+  group('DiscoveryDeck Design System, Midnight, Alignment & RTL', () {
+    testWidgets(
+      'aligns horizontally to AppSpacing.screen (16.w) matching HomeSliverSectionHeader',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(size: Size(390, 844)),
+            child: ScreenUtilInit(
+              designSize: const Size(390, 844),
+              builder: (context, child) => MaterialApp(
+                theme: ThemeData.dark(),
+                home: Scaffold(
+                  body: CustomScrollView(
+                    slivers: [
+                      const HomeSliverSectionHeader(
+                        title: 'DAILY PRACTICE',
+                        subtitle: 'Quick focused drills',
+                        categoryColor: AppColors.indigo500,
+                      ),
+                      SliverToBoxAdapter(
+                        child: DiscoveryDeck(
+                          user: testUser,
+                          onLaunchQuest: (id) => launchedQuests.add(id),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final headerLeft = tester.getTopLeft(find.byType(HomeSectionHeader)).dx;
+        final smartFocusButton = find
+            .ancestor(
+              of: find.text('Smart Focus'),
+              matching: find.byType(ScaleButton),
+            )
+            .first;
+        final smartFocusLeft = tester.getTopLeft(smartFocusButton).dx;
+
+        expect(headerLeft, closeTo(16.0, 0.5));
+        expect(smartFocusLeft, closeTo(16.0, 0.5));
+      },
+    );
+
+    testWidgets(
+      'uses standard Dark (#131A29) and Midnight surfaces with 22.r/16.r radii and slate200 light border',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(createTestWidget(brightness: Brightness.dark));
+        await tester.pumpAndSettle();
+
+        final heroContainer = tester.widget<Container>(
+          find
+              .descendant(
+                of: find
+                    .ancestor(
+                      of: find.text('Smart Focus'),
+                      matching: find.byType(ScaleButton),
+                    )
+                    .first,
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        final heroDecoration = heroContainer.decoration! as BoxDecoration;
+        expect(heroDecoration.color, const Color(0xFF131A29));
+        expect(heroDecoration.borderRadius, BorderRadius.circular(22));
+
+        final subCellContainer = tester.widget<Container>(
+          find
+              .descendant(
+                of: find
+                    .ancestor(
+                      of: find.text('Daily Workout'),
+                      matching: find.byType(ScaleButton),
+                    )
+                    .first,
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        final subDecoration = subCellContainer.decoration! as BoxDecoration;
+        expect(subDecoration.color, const Color(0xFF131A29));
+        expect(subDecoration.borderRadius, BorderRadius.circular(16));
+
+        // Midnight surface check
+        await tester.pumpWidget(
+          createTestWidget(brightness: Brightness.dark, isMidnight: true),
+        );
+        await tester.pumpAndSettle();
+        final midnightHero = tester.widget<Container>(
+          find
+              .descendant(
+                of: find
+                    .ancestor(
+                      of: find.text('Smart Focus'),
+                      matching: find.byType(ScaleButton),
+                    )
+                    .first,
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        expect(
+          (midnightHero.decoration! as BoxDecoration).color,
+          AppColors.midnightSurface,
+        );
+
+        // Light border uses slate200
+        await tester.pumpWidget(createTestWidget(brightness: Brightness.light));
+        await tester.pumpAndSettle();
+        final lightHero = tester.widget<Container>(
+          find
+              .descendant(
+                of: find
+                    .ancestor(
+                      of: find.text('Smart Focus'),
+                      matching: find.byType(ScaleButton),
+                    )
+                    .first,
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        final lightBorder =
+            (lightHero.decoration! as BoxDecoration).border! as Border;
+        expect(lightBorder.top.color, AppColors.slate200);
+      },
+    );
+
+    testWidgets(
+      'flips Play chevron to arrow_back_ios_new_rounded in RTL locales',
+      (tester) async {
+        await tester.pumpWidget(
+          createTestWidget(textDirection: TextDirection.rtl),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byIcon(Icons.arrow_back_ios_new_rounded), findsOneWidget);
+        expect(find.byIcon(Icons.arrow_forward_ios_rounded), findsNothing);
       },
     );
   });

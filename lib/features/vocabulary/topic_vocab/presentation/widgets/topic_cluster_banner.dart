@@ -57,10 +57,7 @@ class TopicClusterBanner extends StatelessWidget {
                 ),
                 alignment: Alignment.center,
                 child: emoji.isNotEmpty
-                    ? Text(
-                        emoji,
-                        style: TextStyle(fontSize: 15.sp),
-                      )
+                    ? Text(emoji, style: TextStyle(fontSize: 15.sp))
                     : Icon(
                         Icons.category_rounded,
                         size: 16.r,
@@ -139,8 +136,8 @@ class TopicClusterBanner extends StatelessWidget {
               maxLines: 2,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                color: isDark ? Colors.white54 : const Color(0xFF64748B),
+                fontSize: 11.5.sp,
+                color: isDark ? AppColors.slate300 : const Color(0xFF64748B),
               ),
             ),
           ],

@@ -209,5 +209,24 @@ void main() {
         verify(() => mockAuthBloc.add(const AuthHintRollback())).called(1);
       },
     );
+
+    blocTest<EconomyBloc, EconomyState>(
+      'EconomyClaimVipGiftRequested clears prior error message on retry so offline retries still emit transitions',
+      build: () {
+        when(() => mockNetworkInfo.isConnected).thenAnswer((_) async => false);
+        return bloc;
+      },
+      seed: () => const EconomyState(
+        isLoading: false,
+        message: 'auth.network_unreachable',
+      ),
+      act: (bloc) => bloc.add(const EconomyClaimVipGiftRequested()),
+      expect: () => [
+        const EconomyState(isLoading: true, message: null),
+        isA<EconomyState>()
+            .having((s) => s.isLoading, 'isLoading', false)
+            .having((s) => s.message, 'message', isNotNull),
+      ],
+    );
   });
 }

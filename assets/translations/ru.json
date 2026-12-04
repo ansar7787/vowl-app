@@ -83,7 +83,8 @@
     "today": "сегодня",
     "total_experience": "ОБЩИЙ ОПЫТ",
     "upcoming_milestones_header": "ПРЕДСТОЯЩИЕ ВАЖНЫЕ СОБЫТИЯ",
-    "your_balance": "Баланс: {0}"
+    "your_balance": "Баланс: {0}",
+    "completed": "Завершено"
   },
   "auth": {
     "and": "и",
@@ -167,7 +168,15 @@
     "verified_confirmation_semantic": "Проверьте, был ли адрес электронной почты подтверждён",
     "verify_email_description": "Мы отправили ссылку для подтверждения на вашу электронную почту. Пожалуйста, нажмите на ссылку, чтобы подтвердить свой аккаунт.",
     "verify_email_icon_label": "Подтвердить электронную почту",
-    "verify_email_title": "Проверьте ваш почтовый ящик"
+    "verify_email_title": "Проверьте ваш почтовый ящик",
+    "cannot_open_email_app": "Не удалось открыть почтовое приложение. Проверьте входящие вручную.",
+    "open_email_app": "Открыть почту",
+    "open_email_app_semantic": "Открыть почтовое приложение по умолчанию",
+    "password_reset_sent": "Ссылка для сброса пароля отправлена на вашу почту.",
+    "sending_verification_link": "Отправка ссылки подтверждения...",
+    "stream_error": "Соединение прервано при синхронизации аккаунта. Попробуйте ещё раз.",
+    "verification_link_sent_badge": "Ссылка для подтверждения отправлена!",
+    "verification_send_failed_badge": "Не удалось отправить автоматически. Нажмите Отправить повторно ниже."
   },
   "auth_companion": {
     "default_forgot": "Давай вернём тебя на правильный путь.",
@@ -243,30 +252,30 @@
   "category_map": {
     "cheer_boom": "Готов к уровню {}? Поехали!",
     "cheer_breathtaking": "Время для уровня {}!",
+    "cheer_do_this": "Давай сделаем это!",
     "cheer_genius": "Уровень {}, погнали!",
+    "cheer_got_this": "У тебя всё получится!",
+    "cheer_here_we_go": "Уровень {}, погнали!",
     "cheer_impressed": "{} готов, когда и ты!",
+    "cheer_looking_good": "Отличный темп! Играем!",
     "cheer_magic": "Отличный темп! Играем!",
     "cheer_momentum": "Так держать! Только вперёд!",
+    "cheer_next_up": "Отлично! Впереди уровень {}!",
+    "cheer_on_a_roll": "Так держать! Только вперёд!",
+    "cheer_ready": "Готов к уровню {}? Поехали!",
     "cheer_rock": "Молодец! Следующий ждёт!",
     "cheer_smart": "Отлично! Впереди уровень {}!",
+    "cheer_time_for": "Время для уровня {}!",
     "cheer_unstoppable": "У тебя всё получится!",
+    "cheer_waiting": "Молодец! Следующий ждёт!",
     "cheer_winning": "Давай сделаем это!",
+    "cheer_with_you": "{} готов, когда и ты!",
     "default_companion_name": "Спутник",
     "first_level_greeting": "Привет! Я {}. Начнём уровень 1!",
     "golden_keys_label": "Золотые ключи, {0} ключи",
     "mascot_marker_action": "Получите поддержку от вашего талисмана",
     "master_previous_levels": "ОСВОЙТЕ ПРЕДЫДУЩИЕ УРОВНИ, ЧТОБЫ РАЗБЛОКИРОВАТЬ",
-    "star_vault_label": "Звёздный Хранилище, {0} звёзд",
-    "cheer_do_this": "Давай сделаем это!",
-    "cheer_got_this": "У тебя всё получится!",
-    "cheer_here_we_go": "Уровень {}, погнали!",
-    "cheer_looking_good": "Отличный темп! Играем!",
-    "cheer_next_up": "Отлично! Впереди уровень {}!",
-    "cheer_on_a_roll": "Так держать! Только вперёд!",
-    "cheer_ready": "Готов к уровню {}? Поехали!",
-    "cheer_time_for": "Время для уровня {}!",
-    "cheer_waiting": "Молодец! Следующий ждёт!",
-    "cheer_with_you": "{} готов, когда и ты!"
+    "star_vault_label": "Звёздный Хранилище, {0} звёзд"
   },
   "coin_history": {
     "ad_reward": "Награда за рекламу",
@@ -300,7 +309,11 @@
     "spin_reward": "Награда за вращение",
     "streak_milestone_reward": "Этап серии ({})",
     "vip_gift": "VIP подарок",
-    "weekly_league_reward": "Награда еженедельной лиги"
+    "weekly_league_reward": "Награда еженедельной лиги",
+    "arena_duel_perfect": "Награда за идеальную победу 1v1",
+    "badge_reward": "Награда за значок",
+    "trophy_reward": "Награда за трофей – {0}",
+    "trophy_reward_default": "Награда за трофей"
   },
   "common": {
     "all": "Все",
@@ -352,7 +365,12 @@
     "translate": "Перевести",
     "xp_suffix": "XP",
     "yes": "Да",
-    "skip": "Пропустить"
+    "skip": "Пропустить",
+    "edit": "Изменить",
+    "network_offline_banner": "Нет подключения к интернету. Проверьте сеть и попробуйте снова.",
+    "pause": "Пауза",
+    "quit_to_map": "НА КАРТУ",
+    "share": "Поделиться"
   },
   "connectivity": {
     "go_premium": "Играть офлайн с Премиум",
@@ -381,6 +399,20 @@
     "watch_ad_cached_desc": "Сохранено на устройстве · Проигрывается офлайн",
     "watch_ad_continue": "СМОТРЕТЬ РЕКЛАМУ ДЛЯ +3 УРОВНЯ",
     "no_internet_title": "Соединение прервано"
+  },
+  "daily_challenges": {
+    "checking": "Checking...",
+    "completed_desc": "You solved today's daily challenge!",
+    "load_error": "Unable to load today's challenge",
+    "practice": "PRACTICE",
+    "practice_another": "Practice Another Word",
+    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
+    "practice_complete_title": "Practice Complete!",
+    "practice_done_desc": "Great stroke practice! Ready for more?",
+    "practice_mode": "Practice Mode",
+    "rewards_earned": "Rewards Earned",
+    "streak_count": "{0} Day Streak",
+    "target_word": "Target"
   },
   "daily_words": {
     "come_back_tomorrow": "Отличная работа! Вы закончили Урок {}.",
@@ -445,7 +477,9 @@
     "watch_ad_button": "Смотрите рекламное объявление, чтобы заработать {} монет",
     "ways_to_earn": "Способы заработка",
     "where_to_spend": "Куда потратить",
-    "hints_unlimited": "Неограниченные подсказки"
+    "hints_unlimited": "Неограниченные подсказки",
+    "adventure_store_subtitle": "Покупайте мастерство, Свиток Мудрости и другое",
+    "treasury_title": "Сокровищница Vowl"
   },
   "error": {
     "return_to_base": "ВОЗВРАТ НА БАЗУ",
@@ -939,7 +973,26 @@
     "unlock_final_2_levels": "Разблокировать последние 2 уровня!",
     "unlock_final_level": "Разблокировать финальный уровень!",
     "vip_bonus_line": "Преимущество для VIP-участников: Применён бонус 3x монет!",
-    "life_nudge": "Сосредоточься! Используй подсказку, если тебе нужна помощь, чтобы спасти свою последнюю жизнь."
+    "life_nudge": "Сосредоточься! Используй подсказку, если тебе нужна помощь, чтобы спасти свою последнюю жизнь.",
+    "briefing_tooltip": "Инструктаж уровня",
+    "correct_answer": "Правильный ответ",
+    "correct_answer_caps": "ПРАВИЛЬНЫЙ ОТВЕТ",
+    "dialect_note_caps": "ЗАМЕТКА О ДИАЛЕКТЕ",
+    "game_paused": "ИГРА НА ПАУЗЕ",
+    "how_to_play": "КАК ИГРАТЬ",
+    "pause_subtitle": "Таймер остановлен. Ваш текущий счёт сохранён.",
+    "pvp_subtitle": "Вход 30 монет · 7-раундовая дуэль в реальном времени",
+    "pvp_title": "Дуэль 1v1",
+    "quick_resume": "БЫСТРО ПРОДОЛЖИТЬ",
+    "required_points": "Необходимые пункты",
+    "required_points_caps": "ОБЯЗАТЕЛЬНЫЕ ПУНКТЫ",
+    "restart_level": "НАЧАТЬ ЗАНОВО",
+    "resume": "ПРОДОЛЖИТЬ ИГРУ",
+    "sample_answer": "Пример ответа",
+    "sample_answer_caps": "ПРИМЕР ОТВЕТА",
+    "start_play": "ИГРАТЬ",
+    "view_briefing": "Правила и цели уровня",
+    "vocabulary_caps": "СЛОВАРЬ"
   },
   "general": {
     "all": "Все",
@@ -1101,6 +1154,7 @@
     "tools_arcade_vault": "АРКАДНЫЙ СЕЙФ",
     "tools_brain_game": "Мозговая игра",
     "tools_challenge": "Вызов",
+    "tools_daily_all_learned": "Все 10 слов освоены сегодня!",
     "tools_daily_desc": "Сегодня 10 новых слов",
     "tools_daily_new": "Новое сегодня",
     "tools_daily_tag": "СЕГОДНЯ",
@@ -1152,7 +1206,23 @@
     "levels_to_reach_milestone_short": "{} уровни для достижения следующей цели",
     "level_to_reach_milestone_short": "1 уровень до достижения следующей цели",
     "milestone_completed_short": "Цель достигнута • Продолжайте совершенствоваться",
-    "tools_daily_all_learned": "Все 10 слов освоены сегодня!"
+    "arena_unlock_subtitle": "Пройдите первый урок выше, чтобы открыть 9-дисциплинную Арену Бенто и ИИ-инструменты!",
+    "arena_unlock_title": "Арена навыков откроется на уровне 2",
+    "chest_coins_claimed_snackbar": "Отлично! Вы получили +{0} монет!",
+    "coins_label": "Доступно монет: {0}",
+    "curriculum_completed": "Программа пройдена!",
+    "curriculum_mastery_subtitle": "Глобальный прогресс и ранг",
+    "curriculum_mastery_title": "Освоение программы",
+    "daily_words_hint": "Нажмите дважды, чтобы открыть Слова дня",
+    "play": "Играть",
+    "remaining_to_stage_target": "Осталось {0} до цели",
+    "show_all_features": "Открыть все возможности →",
+    "stage_advanced": "Продвинутый",
+    "stage_foundation": "Базовый",
+    "stage_intermediate": "Средний",
+    "stage_mastery": "Мастерство",
+    "streak_label": "Текущая серия: {0} дн.",
+    "unranked": "Без ранга"
   },
   "instructions": {
     "academicWord": {
@@ -2348,7 +2418,8 @@
       "tip": "Tip: If you're stuck, look for words that share subtle sensory or contextual relationships!",
       "title": "Cluster Fusion",
       "topic_dictionary": "Word Meanings",
-      "words_in_batch": "Progress"
+      "words_in_batch": "Progress",
+      "matrix_hint": "Объединяйте подходящие тематические группы до истечения времени!"
     },
     "transport": {
       "actionText": "Запустить двигатель",
@@ -2524,9 +2595,7 @@
     "unranked_countdown": "Количество воспроизведений в следующем обновлении ({})",
     "updated_at": "Обновлено {}",
     "updates_info": "Рейтинги обновляются автоматически каждые 4 часа. Выполняйте задания, чтобы повысить свое положение!",
-    "xp": "XP",
-    "you": "Ты",
-    "your_standing": "Ваше положение",
+    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!",
     "live_sync": "Синхронизация в реальном времени",
     "syncing": "Синхронизация...",
     "sync_success": "Таблица лидеров обновлена с последними результатами!",
@@ -2534,7 +2603,31 @@
     "live_sync_tooltip": "Синхронизировать таблицу лидеров",
     "league_leader": "ЛИДЕР ЛИГИ",
     "defending": "Защита",
-    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!"
+    "xp": "XP",
+    "you": "Ты",
+    "your_standing": "Ваше положение",
+    "all_time_subtitle_short": "Общий рейтинг",
+    "champion_sub_1": "Вы возглавили мировую недельную лигу на #1 месте!",
+    "champion_sub_2": "Отличный рывок! Вы заняли 2-е место на подиуме.",
+    "champion_sub_3": "Замечательный результат! Вы взяли бронзу на подиуме.",
+    "champion_sub_top10": "Вы покорили неделю и вошли в топ-10 лучших!",
+    "champion_title_1": "ЧЕМПИОН ЛИГИ",
+    "champion_title_2": "СЕРЕБРЯНЫЙ ПРИЗЁР",
+    "champion_title_3": "БРОНЗОВЫЙ ПОДИУМ",
+    "champion_title_top10": "ТОП-10 НЕДЕЛИ",
+    "claim_and_celebrate": "Забрать и отпраздновать",
+    "empty_subtitle": "Пройдите уроки, чтобы попасть в таблицу лидеров!",
+    "empty_title": "Рейтинг пока пуст",
+    "find_me_label": "Перейти к моему месту (#{0})",
+    "hall_of_fame": "Зал славы",
+    "last_week_champions_title": "Чемпионы прошлой недели",
+    "rewards_and_winners": "Призы и победители",
+    "share_victory": "Поделиться карточкой победы",
+    "sync_countdown_tooltip": "Обновление через {0}. Нажмите для синхронизации.",
+    "unranked_info": "Завершите уроки, чтобы войти в мировой рейтинг!",
+    "weekly_league": "Недельная лига",
+    "weekly_subtitle_short": "Рейтинг этой недели",
+    "weekly_xp": "XP за неделю"
   },
   "listening": {
     "games": {
@@ -2638,7 +2731,19 @@
     "streak_reminder_title": "Продолжай свою серию",
     "tts_failed": "Аудио сейчас недоступно.",
     "weekly_motivation_body": "Начните свою неделю с силой с короткой тренировочной сессии.",
-    "weekly_motivation_title": "Воскресная обзорная сессия"
+    "weekly_motivation_title": "Воскресная обзорная сессия",
+    "daily_words_body": "Займёт всего 2 минуты. Нажмите, чтобы открыть слова дня.",
+    "daily_words_multiple_due": "{0} и ещё {1} слов готовы к повторению сегодня!",
+    "daily_words_pair_due": "{0} готовы к повторению сегодня!",
+    "daily_words_review_title": "Интервальное повторение 📚",
+    "daily_words_single_due": "Слово «{0}» готово к повторению сегодня! Освежите память.",
+    "daily_words_streak_body": "Ваши ежедневные слова ждут. Всего 2 минуты!",
+    "daily_words_streak_title": "Не прерывайте серию в {0} дн.! 🔥",
+    "daily_words_title": "Ваши 10 слов готовы! 📚",
+    "leaderboard_body": "Другие ученики набирают XP. Защитите своё место!",
+    "leaderboard_title": "Поднимайтесь в рейтинге 🏆",
+    "league_reset_body": "Призёры получают до 3 дней VIP бесплатно! Закрепите место сейчас.",
+    "league_reset_title": "Сброс недельной лиги через 4 часа! 🏆"
   },
   "onboarding": {
     "continue": "Продолжить",
@@ -2711,9 +2816,13 @@
     "feature_vip_loot": "100 бесплатных бонусных монет ежедневно",
     "feature_world_accents": "Про-студия голоса (0.5x–1.5x темп и замедление)",
     "feature_zero_ads": "НЕТ РЕКЛАМЫ",
+    "feature_arena_refuel": "Мгновенная заправка Арены 1 на 1 (без рекламы)",
     "free_trial": "Начать бесплатную пробную версию",
+    "hero_badge": "100% БЕЗ РЕКЛАМЫ • 20 000+ УРОВНЕЙ",
     "hero_subtitle": "20 000 уровней без рекламы и Про-студия голоса\nВсё для уверенной речи",
     "hero_title": "Неограниченный рост.",
+    "pillar_levels": "20 000 уровней",
+    "pillar_levels_sub": "100 игр разблокировано",
     "need_help": "Нужна помощь?",
     "no_network": "Нет интернет-соединения. Пожалуйста, проверьте вашу сеть и попробуйте снова.",
     "payment_google_play": "Платежи Google Play",
@@ -2753,12 +2862,25 @@
     "payment_verifying_notice": "Платеж получен (Ref: {0}). Ваша транзакция подтверждена вашим банком, но синхронизация с сервером задерживается. Ваш доступ Pro будет активирован в ближайшее время. Пожалуйста, не оплачивайте снова.",
     "start_questing": "Продолжить обучение",
     "continue_learning": "Продолжить обучение",
-    "feature_arena_refuel": "Мгновенная заправка Арены 1 на 1 (без рекламы)",
-    "hero_badge": "100% БЕЗ РЕКЛАМЫ • 20 000+ УРОВНЕЙ",
-    "pillar_levels": "20 000 уровней",
-    "pillar_levels_sub": "100 игр разблокировано",
     "pillar_accents": "Студия голоса",
-    "pillar_accents_sub": "Темп и замедление"
+    "pillar_accents_sub": "Темп и замедление",
+    "chai_anchor": "Полкружки чая ☕",
+    "days_remaining": "Осталось {0} дн.",
+    "error_product_unavailable": "Товар недоступен. Попробуйте позже.",
+    "error_session_expired": "Сессия истекла. Перезапустите приложение.",
+    "expiring_today": "Истекает сегодня",
+    "feature_offline_translator": "Офлайн-переводчик 50+ языков",
+    "membership_expired_notice": "Ваша подписка Pro истекла {0}. Продлите ниже, чтобы вернуть VIP-бонусы!",
+    "one_day_remaining": "Остался 1 день",
+    "payment_app_store": "App Store",
+    "pillar_offline": "Офлайн-режим",
+    "pillar_offline_sub": "Учитесь везде",
+    "pillar_zero_ads": "Без рекламы",
+    "pillar_zero_ads_sub": "Игры и Арена 1v1",
+    "pro_member": "Участник Pro",
+    "show_less": "Скрыть",
+    "status_active": "АКТИВНО",
+    "view_all_12": "Все 12 функций"
   },
   "profile": {
     "picture_updated": "Фото профиля успешно обновлено!",
@@ -2845,7 +2967,29 @@
     "store": "Магазин",
     "premium_store": "Премиум-магазин",
     "arena_pvp_title": "СЛОВЕСНАЯ АРЕНА 1 НА 1",
-    "arena_pvp_subtitle": "Словарные дуэли в реальном времени"
+    "arena_pvp_subtitle": "Словарные дуэли в реальном времени",
+    "activate_code_action": "Активировать код",
+    "activate_invite_code": "Нажмите Центр для активации",
+    "ambassador_program": "ПРИГЛАШАЙ И ЗАРАБАТЫВАЙ",
+    "ambassador_title": "Приглашайте друзей, получайте VIP",
+    "code_copied": "Код приглашения скопирован!",
+    "copy": "Копировать",
+    "duel_losses": "Поражения",
+    "duel_today": "Сегодня",
+    "duel_win_rate": "% побед",
+    "duel_wins": "Победы",
+    "explore_trophy_room": "Открыть зал трофеев",
+    "get_code": "Получить код",
+    "level_tag": "УР. {0}",
+    "mascot_buddy": "ДРУГ",
+    "tab_journey": "Путь",
+    "tab_trophies": "Трофеи",
+    "tab_vault": "Сейф",
+    "total_xp_compact": "{0} всего XP",
+    "upgrade_short": "VIP",
+    "vip_gift_already_claimed": "Ежедневная награда VIP уже получена! Возвращайтесь завтра.",
+    "vip_gift_claimed": "Получено +100 бонусных монет VIP!",
+    "your_referral_code": "ВАШ КОД ПРИГЛАШЕНИЯ"
   },
   "quest_archive": {
     "completed": "ВЫПОЛНЕНО: {}%",
@@ -2884,6 +3028,7 @@
     "estimated_duration": "~{} мин",
     "finish_button": "ЗАВЕРШИТЬ",
     "part_cancelled": "Часть задания отменена. Вы можете попробовать снова или выйти.",
+    "practice_again": "ТРЕНИРОВАТЬСЯ СНОВА",
     "progress_label": "Прогресс: {} процентов",
     "reward_bounty": "+{} ОЧК • {} Монеты",
     "start_part_button": "НАЧАТЬ ЧАСТЬ {}",
@@ -2892,8 +3037,7 @@
     "step_completed": "ЗАВЕРШЕНО",
     "step_indicator": "Шаг {} из {}",
     "step_locked": "СЛЕДУЮЩЕЕ",
-    "track_briefing": "ДОРОЖНАЯ КАРТА ОТСЛЕЖИВАНИЯ",
-    "practice_again": "ТРЕНИРОВАТЬСЯ СНОВА"
+    "track_briefing": "ДОРОЖНАЯ КАРТА ОТСЛЕЖИВАНИЯ"
   },
   "quest_sequences": {
     "category_skill_enhance": "Улучшение навыков категории",
@@ -3019,7 +3163,34 @@
     "language_selection_subtitle": "Язык интерфейса приложения",
     "badge_new": "Новое",
     "voice_test": "Тест",
-    "voice_playing": "Играет"
+    "voice_playing": "Играет",
+    "accessibility_motion": "Доступность и анимация",
+    "account_storage_privacy": "Аккаунт, память и приватность",
+    "appearance_theme": "Оформление и тема",
+    "audio_speech_studio": "Студия звука и речи",
+    "battery_optimization": "Фоновая доставка и батарея",
+    "battery_optimization_subtitle": "Надёжные напоминания на Xiaomi, POCO и Samsung",
+    "cache_size_desc": "{0} MB временных файлов",
+    "clear": "Очистить",
+    "clear_cache_subtitle": "Удалить изображения и временные данные",
+    "delete_account_subtitle": "Навсегда удалить весь прогресс, статистику и данные",
+    "haptic_feedback": "Тактильный отклик",
+    "haptic_feedback_subtitle": "Вибрация при нажатиях",
+    "help_center_subtitle": "Связаться с поддержкой и отправить отзыв",
+    "languages_title": "Языки и локализация",
+    "security_password_subtitle": "Отправить письмо для сброса пароля",
+    "theme_auto_dark": "Авто (Тёмная)",
+    "theme_auto_light": "Авто (Светлая)",
+    "theme_dark": "Тёмная",
+    "theme_dark_sub": "Глубокий сланец",
+    "theme_light": "Светлая",
+    "theme_light_sub": "Всегда светлая",
+    "theme_midnight": "Полночь",
+    "theme_midnight_sub": "Чистый OLED чёрный",
+    "theme_status_manual": "Ручная тема зафиксирована. Нажмите Система для синхронизации.",
+    "theme_status_system": "Синхронизация с настройками устройства ({0})",
+    "theme_system": "Система",
+    "theme_system_sub": "Как на устройстве"
   },
   "settings_dialogs": {
     "account_deleted_success": "Ваш аккаунт был успешно удалён.",
@@ -3054,7 +3225,10 @@
     "sign_out_confirm": "Выйти",
     "sign_out_title": "Выйти?",
     "type_delete": "Введите \"DELETE\" ниже, чтобы подтвердить удаление аккаунта.",
-    "yes_disable": "Да, отключить"
+    "yes_disable": "Да, отключить",
+    "battery_optimization_body": "Устройства Xiaomi, Redmi, POCO и Samsung ограничивают фоновые сигналы для экономии батареи.\n\nЧтобы уведомления приходили вовремя:\n• Откройте настройки о приложении\n• Установите «Без ограничений» для батареи\n• Включите «Автозапуск» (если доступно)",
+    "battery_optimization_title": "Надёжность уведомлений",
+    "open_app_settings": "Открыть настройки приложения"
   },
   "snackbar": {
     "error": "Ошибка",
@@ -3173,7 +3347,16 @@
     "your_stars": "Твои звёзды",
     "toll_need_key_desc_1": "Вам нужен 1 Золотой Ключ, чтобы открыть последний уровень {0}.",
     "toll_need_key_desc_2": "Вам нужен 1 Золотой Ключ, чтобы открыть последние 2 уровня.",
-    "vault_stars": "Звёзды хранилища"
+    "vault_stars": "Звёзды хранилища",
+    "coins_payment_note": "Разовый платёж за монеты. Зачисляются мгновенно.",
+    "explorer_pack": "Набор Исследователя",
+    "master_pack": "Набор Мастера",
+    "pack": "Набор монет",
+    "payment_verifying_notice": "Платёж получен (Ref: {0}). Транзакция подтверждена банком, но синхронизация с сервером задерживается. Предметы скоро появятся. Не оплачивайте повторно.",
+    "processing": "Обработка покупки...",
+    "starter_pack": "Стартовый набор",
+    "subtitle": "Приобретайте наборы монет для ускорения прогресса!",
+    "title": "Магазин монет"
   },
   "story": {
     "adventure_log": "ЖУРНАЛ ПРИКЛЮЧЕНИЙ",
@@ -3964,7 +4147,13 @@
     "this_week": "НА ЭТОЙ НЕДЕЛЕ",
     "time_remaining_hours": "{0}ч {1}м осталось, чтобы поддерживать вашу серию!",
     "time_remaining_minutes": "{0}m ушёл, чтобы сохранить вашу серию!",
-    "watch_ad_free": "Посмотрите рекламу, чтобы получить это бесплатно"
+    "watch_ad_free": "Посмотрите рекламу, чтобы получить это бесплатно",
+    "max_shields_reached": "Достигнут лимит (2/2 щита).",
+    "repair_no_broken": "Нет потерянной серии для восстановления.",
+    "repair_restore_prev": "Восстановите вчерашний огонёк серии в {0} дн.",
+    "repair_streak_active": "Ваш огонёк горит! Нужно только при потере серии.",
+    "restore_label": "ВОССТАНОВИТЬ",
+    "shield_max_reached": "Достигнут лимит (2/2 щита)."
   },
   "streak_boosters": {
     "subtitle": "Покупайте заморозки и множители XP",
@@ -3983,10 +4172,10 @@
     "yesterday": "Вчера"
   },
   "toll_gate": {
-    "unlock_failed_desc": "Что-то пошло не так, и ваш ключ не был использован. Пожалуйста, попробуйте снова.",
-    "unlock_failed_title": "РАЗБЛОКИРОВКА НЕ УДАЛАСЬ",
     "toll_gate_badge": "TOLL GATE",
     "unlock_button": "UNLOCK",
+    "unlock_failed_desc": "Что-то пошло не так, и ваш ключ не был использован. Пожалуйста, попробуйте снова.",
+    "unlock_failed_title": "РАЗБЛОКИРОВКА НЕ УДАЛАСЬ",
     "unlock_short": "UNLOCK"
   },
   "translation": {
@@ -4099,7 +4288,9 @@
     "words_count": "{} слов",
     "download_ready_msg": "{0} загружен и готов к использованию в автономном режиме.",
     "fast_offline_desc": "Быстрый офлайн-перевод • Одноразовая настройка для каждого языка",
-    "pack_deleted": "{0} пакет удалён."
+    "pack_deleted": "{0} пакет удалён.",
+    "daily_quota_desc": "Вы использовали {0} бесплатных дневных сканирований! Посмотрите 1 короткую рекламу или получите безлимит с Vowl Premium.",
+    "daily_quota_title": "ИСПОЛЬЗОВАНО СКАНОВ СЕГОДНЯ ({0}/{1})"
   },
   "vocabulary": {
     "analyzing": "Анализ объектов...",
@@ -4174,7 +4365,9 @@
     "status_bar_text": "Статус ОК",
     "sync_ready": "СИНХРОНИЗАЦИЯ ГОТОВА",
     "tab_boutique": "БУТИК",
-    "tab_companion": "СПУТНИК"
+    "tab_companion": "СПУТНИК",
+    "feedback_insufficient_coins_accessory": "Недостаточно монет для этого аксессуара.",
+    "feedback_insufficient_coins_mascot": "Недостаточно монет для этого друга."
   },
   "welcome_showcase": {
     "continue_btn": "Продолжить",
@@ -4225,20 +4418,6 @@
     "no_results": "Совпадающие слова не найдены.",
     "search_hint": "Искать выученные слова...",
     "title": "Банк слов"
-  },
-  "daily_challenges": {
-    "checking": "Checking...",
-    "completed_desc": "You solved today's daily challenge!",
-    "load_error": "Unable to load today's challenge",
-    "practice": "PRACTICE",
-    "practice_another": "Practice Another Word",
-    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
-    "practice_complete_title": "Practice Complete!",
-    "practice_done_desc": "Great stroke practice! Ready for more?",
-    "practice_mode": "Practice Mode",
-    "rewards_earned": "Rewards Earned",
-    "streak_count": "{0} Day Streak",
-    "target_word": "Target"
   },
   "arena": {
     "error_offline": "1v1 Arena Duels require an active internet connection. Please check your network and try again.",
@@ -4539,5 +4718,15 @@
     "translate_meaning_label": "Translate explanation",
     "back_to_english": "Back to English",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_subtitle": "Откройте новые задания, улучшения и повышение скорости!",
+    "available_title": "Доступна новая версия!",
+    "default_notes": "• Улучшена производительность и плавность анимаций\n• Повышена стабильность и удобство интерфейса\n• Исправлены ошибки для комфортного обучения",
+    "maybe_later": "Позже",
+    "required_subtitle": "Необходимо важное обновление для защиты и синхронизации прогресса.",
+    "required_title": "Требуется обновление",
+    "update_now": "Обновить",
+    "whats_new": "Что нового"
   }
 }

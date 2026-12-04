@@ -1,6 +1,5 @@
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,9 +28,8 @@ class LeaderboardRankCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     // Reactively watch for current user profile changes only.
     final currentUser = context.select<AuthBloc, UserEntity?>(
       (bloc) => bloc.state.user,
@@ -45,6 +43,12 @@ class LeaderboardRankCard extends StatelessWidget {
         currentUser.previousRank ??
         (rankIndex != -1 ? allUsers[rankIndex].previousRank : null);
 
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final warmOrangeInk = isDark
+        ? const Color(0xFFFB923C)
+        : const Color(0xFFEA580C);
+
     final String primaryScoreText;
     final String statusZoneText;
     final IconData statusZoneIcon;
@@ -56,42 +60,43 @@ class LeaderboardRankCard extends StatelessWidget {
       if (rank >= 1 && rank <= 3) {
         statusZoneText = 'Podium · VIP + Coins';
         statusZoneIcon = LucideIcons.trophy;
-        statusZoneIconColor = const Color(0xFFF59E0B);
+        statusZoneIconColor = goldInk;
       } else if (rank >= 4 && rank <= 10) {
         statusZoneText = 'Top 10 · 100 Coins';
         statusZoneIcon = LucideIcons.zap;
-        statusZoneIconColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
+        statusZoneIconColor = indigoInk;
       } else if (isRanked) {
         statusZoneText = 'Contender · Push for Top 10';
         statusZoneIcon = Icons.directions_run_rounded;
-        statusZoneIconColor = isDark ? AppColors.slate400 : AppColors.slate600;
+        statusZoneIconColor = tokens.textSecondary;
       } else {
         statusZoneText = 'Play quests to join the race!';
         statusZoneIcon = Icons.flag_rounded;
-        statusZoneIconColor = isDark ? AppColors.slate400 : AppColors.slate600;
+        statusZoneIconColor = tokens.textSecondary;
       }
       final topWeeklyXp = allUsers.isNotEmpty
           ? allUsers.first.currentWeeklyExp
-          : 1;
-      relativeProgress = topWeeklyXp > 0
-          ? (currentUser.currentWeeklyExp / topWeeklyXp).clamp(0.05, 1.0)
-          : 0.05;
+          : 0;
+      relativeProgress = (topWeeklyXp > 0 && currentUser.currentWeeklyExp > 0)
+          ? (currentUser.currentWeeklyExp / topWeeklyXp).clamp(0.04, 1.0)
+          : 0.0;
     } else {
       primaryScoreText = '${currentUser.totalExp} Lifetime XP';
       statusZoneText =
           '${currentUser.totalLevelsCompleted} Quests · ${currentUser.currentStreak}d Streak';
       statusZoneIcon = LucideIcons.flame;
-      statusZoneIconColor = IllustrationColors.warmOrange;
-      final topTotalXp = allUsers.isNotEmpty ? allUsers.first.totalExp : 1;
-      relativeProgress = topTotalXp > 0
-          ? (currentUser.totalExp / topTotalXp).clamp(0.05, 1.0)
-          : 0.05;
+      statusZoneIconColor = warmOrangeInk;
+      final topTotalXp = allUsers.isNotEmpty ? allUsers.first.totalExp : 0;
+      relativeProgress = (topTotalXp > 0 && currentUser.totalExp > 0)
+          ? (currentUser.totalExp / topTotalXp).clamp(0.04, 1.0)
+          : 0.0;
     }
 
-    final contrastColor = Theme.of(context).colorScheme.onSurface;
-    final secondaryTextColor = isDark ? Colors.white60 : AppColors.slate500;
+    final contrastColor = tokens.textPrimary;
+    final secondaryTextColor = tokens.textSecondary;
 
     final card = Semantics(
+      button: onTap != null,
       label: isRanked
           ? '${context.tr('leaderboard.your_standing', fallback: 'Your Standing')}. '
                 '${context.tr('leaderboard.rank', fallback: 'Rank')}: $rank. '
@@ -105,14 +110,8 @@ class LeaderboardRankCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(22.r),
         blur: 0,
-        borderColor: isMidnight
-            ? Colors.white.withValues(alpha: 0.12)
-            : (isDark
-                  ? Colors.white.withValues(alpha: 0.08)
-                  : AppTheme.borderLight),
-        color: isMidnight
-            ? AppColors.midnightSurface
-            : (isDark ? AppColors.slate800 : Colors.white),
+        borderColor: tokens.border,
+        color: tokens.surface,
         borderWidth: 1.0,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -126,7 +125,7 @@ class LeaderboardRankCard extends StatelessWidget {
                   height: 36.r,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [AppColors.indigo500, AppColors.blue500],
+                      colors: [AppColors.indigo600, Color(0xFF2563EB)],
                     ),
                     shape: BoxShape.circle,
                     border: Border.all(
@@ -154,7 +153,11 @@ class LeaderboardRankCard extends StatelessWidget {
                 ),
                 if (isRanked && isWeekly) ...[
                   SizedBox(width: 7.w),
-                  _buildRankChangeIndicator(previousRank ?? rank, rank),
+                  _buildRankChangeIndicator(
+                    previousRank ?? rank,
+                    rank,
+                    isDark,
+                  ),
                 ],
                 SizedBox(width: 10.w),
                 // Avatar (36.r — horizontally & vertically centered with rank)
@@ -162,9 +165,7 @@ class LeaderboardRankCard extends StatelessWidget {
                   photoUrl: currentUser.photoUrl,
                   size: 36.r,
                   border: Border.all(
-                    color: isDark
-                        ? Colors.white24
-                        : Colors.black.withValues(alpha: 0.05),
+                    color: tokens.border,
                     width: 1.5,
                   ),
                 ),
@@ -178,7 +179,7 @@ class LeaderboardRankCard extends StatelessWidget {
                     children: [
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Text(
                           isRanked
                               ? context.tr(
@@ -191,17 +192,17 @@ class LeaderboardRankCard extends StatelessWidget {
                                 ),
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 9.sp,
+                            fontSize: 10.5.sp,
                             fontWeight: FontWeight.w900,
                             color: secondaryTextColor,
-                            letterSpacing: 1.3,
+                            letterSpacing: 1.1,
                           ),
                           maxLines: 1,
                         ),
                       ),
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Text(
                           currentUser.getSafeDisplayName(
                             fallback: context.tr(
@@ -239,9 +240,7 @@ class LeaderboardRankCard extends StatelessWidget {
                               fontFamily: 'Outfit',
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w900,
-                              color: isDark
-                                  ? AppColors.indigo400
-                                  : AppColors.indigo600,
+                              color: indigoInk,
                             ),
                           ),
                         ),
@@ -255,15 +254,15 @@ class LeaderboardRankCard extends StatelessWidget {
                                 if (rank >= 1 && rank <= 3) ...[
                                   Icon(
                                     LucideIcons.trophy,
-                                    size: 10.sp,
-                                    color: const Color(0xFFF59E0B),
+                                    size: 11.sp,
+                                    color: goldInk,
                                   ),
                                   SizedBox(width: 3.w),
                                   Text(
                                     'Podium',
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 8.5.sp,
+                                      fontSize: 10.5.sp,
                                       fontWeight: FontWeight.w700,
                                       color: secondaryTextColor,
                                     ),
@@ -271,17 +270,15 @@ class LeaderboardRankCard extends StatelessWidget {
                                 ] else if (rank <= 10) ...[
                                   Icon(
                                     LucideIcons.zap,
-                                    size: 10.sp,
-                                    color: isDark
-                                        ? AppColors.indigo400
-                                        : AppColors.indigo600,
+                                    size: 11.sp,
+                                    color: indigoInk,
                                   ),
                                   SizedBox(width: 3.w),
                                   Text(
                                     'Top 10',
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 8.5.sp,
+                                      fontSize: 10.5.sp,
                                       fontWeight: FontWeight.w700,
                                       color: secondaryTextColor,
                                     ),
@@ -297,7 +294,7 @@ class LeaderboardRankCard extends StatelessWidget {
                                     'Contender',
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 8.5.sp,
+                                      fontSize: 10.5.sp,
                                       fontWeight: FontWeight.w700,
                                       color: secondaryTextColor,
                                     ),
@@ -306,15 +303,15 @@ class LeaderboardRankCard extends StatelessWidget {
                               ] else ...[
                                 Icon(
                                   LucideIcons.flame,
-                                  size: 10.sp,
-                                  color: IllustrationColors.warmOrange,
+                                  size: 11.sp,
+                                  color: warmOrangeInk,
                                 ),
                                 SizedBox(width: 2.w),
                                 Text(
                                   '${currentUser.currentStreak}d Streak',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 8.5.sp,
+                                    fontSize: 10.5.sp,
                                     fontWeight: FontWeight.w700,
                                     color: secondaryTextColor,
                                   ),
@@ -340,30 +337,19 @@ class LeaderboardRankCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         SizedBox(height: 10.h),
-                        // Progress bar with smooth relative fill
-                        Stack(
-                          children: [
-                            Container(
-                              height: 5.h,
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                color: isDark
-                                    ? Colors.white.withValues(alpha: 0.08)
-                                    : Colors.black.withValues(alpha: 0.03),
-                                borderRadius: BorderRadius.circular(3.r),
-                              ),
+                        // Progress bar with smooth relative fill (0.0 when XP is 0)
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(3.r),
+                          child: LinearProgressIndicator(
+                            value: relativeProgress,
+                            minHeight: 5.h,
+                            backgroundColor: isDark
+                                ? Colors.white.withValues(alpha: 0.12)
+                                : AppColors.slate200,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              indigoInk,
                             ),
-                            FractionallySizedBox(
-                              widthFactor: relativeProgress.clamp(0.05, 1.0),
-                              child: Container(
-                                height: 5.h,
-                                decoration: BoxDecoration(
-                                  color: AppColors.indigo500,
-                                  borderRadius: BorderRadius.circular(3.r),
-                                ),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                         SizedBox(height: 6.h),
                         Row(
@@ -375,7 +361,7 @@ class LeaderboardRankCard extends StatelessWidget {
                                 children: [
                                   Icon(
                                     statusZoneIcon,
-                                    size: 11.sp,
+                                    size: 12.sp,
                                     color: statusZoneIconColor,
                                   ),
                                   SizedBox(width: 4.w),
@@ -384,11 +370,9 @@ class LeaderboardRankCard extends StatelessWidget {
                                       statusZoneText,
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: 10.sp,
+                                        fontSize: 10.5.sp,
                                         fontWeight: FontWeight.w700,
-                                        color: isDark
-                                            ? Colors.white70
-                                            : AppColors.slate700,
+                                        color: tokens.textPrimary,
                                       ),
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -403,11 +387,9 @@ class LeaderboardRankCard extends StatelessWidget {
                                 primaryScoreText,
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  fontSize: 10.sp,
+                                  fontSize: 10.5.sp,
                                   fontWeight: FontWeight.w800,
-                                  color: isDark
-                                      ? AppColors.indigo400
-                                      : AppColors.indigo600,
+                                  color: indigoInk,
                                 ),
                               ),
                             ),
@@ -433,7 +415,7 @@ class LeaderboardRankCard extends StatelessWidget {
     return card;
   }
 
-  Widget _buildRankChangeIndicator(int previousRank, int currentRank) {
+  Widget _buildRankChangeIndicator(int previousRank, int currentRank, bool isDark) {
     final diff = previousRank - currentRank;
     final bool improved = diff > 0;
     final bool dropped = diff < 0;
@@ -441,14 +423,14 @@ class LeaderboardRankCard extends StatelessWidget {
     final Color bgColor;
 
     if (improved) {
-      color = AppColors.emerald500;
-      bgColor = AppColors.emerald500.withValues(alpha: 0.14);
+      color = isDark ? AppColors.emerald400 : const Color(0xFF047857);
+      bgColor = color.withValues(alpha: 0.14);
     } else if (dropped) {
-      color = AppColors.red500;
-      bgColor = AppColors.red500.withValues(alpha: 0.14);
+      color = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
+      bgColor = color.withValues(alpha: 0.14);
     } else {
-      color = Colors.grey;
-      bgColor = Colors.grey.withValues(alpha: 0.12);
+      color = isDark ? AppColors.slate300 : AppColors.slate600;
+      bgColor = color.withValues(alpha: 0.12);
     }
 
     return Container(
@@ -480,7 +462,7 @@ class LeaderboardRankCard extends StatelessWidget {
               '${diff.abs()}',
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 9.5.sp,
+                fontSize: 10.5.sp,
                 fontWeight: FontWeight.w900,
                 color: color,
                 height: 1.0,

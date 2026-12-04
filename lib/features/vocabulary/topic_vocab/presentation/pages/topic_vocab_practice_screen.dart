@@ -10,7 +10,7 @@ import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollb
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
-import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_tts_helper.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/domain/entities/topic_practice_quest.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_category_tray.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_fusion_tile.dart';
@@ -22,8 +22,13 @@ import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_
 /// items with real-time semantic anchoring, TTS audio, and coaching tips.
 class TopicVocabPracticeScreen extends StatefulWidget {
   final int level;
+  final List<TopicPracticeQuest>? initialQuests;
 
-  const TopicVocabPracticeScreen({super.key, required this.level});
+  const TopicVocabPracticeScreen({
+    super.key,
+    required this.level,
+    this.initialQuests,
+  });
 
   @override
   State<TopicVocabPracticeScreen> createState() =>
@@ -39,10 +44,12 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
   final Map<int, List<String>> _placedWords = {};
   List<String> _poolWords = [];
   String? _coachingMessage;
+  bool _isCoachingHint = false;
   final ScrollController _scrollController = ScrollController();
 
   @override
   void dispose() {
+    VocabularyTtsHelper.stopAll(stopService: true);
     _scrollController.dispose();
     super.dispose();
   }
@@ -54,10 +61,14 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
   @override
   void initState() {
     super.initState();
-    if (di.sl.isRegistered<TtsService>()) {
-      unawaited(di.sl<TtsService>().preWarm());
+    unawaited(VocabularyTtsHelper.preWarmConfiguredLanguages());
+    if (widget.initialQuests != null && widget.initialQuests!.isNotEmpty) {
+      _quests = List<TopicPracticeQuest>.from(widget.initialQuests!);
+      _isLoading = false;
+      _initBoardForCurrentQuest();
+    } else {
+      _loadCurriculum();
     }
-    _loadCurriculum();
   }
 
   Future<void> _loadCurriculum() async {
@@ -103,9 +114,15 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     for (int i = 0; i < board.clusters.length; i++) {
       _placedWords[i] = [];
     }
-    _poolWords = List<String>.from(board.tiles);
+    _poolWords = List<String>.from(board.tiles)..shuffle();
     _activeCategoryIndex = 0;
     _coachingMessage = null;
+    _isCoachingHint = false;
+  }
+
+  int _expectedCountForCluster(TopicPracticeBoard board, int clusterIndex) {
+    final words = board.clusters[clusterIndex].words;
+    return words.isNotEmpty ? words.length : board.targetClusterSize;
   }
 
   bool get _isBoardComplete {
@@ -114,7 +131,7 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     if (quest.boards.isEmpty) return false;
     final board = quest.boards.first;
     for (int i = 0; i < board.clusters.length; i++) {
-      if ((_placedWords[i]?.length ?? 0) < board.targetClusterSize) {
+      if ((_placedWords[i]?.length ?? 0) < _expectedCountForCluster(board, i)) {
         return false;
       }
     }
@@ -122,13 +139,7 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
   }
 
   void _speak(String word) {
-    if (di.sl.isRegistered<TtsService>()) {
-      try {
-        final tts = di.sl<TtsService>();
-        tts.stop();
-        tts.speak(word);
-      } catch (_) {}
-    }
+    VocabularyTtsHelper.speak(word);
   }
 
   void _handleWordTap(String word) {
@@ -145,11 +156,12 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
       _hapticService.light();
       setState(() {
         _coachingMessage = null;
+        _isCoachingHint = false;
         _poolWords.remove(word);
         _placedWords[_activeCategoryIndex]?.add(word);
 
         if ((_placedWords[_activeCategoryIndex]?.length ?? 0) >=
-            board.targetClusterSize) {
+            _expectedCountForCluster(board, _activeCategoryIndex)) {
           _hapticService.success();
           if (di.sl.isRegistered<SoundService>()) {
             try {
@@ -159,7 +171,8 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
             } catch (_) {}
           }
           for (int i = 0; i < board.clusters.length; i++) {
-            if ((_placedWords[i]?.length ?? 0) < board.targetClusterSize) {
+            if ((_placedWords[i]?.length ?? 0) <
+                _expectedCountForCluster(board, i)) {
               _activeCategoryIndex = i;
               break;
             }
@@ -178,6 +191,7 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
         orElse: () => activeCluster,
       );
       setState(() {
+        _isCoachingHint = false;
         _coachingMessage =
             "'$word' belongs to ${matching.categoryName}. Select that tray to place it.";
       });
@@ -188,6 +202,7 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     _hapticService.light();
     setState(() {
       _coachingMessage = null;
+      _isCoachingHint = false;
       _placedWords[categoryIndex]?.remove(word);
       if (!_poolWords.contains(word)) {
         _poolWords.add(word);
@@ -202,12 +217,11 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     if (quest.boards.isEmpty) return;
     final board = quest.boards.first;
 
-    String? matchedCategory;
-    String? matchedExplanation;
-    for (final c in board.clusters) {
-      if (c.words.contains(word)) {
-        matchedCategory = c.categoryName;
-        matchedExplanation = c.explanation;
+    String? matchedClue;
+    for (int i = 0; i < board.clusters.length; i++) {
+      if (board.clusters[i].words.contains(word)) {
+        final clueKey = 'cat${String.fromCharCode(65 + i)}Clue';
+        matchedClue = board.clues[clueKey];
         break;
       }
     }
@@ -216,8 +230,9 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     TopicWordPeekSheet.show(
       context,
       word: word,
-      definition: matchedExplanation ?? 'Vocabulary item in this lesson.',
-      categoryHint: matchedCategory,
+      definition:
+          matchedClue ??
+          'Group this word with terms sharing a matching topic or situation.',
       accentColor: theme.primaryColor,
     );
   }
@@ -228,6 +243,12 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
     if (quest.boards.isEmpty) return;
     final board = quest.boards.first;
 
+    _hapticService.selection();
+    final activeCategoryName =
+        (_activeCategoryIndex >= 0 &&
+            _activeCategoryIndex < board.clusters.length)
+        ? board.clusters[_activeCategoryIndex].categoryName
+        : 'Current Tray';
     final clueKey = 'cat${String.fromCharCode(65 + _activeCategoryIndex)}Clue';
     final clueText =
         board.clues[clueKey] ??
@@ -235,17 +256,15 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
             ? board.clues.values.first
             : 'Look for words sharing a situation or condition.');
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(clueText),
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 4),
-      ),
-    );
+    setState(() {
+      _isCoachingHint = true;
+      _coachingMessage = '$activeCategoryName hint: $clueText';
+    });
   }
 
   void _handleNext() {
     _hapticService.light();
+    VocabularyTtsHelper.stopAll(stopService: true);
     if (_currentIndex < _quests.length - 1) {
       setState(() {
         _currentIndex++;
@@ -298,96 +317,120 @@ class _TopicVocabPracticeScreenState extends State<TopicVocabPracticeScreen> {
       onComplete: _handleNext,
       onHint: _handleHint,
       isHintAvailable: !isDone,
-      child: VocabularyScrollbar(
-        controller: _scrollController,
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(bottom: 10.h),
-                child: Text(
-                  'Tap a category tray, then tap matching words to place them.',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w500,
-                    color: isDark ? Colors.white60 : Colors.black54,
-                  ),
+      child: Column(
+        children: [
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            child: _coachingMessage != null
+                ? Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: TopicPracticeCoachingBanner(
+                      message: _coachingMessage!,
+                      isHint: _isCoachingHint,
+                      onDismiss: () => setState(() {
+                        _coachingMessage = null;
+                        _isCoachingHint = false;
+                      }),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
+          Expanded(
+            child: VocabularyScrollbar(
+              controller: _scrollController,
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                physics: const BouncingScrollPhysics(),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 10.h),
+                      child: Text(
+                        'Tap a category tray, then tap matching words to place them.',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w500,
+                          color: isDark ? Colors.white60 : Colors.black54,
+                        ),
+                      ),
+                    ),
+                    ...List.generate(board.clusters.length, (idx) {
+                      final cluster = board.clusters[idx];
+                      final placed = _placedWords[idx] ?? [];
+                      final targetCount = _expectedCountForCluster(board, idx);
+                      final isTrayComplete = placed.length >= targetCount;
+                      final isTrayActive = _activeCategoryIndex == idx;
+
+                      return TopicCategoryTray(
+                        categoryName: cluster.categoryName,
+                        emoji: cluster.emoji,
+                        clue: board
+                            .clues['cat${String.fromCharCode(65 + idx)}Clue'],
+                        explanation: cluster.explanation,
+                        collocations: cluster.collocations,
+                        targetCount: targetCount,
+                        placedWords: placed,
+                        isActive: isTrayActive,
+                        isCompleted: isTrayComplete,
+                        accentColor: accentColor,
+                        onTap: () {
+                          _hapticService.selection();
+                          setState(() => _activeCategoryIndex = idx);
+                        },
+                        onRemoveWord: (w) => _handleRemoveWord(idx, w),
+                        onWordTap: _speak,
+                      );
+                    }),
+                    SizedBox(height: 6.h),
+                    if (_poolWords.isNotEmpty) ...[
+                      Text(
+                        'Available Words (${_poolWords.length}):',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
+                          color: isDark ? Colors.white54 : Colors.black54,
+                        ),
+                      ),
+                      SizedBox(height: 8.h),
+                      GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: _poolWords.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount:
+                              (_poolWords.length == 3 || _poolWords.length >= 5)
+                              ? 3
+                              : 2,
+                          crossAxisSpacing: 10.w,
+                          mainAxisSpacing: 10.h,
+                          childAspectRatio: 1.35,
+                        ),
+                        itemBuilder: (context, index) {
+                          final word = _poolWords[index];
+                          return TopicFusionTile(
+                            key: ValueKey(word),
+                            word: word,
+                            isSelected: false,
+                            accentColor: accentColor,
+                            onTap: () => _handleWordTap(word),
+                            onLongPress: () => _handleTileLongPress(word),
+                          );
+                        },
+                      ),
+                    ],
+                    if (isDone) const TopicPracticeCelebrationCard(),
+                    SizedBox(height: 20.h),
+                  ],
                 ),
               ),
-              ...List.generate(board.clusters.length, (idx) {
-                final cluster = board.clusters[idx];
-                final placed = _placedWords[idx] ?? [];
-                final isTrayComplete = placed.length >= board.targetClusterSize;
-                final isTrayActive = _activeCategoryIndex == idx;
-
-                return TopicCategoryTray(
-                  categoryName: cluster.categoryName,
-                  emoji: cluster.emoji,
-                  clue: board.clues['cat${String.fromCharCode(65 + idx)}Clue'],
-                  explanation: cluster.explanation,
-                  collocations: cluster.collocations,
-                  targetCount: board.targetClusterSize,
-                  placedWords: placed,
-                  isActive: isTrayActive,
-                  isCompleted: isTrayComplete,
-                  accentColor: accentColor,
-                  onTap: () {
-                    _hapticService.selection();
-                    setState(() => _activeCategoryIndex = idx);
-                  },
-                  onRemoveWord: (w) => _handleRemoveWord(idx, w),
-                  onWordTap: _speak,
-                );
-              }),
-              if (_coachingMessage != null)
-                TopicPracticeCoachingBanner(message: _coachingMessage!),
-              SizedBox(height: 6.h),
-              if (_poolWords.isNotEmpty) ...[
-                Text(
-                  'Available Words (${_poolWords.length}):',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white54 : Colors.black54,
-                  ),
-                ),
-                SizedBox(height: 8.h),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: _poolWords.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount:
-                        (_poolWords.length == 3 || _poolWords.length >= 5)
-                        ? 3
-                        : 2,
-                    crossAxisSpacing: 10.w,
-                    mainAxisSpacing: 10.h,
-                    childAspectRatio: 1.35,
-                  ),
-                  itemBuilder: (context, index) {
-                    final word = _poolWords[index];
-                    return TopicFusionTile(
-                      word: word,
-                      isSelected: false,
-                      accentColor: accentColor,
-                      onTap: () => _handleWordTap(word),
-                      onLongPress: () => _handleTileLongPress(word),
-                    );
-                  },
-                ),
-              ],
-              if (isDone) const TopicPracticeCelebrationCard(),
-              SizedBox(height: 20.h),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

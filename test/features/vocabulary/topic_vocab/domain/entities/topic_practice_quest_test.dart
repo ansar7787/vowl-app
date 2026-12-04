@@ -3,27 +3,30 @@ import 'package:vowl/features/vocabulary/topic_vocab/domain/entities/topic_pract
 
 void main() {
   group('TopicPracticeQuest', () {
-    test('fallback creates valid neutral cluster structure without hardcoded theme terms', () {
-      final quest = TopicPracticeQuest.fallback(42);
+    test(
+      'fallback creates valid neutral cluster structure without hardcoded theme terms',
+      () {
+        final quest = TopicPracticeQuest.fallback(42);
 
-      expect(quest.level, 42);
-      expect(quest.boards, isNotEmpty);
+        expect(quest.level, 42);
+        expect(quest.boards, isNotEmpty);
 
-      final board = quest.boards.first;
-      expect(board.targetClusterSize, 3);
-      expect(board.tiles.length, 6);
-      expect(board.clusters.length, 2);
+        final board = quest.boards.first;
+        expect(board.targetClusterSize, 3);
+        expect(board.tiles.length, 6);
+        expect(board.clusters.length, 2);
 
-      // Verify emojis and category names are neutral
-      expect(board.clusters[0].emoji, '🔹');
-      expect(board.clusters[0].categoryName, 'Core Words');
-      expect(board.clusters[1].emoji, '🔸');
-      expect(board.clusters[1].categoryName, 'Related Words');
+        // Verify emojis and category names are neutral
+        expect(board.clusters[0].emoji, '🔹');
+        expect(board.clusters[0].categoryName, 'Core Words');
+        expect(board.clusters[1].emoji, '🔸');
+        expect(board.clusters[1].categoryName, 'Related Words');
 
-      // Verify words match cluster allocations
-      final allWords = board.clusters.expand((c) => c.words).toSet();
-      expect(board.tiles.toSet(), equals(allWords));
-    });
+        // Verify words match cluster allocations
+        final allWords = board.clusters.expand((c) => c.words).toSet();
+        expect(board.tiles.toSet(), equals(allWords));
+      },
+    );
 
     test('fromJson parses curriculum JSON payload correctly', () {
       final json = {

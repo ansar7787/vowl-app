@@ -85,6 +85,13 @@ class RivalChallengeSheet extends StatelessWidget {
         ? AppColors.slate400
         : (tokens?.textSecondary ?? const Color(0xFF64748B));
 
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final verifiedInk =
+        isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final emeraldInk = isDark
+        ? AppColors.emerald400
+        : const Color(0xFF047857);
+
     // Resilient safe-area clearance for older 3-button navigation, gesture bars & keyboards
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final systemBottomPadding = math.max(
@@ -102,7 +109,9 @@ class RivalChallengeSheet extends StatelessWidget {
     final xpDiff = (rivalXp - myXp).abs();
 
     final totalXpCombined = math.max(myXp + rivalXp, 1);
-    final myRatio = (myXp / totalXpCombined).clamp(0.10, 0.90);
+    final myRatio = (myXp == 0 && rivalXp == 0)
+        ? 0.50
+        : (myXp / totalXpCombined).clamp(0.10, 0.90);
 
     return Container(
       padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, safeBottom),
@@ -162,26 +171,34 @@ class RivalChallengeSheet extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: 8.w),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 3.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.indigo500.withValues(
-                              alpha: isDark ? 0.2 : 0.1,
-                            ),
-                            borderRadius: BorderRadius.circular(8.r),
-                          ),
-                          child: Text(
-                            rivalXp >= myXp
-                                ? '+$xpDiff XP Gap'
-                                : '$xpDiff XP Ahead',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.indigo500,
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 8.w,
+                                vertical: 3.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: indigoInk.withValues(
+                                  alpha: isDark ? 0.2 : 0.1,
+                                ),
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Text(
+                                rivalXp == myXp
+                                    ? 'Tied XP'
+                                    : (rivalXp > myXp
+                                          ? '+$xpDiff XP Gap'
+                                          : '$xpDiff XP Ahead'),
+                                maxLines: 1,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 10.5.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: indigoInk,
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -224,11 +241,11 @@ class RivalChallengeSheet extends StatelessWidget {
                                         SizedBox(width: 4.w),
                                         Container(
                                           padding: EdgeInsets.symmetric(
-                                            horizontal: 4.w,
-                                            vertical: 1.h,
+                                            horizontal: 5.w,
+                                            vertical: 1.5.h,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: AppColors.indigo500
+                                            color: indigoInk
                                                 .withValues(alpha: 0.15),
                                             borderRadius: BorderRadius.circular(
                                               4.r,
@@ -238,9 +255,9 @@ class RivalChallengeSheet extends StatelessWidget {
                                             'YOU',
                                             style: TextStyle(
                                               fontFamily: 'Outfit',
-                                              fontSize: 7.5.sp,
+                                              fontSize: 10.5.sp,
                                               fontWeight: FontWeight.w900,
-                                              color: AppColors.indigo500,
+                                              color: indigoInk,
                                             ),
                                           ),
                                         ),
@@ -253,7 +270,7 @@ class RivalChallengeSheet extends StatelessWidget {
                                           : 'Contender',
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: 10.sp,
+                                        fontSize: 10.5.sp,
                                         fontWeight: FontWeight.w700,
                                         color: textSecondary,
                                       ),
@@ -274,14 +291,14 @@ class RivalChallengeSheet extends StatelessWidget {
                               vertical: 3.h,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.indigo500,
+                              color: AppColors.indigo600,
                               borderRadius: BorderRadius.circular(8.r),
                             ),
                             child: Text(
                               'VS',
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 10.sp,
+                                fontSize: 10.5.sp,
                                 fontWeight: FontWeight.w900,
                                 color: Colors.white,
                                 letterSpacing: 0.8,
@@ -306,7 +323,7 @@ class RivalChallengeSheet extends StatelessWidget {
                                           Icon(
                                             Icons.verified_rounded,
                                             size: 13.sp,
-                                            color: const Color(0xFFF59E0B),
+                                            color: verifiedInk,
                                           ),
                                           SizedBox(width: 3.w),
                                         ],
@@ -330,7 +347,7 @@ class RivalChallengeSheet extends StatelessWidget {
                                       'Rank #$rivalRank',
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: 10.sp,
+                                        fontSize: 10.5.sp,
                                         fontWeight: FontWeight.w700,
                                         color: textSecondary,
                                       ),
@@ -356,6 +373,8 @@ class RivalChallengeSheet extends StatelessWidget {
                       myValue: '$myXp',
                       rivalValue: '$rivalXp',
                       isWinner: myXp >= rivalXp,
+                      winnerColor: emeraldInk,
+                      rivalInk: indigoInk,
                       textPrimary: textPrimary,
                       textSecondary: textSecondary,
                     ),
@@ -366,6 +385,8 @@ class RivalChallengeSheet extends StatelessWidget {
                       rivalValue: '${rival.currentStreak}d',
                       isWinner:
                           currentUser.currentStreak >= rival.currentStreak,
+                      winnerColor: emeraldInk,
+                      rivalInk: indigoInk,
                       textPrimary: textPrimary,
                       textSecondary: textSecondary,
                     ),
@@ -377,6 +398,8 @@ class RivalChallengeSheet extends StatelessWidget {
                       isWinner:
                           currentUser.totalLevelsCompleted >=
                           rival.totalLevelsCompleted,
+                      winnerColor: emeraldInk,
+                      rivalInk: indigoInk,
                       textPrimary: textPrimary,
                       textSecondary: textSecondary,
                     ),
@@ -397,7 +420,7 @@ class RivalChallengeSheet extends StatelessWidget {
                             Container(width: 1.5.w, color: surfaceColor),
                             Expanded(
                               flex: ((1.0 - myRatio) * 100).toInt(),
-                              child: Container(color: const Color(0xFFF59E0B)),
+                              child: Container(color: AppColors.goldSolid),
                             ),
                           ],
                         ),
@@ -428,7 +451,7 @@ class RivalChallengeSheet extends StatelessWidget {
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.indigo500,
+                  backgroundColor: AppColors.indigo600,
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.symmetric(vertical: 14.h),
                   shape: RoundedRectangleBorder(
@@ -479,48 +502,59 @@ class RivalChallengeSheet extends StatelessWidget {
     required String myValue,
     required String rivalValue,
     required bool isWinner,
+    required Color winnerColor,
+    required Color rivalInk,
     required Color textPrimary,
     required Color textSecondary,
   }) {
     return Row(
       children: [
-        // Current User Value (Left Column)
+        // Current User Value (Start Column)
         Expanded(
           child: Text(
             myValue,
-            textAlign: TextAlign.left,
+            textAlign: TextAlign.start,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 13.sp,
               fontWeight: FontWeight.w800,
-              color: isWinner ? AppColors.emerald500 : textPrimary,
+              color: isWinner ? winnerColor : textPrimary,
             ),
           ),
         ),
         // Metric Label (Center Column)
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4.w),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w700,
-              color: textSecondary,
+        Expanded(
+          flex: 2,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 4.w),
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w700,
+                color: textSecondary,
+              ),
             ),
           ),
         ),
-        // Rival Value (Right Column)
+        // Rival Value (End Column)
         Expanded(
           child: Text(
             rivalValue,
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.end,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 13.sp,
               fontWeight: FontWeight.w800,
-              color: !isWinner ? AppColors.indigo500 : textPrimary,
+              color: !isWinner ? rivalInk : textPrimary,
             ),
           ),
         ),

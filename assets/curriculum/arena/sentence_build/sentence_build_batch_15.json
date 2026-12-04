@@ -1,186 +1,22 @@
-{
-  "mechanic": "sentence_build",
-  "batch": 1,
-  "challenges": [
-    {
-      "id": "ARENA_SB_B1_C1",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "The students submitted their assignments on time",
-      "shuffledWords": ["on", "submitted", "The", "their", "time", "students", "assignments"],
-      "wordCount": 7,
-      "explanation": "Subject (The students) + verb (submitted) + object (their assignments) + adverb phrase (on time).",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SB_B1_C2",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "She has been studying English since January",
-      "shuffledWords": ["studying", "She", "since", "has", "English", "been", "January"],
-      "wordCount": 7,
-      "explanation": "Present perfect continuous: Subject + has/have + been + verb-ing + time marker.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SB_B1_C3",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "Could you please open the window for me",
-      "shuffledWords": ["the", "Could", "open", "me", "you", "for", "please", "window"],
-      "wordCount": 8,
-      "explanation": "Polite request: Could + you + please + base verb + object + prepositional phrase.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SB_B1_C4",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "They will have finished the project by tomorrow",
-      "shuffledWords": ["have", "the", "finished", "They", "tomorrow", "will", "project", "by"],
-      "wordCount": 8,
-      "explanation": "Future perfect: Subject + will + have + past participle + time expression.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SB_B1_C5",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "He rarely goes to the gym on weekends",
-      "shuffledWords": ["goes", "He", "the", "on", "rarely", "gym", "to", "weekends"],
-      "wordCount": 8,
-      "explanation": "Adverb of frequency (rarely) placed before the main verb (goes).",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SB_B1_C6",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "The book that I borrowed from the library was excellent",
-      "shuffledWords": ["was", "the", "book", "library", "The", "I", "that", "borrowed", "from", "excellent"],
-      "wordCount": 10,
-      "explanation": "Subject + relative clause (that I borrowed from the library) + verb + adjective.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SB_B1_C7",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "We should have left earlier to avoid the traffic",
-      "shuffledWords": ["have", "to", "earlier", "We", "left", "avoid", "should", "the", "traffic"],
-      "wordCount": 9,
-      "explanation": "Should + have + past participle for past regret. Infinitive of purpose (to avoid).",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SB_B1_C8",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "My parents always encourage me to read more books",
-      "shuffledWords": ["read", "parents", "always", "My", "to", "encourage", "more", "me", "books"],
-      "wordCount": 9,
-      "explanation": "Subject + adverb + verb + object + infinitive clause.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SB_B1_C9",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "If it rains tomorrow we will stay at home",
-      "shuffledWords": ["will", "tomorrow", "rains", "at", "If", "we", "it", "stay", "home"],
-      "wordCount": 9,
-      "explanation": "First conditional: If + present simple, subject + will + base verb.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SB_B1_C10",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "She apologized for being late to the meeting",
-      "shuffledWords": ["being", "the", "She", "for", "apologized", "late", "to", "meeting"],
-      "wordCount": 8,
-      "explanation": "Verb + preposition (apologized for) + gerund (being) + adjective + prepositional phrase.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SB_B1_C11",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "The weather is too cold to go swimming today",
-      "shuffledWords": ["cold", "go", "today", "is", "too", "The", "swimming", "to", "weather"],
-      "wordCount": 9,
-      "explanation": "Too + adjective + to + infinitive structure.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SB_B1_C12",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "Neither the manager nor the employees agreed with the decision",
-      "shuffledWords": ["the", "manager", "agreed", "the", "employees", "Neither", "nor", "with", "decision", "the"],
-      "wordCount": 10,
-      "explanation": "Correlative conjunction: Neither + noun + nor + noun + verb.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SB_B1_C13",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "He has been working here for ten years",
-      "shuffledWords": ["ten", "been", "He", "working", "has", "years", "here", "for"],
-      "wordCount": 8,
-      "explanation": "Present perfect continuous with 'for' + duration.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SB_B1_C14",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "Despite being tired she continued working until midnight",
-      "shuffledWords": ["she", "continued", "being", "tired", "working", "Despite", "until", "midnight"],
-      "wordCount": 8,
-      "explanation": "Despite + gerund clause + main clause with time marker.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SB_B1_C15",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "The children were excited about going to the zoo",
-      "shuffledWords": ["going", "about", "were", "the", "The", "excited", "zoo", "children", "to"],
-      "wordCount": 9,
-      "explanation": "Subject + were + adjective + preposition + gerund + prepositional phrase.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SB_B1_C16",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "Not only did he pass the exam but he also got the highest score",
-      "shuffledWords": ["he", "also", "got", "the", "did", "the", "pass", "Not", "exam", "only", "but", "highest", "score", "he"],
-      "wordCount": 14,
-      "explanation": "Correlative conjunction with subject-verb inversion: Not only + did + subject + verb.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SB_B1_C17",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "I wish I had studied harder for the test",
-      "shuffledWords": ["studied", "the", "had", "I", "harder", "wish", "for", "I", "test"],
-      "wordCount": 9,
-      "explanation": "Wish + past perfect for past regret.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SB_B1_C18",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "The teacher asked the students to open their textbooks",
-      "shuffledWords": ["their", "students", "open", "asked", "The", "to", "the", "teacher", "textbooks"],
-      "wordCount": 9,
-      "explanation": "Reported command: Subject + asked + object + to + infinitive.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SB_B1_C19",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "It was such a beautiful day that everyone went outside",
-      "shuffledWords": ["beautiful", "went", "everyone", "It", "a", "day", "such", "was", "that", "outside"],
-      "wordCount": 10,
-      "explanation": "Such + a + adjective + noun + that clause (result).",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SB_B1_C20",
-      "instruction": "Arrange the words into the correct sentence",
-      "correctSentence": "She would rather stay home than go to the party",
-      "shuffledWords": ["stay", "the", "She", "rather", "go", "home", "would", "to", "than", "party"],
-      "wordCount": 10,
-      "explanation": "Would rather + base verb + than + base verb.",
-      "difficulty": "easy"
-    }
-  ]
-}
+{"mechanic":"sentence_build","batch":15,"challenges":[
+{"id":"ARENA_SB_B15_C1","instruction":"Arrange the words into the correct sentence","correctSentence":"Ravi is allergic to all nuts","shuffledWords":["nuts","is","all","to","allergic","Ravi"],"wordCount":6,"explanation":"Be allergic to + noun.","difficulty":"easy"},
+{"id":"ARENA_SB_B15_C2","instruction":"Arrange the words into the correct sentence","correctSentence":"My whole family eats dinner together","shuffledWords":["dinner","my","whole","together","eats","family"],"wordCount":6,"explanation":"Present simple + adjective + noun subject.","difficulty":"easy"},
+{"id":"ARENA_SB_B15_C3","instruction":"Arrange the words into the correct sentence","correctSentence":"Is this the right bus for the airport","shuffledWords":["bus","the","airport","is","the","this","for","right"],"wordCount":8,"explanation":"Be-question + the right + noun + for + place.","difficulty":"medium"},
+{"id":"ARENA_SB_B15_C4","instruction":"Arrange the words into the correct sentence","correctSentence":"The kids are making too much noise","shuffledWords":["noise","making","kids","are","much","the","too"],"wordCount":7,"explanation":"Present continuous + too much + uncountable noun.","difficulty":"easy"},
+{"id":"ARENA_SB_B15_C5","instruction":"Arrange the words into the correct sentence","correctSentence":"My friend asked me to lend him some money","shuffledWords":["lend","him","my","me","friend","money","asked","to","some"],"wordCount":9,"explanation":"Ask + object + infinitive + two objects.","difficulty":"medium"},
+{"id":"ARENA_SB_B15_C6","instruction":"Arrange the words into the correct sentence","correctSentence":"Which road leads to the beach","shuffledWords":["to","leads","the","beach","road","which"],"wordCount":6,"explanation":"Which + noun + present simple.","difficulty":"easy"},
+{"id":"ARENA_SB_B15_C7","instruction":"Arrange the words into the correct sentence","correctSentence":"He talked as if he were the owner of the company","shuffledWords":["owner","he","if","as","were","company","talked","the","he","the","of"],"wordCount":11,"explanation":"As if + were for an unreal situation.","difficulty":"hard"},
+{"id":"ARENA_SB_B15_C8","instruction":"Arrange the words into the correct sentence","correctSentence":"The bakery on the corner sells the freshest bread","shuffledWords":["bakery","bread","the","the","freshest","the","on","sells","corner"],"wordCount":9,"explanation":"Superlative adjective + noun object.","difficulty":"medium"},
+{"id":"ARENA_SB_B15_C9","instruction":"Arrange the words into the correct sentence","correctSentence":"She gave her seat to an old man","shuffledWords":["an","seat","man","her","old","gave","to","she"],"wordCount":8,"explanation":"Give + object + to + person.","difficulty":"easy"},
+{"id":"ARENA_SB_B15_C10","instruction":"Arrange the words into the correct sentence","correctSentence":"I am not afraid of speaking in front of crowds","shuffledWords":["not","I","in","of","crowds","of","am","front","speaking","afraid"],"wordCount":10,"explanation":"Be afraid of + gerund + phrase.","difficulty":"medium"},
+{"id":"ARENA_SB_B15_C11","instruction":"Arrange the words into the correct sentence","correctSentence":"She does all her homework carefully","shuffledWords":["does","carefully","she","her","all","homework"],"wordCount":6,"explanation":"Present simple + all + possessive + noun + adverb.","difficulty":"easy"},
+{"id":"ARENA_SB_B15_C12","instruction":"Arrange the words into the correct sentence","correctSentence":"He is very likely to win the final match","shuffledWords":["very","he","likely","the","to","final","is","match","win"],"wordCount":9,"explanation":"Likely + infinitive.","difficulty":"medium"},
+{"id":"ARENA_SB_B15_C13","instruction":"Arrange the words into the correct sentence","correctSentence":"The idea that money brings happiness is not always true","shuffledWords":["idea","happiness","the","always","brings","is","not","that","true","money"],"wordCount":10,"explanation":"Noun + that clause as subject + negative adverb.","difficulty":"hard"},
+{"id":"ARENA_SB_B15_C14","instruction":"Arrange the words into the correct sentence","correctSentence":"The coffee is too bitter for me","shuffledWords":["me","is","coffee","for","too","the","bitter"],"wordCount":7,"explanation":"Too + adjective + for + pronoun.","difficulty":"easy"},
+{"id":"ARENA_SB_B15_C15","instruction":"Arrange the words into the correct sentence","correctSentence":"She was the first woman to climb that mountain","shuffledWords":["woman","was","climb","to","first","mountain","the","that","she"],"wordCount":9,"explanation":"The first + noun + infinitive.","difficulty":"medium"},
+{"id":"ARENA_SB_B15_C16","instruction":"Arrange the words into the correct sentence","correctSentence":"Are there any good seats left","shuffledWords":["good","any","left","are","there","seats"],"wordCount":6,"explanation":"Question with are there any + adjective + noun.","difficulty":"easy"},
+{"id":"ARENA_SB_B15_C17","instruction":"Arrange the words into the correct sentence","correctSentence":"The water tank on the roof is almost empty","shuffledWords":["water","is","roof","on","empty","the","tank","the","almost"],"wordCount":9,"explanation":"Subject with a place phrase + is + adverb of degree + adjective.","difficulty":"medium"},
+{"id":"ARENA_SB_B15_C18","instruction":"Arrange the words into the correct sentence","correctSentence":"Not until she called did I realise how late it was","shuffledWords":["realise","called","late","until","I","she","did","was","it","how","not"],"wordCount":11,"explanation":"Not until + clause + inverted auxiliary + how clause.","difficulty":"hard"},
+{"id":"ARENA_SB_B15_C19","instruction":"Arrange the words into the correct sentence","correctSentence":"The big house on the hill looks empty","shuffledWords":["big","on","the","the","looks","hill","empty","house"],"wordCount":8,"explanation":"Linking verb look + adjective.","difficulty":"medium"},
+{"id":"ARENA_SB_B15_C20","instruction":"Arrange the words into the correct sentence","correctSentence":"The company is expected to launch a cheaper version of the phone","shuffledWords":["phone","launch","is","company","expected","a","to","version","cheaper","of","the","the"],"wordCount":12,"explanation":"Passive of expect + infinitive + comparative.","difficulty":"hard"}
+]}

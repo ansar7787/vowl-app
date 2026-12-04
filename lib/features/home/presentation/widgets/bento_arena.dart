@@ -4,12 +4,28 @@ import 'package:go_router/go_router.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/game_helper.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+
+/// Derives a contrast-safe category tint against dark (`#131A29` / `#0B0F19`)
+/// and light (`#FFFFFF`) card surfaces while preserving the hue identity.
+Color _accessibleCategoryColor(Color color, bool isDark) {
+  final hsl = HSLColor.fromColor(color);
+  if (isDark) {
+    return hsl
+        .withLightness(hsl.lightness < 0.72 ? 0.72 : hsl.lightness)
+        .withSaturation(hsl.saturation > 0.85 ? 0.85 : hsl.saturation)
+        .toColor();
+  }
+  return hsl
+      .withLightness(hsl.lightness > 0.36 ? 0.36 : hsl.lightness)
+      .toColor();
+}
 
 /// Bento arena curriculum hub showcasing the 9 sequential language disciplines.
 ///
@@ -195,10 +211,12 @@ class _BentoHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
     final color = GameHelper.getCategoryColor(type.name);
+    final accent = _accessibleCategoryColor(color, isDark);
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
     final icon = GameHelper.getIconForCategory(type);
     final totalCleared = user.getTotalCategoryLevelsCleared(type);
     final maxLevels = user.getMaxCategoryLevels(type);
@@ -229,14 +247,14 @@ class _BentoHeroCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: isMidnight
                 ? AppColors.midnightSurface
-                : (isDark ? const Color(0xFF131A29) : Colors.white),
+                : (isDark ? const Color(0xFF131A29) : tokens.surface),
             borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
               color: isMidnight
-                  ? Colors.white.withValues(alpha: 0.12)
+                  ? Colors.white.withValues(alpha: 0.14)
                   : (isDark
                         ? Colors.white.withValues(alpha: 0.08)
-                        : AppColors.slate200),
+                        : tokens.border),
               width: 1.r,
             ),
           ),
@@ -259,14 +277,14 @@ class _BentoHeroCard extends StatelessWidget {
                             ? AppColors.emerald500.withValues(
                                 alpha: isDark ? 0.16 : 0.10,
                               )
-                            : color.withValues(alpha: isDark ? 0.14 : 0.08),
+                            : color.withValues(alpha: isDark ? 0.16 : 0.09),
                         borderRadius: BorderRadius.circular(100.r),
                         border: Border.all(
                           color: isCompleted
                               ? AppColors.emerald500.withValues(
                                   alpha: isDark ? 0.35 : 0.25,
                                 )
-                              : color.withValues(alpha: isDark ? 0.32 : 0.22),
+                              : accent.withValues(alpha: isDark ? 0.35 : 0.24),
                           width: 1.r,
                         ),
                       ),
@@ -277,7 +295,7 @@ class _BentoHeroCard extends StatelessWidget {
                             Icon(
                               Icons.check_circle_rounded,
                               size: 12.r,
-                              color: AppColors.emerald500,
+                              color: emeraldAccent,
                             ),
                             SizedBox(width: 4.w),
                           ] else if (isCurrentFocus) ...[
@@ -286,10 +304,10 @@ class _BentoHeroCard extends StatelessWidget {
                               height: 6.r,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: color,
+                                color: accent,
                                 boxShadow: [
                                   BoxShadow(
-                                    color: color.withValues(alpha: 0.6),
+                                    color: accent.withValues(alpha: 0.6),
                                     blurRadius: 4.r,
                                   ),
                                 ],
@@ -308,9 +326,7 @@ class _BentoHeroCard extends StatelessWidget {
                                 fontFamily: 'Outfit',
                                 fontSize: 10.5.sp,
                                 fontWeight: FontWeight.w800,
-                                color: isCompleted
-                                    ? AppColors.emerald500
-                                    : color,
+                                color: isCompleted ? emeraldAccent : accent,
                                 letterSpacing: 0.6,
                               ),
                               maxLines: 1,
@@ -329,7 +345,7 @@ class _BentoHeroCard extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w700,
-                      color: isDark ? AppColors.slate400 : AppColors.slate500,
+                      color: tokens.textSecondary,
                     ),
                   ),
                 ],
@@ -343,15 +359,15 @@ class _BentoHeroCard extends StatelessWidget {
                     width: 44.r,
                     height: 44.r,
                     decoration: BoxDecoration(
-                      color: color.withValues(alpha: isDark ? 0.14 : 0.09),
+                      color: color.withValues(alpha: isDark ? 0.16 : 0.09),
                       borderRadius: BorderRadius.circular(14.r),
                       border: Border.all(
-                        color: color.withValues(alpha: isDark ? 0.30 : 0.20),
+                        color: accent.withValues(alpha: isDark ? 0.32 : 0.22),
                         width: 1.r,
                       ),
                     ),
                     child: Center(
-                      child: Icon(icon, color: color, size: 24.r),
+                      child: Icon(icon, color: accent, size: 24.r),
                     ),
                   ),
                   SizedBox(width: 12.w),
@@ -365,7 +381,7 @@ class _BentoHeroCard extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white : AppColors.slate900,
+                            color: tokens.textPrimary,
                             letterSpacing: -0.2,
                             height: 1.15,
                           ),
@@ -379,9 +395,7 @@ class _BentoHeroCard extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 11.5.sp,
                             fontWeight: FontWeight.w600,
-                            color: isDark
-                                ? AppColors.slate400
-                                : AppColors.slate500,
+                            color: tokens.textSecondary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -404,7 +418,7 @@ class _BentoHeroCard extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 10.5.sp,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? AppColors.slate400 : AppColors.slate500,
+                        color: tokens.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -417,7 +431,7 @@ class _BentoHeroCard extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w800,
-                      color: color,
+                      color: accent,
                     ),
                   ),
                 ],
@@ -429,15 +443,15 @@ class _BentoHeroCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isDark
                       ? Colors.white.withValues(alpha: 0.08)
-                      : AppColors.slate100,
+                      : AppColors.slate200,
                   borderRadius: BorderRadius.circular(100.r),
                 ),
                 child: FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   widthFactor: progress.clamp(0.02, 1.0),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: color, // Authentic Solid Category Color
+                      color: accent,
                       borderRadius: BorderRadius.circular(100.r),
                     ),
                   ),
@@ -471,6 +485,7 @@ class _BentoSubgrid extends StatelessWidget {
     for (int i = 0; i < steps.length; i += 2) {
       final leftType = steps[i];
       final rightType = (i + 1 < steps.length) ? steps[i + 1] : null;
+      final isLastRow = i + 2 >= steps.length;
 
       // Find real canonical step index (1-based)
       final leftCanonicalIndex = BentoArena.journeySteps.indexOf(leftType) + 1;
@@ -480,7 +495,7 @@ class _BentoSubgrid extends StatelessWidget {
 
       rows.add(
         Padding(
-          padding: EdgeInsets.only(bottom: 10.h),
+          padding: EdgeInsets.only(bottom: isLastRow ? 0 : 10.h),
           child: Row(
             children: [
               Expanded(
@@ -535,10 +550,12 @@ class _BentoGridCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
     final color = GameHelper.getCategoryColor(type.name);
+    final accent = _accessibleCategoryColor(color, isDark);
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
     final icon = GameHelper.getIconForCategory(type);
     final totalCleared = user.getTotalCategoryLevelsCleared(type);
     final maxLevels = user.getMaxCategoryLevels(type);
@@ -570,14 +587,14 @@ class _BentoGridCell extends StatelessWidget {
           decoration: BoxDecoration(
             color: isMidnight
                 ? AppColors.midnightSurface
-                : (isDark ? const Color(0xFF131A29) : Colors.white),
+                : (isDark ? const Color(0xFF131A29) : tokens.surface),
             borderRadius: BorderRadius.circular(18.r),
             border: Border.all(
               color: isMidnight
-                  ? Colors.white.withValues(alpha: 0.12)
+                  ? Colors.white.withValues(alpha: 0.14)
                   : (isDark
                         ? Colors.white.withValues(alpha: 0.08)
-                        : AppColors.slate200),
+                        : tokens.border),
               width: 1.r,
             ),
           ),
@@ -593,15 +610,15 @@ class _BentoGridCell extends StatelessWidget {
                     width: 32.r,
                     height: 32.r,
                     decoration: BoxDecoration(
-                      color: color.withValues(alpha: isDark ? 0.14 : 0.09),
+                      color: color.withValues(alpha: isDark ? 0.16 : 0.09),
                       borderRadius: BorderRadius.circular(10.r),
                       border: Border.all(
-                        color: color.withValues(alpha: isDark ? 0.25 : 0.16),
+                        color: accent.withValues(alpha: isDark ? 0.30 : 0.20),
                         width: 1.r,
                       ),
                     ),
                     child: Center(
-                      child: Icon(icon, color: color, size: 16.r),
+                      child: Icon(icon, color: accent, size: 16.r),
                     ),
                   ),
                   SizedBox(width: 4.w),
@@ -616,7 +633,7 @@ class _BentoGridCell extends StatelessWidget {
                             ? AppColors.emerald500.withValues(
                                 alpha: isDark ? 0.15 : 0.10,
                               )
-                            : color.withValues(alpha: isDark ? 0.12 : 0.08),
+                            : color.withValues(alpha: isDark ? 0.14 : 0.08),
                         borderRadius: BorderRadius.circular(6.r),
                       ),
                       child: Text(
@@ -627,9 +644,9 @@ class _BentoGridCell extends StatelessWidget {
                             : 'STEP $step',
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 10.sp,
+                          fontSize: 10.5.sp,
                           fontWeight: FontWeight.w800,
-                          color: isCompleted ? AppColors.emerald500 : color,
+                          color: isCompleted ? emeraldAccent : accent,
                           letterSpacing: 0.5,
                         ),
                         maxLines: 1,
@@ -651,7 +668,7 @@ class _BentoGridCell extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w900,
-                      color: isDark ? Colors.white : AppColors.slate900,
+                      color: tokens.textPrimary,
                       letterSpacing: -0.2,
                       height: 1.15,
                     ),
@@ -665,7 +682,7 @@ class _BentoGridCell extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 10.5.sp,
                       fontWeight: FontWeight.w600,
-                      color: isDark ? AppColors.slate400 : AppColors.slate500,
+                      color: tokens.textSecondary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -680,16 +697,16 @@ class _BentoGridCell extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: isDark
-                      ? Colors.white.withValues(alpha: 0.06)
-                      : AppColors.slate100,
+                      ? Colors.white.withValues(alpha: 0.08)
+                      : AppColors.slate200,
                   borderRadius: BorderRadius.circular(100.r),
                 ),
                 child: FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   widthFactor: progress.clamp(0.02, 1.0),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: color, // Solid Category Color
+                      color: accent,
                       borderRadius: BorderRadius.circular(100.r),
                     ),
                   ),
@@ -721,19 +738,22 @@ class _DisciplineBubbleDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isMidnight = context.isMidnight;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: isDark ? Colors.white.withValues(alpha: 0.03) : Colors.white,
-        borderRadius: BorderRadius.circular(20.r),
+        color: isMidnight
+            ? AppColors.midnightSurface
+            : (isDark ? const Color(0xFF131A29) : tokens.surface),
+        borderRadius: BorderRadius.circular(18.r),
         border: Border.all(
           color: isMidnight
-              ? Colors.white.withValues(alpha: 0.12)
+              ? Colors.white.withValues(alpha: 0.14)
               : (isDark
                     ? Colors.white.withValues(alpha: 0.08)
-                    : AppColors.slate100),
+                    : tokens.border),
           width: 1.r,
         ),
       ),
@@ -756,7 +776,7 @@ class _DisciplineBubbleDock extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w900,
-                      color: isDark ? Colors.white : AppColors.slate900,
+                      color: tokens.textPrimary,
                       letterSpacing: -0.2,
                     ),
                     maxLines: 1,
@@ -771,7 +791,7 @@ class _DisciplineBubbleDock extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 10.5.sp,
                       fontWeight: FontWeight.w600,
-                      color: isDark ? AppColors.slate400 : AppColors.slate500,
+                      color: tokens.textSecondary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -787,12 +807,12 @@ class _DisciplineBubbleDock extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.indigo500.withValues(
-                      alpha: isDark ? 0.15 : 0.08,
+                      alpha: isDark ? 0.16 : 0.08,
                     ),
                     borderRadius: BorderRadius.circular(100.r),
                     border: Border.all(
                       color: AppColors.indigo500.withValues(
-                        alpha: isDark ? 0.35 : 0.25,
+                        alpha: isDark ? 0.36 : 0.25,
                       ),
                       width: 1.r,
                     ),
@@ -815,7 +835,7 @@ class _DisciplineBubbleDock extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 11.sp,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.indigo500,
+                            color: indigoAccent,
                             letterSpacing: 0.4,
                           ),
                           maxLines: 1,
@@ -828,7 +848,7 @@ class _DisciplineBubbleDock extends StatelessWidget {
                         duration: const Duration(milliseconds: 250),
                         child: Icon(
                           Icons.keyboard_arrow_down_rounded,
-                          color: AppColors.indigo500,
+                          color: indigoAccent,
                           size: 16.r,
                         ),
                       ),
@@ -849,11 +869,12 @@ class _DisciplineBubbleDock extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: advancedSteps.map((type) {
                   final color = GameHelper.getCategoryColor(type.name);
+                  final accent = _accessibleCategoryColor(color, isDark);
                   final icon = GameHelper.getIconForCategory(type);
                   final categoryName = BentoArena.formatCategoryTitle(type);
 
                   return Padding(
-                    padding: EdgeInsets.only(right: 10.w),
+                    padding: EdgeInsetsDirectional.only(end: 10.w),
                     child: Semantics(
                       button: true,
                       label: '$categoryName discipline',
@@ -865,11 +886,11 @@ class _DisciplineBubbleDock extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: color.withValues(
-                              alpha: isDark ? 0.14 : 0.10,
+                              alpha: isDark ? 0.16 : 0.10,
                             ),
                             border: Border.all(
-                              color: color.withValues(
-                                alpha: isDark ? 0.30 : 0.22,
+                              color: accent.withValues(
+                                alpha: isDark ? 0.34 : 0.22,
                               ),
                               width: 1.2.r,
                             ),
@@ -886,7 +907,7 @@ class _DisciplineBubbleDock extends StatelessWidget {
                           child: Center(
                             child: Icon(
                               icon,
-                              color: color, // Category Color Matched
+                              color: accent,
                               size: 18.r,
                             ),
                           ),

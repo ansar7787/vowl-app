@@ -91,6 +91,11 @@ class SpeechServiceImpl implements SpeechService {
   bool _isSttInitialized = false;
   VoidCallback? _onDoneCallback;
   List<LocaleName> _availableLocales = [];
+  int _listenSessionId = 0;
+  String? _lastErrorCode;
+
+  /// Last STT error code observed during the most recent session, if any.
+  String? get lastErrorCode => _lastErrorCode;
 
   SpeechServiceImpl({TtsService? ttsService})
     : _ttsService = ttsService ?? sl<TtsService>();
@@ -147,9 +152,22 @@ class SpeechServiceImpl implements SpeechService {
     }
   }
 
+  void _completeActiveSession([int? expectedSessionId]) {
+    if (expectedSessionId != null && expectedSessionId != _listenSessionId) {
+      return;
+    }
+    final callback = _onDoneCallback;
+    _onDoneCallback = null;
+    callback?.call();
+  }
+
   @override
   Future<void> cancel() async {
     try {
+      // Invalidate active session before cancelling so platform 'done' events
+      // from cancellation do not trigger stale callbacks on callers.
+      _listenSessionId++;
+      _onDoneCallback = null;
       await _ttsService.stop();
       await _stt.cancel(); // Force-release mic resources immediately
     } catch (e) {
@@ -171,6 +189,7 @@ class SpeechServiceImpl implements SpeechService {
       }
 
       if (status.isPermanentlyDenied) {
+        _lastErrorCode = 'permission_permanently_denied';
         // FIX (CODE CLEANLINESS): explicitly mark this fire-and-forget
         // Future as intentional (matches the `unawaited()` convention
         // already used elsewhere in this codebase, e.g. curriculum_
@@ -181,10 +200,14 @@ class SpeechServiceImpl implements SpeechService {
         return false;
       }
 
-      if (!status.isGranted) return false;
+      if (!status.isGranted) {
+        _lastErrorCode = 'permission_denied';
+        return false;
+      }
 
       _isSttInitialized = await _stt.initialize(
         onError: (val) {
+          _lastErrorCode = val.errorMsg;
           if (val.errorMsg == 'error_no_match' ||
               val.errorMsg == 'error_speech_timeout') {
             sl<AppLogger>().debug(
@@ -193,22 +216,37 @@ class SpeechServiceImpl implements SpeechService {
           } else {
             sl<AppLogger>().error('SpeechService: STT Error', error: val);
           }
+          // Ensure active listener terminates cleanly on STT engine error
+          // (including when speech_to_text suppresses 'done' after partial results).
+          _completeActiveSession();
         },
         onStatus: (status) {
           sl<AppLogger>().debug('SpeechService: STT Status: $status');
-          if (status == 'done' || status == 'notListening') {
-            _onDoneCallback?.call();
-            _onDoneCallback = null;
+          // IMPORTANT: Do NOT complete on 'notListening'. On Android/iOS,
+          // 'notListening' fires at end-of-speech BEFORE final transcription
+          // results are delivered; 'done' fires once results are flushed.
+          if (status == 'done') {
+            _completeActiveSession();
           }
         },
       );
       if (_isSttInitialized) {
+        _lastErrorCode = null;
         try {
-          _availableLocales = await _stt.locales();
+          // Guard with a short timeout: on Android 13+ devices without an
+          // on-device recognition pack, speech_to_text's locales() channel call
+          // can omit its Result callback and hang indefinitely.
+          _availableLocales = await _stt.locales().timeout(
+            const Duration(milliseconds: 600),
+            onTimeout: () => const <LocaleName>[],
+          );
         } catch (_) {}
+      } else {
+        _lastErrorCode = 'recognizer_unavailable';
       }
       return _isSttInitialized;
     } catch (e) {
+      _lastErrorCode = 'init_exception';
       sl<AppLogger>().error(
         'SpeechService: STT initialization exception',
         error: e,
@@ -224,7 +262,7 @@ class SpeechServiceImpl implements SpeechService {
     final reqClean = requestedLocale.trim().toLowerCase();
     final reqNormalized = reqClean.replaceAll('-', '_');
 
-    // 1. Exact match (e.g. 'ar_SA' == 'ar_SA')
+    // 1. Exact match (e.g. 'en_us' == 'en_us' or 'ar_sa' == 'ar_sa')
     for (final loc in _availableLocales) {
       final locId = loc.localeId.toLowerCase().replaceAll('-', '_');
       if (locId == reqNormalized) {
@@ -240,6 +278,18 @@ class SpeechServiceImpl implements SpeechService {
       }
     }
 
+    // 3. Language-family fallback (e.g. 'en_us' -> prefer another 'en_*' locale
+    // like 'en_GB' or 'en_IN' if 'en_US' is not installed on-device).
+    final langPrefix = reqNormalized.split('_').first;
+    if (langPrefix.isNotEmpty) {
+      for (final loc in _availableLocales) {
+        final locId = loc.localeId.toLowerCase().replaceAll('-', '_');
+        if (locId.startsWith('${langPrefix}_') || locId == langPrefix) {
+          return loc.localeId;
+        }
+      }
+    }
+
     return requestedLocale;
   }
 
@@ -252,33 +302,57 @@ class SpeechServiceImpl implements SpeechService {
     Duration? pauseFor,
     ListenMode listenMode = ListenMode.dictation,
   }) async {
-    // Guard: if a previous session's callback is pending, invoke it before
-    // replacing — prevents the previous caller from hanging indefinitely.
+    final sessionId = ++_listenSessionId;
+    _lastErrorCode = null;
+
+    // Complete and clear any prior session BEFORE cancelling _stt so the old
+    // cancellation status event cannot terminate the new listening session.
     if (_onDoneCallback != null && _stt.isListening) {
-      _onDoneCallback?.call();
+      final prevCallback = _onDoneCallback;
+      _onDoneCallback = null;
+      prevCallback?.call();
+    } else {
+      _onDoneCallback = null;
     }
-    _onDoneCallback = onDone;
+
+    try {
+      // Aggressively cancel any lingering zombie sessions before starting a new one.
+      if (_stt.isListening) {
+        await _stt.cancel();
+      }
+    } catch (_) {}
+
     if (!_isSttInitialized) {
-      bool ok = await initializeStt();
-      if (!ok) return;
+      final ok = await initializeStt();
+      if (!ok) {
+        if (sessionId == _listenSessionId) {
+          onDone();
+        }
+        return;
+      }
     }
 
     // CRITICAL: Stop any active TTS before starting STT — otherwise TTS audio
     // bleeds into the microphone and corrupts speech recognition results.
     try {
+      final wasSpeaking = _ttsService.isSpeaking;
       await _ttsService.stop();
+      if (wasSpeaking) {
+        // Allow hardware audio buffer to settle so TTS tail does not echo into mic.
+        await Future<void>.delayed(const Duration(milliseconds: 120));
+      }
     } catch (_) {}
 
-    try {
-      // Aggressively cancel any lingering zombie sessions before starting a new one
-      if (_stt.isListening) {
-        await _stt.cancel();
-      }
+    if (sessionId != _listenSessionId) return;
 
+    _onDoneCallback = onDone;
+
+    try {
       final resolvedLocale = _resolveLocale(localeId);
 
       await _stt.listen(
         onResult: (result) {
+          if (sessionId != _listenSessionId) return;
           final primary = result.recognizedWords.trim();
           final Set<String> candidates = {};
           if (primary.isNotEmpty) {
@@ -307,7 +381,9 @@ class SpeechServiceImpl implements SpeechService {
         ),
       );
     } catch (e) {
+      _lastErrorCode = 'listen_exception';
       sl<AppLogger>().error('SpeechService: STT listening exception', error: e);
+      _completeActiveSession(sessionId);
     }
   }
 
@@ -318,6 +394,7 @@ class SpeechServiceImpl implements SpeechService {
   @override
   Future<void> dispose() async {
     try {
+      _listenSessionId++;
       _onDoneCallback = null;
       if (_stt.isListening) {
         await _stt.cancel();

@@ -38,22 +38,18 @@ class TopicFusionTimer extends StatelessWidget {
     }
 
     final isUrgent = remainingSeconds <= 5;
-    final timerIcon = Icon(
-      Icons.timer_outlined,
-      color: timerColor,
-      size: 15.r,
-    );
+    final timerIcon = Icon(Icons.timer_outlined, color: timerColor, size: 15.r);
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       decoration: BoxDecoration(
         color: isDark
             ? (isUrgent
-                ? AppColors.rose500.withValues(alpha: 0.10)
-                : AppColors.slate900)
+                  ? AppColors.rose500.withValues(alpha: 0.10)
+                  : AppColors.slate900)
             : (isUrgent
-                ? AppColors.rose500.withValues(alpha: 0.06)
-                : Colors.white),
+                  ? AppColors.rose500.withValues(alpha: 0.06)
+                  : Colors.white),
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
           color: timerColor.withValues(alpha: isUrgent ? 0.45 : 0.20),
@@ -169,8 +165,7 @@ class TopicFusionTimer extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.r),
             child: LinearProgressIndicator(
               value: progress,
-              backgroundColor:
-                  isDark ? AppColors.slate800 : AppColors.slate200,
+              backgroundColor: isDark ? AppColors.slate800 : AppColors.slate200,
               valueColor: AlwaysStoppedAnimation<Color>(timerColor),
               minHeight: 6.5.h,
             ),
@@ -206,7 +201,12 @@ class TopicFusionTimer extends StatelessWidget {
     return badge
         .animate()
         .fadeIn(duration: 200.ms)
-        .slideY(begin: 0.25, end: 0, duration: 250.ms, curve: Curves.easeOutBack)
+        .slideY(
+          begin: 0.25,
+          end: 0,
+          duration: 250.ms,
+          curve: Curves.easeOutBack,
+        )
         .scale(begin: const Offset(0.85, 0.85), end: const Offset(1, 1));
   }
 }

@@ -112,6 +112,7 @@ class _StreakScreenState extends State<StreakScreen> {
                               fontSize: 20.sp,
                               fontWeight: FontWeight.w900,
                               letterSpacing: -0.5,
+                              color: contentColor,
                             ),
                           ),
                           SizedBox(height: 4.h),
@@ -251,7 +252,9 @@ class _StreakScreenState extends State<StreakScreen> {
                 children: [
                   Icon(
                     Icons.local_fire_department_rounded,
-                    color: IllustrationColors.warmOrange,
+                    color: isDark
+                        ? const Color(0xFFFB923C)
+                        : const Color(0xFFEA580C),
                     size: 16.r,
                   ),
                   SizedBox(width: 8.w),
@@ -284,10 +287,11 @@ class _StreakScreenState extends State<StreakScreen> {
   }
 
   Widget _buildStreakFreezeChip(BuildContext context, UserEntity user) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final freezeCount = user.streakFreezes;
     final color = freezeCount > 0
-        ? _LocalPalette.color38bdf8
-        : AppColors.slate500;
+        ? (isDark ? _LocalPalette.color38bdf8 : const Color(0xFF0369A1))
+        : (isDark ? AppColors.slate400 : AppColors.slate600);
 
     return Semantics(
       label: context.tr(

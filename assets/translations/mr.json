@@ -83,7 +83,8 @@
     "today": "आज",
     "total_experience": "एकूण अनुभव",
     "upcoming_milestones_header": "आगामी टप्पे",
-    "your_balance": "शेष: {0}"
+    "your_balance": "शेष: {0}",
+    "completed": "पूर्ण झाले"
   },
   "auth": {
     "and": "आणि",
@@ -167,7 +168,15 @@
     "verified_confirmation_semantic": "ईमेल तपासले गेले आहे का ते तपासा",
     "verify_email_description": "आम्ही तुमच्या ईमेलवर एक प्रमाणीकरण लिंक पाठवली आहे. कृपया तुमचे खाते सत्यापित करण्यासाठी लिंकवर क्लिक करा.",
     "verify_email_icon_label": "ईमेल सत्यापित करा",
-    "verify_email_title": "तुमचा इनबॉक्स तपासा"
+    "verify_email_title": "तुमचा इनबॉक्स तपासा",
+    "cannot_open_email_app": "ईमेल अॅप उघडता आले नाही. कृपया तुमचा इनबॉक्स स्वतः तपासा.",
+    "open_email_app": "ईमेल अॅप उघडा",
+    "open_email_app_semantic": "डीफॉल्ट ईमेल अॅप उघडा",
+    "password_reset_sent": "पासवर्ड रीसेट लिंक तुमच्या ईमेलवर पाठवली आहे.",
+    "sending_verification_link": "पडताळणी लिंक पाठवत आहे...",
+    "stream_error": "खाते सिंक करताना कनेक्शन तुटले. कृपया पुन्हा प्रयत्न करा.",
+    "verification_link_sent_badge": "पडताळणी लिंक तुमच्या इनबॉक्समध्ये पाठवली आहे!",
+    "verification_send_failed_badge": "आपोआप पाठवता आले नाही. खाली पुन्हा पाठवा वर टॅप करा."
   },
   "auth_companion": {
     "default_forgot": "चला तुम्हाला पुन्हा मार्गावर आणूया.",
@@ -243,30 +252,30 @@
   "category_map": {
     "cheer_boom": "पातळी {} साठी तयार? चला सुरू करूया!",
     "cheer_breathtaking": "पातळी {} ची वेळ झाली!",
+    "cheer_do_this": "चला हे करूया!",
     "cheer_genius": "पातळी {}, चला पुढे जाऊया!",
+    "cheer_got_this": "तुम्ही करू शकता!",
+    "cheer_here_we_go": "पातळी {}, चला पुढे जाऊया!",
     "cheer_impressed": "{} तुमच्यासोबत तयार आहे!",
+    "cheer_looking_good": "छान वाटतंय! खेळूया!",
     "cheer_magic": "छान वाटतंय! खेळूया!",
     "cheer_momentum": "छान वेग! असंच चालू ठेवा!",
+    "cheer_next_up": "छान काम! पुढे पातळी {} आहे!",
+    "cheer_on_a_roll": "छान वेग! असंच चालू ठेवा!",
+    "cheer_ready": "पातळी {} साठी तयार? चला सुरू करूया!",
     "cheer_rock": "शाब्बास! पुढची पातळी वाट पाहत आहे!",
     "cheer_smart": "छान काम! पुढे पातळी {} आहे!",
+    "cheer_time_for": "पातळी {} ची वेळ झाली!",
     "cheer_unstoppable": "तुम्ही करू शकता!",
+    "cheer_waiting": "शाब्बास! पुढची पातळी वाट पाहत आहे!",
     "cheer_winning": "चला हे करूया!",
+    "cheer_with_you": "{} तुमच्यासोबत तयार आहे!",
     "default_companion_name": "सखा",
     "first_level_greeting": "नमस्कार! मी {}. पातळी 1 सुरू करूया!",
     "golden_keys_label": "सोन्याच्या चाव्या, {0} चाव्या",
     "mascot_marker_action": "तुमच्या मॅस्कॉटकडून शाबासकी मिळवा",
     "master_previous_levels": "अनलॉक करण्यासाठी मागील स्तरांचे प्रभुत्व मिळवा",
-    "star_vault_label": "स्टार व्हॉल्ट, {0} तारे",
-    "cheer_do_this": "चला हे करूया!",
-    "cheer_got_this": "तुम्ही करू शकता!",
-    "cheer_here_we_go": "पातळी {}, चला पुढे जाऊया!",
-    "cheer_looking_good": "छान वाटतंय! खेळूया!",
-    "cheer_next_up": "छान काम! पुढे पातळी {} आहे!",
-    "cheer_on_a_roll": "छान वेग! असंच चालू ठेवा!",
-    "cheer_ready": "पातळी {} साठी तयार? चला सुरू करूया!",
-    "cheer_time_for": "पातळी {} ची वेळ झाली!",
-    "cheer_waiting": "शाब्बास! पुढची पातळी वाट पाहत आहे!",
-    "cheer_with_you": "{} तुमच्यासोबत तयार आहे!"
+    "star_vault_label": "स्टार व्हॉल्ट, {0} तारे"
   },
   "coin_history": {
     "ad_reward": "जाहिरात बक्षीस",
@@ -300,7 +309,11 @@
     "spin_reward": "स्पिन बक्षीस",
     "streak_milestone_reward": "स्ट्रिक मैलाचा दगड ({})",
     "vip_gift": "व्हीआयपी भेट",
-    "weekly_league_reward": "साप्ताहिक लीग बक्षीस"
+    "weekly_league_reward": "साप्ताहिक लीग बक्षीस",
+    "arena_duel_perfect": "1v1 एरीना अचूक विजय बक्षीस",
+    "badge_reward": "बॅज बक्षीस",
+    "trophy_reward": "ट्रॉफी बक्षीस – {0}",
+    "trophy_reward_default": "ट्रॉफी बक्षीस"
   },
   "common": {
     "all": "सर्व",
@@ -352,7 +365,12 @@
     "translate": "अनुवाद करा",
     "xp_suffix": "XP",
     "yes": "हो",
-    "skip": "चुकारणे"
+    "skip": "चुकारणे",
+    "edit": "संपादित करा",
+    "network_offline_banner": "इंटरनेट कनेक्शन नाही. कृपया नेटवर्क तपासा आणि पुन्हा प्रयत्न करा.",
+    "pause": "गेम थांबवा",
+    "quit_to_map": "नकाशावर जा",
+    "share": "शेअर करा"
   },
   "connectivity": {
     "go_premium": "प्रीमियमसह ऑफलाइन प्ले करा",
@@ -381,6 +399,20 @@
     "watch_ad_cached_desc": "डिव्हाइसवर जतन केले · ऑफलाइन प्ले होते",
     "watch_ad_continue": "अधिक ३ पातळ्यांसाठी जाहिरात पहा",
     "no_internet_title": "संपर्क तुटला"
+  },
+  "daily_challenges": {
+    "checking": "Checking...",
+    "completed_desc": "You solved today's daily challenge!",
+    "load_error": "Unable to load today's challenge",
+    "practice": "PRACTICE",
+    "practice_another": "Practice Another Word",
+    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
+    "practice_complete_title": "Practice Complete!",
+    "practice_done_desc": "Great stroke practice! Ready for more?",
+    "practice_mode": "Practice Mode",
+    "rewards_earned": "Rewards Earned",
+    "streak_count": "{0} Day Streak",
+    "target_word": "Target"
   },
   "daily_words": {
     "come_back_tomorrow": "छान काम! तुम्ही धडा {} पूर्ण केला.",
@@ -445,7 +477,9 @@
     "watch_ad_button": "सिक्के मिळवण्यासाठी जाहिरात पहा {}",
     "ways_to_earn": "उत्पन्न मिळविण्याचे मार्ग",
     "where_to_spend": "कुठे घालवायचे",
-    "hints_unlimited": "मर्यादित नसलेले संकेत"
+    "hints_unlimited": "मर्यादित नसलेले संकेत",
+    "adventure_store_subtitle": "मास्टरी, ज्ञानाचा स्क्रोल आणि बरेच काही खरेदी करा",
+    "treasury_title": "Vowl खजिना"
   },
   "error": {
     "return_to_base": "मुख्यालयाकडे परत जा",
@@ -939,7 +973,26 @@
     "unlock_final_2_levels": "अंतिम २ पातळ्या अनलॉक करा!",
     "unlock_final_level": "अखेरचा स्तर अनलॉक करा!",
     "vip_bonus_line": "व्हीआयपी सदस्य लाभ: 3x नाणे बक्षीस लागू!",
-    "life_nudge": "केंद्रित रहा! आपली शेवटची आयुष्य वाचवण्यासाठी मदतीची गरज असल्यास सूचकता वापरा."
+    "life_nudge": "केंद्रित रहा! आपली शेवटची आयुष्य वाचवण्यासाठी मदतीची गरज असल्यास सूचकता वापरा.",
+    "briefing_tooltip": "पातळी माहिती",
+    "correct_answer": "बरोबर उत्तर",
+    "correct_answer_caps": "बरोबर उत्तर",
+    "dialect_note_caps": "बोली टीप",
+    "game_paused": "गेम थांबवला आहे",
+    "how_to_play": "कसे खेळायचे",
+    "pause_subtitle": "टायमर थांबलेला आहे. तुमचा सध्याचा स्कोअर सुरक्षित आहे.",
+    "pvp_subtitle": "३० कॉइन्स प्रवेश · ७-फेऱ्यांचा थेट द्वंद्व",
+    "pvp_title": "1v1 द्वंद्व",
+    "quick_resume": "त्वरीत पुन्हा सुरू",
+    "required_points": "आवश्यक मुद्दे",
+    "required_points_caps": "आवश्यक मुद्दे",
+    "restart_level": "पातळी पुन्हा सुरू करा",
+    "resume": "खेळणे सुरू ठेवा",
+    "sample_answer": "नमुना उत्तर",
+    "sample_answer_caps": "नमुना उत्तर",
+    "start_play": "खेळा",
+    "view_briefing": "पातळीचे नियम आणि उद्दिष्टे",
+    "vocabulary_caps": "शब्दसंग्रह"
   },
   "general": {
     "all": "सर्व",
@@ -1101,6 +1154,7 @@
     "tools_arcade_vault": "आर्केड व्हॉल्ट",
     "tools_brain_game": "मेंदूचा खेळ",
     "tools_challenge": "आव्हान",
+    "tools_daily_all_learned": "आज सर्व 10 शब्द शिकून पूर्ण झाले!",
     "tools_daily_desc": "आज १० नवीन शब्द",
     "tools_daily_new": "आज नवीन",
     "tools_daily_tag": "आज",
@@ -1152,7 +1206,23 @@
     "levels_to_reach_milestone_short": "{} पातळी पुढील उद्दिष्ट गाठण्यासाठी",
     "level_to_reach_milestone_short": "पुढील उद्दिष्ट गाठण्यासाठी १ पातळी",
     "milestone_completed_short": "लक्ष्य पूर्ण झाले • प्रभुत्व मिळवत रहा",
-    "tools_daily_all_learned": "आज सर्व 10 शब्द शिकून पूर्ण झाले!"
+    "arena_unlock_subtitle": "९-विषयांचे बेंटो एरीना आणि AI साधने अनलॉक करण्यासाठी वरील पहिला धडा पूर्ण करा!",
+    "arena_unlock_title": "पातळी २ वर कौशल्य एरीना आणि साधने अनलॉक होतात",
+    "chest_coins_claimed_snackbar": "छान! तुम्हाला +{0} कॉइन्स मिळाले!",
+    "coins_label": "उपलब्ध कॉइन्स: {0}",
+    "curriculum_completed": "अभ्यासक्रम पूर्ण झाला!",
+    "curriculum_mastery_subtitle": "जागतिक प्रवास आणि रँक",
+    "curriculum_mastery_title": "अभ्यासक्रम प्राविण्य",
+    "daily_words_hint": "दैनिक शब्द उघडण्यासाठी डबल टॅप करा",
+    "play": "खेळा",
+    "remaining_to_stage_target": "पुढील लक्ष्यासाठी {0} शिल्लक",
+    "show_all_features": "सर्व वैशिष्ट्ये आत्ताच पहा →",
+    "stage_advanced": "प्रगत",
+    "stage_foundation": "पाया",
+    "stage_intermediate": "मध्यम",
+    "stage_mastery": "प्राविण्य",
+    "streak_label": "सध्याची स्ट्रीक: {0} दिवस",
+    "unranked": "अनरँक्ड"
   },
   "instructions": {
     "academicWord": {
@@ -2348,7 +2418,8 @@
       "tip": "Tip: If you're stuck, look for words that share subtle sensory or contextual relationships!",
       "title": "Cluster Fusion",
       "topic_dictionary": "Word Meanings",
-      "words_in_batch": "Progress"
+      "words_in_batch": "Progress",
+      "matrix_hint": "वेळ संपण्यापूर्वी जुळणारे विषय गट एकत्र करा!"
     },
     "transport": {
       "actionText": "इंजन सुरू करा",
@@ -2524,9 +2595,7 @@
     "unranked_countdown": "प्लेज पुढील अद्ययावत मध्ये मोजणी करतात ({})",
     "updated_at": "अद्यतनित {}",
     "updates_info": "रँकिंग्स स्वयंचलितपणे दर ४ तासांनी ताज्या केल्या जातात. आपले स्थान वाढवण्यासाठी क्वेस्ट्स खेळा!",
-    "xp": "XP",
-    "you": "तुम्ही",
-    "your_standing": "तुमची स्थिती",
+    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!",
     "live_sync": "थेट समक्रमित करा",
     "syncing": "समक्रमित करत आहे...",
     "sync_success": "नवीनतम स्कोअरसह लीडरबोर्ड अद्यतनित केले!",
@@ -2534,7 +2603,31 @@
     "live_sync_tooltip": "लीडरबोर्ड समक्रमित करा",
     "league_leader": "लीग लीडर",
     "defending": "संरक्षण करत आहे",
-    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!"
+    "xp": "XP",
+    "you": "तुम्ही",
+    "your_standing": "तुमची स्थिती",
+    "all_time_subtitle_short": "सर्वकालीन क्रमवारी",
+    "champion_sub_1": "तुम्ही #1 स्थानावर जागतिक साप्ताहिक लीगमध्ये वर्चस्व गाजवले!",
+    "champion_sub_2": "उत्तम वेग! तुम्ही पोडियमवर दुसरे स्थान मिळवले.",
+    "champion_sub_3": "अप्रतिम प्रयत्न! तुम्ही कांस्य पोडियम स्थान पटकावले.",
+    "champion_sub_top10": "तुम्ही आठवडा जिंकला आणि अव्वल १० मध्ये स्थान मिळवले!",
+    "champion_title_1": "लीग विजेता",
+    "champion_title_2": "रौप्य उपविजेता",
+    "champion_title_3": "कांस्य पोडियम",
+    "champion_title_top10": "अव्वल १० विजेते",
+    "claim_and_celebrate": "दावा करा आणि साजरे करा",
+    "empty_subtitle": "लीडरबोर्डवर दिसण्यासाठी धडे पूर्ण करा!",
+    "empty_title": "अद्याप कोणतीही क्रमवारी नाही",
+    "find_me_label": "माझ्या स्थानावर जा (#{0})",
+    "hall_of_fame": "हॉल ऑफ फेम",
+    "last_week_champions_title": "मागील आठवड्याचे विजेते",
+    "rewards_and_winners": "बक्षिसे आणि विजेते",
+    "share_victory": "विजय कार्ड शेअर करा",
+    "sync_countdown_tooltip": "पुढील अपडेट {0} मध्ये. सिंक करण्यासाठी टॅप करा.",
+    "unranked_info": "जागतिक लीडरबोर्डमध्ये सामील होण्यासाठी धडे पूर्ण करा!",
+    "weekly_league": "साप्ताहिक लीग",
+    "weekly_subtitle_short": "या आठवड्याची क्रमवारी",
+    "weekly_xp": "साप्ताहिक XP"
   },
   "listening": {
     "games": {
@@ -2638,7 +2731,19 @@
     "streak_reminder_title": "तुमचा सततचा क्रम सुरू ठेवू नका",
     "tts_failed": "सध्या ऑडिओ उपलब्ध नाही.",
     "weekly_motivation_body": "सप्ताहाची सुरुवात एका जलद सराव सत्राने ताकददार करा.",
-    "weekly_motivation_title": "रविवार पुनरावलोकन सत्र"
+    "weekly_motivation_title": "रविवार पुनरावलोकन सत्र",
+    "daily_words_body": "फक्त २ मिनिटे लागतात. आजचे शब्द अनलॉक करण्यासाठी टॅप करा.",
+    "daily_words_multiple_due": "{0} आणि आणखी {1} शब्द आज उजळणीसाठी तयार आहेत!",
+    "daily_words_pair_due": "{0} आज उजळणीसाठी तयार आहेत!",
+    "daily_words_review_title": "अंतराने उजळणी 📚",
+    "daily_words_single_due": "\"{0}\" आज उजळणीसाठी तयार आहे! तुमची स्मरणशक्ती तीक्ष्ण ठेवा.",
+    "daily_words_streak_body": "तुमचे दैनिक शब्द वाट पाहत आहेत. फक्त २ मिनिटे!",
+    "daily_words_streak_title": "तुमची {0}-दिवसांची स्ट्रीक सुरू ठेवा! 🔥",
+    "daily_words_title": "तुमचे १० शब्द तयार आहेत! 📚",
+    "leaderboard_body": "इतर विद्यार्थी XP कमावत आहेत. तुमचा रँक टिकवा!",
+    "leaderboard_title": "लीडरबोर्डवर वर चढा 🏆",
+    "league_reset_body": "पोडियम स्थानांना ३ दिवसांपर्यंत मोफत VIP मिळते! तुमचे स्थान पक्के करा.",
+    "league_reset_title": "साप्ताहिक लीग रीसेट: ४ तास बाकी! 🏆"
   },
   "onboarding": {
     "continue": "सुरू ठेवा",
@@ -2711,9 +2816,13 @@
     "feature_vip_loot": "दररोज १०० विनामूल्य बोनस नाणी",
     "feature_world_accents": "प्रो व्हॉइस स्टुडिओ (0.5x–1.5x वेग आणि स्लो मोड)",
     "feature_zero_ads": "शून्य जाहिराती",
+    "feature_arena_refuel": "झटपट 1v1 अरेना रीफ्युएल (शून्य जाहिराती)",
     "free_trial": "मुफ्त चाचणी सुरू करा",
+    "hero_badge": "100% जाहिरात-मुक्त • 20,000+ स्तर",
     "hero_subtitle": "प्रो व्हॉइस स्टुडिओ नियंत्रणांसह 20,000 जाहिरात-मुक्त टप्पे\nआत्मविश्वासाने बोलण्यासाठी आवश्यक सर्व काही",
     "hero_title": "अमर्याद वाढ.",
+    "pillar_levels": "20,000 स्तर",
+    "pillar_levels_sub": "100 खेळ अनलॉक झाले",
     "need_help": "मदत हवी आहे का?",
     "no_network": "इंटरनेट कनेक्शन नाही. कृपया आपले नेटवर्क तपासा आणि पुन्हा प्रयत्न करा.",
     "payment_google_play": "गुगल प्ले बिलिंग",
@@ -2753,12 +2862,25 @@
     "payment_verifying_notice": "पेमेंट मिळाला (संदर्भ: {0}). तुमचा व्यवहार तुमच्या बँकेने पुष्टी केला आहे, परंतु सर्व्हर समक्रमण विलंबित आहे. तुमचा Pro प्रवेश लवकरच सक्रिय होईल. कृपया पुन्हा पैसे पाठवू नका.",
     "start_questing": "शिकणे सुरू ठेवा",
     "continue_learning": "शिकणे सुरू ठेवा",
-    "feature_arena_refuel": "झटपट 1v1 अरेना रीफ्युएल (शून्य जाहिराती)",
-    "hero_badge": "100% जाहिरात-मुक्त • 20,000+ स्तर",
-    "pillar_levels": "20,000 स्तर",
-    "pillar_levels_sub": "100 खेळ अनलॉक झाले",
     "pillar_accents": "प्रो व्हॉइस स्टुडिओ",
-    "pillar_accents_sub": "वेग आणि स्लो मोड"
+    "pillar_accents_sub": "वेग आणि स्लो मोड",
+    "chai_anchor": "अर्धा कप चहाची किंमत ☕",
+    "days_remaining": "{0} दिवस शिल्लक",
+    "error_product_unavailable": "उत्पादन उपलब्ध नाही. कृपया नंतर पुन्हा प्रयत्न करा.",
+    "error_session_expired": "सत्र संपले आहे. कृपया अॅप पुन्हा सुरू करा.",
+    "expiring_today": "आज समाप्त होत आहे",
+    "feature_offline_translator": "ऑफलाइन 50+ भाषा अनुवादक",
+    "membership_expired_notice": "तुमचे Pro सदस्यत्व {0} रोजी संपले. VIP फायदे परत मिळवण्यासाठी खाली नूतनीकरण करा!",
+    "one_day_remaining": "१ दिवस शिल्लक",
+    "payment_app_store": "App Store",
+    "pillar_offline": "ऑफलाइन मोड",
+    "pillar_offline_sub": "कुठेही शिका",
+    "pillar_zero_ads": "जाहिराती नाहीत",
+    "pillar_zero_ads_sub": "गेम्स आणि 1v1 एरीना",
+    "pro_member": "Pro सदस्य",
+    "show_less": "कमी दाखवा",
+    "status_active": "सक्रिय",
+    "view_all_12": "सर्व १२ पहा"
   },
   "profile": {
     "picture_updated": "प्रोफाइल फोटो यशस्वीपणे अद्यतनित झाला!",
@@ -2845,7 +2967,29 @@
     "store": "दुकान",
     "premium_store": "प्रीमियम स्टोअर",
     "arena_pvp_title": "1V1 शब्द आखाडा",
-    "arena_pvp_subtitle": "थेट शब्दसंग्रह द्वंद्व"
+    "arena_pvp_subtitle": "थेट शब्दसंग्रह द्वंद्व",
+    "activate_code_action": "कोड सक्रिय करा",
+    "activate_invite_code": "सक्रिय करण्यासाठी हबवर टॅप करा",
+    "ambassador_program": "आमंत्रण आणि कमाई",
+    "ambassador_title": "मित्रांना आमंत्रित करा, VIP मिळवा",
+    "code_copied": "आमंत्रण कोड क्लिपबोर्डवर कॉपी केला!",
+    "copy": "कॉपी करा",
+    "duel_losses": "पराभव",
+    "duel_today": "आज",
+    "duel_win_rate": "विजय दर",
+    "duel_wins": "विजय",
+    "explore_trophy_room": "संपूर्ण ट्रॉफी दालन पहा",
+    "get_code": "कोड मिळवा",
+    "level_tag": "पातळी {0}",
+    "mascot_buddy": "सोबती",
+    "tab_journey": "प्रवास",
+    "tab_trophies": "ट्रॉफी",
+    "tab_vault": "तिजोरी",
+    "total_xp_compact": "{0} एकूण XP",
+    "upgrade_short": "VIP",
+    "vip_gift_already_claimed": "दैनिक VIP बक्षीस आधीच घेतले आहे! उद्या परत या.",
+    "vip_gift_claimed": "+100 VIP बोनस कॉइन्स मिळाले!",
+    "your_referral_code": "तुमचा आमंत्रण कोड"
   },
   "quest_archive": {
     "completed": "पूर्ण झाले: {}%",
@@ -2884,6 +3028,7 @@
     "estimated_duration": "~{} मिनिट",
     "finish_button": "समाप्त",
     "part_cancelled": "क्वेस्टचा भाग रद्द केला गेला. तुम्ही पुन्हा प्रयत्न करू शकता किंवा बाहेर पडू शकता.",
+    "practice_again": "पुन्हा सराव करा",
     "progress_label": "प्रगती: {} टक्के",
     "reward_bounty": "+{} XP • {} नाणी",
     "start_part_button": "सुरु करा भाग {}",
@@ -2892,8 +3037,7 @@
     "step_completed": "पूर्ण झाले",
     "step_indicator": "पायरी {} च्या {}",
     "step_locked": "पुढे",
-    "track_briefing": "रोडमॅप ट्रॅक करा",
-    "practice_again": "पुन्हा सराव करा"
+    "track_briefing": "रोडमॅप ट्रॅक करा"
   },
   "quest_sequences": {
     "category_skill_enhance": "श्रेणी कौशल्य सुधारणा",
@@ -3019,7 +3163,34 @@
     "language_selection_subtitle": "अ‍ॅप इंटरफेस भाषा",
     "badge_new": "नवीन",
     "voice_test": "ऐका",
-    "voice_playing": "सुरू आहे"
+    "voice_playing": "सुरू आहे",
+    "accessibility_motion": "सुलभता आणि गती",
+    "account_storage_privacy": "खाते, स्टोरेज आणि गोपनीयता",
+    "appearance_theme": "स्वरूप आणि थीम",
+    "audio_speech_studio": "ऑडिओ आणि भाषण स्टुडिओ",
+    "battery_optimization": "पार्श्वभूमी वितरण आणि बॅटरी",
+    "battery_optimization_subtitle": "Xiaomi, POCO आणि Samsung वर वेळेवर सूचना येण्याची खात्री करा",
+    "cache_size_desc": "{0} MB तात्पुरत्या फाइल्स",
+    "clear": "साफ करा",
+    "clear_cache_subtitle": "प्रतिमा आणि तात्पुरता डेटा काढून टाका",
+    "delete_account_subtitle": "सर्व प्रगती, आकडेवारी आणि डेटा कायमचा पुसून टाका",
+    "haptic_feedback": "हॅप्टिक फीडबॅक",
+    "haptic_feedback_subtitle": "संवादांवर स्पर्श कंपन",
+    "help_center_subtitle": "सपोर्ट टीमशी संपर्क साधा आणि अभिप्राय पाठवा",
+    "languages_title": "भाषा आणि स्थानिकीकरण",
+    "security_password_subtitle": "पासवर्ड रीसेट करण्यासाठी रिकव्हरी ईमेल पाठवा",
+    "theme_auto_dark": "ऑटो (डार्क)",
+    "theme_auto_light": "ऑटो (लाइट)",
+    "theme_dark": "डार्क",
+    "theme_dark_sub": "गडद स्लेट",
+    "theme_light": "लाइट",
+    "theme_light_sub": "नेहमी उजळ",
+    "theme_midnight": "मिडनाइट",
+    "theme_midnight_sub": "शुद्ध OLED काळा",
+    "theme_status_manual": "मॅन्युअल थीम लॉक आहे. पुन्हा सिंक करण्यासाठी सिस्टमवर टॅप करा.",
+    "theme_status_system": "डिव्हाइस सेटिंग्जसोबत आपोआप सिंक होत आहे ({0})",
+    "theme_system": "सिस्टम",
+    "theme_system_sub": "डिव्हाइसनुसार"
   },
   "settings_dialogs": {
     "account_deleted_success": "आपले खाते यशस्वीरीत्या हटवले गेले आहे.",
@@ -3054,7 +3225,10 @@
     "sign_out_confirm": "साइन आऊट",
     "sign_out_title": "साइन आऊट करायचे का?",
     "type_delete": "खाते काढून टाकण्याची पुष्टी करण्यासाठी खाली \"DELETE\" टाइप करा.",
-    "yes_disable": "हो, निष्कार करा"
+    "yes_disable": "हो, निष्कार करा",
+    "battery_optimization_body": "Xiaomi, Redmi, POCO आणि Samsung डिव्हाइस बॅटरी वाचवण्यासाठी पार्श्वभूमी अलार्म मर्यादित करतात.\n\nवेळेवर सूचना मिळण्यासाठी:\n• अॅप माहिती सेटिंग्ज उघडा\n• बॅटरी सेव्हर \"कोणतेही निर्बंध नाहीत\" वर सेट करा\n• उपलब्ध असल्यास \"ऑटोस्टार्ट\" सुरू करा",
+    "battery_optimization_title": "सूचना विश्वासार्हता",
+    "open_app_settings": "अॅप सेटिंग्ज उघडा"
   },
   "snackbar": {
     "error": "चूक",
@@ -3173,7 +3347,16 @@
     "your_stars": "तुमची तारे",
     "toll_need_key_desc_1": "तुम्हाला अंतिम स्तर {0} उघडण्यासाठी 1 सुवर्ण की आवश्यक आहे.",
     "toll_need_key_desc_2": "तुम्हाला अंतिम २ पातळ्या अनलॉक करण्यासाठी १ सोनारी की आवश्यक आहे.",
-    "vault_stars": "व्हॉल्ट स्टार्स"
+    "vault_stars": "व्हॉल्ट स्टार्स",
+    "coins_payment_note": "कॉइन्ससाठी एकवेळचे पेमेंट. लगेच तुमच्या शिल्लकीत जमा होते.",
+    "explorer_pack": "एक्सप्लोरर पॅक",
+    "master_pack": "मास्टर पॅक",
+    "pack": "कॉइन पॅक",
+    "payment_verifying_notice": "पेमेंट प्राप्त झाले (संदर्भ: {0}). तुमच्या बँकेने व्यवहाराची पुष्टी केली आहे, परंतु सर्व्हर सिंकला विलंब होत आहे. तुमच्या वस्तू लवकरच जोडल्या जातील. कृपया पुन्हा पैसे देऊ नका.",
+    "processing": "खरेदी प्रक्रिया सुरू आहे...",
+    "starter_pack": "स्टार्टर पॅक",
+    "subtitle": "तुमची प्रगती वेगवान करण्यासाठी कॉइन पॅक मिळवा!",
+    "title": "कॉइन स्टोअर"
   },
   "story": {
     "adventure_log": "साहस नोंद",
@@ -3964,7 +4147,13 @@
     "this_week": "या आठवड्यात",
     "time_remaining_hours": "{0}h {1}m तुमची सलग कामगिरी सुरू ठेवण्यासाठी ठेवले आहेत!",
     "time_remaining_minutes": "{0}m ने आपली सतत चालू ठेवण्यासाठी निघाले!",
-    "watch_ad_free": "हे मोफत मिळवण्यासाठी जाहिरात पाहा"
+    "watch_ad_free": "हे मोफत मिळवण्यासाठी जाहिरात पाहा",
+    "max_shields_reached": "कमाल मर्यादा पूर्ण झाली (2/2 ढाली).",
+    "repair_no_broken": "दुरुस्त करण्यासाठी कोणतीही तुटलेली स्ट्रीक नाही.",
+    "repair_restore_prev": "कालची तुमची हरवलेली {0}-दिवसांची ज्योत पुनर्स्थापित करा.",
+    "repair_streak_active": "तुमची ज्योत तेवत आहे! केवळ स्ट्रीक तुटल्यावर आवश्यक.",
+    "restore_label": "पुनर्स्थापित करा",
+    "shield_max_reached": "कमाल मर्यादा पूर्ण झाली (2/2 ढाली)."
   },
   "streak_boosters": {
     "subtitle": "फ्रीझेस आणि XP गुणक खरेदी करा",
@@ -3983,10 +4172,10 @@
     "yesterday": "काल"
   },
   "toll_gate": {
-    "unlock_failed_desc": "काहीतरी चुकले आणि तुमची की खर्च झाली नाही. कृपया पुन्हा प्रयत्न करा.",
-    "unlock_failed_title": "अनलॉक अयशस्वी",
     "toll_gate_badge": "TOLL GATE",
     "unlock_button": "UNLOCK",
+    "unlock_failed_desc": "काहीतरी चुकले आणि तुमची की खर्च झाली नाही. कृपया पुन्हा प्रयत्न करा.",
+    "unlock_failed_title": "अनलॉक अयशस्वी",
     "unlock_short": "UNLOCK"
   },
   "translation": {
@@ -4099,7 +4288,9 @@
     "words_count": "{} शब्द",
     "download_ready_msg": "{0} डाउनलोड केले गेले आहे आणि अॉफलाइन वापरासाठी तयार आहे.",
     "fast_offline_desc": "वेगवान ऑफलाइन भाषांतर • प्रत्येक भाषेसाठी एकदा सेटअप",
-    "pack_deleted": "{0} पॅक काढले."
+    "pack_deleted": "{0} पॅक काढले.",
+    "daily_quota_desc": "तुम्ही तुमचे {0} मोफत दैनिक स्कॅन वापरले आहेत! बोनस स्कॅनसाठी १ छोटी जाहिरात पहा किंवा Vowl Premium घ्या.",
+    "daily_quota_title": "दैनिक स्कॅन वापरले ({0}/{1})"
   },
   "vocabulary": {
     "analyzing": "वस्तूंचा विश्लेषण करत आहे...",
@@ -4174,7 +4365,9 @@
     "status_bar_text": "स्थिती ठीक आहे",
     "sync_ready": "सिंक्रोनाइझ तयार",
     "tab_boutique": "बुटीक",
-    "tab_companion": "साथी"
+    "tab_companion": "साथी",
+    "feedback_insufficient_coins_accessory": "हे अॅक्सेसरी अनलॉक करण्यासाठी पुरेसे कॉइन्स नाहीत.",
+    "feedback_insufficient_coins_mascot": "हा सोबती अनलॉक करण्यासाठी पुरेसे कॉइन्स नाहीत."
   },
   "welcome_showcase": {
     "continue_btn": "सुरू ठेवा",
@@ -4225,20 +4418,6 @@
     "no_results": "सापडणारे जुळणारे शब्द नाहीत.",
     "search_hint": "शिकलेल्या शब्दांची शोध घ्या...",
     "title": "शब्द बँक"
-  },
-  "daily_challenges": {
-    "checking": "Checking...",
-    "completed_desc": "You solved today's daily challenge!",
-    "load_error": "Unable to load today's challenge",
-    "practice": "PRACTICE",
-    "practice_another": "Practice Another Word",
-    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
-    "practice_complete_title": "Practice Complete!",
-    "practice_done_desc": "Great stroke practice! Ready for more?",
-    "practice_mode": "Practice Mode",
-    "rewards_earned": "Rewards Earned",
-    "streak_count": "{0} Day Streak",
-    "target_word": "Target"
   },
   "arena": {
     "error_offline": "1v1 Arena Duels require an active internet connection. Please check your network and try again.",
@@ -4539,5 +4718,15 @@
     "translate_meaning_label": "Translate explanation",
     "back_to_english": "Back to English",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_subtitle": "नवीन शोध, सुधारणा आणि वेगवान कामगिरी पहा!",
+    "available_title": "नवीन आवृत्ती उपलब्ध!",
+    "default_notes": "• कार्यप्रदर्शन सुधारणा आणि गुळगुळीत अॅनिमेशन\n• स्थिरता सुधारणा आणि वापरकर्ता अनुभव पॉलिश\n• अखंड शिक्षणासाठी बग दुरुस्त्या",
+    "maybe_later": "नंतर",
+    "required_subtitle": "तुमची प्रगती सिंक आणि सुरक्षित ठेवण्यासाठी महत्त्वाचे अपडेट आवश्यक आहे.",
+    "required_title": "अपडेट आवश्यक",
+    "update_now": "आता अपडेट करा",
+    "whats_new": "नवीन काय आहे"
   }
 }

@@ -5,56 +5,164 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_learn_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/widgets/antonym_translatable_area.dart';
 
-/// Accessible pole selector pill used above the split-curtain comparison card.
-class LearnPoleButton extends StatelessWidget {
+/// Clean segmented pole selector used above the Learn comparison card.
+class LearnPoleSegmentedControl extends StatelessWidget {
+  final String leftLabel;
+  final String rightLabel;
+  final bool showOpposite;
+  final bool isDark;
+  final ValueChanged<bool> onSelectSide;
+
+  const LearnPoleSegmentedControl({
+    super.key,
+    required this.leftLabel,
+    required this.rightLabel,
+    required this.showOpposite,
+    required this.isDark,
+    required this.onSelectSide,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final trackBg = isDark ? AppColors.slate900 : AppColors.slate100;
+    final trackBorder = isDark ? AppColors.slate800 : AppColors.slate200;
+
+    return Container(
+      padding: EdgeInsets.all(4.r),
+      decoration: BoxDecoration(
+        color: trackBg,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: trackBorder, width: 1.0),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: _SegmentTab(
+              label: leftLabel,
+              isActive: !showOpposite,
+              dotColor: isDark ? AppColors.indigo400 : AppColors.indigo600,
+              isDark: isDark,
+              onTap: () => onSelectSide(false),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 2.w),
+            child: Semantics(
+              button: true,
+              label: 'Switch between $leftLabel and $rightLabel',
+              child: ScaleButton(
+                onTap: () => onSelectSide(!showOpposite),
+                child: SizedBox(
+                  width: 32.r,
+                  height: 36.r,
+                  child: Icon(
+                    Icons.compare_arrows_rounded,
+                    size: 18.r,
+                    color: isDark ? AppColors.slate400 : AppColors.slate500,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: _SegmentTab(
+              label: rightLabel,
+              isActive: showOpposite,
+              dotColor: isDark ? AppColors.amber400 : const Color(0xFFB45309),
+              isDark: isDark,
+              onTap: () => onSelectSide(true),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SegmentTab extends StatelessWidget {
   final String label;
   final bool isActive;
-  final Color activeColor;
+  final Color dotColor;
   final bool isDark;
   final VoidCallback onTap;
 
-  const LearnPoleButton({
-    super.key,
+  const _SegmentTab({
     required this.label,
     required this.isActive,
-    required this.activeColor,
+    required this.dotColor,
     required this.isDark,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ScaleButton(
-      onTap: onTap,
-      child: Container(
-        constraints: BoxConstraints(minHeight: 48.h),
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-        decoration: BoxDecoration(
-          color: isActive
-              ? activeColor.withValues(alpha: isDark ? 0.2 : 0.12)
-              : (isDark ? AppColors.slate900 : Colors.white),
-          borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(
-            color: isActive
-                ? activeColor
-                : (isDark ? AppColors.slate800 : AppColors.slate200),
-            width: isActive ? 2.0 : 1.2,
+    final activeBg = isDark ? AppColors.slate800 : Colors.white;
+    final activeText = isDark ? Colors.white : AppColors.slate900;
+    final inactiveText = isDark ? AppColors.slate400 : AppColors.slate600;
+
+    return Semantics(
+      button: true,
+      selected: isActive,
+      label: label,
+      child: ScaleButton(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOutCubic,
+          constraints: BoxConstraints(minHeight: 42.h),
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+          decoration: BoxDecoration(
+            color: isActive ? activeBg : Colors.transparent,
+            borderRadius: BorderRadius.circular(10.r),
+            border: isActive
+                ? Border.all(
+                    color: isDark ? AppColors.slate700 : AppColors.slate200,
+                    width: 1.0,
+                  )
+                : null,
+            boxShadow: isActive && !isDark
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 6,
+                      offset: const Offset(0, 2),
+                    ),
+                  ]
+                : null,
           ),
-        ),
-        child: Center(
-          child: Text(
-            label.toUpperCase(),
-            textAlign: TextAlign.center,
-            softWrap: true,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.3,
-              color: isActive
-                  ? activeColor
-                  : (isDark ? AppColors.slate300 : AppColors.slate700),
-            ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 7.r,
+                height: 7.r,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isActive
+                      ? dotColor
+                      : dotColor.withValues(alpha: isDark ? 0.45 : 0.4),
+                ),
+              ),
+              SizedBox(width: 6.w),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label.toUpperCase(),
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.5.sp,
+                      fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
+                      letterSpacing: 0.3,
+                      color: isActive ? activeText : inactiveText,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -62,11 +170,11 @@ class LearnPoleButton extends StatelessWidget {
   }
 }
 
-/// Single pole reality panel inside [LearnSplitCurtainCard].
+/// Clean opaque vocabulary card panel inside [LearnSplitCurtainCard].
 class LearnRealityPanel extends StatelessWidget {
   final LearnSideData side;
   final String badgeText;
-  final Color accent;
+  final bool isOpposite;
   final bool isDark;
   final VoidCallback onSpeakWord;
   final VoidCallback onSpeakSentence;
@@ -75,7 +183,7 @@ class LearnRealityPanel extends StatelessWidget {
     super.key,
     required this.side,
     required this.badgeText,
-    required this.accent,
+    required this.isOpposite,
     required this.isDark,
     required this.onSpeakWord,
     required this.onSpeakSentence,
@@ -83,6 +191,27 @@ class LearnRealityPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final badgeBg = isOpposite
+        ? (isDark
+              ? AppColors.amber500.withValues(alpha: 0.16)
+              : AppColors.amber100)
+        : (isDark
+              ? AppColors.indigo500.withValues(alpha: 0.18)
+              : AppColors.indigo50);
+    final accentInk = isOpposite
+        ? (isDark ? AppColors.amber400 : const Color(0xFFB45309))
+        : (isDark ? AppColors.indigo400 : AppColors.indigo600);
+    final controlAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+
+    final cardBg = isDark ? AppColors.slate900 : Colors.white;
+    final cardBorder = isDark ? AppColors.slate800 : AppColors.slate200;
+    final sentenceBg = isDark
+        ? AppColors.slate800.withValues(alpha: 0.55)
+        : AppColors.slate50;
+    final sentenceBorder = isDark ? AppColors.slate700 : AppColors.slate200;
+    final primaryInk = isDark ? Colors.white : AppColors.slate900;
+    final secondaryInk = isDark ? AppColors.slate300 : AppColors.slate700;
+
     final panelTranslatableText = [
       '${side.word}: ${side.headline}',
       if (side.sentence.trim().isNotEmpty) '"${side.sentence}"',
@@ -91,24 +220,23 @@ class LearnRealityPanel extends StatelessWidget {
 
     return AntonymTranslatableArea(
       textToTranslate: panelTranslatableText,
-      primaryColor: accent,
+      primaryColor: controlAccent,
       buttonSize: 18,
       builder: (context, translateAction, translatedBanner) => Container(
         width: double.infinity,
-        constraints: BoxConstraints(minHeight: 216.h),
+        constraints: BoxConstraints(minHeight: 196.h),
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.slate900 : Colors.white,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              accent.withValues(alpha: isDark ? 0.12 : 0.06),
-              isDark ? AppColors.slate900 : Colors.white,
-            ],
-          ),
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: accent.withValues(alpha: 0.4), width: 1.2),
+          color: cardBg,
+          borderRadius: BorderRadius.circular(18.r),
+          border: Border.all(color: cardBorder, width: 1.2),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,7 +256,7 @@ class LearnRealityPanel extends StatelessWidget {
                           vertical: 4.h,
                         ),
                         decoration: BoxDecoration(
-                          color: accent.withValues(alpha: 0.12),
+                          color: badgeBg,
                           borderRadius: BorderRadius.circular(8.r),
                         ),
                         child: Text(
@@ -138,7 +266,7 @@ class LearnRealityPanel extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w600,
-                            color: accent,
+                            color: accentInk,
                           ),
                         ),
                       ),
@@ -162,18 +290,18 @@ class LearnRealityPanel extends StatelessWidget {
                 translateAction,
               ],
             ),
-            SizedBox(height: 12.h),
+            SizedBox(height: 14.h),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 if (side.sideEmoji.isNotEmpty) ...[
                   Container(
-                    width: 40.r,
-                    height: 40.r,
+                    width: 42.r,
+                    height: 42.r,
                     decoration: BoxDecoration(
-                      color: accent.withValues(alpha: isDark ? 0.16 : 0.1),
+                      color: sentenceBg,
                       borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(color: accent.withValues(alpha: 0.3)),
+                      border: Border.all(color: sentenceBorder),
                     ),
                     child: Center(
                       child: Text(
@@ -195,7 +323,7 @@ class LearnRealityPanel extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 24.sp,
                           fontWeight: FontWeight.w700,
-                          color: isDark ? Colors.white : AppColors.slate900,
+                          color: primaryInk,
                         ),
                       ),
                       if (side.ipa.isNotEmpty)
@@ -212,41 +340,51 @@ class LearnRealityPanel extends StatelessWidget {
                     ],
                   ),
                 ),
-                ScaleButton(
-                  onTap: onSpeakWord,
-                  child: Container(
-                    width: 48.r,
-                    height: 48.r,
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: 0.12),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.volume_up_rounded,
-                      color: accent,
-                      size: 22.r,
+                Semantics(
+                  button: true,
+                  label: 'Pronounce ${side.word}',
+                  child: ScaleButton(
+                    onTap: onSpeakWord,
+                    child: Container(
+                      width: 46.r,
+                      height: 46.r,
+                      decoration: BoxDecoration(
+                        color: isDark ? AppColors.slate800 : AppColors.indigo50,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: isDark
+                              ? AppColors.slate700
+                              : AppColors.indigo500.withValues(alpha: 0.2),
+                        ),
+                      ),
+                      child: Icon(
+                        Icons.volume_up_rounded,
+                        color: controlAccent,
+                        size: 22.r,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 8.h),
+            SizedBox(height: 10.h),
             Text(
               side.headline,
               softWrap: true,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 14.5.sp,
+                fontSize: 15.sp,
                 fontWeight: FontWeight.w600,
-                color: accent,
+                color: secondaryInk,
               ),
             ),
             SizedBox(height: 12.h),
             Container(
               padding: EdgeInsets.all(12.w),
               decoration: BoxDecoration(
-                color: accent.withValues(alpha: isDark ? 0.1 : 0.06),
+                color: sentenceBg,
                 borderRadius: BorderRadius.circular(12.r),
+                border: Border.all(color: sentenceBorder),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,20 +393,24 @@ class LearnRealityPanel extends StatelessWidget {
                     child: _buildHighlightedSentence(
                       sentence: side.sentence,
                       targetWord: side.word,
-                      accent: accent,
+                      highlightInk: accentInk,
                       isDark: isDark,
                     ),
                   ),
                   SizedBox(width: 8.w),
-                  ScaleButton(
-                    onTap: onSpeakSentence,
-                    child: SizedBox(
-                      width: 40.r,
-                      height: 40.r,
-                      child: Icon(
-                        Icons.play_circle_fill_rounded,
-                        color: accent,
-                        size: 26.r,
+                  Semantics(
+                    button: true,
+                    label: 'Listen to example sentence',
+                    child: ScaleButton(
+                      onTap: onSpeakSentence,
+                      child: SizedBox(
+                        width: 40.r,
+                        height: 40.r,
+                        child: Icon(
+                          Icons.play_circle_fill_rounded,
+                          color: controlAccent,
+                          size: 26.r,
+                        ),
                       ),
                     ),
                   ),
@@ -280,7 +422,11 @@ class LearnRealityPanel extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.bolt_rounded, size: 16.r, color: accent),
+                  Icon(
+                    Icons.subdirectory_arrow_right_rounded,
+                    size: 16.r,
+                    color: accentInk,
+                  ),
                   SizedBox(width: 6.w),
                   Expanded(
                     child: Text(
@@ -288,9 +434,9 @@ class LearnRealityPanel extends StatelessWidget {
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 13.sp,
+                        fontSize: 13.5.sp,
                         fontWeight: FontWeight.w500,
-                        color: isDark ? AppColors.slate300 : AppColors.slate700,
+                        color: secondaryInk,
                       ),
                     ),
                   ),
@@ -307,9 +453,10 @@ class LearnRealityPanel extends StatelessWidget {
   Widget _buildHighlightedSentence({
     required String sentence,
     required String targetWord,
-    required Color accent,
+    required Color highlightInk,
     required bool isDark,
   }) {
+    final baseTextColor = isDark ? AppColors.slate200 : AppColors.slate800;
     final trimmed = targetWord.trim();
     if (trimmed.isEmpty) {
       return Text(
@@ -319,7 +466,7 @@ class LearnRealityPanel extends StatelessWidget {
           fontFamily: 'Outfit',
           fontSize: 15.sp,
           height: 1.5,
-          color: isDark ? AppColors.slate200 : AppColors.slate800,
+          color: baseTextColor,
         ),
       );
     }
@@ -340,9 +487,9 @@ class LearnRealityPanel extends StatelessWidget {
           text: match.group(0),
           style: TextStyle(
             fontWeight: FontWeight.w700,
-            color: accent,
+            color: highlightInk,
             decoration: TextDecoration.underline,
-            decorationColor: accent.withValues(alpha: 0.6),
+            decorationColor: highlightInk.withValues(alpha: 0.6),
           ),
         ),
       );
@@ -360,7 +507,7 @@ class LearnRealityPanel extends StatelessWidget {
           fontFamily: 'Outfit',
           fontSize: 15.sp,
           height: 1.5,
-          color: isDark ? AppColors.slate200 : AppColors.slate800,
+          color: baseTextColor,
         ),
         children: spans,
       ),

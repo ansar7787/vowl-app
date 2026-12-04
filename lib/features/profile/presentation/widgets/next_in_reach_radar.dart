@@ -29,7 +29,9 @@ class NextInReachRadar extends StatelessWidget {
   });
 
   void _handleNavigate(BuildContext context, TrophyMetadata metadata) {
-    Haptics.vibrate(HapticsType.medium);
+    try {
+      Haptics.vibrate(HapticsType.medium).catchError((_) {});
+    } catch (_) {}
     const validCategories = {
       'speaking',
       'listening',
@@ -57,7 +59,7 @@ class NextInReachRadar extends StatelessWidget {
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final catColor = CategoryColors.forCategory(metadata.category);
     final darkVariant = CategoryColors.darkVariant(metadata.category);
-    final percentage = (progress * 100).toInt();
+    final percentage = (progress.clamp(0.0, 1.0) * 100).toInt();
 
     final cardBg = isMidnight
         ? AppColors.midnightSurface
@@ -195,7 +197,7 @@ class NextInReachRadar extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(6.r),
                     child: LinearProgressIndicator(
-                      value: progress.clamp(0.04, 1.0),
+                      value: progress > 0 ? progress.clamp(0.04, 1.0) : 0.0,
                       minHeight: 5.h,
                       backgroundColor: isDark
                           ? Colors.white.withValues(alpha: 0.08)

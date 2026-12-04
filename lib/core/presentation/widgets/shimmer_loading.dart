@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 
 // ---------------------------------------------------------------------------
 // Core shimmer block
@@ -61,20 +62,25 @@ class ShimmerLoading extends StatelessWidget {
         : (isDark ? AppColors.slate700 : const Color(0xFFF8FAFC));
 
     final effectiveBaseColor = baseColor ?? defaultBaseColor;
+    final placeholder = Container(
+      width: width,
+      height: height,
+      decoration: ShapeDecoration(
+        color: effectiveBaseColor,
+        shape: shapeBorder,
+      ),
+    );
+
+    if (VowlMotion.shouldReduceMotion(context)) {
+      return RepaintBoundary(child: placeholder);
+    }
 
     return RepaintBoundary(
       child: Shimmer.fromColors(
         baseColor: effectiveBaseColor,
         highlightColor: highlightColor ?? defaultHighlightColor,
         period: const Duration(milliseconds: 1500),
-        child: Container(
-          width: width,
-          height: height,
-          decoration: ShapeDecoration(
-            color: effectiveBaseColor,
-            shape: shapeBorder,
-          ),
-        ),
+        child: placeholder,
       ),
     );
   }
@@ -240,95 +246,217 @@ class LeaderboardShimmerLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark
-              ? Colors.white.withValues(alpha: 0.08)
-              : AppTheme.borderLight);
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
 
     return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: 160.h),
-          // Portal podium
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
+          SizedBox(height: 8.h),
+
+          // 1. Header skeleton (title icon, Leaderboard title, sync countdown pill)
+          Row(
+            children: [
+              ShimmerLoading.rounded(width: 34.r, height: 34.r, borderRadius: 12),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        ShimmerLoading.rounded(
+                          width: 128.w,
+                          height: 20.h,
+                          borderRadius: 6,
+                        ),
+                        ShimmerLoading.rounded(
+                          width: 82.w,
+                          height: 22.h,
+                          borderRadius: 20,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 4.h),
+                    ShimmerLoading.rounded(
+                      width: 112.w,
+                      height: 11.h,
+                      borderRadius: 4,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          SizedBox(height: 14.h),
+
+          // 2. WeeklyLeagueRewardsBanner skeleton (top capsules + 4-tier prize grid)
+          Container(
+            padding: EdgeInsets.all(16.w),
+            decoration: BoxDecoration(
+              color: cardBg,
+              borderRadius: BorderRadius.circular(22.r),
+              border: Border.all(color: borderColor, width: 1.0),
+            ),
+            child: Column(
               children: [
-                _portalShimmer(70, 80), // 2nd
-                SizedBox(width: 12.w),
-                _portalShimmer(90, 100), // 1st
-                SizedBox(width: 12.w),
-                _portalShimmer(70, 80), // 3rd
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    ShimmerLoading.rounded(
+                      width: 132.w,
+                      height: 24.h,
+                      borderRadius: 10,
+                    ),
+                    ShimmerLoading.rounded(
+                      width: 100.w,
+                      height: 24.h,
+                      borderRadius: 10,
+                    ),
+                  ],
+                ),
+                SizedBox(height: 14.h),
+                Row(
+                  children: [
+                    for (int i = 0; i < 4; i++) ...[
+                      Expanded(
+                        child: ShimmerLoading.rounded(
+                          width: double.infinity,
+                          height: 58.h,
+                          borderRadius: 12,
+                        ),
+                      ),
+                      if (i < 3) SizedBox(width: 6.w),
+                    ],
+                  ],
+                ),
               ],
             ),
           ),
-          SizedBox(height: 48.h),
-          // Rankings list
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: 6,
-              itemBuilder: (context, index) => Padding(
-                padding: EdgeInsets.only(bottom: 12.h),
-                child: Container(
-                  height: 74.h,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 12.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: cardBg,
-                    borderRadius: BorderRadius.circular(20.r),
-                    border: Border.all(color: borderColor, width: 1.0),
-                  ),
-                  child: Row(
-                    children: [
-                      ShimmerLoading.rounded(
-                        width: 24.w,
-                        height: 16.h,
-                        borderRadius: 6,
+
+          SizedBox(height: 18.h),
+
+          // 3. Podium (Top 3) skeleton
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(child: _portalShimmer(82)),
+              SizedBox(width: 8.w),
+              Expanded(child: _portalShimmer(102, isFirst: true)),
+              SizedBox(width: 8.w),
+              Expanded(child: _portalShimmer(72)),
+            ],
+          ),
+
+          SizedBox(height: 12.h),
+
+          // 4. Sticky Current User Rank Card skeleton
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+            decoration: BoxDecoration(
+              color: cardBg,
+              borderRadius: BorderRadius.circular(22.r),
+              border: Border.all(color: borderColor, width: 1.0),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    ShimmerLoading.circular(width: 36.r, height: 36.r),
+                    SizedBox(width: 10.w),
+                    ShimmerLoading.circular(width: 36.r, height: 36.r),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ShimmerLoading.rounded(
+                            width: 84.w,
+                            height: 10.h,
+                            borderRadius: 4,
+                          ),
+                          SizedBox(height: 5.h),
+                          ShimmerLoading.rounded(
+                            width: 124.w,
+                            height: 14.h,
+                            borderRadius: 6,
+                          ),
+                        ],
                       ),
-                      SizedBox(width: 14.w),
-                      ShimmerLoading.circular(width: 44.r, height: 44.r),
-                      SizedBox(width: 14.w),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            ShimmerLoading.rounded(
-                              width: 110.w,
-                              height: 14.h,
-                              borderRadius: 6,
-                            ),
-                            SizedBox(height: 6.h),
-                            ShimmerLoading.rounded(
-                              width: 70.w,
-                              height: 10.h,
-                              borderRadius: 4,
-                            ),
-                          ],
-                        ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 10.h),
+                ShimmerLoading.rounded(
+                  width: double.infinity,
+                  height: 5.h,
+                  borderRadius: 3,
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(height: 14.h),
+
+          // 5. Rankings list skeleton (matches LeaderboardRankTile 22.r geometry)
+          ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: 4,
+            itemBuilder: (context, index) => Padding(
+              padding: EdgeInsets.only(bottom: 10.h),
+              child: Container(
+                height: 70.h,
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.cardCompact,
+                  vertical: 12.h,
+                ),
+                decoration: BoxDecoration(
+                  color: cardBg,
+                  borderRadius: BorderRadius.circular(22.r),
+                  border: Border.all(color: borderColor, width: 1.0),
+                ),
+                child: Row(
+                  children: [
+                    ShimmerLoading.rounded(
+                      width: 32.w,
+                      height: 18.h,
+                      borderRadius: 6,
+                    ),
+                    SizedBox(width: 12.w),
+                    ShimmerLoading.circular(width: 36.r, height: 36.r),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ShimmerLoading.rounded(
+                            width: 110.w,
+                            height: 13.h,
+                            borderRadius: 6,
+                          ),
+                          SizedBox(height: 5.h),
+                          ShimmerLoading.rounded(
+                            width: 68.w,
+                            height: 10.h,
+                            borderRadius: 4,
+                          ),
+                        ],
                       ),
-                      ShimmerLoading.rounded(
-                        width: 50.w,
-                        height: 20.h,
-                        borderRadius: 10,
-                      ),
-                    ],
-                  ),
+                    ),
+                    ShimmerLoading.rounded(
+                      width: 58.w,
+                      height: 24.h,
+                      borderRadius: 10,
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -338,13 +466,18 @@ class LeaderboardShimmerLoading extends StatelessWidget {
     );
   }
 
-  Widget _portalShimmer(double w, double h) {
+  Widget _portalShimmer(double h, {bool isFirst = false}) {
+    final avatarSize = isFirst ? 62.r : 50.r;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        ShimmerLoading.circular(width: 50.r, height: 50.r),
-        SizedBox(height: 12.h),
-        ShimmerLoading.rounded(width: w.r, height: h.r, borderRadius: 20),
+        ShimmerLoading.circular(width: avatarSize, height: avatarSize),
+        SizedBox(height: 8.h),
+        ShimmerLoading.rounded(
+          width: double.infinity,
+          height: h.h,
+          borderRadius: 20,
+        ),
       ],
     );
   }
@@ -375,107 +508,59 @@ class HomeShimmerLoading extends StatelessWidget {
     return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: MediaQuery.of(context).padding.top + 16.h),
 
-            // 1. Hero Header (CommandPod) Shimmer
+            // 1. Hero Header (Avatar + Identity + Trio HUD) Shimmer
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ShimmerLoading.rounded(
-                      height: 12.h,
-                      width: 110.w,
-                      borderRadius: 6,
-                    ),
-                    SizedBox(height: 8.h),
-                    ShimmerLoading.rounded(
-                      height: 24.h,
-                      width: 170.w,
-                      borderRadius: 8,
-                    ),
-                  ],
+                ShimmerLoading.circular(width: 56.r, height: 56.r),
+                SizedBox(width: 11.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ShimmerLoading.rounded(
+                        height: 11.h,
+                        width: 78.w,
+                        borderRadius: 5,
+                      ),
+                      SizedBox(height: 5.h),
+                      ShimmerLoading.rounded(
+                        height: 20.h,
+                        width: 118.w,
+                        borderRadius: 6,
+                      ),
+                      SizedBox(height: 5.h),
+                      ShimmerLoading.rounded(
+                        height: 11.h,
+                        width: 132.w,
+                        borderRadius: 5,
+                      ),
+                    ],
+                  ),
                 ),
-                ShimmerLoading.circular(width: 48.r, height: 48.r),
+                SizedBox(width: 8.w),
+                ShimmerLoading.rounded(
+                  width: 124.w,
+                  height: 38.h,
+                  borderRadius: 20,
+                ),
               ],
             ),
-            SizedBox(height: 24.h),
+            SizedBox(height: 16.h),
 
-            // 2. Continue Learning Card Shimmer
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(22.r),
-              decoration: BoxDecoration(
-                color: cardBg,
-                borderRadius: BorderRadius.circular(28.r),
-                border: Border.all(color: borderColor),
-                boxShadow: [
-                  BoxShadow(
-                    color: isDark
-                        ? Colors.black.withValues(alpha: 0.25)
-                        : AppColors.indigo500.withValues(alpha: 0.08),
-                    blurRadius: 24,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      ShimmerLoading.circular(width: 40.r, height: 40.r),
-                      ShimmerLoading.rounded(
-                        width: 90.w,
-                        height: 24.h,
-                        borderRadius: 12.r,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 20.h),
-                  ShimmerLoading.rounded(
-                    width: 175.w,
-                    height: 24.h,
-                    borderRadius: 8.r,
-                  ),
-                  SizedBox(height: 20.h),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            ShimmerLoading.rounded(
-                              width: 110.w,
-                              height: 12.h,
-                              borderRadius: 4.r,
-                            ),
-                            SizedBox(height: 10.h),
-                            ShimmerLoading.rounded(
-                              width: double.infinity,
-                              height: 8.h,
-                              borderRadius: 4.r,
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: 16.w),
-                      ShimmerLoading.circular(width: 44.r, height: 44.r),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 24.h),
+            // 2. Continue Learning Card Shimmer (shared 1:1 layout)
+            const ContinueLearningCardSkeleton(),
+            SizedBox(height: 14.h),
+
+            // 2.5 Daily Words Sprint Card Shimmer
+            ShimmerLoading.rounded(height: 70.h, borderRadius: 22),
+            SizedBox(height: 14.h),
 
             // 3. 4-Card Unified Stats Row Shimmer (Streak | Coins | Badges | Rank)
             Container(
@@ -484,7 +569,9 @@ class HomeShimmerLoading extends StatelessWidget {
               decoration: BoxDecoration(
                 color: cardBg,
                 borderRadius: BorderRadius.circular(22.r),
-                border: Border.all(color: borderColor),
+                border: Border.all(
+                  color: isDark ? borderColor : AppColors.slate200,
+                ),
               ),
               child: Row(
                 children: [
@@ -549,7 +636,7 @@ class HomeShimmerLoading extends StatelessWidget {
             SizedBox(height: 24.h),
 
             // 5. Global Progress Card Shimmer
-            ShimmerLoading.rounded(height: 90.h, borderRadius: 20),
+            ShimmerLoading.rounded(height: 112.h, borderRadius: 22),
             SizedBox(height: 40.h),
           ],
         ),
@@ -716,6 +803,134 @@ class ProfileShimmerLoading extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Shared skeleton matching `ContinueLearningCard` geometry and tokens 1:1.
+///
+/// Used by both [HomeShimmerLoading] and `ContinueLearningCard.shimmer()` so
+/// initial feed load and card-level loading never flash mismatched proportions.
+class ContinueLearningCardSkeleton extends StatelessWidget {
+  const ContinueLearningCardSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
+    final borderColor = isMidnight
+        ? Colors.white.withValues(alpha: 0.12)
+        : (isDark ? Colors.white.withValues(alpha: 0.08) : tokens.border);
+
+    return RepaintBoundary(
+      child: Container(
+        width: double.infinity,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: tokens.surface,
+          gradient: isDark
+              ? LinearGradient(
+                  colors: isMidnight
+                      ? const [Color(0xFF0B0F19), Color(0xFF060910)]
+                      : const [Color(0xFF131A29), Color(0xFF0D1320)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )
+              : null,
+          borderRadius: BorderRadius.circular(22.r),
+          border: Border.all(color: borderColor, width: 1.0),
+        ),
+        child: Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(16.w, 14.h, 14.w, 14.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ShimmerLoading.rounded(
+                    width: 96.w,
+                    height: 22.h,
+                    borderRadius: 100.r,
+                  ),
+                  ShimmerLoading.rounded(
+                    width: 88.w,
+                    height: 22.h,
+                    borderRadius: 100.r,
+                  ),
+                ],
+              ),
+              SizedBox(height: 10.h),
+              ShimmerLoading.rounded(
+                width: 164.w,
+                height: 20.h,
+                borderRadius: 6.r,
+              ),
+              SizedBox(height: 5.h),
+              ShimmerLoading.rounded(
+                width: 210.w,
+                height: 13.h,
+                borderRadius: 4.r,
+              ),
+              SizedBox(height: 12.h),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? Colors.white.withValues(alpha: 0.035)
+                      : tokens.surfaceVariant,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.06)
+                        : tokens.borderSubtle,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              ShimmerLoading.rounded(
+                                width: 88.w,
+                                height: 12.h,
+                                borderRadius: 4.r,
+                              ),
+                              ShimmerLoading.rounded(
+                                width: 32.w,
+                                height: 12.h,
+                                borderRadius: 4.r,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 6.h),
+                          ShimmerLoading.rounded(
+                            width: double.infinity,
+                            height: 6.h,
+                            borderRadius: 100.r,
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    ShimmerLoading.rounded(
+                      width: 74.w,
+                      height: 32.h,
+                      borderRadius: 12.r,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

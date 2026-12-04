@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -5,7 +6,7 @@ import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
@@ -26,6 +27,7 @@ class LeaderboardOvertakeHud extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -34,8 +36,13 @@ class LeaderboardOvertakeHud extends StatelessWidget {
     if (myIndex == -1) return const SizedBox.shrink();
 
     final myRank = myIndex + 1;
-    final contrastColor = Theme.of(context).colorScheme.onSurface;
-    final secondaryTextColor = isDark ? Colors.white60 : AppColors.slate500;
+    final contrastColor = tokens.textPrimary;
+    final secondaryTextColor = tokens.textSecondary;
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final goldGraphic =
+        isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final flameInk = isDark ? const Color(0xFFFB923C) : const Color(0xFFEA580C);
 
     // -------------------------------------------------------------------------
     // Case 1: Current User is Rank 1 (Championship Defense Card)
@@ -48,33 +55,31 @@ class LeaderboardOvertakeHud extends StatelessWidget {
         ),
         child: GlassTile(
           padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-          borderRadius: BorderRadius.circular(24.r),
+          borderRadius: BorderRadius.circular(22.r),
           blur: 0,
           borderColor: isMidnight
-              ? Colors.white.withValues(alpha: 0.12)
-              : (isDark
-                    ? const Color(0xFFF59E0B).withValues(alpha: 0.25)
-                    : const Color(0xFFF59E0B).withValues(alpha: 0.35)),
-          color: isMidnight
-              ? AppColors.midnightSurface
-              : (isDark ? const Color(0xFF131A29) : Colors.white),
+              ? tokens.border
+              : goldGraphic.withValues(alpha: isDark ? 0.30 : 0.45),
+          color: tokens.surface,
           borderWidth: 1.0,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Row(
                 children: [
-                  // Rank 1 Gold Emblem
+                  // Rank 1 Gold Emblem (Matches #1 avatar border gold gradient)
                   Container(
-                    width: 36.w,
-                    height: 36.w,
+                    width: 36.r,
+                    height: 36.r,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFFF59E0B), Color(0xFFD97706)],
+                        colors: AppColors.goldGradient,
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
                       ),
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.35),
                         width: 1,
                       ),
                     ),
@@ -86,6 +91,13 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
+                          shadows: const [
+                            Shadow(
+                              color: AppColors.goldShadow,
+                              offset: Offset(0, 1),
+                              blurRadius: 2,
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -95,7 +107,7 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                     photoUrl: currentUser.photoUrl,
                     size: 36.r,
                     border: Border.all(
-                      color: const Color(0xFFF59E0B).withValues(alpha: 0.4),
+                      color: goldGraphic.withValues(alpha: 0.70),
                       width: 1.5,
                     ),
                   ),
@@ -108,10 +120,10 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                           isWeekly ? 'LEAGUE LEADER' : 'ALL-TIME LEADER',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 9.sp,
+                            fontSize: 10.5.sp,
                             fontWeight: FontWeight.w900,
-                            color: const Color(0xFFF59E0B),
-                            letterSpacing: 1.3,
+                            color: goldInk,
+                            letterSpacing: 1.1,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -137,7 +149,11 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                       vertical: 5.h,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                      gradient: const LinearGradient(
+                        colors: AppColors.goldGradient,
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Row(
@@ -146,16 +162,30 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                         Icon(
                           LucideIcons.trophy,
                           size: 12.sp,
-                          color: const Color(0xFFF59E0B),
+                          color: Colors.white,
+                          shadows: const [
+                            Shadow(
+                              color: AppColors.goldShadow,
+                              offset: Offset(0, 1),
+                              blurRadius: 2,
+                            ),
+                          ],
                         ),
                         SizedBox(width: 4.w),
                         Text(
                           'Defending',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 10.sp,
+                            fontSize: 10.5.sp,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFFF59E0B),
+                            color: Colors.white,
+                            shadows: const [
+                              Shadow(
+                                color: AppColors.goldShadow,
+                                offset: Offset(0, 1),
+                                blurRadius: 2,
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -164,12 +194,12 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 12.h),
-              // Full Gold Progress Bar (Solid championship amber)
+              // Full Gold Progress Bar (Solid single accent, no 2-color gradient)
               Container(
                 height: 6.h,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF59E0B),
+                  color: goldGraphic,
                   borderRadius: BorderRadius.circular(3.r),
                 ),
               ),
@@ -184,9 +214,9 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                           : 'Rank 1 · All-Time Legend',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.sp,
+                        fontSize: 10.5.sp,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white70 : AppColors.slate700,
+                        color: tokens.textPrimary,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -201,16 +231,16 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                           'Keep practicing daily',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 10.sp,
+                            fontSize: 10.5.sp,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFFF59E0B),
+                            color: isDark ? goldInk : secondaryTextColor,
                           ),
                         ),
                         SizedBox(width: 3.w),
                         Icon(
                           LucideIcons.flame,
-                          size: 11.sp,
-                          color: const Color(0xFFF59E0B),
+                          size: 12.sp,
+                          color: flameInk,
                         ),
                       ],
                     ),
@@ -234,13 +264,13 @@ class LeaderboardOvertakeHud extends StatelessWidget {
     final rivalScore = isWeekly
         ? rivalAhead.currentWeeklyExp
         : rivalAhead.totalExp;
-    final xpDiff = (rivalScore - myScore).clamp(1, 999999);
+    final xpDiff = math.max(1, rivalScore - myScore);
     final rivalName = rivalAhead.safeDisplayName;
 
-    // Relative progress toward rival's score
-    final progress = rivalScore > 0
-        ? (myScore / rivalScore).clamp(0.08, 0.98)
-        : 0.5;
+    // Relative progress toward rival's score (strictly 0.0 when myScore <= 0)
+    final progress = (myScore > 0 && rivalScore > 0)
+        ? (myScore / rivalScore).clamp(0.04, 0.98)
+        : 0.0;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -249,16 +279,12 @@ class LeaderboardOvertakeHud extends StatelessWidget {
       ),
       child: GlassTile(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-        borderRadius: BorderRadius.circular(24.r),
+        borderRadius: BorderRadius.circular(22.r),
         blur: 0,
         borderColor: isMidnight
-            ? Colors.white.withValues(alpha: 0.12)
-            : (isDark
-                  ? AppColors.indigo500.withValues(alpha: 0.3)
-                  : AppColors.indigo500.withValues(alpha: 0.2)),
-        color: isMidnight
-            ? AppColors.midnightSurface
-            : (isDark ? const Color(0xFF131A29) : Colors.white),
+            ? tokens.border
+            : indigoInk.withValues(alpha: isDark ? 0.30 : 0.22),
+        color: tokens.surface,
         borderWidth: 1.0,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -267,12 +293,10 @@ class LeaderboardOvertakeHud extends StatelessWidget {
               children: [
                 // Target Rank Circle
                 Container(
-                  width: 36.w,
-                  height: 36.w,
+                  width: 36.r,
+                  height: 36.r,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppColors.indigo500, AppColors.blue500],
-                    ),
+                    color: AppColors.indigo600,
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: Colors.white.withValues(alpha: 0.25),
@@ -303,7 +327,7 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                   photoUrl: rivalAhead.photoUrl,
                   size: 36.r,
                   border: Border.all(
-                    color: AppColors.indigo500.withValues(alpha: 0.4),
+                    color: indigoInk.withValues(alpha: 0.4),
                     width: 1.5,
                   ),
                 ),
@@ -315,24 +339,24 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                     children: [
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Text(
                           isWeekly
                               ? 'NEXT TARGET · OVERTAKE'
                               : 'NEXT TARGET · GLOBAL RANK',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 9.sp,
+                            fontSize: 10.5.sp,
                             fontWeight: FontWeight.w900,
                             color: secondaryTextColor,
-                            letterSpacing: 1.3,
+                            letterSpacing: 1.0,
                           ),
                           maxLines: 1,
                         ),
                       ),
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Text(
                           rivalName,
                           style: TextStyle(
@@ -349,47 +373,52 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                 ),
                 SizedBox(width: 8.w),
                 // High-Energy Sprint CTA Pill
-                Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: () {
-                      if (di.sl.isRegistered<HapticService>()) {
-                        di.sl<HapticService>().light();
-                      }
-                      onOvertakeTap();
-                    },
-                    borderRadius: BorderRadius.circular(10.r),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12.w,
-                        vertical: 7.h,
-                      ),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [AppColors.indigo500, Color(0xFF4F46E5)],
+                Semantics(
+                  button: true,
+                  label: 'Sprint quests to overtake $rivalName',
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: () {
+                        try {
+                          if (di.sl.isRegistered<HapticService>()) {
+                            di.sl<HapticService>().light();
+                          }
+                        } catch (_) {}
+                        onOvertakeTap();
+                      },
+                      borderRadius: BorderRadius.circular(10.r),
+                      child: Container(
+                        constraints: BoxConstraints(minHeight: 36.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 7.h,
                         ),
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'Sprint',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w900,
-                              color: Colors.white,
-                              letterSpacing: 0.3,
+                        decoration: BoxDecoration(
+                          color: AppColors.indigo600,
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'Sprint',
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 11.sp,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                                letterSpacing: 0.3,
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 3.w),
-                          Icon(
-                            LucideIcons.zap,
-                            size: 12.sp,
-                            color: Colors.white,
-                          ),
-                        ],
+                            SizedBox(width: 3.w),
+                            Icon(
+                              LucideIcons.zap,
+                              size: 12.sp,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -398,36 +427,27 @@ class LeaderboardOvertakeHud extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             // Progress Bar (You vs Target)
-            Stack(
-              children: [
-                Container(
-                  height: 6.h,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : Colors.black.withValues(alpha: 0.03),
-                    borderRadius: BorderRadius.circular(3.r),
-                  ),
-                ),
-                TweenAnimationBuilder<double>(
+            ClipRRect(
+              borderRadius: BorderRadius.circular(3.r),
+              child: SizedBox(
+                height: 6.h,
+                width: double.infinity,
+                child: TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0.0, end: progress),
                   duration: const Duration(milliseconds: 800),
                   curve: Curves.easeOutCubic,
                   builder: (context, value, _) {
-                    return FractionallySizedBox(
-                      widthFactor: value,
-                      child: Container(
-                        height: 6.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.indigo500,
-                          borderRadius: BorderRadius.circular(3.r),
-                        ),
-                      ),
+                    return LinearProgressIndicator(
+                      value: value,
+                      minHeight: 6.h,
+                      backgroundColor: isDark
+                          ? Colors.white.withValues(alpha: 0.12)
+                          : AppColors.slate200,
+                      valueColor: AlwaysStoppedAnimation<Color>(indigoInk),
                     );
                   },
                 ),
-              ],
+              ),
             ),
             SizedBox(height: 6.h),
             Row(
@@ -439,8 +459,8 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                     children: [
                       Icon(
                         LucideIcons.zap,
-                        size: 11.sp,
-                        color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+                        size: 12.sp,
+                        color: indigoInk,
                       ),
                       SizedBox(width: 3.w),
                       Flexible(
@@ -448,9 +468,9 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                           '+$xpDiff XP to take Rank #$rivalRank',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 10.sp,
+                            fontSize: 10.5.sp,
                             fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white70 : AppColors.slate700,
+                            color: tokens.textPrimary,
                           ),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -472,19 +492,17 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                                   : 'Keep climbing'),
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 10.sp,
+                          fontSize: 10.5.sp,
                           fontWeight: FontWeight.w800,
-                          color: isDark
-                              ? AppColors.indigo400
-                              : AppColors.indigo600,
+                          color: indigoInk,
                         ),
                       ),
                       if (xpDiff > 150) ...[
                         SizedBox(width: 3.w),
                         Icon(
                           LucideIcons.flame,
-                          size: 11.sp,
-                          color: IllustrationColors.warmOrange,
+                          size: 12.sp,
+                          color: flameInk,
                         ),
                       ],
                     ],

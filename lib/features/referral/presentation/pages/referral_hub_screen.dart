@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/features/referral/data/repositories/referral_repository_impl.dart';
 import 'package:vowl/features/referral/domain/repositories/referral_repository.dart';
 import 'package:vowl/features/referral/presentation/bloc/referral_cubit.dart';
 import 'package:vowl/features/referral/presentation/bloc/referral_state.dart';
@@ -43,7 +46,10 @@ class ReferralHubScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) {
-        final cubit = ReferralCubit(repository: di.sl<ReferralRepository>());
+        final repo = di.sl.isRegistered<ReferralRepository>()
+            ? di.sl<ReferralRepository>()
+            : ReferralRepositoryImpl();
+        final cubit = ReferralCubit(repository: repo);
         final authState = context.read<AuthBloc>().state;
         if (authState.status == AuthStatus.authenticated &&
             authState.user != null) {
@@ -77,6 +83,16 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
   void initState() {
     super.initState();
     _selectedTab = widget.initialTab.clamp(0, 1);
+  }
+
+  bool _hasUnclaimedPastMonth(UserEntity user) {
+    final now = DateTime.now().toUtc();
+    final prevYear = now.month == 1 ? now.year - 1 : now.year;
+    final prevMonth = now.month == 1 ? 12 : now.month - 1;
+    final prevMonthKey = '$prevYear-${prevMonth.toString().padLeft(2, '0')}';
+    return user.currentReferralMonthKey == prevMonthKey &&
+        user.monthlyReferralsCount > 0 &&
+        !user.claimedAmbassadorRewardMonthKeys.contains(prevMonthKey);
   }
 
   void _checkAutoClaim(UserEntity user) {
@@ -148,7 +164,9 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
     return ScaleButton(
       onTap: () {
         if (_selectedTab == index) return;
-        di.sl<HapticService>().selection();
+        if (di.sl.isRegistered<HapticService>()) {
+          di.sl<HapticService>().selection();
+        }
         setState(() => _selectedTab = index);
       },
       child: AnimatedContainer(
@@ -181,8 +199,8 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
                   icon,
                   size: 15.r,
                   color: isSelected
-                      ? (isDark ? Colors.white : AppColors.indigo500)
-                      : (isDark ? Colors.white54 : AppColors.slate500),
+                      ? (isDark ? Colors.white : AppColors.indigo600)
+                      : (isDark ? Colors.white70 : AppColors.slate600),
                 ),
                 SizedBox(width: 6.w),
                 Text(
@@ -193,7 +211,7 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
                     fontWeight: isSelected ? FontWeight.w900 : FontWeight.w700,
                     color: isSelected
                         ? (isDark ? Colors.white : AppColors.slate900)
-                        : (isDark ? Colors.white54 : AppColors.slate600),
+                        : (isDark ? Colors.white70 : AppColors.slate700),
                   ),
                 ),
               ],
@@ -239,8 +257,19 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
             color: textPrimary,
           ),
           onPressed: () {
-            di.sl<HapticService>().light();
-            Navigator.of(context).pop();
+            if (di.sl.isRegistered<HapticService>()) {
+              di.sl<HapticService>().light();
+            }
+            final router = GoRouter.maybeOf(context);
+            if (router != null) {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(AppRouter.homeRoute);
+              }
+            } else {
+              Navigator.of(context).maybePop();
+            }
           },
         ),
         title: Text(
@@ -410,10 +439,11 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
                                 .read<ReferralCubit>()
                                 .claimMonthlyCupReward(user),
                             isClaimingPastMonth: state.isClaimingCupReward,
-                            hasUnclaimedPastMonth:
-                                user.activeMonthlyReferralsCount > 0,
+                            hasUnclaimedPastMonth: _hasUnclaimedPastMonth(user),
                             onInviteTap: () {
-                              di.sl<HapticService>().selection();
+                              if (di.sl.isRegistered<HapticService>()) {
+                                di.sl<HapticService>().selection();
+                              }
                               setState(() => _selectedTab = 0);
                             },
                           ),
@@ -586,7 +616,9 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
             errorMessage: state.claimError,
             onClaim: (code) async {
               await cubit.claimCode(code, user);
-              if (cubit.state.claimSuccess != null && dialogCtx.mounted) {
+              if (!cubit.isClosed &&
+                  cubit.state.claimSuccess != null &&
+                  dialogCtx.mounted) {
                 Navigator.of(dialogCtx).pop();
               }
             },

@@ -210,6 +210,7 @@ void main() {
     ThemeData? theme,
     double fontScale = 1.0,
     Size screenSize = const Size(390, 844),
+    TextDirection textDirection = TextDirection.ltr,
   }) {
     return ScreenUtilInit(
       designSize: const Size(390, 844),
@@ -223,6 +224,12 @@ void main() {
           theme: (theme ?? AppTheme.lightTheme).copyWith(
             splashFactory: InkRipple.splashFactory,
           ),
+          builder: textDirection == TextDirection.rtl
+              ? (_, appChild) => Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: appChild!,
+                  )
+              : null,
           home: BlocProvider<AuthBloc>.value(
             value: mockAuthBloc,
             child: LeaderboardScreen(
@@ -618,7 +625,10 @@ void main() {
       (tester) async {
         tester.view.physicalSize = const Size(320 * 2, 568 * 2);
         tester.view.devicePixelRatio = 2.0;
-        addTearDown(() => tester.view.resetPhysicalSize());
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
 
         await tester.pumpWidget(
           buildTestWidget(screenSize: const Size(320, 568)),
@@ -636,7 +646,10 @@ void main() {
       (tester) async {
         tester.view.physicalSize = const Size(800 * 1.5, 1280 * 1.5);
         tester.view.devicePixelRatio = 1.5;
-        addTearDown(() => tester.view.resetPhysicalSize());
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
 
         await tester.pumpWidget(
           buildTestWidget(screenSize: const Size(800, 1280)),
@@ -677,5 +690,177 @@ void main() {
       expect(find.byType(LeaderboardScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+  });
+
+  group('Group 10: Production Audit Regressions', () {
+    testWidgets(
+      'does not truncate last ranked user when currentUser is injected',
+      (tester) async {
+        final injectedUser = UserEntity(
+          id: 'injected_tail_user',
+          email: 'injected@vowl.app',
+          displayName: 'Injected Contender',
+          totalExp: 2000,
+          dailyXpHistory: {todayKey: 2000},
+          currentStreak: 2,
+          completedLevels: const {'reading': [1, 2]},
+        );
+        final serverUsersWithoutCurrent = testUsersList.take(5).toList();
+
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(injectedUser));
+        when(
+          () => mockLeaderboardBloc.state,
+        ).thenReturn(LeaderboardLoaded(serverUsersWithoutCurrent, now));
+
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        final verticalScrollable = find
+            .descendant(
+              of: find.byType(CustomScrollView),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        final fionaFinder = find.descendant(
+          of: find.byType(SliverList),
+          matching: find.text('Fiona Swift'),
+        );
+        final injectedFinder = find.descendant(
+          of: find.byType(SliverList),
+          matching: find.text('Injected Contender'),
+        );
+
+        await tester.scrollUntilVisible(
+          fionaFinder,
+          150.0,
+          scrollable: verticalScrollable,
+        );
+        expect(fionaFinder, findsOneWidget);
+
+        await tester.scrollUntilVisible(
+          injectedFinder,
+          150.0,
+          scrollable: verticalScrollable,
+        );
+        expect(injectedFinder, findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'renders 0.0 progress bars without fake fill when user has 0 XP',
+      (tester) async {
+        final zeroXpUser = UserEntity(
+          id: 'zero_xp_user',
+          email: 'zero@vowl.app',
+          displayName: 'Zero Learner',
+          totalExp: 0,
+          dailyXpHistory: const {},
+          currentStreak: 0,
+          completedLevels: const {},
+        );
+        final topFive = testUsersList.take(5).toList();
+
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(zeroXpUser));
+        when(
+          () => mockLeaderboardBloc.state,
+        ).thenReturn(LeaderboardLoaded(topFive, now));
+
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        final indicators = tester
+            .widgetList<LinearProgressIndicator>(
+              find.byType(LinearProgressIndicator),
+            )
+            .toList();
+        expect(indicators, isNotEmpty);
+        for (final indicator in indicators) {
+          expect(indicator.value, 0.0);
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'renders cleanly in RTL layout at 320x568 with 1.3x font scale',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestWidget(
+            showBackButton: true,
+            screenSize: const Size(320, 568),
+            fontScale: 1.3,
+            textDirection: TextDirection.rtl,
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        await tester.drag(
+          find.byType(CustomScrollView),
+          const Offset(0, -350),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.byType(LeaderboardScreen), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'RivalChallengeSheet displays Tied XP instead of +0 XP Gap when tied at 0 XP',
+      (tester) async {
+        final tiedRival = UserEntity(
+          id: 'tied_rival_0xp',
+          email: 'tiedrival@vowl.app',
+          displayName: 'RivalOne Zero',
+          totalExp: 0,
+          dailyXpHistory: const {},
+          currentStreak: 5,
+          completedLevels: const {},
+        );
+        final tiedMe = UserEntity(
+          id: 'tied_me_0xp',
+          email: 'tiedme@vowl.app',
+          displayName: 'MeTwo Zero',
+          totalExp: 0,
+          dailyXpHistory: const {},
+          currentStreak: 2,
+          completedLevels: const {},
+        );
+
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(tiedMe));
+        when(
+          () => mockLeaderboardBloc.state,
+        ).thenReturn(LeaderboardLoaded([tiedRival, tiedMe], now));
+
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, -180));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        final rivalFirstName = find.text('RivalOne');
+        expect(rivalFirstName, findsOneWidget);
+        await tester.tap(rivalFirstName);
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        expect(find.byType(RivalChallengeSheet), findsOneWidget);
+        expect(find.text('Head-to-Head Comparison'), findsOneWidget);
+        expect(find.text('Tied XP'), findsOneWidget);
+        expect(find.text('+0 XP Gap'), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }

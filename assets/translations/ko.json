@@ -83,7 +83,8 @@
     "today": "오늘",
     "total_experience": "총 경력",
     "upcoming_milestones_header": "다가오는 이정표",
-    "your_balance": "잔액: {0}"
+    "your_balance": "잔액: {0}",
+    "completed": "완료됨"
   },
   "auth": {
     "and": "그리고",
@@ -167,7 +168,15 @@
     "verified_confirmation_semantic": "이메일이 인증되었는지 확인하세요",
     "verify_email_description": "저희가 인증 링크를 귀하의 이메일로 보냈습니다. 계정을 인증하려면 링크를 클릭해 주세요.",
     "verify_email_icon_label": "이메일 확인",
-    "verify_email_title": "받은 편지함을 확인하세요"
+    "verify_email_title": "받은 편지함을 확인하세요",
+    "cannot_open_email_app": "이메일 앱을 열 수 없습니다. 받은 편지함을 직접 확인해 주세요.",
+    "open_email_app": "이메일 앱 열기",
+    "open_email_app_semantic": "기본 이메일 앱 열기",
+    "password_reset_sent": "비밀번호 재설정 링크가 이메일로 전송되었습니다.",
+    "sending_verification_link": "인증 링크를 보내는 중...",
+    "stream_error": "계정을 동기화하는 동안 연결이 끊겼습니다. 다시 시도해 주세요.",
+    "verification_link_sent_badge": "받은 편지함으로 인증 링크가 전송되었습니다!",
+    "verification_send_failed_badge": "자동 전송에 실패했습니다. 아래 재전송을 눌러 주세요."
   },
   "auth_companion": {
     "default_forgot": "다시 제자리로 돌아가자.",
@@ -243,30 +252,30 @@
   "category_map": {
     "cheer_boom": "레벨 {} 준비됐나요? 출발!",
     "cheer_breathtaking": "레벨 {} 도전 시간!",
+    "cheer_do_this": "함께 해봐요!",
     "cheer_genius": "레벨 {}, 출발!",
+    "cheer_got_this": "넌 할 수 있어!",
+    "cheer_here_we_go": "레벨 {}, 출발!",
     "cheer_impressed": "{} 준비 완료!",
+    "cheer_looking_good": "좋아요! 시작해 볼까요!",
     "cheer_magic": "좋아요! 시작해 볼까요!",
     "cheer_momentum": "좋은 흐름이에요! 계속 가봐요!",
+    "cheer_next_up": "잘했어요! 다음은 레벨 {}!",
+    "cheer_on_a_roll": "좋은 흐름이에요! 계속 가봐요!",
+    "cheer_ready": "레벨 {} 준비됐나요? 출발!",
     "cheer_rock": "훌륭해요! 다음 레벨이 기다려요!",
     "cheer_smart": "잘했어요! 다음은 레벨 {}!",
+    "cheer_time_for": "레벨 {} 도전 시간!",
     "cheer_unstoppable": "넌 할 수 있어!",
+    "cheer_waiting": "훌륭해요! 다음 레벨이 기다려요!",
     "cheer_winning": "함께 해봐요!",
+    "cheer_with_you": "{} 준비 완료!",
     "default_companion_name": "동반자",
     "first_level_greeting": "안녕! 나는 {}(이)야. 레벨 1 시작하자!",
     "golden_keys_label": "황금 열쇠, {0} 열쇠",
     "mascot_marker_action": "마스코트에게 환호를 받아라",
     "master_previous_levels": "잠금 해제를 위해 이전 레벨을 마스터하세요",
-    "star_vault_label": "스타 볼트, {0} 개의 별",
-    "cheer_do_this": "함께 해봐요!",
-    "cheer_got_this": "넌 할 수 있어!",
-    "cheer_here_we_go": "레벨 {}, 출발!",
-    "cheer_looking_good": "좋아요! 시작해 볼까요!",
-    "cheer_next_up": "잘했어요! 다음은 레벨 {}!",
-    "cheer_on_a_roll": "좋은 흐름이에요! 계속 가봐요!",
-    "cheer_ready": "레벨 {} 준비됐나요? 출발!",
-    "cheer_time_for": "레벨 {} 도전 시간!",
-    "cheer_waiting": "훌륭해요! 다음 레벨이 기다려요!",
-    "cheer_with_you": "{} 준비 완료!"
+    "star_vault_label": "스타 볼트, {0} 개의 별"
   },
   "coin_history": {
     "ad_reward": "광고 보상",
@@ -300,7 +309,11 @@
     "spin_reward": "스핀 보상",
     "streak_milestone_reward": "연속 기록 이정표 ({})",
     "vip_gift": "VIP 선물",
-    "weekly_league_reward": "주간 리그 보상"
+    "weekly_league_reward": "주간 리그 보상",
+    "arena_duel_perfect": "1v1 아레나 퍼펙트 승리 보상",
+    "badge_reward": "배지 보상",
+    "trophy_reward": "트로피 보상 – {0}",
+    "trophy_reward_default": "트로피 보상"
   },
   "common": {
     "all": "모두",
@@ -352,7 +365,12 @@
     "translate": "번역하다",
     "xp_suffix": "XP",
     "yes": "예",
-    "skip": "건너뛰기"
+    "skip": "건너뛰기",
+    "edit": "편집",
+    "network_offline_banner": "인터넷 연결이 없습니다. 네트워크를 확인한 후 다시 시도해 주세요.",
+    "pause": "일시 정지",
+    "quit_to_map": "지도로 나가기",
+    "share": "공유"
   },
   "connectivity": {
     "go_premium": "프리미엄으로 오프라인에서 플레이",
@@ -381,6 +399,20 @@
     "watch_ad_cached_desc": "기기에 저장됨 · 오프라인 재생",
     "watch_ad_continue": "광고 시청 시 +3 레벨",
     "no_internet_title": "연결 끊김"
+  },
+  "daily_challenges": {
+    "checking": "Checking...",
+    "completed_desc": "You solved today's daily challenge!",
+    "load_error": "Unable to load today's challenge",
+    "practice": "PRACTICE",
+    "practice_another": "Practice Another Word",
+    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
+    "practice_complete_title": "Practice Complete!",
+    "practice_done_desc": "Great stroke practice! Ready for more?",
+    "practice_mode": "Practice Mode",
+    "rewards_earned": "Rewards Earned",
+    "streak_count": "{0} Day Streak",
+    "target_word": "Target"
   },
   "daily_words": {
     "come_back_tomorrow": "잘했어요! 당신은 {} 수업을 마쳤습니다.",
@@ -445,7 +477,9 @@
     "watch_ad_button": "광고를 보고 {} 코인을 얻으세요",
     "ways_to_earn": "수익을 올리는 방법",
     "where_to_spend": "어디에서 쓸지",
-    "hints_unlimited": "무제한 힌트"
+    "hints_unlimited": "무제한 힌트",
+    "adventure_store_subtitle": "마스터리, 지혜의 두루마리 등을 구매하세요",
+    "treasury_title": "Vowl 보물창고"
   },
   "error": {
     "return_to_base": "기지로 복귀",
@@ -939,7 +973,26 @@
     "unlock_final_2_levels": "마지막 2단계를 잠금 해제하세요!",
     "unlock_final_level": "최종 레벨 잠금 해제!",
     "vip_bonus_line": "VIP 회원 혜택: 코인 3배 보너스 적용!",
-    "life_nudge": "집중하세요! 마지막 목숨을 구하는 데 도움이 필요하면 힌트를 사용하세요."
+    "life_nudge": "집중하세요! 마지막 목숨을 구하는 데 도움이 필요하면 힌트를 사용하세요.",
+    "briefing_tooltip": "레벨 안내",
+    "correct_answer": "정답",
+    "correct_answer_caps": "정답",
+    "dialect_note_caps": "방언 노트",
+    "game_paused": "일시 정지됨",
+    "how_to_play": "게임 방법",
+    "pause_subtitle": "타이머가 정지되었습니다. 현재 점수는 안전하게 보존됩니다.",
+    "pvp_subtitle": "참가비 30 코인 · 7라운드 실시간 대결",
+    "pvp_title": "1v1 대결",
+    "quick_resume": "빠른 이어하기",
+    "required_points": "필수 포인트",
+    "required_points_caps": "필수 포인트",
+    "restart_level": "레벨 다시 시작",
+    "resume": "계속 플레이",
+    "sample_answer": "예시 답안",
+    "sample_answer_caps": "예시 답안",
+    "start_play": "플레이",
+    "view_briefing": "레벨 규칙 및 목표",
+    "vocabulary_caps": "핵심 어휘"
   },
   "general": {
     "all": "모두",
@@ -1101,6 +1154,7 @@
     "tools_arcade_vault": "아케이드 금고",
     "tools_brain_game": "두뇌 게임",
     "tools_challenge": "도전",
+    "tools_daily_all_learned": "오늘 10개 단어를 모두 마스터했습니다!",
     "tools_daily_desc": "오늘 새로운 단어 10개",
     "tools_daily_new": "오늘 새로움",
     "tools_daily_tag": "오늘",
@@ -1152,7 +1206,23 @@
     "levels_to_reach_milestone_short": "_{} 레벨을 달성하면 다음 목표에 도달할 수 있습니다.",
     "level_to_reach_milestone_short": "다음 목표를 달성하기 위한 1레벨",
     "milestone_completed_short": "목표 완료 • 계속 마스터하기",
-    "tools_daily_all_learned": "오늘 10개 단어를 모두 마스터했습니다!"
+    "arena_unlock_subtitle": "위의 첫 레슨을 완료해 9가지 벤토 아레나와 AI 도구를 잠금 해제하세요!",
+    "arena_unlock_title": "레벨 2에서 스킬 아레나 및 도구 잠금 해제",
+    "chest_coins_claimed_snackbar": "좋아요! +{0} 코인을 받았습니다!",
+    "coins_label": "보유 코인: {0}",
+    "curriculum_completed": "커리큘럼 마스터!",
+    "curriculum_mastery_subtitle": "전체 여정 및 순위",
+    "curriculum_mastery_title": "커리큘럼 숙련도",
+    "daily_words_hint": "오늘의 단어를 열려면 두 번 탭하세요",
+    "play": "플레이",
+    "remaining_to_stage_target": "다음 목표까지 {0} 남음",
+    "show_all_features": "모든 기능 지금 살펴보기 →",
+    "stage_advanced": "고급",
+    "stage_foundation": "기초",
+    "stage_intermediate": "중급",
+    "stage_mastery": "마스터",
+    "streak_label": "현재 연속 학습: {0}일",
+    "unranked": "순위 없음"
   },
   "instructions": {
     "academicWord": {
@@ -2348,7 +2418,8 @@
       "tip": "Tip: If you're stuck, look for words that share subtle sensory or contextual relationships!",
       "title": "Cluster Fusion",
       "topic_dictionary": "Word Meanings",
-      "words_in_batch": "Progress"
+      "words_in_batch": "Progress",
+      "matrix_hint": "시간이 끝나기 전에 일치하는 주제 그룹을 결합하세요!"
     },
     "transport": {
       "actionText": "엔진 시동",
@@ -2524,9 +2595,7 @@
     "unranked_countdown": "다음 업데이트의 재생 횟수({})",
     "updated_at": "업데이트됨 {}",
     "updates_info": "순위는 4시간마다 자동으로 새로 고쳐집니다. 퀘스트를 플레이하여 순위를 높이세요!",
-    "xp": "XP",
-    "you": "너",
-    "your_standing": "당신의 입장",
+    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!",
     "live_sync": "실시간 동기화",
     "syncing": "동기화 중...",
     "sync_success": "리더보드가 최신 점수로 업데이트되었습니다!",
@@ -2534,7 +2603,31 @@
     "live_sync_tooltip": "리더보드 동기화",
     "league_leader": "리그 리더",
     "defending": "방어 중",
-    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!"
+    "xp": "XP",
+    "you": "너",
+    "your_standing": "당신의 입장",
+    "all_time_subtitle_short": "전체 순위",
+    "champion_sub_1": "글로벌 주간 리그 1위를 차지했습니다!",
+    "champion_sub_2": "멋진 질주였습니다! 시상대 2위에 올랐습니다.",
+    "champion_sub_3": "대단한 활약! 시상대 동메달을 차지했습니다.",
+    "champion_sub_top10": "이번 주 상위 10위 엘리트 자리를 지켜냈습니다!",
+    "champion_title_1": "리그 챔피언",
+    "champion_title_2": "실버 준우승",
+    "champion_title_3": "브론즈 포디움",
+    "champion_title_top10": "상위 10위 완주",
+    "claim_and_celebrate": "받고 축하하기",
+    "empty_subtitle": "레슨을 완료하고 순위표에 이름을 올리세요!",
+    "empty_title": "아직 순위가 없습니다",
+    "find_me_label": "내 순위로 이동 (#{0})",
+    "hall_of_fame": "명예의 전당",
+    "last_week_champions_title": "지난주 챔피언",
+    "rewards_and_winners": "보상 및 우승자",
+    "share_victory": "승리 카드 공유",
+    "sync_countdown_tooltip": "다음 업데이트까지 {0}. 탭하여 지금 동기화.",
+    "unranked_info": "레슨을 완료하여 글로벌 순위표에 참여하세요!",
+    "weekly_league": "주간 리그",
+    "weekly_subtitle_short": "이번 주 순위",
+    "weekly_xp": "주간 XP"
   },
   "listening": {
     "games": {
@@ -2638,7 +2731,19 @@
     "streak_reminder_title": "연속 기록을 이어가세요",
     "tts_failed": "현재 오디오를 사용할 수 없습니다.",
     "weekly_motivation_body": "빠른 연습 세션으로 한 주를 힘차게 시작하세요.",
-    "weekly_motivation_title": "일요일 복습 시간"
+    "weekly_motivation_title": "일요일 복습 시간",
+    "daily_words_body": "단 2분이면 됩니다. 탭하여 오늘의 어휘를 확인하세요.",
+    "daily_words_multiple_due": "{0} 외 {1}개 단어가 오늘 복습할 준비가 되었습니다!",
+    "daily_words_pair_due": "{0} 단어가 오늘 복습할 준비가 되었습니다!",
+    "daily_words_review_title": "간격 반복 복습 📚",
+    "daily_words_single_due": "\"{0}\" 단어를 오늘 복습할 시간입니다! 기억력을 유지하세요.",
+    "daily_words_streak_body": "오늘의 단어가 기다립니다. 단 2분이면 됩니다!",
+    "daily_words_streak_title": "{0}일 연속 기록을 이어가세요! 🔥",
+    "daily_words_title": "오늘의 10개 단어가 준비되었습니다! 📚",
+    "leaderboard_body": "다른 학습자들이 XP를 모으고 있습니다. 순위를 지키세요!",
+    "leaderboard_title": "순위표에 올라보세요 🏆",
+    "league_reset_body": "상위 3위는 최대 3일 무료 VIP! 지금 순위를 확보하세요.",
+    "league_reset_title": "주간 리그 초기화까지 4시간 남음! 🏆"
   },
   "onboarding": {
     "continue": "계속",
@@ -2711,9 +2816,13 @@
     "feature_vip_loot": "매일 100개의 무료 보너스 코인",
     "feature_world_accents": "프로 보이스 스튜디오 (0.5x–1.5x 속도 및 느림 모드)",
     "feature_zero_ads": "광고 없음",
+    "feature_arena_refuel": "즉시 1v1 아레나 연료 보충 (광고 없음)",
     "free_trial": "무료 체험 시작",
+    "hero_badge": "100% 광고 없음 • 20,000개 이상의 레벨",
     "hero_subtitle": "프로 보이스 스튜디오가 포함된 광고 없는 20,000개 레벨\n자신 있게 말하기 위한 모든 기능",
     "hero_title": "무한 성장.",
+    "pillar_levels": "20,000개 레벨",
+    "pillar_levels_sub": "100개 게임 잠금 해제",
     "need_help": "도움이 필요하세요?",
     "no_network": "인터넷 연결이 없습니다. 네트워크를 확인하고 다시 시도하세요.",
     "payment_google_play": "구글 플레이 결제",
@@ -2753,12 +2862,25 @@
     "payment_verifying_notice": "결제 수신 완료 (참조: {0}). 귀하의 거래는 은행에서 확인되었지만 서버 동기화가 지연되고 있습니다. 귀하의 Pro 액세스는 곧 활성화될 것입니다. 다시 결제하지 마십시오.",
     "start_questing": "계속 배우기",
     "continue_learning": "계속 배우기",
-    "feature_arena_refuel": "즉시 1v1 아레나 연료 보충 (광고 없음)",
-    "hero_badge": "100% 광고 없음 • 20,000개 이상의 레벨",
-    "pillar_levels": "20,000개 레벨",
-    "pillar_levels_sub": "100개 게임 잠금 해제",
     "pillar_accents": "보이스 스튜디오",
-    "pillar_accents_sub": "속도·느림 모드"
+    "pillar_accents_sub": "속도·느림 모드",
+    "chai_anchor": "차 반 잔 가격 ☕",
+    "days_remaining": "{0}일 남음",
+    "error_product_unavailable": "상품을 사용할 수 없습니다. 나중에 다시 시도해 주세요.",
+    "error_session_expired": "세션이 만료되었습니다. 앱을 다시 시작해 주세요.",
+    "expiring_today": "오늘 만료",
+    "feature_offline_translator": "50개 이상의 언어 오프라인 번역기",
+    "membership_expired_notice": "Pro 멤버십이 {0}에 만료되었습니다. 아래에서 갱신하여 VIP 혜택을 복구하세요!",
+    "one_day_remaining": "1일 남음",
+    "payment_app_store": "App Store",
+    "pillar_offline": "오프라인 모드",
+    "pillar_offline_sub": "어디서나 학습",
+    "pillar_zero_ads": "광고 없음",
+    "pillar_zero_ads_sub": "게임 및 1v1 아레나",
+    "pro_member": "Pro 회원",
+    "show_less": "접기",
+    "status_active": "활성화됨",
+    "view_all_12": "12개 모두 보기"
   },
   "profile": {
     "picture_updated": "프로필 사진이 성공적으로 업데이트되었습니다!",
@@ -2845,7 +2967,29 @@
     "store": "상점",
     "premium_store": "프리미엄 상점",
     "arena_pvp_title": "1대1 단어 아레나",
-    "arena_pvp_subtitle": "실시간 어휘 결투"
+    "arena_pvp_subtitle": "실시간 어휘 결투",
+    "activate_code_action": "코드 활성화",
+    "activate_invite_code": "허브를 탭해 활성화",
+    "ambassador_program": "초대 및 보상",
+    "ambassador_title": "친구 초대하고 VIP 받기",
+    "code_copied": "초대 코드가 복사되었습니다!",
+    "copy": "복사",
+    "duel_losses": "패배",
+    "duel_today": "오늘",
+    "duel_win_rate": "승률",
+    "duel_wins": "승리",
+    "explore_trophy_room": "전체 트로피 룸 보기",
+    "get_code": "코드 받기",
+    "level_tag": "레벨 {0}",
+    "mascot_buddy": "버디",
+    "tab_journey": "여정",
+    "tab_trophies": "트로피",
+    "tab_vault": "보관함",
+    "total_xp_compact": "총 {0} XP",
+    "upgrade_short": "VIP",
+    "vip_gift_already_claimed": "오늘의 VIP 보상을 이미 받았습니다! 내일 다시 오세요.",
+    "vip_gift_claimed": "+100 VIP 보너스 코인을 받았습니다!",
+    "your_referral_code": "나의 초대 코드"
   },
   "quest_archive": {
     "completed": "완료됨: {}%",
@@ -2884,6 +3028,7 @@
     "estimated_duration": "~{}분",
     "finish_button": "끝",
     "part_cancelled": "퀘스트 부분이 취소되었습니다. 다시 시도하거나 종료할 수 있습니다.",
+    "practice_again": "다시 연습하기",
     "progress_label": "진행 상황: {} 퍼센트",
     "reward_bounty": "+_{} XP • {} 코인",
     "start_part_button": "시작 부분 {}",
@@ -2892,8 +3037,7 @@
     "step_completed": "완료됨",
     "step_indicator": "{} 중 {} 단계",
     "step_locked": "다음",
-    "track_briefing": "트랙 로드맵",
-    "practice_again": "다시 연습하기"
+    "track_briefing": "트랙 로드맵"
   },
   "quest_sequences": {
     "category_skill_enhance": "카테고리 스킬 향상",
@@ -3019,7 +3163,34 @@
     "language_selection_subtitle": "앱 인터페이스 언어",
     "badge_new": "NEW",
     "voice_test": "들어보기",
-    "voice_playing": "재생 중"
+    "voice_playing": "재생 중",
+    "accessibility_motion": "접근성 및 모션",
+    "account_storage_privacy": "계정, 저장소 및 개인정보",
+    "appearance_theme": "화면 및 테마",
+    "audio_speech_studio": "오디오 및 음성 스튜디오",
+    "battery_optimization": "백그라운드 전달 및 배터리",
+    "battery_optimization_subtitle": "Xiaomi, POCO, Samsung에서 알림을 정시에 받기",
+    "cache_size_desc": "임시 파일 {0} MB",
+    "clear": "지우기",
+    "clear_cache_subtitle": "이미지 및 임시 데이터 정리",
+    "delete_account_subtitle": "모든 진행률, 통계 및 데이터 영구 삭제",
+    "haptic_feedback": "햅틱 피드백",
+    "haptic_feedback_subtitle": "상호작용 시 진동 피드백",
+    "help_center_subtitle": "지원팀 문의 및 피드백 보내기",
+    "languages_title": "언어 및 현지화",
+    "security_password_subtitle": "비밀번호 재설정 복구 이메일 보내기",
+    "theme_auto_dark": "자동 (다크)",
+    "theme_auto_light": "자동 (라이트)",
+    "theme_dark": "다크",
+    "theme_dark_sub": "딥 슬레이트",
+    "theme_light": "라이트",
+    "theme_light_sub": "항상 밝게",
+    "theme_midnight": "미드나잇",
+    "theme_midnight_sub": "순수 OLED 블랙",
+    "theme_status_manual": "수동 테마 고정됨. 시스템을 탭해 다시 동기화하세요.",
+    "theme_status_system": "기기 설정과 자동 동기화 중 ({0})",
+    "theme_system": "시스템",
+    "theme_system_sub": "기기 설정 따름"
   },
   "settings_dialogs": {
     "account_deleted_success": "귀하의 계정이 성공적으로 삭제되었습니다.",
@@ -3054,7 +3225,10 @@
     "sign_out_confirm": "로그아웃",
     "sign_out_title": "로그아웃할까요?",
     "type_delete": "계정 삭제를 확인하려면 아래에 \"DELETE\"를 입력하세요.",
-    "yes_disable": "예, 비활성화"
+    "yes_disable": "예, 비활성화",
+    "battery_optimization_body": "Xiaomi, Redmi, POCO 및 Samsung 기기는 배터리 절약을 위해 백그라운드 알람을 제한하여 알림이 지연될 수 있습니다.\n\n정시에 알림을 받으려면:\n• 앱 정보 설정 열기\n• 배터리 절약을 \"제한 없음\"으로 설정\n• 가능한 경우 \"자동 시작\" 활성화",
+    "battery_optimization_title": "알림 신뢰성",
+    "open_app_settings": "앱 설정 열기"
   },
   "snackbar": {
     "error": "오류",
@@ -3173,7 +3347,16 @@
     "your_stars": "당신의 별",
     "toll_need_key_desc_1": "마지막 레벨 {0}을(를) 열려면 황금 열쇠 1개가 필요합니다.",
     "toll_need_key_desc_2": "마지막 2개의 레벨을 잠금 해제하려면 골든 키 1개가 필요합니다.",
-    "vault_stars": "금고 별"
+    "vault_stars": "금고 별",
+    "coins_payment_note": "코인 일회성 결제입니다. 즉시 잔액에 반영됩니다.",
+    "explorer_pack": "익스플로러 팩",
+    "master_pack": "마스터 팩",
+    "pack": "코인 팩",
+    "payment_verifying_notice": "결제가 접수되었습니다 (참조: {0}). 은행 승인은 완료되었으나 서버 동기화가 지연되고 있습니다. 항목이 곧 추가됩니다. 중복 결제하지 마세요.",
+    "processing": "결제 처리 중...",
+    "starter_pack": "스타터 팩",
+    "subtitle": "코인 팩으로 학습 진도를 더욱 빠르게 올리세요!",
+    "title": "코인 스토어"
   },
   "story": {
     "adventure_log": "모험 기록",
@@ -3964,7 +4147,13 @@
     "this_week": "이번 주",
     "time_remaining_hours": "{0}h {1}m 남았습니다, 연속 기록을 유지하려면!",
     "time_remaining_minutes": "{0}m 무언가를 남겨서 연속 기록을 이어가세요!",
-    "watch_ad_free": "광고를 보고 이 제품을 무료로 받으세요"
+    "watch_ad_free": "광고를 보고 이 제품을 무료로 받으세요",
+    "max_shields_reached": "최대 보유량에 도달했습니다 (2/2 방패).",
+    "repair_no_broken": "복구할 끊긴 연속 기록이 없습니다.",
+    "repair_restore_prev": "어제 잃어버린 {0}일 연속 불꽃을 복구하세요.",
+    "repair_streak_active": "불꽃이 타오르고 있습니다! 기록이 끊어졌을 때만 필요합니다.",
+    "restore_label": "복구",
+    "shield_max_reached": "최대 보유량에 도달했습니다 (2/2 방패)."
   },
   "streak_boosters": {
     "subtitle": "프리즈 및 경험치 배수 구매",
@@ -3983,10 +4172,10 @@
     "yesterday": "어제"
   },
   "toll_gate": {
-    "unlock_failed_desc": "문제가 발생하여 키가 사용되지 않았습니다. 다시 시도해 주세요.",
-    "unlock_failed_title": "잠금 해제 실패",
     "toll_gate_badge": "TOLL GATE",
     "unlock_button": "UNLOCK",
+    "unlock_failed_desc": "문제가 발생하여 키가 사용되지 않았습니다. 다시 시도해 주세요.",
+    "unlock_failed_title": "잠금 해제 실패",
     "unlock_short": "UNLOCK"
   },
   "translation": {
@@ -4099,7 +4288,9 @@
     "words_count": "{} 단어",
     "download_ready_msg": "{0}이(가) 다운로드되어 오프라인에서 사용할 준비가 되었습니다.",
     "fast_offline_desc": "빠른 오프라인 번역 • 언어별 한 번의 설정",
-    "pack_deleted": "{0} 팩이 제거되었습니다."
+    "pack_deleted": "{0} 팩이 제거되었습니다.",
+    "daily_quota_desc": "오늘 무료 스캔 {0}회를 모두 사용했습니다! 짧은 광고 1편을 보거나 Vowl Premium으로 무제한 이용하세요.",
+    "daily_quota_title": "오늘 사용한 스캔 ({0}/{1})"
   },
   "vocabulary": {
     "analyzing": "객체 분석 중...",
@@ -4174,7 +4365,9 @@
     "status_bar_text": "상태 정상",
     "sync_ready": "동기화 준비 완료",
     "tab_boutique": "부티크",
-    "tab_companion": "동반자"
+    "tab_companion": "동반자",
+    "feedback_insufficient_coins_accessory": "이 액세서리를 잠금 해제할 코인이 부족합니다.",
+    "feedback_insufficient_coins_mascot": "이 버디를 잠금 해제할 코인이 부족합니다."
   },
   "welcome_showcase": {
     "continue_btn": "계속",
@@ -4225,20 +4418,6 @@
     "no_results": "일치하는 단어를 찾을 수 없습니다.",
     "search_hint": "배운 단어 검색...",
     "title": "단어 은행"
-  },
-  "daily_challenges": {
-    "checking": "Checking...",
-    "completed_desc": "You solved today's daily challenge!",
-    "load_error": "Unable to load today's challenge",
-    "practice": "PRACTICE",
-    "practice_another": "Practice Another Word",
-    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
-    "practice_complete_title": "Practice Complete!",
-    "practice_done_desc": "Great stroke practice! Ready for more?",
-    "practice_mode": "Practice Mode",
-    "rewards_earned": "Rewards Earned",
-    "streak_count": "{0} Day Streak",
-    "target_word": "Target"
   },
   "arena": {
     "error_offline": "1v1 Arena Duels require an active internet connection. Please check your network and try again.",
@@ -4539,5 +4718,15 @@
     "translate_meaning_label": "Translate explanation",
     "back_to_english": "Back to English",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_subtitle": "최신 퀘스트, 개선 사항 및 속도 향상을 만나보세요!",
+    "available_title": "새 버전 출시!",
+    "default_notes": "• 성능 향상 및 더 부드러운 애니메이션\n• 안정성 개선 및 사용자 경험 다듬기\n• 원활한 학습을 위한 버그 수정",
+    "maybe_later": "나중에",
+    "required_subtitle": "진행 상황을 안전하게 동기화하려면 필수 업데이트가 필요합니다.",
+    "required_title": "업데이트 필요",
+    "update_now": "지금 업데이트",
+    "whats_new": "새로운 기능"
   }
 }

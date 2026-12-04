@@ -2,7 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+
+Color _accessibleHeaderAccent(Color color, bool isDark) {
+  final hsl = HSLColor.fromColor(color);
+  if (isDark) {
+    return hsl
+        .withLightness(hsl.lightness < 0.72 ? 0.72 : hsl.lightness)
+        .withSaturation(hsl.saturation > 0.85 ? 0.85 : hsl.saturation)
+        .toColor();
+  }
+  return hsl
+      .withLightness(hsl.lightness > 0.36 ? 0.36 : hsl.lightness)
+      .toColor();
+}
 
 /// Visual section header displaying a title, subtitle, indicator bar, and action CTA.
 class HomeSectionHeader extends StatelessWidget {
@@ -41,8 +56,10 @@ class HomeSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = context.isDark;
+    final pillAccent = _accessibleHeaderAccent(categoryColor, isDark);
     final contrastColor = MeshGradientBackground.getContrastColor(context);
-    final secondaryColor = contrastColor.withValues(alpha: 0.6);
+    final secondaryColor = contrastColor.withValues(alpha: 0.65);
     final resolvedTitle = localizedTitleKey != null
         ? context.tr(localizedTitleKey!, fallback: title)
         : title;
@@ -126,10 +143,10 @@ class HomeSectionHeader extends StatelessWidget {
                     vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    color: categoryColor.withValues(alpha: 0.1),
+                    color: categoryColor.withValues(alpha: isDark ? 0.14 : 0.10),
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
-                      color: categoryColor.withValues(alpha: 0.2),
+                      color: pillAccent.withValues(alpha: isDark ? 0.32 : 0.22),
                     ),
                   ),
                   child: ExcludeSemantics(
@@ -137,10 +154,10 @@ class HomeSectionHeader extends StatelessWidget {
                       context.tr('common.see_all', fallback: 'SEE ALL'),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.sp,
+                        fontSize: 10.5.sp,
                         fontWeight: FontWeight.w900,
-                        color: categoryColor,
-                        letterSpacing: 1.0,
+                        color: pillAccent,
+                        letterSpacing: 0.8,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -181,7 +198,7 @@ class HomeSliverSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
       sliver: SliverToBoxAdapter(
         child: Column(
           children: [

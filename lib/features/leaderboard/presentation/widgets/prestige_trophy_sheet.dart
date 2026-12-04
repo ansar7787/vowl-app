@@ -122,16 +122,29 @@ class PrestigeTrophySheet extends StatelessWidget {
                           ),
                         ),
                         UserAvatar(photoUrl: user.photoUrl, size: 60.r),
-                        Positioned(
+                        PositionedDirectional(
                           bottom: 0,
-                          right: 0,
+                          end: 0,
                           child: Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: 6.w,
                               vertical: 2.h,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF59E0B),
+                              gradient: rank == 1
+                                  ? const LinearGradient(
+                                      colors: AppColors.goldGradient,
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                    )
+                                  : null,
+                              color: rank == 1
+                                  ? null
+                                  : rank == 2
+                                  ? const Color(0xFF475569)
+                                  : rank == 3
+                                  ? const Color(0xFFC2410C)
+                                  : AppColors.indigo600,
                               borderRadius: BorderRadius.circular(8.r),
                             ),
                             child: Text(
@@ -139,7 +152,16 @@ class PrestigeTrophySheet extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 11.sp,
                                 fontWeight: FontWeight.w900,
-                                color: Colors.black,
+                                color: Colors.white,
+                                shadows: rank == 1
+                                    ? const [
+                                        Shadow(
+                                          color: AppColors.goldShadow,
+                                          offset: Offset(0, 1),
+                                          blurRadius: 2,
+                                        ),
+                                      ]
+                                    : null,
                               ),
                             ),
                           ),
@@ -149,6 +171,9 @@ class PrestigeTrophySheet extends StatelessWidget {
                     SizedBox(height: 12.h),
                     Text(
                       user.safeDisplayName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w800,
@@ -160,6 +185,7 @@ class PrestigeTrophySheet extends StatelessWidget {
                       isWeekly
                           ? 'Weekly League Standing'
                           : 'Hall of Fame All-Time Standing',
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w600,
@@ -180,7 +206,7 @@ class PrestigeTrophySheet extends StatelessWidget {
                       isWeekly ? 'Weekly XP' : 'Lifetime XP',
                       '${isWeekly ? user.currentWeeklyExp : user.totalExp}',
                       LucideIcons.zap,
-                      AppColors.indigo500,
+                      isDark ? AppColors.blue300 : AppColors.indigo600,
                       isDark,
                       borderColor,
                       textPrimary,
@@ -193,7 +219,9 @@ class PrestigeTrophySheet extends StatelessWidget {
                       'Streak',
                       '${user.currentStreak} Days',
                       LucideIcons.flame,
-                      const Color(0xFFF59E0B),
+                      isDark
+                          ? const Color(0xFFFB923C)
+                          : const Color(0xFFEA580C),
                       isDark,
                       borderColor,
                       textPrimary,
@@ -206,7 +234,9 @@ class PrestigeTrophySheet extends StatelessWidget {
                       isWeekly ? 'Lifetime XP' : 'Quests',
                       '${isWeekly ? user.totalExp : user.totalLevelsCompleted}',
                       LucideIcons.award,
-                      const Color(0xFF10B981),
+                      isDark
+                          ? AppColors.emerald400
+                          : const Color(0xFF047857),
                       isDark,
                       borderColor,
                       textPrimary,
@@ -236,11 +266,11 @@ class PrestigeTrophySheet extends StatelessWidget {
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.indigo500,
+                  backgroundColor: AppColors.indigo600,
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.symmetric(vertical: 14.h),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(14.r),
                   ),
                   elevation: 0,
                 ),
@@ -293,7 +323,7 @@ class PrestigeTrophySheet extends StatelessWidget {
               label,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 10.sp,
+                fontSize: 10.5.sp,
                 color: textSecondary,
               ),
             ),

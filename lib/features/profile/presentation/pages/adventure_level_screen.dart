@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/constants/badge_constants.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
@@ -57,8 +58,12 @@ class AdventureLevelScreen extends StatelessWidget {
             final parts = msg.split(':');
             final rewardAmount = parts.length > 1 ? parts[1] : '';
 
-            di.sl<HapticService>().success();
-            di.sl<SoundService>().playLevelComplete();
+            if (di.sl.isRegistered<HapticService>()) {
+              di.sl<HapticService>().success();
+            }
+            if (di.sl.isRegistered<SoundService>()) {
+              di.sl<SoundService>().playLevelComplete();
+            }
 
             showDialog(
               context: context,
@@ -118,9 +123,13 @@ class AdventureLevelScreen extends StatelessWidget {
             if (user == null) return const SizedBox.shrink();
 
             final currentLevel = user.level;
-            final xpInCurrentLevel =
-                user.totalExp % UserGameConstants.kXpPerLevel;
-            final progress = xpInCurrentLevel / UserGameConstants.kXpPerLevel;
+            final xpPerLevel = UserGameConstants.kXpPerLevel;
+            final xpInCurrentLevel = xpPerLevel > 0
+                ? (user.totalExp % xpPerLevel)
+                : 0;
+            final progress = xpPerLevel > 0
+                ? (xpInCurrentLevel / xpPerLevel).clamp(0.0, 1.0)
+                : 0.0;
 
             return Stack(
               children: [
@@ -197,8 +206,10 @@ class AdventureLevelScreen extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Icon(
-                                      Icons.monetization_on_rounded,
-                                      color: AppColors.emerald500,
+                                      LucideIcons.coins,
+                                      color: isDark
+                                          ? AppColors.emerald400
+                                          : AppColors.emerald600,
                                       size: 14.r,
                                     ),
                                     SizedBox(width: 4.w),
@@ -208,7 +219,9 @@ class AdventureLevelScreen extends StatelessWidget {
                                         fontFamily: 'Outfit',
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w800,
-                                        color: AppColors.emerald500,
+                                        color: isDark
+                                            ? AppColors.emerald400
+                                            : const Color(0xFF047857),
                                       ),
                                     ),
                                   ],
@@ -277,7 +290,9 @@ class AdventureLevelScreen extends StatelessWidget {
 
   Widget _buildMainLevelCard(BuildContext context, int level, double progress) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final color = AppColors.amber500;
+    final color = AppColors.goldSolid;
+    final iconColor = isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final rankTagColor = isDark ? AppColors.goldLight : AppColors.goldInk;
 
     return GlassTile(
       blur: 0,
@@ -303,7 +318,7 @@ class AdventureLevelScreen extends StatelessWidget {
                 ),
                 child: Icon(
                   Icons.emoji_events_rounded,
-                  color: color,
+                  color: iconColor,
                   size: 32.r,
                 ),
               ),
@@ -318,7 +333,7 @@ class AdventureLevelScreen extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 10.sp,
                         fontWeight: FontWeight.w900,
-                        color: color,
+                        color: rankTagColor,
                         letterSpacing: 2,
                       ),
                     ),
@@ -336,21 +351,27 @@ class AdventureLevelScreen extends StatelessWidget {
                     SizedBox(height: 4.h),
                     Row(
                       children: [
-                        Text(
-                          "MASTER EXPLORER",
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white38 : Colors.black38,
-                            letterSpacing: 0.5,
+                        Flexible(
+                          child: Text(
+                            "MASTER EXPLORER",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w700,
+                              color: isDark
+                                  ? AppColors.slate400
+                                  : AppColors.slate600,
+                              letterSpacing: 0.5,
+                            ),
                           ),
                         ),
                         const Spacer(),
                         Icon(
                           Icons.trending_up_rounded,
                           size: 10.r,
-                          color: color.withValues(alpha: 0.5),
+                          color: iconColor.withValues(alpha: 0.8),
                         ),
                       ],
                     ),
@@ -378,12 +399,12 @@ class AdventureLevelScreen extends StatelessWidget {
                   height: 10.h,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [AppColors.amber500, AppColors.amber400],
+                      colors: [AppColors.goldSolid, AppColors.goldLight],
                     ),
                     borderRadius: BorderRadius.circular(5.r),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.amber500.withValues(alpha: 0.2),
+                        color: AppColors.goldSolid.withValues(alpha: 0.25),
                         blurRadius: 8,
                         offset: const Offset(0, 4),
                       ),
@@ -400,8 +421,9 @@ class AdventureLevelScreen extends StatelessWidget {
 
   Widget _buildXPProgressDetails(BuildContext context, UserEntity user) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final xpInCurrentLevel = user.totalExp % UserGameConstants.kXpPerLevel;
-    final xpNeeded = UserGameConstants.kXpPerLevel - xpInCurrentLevel;
+    final xpPerLevel = UserGameConstants.kXpPerLevel;
+    final xpInCurrentLevel = xpPerLevel > 0 ? user.totalExp % xpPerLevel : 0;
+    final xpNeeded = (xpPerLevel - xpInCurrentLevel).clamp(0, xpPerLevel);
     final nextLevel = user.level + 1;
 
     return GlassTile(
@@ -433,7 +455,9 @@ class AdventureLevelScreen extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w900,
-                    color: AppColors.blue500,
+                    color: isDark
+                        ? const Color(0xFF60A5FA)
+                        : _LocalPalette.color1d4ed8,
                     letterSpacing: 1.5,
                   ),
                 ),
@@ -453,7 +477,7 @@ class AdventureLevelScreen extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white38 : Colors.black38,
+                    color: isDark ? AppColors.slate400 : AppColors.slate600,
                   ),
                 ),
               ],
@@ -492,7 +516,7 @@ class AdventureLevelScreen extends StatelessWidget {
         ),
         'level': 100,
         'icon': Icons.stars_rounded,
-        'color': AppColors.amber500,
+        'color': AppColors.goldSolid,
         'active': user.level >= 100,
       },
       {
@@ -525,7 +549,7 @@ class AdventureLevelScreen extends StatelessWidget {
               fontFamily: 'Outfit',
               fontSize: 12.sp,
               fontWeight: FontWeight.w900,
-              color: isDark ? Colors.white38 : AppColors.slate500,
+              color: isDark ? AppColors.slate400 : AppColors.slate600,
               letterSpacing: 1.5,
             ),
           ),
@@ -545,6 +569,13 @@ class AdventureLevelScreen extends StatelessWidget {
               final perk = perks[index];
               final isActive = perk['active'] as bool;
               final color = perk['color'] as Color;
+              final perkIconColor = (!isDark && color == AppColors.goldSolid)
+                  ? AppColors.goldSolid
+                  : ((!isDark && color == AppColors.emerald500)
+                        ? AppColors.emerald600
+                        : (isDark && color == AppColors.goldSolid
+                              ? AppColors.goldLight
+                              : color));
 
               return GlassTile(
                 blur: 0,
@@ -566,7 +597,7 @@ class AdventureLevelScreen extends StatelessWidget {
                             ),
                             child: Icon(
                               perk['icon'] as IconData,
-                              color: color,
+                              color: perkIconColor,
                               size: 20.r,
                             ),
                           ),
@@ -597,8 +628,12 @@ class AdventureLevelScreen extends StatelessWidget {
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.w900,
                                 color: isActive
-                                    ? AppColors.emerald500
-                                    : Colors.grey,
+                                    ? (isDark
+                                          ? AppColors.emerald400
+                                          : const Color(0xFF047857))
+                                    : (isDark
+                                          ? AppColors.slate400
+                                          : AppColors.slate600),
                               ),
                             ),
                           ),
@@ -607,7 +642,7 @@ class AdventureLevelScreen extends StatelessWidget {
                       SizedBox(height: 12.h),
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Text(
                           perk['title'] as String,
                           style: TextStyle(
@@ -620,7 +655,7 @@ class AdventureLevelScreen extends StatelessWidget {
                       ),
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Text(
                           isActive
                               ? perk['desc'] as String
@@ -633,7 +668,9 @@ class AdventureLevelScreen extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w500,
-                            color: isDark ? Colors.white38 : Colors.black38,
+                            color: isDark
+                                ? AppColors.slate400
+                                : AppColors.slate600,
                           ),
                         ),
                       ),
@@ -664,7 +701,7 @@ class AdventureLevelScreen extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 12.sp,
             fontWeight: FontWeight.w900,
-            color: isDark ? Colors.white38 : AppColors.slate500,
+            color: isDark ? AppColors.slate400 : AppColors.slate600,
             letterSpacing: 1.5,
           ),
         ),
@@ -747,7 +784,11 @@ class AdventureLevelScreen extends StatelessWidget {
               ),
               child: Icon(
                 icon,
-                color: isReached ? color : Colors.grey.withValues(alpha: 0.5),
+                color: isReached
+                    ? ((!isDark && color.computeLuminance() > 0.28)
+                          ? AppColors.goldSolid
+                          : color)
+                    : (isDark ? AppColors.slate400 : AppColors.slate500),
                 size: 24.r,
               ),
             ),
@@ -763,8 +804,8 @@ class AdventureLevelScreen extends StatelessWidget {
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
                       color: isDark
-                          ? (isReached ? Colors.white : Colors.white38)
-                          : (isReached ? AppColors.slate800 : Colors.black26),
+                          ? (isReached ? Colors.white : AppColors.slate400)
+                          : (isReached ? AppColors.slate800 : AppColors.slate600),
                     ),
                   ),
                   Text(
@@ -773,7 +814,7 @@ class AdventureLevelScreen extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
-                      color: isDark ? Colors.white54 : AppColors.slate500,
+                      color: isDark ? Colors.white60 : AppColors.slate600,
                     ),
                   ),
                 ],
@@ -782,7 +823,7 @@ class AdventureLevelScreen extends StatelessWidget {
             if (isClaimed)
               Icon(
                 Icons.check_circle_rounded,
-                color: AppColors.emerald500,
+                color: isDark ? AppColors.emerald400 : AppColors.emerald600,
                 size: 24.r,
               )
             else if (isReached)
@@ -815,7 +856,7 @@ class AdventureLevelScreen extends StatelessWidget {
             else
               Icon(
                 Icons.lock_outline_rounded,
-                color: isDark ? Colors.white24 : Colors.black12,
+                color: isDark ? AppColors.slate400 : AppColors.slate500,
                 size: 20.r,
               ),
           ],
@@ -833,7 +874,7 @@ class AdventureLevelScreen extends StatelessWidget {
         'cost': 5000,
         'amount': 5,
         'icon': Icons.lightbulb_outline_rounded,
-        'color': AppColors.amber400,
+        'color': AppColors.goldLight,
       },
       {
         'title': 'Grand Master Pack',
@@ -841,7 +882,7 @@ class AdventureLevelScreen extends StatelessWidget {
         'cost': 20000,
         'amount': 25,
         'icon': Icons.auto_awesome_rounded,
-        'color': AppColors.amber500,
+        'color': AppColors.goldSolid,
       },
     ];
 
@@ -856,7 +897,7 @@ class AdventureLevelScreen extends StatelessWidget {
               fontFamily: 'Outfit',
               fontSize: 12.sp,
               fontWeight: FontWeight.w900,
-              color: isDark ? Colors.white38 : AppColors.slate500,
+              color: isDark ? AppColors.slate400 : AppColors.slate600,
               letterSpacing: 1.5,
             ),
           ),
@@ -873,7 +914,7 @@ class AdventureLevelScreen extends StatelessWidget {
         ],
         SizedBox(height: 16.h),
         SizedBox(
-          height: 100.h,
+          height: 108.h,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -884,6 +925,7 @@ class AdventureLevelScreen extends StatelessWidget {
             separatorBuilder: (context, index) => SizedBox(width: 12.w),
             itemBuilder: (context, index) {
               final item = hints[index];
+              final itemColor = item['color'] as Color;
               return GlassTile(
                 blur: 0,
                 width: 160.w,
@@ -901,21 +943,21 @@ class AdventureLevelScreen extends StatelessWidget {
                       Container(
                         padding: EdgeInsets.all(8.r),
                         decoration: BoxDecoration(
-                          color: (item['color'] as Color).withValues(
-                            alpha: 0.1,
-                          ),
+                          color: itemColor.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           item['icon'] as IconData,
                           size: 18.r,
-                          color: item['color'] as Color,
+                          color: isDark
+                              ? AppColors.goldLight
+                              : AppColors.goldSolid,
                         ),
                       ),
                       SizedBox(width: 10.w),
                       Expanded(
                         child: Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: SingleChildScrollView(
                             physics: const NeverScrollableScrollPhysics(),
                             child: Column(
@@ -924,6 +966,8 @@ class AdventureLevelScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   item['title'] as String,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 13.sp,
@@ -935,22 +979,28 @@ class AdventureLevelScreen extends StatelessWidget {
                                 ),
                                 Text(
                                   item['desc'] as String,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 10.sp,
                                     fontWeight: FontWeight.w500,
                                     color: isDark
-                                        ? Colors.white54
-                                        : Colors.black54,
+                                        ? Colors.white60
+                                        : AppColors.slate600,
                                   ),
                                 ),
                                 Text(
                                   '${item['cost']} Coins',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 10.sp,
                                     fontWeight: FontWeight.w600,
-                                    color: AppColors.emerald500,
+                                    color: isDark
+                                        ? AppColors.emerald400
+                                        : const Color(0xFF047857),
                                   ),
                                 ),
                               ],
@@ -995,7 +1045,9 @@ class AdventureLevelScreen extends StatelessWidget {
         context.read<EconomyBloc>().add(
           EconomyPurchaseHintRequested(cost, hintAmount: amount),
         );
-        di.sl<HapticService>().heavy();
+        if (di.sl.isRegistered<HapticService>()) {
+          di.sl<HapticService>().heavy();
+        }
         HintPurchaseDialog.showSuccessSnackbar(context, amount);
       },
     );

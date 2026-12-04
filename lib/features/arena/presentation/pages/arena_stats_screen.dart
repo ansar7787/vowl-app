@@ -387,7 +387,7 @@ class _ArenaAppBar extends StatelessWidget {
               color: cardBg,
               borderRadius: BorderRadius.circular(20.r),
               border: Border.all(
-                color: AppColors.amber500.withValues(alpha: 0.35),
+                color: AppColors.goldSolid.withValues(alpha: 0.40),
                 width: 1.0,
               ),
             ),
@@ -397,7 +397,7 @@ class _ArenaAppBar extends StatelessWidget {
                 Icon(
                   LucideIcons.coins,
                   size: 14.sp,
-                  color: isDark ? AppColors.amber400 : AppColors.amber600,
+                  color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                 ),
                 SizedBox(width: 5.w),
                 Text(

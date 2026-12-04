@@ -2,11 +2,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -107,10 +105,11 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
 
     setState(() => _isClaiming = true);
     try {
+      bool claimed = true;
       if (widget.onClaimReward != null) {
         await widget.onClaimReward!(rank, vipDays, coins, targetWeekKey);
       } else {
-        await WeeklyLeagueRewardHelper.claimReward(
+        claimed = await WeeklyLeagueRewardHelper.claimReward(
           context: context,
           user: user,
           rank: rank,
@@ -120,11 +119,14 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
           showCelebrationDialog: true,
         );
       }
-      if (mounted) {
+      if (claimed && mounted) {
         setState(() {
           _locallyClaimedWeekKeys.add(targetWeekKey);
         });
       }
+    } catch (_) {
+      // Failure snackbar is surfaced by WeeklyLeagueRewardHelper.claimReward;
+      // keep the banner unclaimed so the user can retry.
     } finally {
       if (mounted) {
         setState(() => _isClaiming = false);
@@ -134,20 +136,24 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppColorTokens>();
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
 
-    final surfaceColor = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
-    final textSecondary = isDark
-        ? AppColors.slate400
-        : (tokens?.textSecondary ?? const Color(0xFF64748B));
+    final surfaceColor = tokens.surface;
+    final borderColor = tokens.border;
+    final textSecondary = tokens.textSecondary;
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final goldGraphic =
+        isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final silverInk = isDark ? AppColors.slate200 : AppColors.slate600;
+    final bronzeInk = isDark
+        ? const Color(0xFFFDBA74)
+        : const Color(0xFFC2410C);
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final liveInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
 
     final hours = _timeUntilReset.inHours;
     final days = _timeUntilReset.inDays;
@@ -194,9 +200,9 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
     final bool hasClaimedLastWeek = isTop10Finisher && isClaimed;
 
     return Container(
-      margin: EdgeInsets.only(
-        left: AppSpacing.screen,
-        right: AppSpacing.screen,
+      margin: EdgeInsetsDirectional.only(
+        start: AppSpacing.screen,
+        end: AppSpacing.screen,
         top: 6.h,
         bottom: 0,
       ),
@@ -213,93 +219,100 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Left: Unified Clickable Header Capsule: Gift Icon + "Rewards & Winners" + Chevron Right
+              // Left: Unified Clickable Header Capsule: Gift Icon + "Rewards & Winners" + Chevron
               Flexible(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    if (di.sl.isRegistered<HapticService>()) {
-                      di.sl<HapticService>().selection();
-                    }
-                    LastWeekWinnersBottomSheet.show(
-                      context: context,
-                      winners: widget.lastWeekWinners,
-                      allUsers: widget.allUsers,
-                      currentUser: widget.currentUser,
-                      weekKey: targetWeekKey,
-                      onClaimReward: (rank, vipDays, coins, weekKey) async {
-                        if (widget.onClaimReward != null) {
-                          await widget.onClaimReward!(
-                            rank,
-                            vipDays,
-                            coins,
-                            weekKey,
-                          );
-                        } else if (widget.currentUser != null) {
-                          await WeeklyLeagueRewardHelper.claimReward(
-                            context: context,
-                            user: widget.currentUser!,
-                            rank: rank,
-                            vipDays: vipDays,
-                            coins: coins,
-                            weekKey: weekKey,
-                            showCelebrationDialog: true,
-                          );
+                child: Semantics(
+                  button: true,
+                  label: context.tr(
+                    'leaderboard.rewards_and_winners',
+                    fallback: 'Rewards & Winners',
+                  ),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      try {
+                        if (di.sl.isRegistered<HapticService>()) {
+                          di.sl<HapticService>().selection();
                         }
-                        if (mounted) {
-                          setState(() {
-                            _locallyClaimedWeekKeys.add(weekKey);
-                          });
-                        }
-                      },
-                    );
-                  },
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 4.5.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? const Color(0xFF1E293B)
-                            : const Color(0xFFF1F5F9),
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(color: borderColor),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            LucideIcons.gift,
-                            size: 13.sp,
-                            color: const Color(0xFFF59E0B),
-                          ),
-                          SizedBox(width: 5.w),
-                          Text(
-                            context.tr(
-                              'leaderboard.rewards_and_winners',
-                              fallback: 'Rewards & Winners',
+                      } catch (_) {}
+                      LastWeekWinnersBottomSheet.show(
+                        context: context,
+                        winners: widget.lastWeekWinners,
+                        allUsers: widget.allUsers,
+                        currentUser: widget.currentUser,
+                        weekKey: targetWeekKey,
+                        onClaimReward: (rank, vipDays, coins, weekKey) async {
+                          if (widget.onClaimReward != null) {
+                            await widget.onClaimReward!(
+                              rank,
+                              vipDays,
+                              coins,
+                              weekKey,
+                            );
+                          } else if (widget.currentUser != null) {
+                            await WeeklyLeagueRewardHelper.claimReward(
+                              context: context,
+                              user: widget.currentUser!,
+                              rank: rank,
+                              vipDays: vipDays,
+                              coins: coins,
+                              weekKey: weekKey,
+                              showCelebrationDialog: true,
+                            );
+                          }
+                          if (mounted) {
+                            setState(() {
+                              _locallyClaimedWeekKeys.add(weekKey);
+                            });
+                          }
+                        },
+                      );
+                    },
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 5.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: tokens.surfaceVariant,
+                          borderRadius: BorderRadius.circular(10.r),
+                          border: Border.all(color: borderColor),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              LucideIcons.gift,
+                              size: 13.sp,
+                              color: goldGraphic,
                             ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.5.sp,
-                              fontWeight: FontWeight.w800,
-                              color: isDark ? Colors.white : AppColors.slate900,
-                              letterSpacing: 0.1,
+                            SizedBox(width: 5.w),
+                            Text(
+                              context.tr(
+                                'leaderboard.rewards_and_winners',
+                                fallback: 'Rewards & Winners',
+                              ),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 11.5.sp,
+                                fontWeight: FontWeight.w800,
+                                color: tokens.textPrimary,
+                                letterSpacing: 0.1,
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 3.w),
-                          Icon(
-                            LucideIcons.chevronRight,
-                            size: 13.sp,
-                            color: isDark
-                                ? AppColors.slate400
-                                : AppColors.slate500,
-                          ),
-                        ],
+                            SizedBox(width: 3.w),
+                            Icon(
+                              isRtl
+                                  ? LucideIcons.chevronLeft
+                                  : LucideIcons.chevronRight,
+                              size: 13.sp,
+                              color: textSecondary,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -310,16 +323,14 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
               // Right: Unified Live Status & Countdown Capsule
               FittedBox(
                 fit: BoxFit.scaleDown,
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 10.w,
-                    vertical: 4.5.h,
+                    vertical: 5.h,
                   ),
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? const Color(0xFF1E293B)
-                        : const Color(0xFFF1F5F9),
+                    color: tokens.surfaceVariant,
                     borderRadius: BorderRadius.circular(10.r),
                     border: Border.all(color: borderColor),
                   ),
@@ -330,9 +341,9 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                       Container(
                         width: 6.5.r,
                         height: 6.5.r,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.emerald500,
+                          color: liveInk,
                         ),
                       ),
                       SizedBox(width: 4.w),
@@ -342,7 +353,7 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                           fontFamily: 'Outfit',
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.emerald500,
+                          color: liveInk,
                         ),
                       ),
                       Padding(
@@ -389,7 +400,8 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                   icon: LucideIcons.trophy,
                   vipText: '7d VIP',
                   coinAmount: 500,
-                  accentColor: const Color(0xFFF59E0B),
+                  accentColor: goldGraphic,
+                  goldInk: goldInk,
                   isDark: isDark,
                 ),
               ),
@@ -400,7 +412,8 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                   icon: LucideIcons.medal,
                   vipText: '3d VIP',
                   coinAmount: 300,
-                  accentColor: const Color(0xFF94A3B8),
+                  accentColor: silverInk,
+                  goldInk: goldInk,
                   isDark: isDark,
                 ),
               ),
@@ -411,7 +424,8 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                   icon: LucideIcons.award,
                   vipText: '1d VIP',
                   coinAmount: 200,
-                  accentColor: const Color(0xFFD97706),
+                  accentColor: bronzeInk,
+                  goldInk: goldInk,
                   isDark: isDark,
                 ),
               ),
@@ -422,7 +436,8 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                   icon: LucideIcons.zap,
                   vipText: 'Top 10',
                   coinAmount: 100,
-                  accentColor: AppColors.indigo500,
+                  accentColor: indigoInk,
+                  goldInk: goldInk,
                   isDark: isDark,
                 ),
               ),
@@ -445,24 +460,22 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                 final IconData bannerIcon;
                 switch (rank) {
                   case 1:
-                    bannerAccent = IllustrationColors.premiumGold;
+                    bannerAccent = goldGraphic;
                     bannerIcon = LucideIcons.trophy;
                     break;
                   case 2:
-                    bannerAccent = const Color(0xFFC0C0C0);
+                    bannerAccent = silverInk;
                     bannerIcon = LucideIcons.medal;
                     break;
                   case 3:
-                    bannerAccent = const Color(0xFFCD7F32);
+                    bannerAccent = bronzeInk;
                     bannerIcon = LucideIcons.award;
                     break;
                   default:
-                    bannerAccent = AppColors.indigo500;
+                    bannerAccent = indigoInk;
                     bannerIcon = LucideIcons.zap;
                 }
 
-                final isMidnight = isDark &&
-                    Theme.of(context).scaffoldBackgroundColor == Colors.black;
                 final cardBg = isMidnight
                     ? const Color(0xFF0F1523)
                     : (isDark
@@ -478,9 +491,7 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                     color: cardBg,
                     borderRadius: BorderRadius.circular(14.r),
                     border: Border.all(
-                      color: isDark
-                          ? bannerAccent.withValues(alpha: 0.4)
-                          : bannerAccent.withValues(alpha: 0.3),
+                      color: bannerAccent.withValues(alpha: isDark ? 0.4 : 0.3),
                       width: 1.w,
                     ),
                   ),
@@ -525,16 +536,14 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                                 fontFamily: 'Outfit',
                                 fontSize: 13.sp,
                                 fontWeight: FontWeight.w900,
-                                color: isDark
-                                    ? Colors.white
-                                    : AppColors.slate900,
+                                color: tokens.textPrimary,
                                 letterSpacing: -0.2,
                               ),
                             ),
                             SizedBox(height: 2.h),
                             FittedBox(
                               fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
+                              alignment: AlignmentDirectional.centerStart,
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -544,11 +553,9 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                                         : '$rankSubtitle · ',
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 10.sp,
+                                      fontSize: 10.5.sp,
                                       fontWeight: FontWeight.w600,
-                                      color: isDark
-                                          ? AppColors.slate300
-                                          : AppColors.slate600,
+                                      color: textSecondary,
                                     ),
                                   ),
                                   if (vipDays > 0) ...[
@@ -556,27 +563,25 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                                       '${vipDays}d VIP · ',
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: 10.sp,
+                                        fontSize: 10.5.sp,
                                         fontWeight: FontWeight.w600,
-                                        color: isDark
-                                            ? AppColors.slate300
-                                            : AppColors.slate600,
+                                        color: textSecondary,
                                       ),
                                     ),
                                   ],
                                   Icon(
-                                    Icons.monetization_on_rounded,
-                                    size: 11.5.sp,
-                                    color: const Color(0xFFF59E0B),
+                                    LucideIcons.coins,
+                                    size: 12.sp,
+                                    color: goldGraphic,
                                   ),
                                   SizedBox(width: 2.w),
                                   Text(
                                     '+$coins',
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 10.sp,
+                                      fontSize: 10.5.sp,
                                       fontWeight: FontWeight.w900,
-                                      color: const Color(0xFFF59E0B),
+                                      color: goldInk,
                                     ),
                                   ),
                                 ],
@@ -590,19 +595,21 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                           onPressed: _isClaiming
                               ? null
                               : () {
-                                  if (di.sl.isRegistered<HapticService>()) {
-                                    di.sl<HapticService>().selection();
-                                  }
+                                  try {
+                                    if (di.sl.isRegistered<HapticService>()) {
+                                      di.sl<HapticService>().selection();
+                                    }
+                                  } catch (_) {}
                                   _handleClaimDirect(targetWeekKey);
                                 },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.indigo500,
+                            backgroundColor: AppColors.indigo600,
                             foregroundColor: Colors.white,
                             padding: EdgeInsets.symmetric(
                               horizontal: 14.w,
-                              vertical: 7.h,
+                              vertical: 8.h,
                             ),
-                            minimumSize: Size.zero,
+                            minimumSize: Size(0, 36.h),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10.r),
@@ -628,7 +635,7 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                                     ),
                                     SizedBox(width: 4.w),
                                     Icon(
-                                      Icons.monetization_on_rounded,
+                                      LucideIcons.coins,
                                       size: 12.sp,
                                       color: const Color(0xFFFDE68A),
                                     ),
@@ -652,14 +659,12 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                             vertical: 6.h,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.emerald500.withValues(
-                              alpha: isDark ? 0.22 : 0.15,
+                            color: liveInk.withValues(
+                              alpha: isDark ? 0.22 : 0.14,
                             ),
                             borderRadius: BorderRadius.circular(10.r),
                             border: Border.all(
-                              color: AppColors.emerald500.withValues(
-                                alpha: 0.5,
-                              ),
+                              color: liveInk.withValues(alpha: 0.45),
                               width: 1.w,
                             ),
                           ),
@@ -669,7 +674,7 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                               fontFamily: 'Outfit',
                               fontSize: 11.5.sp,
                               fontWeight: FontWeight.w900,
-                              color: AppColors.emerald500,
+                              color: liveInk,
                               letterSpacing: 0.3,
                             ),
                           ),
@@ -691,6 +696,7 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
     required String vipText,
     required int coinAmount,
     required Color accentColor,
+    required Color goldInk,
     required bool isDark,
   }) {
     final isMidnight =
@@ -705,7 +711,7 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
         color: columnBg,
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: accentColor.withValues(alpha: 0.25),
+          color: accentColor.withValues(alpha: 0.28),
           width: 1.w,
         ),
       ),
@@ -718,15 +724,15 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 11.sp, color: accentColor),
+                Icon(icon, size: 12.sp, color: accentColor),
                 SizedBox(width: 3.w),
                 Text(
                   rankLabel,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.sp,
+                    fontSize: 10.5.sp,
                     fontWeight: FontWeight.w900,
-                    color: accentColor,
+                    color: rankLabel == '1st' ? goldInk : accentColor,
                   ),
                 ),
               ],
@@ -737,7 +743,7 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 10.sp,
+                fontSize: 10.5.sp,
                 fontWeight: FontWeight.w800,
                 color: isDark ? Colors.white : AppColors.slate900,
                 height: 1.1,
@@ -749,18 +755,20 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  Icons.monetization_on_rounded,
-                  size: 11.sp,
-                  color: const Color(0xFFF59E0B),
+                  LucideIcons.coins,
+                  size: 11.5.sp,
+                  color: isDark
+                      ? AppColors.goldLight
+                      : AppColors.goldSolid,
                 ),
                 SizedBox(width: 2.w),
                 Text(
                   '+$coinAmount',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.sp,
+                    fontSize: 10.5.sp,
                     fontWeight: FontWeight.w900,
-                    color: const Color(0xFFF59E0B),
+                    color: goldInk,
                     height: 1.1,
                   ),
                 ),

@@ -160,67 +160,69 @@ class _AntonymSearchLearnScreenState extends State<AntonymSearchLearnScreen> {
                           horizontal: 16.w,
                           vertical: 12.h,
                         ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _LearnPairHeaderStrip(
-                            totalPairs: pairs.length,
-                            currentIndex: index,
-                            cefr: pair.cefr,
-                            isDark: isDark,
-                          ),
-                          SizedBox(height: 10.h),
-                          ListenableBuilder(
-                            listenable: Listenable.merge([
-                              _controller.curtainFraction,
-                              _controller.hasExploredOpposite,
-                            ]),
-                            builder: (context, _) {
-                              return LearnSplitCurtainCard(
-                                pair: pair,
-                                curtainFraction:
-                                    _controller.curtainFraction.value,
-                                hasExploredOpposite:
-                                    _controller.hasExploredOpposite.value,
-                                onDragUpdateFraction: _controller.updateCurtain,
-                                onDragEnd: _controller.releaseCurtainDrag,
-                                onSnapSide: (opp) =>
-                                    _controller.snapCurtain(showOpposite: opp),
-                                onSpeak: _controller.speak,
-                              );
-                            },
-                          ),
-                          SizedBox(height: 16.h),
-                          ValueListenableBuilder<bool>(
-                            valueListenable: _controller.showConfusable,
-                            builder: (context, expanded, _) {
-                              final langCode =
-                                  di.sl.isRegistered<LocaleService>()
-                                  ? di
-                                        .sl<LocaleService>()
-                                        .currentLocale
-                                        .languageCode
-                                  : 'en';
-                              return LearnConfusableDrawer(
-                                confusableWord: pair.confusableWord,
-                                confusableNote: pair.confusableNote,
-                                nativeTip: pair.nativeTip,
-                                cefr: pair.cefr,
-                                noteLanguageCode: langCode,
-                                localizedConfusableNote: pair
-                                    .localizedConfusableNote(langCode),
-                                localizedNativeTip: pair.localizedNativeTip(
-                                  langCode,
-                                ),
-                                isExpanded: expanded,
-                                onToggle: _controller.toggleConfusable,
-                              );
-                            },
-                          ),
-                          SizedBox(height: 16.h),
-                        ],
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _LearnPairHeaderStrip(
+                              totalPairs: pairs.length,
+                              currentIndex: index,
+                              cefr: pair.cefr,
+                              isDark: isDark,
+                            ),
+                            SizedBox(height: 10.h),
+                            ListenableBuilder(
+                              listenable: Listenable.merge([
+                                _controller.curtainFraction,
+                                _controller.hasExploredOpposite,
+                              ]),
+                              builder: (context, _) {
+                                return LearnSplitCurtainCard(
+                                  pair: pair,
+                                  curtainFraction:
+                                      _controller.curtainFraction.value,
+                                  hasExploredOpposite:
+                                      _controller.hasExploredOpposite.value,
+                                  onDragUpdateFraction:
+                                      _controller.updateCurtain,
+                                  onDragEnd: _controller.releaseCurtainDrag,
+                                  onSnapSide: (opp) => _controller.snapCurtain(
+                                    showOpposite: opp,
+                                  ),
+                                  onSpeak: _controller.speak,
+                                );
+                              },
+                            ),
+                            SizedBox(height: 16.h),
+                            ValueListenableBuilder<bool>(
+                              valueListenable: _controller.showConfusable,
+                              builder: (context, expanded, _) {
+                                final langCode =
+                                    di.sl.isRegistered<LocaleService>()
+                                    ? di
+                                          .sl<LocaleService>()
+                                          .currentLocale
+                                          .languageCode
+                                    : 'en';
+                                return LearnConfusableDrawer(
+                                  confusableWord: pair.confusableWord,
+                                  confusableNote: pair.confusableNote,
+                                  nativeTip: pair.nativeTip,
+                                  cefr: pair.cefr,
+                                  noteLanguageCode: langCode,
+                                  localizedConfusableNote: pair
+                                      .localizedConfusableNote(langCode),
+                                  localizedNativeTip: pair.localizedNativeTip(
+                                    langCode,
+                                  ),
+                                  isExpanded: expanded,
+                                  onToggle: _controller.toggleConfusable,
+                                );
+                              },
+                            ),
+                            SizedBox(height: 16.h),
+                          ],
+                        ),
                       ),
-                    ),
                     ),
             );
           },

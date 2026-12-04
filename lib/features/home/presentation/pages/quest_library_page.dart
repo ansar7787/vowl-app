@@ -1111,7 +1111,7 @@ class _QuestLibraryPageState extends State<QuestLibraryPage> {
                     else if (isMastered)
                       Icon(
                         Icons.verified_rounded,
-                        color: AppColors.gold,
+                        color: isDark ? AppColors.gold : AppColors.goldSolid,
                         size: 18.r,
                       )
                     else
@@ -1349,6 +1349,7 @@ class _QuestLibraryPageState extends State<QuestLibraryPage> {
                                   currentLevel,
                                   isNew,
                                   isMastered,
+                                  isDark,
                                 ),
                               ],
                             ),
@@ -1432,9 +1433,14 @@ class _QuestLibraryPageState extends State<QuestLibraryPage> {
     int currentLevel,
     bool isNew, [
     bool isMastered = false,
+    bool isDark = false,
   ]) {
     if (isMastered) {
-      return Icon(Icons.verified_rounded, color: AppColors.gold, size: 20.r);
+      return Icon(
+        Icons.verified_rounded,
+        color: isDark ? AppColors.gold : AppColors.goldSolid,
+        size: 20.r,
+      );
     }
 
     if (isNew) {

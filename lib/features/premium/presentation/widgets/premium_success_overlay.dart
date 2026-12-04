@@ -189,7 +189,7 @@ class PremiumSuccessOverlay extends StatelessWidget {
           padding: EdgeInsets.symmetric(vertical: 14.h),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF10B981), Color(0xFF059669)],
+              colors: [Color(0xFF059669), Color(0xFF047857)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),

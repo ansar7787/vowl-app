@@ -62,6 +62,10 @@ class _HintAdCardState extends State<HintAdCard> {
     final isPremium = context.read<AuthBloc>().state.user?.isPremium ?? false;
 
     try {
+      if (!di.sl.isRegistered<AdService>()) {
+        if (mounted) _isLoading.value = false;
+        return;
+      }
       di.sl<AdService>().showHintRewardedAd(
         context: context,
         isPremium: isPremium,
@@ -130,7 +134,7 @@ class _HintAdCardState extends State<HintAdCard> {
                   fontFamily: 'Outfit',
                   fontSize: 10.sp,
                   fontWeight: FontWeight.w900,
-                  color: AppColors.amber500,
+                  color: isDark ? AppColors.amber400 : AppColors.slate900,
                   letterSpacing: 2.0,
                 ),
               ),
@@ -153,7 +157,9 @@ class _HintAdCardState extends State<HintAdCard> {
                           ),
                           child: Icon(
                             Icons.lightbulb_rounded,
-                            color: AppColors.amber500,
+                            color: isDark
+                                ? AppColors.goldLight
+                                : AppColors.goldSolid,
                             size: 16.r,
                           ),
                         ),
@@ -218,14 +224,14 @@ class _HintAdCardState extends State<HintAdCard> {
                                   ? null
                                   : const LinearGradient(
                                       colors: [
+                                        AppColors.amber400,
                                         AppColors.amber500,
-                                        AppColors.amber600,
                                       ],
                                     ),
                               color: isDisabled
-                                  ? const Color(
-                                      0xFFF59E0B,
-                                    ).withValues(alpha: 0.4)
+                                  ? (isDark
+                                        ? Colors.white.withValues(alpha: 0.12)
+                                        : AppColors.slate200)
                                   : null,
                               borderRadius: BorderRadius.circular(20.r),
                               boxShadow: isDisabled
@@ -241,9 +247,11 @@ class _HintAdCardState extends State<HintAdCard> {
                                     ],
                             ),
                             child: loading
-                                ? const VowlButtonSpinner(
+                                ? VowlButtonSpinner(
                                     size: 18,
-                                    color: Colors.white,
+                                    color: isDark
+                                        ? Colors.white70
+                                        : AppColors.slate700,
                                   )
                                 : Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -253,7 +261,7 @@ class _HintAdCardState extends State<HintAdCard> {
                                           isPremium
                                               ? Icons.redeem_rounded
                                               : Icons.play_arrow_rounded,
-                                          color: Colors.white,
+                                          color: AppColors.slate900,
                                           size: 20.r,
                                         ),
                                       if (!isLimitReached) SizedBox(width: 4.w),
@@ -276,7 +284,11 @@ class _HintAdCardState extends State<HintAdCard> {
                                           fontFamily: 'Outfit',
                                           fontSize: 12.sp,
                                           fontWeight: FontWeight.w900,
-                                          color: Colors.white,
+                                          color: isDisabled
+                                              ? (isDark
+                                                    ? AppColors.slate400
+                                                    : AppColors.slate600)
+                                              : AppColors.slate900,
                                         ),
                                       ),
                                     ],

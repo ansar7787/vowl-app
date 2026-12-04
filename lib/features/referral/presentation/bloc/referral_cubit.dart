@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:vowl/core/constants/app_urls.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/referral/domain/entities/referral_info.dart';
 import 'package:vowl/features/referral/domain/repositories/referral_repository.dart';
 import 'package:vowl/features/referral/presentation/bloc/referral_state.dart';
 
@@ -25,8 +26,11 @@ class ReferralCubit extends Cubit<ReferralState> {
 
     try {
       final code = await _repository.getOrCreateReferralCode(user);
+      if (isClosed) return;
       final syncedCount = await _repository.syncAmbassadorRewards(user);
+      if (isClosed) return;
       final leaderboard = await _repository.getMonthlyAmbassadorLeaderboard();
+      if (isClosed) return;
 
       emit(
         state.copyWith(
@@ -37,13 +41,17 @@ class ReferralCubit extends Cubit<ReferralState> {
         ),
       );
     } catch (_) {
-      emit(state.copyWith(isLoading: false));
+      if (!isClosed) {
+        emit(state.copyWith(isLoading: false));
+      }
     }
   }
 
   /// Copies the referral code to clipboard and temporarily marks [copiedToClipboard].
   Future<void> copyCode(String code) async {
+    if (code.trim().isEmpty) return;
     await Clipboard.setData(ClipboardData(text: code));
+    if (isClosed) return;
     emit(state.copyWith(copiedToClipboard: true));
     await Future.delayed(const Duration(seconds: 3));
     if (!isClosed) {
@@ -53,6 +61,7 @@ class ReferralCubit extends Cubit<ReferralState> {
 
   /// Native OS share sheet with standard viral ambassador copy.
   Future<void> shareCode(String code) async {
+    if (code.trim().isEmpty) return;
     final message =
         '🚀 Join me on Vowl to level up your English skills!\n'
         'Use my invite code $code to unlock 100 Bonus Coins + 1 Day VIP Trial immediately:\n'
@@ -72,12 +81,24 @@ class ReferralCubit extends Cubit<ReferralState> {
       state.copyWith(isClaiming: true, claimError: null, claimSuccess: null),
     );
 
-    final result = await _repository.claimReferralCode(code: code, user: user);
+    try {
+      final result = await _repository.claimReferralCode(code: code, user: user);
+      if (isClosed) return;
 
-    if (result.success) {
-      emit(state.copyWith(isClaiming: false, claimSuccess: result));
-    } else {
-      emit(state.copyWith(isClaiming: false, claimError: result.message));
+      if (result.success) {
+        emit(state.copyWith(isClaiming: false, claimSuccess: result));
+      } else {
+        emit(state.copyWith(isClaiming: false, claimError: result.message));
+      }
+    } catch (_) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            isClaiming: false,
+            claimError: 'Could not claim code. Please try again.',
+          ),
+        );
+      }
     }
   }
 
@@ -85,10 +106,34 @@ class ReferralCubit extends Cubit<ReferralState> {
   Future<void> claimMonthlyCupReward(UserEntity user) async {
     emit(state.copyWith(isClaimingCupReward: true));
 
-    final result = await _repository.claimMonthlyAmbassadorReward(user: user);
+    try {
+      final result = await _repository.claimMonthlyAmbassadorReward(user: user);
+      if (isClosed) return;
 
-    emit(
-      state.copyWith(isClaimingCupReward: false, cupRewardClaimResult: result),
-    );
+      emit(
+        state.copyWith(
+          isClaimingCupReward: false,
+          cupRewardClaimResult: result,
+        ),
+      );
+    } catch (_) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            isClaimingCupReward: false,
+            cupRewardClaimResult: ReferralRepositoryResultFallback.cupError(),
+          ),
+        );
+      }
+    }
   }
+}
+
+class ReferralRepositoryResultFallback {
+  ReferralRepositoryResultFallback._();
+
+  static AmbassadorRewardClaimResult cupError() =>
+      AmbassadorRewardClaimResult.failure(
+        'Could not process month-end claim. Please try again.',
+      );
 }

@@ -30,12 +30,15 @@ class ProfileSegmentedTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
+    final activeAccent = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final inactiveInk = tokens.textSecondary;
 
     final tabs = [
       (
@@ -71,11 +74,11 @@ class ProfileSegmentedTabs extends StatelessWidget {
 
             return Stack(
               children: [
-                // ── Fluid Sliding Glass Capsule Indicator ──
-                AnimatedPositioned(
+                // ── Fluid Sliding Glass Capsule Indicator (RTL-aware) ──
+                AnimatedPositionedDirectional(
                   duration: const Duration(milliseconds: 260),
                   curve: Curves.easeOutCubic,
-                  left: activeIndex * tabWidth,
+                  start: activeIndex * tabWidth,
                   top: 0,
                   bottom: 0,
                   width: tabWidth,
@@ -113,56 +116,59 @@ class ProfileSegmentedTabs extends StatelessWidget {
                     final isSelected = activeIndex == index;
 
                     return Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          if (!isSelected) {
-                            di.sl<HapticService>().selection();
-                            onTabSelected(index);
-                          }
-                        },
-                        behavior: HitTestBehavior.opaque,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(vertical: 10.h),
-                          alignment: Alignment.center,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                tab.icon,
-                                size: 15.r,
-                                color: isSelected
-                                    ? AppColors.indigo500
-                                    : (isDark
-                                          ? Colors.white38
-                                          : Colors.black38),
-                              ),
-                              SizedBox(width: 5.w),
-                              Flexible(
-                                child: AnimatedDefaultTextStyle(
-                                  duration: const Duration(milliseconds: 180),
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 12.5.sp,
-                                    fontWeight: isSelected
-                                        ? FontWeight.w800
-                                        : FontWeight.w600,
-                                    color: isSelected
-                                        ? (isDark
-                                              ? Colors.white
-                                              : AppColors.slate900)
-                                        : (isDark
-                                              ? Colors.white38
-                                              : Colors.black38),
-                                  ),
-                                  child: Text(
-                                    tab.label,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                      child: Semantics(
+                        button: true,
+                        selected: isSelected,
+                        label: tab.label,
+                        child: GestureDetector(
+                          onTap: () {
+                            if (!isSelected) {
+                              try {
+                                if (di.sl.isRegistered<HapticService>()) {
+                                  di.sl<HapticService>().selection();
+                                }
+                              } catch (_) {}
+                              onTabSelected(index);
+                            }
+                          },
+                          behavior: HitTestBehavior.opaque,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 10.h),
+                            alignment: Alignment.center,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  tab.icon,
+                                  size: 15.r,
+                                  color: isSelected
+                                      ? activeAccent
+                                      : inactiveInk,
+                                ),
+                                SizedBox(width: 5.w),
+                                Flexible(
+                                  child: AnimatedDefaultTextStyle(
+                                    duration: const Duration(milliseconds: 180),
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 12.5.sp,
+                                      fontWeight: isSelected
+                                          ? FontWeight.w800
+                                          : FontWeight.w600,
+                                      color: isSelected
+                                          ? tokens.textPrimary
+                                          : inactiveInk,
+                                    ),
+                                    child: Text(
+                                      tab.label,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),

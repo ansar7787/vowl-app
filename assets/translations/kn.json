@@ -83,7 +83,8 @@
     "today": "ಇಂದು",
     "total_experience": "ಒಟ್ಟು ಅನುಭವ",
     "upcoming_milestones_header": "ಭವಿಷ್ಯದಲ್ಲಿ ನಡೆಯಲಿರುವ ಘಟ್ಟಮಟ್ಟಗಳು",
-    "your_balance": "ಬಾಲೆನ್ಸ್: {0}"
+    "your_balance": "ಬಾಲೆನ್ಸ್: {0}",
+    "completed": "ಪೂರ್ಣಗೊಂಡಿದೆ"
   },
   "auth": {
     "and": "ಮತ್ತು",
@@ -167,7 +168,15 @@
     "verified_confirmation_semantic": "ಇಮೇಲ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಎಂದು ತಪಾಸಿಸಿ",
     "verify_email_description": "ನಾವು ನಿಮ್ಮ ಇಮೇಲ್‌ಗೆ ದೃಢೀಕರಣ ಲಿಂಕ್ ಅನ್ನು ಕಳುಹಿಸಿದ್ದೇವೆ. ದಯವಿಟ್ಟು ಲಿಂಕ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ದೃಢೀಕರಿಸಿ.",
     "verify_email_icon_label": "ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ",
-    "verify_email_title": "ನಿಮ್ಮ ಇನ್ಬಾಕ್ಸ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ"
+    "verify_email_title": "ನಿಮ್ಮ ಇನ್ಬಾಕ್ಸ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "cannot_open_email_app": "ಇಮೇಲ್ ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್ ಅನ್ನು ಕೈಯಾರೆ ಪರಿಶೀಲಿಸಿ.",
+    "open_email_app": "ಇಮೇಲ್ ಆಪ್ ತೆರೆಯಿರಿ",
+    "open_email_app_semantic": "ಡೀಫಾಲ್ಟ್ ಇಮೇಲ್ ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯಿರಿ",
+    "password_reset_sent": "ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಅನ್ನು ನಿಮ್ಮ ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
+    "sending_verification_link": "ಪರಿಶೀಲನಾ ಲಿಂಕ್ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...",
+    "stream_error": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಸಿಂಕ್ ಮಾಡುವಾಗ ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "verification_link_sent_badge": "ಪರಿಶೀಲನಾ ಲಿಂಕ್ ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!",
+    "verification_send_failed_badge": "ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಕೆಳಗೆ ಮರುಕಳುಹಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ."
   },
   "auth_companion": {
     "default_forgot": "ನಮಗೆ ನಿನಗೆ ಮತ್ತೆ ಸರಿಯಾದ ಹಾದಿಗೆ ಹೋಗಿಸಲು ಮಾಡೋಣ.",
@@ -243,30 +252,30 @@
   "category_map": {
     "cheer_boom": "ಹಂತ {} ಗೆ ಸಿದ್ಧವೇ? ಬನ್ನಿ ಹೋಗೋಣ!",
     "cheer_breathtaking": "ಹಂತ {} ರ ಸಮಯ!",
+    "cheer_do_this": "ಇದನ್ನು ಮಾಡೋಣ!",
     "cheer_genius": "ಹಂತ {}, ಇಲ್ಲಿದೆ ನೋಡಿ!",
+    "cheer_got_this": "ನೀವು ಮಾಡಬಲ್ಲಿರಿ!",
+    "cheer_here_we_go": "ಹಂತ {}, ಇಲ್ಲಿದೆ ನೋಡಿ!",
     "cheer_impressed": "{} ನಿಮ್ಮೊಂದಿಗೆ ಸಿದ್ಧವಾಗಿದೆ!",
+    "cheer_looking_good": "ಚೆನ್ನಾಗಿದೆ! ಆಡೋಣ ಬನ್ನಿ!",
     "cheer_magic": "ಚೆನ್ನಾಗಿದೆ! ಆಡೋಣ ಬನ್ನಿ!",
     "cheer_momentum": "ಉತ್ತಮ ವೇಗ! ಹೀಗೆ ಮುಂದುವರಿಸಿ!",
+    "cheer_next_up": "ಉತ್ತಮ ಕೆಲಸ! ಮುಂದಿನದು ಹಂತ {}!",
+    "cheer_on_a_roll": "ಉತ್ತಮ ವೇಗ! ಹೀಗೆ ಮುಂದುವರಿಸಿ!",
+    "cheer_ready": "ಹಂತ {} ಗೆ ಸಿದ್ಧವೇ? ಬನ್ನಿ ಹೋಗೋಣ!",
     "cheer_rock": "ಅದ್ಭುತ ಕೆಲಸ! ಮುಂದಿನ ಹಂತ ಕಾಯುತ್ತಿದೆ!",
     "cheer_smart": "ಉತ್ತಮ ಕೆಲಸ! ಮುಂದಿನದು ಹಂತ {}!",
+    "cheer_time_for": "ಹಂತ {} ರ ಸಮಯ!",
     "cheer_unstoppable": "ನೀವು ಮಾಡಬಲ್ಲಿರಿ!",
+    "cheer_waiting": "ಅದ್ಭುತ ಕೆಲಸ! ಮುಂದಿನ ಹಂತ ಕಾಯುತ್ತಿದೆ!",
     "cheer_winning": "ಇದನ್ನು ಮಾಡೋಣ!",
+    "cheer_with_you": "{} ನಿಮ್ಮೊಂದಿಗೆ ಸಿದ್ಧವಾಗಿದೆ!",
     "default_companion_name": "ಸಾಥಿ",
     "first_level_greeting": "ನಮಸ್ಕಾರ! ನಾನು {}. ಹಂತ 1 ಆರಂಭಿಸೋಣ!",
     "golden_keys_label": "ಗುಲಾಬಿ ಚಾವಿಗಳು, {0} ಚಾವಿಗಳು",
     "mascot_marker_action": "ನಿಮ್ಮ ಮಾಸ್ಕಾಟ್‌ನಿಂದ ಒಬ್ಬರಿಗೆ ಚೀಯರ್ ಪಡೆಯಿರಿ",
     "master_previous_levels": "ಅನ್ಲಾಕ್ ಮಾಡಲು ಹಿಂದಿನ ಮಟ್ಟಗಳನ್ನು ಮಾಸ್ಟರ್ ಮಾಡಿ",
-    "star_vault_label": "ಸ್ಟಾರ್ ವಾಲ್ಟ್, {0} ನಕ್ಷತ್ರಗಳು",
-    "cheer_do_this": "ಇದನ್ನು ಮಾಡೋಣ!",
-    "cheer_got_this": "ನೀವು ಮಾಡಬಲ್ಲಿರಿ!",
-    "cheer_here_we_go": "ಹಂತ {}, ಇಲ್ಲಿದೆ ನೋಡಿ!",
-    "cheer_looking_good": "ಚೆನ್ನಾಗಿದೆ! ಆಡೋಣ ಬನ್ನಿ!",
-    "cheer_next_up": "ಉತ್ತಮ ಕೆಲಸ! ಮುಂದಿನದು ಹಂತ {}!",
-    "cheer_on_a_roll": "ಉತ್ತಮ ವೇಗ! ಹೀಗೆ ಮುಂದುವರಿಸಿ!",
-    "cheer_ready": "ಹಂತ {} ಗೆ ಸಿದ್ಧವೇ? ಬನ್ನಿ ಹೋಗೋಣ!",
-    "cheer_time_for": "ಹಂತ {} ರ ಸಮಯ!",
-    "cheer_waiting": "ಅದ್ಭುತ ಕೆಲಸ! ಮುಂದಿನ ಹಂತ ಕಾಯುತ್ತಿದೆ!",
-    "cheer_with_you": "{} ನಿಮ್ಮೊಂದಿಗೆ ಸಿದ್ಧವಾಗಿದೆ!"
+    "star_vault_label": "ಸ್ಟಾರ್ ವಾಲ್ಟ್, {0} ನಕ್ಷತ್ರಗಳು"
   },
   "coin_history": {
     "ad_reward": "ಜಾಹೀರಾತು ಬಹುಮಾನ",
@@ -300,7 +309,11 @@
     "spin_reward": "ಸ್ಪಿನ್ ಬಹುಮಾನ",
     "streak_milestone_reward": "ಸ್ಟ್ರೀಕ್ ಮೈಲ್ಬುಟ್ಟೆ ({})",
     "vip_gift": "ವಿ ಐ ಪಿ ಉಡುಗೊರೆ",
-    "weekly_league_reward": "ಸಾಪ್ತಾಹಿಕ ಲೀಗ್ ಬಹುಮಾನ"
+    "weekly_league_reward": "ಸಾಪ್ತಾಹಿಕ ಲೀಗ್ ಬಹುಮಾನ",
+    "arena_duel_perfect": "1v1 ಅರೆನಾ ಪರಿಪೂರ್ಣ ವಿಜಯ ಬಹುಮಾನ",
+    "badge_reward": "ಬ್ಯಾಡ್ಜ್ ಬಹುಮಾನ",
+    "trophy_reward": "ಟ್ರೋಫಿ ಬಹುಮಾನ – {0}",
+    "trophy_reward_default": "ಟ್ರೋಫಿ ಬಹುಮಾನ"
   },
   "common": {
     "all": "ಎಲ್ಲ",
@@ -352,7 +365,12 @@
     "translate": "ಅನುವಾದಿಸಿ",
     "xp_suffix": "ಎಕ್ಸ್‌ಪಿ",
     "yes": "ಹೌದು",
-    "skip": "ಸ್ಕಿಪ್"
+    "skip": "ಸ್ಕಿಪ್",
+    "edit": "ತಿದ್ದುಪಡಿ",
+    "network_offline_banner": "ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲ. ದಯವಿಟ್ಟು ನೆಟ್‌ವರ್ಕ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "pause": "ಆಟ ನಿಲ್ಲಿಸಿ",
+    "quit_to_map": "ನಕ್ಷೆಗೆ ಹಿಂತಿರುಗಿ",
+    "share": "ಹಂಚಿಕೊಳ್ಳಿ"
   },
   "connectivity": {
     "go_premium": "ಪ್ರೀಮಿಯಮ್ನೊಂದಿಗೆ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಆಡಿರಿ",
@@ -381,6 +399,20 @@
     "watch_ad_cached_desc": "ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ · ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ",
     "watch_ad_continue": "+3 ಮಟ್ಟಗಳಿಗೆ ಜಾಹೀರಾತು ವೀಕ್ಷಿಸಿ",
     "no_internet_title": "ಸಂಪರ್ಕ ಮಧ್ಯಂತರವಾಗಿದೆ"
+  },
+  "daily_challenges": {
+    "checking": "Checking...",
+    "completed_desc": "You solved today's daily challenge!",
+    "load_error": "Unable to load today's challenge",
+    "practice": "PRACTICE",
+    "practice_another": "Practice Another Word",
+    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
+    "practice_complete_title": "Practice Complete!",
+    "practice_done_desc": "Great stroke practice! Ready for more?",
+    "practice_mode": "Practice Mode",
+    "rewards_earned": "Rewards Earned",
+    "streak_count": "{0} Day Streak",
+    "target_word": "Target"
   },
   "daily_words": {
     "come_back_tomorrow": "ಚೆನ್ನಾಗ್ತು! ನೀವು ಪಾಠ {} ಮುಗಿಸಿದ್ದೀರಿ.",
@@ -445,7 +477,9 @@
     "watch_ad_button": "ಜಾಹೀರಾತುವನ್ನು ನೋಡಲು {} ನಾಣ್ಯಗಳನ್ನು ಗಳಿಸಿ",
     "ways_to_earn": "ಉದ್ವಾಹನ ಮಾಡುವ ಮಾರ್ಗಗಳು",
     "where_to_spend": "ಎಲ್ಲಿ ಖರ್ಚು ಮಾಡುವುದು",
-    "hints_unlimited": "ಅಸೀಮಿತ ಸೂಚನೆಗಳು"
+    "hints_unlimited": "ಅಸೀಮಿತ ಸೂಚನೆಗಳು",
+    "adventure_store_subtitle": "ಪ್ರಾವೀಣ್ಯತೆಗಳು, ಜ್ಞಾನದ ಸುರುಳಿ ಮತ್ತು ಹೆಚ್ಚಿನದನ್ನು ಖರೀದಿಸಿ",
+    "treasury_title": "Vowl ಖಜಾನೆ"
   },
   "error": {
     "return_to_base": "ಮೂಲಕ್ಕೆ ಹಿಂತಿರುಗಿ",
@@ -939,7 +973,26 @@
     "unlock_final_2_levels": "ಅಂತಿಮ 2 ಮಟ್ಟಗಳನ್ನು ಅನ್ಲಾಕ್ ಮಾಡಿ!",
     "unlock_final_level": "ಅಂತಿಮ ಹಂತವನ್ನು ಅನ್ಲಾಕ್ ಮಾಡಿ!",
     "vip_bonus_line": "ವಿಐಪಿ ಸದಸ್ಯರ ಲಾಭ: 3x ನಾಣ್ಯದ ಬೋನಸ್ ಅನ್ವಯಿಸಲಾಗಿದೆ!",
-    "life_nudge": "ಧ್ಯಾನವನ್ನು ಕೇಂದ್ರೀಕರಿಸಿ! ನಿಮ್ಮ ಕೊನೆಯ ಜೀವವನ್ನು ಉಳಿಸಲು ಸಹಾಯ ಬೇಕಾದರೆ ಸೂಚನೆ ಬಳಸಿ."
+    "life_nudge": "ಧ್ಯಾನವನ್ನು ಕೇಂದ್ರೀಕರಿಸಿ! ನಿಮ್ಮ ಕೊನೆಯ ಜೀವವನ್ನು ಉಳಿಸಲು ಸಹಾಯ ಬೇಕಾದರೆ ಸೂಚನೆ ಬಳಸಿ.",
+    "briefing_tooltip": "ಹಂತದ ವಿವರಗಳು",
+    "correct_answer": "ಸರಿಯಾದ ಉತ್ತರ",
+    "correct_answer_caps": "ಸರಿಯಾದ ಉತ್ತರ",
+    "dialect_note_caps": "ಉಪಭಾಷಾ ಟಿಪ್ಪಣಿ",
+    "game_paused": "ಆಟ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಂತಿದೆ",
+    "how_to_play": "ಹೇಗೆ ಆಡುವುದು",
+    "pause_subtitle": "ಟೈಮರ್ ನಿಲ್ಲಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಕೋರ್ ಸುರಕ್ಷಿತವಾಗಿದೆ.",
+    "pvp_subtitle": "30 ನಾಣ್ಯಗಳ ಪ್ರವೇಶ · 7-ಸುತ್ತಿನ ನೇರ ಪಂದ್ಯ",
+    "pvp_title": "1v1 ದ್ವಂದ್ವ",
+    "quick_resume": "ತ್ವರಿತ ಪುನರಾರಂಭ",
+    "required_points": "ಅಗತ್ಯವಿರುವ ಅಂಶಗಳು",
+    "required_points_caps": "ಅಗತ್ಯವಿರುವ ಅಂಶಗಳು",
+    "restart_level": "ಹಂತವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ",
+    "resume": "ಆಟ ಮುಂದುವರಿಸಿ",
+    "sample_answer": "ಮಾದರಿ ಉತ್ತರ",
+    "sample_answer_caps": "ಮಾದರಿ ಉತ್ತರ",
+    "start_play": "ಆಡಿ",
+    "view_briefing": "ಹಂತದ ನಿಯಮಗಳು ಮತ್ತು ಗುರಿಗಳು",
+    "vocabulary_caps": "ಶಬ್ದಕೋಶ"
   },
   "general": {
     "all": "ಎಲ್ಲ",
@@ -1101,6 +1154,7 @@
     "tools_arcade_vault": "ಆರ್ಕೇಡ್ ವಾಲ್ಟ್",
     "tools_brain_game": "ಮನೋದೈಹಿಕ ಆಟ",
     "tools_challenge": "ಸರಿಸುಖ",
+    "tools_daily_all_learned": "ಇಂದು ಎಲ್ಲಾ 10 ಪದಗಳನ್ನು ಕರಗತ ಮಾಡಿಕೊಳ್ಳಲಾಗಿದೆ!",
     "tools_daily_desc": "ಇಂದು 10 ಹೊಸ ಪದಗಳು",
     "tools_daily_new": "ಇಂದು ನೂತನ",
     "tools_daily_tag": "ಇಂದು",
@@ -1152,7 +1206,23 @@
     "levels_to_reach_milestone_short": "ಮುಂದಿನ ಗುರಿಯನ್ನು ತಲುಪಲು {} ಮಟ್ಟಗಳು",
     "level_to_reach_milestone_short": "ಮುಂದಿನ ಗುರಿಯನ್ನು ತಲುಪಲು 1 ಹಂತ",
     "milestone_completed_short": "ಗುರಿ ಪೂರ್ಣಗೊಂಡಿದೆ • ಮಾಸ್ಟರಿಂಗ್ ಇರಿಸಿಕೊಳ್ಳಿ",
-    "tools_daily_all_learned": "ಇಂದು ಎಲ್ಲಾ 10 ಪದಗಳನ್ನು ಕರಗತ ಮಾಡಿಕೊಳ್ಳಲಾಗಿದೆ!"
+    "arena_unlock_subtitle": "9-ವಿಭಾಗಗಳ ಬೆಂಟೊ ಅರೆನಾ ಮತ್ತು AI ಟೂಲ್ಸ್ ಹಬ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಮೇಲಿನ ಮೊದಲ ಪಾಠವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ!",
+    "arena_unlock_title": "ಹಂತ 2 ರಲ್ಲಿ ಕೌಶಲ್ಯ ಅರೆನಾ ಮತ್ತು ಸಾಧನಗಳು ಅನ್‌ಲಾಕ್ ಆಗುತ್ತವೆ",
+    "chest_coins_claimed_snackbar": "ಅದ್ಭುತ! ನಿಮಗೆ +{0} ನಾಣ್ಯಗಳು ಸಿಕ್ಕಿವೆ!",
+    "coins_label": "ಲಭ್ಯವಿರುವ ನಾಣ್ಯಗಳು: {0}",
+    "curriculum_completed": "ಪಠ್ಯಕ್ರಮ ಪೂರ್ಣಗೊಂಡಿದೆ!",
+    "curriculum_mastery_subtitle": "ಜಾಗತಿಕ ಪಯಣ ಮತ್ತು ಶ್ರೇಣಿ",
+    "curriculum_mastery_title": "ಪಠ್ಯಕ್ರಮ ಪ್ರಾವೀಣ್ಯತೆ",
+    "daily_words_hint": "ದೈನಂದಿನ ಪದಗಳನ್ನು ತೆರೆಯಲು ಎರಡು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ",
+    "play": "ಆಡಿ",
+    "remaining_to_stage_target": "ಮುಂದಿನ ಗುರಿಗೆ {0} ಬಾಕಿ ಇದೆ",
+    "show_all_features": "ಎಲ್ಲಾ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಈಗ ನೋಡಿ →",
+    "stage_advanced": "ಸುಧಾರಿತ",
+    "stage_foundation": "ಅಡಿಪಾಯ",
+    "stage_intermediate": "ಮಧ್ಯಮ",
+    "stage_mastery": "ಪ್ರಾವೀಣ್ಯತೆ",
+    "streak_label": "ಪ್ರಸ್ತುತ ಸ್ಟ್ರೀಕ್: {0} ದಿನಗಳು",
+    "unranked": "ಶ್ರೇಣಿಯಿಲ್ಲ"
   },
   "instructions": {
     "academicWord": {
@@ -2348,7 +2418,8 @@
       "tip": "Tip: If you're stuck, look for words that share subtle sensory or contextual relationships!",
       "title": "Cluster Fusion",
       "topic_dictionary": "Word Meanings",
-      "words_in_batch": "Progress"
+      "words_in_batch": "Progress",
+      "matrix_hint": "ಸಮಯ ಮುಗಿಯುವ ಮೊದಲು ಹೊಂದಾಣಿಕೆಯ ವಿಷಯ ಗುಂಪುಗಳನ್ನು ಸೇರಿಸಿ!"
     },
     "transport": {
       "actionText": "ಇಂಜಿನ್ ಆರಂಭಿಸಿ",
@@ -2524,9 +2595,7 @@
     "unranked_countdown": "ಮುಂದಿನ ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಪ್ಲೇಗಳ ಎಣಿಕೆ ({})",
     "updated_at": "ನವೀಕೃತ {}",
     "updates_info": "ಶ್ರೇಯಾಂಕಗಳು ಪ್ರತಿ 4 ಗಂಟೆಗಳಿಗೊಮ್ಮೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಿಫ್ರೆಶ್ ಆಗುತ್ತವೆ. ನಿಮ್ಮ ಸ್ಥಿತಿಯನ್ನು ಹೆಚ್ಚಿಸಲು ಕ್ವೆಸ್ಟ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ!",
-    "xp": "ಎಕ್ಸ್‌ಪಿ",
-    "you": "ನೀವು",
-    "your_standing": "ನಿಮ್ಮ ಸ್ಥಿತಿಯ",
+    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!",
     "live_sync": "ಲೈವ್ ಸಿಂಕ್",
     "syncing": "ಸಿಂಕ್ ಆಗುತ್ತಿದೆ...",
     "sync_success": "ಇತ್ತೀಚಿನ ಸ್ಕೋರ್‌ಗಳೊಂದಿಗೆ ಲೀಡರ್‌ಬೋರ್ಡ್ ನವೀಕರಿಸಲಾಗಿದೆ!",
@@ -2534,7 +2603,31 @@
     "live_sync_tooltip": "ಲೀಡರ್‌ಬೋರ್ಡ್ ಸಿಂಕ್ ಮಾಡಿ",
     "league_leader": "ಲೀಗ್ ಲೀಡರ್",
     "defending": "ರಕ್ಷಣೆ",
-    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!"
+    "xp": "ಎಕ್ಸ್‌ಪಿ",
+    "you": "ನೀವು",
+    "your_standing": "ನಿಮ್ಮ ಸ್ಥಿತಿಯ",
+    "all_time_subtitle_short": "ಸಾರ್ವಕಾಲಿಕ ಶ್ರೇಯಾಂಕ",
+    "champion_sub_1": "ನೀವು #1 ಸ್ಥಾನದಲ್ಲಿ ಜಾಗತಿಕ ವಾರದ ಲೀಗ್‌ನಲ್ಲಿ ಮೇಲುಗೈ ಸಾಧಿಸಿದ್ದೀರಿ!",
+    "champion_sub_2": "ಉತ್ತಮ ಓಟ! ನೀವು ವೇದಿಕೆಯಲ್ಲಿ 2ನೇ ಸ್ಥಾನವನ್ನು ಪಡೆದಿರಿ.",
+    "champion_sub_3": "ಅಮೋಘ ಪ್ರಯತ್ನ! ನೀವು ಕಂಚಿನ ಪೋಡಿಯಂ ಸ್ಥಾನವನ್ನು ಪಡೆದಿರಿ.",
+    "champion_sub_top10": "ನೀವು ವಾರವನ್ನು ಗೆದ್ದು ಟಾಪ್ 10 ರಲ್ಲಿ ಸ್ಥಾನ ಪಡೆದಿರಿ!",
+    "champion_title_1": "ಲೀಗ್ ಚಾಂಪಿಯನ್",
+    "champion_title_2": "ಬೆಳ್ಳಿ ರನ್ನರ್-ಅಪ್",
+    "champion_title_3": "ಕಂಚಿನ ಪೋಡಿಯಂ",
+    "champion_title_top10": "ಟಾಪ್ 10 ವಿಜೇತ",
+    "claim_and_celebrate": "ಪಡೆದು ಸಂಭ್ರಮಿಸಿ",
+    "empty_subtitle": "ಲೀಡರ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳಲು ಪಾಠಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ!",
+    "empty_title": "ಇನ್ನೂ ಶ್ರೇಯಾಂಕಗಳಿಲ್ಲ",
+    "find_me_label": "ನನ್ನ ಶ್ರೇಣಿಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ (#{0})",
+    "hall_of_fame": "ಹಾಲ್ ಆಫ್ ಫೇಮ್",
+    "last_week_champions_title": "ಕಳೆದ ವಾರದ ಚಾಂಪಿಯನ್‌ಗಳು",
+    "rewards_and_winners": "ಬಹುಮಾನಗಳು ಮತ್ತು ವಿಜೇತರು",
+    "share_victory": "ವಿಜಯ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಿ",
+    "sync_countdown_tooltip": "ಮುಂದಿನ ನವೀಕರಣ {0} ರಲ್ಲಿ. ಸಿಂಕ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+    "unranked_info": "ಜಾಗತಿಕ ಲೀಡರ್‌ಬೋರ್ಡ್ ಸೇರಲು ಪಾಠಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ!",
+    "weekly_league": "ವಾರದ ಲೀಗ್",
+    "weekly_subtitle_short": "ಈ ವಾರದ ಶ್ರೇಯಾಂಕಗಳು",
+    "weekly_xp": "ವಾರದ XP"
   },
   "listening": {
     "games": {
@@ -2638,7 +2731,19 @@
     "streak_reminder_title": "ನಿನ್ನ ಸರಣಿಯನ್ನು ಮುಂದುವರಿಸು",
     "tts_failed": "ಈಗ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ.",
     "weekly_motivation_body": "ತ್ವರಿತ ಅಭ್ಯಾಸ ಸೆಷನ್‌ನೊಂದಿಗೆ ನಿಮ್ಮ ವಾರವನ್ನು ಪ್ರಬಲವಾಗಿ ಪ್ರಾರಂಭಿಸಿ.",
-    "weekly_motivation_title": "ಭಾನುವಾರದ ವಿಮರ್ಶಾ ಸತ್ರ"
+    "weekly_motivation_title": "ಭಾನುವಾರದ ವಿಮರ್ಶಾ ಸತ್ರ",
+    "daily_words_body": "ಕೇವಲ 2 ನಿಮಿಷ ಸಾಕು. ಇಂದಿನ ಪದಕೋಶ ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+    "daily_words_multiple_due": "{0} ಮತ್ತು ಇನ್ನೂ {1} ಪದಗಳು ಇಂದು ಪುನರಾವರ್ತನೆಗೆ ಸಿದ್ಧವಾಗಿವೆ!",
+    "daily_words_pair_due": "{0} ಇಂದು ಪುನರಾವರ್ತನೆಗೆ ಸಿದ್ಧವಾಗಿವೆ!",
+    "daily_words_review_title": "ಅಂತರ ಪುನರಾವರ್ತನೆ ವಿಮರ್ಶೆ 📚",
+    "daily_words_single_due": "\"{0}\" ಇಂದು ಪುನರಾವರ್ತನೆಗೆ ಸಿದ್ಧವಾಗಿದೆ! ನಿಮ್ಮ ನೆನಪಿನ ಶಕ್ತಿಯನ್ನು ಚುರುಕಾಗಿಡಿ.",
+    "daily_words_streak_body": "ನಿಮ್ಮ ದೈನಂದಿನ ಪದಗಳು ಕಾಯುತ್ತಿವೆ. ಕೇವಲ 2 ನಿಮಿಷಗಳು!",
+    "daily_words_streak_title": "ನಿಮ್ಮ {0}-ದಿನಗಳ ಸ್ಟ್ರೀಕ್ ಮುಂದುವರಿಸಿ! 🔥",
+    "daily_words_title": "ನಿಮ್ಮ 10 ಪದಗಳು ಸಿದ್ಧವಾಗಿವೆ! 📚",
+    "leaderboard_body": "ಇತರ ಕಲಿಯುವವರು XP ಗಳಿಸುತ್ತಿದ್ದಾರೆ. ನಿಮ್ಮ ಶ್ರೇಣಿಯನ್ನು ಕಾಪಾಡಿಕೊಳ್ಳಿ!",
+    "leaderboard_title": "ಲೀಡರ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಮೇಲೇರಿ 🏆",
+    "league_reset_body": "ಪೋಡಿಯಂ ಸ್ಥಾನಗಳಿಗೆ 3 ದಿನಗಳವರೆಗೆ ಉಚಿತ VIP ಸಿಗುತ್ತದೆ! ಈಗಲೇ ನಿಮ್ಮ ಶ್ರೇಣಿ ಭದ್ರಪಡಿಸಿ.",
+    "league_reset_title": "ವಾರದ ಲೀಗ್ ಮರುಹೊಂದಿಕೆ: 4 ಗಂಟೆ ಬಾಕಿ! 🏆"
   },
   "onboarding": {
     "continue": "ಮುಂದುವರಿಸಿ",
@@ -2711,9 +2816,13 @@
     "feature_vip_loot": "ದಿನನಿತ್ಯ 100 ಉಚಿತ ಬೋನಸ್ ನಾಣ್ಯಗಳು",
     "feature_world_accents": "ಪ್ರೋ ವಾಯ್ಸ್ ಸ್ಟುಡಿಯೋ (0.5x–1.5x ವೇಗ & ನಿಧಾನ ಮೋಡ್)",
     "feature_zero_ads": "ಶೂನ್ಯ ಜಾಹಿರಾತುಗಳು",
+    "feature_arena_refuel": "ತತ್ಕ್ಷಣದ 1v1 ಅರೆನಾ ಮರುಪೂರಣ (ಶೂನ್ಯ ಜಾಹೀರಾತುಗಳು)",
     "free_trial": "ಉಚಿತ ಪ್ರಯೋಗವನ್ನು ಪ್ರಾರಂಭಿಸಿ",
+    "hero_badge": "100% ಜಾಹೀರಾತು-ಮುಕ್ತ • 20,000+ ಹಂತಗಳು",
     "hero_subtitle": "ಪ್ರೋ ವಾಯ್ಸ್ ಸ್ಟುಡಿಯೋ ನಿಯಂತ್ರಣಗಳೊಂದಿಗೆ 20,000 ಜಾಹೀರಾತು-ರಹಿತ ಹಂತಗಳು\nಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಮಾತನಾಡಲು ಬೇಕಾದುದೆಲ್ಲವೂ",
     "hero_title": "ಅನಿಯಮಿತ ಬೆಳವಣಿಗೆ.",
+    "pillar_levels": "20,000 ಹಂತಗಳು",
+    "pillar_levels_sub": "100 ಆಟಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲಾಗಿದೆ",
     "need_help": "ಸಹಾಯ ಬೇಕೆ?",
     "no_network": "ಇಂಟರ್ಣೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಜಾಲವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "payment_google_play": "ಗೂಗಲ್ ಪ್ಲೇ ಬಿಲ್ಲಿಂಗ್",
@@ -2753,12 +2862,25 @@
     "payment_verifying_notice": "ಪಾವತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ (ರಿಫ್: {0}). ನಿಮ್ಮ ವ್ಯವಹಾರವನ್ನು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ದೃಢೀಕರಿಸಿದೆ, ಆದರೆ ಸರ್ವರ್ ಸಮಕಾಲೀನತೆ ವಿಳಂಬವಾಗಿದೆ. ನಿಮ್ಮ ಪ್ರೋ ಪ್ರವೇಶ ಶೀಘ್ರದಲ್ಲೇ ಸಕ್ರಿಯವಾಗಲಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪಾವತಿ ಮಾಡುವುದಿಲ್ಲ.",
     "start_questing": "ಕಲಿಕೆಯನ್ನು ಮುಂದುವರಿಸಿ",
     "continue_learning": "ಕಲಿಕೆಯನ್ನು ಮುಂದುವರಿಸಿ",
-    "feature_arena_refuel": "ತತ್ಕ್ಷಣದ 1v1 ಅರೆನಾ ಮರುಪೂರಣ (ಶೂನ್ಯ ಜಾಹೀರಾತುಗಳು)",
-    "hero_badge": "100% ಜಾಹೀರಾತು-ಮುಕ್ತ • 20,000+ ಹಂತಗಳು",
-    "pillar_levels": "20,000 ಹಂತಗಳು",
-    "pillar_levels_sub": "100 ಆಟಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲಾಗಿದೆ",
     "pillar_accents": "ಪ್ರೋ ವಾಯ್ಸ್ ಸ್ಟುಡಿಯೋ",
-    "pillar_accents_sub": "ವೇಗ & ನಿಧಾನ ಮೋಡ್"
+    "pillar_accents_sub": "ವೇಗ & ನಿಧಾನ ಮೋಡ್",
+    "chai_anchor": "ಅರ್ಧ ಕಪ್ ಚಹಾ ಬೆಲೆ ☕",
+    "days_remaining": "{0} ದಿನಗಳು ಬಾಕಿ",
+    "error_product_unavailable": "ಉತ್ಪನ್ನ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "error_session_expired": "ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ. ದಯವಿಟ್ಟು ಆಪ್ ಮರುಪ್ರಾರಂಭಿಸಿ.",
+    "expiring_today": "ಇಂದು ಮುಕ್ತಾಯವಾಗುತ್ತದೆ",
+    "feature_offline_translator": "ಆಫ್‌ಲೈನ್ 50+ ಭಾಷೆಗಳ ಅನುವಾದಕ",
+    "membership_expired_notice": "ನಿಮ್ಮ Pro ಸದಸ್ಯತ್ವ {0} ರಂದು ಮುಕ್ತಾಯವಾಗಿದೆ. VIP ಪ್ರಯೋಜನಗಳನ್ನು ಮರಳಿ ಪಡೆಯಲು ಕೆಳಗೆ ನವೀಕರಿಸಿ!",
+    "one_day_remaining": "1 ದಿನ ಬಾಕಿ",
+    "payment_app_store": "App Store",
+    "pillar_offline": "ಆಫ್‌ಲೈನ್ ಮೋಡ್",
+    "pillar_offline_sub": "ಎಲ್ಲಿಯಾದರೂ ಕಲಿಯಿರಿ",
+    "pillar_zero_ads": "ಜಾಹೀರಾತುಗಳಿಲ್ಲ",
+    "pillar_zero_ads_sub": "ಆಟಗಳು ಮತ್ತು 1v1 ಅರೆನಾ",
+    "pro_member": "Pro ಸದಸ್ಯ",
+    "show_less": "ಕಡಿಮೆ ತೋರಿಸಿ",
+    "status_active": "ಸಕ್ರಿಯ",
+    "view_all_12": "ಎಲ್ಲಾ 12 ನೋಡಿ"
   },
   "profile": {
     "picture_updated": "ಪ್ರೊಫೈಲ್ ಫೋಟೋವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ!",
@@ -2845,7 +2967,29 @@
     "store": "ಅಂಗಡಿ",
     "premium_store": "ಪ್ರೀಮಿಯಂ ಅಂಗಡಿ",
     "arena_pvp_title": "1V1 ಪದ ಅಖಾಡ",
-    "arena_pvp_subtitle": "ನೇರ ಶಬ್ದಕೋಶ ದ್ವಂದ್ವಯುದ್ಧಗಳು"
+    "arena_pvp_subtitle": "ನೇರ ಶಬ್ದಕೋಶ ದ್ವಂದ್ವಯುದ್ಧಗಳು",
+    "activate_code_action": "ಕೋಡ್ ಸಕ್ರಿಯಗೊಳಿಸಿ",
+    "activate_invite_code": "ಸಕ್ರಿಯಗೊಳಿಸಲು ಹಬ್ ಟ್ಯಾಪ್ ಮಾಡಿ",
+    "ambassador_program": "ಆಹ್ವಾನಿಸಿ ಮತ್ತು ಗಳಿಸಿ",
+    "ambassador_title": "ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ, VIP ಪಡೆಯಿರಿ",
+    "code_copied": "ಆಹ್ವಾನ ಕೋಡ್ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ!",
+    "copy": "ನಕಲಿಸಿ",
+    "duel_losses": "ಸೋಲುಗಳು",
+    "duel_today": "ಇಂದು",
+    "duel_win_rate": "ಗೆಲುವಿನ ದರ",
+    "duel_wins": "ಗೆಲುವುಗಳು",
+    "explore_trophy_room": "ಪೂರ್ಣ ಟ್ರೋಫಿ ಕೊಠಡಿ ನೋಡಿ",
+    "get_code": "ಕೋಡ್ ಪಡೆಯಿರಿ",
+    "level_tag": "ಹಂತ {0}",
+    "mascot_buddy": "ಗೆಳೆಯ",
+    "tab_journey": "ಪಯಣ",
+    "tab_trophies": "ಟ್ರೋಫಿಗಳು",
+    "tab_vault": "ಖಜಾನೆ",
+    "total_xp_compact": "{0} ಒಟ್ಟು XP",
+    "upgrade_short": "VIP",
+    "vip_gift_already_claimed": "ದೈನಂದಿನ VIP ಬಹುಮಾನ ಈಗಾಗಲೇ ಪಡೆಯಲಾಗಿದೆ! ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ.",
+    "vip_gift_claimed": "+100 VIP ಬೋನಸ್ ನಾಣ್ಯಗಳನ್ನು ಪಡೆಯಲಾಗಿದೆ!",
+    "your_referral_code": "ನಿಮ್ಮ ಆಹ್ವಾನ ಕೋಡ್"
   },
   "quest_archive": {
     "completed": "ಸಂಪೂರ್ಣವಾಗಿದೆ: {}%",
@@ -2884,6 +3028,7 @@
     "estimated_duration": "~{} ನಿಮಿಷ",
     "finish_button": "ಮುಗಿಸಲು",
     "part_cancelled": "ಕ್ವಸ್ಟ್ ಭಾಗ ರದ್ದುಮಾಡಲಾಗಿದೆ. ನೀವು ಮರುಪ್ರಯತ್ನಿಸಬಹುದು ಅಥವಾ ನಿರ್ಗಮಿಸಬಹುದು.",
+    "practice_again": "ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡಿ",
     "progress_label": "ಪ್ರಗತಿ: {} ಶಾತಮಾನ",
     "reward_bounty": "+{} XP • {} ನಾಣ್ಯಗಳು",
     "start_part_button": "ಪ್ರಾರಂಭಿಸಿ ಭಾಗ {}",
@@ -2892,8 +3037,7 @@
     "step_completed": "ಪೂರ್ಣಗೊಂಡಿದೆ",
     "step_indicator": "ಹಂತ {} ರಲ್ಲಿ {}",
     "step_locked": "ಮುಂದೆ",
-    "track_briefing": "ಮಾರ್ಗಸೂಚಿಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
-    "practice_again": "ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡಿ"
+    "track_briefing": "ಮಾರ್ಗಸೂಚಿಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ"
   },
   "quest_sequences": {
     "category_skill_enhance": "ವರ್ಗದ ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿಪಡಿಸು",
@@ -3019,7 +3163,34 @@
     "language_selection_subtitle": "ಅಪ್ ಇಂಟರ್ಫೇಸ್ ಭಾಷೆ",
     "badge_new": "ಹೊಸ",
     "voice_test": "ಕೇಳಿ",
-    "voice_playing": "ಪ್ಲೇ ಆಗುತ್ತಿದೆ"
+    "voice_playing": "ಪ್ಲೇ ಆಗುತ್ತಿದೆ",
+    "accessibility_motion": "ಪ್ರವೇಶ ಮತ್ತು ಚಲನೆ",
+    "account_storage_privacy": "ಖಾತೆ, ಸಂಗ್ರಹಣೆ ಮತ್ತು ಗೌಪ್ಯತೆ",
+    "appearance_theme": "ರೂಪ ಮತ್ತು ಥೀಮ್",
+    "audio_speech_studio": "ಆಡಿಯೋ ಮತ್ತು ಭಾಷಣ ಸ್ಟುಡಿಯೋ",
+    "battery_optimization": "ಹಿನ್ನೆಲೆ ವಿತರಣೆ ಮತ್ತು ಬ್ಯಾಟರಿ",
+    "battery_optimization_subtitle": "Xiaomi, POCO ಮತ್ತು Samsung ನಲ್ಲಿ ಜ್ಞಾಪನೆಗಳು ಸಮಯಕ್ಕೆ ಬರುವುದನ್ನು ಖಚಿತಪಡಿಸಿ",
+    "cache_size_desc": "{0} MB ತಾತ್ಕಾಲಿಕ ಫೈಲ್‌ಗಳು",
+    "clear": "ತೆರವುಗೊಳಿಸಿ",
+    "clear_cache_subtitle": "ಚಿತ್ರಗಳು ಮತ್ತು ತಾತ್ಕಾಲಿಕ ಡೇಟಾವನ್ನು ಅಳಿಸಿ",
+    "delete_account_subtitle": "ಎಲ್ಲಾ ಪ್ರಗತಿ, ಅಂಕಿಅಂಶಗಳು ಮತ್ತು ಡೇಟಾವನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ",
+    "haptic_feedback": "ಹ್ಯಾಪ್ಟಿಕ್ ಪ್ರತಿಕ್ರಿಯೆ",
+    "haptic_feedback_subtitle": "ಸಂವಹನಗಳಲ್ಲಿ ಸ್ಪರ್ಶ ಕಂಪನ",
+    "help_center_subtitle": "ಬೆಂಬಲ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ",
+    "languages_title": "ಭಾಷೆಗಳು ಮತ್ತು ಸ್ಥಳೀಕರಣ",
+    "security_password_subtitle": "ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಲು ಮರುಪಡೆಯುವಿಕೆ ಇಮೇಲ್ ಕಳುಹಿಸಿ",
+    "theme_auto_dark": "ಸ್ವಯಂ (ಡಾರ್ಕ್)",
+    "theme_auto_light": "ಸ್ವಯಂ (ಲೈಟ್)",
+    "theme_dark": "ಡಾರ್ಕ್",
+    "theme_dark_sub": "ಗಾಢ ಸ್ಲೇಟ್",
+    "theme_light": "ಲೈಟ್",
+    "theme_light_sub": "ಯಾವಾಗಲೂ ಪ್ರಕಾಶಮಾನ",
+    "theme_midnight": "ಮಿಡ್‌ನೈಟ್",
+    "theme_midnight_sub": "ಶುದ್ಧ OLED ಕಪ್ಪು",
+    "theme_status_manual": "ಹಸ್ತಚಾಲಿತ ಥೀಮ್ ಲಾಕ್ ಆಗಿದೆ. ಸಿಂಕ್ ಮಾಡಲು ಸಿಸ್ಟಮ್ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+    "theme_status_system": "ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳೊಂದಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಿಂಕ್ ಆಗುತ್ತಿದೆ ({0})",
+    "theme_system": "ಸಿಸ್ಟಮ್",
+    "theme_system_sub": "ಸಾಧನಕ್ಕೆ ಹೊಂದಿಸಿ"
   },
   "settings_dialogs": {
     "account_deleted_success": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಅಳಿಸಲಾಗಿದೆ.",
@@ -3054,7 +3225,10 @@
     "sign_out_confirm": "ಹೊರಹೋಗಿ",
     "sign_out_title": "ಸೈನ್ ಔಟ್ ಮಾಡಲಿದೆಯೇ?",
     "type_delete": "ಖಾತೆಯನ್ನು ತೆಗೆದುಹಾಕುವುದನ್ನು ಖಚಿತಪಡಿಸಲು ಕೆಳಗೆ \"DELETE\" ಎಂದು ಟೈಪ್ ಮಾಡಿ.",
-    "yes_disable": "ಹೌದು, ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
+    "yes_disable": "ಹೌದು, ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ",
+    "battery_optimization_body": "Xiaomi, Redmi, POCO ಮತ್ತು Samsung ಸಾಧನಗಳು ಬ್ಯಾಟರಿ ಉಳಿಸಲು ಹಿನ್ನೆಲೆ ಅಲಾರಮ್‌ಗಳನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತವೆ.\n\nಸಮಯಕ್ಕೆ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪಡೆಯಲು:\n• ಆಪ್ ಮಾಹಿತಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ\n• ಬ್ಯಾಟರಿ ಸೇವರ್ ಅನ್ನು \"ಯಾವುದೇ ನಿರ್ಬಂಧಗಳಿಲ್ಲ\" ಗೆ ಹೊಂದಿಸಿ\n• ಲಭ್ಯವಿದ್ದರೆ \"Autostart\" ಸಕ್ರಿಯಗೊಳಿಸಿ",
+    "battery_optimization_title": "ಅಧಿಸೂಚನೆ ವಿಶ್ವಾಸಾರ್ಹತೆ",
+    "open_app_settings": "ಆಪ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ"
   },
   "snackbar": {
     "error": "ದೋಷ",
@@ -3173,7 +3347,16 @@
     "your_stars": "ನಿನ್ನ ನಕ್ಷತ್ರಗಳು",
     "toll_need_key_desc_1": "ಕೊನೆಯ ಲೆವೆಲ್ {0} ಅನ್ನು ಅನ್ಲಾಕ್ ಮಾಡಲು ನೀವು 1 ಗೋಲ್ಡನ್ ಕೀ ಬೇಕಾಗುತ್ತದೆ.",
     "toll_need_key_desc_2": "ಅಂತಿಮ 2 ಮಟ್ಟಗಳನ್ನು ಲಾಕ್ ತೆರೆಯಲು ನಿಮಗೆ 1 ಚಿನ್ನದ ತೂಕದ ತಾಕತು ಬೇಕು.",
-    "vault_stars": "ವಾಲ್ಟ್ ಸ್ಟಾರ್ಸ್"
+    "vault_stars": "ವಾಲ್ಟ್ ಸ್ಟಾರ್ಸ್",
+    "coins_payment_note": "ನಾಣ್ಯಗಳಿಗೆ ಒಂದು ಬಾರಿಯ ಪಾವತಿ. ತಕ್ಷಣವೇ ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್‌ಗೆ ಜಮಾ ಆಗುತ್ತದೆ.",
+    "explorer_pack": "ಎಕ್ಸ್‌ಪ್ಲೋರರ್ ಪ್ಯಾಕ್",
+    "master_pack": "ಮಾಸ್ಟರ್ ಪ್ಯಾಕ್",
+    "pack": "ನಾಣ್ಯ ಪ್ಯಾಕ್",
+    "payment_verifying_notice": "ಪಾವತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ (ಉಲ್ಲೇಖ: {0}). ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ವಹಿವಾಟನ್ನು ದೃಢಪಡಿಸಿದೆ, ಆದರೆ ಸರ್ವರ್ ಸಿಂಕ್ ವಿಳಂಬವಾಗಿದೆ. ನಿಮ್ಮ ವಸ್ತುಗಳು ಶೀಘ್ರದಲ್ಲೇ ಸೇರುತ್ತವೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪಾವತಿಸಬೇಡಿ.",
+    "processing": "ಖರೀದಿ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...",
+    "starter_pack": "ಸ್ಟಾರ್ಟರ್ ಪ್ಯಾಕ್",
+    "subtitle": "ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ವೇಗಗೊಳಿಸಲು ನಾಣ್ಯ ಪ್ಯಾಕ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ!",
+    "title": "ನಾಣ್ಯ ಅಂಗಡಿ"
   },
   "story": {
     "adventure_log": "ಸಾಹಸ ದಾಖಲಿಕೆ",
@@ -3964,7 +4147,13 @@
     "this_week": "ಈ ವಾರ",
     "time_remaining_hours": "ನಿಮ್ಮ ಸರಣಿಯನ್ನು ಉಳಿಸಲು {0}h {1}m ಬಿಟ್ಟು ಹೋಗಿ!",
     "time_remaining_minutes": "{0}m ನಿಮ್ಮ ಸ್ರೇಕ್ ಅನ್ನು ಹಿಡಿಯಲು ಬಿಟ್ಟರು!",
-    "watch_ad_free": "ಈದು ಉಚಿತವಾಗಿ ಪಡೆಯಲು ಜಾಹೀರಾತು ವೀಕ್ಷಿಸಿ"
+    "watch_ad_free": "ಈದು ಉಚಿತವಾಗಿ ಪಡೆಯಲು ಜಾಹೀರಾತು ವೀಕ್ಷಿಸಿ",
+    "max_shields_reached": "ಗರಿಷ್ಠ ಸಾಮರ್ಥ್ಯ ತಲುಪಿದೆ (2/2 ಕವಚಗಳು).",
+    "repair_no_broken": "ಸರಿಪಡಿಸಲು ಕಳೆದುಹೋದ ಸ್ಟ್ರೀಕ್ ಇಲ್ಲ.",
+    "repair_restore_prev": "ನಿನ್ನೆ ಕಳೆದುಹೋದ ನಿಮ್ಮ {0}-ದಿನಗಳ ಜ್ವಾಲೆಯನ್ನು ಮರುಸ್ಥಾಪಿಸಿ.",
+    "repair_streak_active": "ನಿಮ್ಮ ಜ್ವಾಲೆ ಉರಿಯುತ್ತಿದೆ! ಸ್ಟ್ರೀಕ್ ಮುರಿದಾಗ ಮಾತ್ರ ಅಗತ್ಯ.",
+    "restore_label": "ಮರುಸ್ಥಾಪಿಸಿ",
+    "shield_max_reached": "ಗರಿಷ್ಠ ಸಾಮರ್ಥ್ಯ ತಲುಪಿದೆ (2/2 ಕವಚಗಳು)."
   },
   "streak_boosters": {
     "subtitle": "ಫ್ರೀಜ್‌ಗಳು ಮತ್ತು XP ಮಲ್ಟಿಪ್ಲೈಯರ್‌ಗಳನ್ನು ಖರೀದಿಸಿ",
@@ -3983,10 +4172,10 @@
     "yesterday": "ನಿನ್ನೆ"
   },
   "toll_gate": {
-    "unlock_failed_desc": "ಯಾವೋ ತಪ್ಪು ಸಂಭವಿಸಿದೆ ಮತ್ತು ನಿಮ್ಮ ಕೀ ಬಳಕೆಯಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "unlock_failed_title": "ಅನ್‌ಲಾಕ್ ವಿಫಲವಾಗಿದೆ",
     "toll_gate_badge": "TOLL GATE",
     "unlock_button": "UNLOCK",
+    "unlock_failed_desc": "ಯಾವೋ ತಪ್ಪು ಸಂಭವಿಸಿದೆ ಮತ್ತು ನಿಮ್ಮ ಕೀ ಬಳಕೆಯಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "unlock_failed_title": "ಅನ್‌ಲಾಕ್ ವಿಫಲವಾಗಿದೆ",
     "unlock_short": "UNLOCK"
   },
   "translation": {
@@ -4099,7 +4288,9 @@
     "words_count": "{} ಪದಗಳು",
     "download_ready_msg": "{0} ಡೌನ್‌ಲೋಡ್ ಆಗಿದ್ದು ಆಫ್‌ಲೈನ್ ಬಳಕೆಗೆ ತಯಾರಾಗಿದೆ.",
     "fast_offline_desc": "ವೇಗವಾದ ಆಫ್‌ಲೈನ್ ಅನುವಾದ • ಪ್ರತಿ ಭಾಷೆಗೆ ಒಮ್ಮೆ ಸೆಟ್‌ಅಪ್",
-    "pack_deleted": "{0} ಪ್ಯಾಕ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ."
+    "pack_deleted": "{0} ಪ್ಯಾಕ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.",
+    "daily_quota_desc": "ನಿಮ್ಮ {0} ಉಚಿತ ದೈನಂದಿನ ಸ್ಕ್ಯಾನ್‌ಗಳನ್ನು ಬಳಸಿದ್ದೀರಿ! ಬೋನಸ್ ಸ್ಕ್ಯಾನ್‌ಗಾಗಿ 1 ಚಿಕ್ಕ ಜಾಹೀರಾತು ನೋಡಿ ಅಥವಾ Vowl Premium ಪಡೆಯಿರಿ.",
+    "daily_quota_title": "ದೈನಂದಿನ ಸ್ಕ್ಯಾನ್ ಬಳಸಲಾಗಿದೆ ({0}/{1})"
   },
   "vocabulary": {
     "analyzing": "ವಸ್ತುಗಳನ್ನು ವಿಶ್ಲೇಷಿಸುತ್ತಿದೆ...",
@@ -4174,7 +4365,9 @@
     "status_bar_text": "ಸ್ಥಿತಿ ಚೆನ್ನಾಗಿದೆ",
     "sync_ready": "ಸಿಂಕ್ ರೆಡಿ",
     "tab_boutique": "ಬುಟಿಕ್",
-    "tab_companion": "ಸಖಿ"
+    "tab_companion": "ಸಖಿ",
+    "feedback_insufficient_coins_accessory": "ಈ ಆಭರಣವನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಸಾಕಷ್ಟು ನಾಣ್ಯಗಳಿಲ್ಲ.",
+    "feedback_insufficient_coins_mascot": "ಈ ಗೆಳೆಯನನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಸಾಕಷ್ಟು ನಾಣ್ಯಗಳಿಲ್ಲ."
   },
   "welcome_showcase": {
     "continue_btn": "ಮುಂದುವರೆಸು",
@@ -4225,20 +4418,6 @@
     "no_results": "ಸಮಾನುಮಿತ ಪದಗಳು ಕಂಡುಬರಲಿಲ್ಲ.",
     "search_hint": "ಕಲಿತ ಪದಗಳನ್ನು ಹುಡುಕಿ...",
     "title": "ಪದ ನಿಘಂಟು"
-  },
-  "daily_challenges": {
-    "checking": "Checking...",
-    "completed_desc": "You solved today's daily challenge!",
-    "load_error": "Unable to load today's challenge",
-    "practice": "PRACTICE",
-    "practice_another": "Practice Another Word",
-    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
-    "practice_complete_title": "Practice Complete!",
-    "practice_done_desc": "Great stroke practice! Ready for more?",
-    "practice_mode": "Practice Mode",
-    "rewards_earned": "Rewards Earned",
-    "streak_count": "{0} Day Streak",
-    "target_word": "Target"
   },
   "arena": {
     "error_offline": "1v1 Arena Duels require an active internet connection. Please check your network and try again.",
@@ -4539,5 +4718,15 @@
     "translate_meaning_label": "Translate explanation",
     "back_to_english": "Back to English",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_subtitle": "ಹೊಸ ಕ್ವೆಸ್ಟ್‌ಗಳು, ಸುಧಾರಣೆಗಳು ಮತ್ತು ವೇಗದ ಅಪ್‌ಗ್ರೇಡ್‌ಗಳನ್ನು ಅನ್ವೇಷಿಸಿ!",
+    "available_title": "ಹೊಸ ಆವೃತ್ತಿ ಲಭ್ಯವಿದೆ!",
+    "default_notes": "• ಕಾರ್ಯಕ್ಷಮತೆ ಸುಧಾರಣೆಗಳು ಮತ್ತು ಮೃದುವಾದ ಅನಿಮೇಷನ್‌ಗಳು\n• ಸ್ಥಿರತೆ ಅಪ್‌ಗ್ರೇಡ್‌ಗಳು ಮತ್ತು ಉತ್ತಮ ಬಳಕೆದಾರ ಅನುಭವ\n• ಅಡೆತಡೆಯಿಲ್ಲದ ಕಲಿಕೆಗಾಗಿ ದೋಷ ಪರಿಹಾರಗಳು",
+    "maybe_later": "ನಂತರ",
+    "required_subtitle": "ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ಸಿಂಕ್ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿಡಲು ಪ್ರಮುಖ ಅಪ್‌ಡೇಟ್ ಅಗತ್ಯವಿದೆ.",
+    "required_title": "ಅಪ್‌ಡೇಟ್ ಅಗತ್ಯವಿದೆ",
+    "update_now": "ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ",
+    "whats_new": "ಹೊಸದೇನಿದೆ"
   }
 }

@@ -20,6 +20,7 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/profile_bloc.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/core/presentation/widgets/loading_overlay.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/image_utils.dart';
 import 'package:vowl/features/social_share/services/social_share_rasterizer.dart';
@@ -87,8 +88,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.dispose();
   }
 
+  void _triggerSelectionHaptic() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      }
+    } catch (_) {}
+  }
+
   Future<void> _sharePlayerCard(UserEntity user) async {
-    di.sl<HapticService>().selection();
+    _triggerSelectionHaptic();
     final code = user.referralCode?.trim() ?? '';
     final shareText = code.isNotEmpty
         ? 'Proud of my learning progress on Vowl! 🚀\n'
@@ -105,9 +114,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         subject: 'My Vowl Player Passport',
       );
     } catch (_) {
-      await SharePlus.instance.share(
-        ShareParams(text: shareText, subject: 'My Vowl Player Passport'),
-      );
+      try {
+        await SharePlus.instance.share(
+          ShareParams(text: shareText, subject: 'My Vowl Player Passport'),
+        );
+      } catch (_) {}
     }
   }
 
@@ -367,28 +378,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
       automaticallyImplyLeading: false,
       flexibleSpace: Container(color: barBg.withValues(alpha: 0.95)),
       leading: Padding(
-        padding: EdgeInsets.only(left: AppSpacing.screen),
+        padding: EdgeInsetsDirectional.only(start: AppSpacing.screen),
         child: Center(
-          child: ScaleButton(
-            onTap: () {
-              di.sl<HapticService>().selection();
-              context.push(AppRouter.settingsRoute);
-            },
-            child: Container(
-              width: 40.r,
-              height: 40.r,
-              decoration: BoxDecoration(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.06)
-                    : Colors.black.withValues(alpha: 0.04),
-                shape: BoxShape.circle,
-                border: Border.all(color: borderColor, width: 1.0),
-              ),
-              child: Center(
-                child: Icon(
-                  Icons.settings_rounded,
-                  size: 20.r,
-                  color: isDark ? Colors.white : AppColors.slate900,
+          child: Semantics(
+            button: true,
+            label: context.tr('settings.title', fallback: 'Settings'),
+            child: ScaleButton(
+              onTap: () {
+                _triggerSelectionHaptic();
+                context.push(AppRouter.settingsRoute);
+              },
+              child: Container(
+                width: 40.r,
+                height: 40.r,
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? Colors.white.withValues(alpha: 0.06)
+                      : Colors.black.withValues(alpha: 0.04),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: borderColor, width: 1.0),
+                ),
+                child: Center(
+                  child: Icon(
+                    Icons.settings_rounded,
+                    size: 20.r,
+                    color: isDark ? Colors.white : AppColors.slate900,
+                  ),
                 ),
               ),
             ),
@@ -407,25 +422,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       actions: [
         Padding(
-          padding: EdgeInsets.only(right: AppSpacing.screen),
+          padding: EdgeInsetsDirectional.only(end: AppSpacing.screen),
           child: Center(
-            child: ScaleButton(
-              onTap: () => _sharePlayerCard(user),
-              child: Container(
-                width: 40.r,
-                height: 40.r,
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.06)
-                      : Colors.black.withValues(alpha: 0.04),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: borderColor, width: 1.0),
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.share_rounded,
-                    size: 20.r,
-                    color: isDark ? Colors.white : AppColors.slate900,
+            child: Semantics(
+              button: true,
+              label: context.tr('common.share', fallback: 'Share profile'),
+              child: ScaleButton(
+                onTap: () => _sharePlayerCard(user),
+                child: Container(
+                  width: 40.r,
+                  height: 40.r,
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.06)
+                        : Colors.black.withValues(alpha: 0.04),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: borderColor, width: 1.0),
+                  ),
+                  child: Center(
+                    child: Icon(
+                      Icons.share_rounded,
+                      size: 20.r,
+                      color: isDark ? Colors.white : AppColors.slate900,
+                    ),
                   ),
                 ),
               ),
@@ -482,8 +501,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 color: Colors.white,
                 size: 24.r,
               ),
-              color: const Color(0xFF10B981), // Emerald
-              shadowColor: _LocalPalette.color059669,
+              color: _LocalPalette.color059669, // WCAG AA Emerald 600
+              shadowColor: const Color(0xFF047857),
               title: context.tr(
                 'profile.learning_report',
                 fallback: 'Learning Report',
@@ -493,7 +512,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 fallback: 'Weekly XP, mastery overview & quick resume.',
               ),
               onTap: () {
-                di.sl<HapticService>().selection();
+                _triggerSelectionHaptic();
                 context.push(AppRouter.progressDashboardRoute);
               },
             ),
@@ -568,6 +587,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _showImageSourceSheet(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight = AppTheme.isMidnight(context);
     showModalBottomSheet(
@@ -579,20 +599,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
       builder: (context) => Container(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.screen,
-          24.h,
+          20.h,
           AppSpacing.screen,
-          32.h,
+          28.h,
         ),
         decoration: BoxDecoration(
           color: isMidnight
               ? AppColors.midnightSurface
               : (isDark ? AppColors.slate900 : Colors.white),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(40.r)),
-          border: Border.all(
-            color: isDark
-                ? Colors.white.withValues(alpha: 0.1)
-                : Colors.black.withValues(alpha: 0.05),
-          ),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+          border: Border.all(color: tokens.border),
         ),
         child: SingleChildScrollView(
           child: Column(
@@ -603,11 +619,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 width: 40.w,
                 height: 4.h,
                 decoration: BoxDecoration(
-                  color: Colors.grey.withValues(alpha: 0.3),
+                  color: tokens.textSecondary.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(2.r),
                 ),
               ),
-              SizedBox(height: 32.h),
+              SizedBox(height: 24.h),
               Text(
                 context.tr(
                   'profile.avatar_projection_title',
@@ -616,13 +632,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 24.sp,
+                  fontSize: 22.sp,
                   fontWeight: FontWeight.w900,
-                  color: isDark ? Colors.white : AppColors.slate900,
+                  color: tokens.textPrimary,
                   letterSpacing: -0.5,
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 10.h),
               Text(
                 context.tr(
                   'profile.avatar_projection_subtitle',
@@ -632,10 +648,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 14.sp,
-                  color: isDark ? Colors.white60 : Colors.black54,
+                  color: tokens.textSecondary,
                 ),
               ),
-              SizedBox(height: 40.h),
+              SizedBox(height: 28.h),
               Row(
                 children: [
                   Expanded(
@@ -656,7 +672,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       },
                     ),
                   ),
-                  SizedBox(width: 20.w),
+                  SizedBox(width: 16.w),
                   Expanded(
                     child: _buildSourceOption(
                       context: context,
@@ -677,7 +693,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: 24.h + MediaQuery.paddingOf(context).bottom),
+              SizedBox(height: 20.h + MediaQuery.paddingOf(context).bottom),
             ],
           ),
         ),
@@ -692,54 +708,60 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required String subtitle,
     required VoidCallback onTap,
   }) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return ScaleButton(
-      onTap: onTap,
-      child: GlassTile(
-        borderRadius: BorderRadius.circular(32.r),
-        padding: EdgeInsets.symmetric(vertical: 32.h),
-        blur: 0,
-        child: SizedBox(
-          width: double.infinity,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: EdgeInsets.all(16.r),
-                decoration: BoxDecoration(
-                  color: AppColors.indigo500.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
+    final accentInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    return Semantics(
+      button: true,
+      label: '$label, $subtitle',
+      child: ScaleButton(
+        onTap: onTap,
+        child: GlassTile(
+          borderRadius: BorderRadius.circular(22.r),
+          padding: EdgeInsets.symmetric(vertical: 26.h, horizontal: 10.w),
+          blur: 0,
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  padding: EdgeInsets.all(14.r),
+                  decoration: BoxDecoration(
+                    color: accentInk.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: accentInk, size: 30.r),
                 ),
-                child: Icon(icon, color: AppColors.indigo500, size: 32.r),
-              ),
-              SizedBox(height: 16.h),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white : AppColors.slate800,
+                SizedBox(height: 14.h),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w800,
+                    color: tokens.textPrimary,
+                  ),
                 ),
-              ),
-              SizedBox(height: 4.h),
-              Text(
-                subtitle,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white38 : Colors.black38,
+                SizedBox(height: 4.h),
+                Text(
+                  subtitle,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: tokens.textSecondary,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -782,6 +804,7 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight = AppTheme.isMidnight(context);
 
@@ -796,12 +819,8 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
         color: isMidnight
             ? AppColors.midnightSurface
             : (isDark ? AppColors.midnightNavy : Colors.white),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(40.r)),
-        border: Border.all(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.1)
-              : Colors.black.withValues(alpha: 0.05),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+        border: Border.all(color: tokens.border),
       ),
       child: SingleChildScrollView(
         child: Column(
@@ -812,7 +831,7 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
               width: 40.w,
               height: 4.h,
               decoration: BoxDecoration(
-                color: Colors.grey.withValues(alpha: 0.3),
+                color: tokens.textSecondary.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(2.r),
               ),
             ),
@@ -833,9 +852,9 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
                     ),
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 24.sp,
+                      fontSize: 22.sp,
                       fontWeight: FontWeight.w900,
-                      color: isDark ? Colors.white : AppColors.slate900,
+                      color: tokens.textPrimary,
                       letterSpacing: -0.5,
                     ),
                   ),
@@ -848,21 +867,17 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 14.sp,
-                      color: isDark ? Colors.white60 : Colors.black54,
+                      color: tokens.textSecondary,
                     ),
                   ),
-                  SizedBox(height: 32.h),
+                  SizedBox(height: 24.h),
                   Container(
                     decoration: BoxDecoration(
                       color: isDark
                           ? Colors.white.withValues(alpha: 0.05)
-                          : Colors.black.withValues(alpha: 0.05),
-                      borderRadius: BorderRadius.circular(24.r),
-                      border: Border.all(
-                        color: isDark
-                            ? Colors.white.withValues(alpha: 0.1)
-                            : Colors.transparent,
-                      ),
+                          : Colors.black.withValues(alpha: 0.04),
+                      borderRadius: BorderRadius.circular(20.r),
+                      border: Border.all(color: tokens.border),
                     ),
                     child: TextField(
                       controller: _nameController,
@@ -870,75 +885,82 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
                       maxLength: 40,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 18.sp,
+                        fontSize: 17.sp,
                         fontWeight: FontWeight.w600,
-                        color: isDark ? Colors.white : AppColors.slate900,
+                        color: tokens.textPrimary,
                       ),
                       decoration: InputDecoration(
                         hintText: context.tr(
                           'profile.enter_new_name_hint',
                           fallback: 'Enter new name',
                         ),
-                        hintStyle: const TextStyle(
+                        hintStyle: TextStyle(
                           fontFamily: 'Outfit',
-                          color: Colors.grey,
+                          color: tokens.textSecondary,
                         ),
                         border: InputBorder.none,
                         counterText: '',
                         contentPadding: EdgeInsets.symmetric(
-                          horizontal: 24.w,
-                          vertical: 20.h,
+                          horizontal: 20.w,
+                          vertical: 18.h,
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(height: 32.h),
-                  ScaleButton(
-                    onTap: () {
-                      final newName = _nameController.text.trim();
-                      if (newName.isNotEmpty && newName != widget.currentName) {
-                        context.read<ProfileBloc>().add(
-                          ProfileUpdateDisplayNameRequested(newName),
-                        );
-                      }
-                      Navigator.pop(context);
-                    },
-                    child: Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.symmetric(vertical: 20.h),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [
-                            AppColors.indigo500,
-                            _LocalPalette.color4f46e5,
+                  SizedBox(height: 24.h),
+                  Semantics(
+                    button: true,
+                    label: context.tr(
+                      'profile.save_changes_button',
+                      fallback: 'Save Changes',
+                    ),
+                    child: ScaleButton(
+                      onTap: () {
+                        final newName = _nameController.text.trim();
+                        if (newName.isNotEmpty && newName != widget.currentName) {
+                          context.read<ProfileBloc>().add(
+                            ProfileUpdateDisplayNameRequested(newName),
+                          );
+                        }
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.symmetric(vertical: 16.h),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              AppColors.indigo600,
+                              _LocalPalette.color4f46e5,
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(20.r),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.indigo500.withValues(alpha: 0.25),
+                              blurRadius: 16,
+                              offset: const Offset(0, 8),
+                            ),
                           ],
                         ),
-                        borderRadius: BorderRadius.circular(24.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.indigo500.withValues(alpha: 0.3),
-                            blurRadius: 20,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
-                      ),
-                      child: Center(
-                        child: Text(
-                          context.tr(
-                            'profile.save_changes_button',
-                            fallback: 'Save Changes',
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                        child: Center(
+                          child: Text(
+                            context.tr(
+                              'profile.save_changes_button',
+                              fallback: 'Save Changes',
+                            ),
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(height: 20.h),
+                  SizedBox(height: 16.h),
                 ],
               ),
             ),
@@ -956,6 +978,165 @@ class ProfileShimmerLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
+
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(height: 8.h),
+              // AppBar skeleton (Settings, Profile title, Share)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ShimmerLoading.circular(width: 40.r, height: 40.r),
+                  ShimmerLoading.rounded(
+                    width: 82.w,
+                    height: 22.h,
+                    borderRadius: 8,
+                  ),
+                  ShimmerLoading.circular(width: 40.r, height: 40.r),
+                ],
+              ),
+              SizedBox(height: 16.h),
+
+              // Hero Passport Card skeleton
+              Container(
+                padding: EdgeInsets.all(16.r),
+                decoration: BoxDecoration(
+                  color: cardBg,
+                  borderRadius: BorderRadius.circular(24.r),
+                  border: Border.all(color: borderColor, width: 1.0),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        ShimmerLoading.rounded(
+                          width: 132.w,
+                          height: 26.h,
+                          borderRadius: 12,
+                        ),
+                        ShimmerLoading.rounded(
+                          width: 86.w,
+                          height: 30.h,
+                          borderRadius: 12,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 18.h),
+                    ShimmerLoading.circular(width: 72.r, height: 72.r),
+                    SizedBox(height: 14.h),
+                    ShimmerLoading.rounded(
+                      width: 176.w,
+                      height: 36.h,
+                      borderRadius: 16,
+                    ),
+                    SizedBox(height: 18.h),
+                    ShimmerLoading.rounded(
+                      width: double.infinity,
+                      height: 6.h,
+                      borderRadius: 6,
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 14.h),
+
+              // 4-Pod Quick Action HUD skeleton
+              Row(
+                children: [
+                  for (int i = 0; i < 4; i++) ...[
+                    Expanded(
+                      child: ShimmerLoading.rounded(
+                        width: double.infinity,
+                        height: 42.h,
+                        borderRadius: 16,
+                      ),
+                    ),
+                    if (i < 3) SizedBox(width: 6.w),
+                  ],
+                ],
+              ),
+              SizedBox(height: 18.h),
+
+              // Segmented Tabs skeleton
+              ShimmerLoading.rounded(
+                width: double.infinity,
+                height: 46.h,
+                borderRadius: 22,
+              ),
+              SizedBox(height: 16.h),
+
+              // Arena Card skeleton
+              Container(
+                padding: EdgeInsets.all(16.r),
+                decoration: BoxDecoration(
+                  color: cardBg,
+                  borderRadius: BorderRadius.circular(24.r),
+                  border: Border.all(color: borderColor, width: 1.0),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        ShimmerLoading.rounded(
+                          width: 40.r,
+                          height: 40.r,
+                          borderRadius: 14,
+                        ),
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ShimmerLoading.rounded(
+                                width: 100.w,
+                                height: 11.h,
+                                borderRadius: 4,
+                              ),
+                              SizedBox(height: 6.h),
+                              ShimmerLoading.rounded(
+                                width: 156.w,
+                                height: 17.h,
+                                borderRadius: 6,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 14.h),
+                    ShimmerLoading.rounded(
+                      width: double.infinity,
+                      height: 54.h,
+                      borderRadius: 16,
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 16.h),
+
+              // Level Bento Card skeleton
+              ShimmerLoading.rounded(
+                width: double.infinity,
+                height: 92.h,
+                borderRadius: 24,
+              ),
+              SizedBox(height: 24.h),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

@@ -61,6 +61,7 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -72,7 +73,11 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
       children: [
         // ── 1. Decoupled Collection Progress Counter (Informational, No Navigation) ──
         Padding(
-          padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 16.h),
+          padding: EdgeInsetsDirectional.only(
+            start: 20.w,
+            end: 20.w,
+            bottom: 16.h,
+          ),
           child: _buildProgressCounter(context, earnedCount, totalBadges),
         ),
 
@@ -83,7 +88,11 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
             controller: _pageController,
             physics: const BouncingScrollPhysics(),
             onPageChanged: (index) {
-              di.sl<HapticService>().selection();
+              try {
+                if (di.sl.isRegistered<HapticService>()) {
+                  di.sl<HapticService>().selection();
+                }
+              } catch (_) {}
             },
             itemCount: allBadges.length,
             itemBuilder: (context, index) {
@@ -138,9 +147,9 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                             children: [
                               // Abstract glowing background meshes (Only for earned badges)
                               if (isEarned) ...[
-                                Positioned(
+                                PositionedDirectional(
                                   top: -40.h,
-                                  right: -30.w,
+                                  end: -30.w,
                                   child: Container(
                                     width: 130.r,
                                     height: 130.r,
@@ -149,7 +158,7 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                                       boxShadow: [
                                         BoxShadow(
                                           color: badge.color.withValues(
-                                            alpha: 0.4,
+                                            alpha: isDark ? 0.4 : 0.22,
                                           ),
                                           blurRadius: 16,
                                           spreadRadius: 2,
@@ -158,9 +167,9 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                                     ),
                                   ),
                                 ),
-                                Positioned(
+                                PositionedDirectional(
                                   bottom: -20.h,
-                                  left: -30.w,
+                                  start: -30.w,
                                   child: Container(
                                     width: 100.r,
                                     height: 100.r,
@@ -169,7 +178,7 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                                       boxShadow: [
                                         BoxShadow(
                                           color: badge.color.withValues(
-                                            alpha: 0.3,
+                                            alpha: isDark ? 0.3 : 0.16,
                                           ),
                                           blurRadius: 12,
                                           spreadRadius: 1,
@@ -188,10 +197,10 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                                         fallback: 'Badge earned',
                                         args: [
                                           context.tr(badge.nameKey),
-                                          '${badge.minLevel}',
+                                          '${badge.minLevel ?? 0}',
                                         ],
                                       )
-                                    : 'Locked badge, Level ${badge.minLevel} required',
+                                    : 'Locked badge, Level ${badge.minLevel ?? 0} required',
                                 image: true,
                                 child: ExcludeSemantics(
                                   child: Center(
@@ -243,9 +252,7 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                                                 Icon(
                                                   Icons.lock_rounded,
                                                   size: 26.r,
-                                                  color: isDark
-                                                      ? Colors.white38
-                                                      : AppColors.slate400,
+                                                  color: tokens.textSecondary,
                                                 ),
                                               ],
                                             ),
@@ -255,27 +262,28 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                               ),
 
                               // Bottom Typography UI
-                              Positioned(
-                                bottom: 18.h,
-                                left: 8.w,
-                                right: 8.w,
+                              PositionedDirectional(
+                                bottom: 16.h,
+                                start: 8.w,
+                                end: 8.w,
                                 child: Column(
                                   children: [
                                     AutoSizeText(
                                       context.tr(badge.nameKey).toUpperCase(),
                                       maxLines: 1,
-                                      minFontSize: 8,
+                                      minFontSize: 11,
+                                      textAlign: TextAlign.center,
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
                                         color: isEarned
-                                            ? Colors.white
-                                            : (isDark
-                                                  ? Colors.white54
-                                                  : AppColors.slate600),
+                                            ? (isDark
+                                                  ? Colors.white
+                                                  : AppColors.slate900)
+                                            : tokens.textSecondary,
                                         fontSize: 13.sp,
                                         fontWeight: FontWeight.w900,
-                                        letterSpacing: 1.5,
-                                        shadows: isEarned
+                                        letterSpacing: 1.3,
+                                        shadows: (isEarned && isDark)
                                             ? [
                                                 Shadow(
                                                   color: badge.color,
@@ -293,7 +301,9 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: isEarned
-                                            ? badge.color.withValues(alpha: 0.2)
+                                            ? badge.color.withValues(
+                                                alpha: isDark ? 0.22 : 0.16,
+                                              )
                                             : (isDark
                                                   ? Colors.white.withValues(
                                                       alpha: 0.06,
@@ -307,37 +317,39 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                                         border: Border.all(
                                           color: isEarned
                                               ? badge.color.withValues(
-                                                  alpha: 0.6,
+                                                  alpha: 0.55,
                                                 )
-                                              : (isDark
-                                                    ? Colors.white.withValues(
-                                                        alpha: 0.12,
-                                                      )
-                                                    : AppColors.slate200),
+                                              : tokens.border,
                                           width: 1,
                                         ),
                                       ),
-                                      child: Text(
-                                        isEarned
-                                            ? context
-                                                  .tr(
-                                                    'profile.level_achieved',
-                                                    fallback: 'LEVEL ACHIEVED',
-                                                    args: ['${badge.minLevel}'],
-                                                  )
-                                                  .toUpperCase()
-                                            : 'UNLOCKS AT LVL ${badge.minLevel ?? 0}',
-                                        maxLines: 1,
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          color: isEarned
-                                              ? Colors.white
-                                              : (isDark
-                                                    ? Colors.white60
-                                                    : AppColors.slate600),
-                                          fontSize: 8.sp,
-                                          fontWeight: FontWeight.w800,
-                                          letterSpacing: 1.2,
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          isEarned
+                                              ? context
+                                                    .tr(
+                                                      'profile.level_achieved',
+                                                      fallback:
+                                                          'LEVEL ACHIEVED',
+                                                      args: [
+                                                        '${badge.minLevel ?? 0}',
+                                                      ],
+                                                    )
+                                                    .toUpperCase()
+                                              : 'UNLOCKS AT LVL ${badge.minLevel ?? 0}',
+                                          maxLines: 1,
+                                          style: TextStyle(
+                                            fontFamily: 'Outfit',
+                                            color: isEarned
+                                                ? (isDark
+                                                      ? Colors.white
+                                                      : AppColors.slate900)
+                                                : tokens.textSecondary,
+                                            fontSize: 10.5.sp,
+                                            fontWeight: FontWeight.w800,
+                                            letterSpacing: 0.9,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -368,57 +380,74 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
 
   /// Exclusive gateway CTA to navigate to the 3D Trophy Room.
   Widget _buildExploreTrophyRoomButton(BuildContext context) {
-    return ScaleButton(
-      onTap: () {
-        di.sl<HapticService>().selection();
-        context.push(AppRouter.trophyRoomRoute);
-      },
-      child: GlassTile(
-        borderRadius: BorderRadius.circular(20.r),
-        padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
-        blur: 0,
-        borderColor: AppColors.violet500.withValues(alpha: 0.35),
-        borderWidth: 1.0,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: EdgeInsets.all(6.r),
-              decoration: BoxDecoration(
-                color: AppColors.violet500.withValues(alpha: 0.15),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.emoji_events_rounded,
-                color: AppColors.violet500,
-                size: 18.r,
-              ),
-            ),
-            SizedBox(width: 10.w),
-            Flexible(
-              child: Text(
-                context.tr(
-                  'profile.explore_trophy_room',
-                  fallback: 'Explore Full Trophy Room',
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final violetInk = isDark
+        ? const Color(0xFFC4B5FD)
+        : const Color(0xFF6D28D9);
+    final label = context.tr(
+      'profile.explore_trophy_room',
+      fallback: 'Explore Full Trophy Room',
+    );
+
+    return Semantics(
+      button: true,
+      label: label,
+      child: ScaleButton(
+        onTap: () {
+          try {
+            if (di.sl.isRegistered<HapticService>()) {
+              di.sl<HapticService>().selection();
+            }
+          } catch (_) {}
+          context.push(AppRouter.trophyRoomRoute);
+        },
+        child: GlassTile(
+          borderRadius: BorderRadius.circular(20.r),
+          padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
+          blur: 0,
+          borderColor: violetInk.withValues(alpha: 0.35),
+          borderWidth: 1.0,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: EdgeInsets.all(6.r),
+                decoration: BoxDecoration(
+                  color: violetInk.withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.violet500,
-                  letterSpacing: 0.5,
+                child: Icon(
+                  Icons.emoji_events_rounded,
+                  color: violetInk,
+                  size: 18.r,
                 ),
               ),
-            ),
-            SizedBox(width: 6.w),
-            Icon(
-              Icons.arrow_forward_ios_rounded,
-              color: AppColors.violet500,
-              size: 13.r,
-            ),
-          ],
+              SizedBox(width: 10.w),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: violetInk,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+              SizedBox(width: 6.w),
+              Icon(
+                isRtl
+                    ? Icons.arrow_back_ios_new_rounded
+                    : Icons.arrow_forward_ios_rounded,
+                color: violetInk,
+                size: 13.r,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -428,6 +457,9 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
   /// Does NOT navigate to trophy room on tap.
   Widget _buildProgressCounter(BuildContext context, int earned, int total) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final violetInk = isDark
+        ? const Color(0xFFC4B5FD)
+        : const Color(0xFF6D28D9);
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final borderColor = isMidnight
@@ -446,12 +478,12 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
           Container(
             padding: EdgeInsets.all(10.r),
             decoration: BoxDecoration(
-              color: AppColors.violet500.withValues(alpha: 0.15),
+              color: violetInk.withValues(alpha: 0.15),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.military_tech_rounded,
-              color: AppColors.violet500,
+              color: violetInk,
               size: 22.r,
             ),
           ),
@@ -481,12 +513,16 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
                     ),
                     SizedBox(width: 8.w),
                     Text(
-                      '$earned of $total',
+                      context.tr(
+                        'profile.badges_progress',
+                        fallback: '{0} of {1}',
+                        args: ['$earned', '$total'],
+                      ),
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w900,
-                        color: AppColors.violet500,
+                        color: violetInk,
                       ),
                     ),
                   ],

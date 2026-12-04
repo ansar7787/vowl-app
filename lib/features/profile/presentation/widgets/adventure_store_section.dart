@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
@@ -100,7 +101,9 @@ class AdventureStoreSection extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white38 : AppColors.slate500,
+                            color: isDark
+                                ? AppColors.slate400
+                                : AppColors.slate600,
                             letterSpacing: 1.5,
                           ),
                         ),
@@ -114,7 +117,9 @@ class AdventureStoreSection extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 10.sp,
                             fontWeight: FontWeight.w500,
-                            color: isDark ? Colors.white24 : Colors.black26,
+                            color: isDark
+                                ? AppColors.slate400
+                                : AppColors.slate600,
                           ),
                         ),
                       ],
@@ -131,9 +136,11 @@ class AdventureStoreSection extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.monetization_on_rounded,
+                          LucideIcons.coins,
                           size: 14.r,
-                          color: AppColors.amber500,
+                          color: isDark
+                              ? AppColors.goldLight
+                              : AppColors.goldSolid,
                         ),
                         SizedBox(width: 4.r),
                         Text(
@@ -142,7 +149,9 @@ class AdventureStoreSection extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w900,
-                            color: AppColors.amber500,
+                            color: isDark
+                                ? AppColors.goldLight
+                                : AppColors.goldInk,
                           ),
                         ),
                       ],
@@ -155,7 +164,7 @@ class AdventureStoreSection extends StatelessWidget {
 
             // ── Store items ──
             SizedBox(
-              height: 100.h,
+              height: 108.h,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -269,7 +278,12 @@ class AdventureStoreSection extends StatelessWidget {
                                     : Icon(
                                         item['icon'] as IconData,
                                         size: 20.r,
-                                        color: item['color'] as Color,
+                                        color:
+                                            (!isDark &&
+                                                item['color'] ==
+                                                    AppColors.emerald500)
+                                            ? AppColors.emerald600
+                                            : item['color'] as Color,
                                       ),
                               ),
                               SizedBox(width: 12.r),
@@ -310,12 +324,16 @@ class AdventureStoreSection extends StatelessWidget {
                                           fontSize: 10.sp,
                                           fontWeight: FontWeight.w700,
                                           color: isLocked
-                                              ? Colors.red.withValues(
-                                                  alpha: 0.7,
-                                                )
+                                              ? (isDark
+                                                    ? const Color(0xFFFB7185)
+                                                    : const Color(0xFFBE123C))
                                               : isCurrentlyActive
-                                              ? AppColors.amber500
-                                              : AppColors.emerald500,
+                                              ? (isDark
+                                                    ? AppColors.amber400
+                                                    : AppColors.slate900)
+                                              : (isDark
+                                                    ? AppColors.emerald400
+                                                    : const Color(0xFF047857)),
                                         ),
                                       ),
                                       SizedBox(height: 2.r),
@@ -328,8 +346,8 @@ class AdventureStoreSection extends StatelessWidget {
                                           fontSize: 8.sp,
                                           fontWeight: FontWeight.w500,
                                           color: isDark
-                                              ? Colors.white38
-                                              : Colors.black38,
+                                              ? AppColors.slate400
+                                              : AppColors.slate600,
                                         ),
                                       ),
                                     ],
@@ -409,9 +427,9 @@ class AdventureStoreSection extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
-                    Icons.monetization_on_rounded,
+                    LucideIcons.coins,
                     size: 20.r,
-                    color: AppColors.amber500,
+                    color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                   ),
                   SizedBox(width: 6.r),
                   Text(
@@ -420,7 +438,11 @@ class AdventureStoreSection extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 22.sp,
                       fontWeight: FontWeight.w900,
-                      color: canAfford ? AppColors.amber500 : Colors.red,
+                      color: canAfford
+                          ? (isDark ? AppColors.goldLight : AppColors.goldInk)
+                          : (isDark
+                                ? const Color(0xFFFB7185)
+                                : const Color(0xFFDC2626)),
                     ),
                   ),
                 ],
@@ -437,7 +459,7 @@ class AdventureStoreSection extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white38 : Colors.black38,
+                  color: isDark ? AppColors.slate400 : AppColors.slate600,
                 ),
               ),
               if (!canAfford) ...[
@@ -451,7 +473,9 @@ class AdventureStoreSection extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w700,
-                    color: Colors.red,
+                    color: isDark
+                        ? const Color(0xFFFB7185)
+                        : const Color(0xFFDC2626),
                   ),
                 ),
               ],
@@ -477,7 +501,9 @@ class AdventureStoreSection extends StatelessWidget {
                               fontFamily: 'Outfit',
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w800,
-                              color: isDark ? Colors.white70 : Colors.black54,
+                              color: isDark
+                                  ? Colors.white70
+                                  : AppColors.slate700,
                             ),
                           ),
                         ),
@@ -495,12 +521,17 @@ class AdventureStoreSection extends StatelessWidget {
                         decoration: BoxDecoration(
                           gradient: canAfford
                               ? LinearGradient(
-                                  colors: [color, color.withValues(alpha: 0.8)],
+                                  colors: color == AppColors.emerald500
+                                      ? const [
+                                          Color(0xFF059669),
+                                          Color(0xFF047857),
+                                        ]
+                                      : [color, color],
                                 )
                               : null,
                           color: canAfford
                               ? null
-                              : Colors.grey.withValues(alpha: 0.3),
+                              : (isDark ? Colors.white12 : AppColors.slate200),
                           borderRadius: BorderRadius.circular(16.r),
                         ),
                         child: Center(
@@ -513,7 +544,11 @@ class AdventureStoreSection extends StatelessWidget {
                               fontFamily: 'Outfit',
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w800,
-                              color: Colors.white,
+                              color: canAfford
+                                  ? Colors.white
+                                  : (isDark
+                                        ? AppColors.slate400
+                                        : AppColors.slate600),
                             ),
                           ),
                         ),

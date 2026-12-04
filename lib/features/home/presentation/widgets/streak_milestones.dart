@@ -132,7 +132,7 @@ class _StreakMilestonesState extends State<StreakMilestones> {
           SizedBox(height: 12.h),
           FittedBox(
             fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               context.tr(
                 'streak.milestones_subtitle',
@@ -142,7 +142,7 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                 fontFamily: 'Outfit',
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
-                color: isDark ? Colors.white54 : AppColors.slate500,
+                color: isDark ? Colors.white60 : AppColors.slate600,
               ),
             ),
           ),
@@ -152,8 +152,13 @@ class _StreakMilestonesState extends State<StreakMilestones> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: Colors.amber.withValues(alpha: 0.1),
+                  color: isDark
+                      ? Colors.amber.withValues(alpha: 0.1)
+                      : AppColors.amber100,
                   borderRadius: BorderRadius.circular(12.r),
+                  border: !isDark
+                      ? Border.all(color: AppColors.amber400, width: 0.8)
+                      : null,
                 ),
                 child: Text(
                   '${widget.user.claimedStreakMilestones.length}/${milestones.length}',
@@ -161,7 +166,7 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w900,
-                    color: Colors.amber,
+                    color: isDark ? Colors.amber : AppColors.slate900,
                   ),
                 ),
               ),
@@ -176,7 +181,7 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white38 : Colors.black38,
+                    color: isDark ? AppColors.slate400 : AppColors.slate600,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -248,7 +253,7 @@ class _StreakMilestonesState extends State<StreakMilestones> {
 
                 return Container(
                   width: 120.w,
-                  margin: EdgeInsets.only(right: 12.w),
+                  margin: EdgeInsetsDirectional.only(end: 12.w),
                   child: Semantics(
                     label:
                         '$daysLabel, +$reward ${context.tr('common.coins_label', fallback: 'coins')}, $statusLabel',
@@ -262,7 +267,9 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                             padding: EdgeInsets.all(16.r),
                             decoration: BoxDecoration(
                               color: isReached
-                                  ? Colors.amber.withValues(alpha: 0.1)
+                                  ? (isDark
+                                        ? AppColors.goldLight.withValues(alpha: 0.12)
+                                        : const Color(0xFFFEF9C3))
                                   : (isNext
                                         ? Colors.blue.withValues(alpha: 0.08)
                                         : (isDark
@@ -273,9 +280,13 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                               borderRadius: BorderRadius.circular(24.r),
                               border: Border.all(
                                 color: isClaimed
-                                    ? Colors.amber.withValues(alpha: 0.3)
+                                    ? (isDark
+                                          ? AppColors.goldLight.withValues(alpha: 0.35)
+                                          : AppColors.goldSolid.withValues(alpha: 0.65))
                                     : (isReached
-                                          ? Colors.amber
+                                          ? (isDark
+                                                ? AppColors.goldLight
+                                                : AppColors.goldSolid)
                                           : (isNext
                                                 ? Colors.blue.withValues(
                                                     alpha: 0.4,
@@ -307,8 +318,12 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                                   padding: EdgeInsets.all(10.r),
                                   decoration: BoxDecoration(
                                     color:
-                                        (isReached ? Colors.amber : Colors.grey)
-                                            .withValues(alpha: 0.1),
+                                        (isReached
+                                                ? (isDark
+                                                      ? AppColors.goldLight
+                                                      : AppColors.goldSolid)
+                                                : Colors.grey)
+                                            .withValues(alpha: 0.15),
                                     shape: BoxShape.circle,
                                   ),
                                   child: Icon(
@@ -316,8 +331,12 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                                         ? LucideIcons.checkCircle
                                         : LucideIcons.gift,
                                     color: isReached
-                                        ? Colors.amber
-                                        : Colors.grey,
+                                        ? (isDark
+                                              ? AppColors.goldLight
+                                              : AppColors.goldSolid)
+                                        : (isDark
+                                              ? AppColors.slate400
+                                              : AppColors.slate600),
                                     size: 20.r,
                                   ),
                                 ),
@@ -329,8 +348,12 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w900,
                                     color: isReached
-                                        ? Colors.amber
-                                        : Colors.grey,
+                                        ? (isDark
+                                              ? AppColors.goldLight
+                                              : AppColors.goldInk)
+                                        : (isDark
+                                              ? AppColors.slate400
+                                              : AppColors.slate700),
                                   ),
                                   maxLines: 1,
                                   minFontSize: 8,
@@ -341,11 +364,15 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Icon(
-                                      LucideIcons.circleDollarSign,
+                                      LucideIcons.coins,
                                       size: 12.sp,
                                       color: isReached
-                                          ? Colors.amber.withValues(alpha: 0.7)
-                                          : Colors.grey.withValues(alpha: 0.5),
+                                          ? (isDark
+                                                ? AppColors.goldLight
+                                                : AppColors.goldSolid)
+                                          : (isDark
+                                                ? AppColors.slate400
+                                                : AppColors.slate600),
                                     ),
                                     SizedBox(width: 4.w),
                                     Flexible(
@@ -358,12 +385,12 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                                             fontSize: 12.sp,
                                             fontWeight: FontWeight.w800,
                                             color: isReached
-                                                ? Colors.amber.withValues(
-                                                    alpha: 0.7,
-                                                  )
-                                                : Colors.grey.withValues(
-                                                    alpha: 0.5,
-                                                  ),
+                                                ? (isDark
+                                                      ? AppColors.goldLight
+                                                      : AppColors.goldInk)
+                                                : (isDark
+                                                      ? AppColors.slate400
+                                                      : AppColors.slate600),
                                           ),
                                           maxLines: 1,
                                         ),
@@ -398,9 +425,9 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                                       fontFamily: 'Outfit',
                                       fontSize: 10.sp,
                                       fontWeight: FontWeight.w900,
-                                      color: Colors.amber.withValues(
-                                        alpha: 0.5,
-                                      ),
+                                      color: isDark
+                                          ? AppColors.amber400
+                                          : AppColors.slate700,
                                     ),
                                     maxLines: 1,
                                     minFontSize: 6,
@@ -410,10 +437,21 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(4.r),
                                     child: LinearProgressIndicator(
-                                      value: widget.user.currentStreak / days,
-                                      backgroundColor: Colors.white10,
+                                      value: days > 0
+                                          ? (widget.user.currentStreak / days)
+                                                .clamp(0.0, 1.0)
+                                          : 0.0,
+                                      backgroundColor: isDark
+                                          ? Colors.white10
+                                          : Colors.black.withValues(
+                                              alpha: 0.08,
+                                            ),
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                        isNext ? Colors.blue : Colors.grey,
+                                        isNext
+                                            ? Colors.blue
+                                            : (isDark
+                                                  ? AppColors.slate500
+                                                  : AppColors.slate500),
                                       ),
                                       minHeight: 4.h,
                                       semanticsLabel: statusLabel,
@@ -474,8 +512,8 @@ class _StreakMilestonesState extends State<StreakMilestones> {
         ProgressionClaimStreakMilestoneRequested(days),
       ),
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.amber,
-        foregroundColor: Colors.black,
+        backgroundColor: AppColors.goldSolid,
+        foregroundColor: Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12.r),
@@ -488,6 +526,13 @@ class _StreakMilestonesState extends State<StreakMilestones> {
           fontFamily: 'Outfit',
           fontSize: 10.sp,
           fontWeight: FontWeight.w900,
+          shadows: const [
+            Shadow(
+              color: AppColors.goldShadow,
+              offset: Offset(0, 1),
+              blurRadius: 2,
+            ),
+          ],
         ),
         maxLines: 1,
         minFontSize: 6,

@@ -51,7 +51,9 @@ void main() {
   }
 
   group('TopicClusterBanner', () {
-    testWidgets('renders category, emoji, word list and checkmark', (tester) async {
+    testWidgets('renders category, emoji, word list and checkmark', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         buildTestableWidget(
           const TopicClusterBanner(
@@ -68,11 +70,16 @@ void main() {
       expect(find.text('Intense Heat'), findsOneWidget);
       expect(find.text('🔥'), findsOneWidget);
       expect(find.text('Boiling • Scorching • Steaming'), findsOneWidget);
-      expect(find.text('Words relating to extreme thermal energy.'), findsOneWidget);
+      expect(
+        find.text('Words relating to extreme thermal energy.'),
+        findsOneWidget,
+      );
       expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
     });
 
-    testWidgets('renders authentic collocations spotlight with link icon', (tester) async {
+    testWidgets('renders authentic collocations spotlight with link icon', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         buildTestableWidget(
           const TopicClusterBanner(
@@ -86,7 +93,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('boiling kettle • scorching sun • steaming mug'), findsOneWidget);
+      expect(
+        find.text('boiling kettle • scorching sun • steaming mug'),
+        findsOneWidget,
+      );
       expect(find.byIcon(Icons.link_rounded), findsOneWidget);
     });
   });

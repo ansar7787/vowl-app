@@ -233,8 +233,8 @@ class _MainWrapperState extends State<MainWrapper> {
           final user = state.user;
           final showDot = user != null && user.totalDuelsPlayed == 0;
           if (!showDot) return const SizedBox.shrink();
-          return Positioned(
-            right: 8.w,
+          return PositionedDirectional(
+            end: 8.w,
             top: 3.h,
             child: Container(
               width: 7.r,

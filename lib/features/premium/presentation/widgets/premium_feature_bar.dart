@@ -11,7 +11,6 @@ import '../../../../core/theme/illustration_colors.dart';
 class _LocalPalette {
   _LocalPalette._();
   static const Color color06b6d4 = Color(0xFF06B6D4);
-  static const Color coloreab308 = Color(0xFFEAB308);
 }
 
 /// Feature strip presenting the core VIP value pillars
@@ -49,7 +48,7 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                   maxLines: 1,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    color: isDark ? Colors.white70 : AppColors.slate500,
+                    color: isDark ? Colors.white70 : AppColors.slate600,
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.5,
@@ -60,7 +59,9 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
               InkWell(
                 borderRadius: BorderRadius.circular(12.r),
                 onTap: () {
-                  di.sl<HapticService>().selection();
+                  if (di.sl.isRegistered<HapticService>()) {
+                    di.sl<HapticService>().selection();
+                  }
                   setState(() {
                     _isExpanded = !_isExpanded;
                   });
@@ -82,7 +83,9 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                               ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          color: AppColors.indigo500,
+                          color: isDark
+                              ? AppColors.indigo400
+                              : AppColors.indigo600,
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w700,
                         ),
@@ -92,7 +95,9 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                         _isExpanded
                             ? LucideIcons.chevronUp
                             : LucideIcons.chevronDown,
-                        color: AppColors.indigo500,
+                        color: isDark
+                            ? AppColors.indigo400
+                            : AppColors.indigo600,
                         size: 13.sp,
                       ),
                     ],
@@ -133,7 +138,9 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                   context,
                   isDark: isDark,
                   icon: LucideIcons.shieldCheck,
-                  iconColor: AppColors.emerald500,
+                  iconColor: isDark
+                      ? AppColors.emerald400
+                      : AppColors.emerald600,
                   title: context.tr(
                     'premium.pillar_zero_ads',
                     fallback: 'Zero Ads',
@@ -184,7 +191,8 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                   context,
                   isDark: isDark,
                   icon: LucideIcons.wifiOff,
-                  iconColor: AppColors.amber500,
+                  iconColor:
+                      isDark ? AppColors.goldLight : AppColors.goldSolid,
                   title: context.tr(
                     'premium.pillar_offline',
                     fallback: 'Offline Mode',
@@ -263,7 +271,7 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                     'premium.feature_zero_ads',
                     fallback: 'ZERO ADS',
                   ),
-                  color: AppColors.emerald500,
+                  color: isDark ? AppColors.emerald400 : AppColors.emerald600,
                 ),
                 _buildListFeature(
                   context,
@@ -272,7 +280,7 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                     'premium.feature_arena_refuel',
                     fallback: 'Instant 1v1 Arena Refuel (Zero Ads)',
                   ),
-                  color: AppColors.indigo500,
+                  color: isDark ? AppColors.indigo400 : AppColors.indigo500,
                 ),
                 _buildListFeature(
                   context,
@@ -281,7 +289,7 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                     'premium.feature_play_offline',
                     fallback: 'Play Offline Anywhere',
                   ),
-                  color: AppColors.slate500,
+                  color: isDark ? AppColors.slate400 : AppColors.slate600,
                 ),
                 _buildListFeature(
                   context,
@@ -290,7 +298,9 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                     'premium.feature_unlimited_levels',
                     fallback: 'UNLIMITED PROGRESS',
                   ),
-                  color: _LocalPalette.color06b6d4,
+                  color: isDark
+                      ? _LocalPalette.color06b6d4
+                      : const Color(0xFF0E7490),
                 ),
                 _buildListFeature(
                   context,
@@ -317,7 +327,9 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                     'premium.feature_ai_tools',
                     fallback: 'AI Learning Suite',
                   ),
-                  color: AppColors.teal500,
+                  color: isDark
+                      ? AppColors.teal400
+                      : const Color(0xFF0D9488),
                 ),
                 _buildListFeature(
                   context,
@@ -326,7 +338,9 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                     'premium.feature_2x_speed',
                     fallback: '2X Speed Progress',
                   ),
-                  color: IllustrationColors.warmOrange,
+                  color: isDark
+                      ? IllustrationColors.warmOrange
+                      : const Color(0xFFEA580C),
                 ),
                 _buildListFeature(
                   context,
@@ -335,7 +349,9 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
                     'premium.feature_vip_badges',
                     fallback: 'VIP BADGES',
                   ),
-                  color: _LocalPalette.coloreab308,
+                  color: isDark
+                      ? AppColors.goldLight
+                      : AppColors.goldInk,
                   isLast: true,
                 ),
               ],
@@ -398,7 +414,7 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
               fontFamily: 'Outfit',
               fontSize: 9.sp,
               fontWeight: FontWeight.w500,
-              color: isDark ? Colors.white60 : AppColors.slate500,
+              color: isDark ? Colors.white60 : AppColors.slate600,
               height: 1.1,
             ),
           ),

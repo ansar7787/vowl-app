@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
@@ -9,6 +10,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
 import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -125,11 +127,9 @@ class HomeHeroHeader extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(
-                      0xFF6366F1,
-                    ).withValues(alpha: isDark ? 0.85 : 0.95),
-                    letterSpacing: 0.5,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+                    letterSpacing: 0.4,
                     height: 1.1,
                   ),
                   maxLines: 1,
@@ -140,7 +140,7 @@ class HomeHeroHeader extends StatelessWidget {
                 // Middle Line: User Display Name (Scales down smoothly, zero ellipses)
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Text(
                     displayName,
                     style: TextStyle(
@@ -159,7 +159,7 @@ class HomeHeroHeader extends StatelessWidget {
                 // Bottom Line: Option B — Contextual Habit Focus
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -170,8 +170,12 @@ class HomeHeroHeader extends StatelessWidget {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: todayActive
-                              ? AppColors.emerald500
-                              : IllustrationColors.warmOrange,
+                              ? (isDark
+                                    ? AppColors.emerald400
+                                    : AppColors.emerald600)
+                              : (isDark
+                                    ? AppColors.goldLight
+                                    : AppColors.goldSolid),
                           boxShadow: [
                             BoxShadow(
                               color:
@@ -203,20 +207,18 @@ class HomeHeroHeader extends StatelessWidget {
                       Text(
                         todayActive
                             ? context.tr(
-                                'home.habit_goal_completed',
+                                'home.daily_goal_completed',
                                 fallback: 'Daily goal completed ⭐',
                               )
                             : context.tr(
-                                'home.habit_goal_pending',
+                                'home.habit_focus',
                                 fallback: '1 lesson to reach daily goal',
                               ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w600,
-                          color: isDark
-                              ? Colors.white.withValues(alpha: 0.75)
-                              : AppColors.slate600,
+                          color: context.tokens.textSecondary,
                           height: 1.1,
                         ),
                       ),
@@ -348,39 +350,44 @@ class HomeHeroHeader extends StatelessWidget {
           PositionedDirectional(
             end: -2.w,
             bottom: -2.h,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                _triggerHaptic();
-                context.go(AppRouter.profileRoute);
-              },
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.5.h),
-                decoration: BoxDecoration(
-                  color: rankColor,
-                  borderRadius: BorderRadius.circular(10.r),
-                  border: Border.all(
-                    color: isDark ? AppColors.slate950 : Colors.white,
-                    width: 1.5,
+            child: ExcludeSemantics(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  _triggerHaptic();
+                  context.go(AppRouter.profileRoute);
+                },
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 5.w,
+                    vertical: 1.5.h,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: rankColor.withValues(alpha: 0.35),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
+                  decoration: BoxDecoration(
+                    color: rankColor,
+                    borderRadius: BorderRadius.circular(10.r),
+                    border: Border.all(
+                      color: isDark ? AppColors.slate950 : Colors.white,
+                      width: 1.5,
                     ),
-                  ],
-                ),
-                child: Text(
-                  '${user.level}',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w900,
-                    color: rankColor.computeLuminance() > 0.5
-                        ? Colors.black
-                        : Colors.white,
-                    height: 1,
+                    boxShadow: [
+                      BoxShadow(
+                        color: rankColor.withValues(alpha: 0.35),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Text(
+                    '${user.level}',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 10.5.sp,
+                      fontWeight: FontWeight.w900,
+                      color: rankColor.computeLuminance() > 0.5
+                          ? Colors.black
+                          : Colors.white,
+                      height: 1,
+                    ),
                   ),
                 ),
               ),
@@ -425,7 +432,7 @@ class HomeHeroHeader extends StatelessWidget {
             mascotSize: 20.r,
             mascotId: mascotId,
             accessoryId: accessoryId,
-            animate: true,
+            animate: !VowlMotion.shouldReduceMotion(context),
           ),
         ),
       ),
@@ -438,8 +445,17 @@ class HomeHeroHeader extends StatelessWidget {
     required bool isDark,
     required bool todayActive,
   }) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isMidnight = context.isMidnight;
+    final reduceMotion = VowlMotion.shouldReduceMotion(context);
+    final streakIconColor = isDark
+        ? const Color(0xFFFB923C)
+        : const Color(0xFFEA580C);
+    final streakTextColor = tokens.textPrimary;
+    final goldIconColor =
+        isDark ? AppColors.gold : AppColors.goldSolid;
+    final goldTextColor = isDark ? AppColors.gold : tokens.textPrimary;
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
     final capsuleBg = isMidnight
         ? AppColors.midnightSurface
         : (isDark
@@ -449,7 +465,7 @@ class HomeHeroHeader extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.14)
         : (isDark
               ? AppColors.slate700.withValues(alpha: 0.6)
-              : AppColors.slate100);
+              : tokens.border);
 
     final screenWidth = MediaQuery.sizeOf(context).width;
     final bool showLabel = screenWidth >= 600;
@@ -501,7 +517,7 @@ class HomeHeroHeader extends StatelessWidget {
                       Icon(
                         Icons.local_fire_department_rounded,
                         size: 16.r,
-                        color: IllustrationColors.warmOrange,
+                        color: streakIconColor,
                       ),
                       SizedBox(width: 4.w),
                       Text(
@@ -510,7 +526,7 @@ class HomeHeroHeader extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w900,
-                          color: IllustrationColors.warmOrange,
+                          color: streakTextColor,
                           height: 1,
                         ),
                       ),
@@ -547,13 +563,15 @@ class HomeHeroHeader extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        Icons.paid_rounded,
+                        LucideIcons.coins,
                         size: 15.r,
-                        color: isDark ? AppColors.gold : AppColors.amber600,
+                        color: goldIconColor,
                       ),
                       SizedBox(width: 4.w),
                       AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 300),
+                        duration: reduceMotion
+                            ? Duration.zero
+                            : const Duration(milliseconds: 300),
                         transitionBuilder: (child, animation) => ScaleTransition(
                           scale: animation,
                           child: child,
@@ -565,7 +583,7 @@ class HomeHeroHeader extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w900,
-                            color: isDark ? AppColors.gold : AppColors.amber600,
+                            color: goldTextColor,
                             height: 1,
                           ),
                         ),
@@ -606,7 +624,7 @@ class HomeHeroHeader extends StatelessWidget {
                         Icon(
                           Icons.translate_rounded,
                           size: 15.r,
-                          color: AppColors.emerald500,
+                          color: emeraldAccent,
                         ),
                         if (showLabel) ...[
                           SizedBox(width: 4.w),

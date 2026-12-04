@@ -2,7 +2,9 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -168,13 +170,15 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
   }
 
   Future<void> _requestPermission() async {
-    di.sl<HapticService>().selection();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
+    }
     final currentStatus = await Permission.notification.status;
     if (!mounted) return;
 
     if (currentStatus.isPermanentlyDenied) {
       await openAppSettings();
-      _dismissCard();
+      await _dismissCard();
       return;
     }
 
@@ -188,7 +192,9 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
     if (!mounted) return;
 
     if (isGranted) {
-      di.sl<HapticService>().success();
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().success();
+      }
       try {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setBool('notifications_enabled', true);
@@ -201,12 +207,14 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
       await _animationController.reverse();
       if (mounted) _isVisible.value = false;
     } else {
-      _dismissCard();
+      await _dismissCard();
     }
   }
 
   Future<void> _dismissCard() async {
-    di.sl<HapticService>().light();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().light();
+    }
     InlineNotificationCard.cachedShouldShow = false;
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -277,9 +285,16 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
+    final reduceMotion = VowlMotion.shouldReduceMotion(context);
+    _animationController.duration = reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 400);
+    final amberAccent = isDark
+        ? const Color(0xFFFB923C)
+        : const Color(0xFFEA580C);
     return ValueListenableBuilder<bool>(
       valueListenable: _isVisible,
       builder: (context, isVisible, _) {
@@ -307,21 +322,21 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                   decoration: BoxDecoration(
                     color: isMidnight
                         ? AppColors.midnightSurface
-                        : (isDark ? const Color(0xFF131A29) : Colors.white),
-                    borderRadius: BorderRadius.circular(16.r),
+                        : (isDark ? const Color(0xFF131A29) : tokens.surface),
+                    borderRadius: BorderRadius.circular(20.r),
                     border: Border.all(
                       color: isMidnight
-                          ? Colors.white.withValues(alpha: 0.12)
+                          ? Colors.white.withValues(alpha: 0.14)
                           : (isDark
                                 ? Colors.white.withValues(alpha: 0.08)
-                                : AppColors.slate100),
+                                : tokens.border),
                       width: 1.0,
                     ),
                   ),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: AppSpacing.cardCompact,
-                      vertical: 10.h,
+                      horizontal: AppSpacing.card,
+                      vertical: 11.h,
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -339,7 +354,7 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                           child: Center(
                             child: Icon(
                               Icons.notifications_active_rounded,
-                              color: IllustrationColors.warmOrange,
+                              color: amberAccent,
                               size: 18.r,
                             ),
                           ),
@@ -365,9 +380,7 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                                           fontFamily: 'Outfit',
                                           fontSize: 13.5.sp,
                                           fontWeight: FontWeight.w700,
-                                          color: isDark
-                                              ? Colors.white
-                                              : AppColors.slate900,
+                                          color: tokens.textPrimary,
                                           height: 1.15,
                                         ),
                                         maxLines: 1,
@@ -409,9 +422,7 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                                             child: Icon(
                                               Icons.close_rounded,
                                               size: 11.5.r,
-                                              color: isDark
-                                                  ? Colors.white60
-                                                  : AppColors.slate500,
+                                              color: tokens.textSecondary,
                                             ),
                                           ),
                                         ),
@@ -434,11 +445,7 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                                         fontFamily: 'Outfit',
                                         fontSize: 11.5.sp,
                                         fontWeight: FontWeight.w500,
-                                        color: isDark
-                                            ? Colors.white.withValues(
-                                                alpha: 0.65,
-                                              )
-                                            : AppColors.slate600,
+                                        color: tokens.textSecondary,
                                         height: 1.2,
                                       ),
                                       maxLines: 2,
@@ -456,14 +463,14 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                                         vertical: 6.h,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: IllustrationColors.warmOrange,
+                                        color: AppColors.amber500,
                                         borderRadius: BorderRadius.circular(
                                           9.r,
                                         ),
                                         boxShadow: [
                                           BoxShadow(
                                             color: IllustrationColors.warmOrange
-                                                .withValues(alpha: 0.35),
+                                                .withValues(alpha: 0.30),
                                             blurRadius: 5,
                                             offset: const Offset(0, 1.5),
                                           ),
@@ -477,8 +484,8 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
                                           fontSize: 11.sp,
-                                          fontWeight: FontWeight.w700,
-                                          color: Colors.white,
+                                          fontWeight: FontWeight.w800,
+                                          color: AppColors.slate900,
                                           letterSpacing: 0.2,
                                           height: 1.1,
                                         ),

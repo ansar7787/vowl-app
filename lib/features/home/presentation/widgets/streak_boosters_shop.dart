@@ -149,7 +149,7 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          LucideIcons.circleDollarSign,
+                          LucideIcons.coins,
                           color: Colors.green,
                           size: 16.r,
                         ),
@@ -412,7 +412,7 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 14.sp,
-                  color: isDark ? Colors.white60 : Colors.black54,
+                  color: isDark ? Colors.white60 : AppColors.slate600,
                 ),
               ),
               SizedBox(height: 8.h),
@@ -430,7 +430,9 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.emerald500,
+                  color: isDark
+                      ? AppColors.emerald400
+                      : const Color(0xFF047857),
                 ),
               ),
               SizedBox(height: 24.h),
@@ -456,7 +458,7 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                           fontFamily: 'Outfit',
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w700,
-                          color: isDark ? Colors.white70 : Colors.black54,
+                          color: isDark ? Colors.white70 : AppColors.slate700,
                         ),
                       ),
                     ),
@@ -541,6 +543,36 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final canAfford = currentCoins >= cost;
     final locale = Localizations.localeOf(context).toString();
+    final isAmberItem = color == _LocalPalette.colorfcd34d;
+    final isRepairItem = color == _LocalPalette.colorff5f6d;
+    final iconAccent = isDark
+        ? color
+        : (isAmberItem
+              ? AppColors.goldSolid
+              : (isRepairItem
+                    ? const Color(0xFFEA580C)
+                    : const Color(0xFF0284C7)));
+    final textAccent = isDark
+        ? color
+        : (isAmberItem
+              ? AppColors.goldInk
+              : (isRepairItem
+                    ? AppColors.slate900
+                    : const Color(0xFF0369A1)));
+    final pillBgAccent = isDark
+        ? color.withValues(alpha: 0.1)
+        : (isAmberItem
+              ? const Color(0xFFFEF9C3)
+              : (isRepairItem
+                    ? const Color(0xFFFFEDD5)
+                    : const Color(0xFFE0F2FE)));
+    final pillBorderAccent = isDark
+        ? color.withValues(alpha: 0.3)
+        : (isAmberItem
+              ? AppColors.goldSolid
+              : (isRepairItem
+                    ? const Color(0xFFF97316)
+                    : const Color(0xFF38BDF8)));
 
     final statusLabel = isDisabled
         ? context.tr('streak.status_not_needed', fallback: 'NOT NEEDED')
@@ -622,7 +654,7 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                   ),
                                 ],
                               ),
-                              child: Icon(icon, color: color, size: 24.r),
+                              child: Icon(icon, color: iconAccent, size: 24.r),
                             )
                           : Container(
                               padding: EdgeInsets.all(12.r),
@@ -631,7 +663,13 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                     .withValues(alpha: 0.05),
                                 shape: BoxShape.circle,
                               ),
-                              child: Icon(icon, color: Colors.grey, size: 24.r),
+                              child: Icon(
+                                icon,
+                                color: isDark
+                                    ? AppColors.slate400
+                                    : AppColors.slate600,
+                                size: 24.r,
+                              ),
                             ),
                       SizedBox(width: 16.w),
                       Expanded(
@@ -664,7 +702,7 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                       vertical: 2.h,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: color.withValues(alpha: 0.1),
+                                      color: pillBgAccent,
                                       borderRadius: BorderRadius.circular(8.r),
                                     ),
                                     child: Text(
@@ -673,7 +711,11 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                         fontFamily: 'Outfit',
                                         fontSize: 10.sp,
                                         fontWeight: FontWeight.w800,
-                                        color: isDisabled ? Colors.grey : color,
+                                        color: isDisabled
+                                            ? (isDark
+                                                  ? AppColors.slate400
+                                                  : AppColors.slate600)
+                                            : textAccent,
                                       ),
                                       maxLines: 1,
                                     ),
@@ -712,8 +754,12 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                           fontSize: 10.sp,
                                           fontWeight: FontWeight.w800,
                                           color: isActive
-                                              ? AppColors.emerald500
-                                              : Colors.grey,
+                                              ? (isDark
+                                                    ? AppColors.emerald400
+                                                    : const Color(0xFF047857))
+                                              : (isDark
+                                                    ? AppColors.slate400
+                                                    : AppColors.slate600),
                                         ),
                                         maxLines: 1,
                                         minFontSize: 6,
@@ -731,10 +777,12 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                 fontFamily: 'Outfit',
                                 fontSize: 12.sp,
                                 color: isDisabled
-                                    ? Colors.grey.withValues(alpha: 0.5)
+                                    ? (isDark
+                                          ? AppColors.slate400
+                                          : AppColors.slate600)
                                     : (isDark
-                                          ? Colors.white54
-                                          : Colors.black54),
+                                          ? Colors.white70
+                                          : AppColors.slate600),
                                 fontWeight: FontWeight.w500,
                               ),
                               maxLines: 2,
@@ -758,9 +806,11 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 10.sp,
-                                  color: const Color(
-                                    0xFF10B981,
-                                  ).withValues(alpha: 0.7),
+                                  color: isDark
+                                      ? AppColors.emerald400.withValues(
+                                          alpha: 0.85,
+                                        )
+                                      : const Color(0xFF047857),
                                   fontWeight: FontWeight.w600,
                                 ),
                                 maxLines: 1,
@@ -840,7 +890,9 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                               children: [
                                 Icon(
                                   LucideIcons.sparkles,
-                                  color: AppColors.emerald500,
+                                  color: isDark
+                                      ? AppColors.emerald400
+                                      : AppColors.emerald600,
                                   size: 13.r,
                                 ),
                                 SizedBox(width: 4.w),
@@ -853,7 +905,9 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                     fontFamily: 'Outfit',
                                     fontSize: 11.sp,
                                     fontWeight: FontWeight.w900,
-                                    color: AppColors.emerald500,
+                                    color: isDark
+                                        ? AppColors.emerald400
+                                        : const Color(0xFF047857),
                                   ),
                                 ),
                               ],
@@ -867,12 +921,12 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                             ),
                             decoration: BoxDecoration(
                               color: canAfford
-                                  ? color.withValues(alpha: 0.1)
+                                  ? pillBgAccent
                                   : Colors.red.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(12.r),
                               border: Border.all(
                                 color: canAfford
-                                    ? color.withValues(alpha: 0.3)
+                                    ? pillBorderAccent
                                     : Colors.red.withValues(alpha: 0.3),
                               ),
                             ),
@@ -880,8 +934,8 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  LucideIcons.circleDollarSign,
-                                  color: canAfford ? color : Colors.red,
+                                  LucideIcons.coins,
+                                  color: canAfford ? iconAccent : Colors.red,
                                   size: 14.r,
                                 ),
                                 SizedBox(width: 4.w),
@@ -891,7 +945,7 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                     fontFamily: 'Outfit',
                                     fontSize: 12.sp,
                                     fontWeight: FontWeight.w900,
-                                    color: canAfford ? color : Colors.red,
+                                    color: canAfford ? textAccent : Colors.red,
                                   ),
                                   maxLines: 1,
                                 ),
@@ -925,12 +979,14 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                     vertical: 6.h,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.amber.withValues(alpha: 0.1),
+                                    color: isDark
+                                        ? AppColors.goldLight.withValues(alpha: 0.12)
+                                        : const Color(0xFFFEF9C3),
                                     borderRadius: BorderRadius.circular(12.r),
                                     border: Border.all(
-                                      color: Colors.amber.withValues(
-                                        alpha: 0.3,
-                                      ),
+                                      color: isDark
+                                          ? AppColors.goldLight.withValues(alpha: 0.35)
+                                          : AppColors.goldSolid,
                                     ),
                                   ),
                                   child: Row(
@@ -938,7 +994,9 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                     children: [
                                       Icon(
                                         LucideIcons.playCircle,
-                                        color: Colors.amber,
+                                        color: isDark
+                                            ? AppColors.goldLight
+                                            : AppColors.goldSolid,
                                         size: 12.r,
                                       ),
                                       SizedBox(width: 4.w),
@@ -951,7 +1009,9 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                                           fontFamily: 'Outfit',
                                           fontSize: 10.sp,
                                           fontWeight: FontWeight.w900,
-                                          color: Colors.amber,
+                                          color: isDark
+                                              ? AppColors.goldLight
+                                              : AppColors.goldInk,
                                         ),
                                         maxLines: 1,
                                       ),

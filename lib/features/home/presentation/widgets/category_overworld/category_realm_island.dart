@@ -1,13 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/game_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:flutter/services.dart';
 
 /// Floating Realm Island node representing a single game on the Category Overworld Map.
 /// Clean, minimal, high-definition styling with crisp borders and zero clutter.
@@ -41,23 +45,33 @@ class CategoryRealmIsland extends StatelessWidget {
     required this.onTap,
   });
 
+  Color _accessibleAccent(Color base) {
+    final hsl = HSLColor.fromColor(base);
+    if (isDark) {
+      return hsl
+          .withLightness(math.max(hsl.lightness, 0.72))
+          .withSaturation(math.min(hsl.saturation, 0.85))
+          .toColor();
+    }
+    return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final theme = LevelThemeHelper.getTheme(subtype.name, isDark: isDark);
-    final displayColor = theme.primaryColor;
-    final contentColor = Theme.of(context).colorScheme.onSurface;
+    final baseColor = CategoryColors.forCategory(subtype.category.name);
+    final accentColor = _accessibleAccent(baseColor);
+    final goldInk = isDark ? const Color(0xFFFBBF24) : AppColors.slate900;
+    final goldGraphic = isDark
+        ? const Color(0xFFFBBF24)
+        : const Color(0xFFD97706);
+    final contentColor = tokens.textPrimary;
 
-    // Background color resolution based on state & theme
-    final Color cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : Colors.white);
-
-    // Clean, crisp border matching all cards without colored splash halos
+    final Color cardBg = tokens.surface;
     final Color borderColor = isMastered
-        ? const Color(0xFFFFB300).withValues(alpha: 0.5)
-        : (isDark
-              ? Colors.white.withValues(alpha: 0.08)
-              : AppColors.slate200);
+        ? goldGraphic.withValues(alpha: isDark ? 0.55 : 0.70)
+        : tokens.border;
 
     final double borderWidth = isMastered ? 1.5 : 1.0;
 
@@ -77,7 +91,9 @@ class CategoryRealmIsland extends StatelessWidget {
           // ── Main Island Card (Crisp, clean border, zero splash) ───────────
           ScaleButton(
             onTap: () {
-              HapticFeedback.lightImpact();
+              try {
+                HapticFeedback.lightImpact();
+              } catch (_) {}
               onTap();
             },
             child: Container(
@@ -98,7 +114,7 @@ class CategoryRealmIsland extends StatelessWidget {
               child: Row(
                 children: [
                   // Game Realm Icon Pedestal
-                  _buildIconPedestal(displayColor, isMastered),
+                  _buildIconPedestal(baseColor, isMastered),
 
                   SizedBox(width: 10.w),
 
@@ -112,7 +128,7 @@ class CategoryRealmIsland extends StatelessWidget {
                         AutoSizeText(
                           theme.title.toUpperCase(),
                           maxLines: 1,
-                          minFontSize: 9,
+                          minFontSize: 10,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: 'Outfit',
@@ -126,9 +142,7 @@ class CategoryRealmIsland extends StatelessWidget {
 
                         // Progress Bar
                         _buildProgressBar(
-                          isAllThreeStars
-                              ? const Color(0xFFFFB300)
-                              : displayColor,
+                          isAllThreeStars ? goldGraphic : accentColor,
                         ),
                         SizedBox(height: 5.h),
 
@@ -144,11 +158,9 @@ class CategoryRealmIsland extends StatelessWidget {
                                   '★ $gameplayStars / $maxStars',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 9.sp,
+                                    fontSize: 10.5.sp,
                                     fontWeight: FontWeight.w800,
-                                    color: isMastered
-                                        ? const Color(0xFFFFB300)
-                                        : displayColor,
+                                    color: isMastered ? goldInk : accentColor,
                                   ),
                                   maxLines: 1,
                                 ),
@@ -159,7 +171,12 @@ class CategoryRealmIsland extends StatelessWidget {
                               child: FittedBox(
                                 fit: BoxFit.scaleDown,
                                 alignment: AlignmentDirectional.centerEnd,
-                                child: _buildStatusPill(displayColor, context),
+                                child: _buildStatusPill(
+                                  accentColor,
+                                  baseColor,
+                                  goldInk,
+                                  context,
+                                ),
                               ),
                             ),
                           ],
@@ -177,29 +194,31 @@ class CategoryRealmIsland extends StatelessWidget {
             PositionedDirectional(
               end: -6.w,
               top: -10.h,
-              child: Container(
-                padding: EdgeInsets.all(5.r),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFFFD54F), Color(0xFFFF8F00)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFFFFB300).withValues(alpha: 0.4),
-                      blurRadius: 6.r,
-                      offset: const Offset(0, 2),
+              child: ExcludeSemantics(
+                child: Container(
+                  padding: EdgeInsets.all(5.r),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFFBBF24), Color(0xFFF59E0B)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-                  ],
-                ),
-                child: Icon(
-                  isAllThreeStars
-                      ? Icons.stars_rounded
-                      : Icons.emoji_events_rounded,
-                  color: Colors.white,
-                  size: 14.r,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: goldGraphic.withValues(alpha: 0.4),
+                        blurRadius: 6.r,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Icon(
+                    isAllThreeStars
+                        ? Icons.stars_rounded
+                        : Icons.emoji_events_rounded,
+                    color: AppColors.slate900,
+                    size: 14.r,
+                  ),
                 ),
               ),
             ),
@@ -208,22 +227,25 @@ class CategoryRealmIsland extends StatelessWidget {
     );
   }
 
-  Widget _buildIconPedestal(Color displayColor, bool isMastered) {
+  Widget _buildIconPedestal(Color baseColor, bool isMastered) {
+    final onPedestal = isMastered
+        ? AppColors.slate900
+        : CategoryColors.onColor(subtype.category.name);
     return Container(
       width: 42.r,
       height: 42.r,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isMastered
-              ? [const Color(0xFFFFD54F), const Color(0xFFFF8F00)]
-              : [displayColor, displayColor.withValues(alpha: 0.75)],
+              ? const [Color(0xFFFBBF24), Color(0xFFF59E0B)]
+              : [baseColor, baseColor.withValues(alpha: 0.85)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(13.r),
         boxShadow: [
           BoxShadow(
-            color: (isMastered ? const Color(0xFFFFB300) : displayColor)
+            color: (isMastered ? const Color(0xFFF59E0B) : baseColor)
                 .withValues(alpha: 0.35),
             blurRadius: 8.r,
             offset: const Offset(0, 3),
@@ -233,7 +255,7 @@ class CategoryRealmIsland extends StatelessWidget {
       child: Center(
         child: Icon(
           GameHelper.getIconForSubtype(subtype),
-          color: Colors.white,
+          color: onPedestal,
           size: 20.r,
         ),
       ),
@@ -245,7 +267,7 @@ class CategoryRealmIsland extends StatelessWidget {
       height: 5.h,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
+        color: isDark ? Colors.white.withValues(alpha: 0.12) : AppColors.slate200,
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: FractionallySizedBox(
@@ -254,7 +276,7 @@ class CategoryRealmIsland extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [color, color.withValues(alpha: 0.7)],
+              colors: [color, color.withValues(alpha: 0.8)],
             ),
             borderRadius: BorderRadius.circular(10.r),
           ),
@@ -263,7 +285,12 @@ class CategoryRealmIsland extends StatelessWidget {
     );
   }
 
-  Widget _buildStatusPill(Color displayColor, BuildContext context) {
+  Widget _buildStatusPill(
+    Color accentColor,
+    Color baseColor,
+    Color goldInk,
+    BuildContext context,
+  ) {
     if (isMastered) {
       return Text(
         isAllThreeStars
@@ -271,9 +298,9 @@ class CategoryRealmIsland extends StatelessWidget {
             : context.tr('category_games.mastered', fallback: 'MASTERED'),
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 8.sp,
+          fontSize: 10.5.sp,
           fontWeight: FontWeight.w900,
-          color: const Color(0xFFFFB300),
+          color: goldInk,
           letterSpacing: 0.5,
         ),
       );
@@ -284,16 +311,16 @@ class CategoryRealmIsland extends StatelessWidget {
       return Container(
         padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
         decoration: BoxDecoration(
-          color: displayColor.withValues(alpha: 0.12),
+          color: baseColor.withValues(alpha: isDark ? 0.20 : 0.12),
           borderRadius: BorderRadius.circular(6.r),
         ),
         child: Text(
-          context.tr('common.new_badge', fallback: 'NEW'),
+          context.tr('quest_archive.new_badge', fallback: 'NEW'),
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 8.sp,
+            fontSize: 10.5.sp,
             fontWeight: FontWeight.w900,
-            color: displayColor,
+            color: accentColor,
             letterSpacing: 0.8,
           ),
         ),
@@ -304,9 +331,9 @@ class CategoryRealmIsland extends StatelessWidget {
       'Lv.$currentLevel',
       style: TextStyle(
         fontFamily: 'Outfit',
-        fontSize: 9.sp,
+        fontSize: 10.5.sp,
         fontWeight: FontWeight.w900,
-        color: displayColor,
+        color: accentColor,
       ),
     );
   }

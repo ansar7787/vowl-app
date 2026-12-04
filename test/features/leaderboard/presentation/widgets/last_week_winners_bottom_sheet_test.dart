@@ -3,6 +3,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -171,7 +172,7 @@ void main() {
       expect(find.text('#8'), findsOneWidget);
       expect(find.text('#9'), findsOneWidget);
       expect(find.text('#10'), findsOneWidget);
-      expect(find.byIcon(Icons.monetization_on_rounded), findsWidgets);
+      expect(find.byIcon(LucideIcons.coins), findsWidgets);
     },
   );
 

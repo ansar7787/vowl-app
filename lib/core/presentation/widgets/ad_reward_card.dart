@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/utils/ad_service.dart';
@@ -171,7 +172,7 @@ class _AdRewardCardState extends State<AdRewardCard> {
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
-                              Icons.monetization_on_rounded,
+                              LucideIcons.coins,
                               color: AppColors.emerald500,
                               size: 16.r,
                             ),

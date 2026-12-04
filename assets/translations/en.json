@@ -83,7 +83,8 @@
     "today": "today",
     "total_experience": "TOTAL EXPERIENCE",
     "upcoming_milestones_header": "UPCOMING MILESTONES",
-    "your_balance": "Balance: {0}"
+    "your_balance": "Balance: {0}",
+    "completed": "Completed"
   },
   "auth": {
     "and": "and",
@@ -167,7 +168,15 @@
     "verified_confirmation_semantic": "Check if email has been verified",
     "verify_email_description": "We sent a verification link to your email. Please click the link to verify your account.",
     "verify_email_icon_label": "Verify Email",
-    "verify_email_title": "Check your inbox"
+    "verify_email_title": "Check your inbox",
+    "cannot_open_email_app": "Could not open email app. Please check your inbox manually.",
+    "open_email_app": "Open Email App",
+    "open_email_app_semantic": "Open default email application",
+    "password_reset_sent": "Password reset link sent to your email.",
+    "sending_verification_link": "Sending verification link...",
+    "stream_error": "Connection interrupted while syncing your account. Please try again.",
+    "verification_link_sent_badge": "Verification link sent to your inbox!",
+    "verification_send_failed_badge": "Couldn't send automatically. Tap Resend below."
   },
   "auth_companion": {
     "default_forgot": "Let's get you back on track.",
@@ -300,7 +309,11 @@
     "spin_reward": "Spin Reward",
     "streak_milestone_reward": "Streak Milestone ({})",
     "vip_gift": "VIP Gift",
-    "weekly_league_reward": "Weekly League Reward"
+    "weekly_league_reward": "Weekly League Reward",
+    "arena_duel_perfect": "1v1 Arena Perfect Victory Bounty",
+    "badge_reward": "Badge Bounty",
+    "trophy_reward": "Trophy Bounty – {0}",
+    "trophy_reward_default": "Trophy Bounty"
   },
   "common": {
     "all": "All",
@@ -352,7 +365,12 @@
     "translate": "Translate",
     "xp_suffix": "XP",
     "yes": "Yes",
-    "skip": "Skip"
+    "skip": "Skip",
+    "edit": "Edit",
+    "network_offline_banner": "No internet connection. Please check your network and try again.",
+    "pause": "Pause Game",
+    "quit_to_map": "QUIT TO MAP",
+    "share": "Share"
   },
   "connectivity": {
     "go_premium": "Play Offline with Premium",
@@ -459,7 +477,9 @@
     "watch_ad_button": "Watch ad to earn {} coins",
     "ways_to_earn": "Ways to Earn",
     "where_to_spend": "Where to Spend",
-    "hints_unlimited": "Unlimited hints"
+    "hints_unlimited": "Unlimited hints",
+    "adventure_store_subtitle": "Buy Masteries, Scroll of Wisdom & more",
+    "treasury_title": "Vowl Treasury"
   },
   "error": {
     "return_to_base": "RETURN TO BASE",
@@ -953,7 +973,26 @@
     "unlock_final_2_levels": "Unlock Final 2 Levels!",
     "unlock_final_level": "Unlock Final Level!",
     "vip_bonus_line": "VIP Member Perk: 3x Coin Bonus Applied!",
-    "life_nudge": "Focus! Use a hint if you need help saving your last life."
+    "life_nudge": "Focus! Use a hint if you need help saving your last life.",
+    "briefing_tooltip": "Level Briefing",
+    "correct_answer": "Correct Answer",
+    "correct_answer_caps": "CORRECT ANSWER",
+    "dialect_note_caps": "DIALECT NOTE",
+    "game_paused": "GAME PAUSED",
+    "how_to_play": "HOW TO PLAY",
+    "pause_subtitle": "Timer is frozen. Your current score is safe.",
+    "pvp_subtitle": "30 coins entry · 7-round live pentathlon duel",
+    "pvp_title": "1v1 Duel",
+    "quick_resume": "QUICK RESUME",
+    "required_points": "Required Points",
+    "required_points_caps": "REQUIRED POINTS",
+    "restart_level": "RESTART LEVEL",
+    "resume": "RESUME PLAYING",
+    "sample_answer": "Sample Answer",
+    "sample_answer_caps": "SAMPLE ANSWER",
+    "start_play": "PLAY",
+    "view_briefing": "Level Rules & Objectives",
+    "vocabulary_caps": "VOCABULARY"
   },
   "general": {
     "all": "All",
@@ -1166,7 +1205,24 @@
     "first_step_in_category_short": "First step in {}",
     "levels_to_reach_milestone_short": "{} levels to reach next goal",
     "level_to_reach_milestone_short": "1 level to reach next goal",
-    "milestone_completed_short": "Goal completed • Keep mastering"
+    "milestone_completed_short": "Goal completed • Keep mastering",
+    "arena_unlock_subtitle": "Complete your first lesson above to unlock the 9-discipline Bento Arena and AI Tools Hub!",
+    "arena_unlock_title": "Skill Arena & Tools Unlock at Level 2",
+    "chest_coins_claimed_snackbar": "Awesome! You received +{0} coins!",
+    "coins_label": "Available Coins: {0}",
+    "curriculum_completed": "Curriculum Mastered!",
+    "curriculum_mastery_subtitle": "Global Journey & Rank",
+    "curriculum_mastery_title": "Curriculum Mastery",
+    "daily_words_hint": "Double tap to open Daily Words",
+    "play": "Play",
+    "remaining_to_stage_target": "{0} to Next Target",
+    "show_all_features": "Explore all features now →",
+    "stage_advanced": "Advanced",
+    "stage_foundation": "Foundation",
+    "stage_intermediate": "Intermediate",
+    "stage_mastery": "Mastery",
+    "streak_label": "Current Streak: {0} days",
+    "unranked": "Unranked"
   },
   "instructions": {
     "academicWord": {
@@ -2362,7 +2418,8 @@
       "tip": "Tip: Think about how you use each word in real life or daily conversation.",
       "title": "Word Groups",
       "topic_dictionary": "Word Meanings",
-      "words_in_batch": "Progress"
+      "words_in_batch": "Progress",
+      "matrix_hint": "Fuse the matching topic clusters before time expires!"
     },
     "transport": {
       "actionText": "Start Engine",
@@ -2548,7 +2605,29 @@
     "defending": "Defending",
     "xp": "XP",
     "you": "You",
-    "your_standing": "Your Standing"
+    "your_standing": "Your Standing",
+    "all_time_subtitle_short": "All-time rankings",
+    "champion_sub_1": "You dominated the global weekly league at #1!",
+    "champion_sub_2": "Outstanding sprint! You secured the 2nd podium position.",
+    "champion_sub_3": "Spectacular effort! You took the bronze podium spot.",
+    "champion_sub_top10": "You conquered the week and finished in the top 10 elite!",
+    "champion_title_1": "LEAGUE CHAMPION",
+    "champion_title_2": "SILVER RUNNER-UP",
+    "champion_title_3": "BRONZE PODIUM",
+    "champion_title_top10": "TOP 10 FINISHER",
+    "claim_and_celebrate": "Claim & Celebrate",
+    "empty_subtitle": "Complete lessons to appear on the leaderboard!",
+    "empty_title": "No rankings yet",
+    "find_me_label": "Scroll to my rank (#{0})",
+    "hall_of_fame": "Hall of Fame",
+    "last_week_champions_title": "Last Week's Champions",
+    "rewards_and_winners": "Rewards & Winners",
+    "share_victory": "Share Victory Card",
+    "sync_countdown_tooltip": "Next update in {0}. Tap to sync leaderboard now.",
+    "unranked_info": "Complete lessons to join the global leaderboard!",
+    "weekly_league": "Weekly League",
+    "weekly_subtitle_short": "This week's rankings",
+    "weekly_xp": "Weekly XP"
   },
   "listening": {
     "games": {
@@ -2652,7 +2731,19 @@
     "streak_reminder_title": "Keep your streak going",
     "tts_failed": "Audio not available right now.",
     "weekly_motivation_body": "Start your week strong with a quick practice session.",
-    "weekly_motivation_title": "Sunday review session"
+    "weekly_motivation_title": "Sunday review session",
+    "daily_words_body": "Only takes 2 minutes. Tap to unlock today's vocabulary.",
+    "daily_words_multiple_due": "{0}, and {1} more words are ready for spaced review today!",
+    "daily_words_pair_due": "{0} are ready for spaced review today!",
+    "daily_words_review_title": "Spaced Repetition Review 📚",
+    "daily_words_single_due": "\"{0}\" is ready for spaced review today! Keep your memory sharp.",
+    "daily_words_streak_body": "Your daily words are waiting. Only takes 2 minutes!",
+    "daily_words_streak_title": "Keep your {0}-day streak going! 🔥",
+    "daily_words_title": "Your 10 words are ready! 📚",
+    "leaderboard_body": "Other learners are gaining XP. Defend your rank!",
+    "leaderboard_title": "Climb the leaderboard 🏆",
+    "league_reset_body": "Podium spots earn up to 3 Days Free VIP! Secure your rank now.",
+    "league_reset_title": "Weekly League Reset: 4 Hours Left! 🏆"
   },
   "onboarding": {
     "continue": "Continue",
@@ -2772,7 +2863,24 @@
     "start_questing": "Continue Learning",
     "continue_learning": "Continue Learning",
     "pillar_accents": "Pro Voice Studio",
-    "pillar_accents_sub": "Speed & Slow Mode"
+    "pillar_accents_sub": "Speed & Slow Mode",
+    "chai_anchor": "Half a cup of chai ☕",
+    "days_remaining": "{0} Days Remaining",
+    "error_product_unavailable": "Product not available. Please try again later.",
+    "error_session_expired": "Session expired. Please restart the app.",
+    "expiring_today": "Expiring Today",
+    "feature_offline_translator": "Offline 50+ Languages Translator",
+    "membership_expired_notice": "Your Pro Membership expired on {0}. Renew below to restore VIP benefits!",
+    "one_day_remaining": "1 Day Remaining",
+    "payment_app_store": "App Store",
+    "pillar_offline": "Offline Mode",
+    "pillar_offline_sub": "Learn anywhere",
+    "pillar_zero_ads": "Zero Ads",
+    "pillar_zero_ads_sub": "Games & 1v1 Arena",
+    "pro_member": "Pro Member",
+    "show_less": "Show Less",
+    "status_active": "ACTIVE",
+    "view_all_12": "View All 12"
   },
   "profile": {
     "picture_updated": "Profile photo updated successfully!",
@@ -2859,7 +2967,29 @@
     "store": "Store",
     "premium_store": "Premium Store",
     "arena_pvp_title": "1V1 WORD ARENA",
-    "arena_pvp_subtitle": "Live Vocabulary Duels"
+    "arena_pvp_subtitle": "Live Vocabulary Duels",
+    "activate_code_action": "Activate code",
+    "activate_invite_code": "Tap Hub to activate",
+    "ambassador_program": "INVITE & EARN",
+    "ambassador_title": "Invite Friends, Earn VIP",
+    "code_copied": "Invite code copied to clipboard!",
+    "copy": "Copy",
+    "duel_losses": "Defeats",
+    "duel_today": "Today",
+    "duel_win_rate": "Win Rate",
+    "duel_wins": "Victories",
+    "explore_trophy_room": "Explore Full Trophy Room",
+    "get_code": "Get Code",
+    "level_tag": "LVL {0}",
+    "mascot_buddy": "BUDDY",
+    "tab_journey": "Journey",
+    "tab_trophies": "Trophies",
+    "tab_vault": "Vault",
+    "total_xp_compact": "{0} Total XP",
+    "upgrade_short": "VIP",
+    "vip_gift_already_claimed": "Daily VIP reward claimed! Come back tomorrow.",
+    "vip_gift_claimed": "Claimed +100 VIP bonus coins!",
+    "your_referral_code": "YOUR INVITE CODE"
   },
   "quest_archive": {
     "completed": "COMPLETED: {}%",
@@ -3033,7 +3163,34 @@
     "language_selection_subtitle": "App interface language",
     "badge_new": "New",
     "voice_test": "Test",
-    "voice_playing": "Playing"
+    "voice_playing": "Playing",
+    "accessibility_motion": "Accessibility & Motion",
+    "account_storage_privacy": "Account, Storage & Privacy",
+    "appearance_theme": "Appearance & Theme",
+    "audio_speech_studio": "Audio & Speech Studio",
+    "battery_optimization": "Background Delivery & Battery",
+    "battery_optimization_subtitle": "Ensure reminders arrive on Xiaomi, POCO & Samsung",
+    "cache_size_desc": "{0} MB temporary files",
+    "clear": "Clear",
+    "clear_cache_subtitle": "Purge images and temporary data",
+    "delete_account_subtitle": "Permanently erase all progress, stats and data",
+    "haptic_feedback": "Haptic Feedback",
+    "haptic_feedback_subtitle": "Tactile vibration on interactions",
+    "help_center_subtitle": "Contact team support & send feedback",
+    "languages_title": "Languages & Localization",
+    "security_password_subtitle": "Send recovery email to reset password",
+    "theme_auto_dark": "Auto (Dark)",
+    "theme_auto_light": "Auto (Light)",
+    "theme_dark": "Dark",
+    "theme_dark_sub": "Deep Slate",
+    "theme_light": "Light",
+    "theme_light_sub": "Always Bright",
+    "theme_midnight": "Midnight",
+    "theme_midnight_sub": "Pure OLED Black",
+    "theme_status_manual": "Manual appearance locked. Tap System to re-sync.",
+    "theme_status_system": "Automatically syncing with device settings ({0})",
+    "theme_system": "System",
+    "theme_system_sub": "Match Device"
   },
   "settings_dialogs": {
     "account_deleted_success": "Your account has been successfully deleted.",
@@ -3068,7 +3225,10 @@
     "sign_out_confirm": "Sign Out",
     "sign_out_title": "Sign Out?",
     "type_delete": "Type \"DELETE\" below to confirm account removal.",
-    "yes_disable": "Yes, Disable"
+    "yes_disable": "Yes, Disable",
+    "battery_optimization_body": "Xiaomi, Redmi, POCO & Samsung devices restrict background alarms to save battery, which may delay streak reminders.\n\nTo ensure alerts arrive on time:\n• Open App Info settings\n• Set Battery Saver to \"No restrictions\"\n• Enable \"Autostart\" (if available)",
+    "battery_optimization_title": "Notification Reliability",
+    "open_app_settings": "Open App Settings"
   },
   "snackbar": {
     "error": "Error",
@@ -3187,7 +3347,16 @@
     "your_stars": "Your Stars",
     "toll_need_key_desc_1": "You need 1 Golden Key to unlock the final Level {0}.",
     "toll_need_key_desc_2": "You need 1 Golden Key to unlock the final 2 levels.",
-    "vault_stars": "Vault Stars"
+    "vault_stars": "Vault Stars",
+    "coins_payment_note": "One-time payment for coins. Credited immediately to your balance.",
+    "explorer_pack": "Explorer Pack",
+    "master_pack": "Master Pack",
+    "pack": "Coin Pack",
+    "payment_verifying_notice": "Payment received (Ref: {0}). Your transaction was confirmed by your bank, but server synchronization is delayed. Your items will be added shortly. Please do not pay again.",
+    "processing": "Processing purchase...",
+    "starter_pack": "Starter Pack",
+    "subtitle": "Get coin packs to power up your progress!",
+    "title": "Coin Store"
   },
   "story": {
     "adventure_log": "ADVENTURE LOG",
@@ -3978,7 +4147,13 @@
     "this_week": "THIS WEEK",
     "time_remaining_hours": "{0}h {1}m left to keep your streak!",
     "time_remaining_minutes": "{0}m left to keep your streak!",
-    "watch_ad_free": "Watch an ad to get this for free"
+    "watch_ad_free": "Watch an ad to get this for free",
+    "max_shields_reached": "Maximum capacity reached (2/2 shields).",
+    "repair_no_broken": "No lost streak to repair.",
+    "repair_restore_prev": "Restore your lost {0}-day flame from yesterday.",
+    "repair_streak_active": "Your flame is burning! Only needed when streak is lost.",
+    "restore_label": "RESTORE",
+    "shield_max_reached": "Maximum capacity reached (2/2 shields)."
   },
   "streak_boosters": {
     "subtitle": "Buy freezes & XP multipliers",
@@ -4113,7 +4288,9 @@
     "words_count": "{} words",
     "download_ready_msg": "{0} is downloaded and ready for offline use.",
     "fast_offline_desc": "Fast offline translation • One-time setup per language",
-    "pack_deleted": "{0} pack removed."
+    "pack_deleted": "{0} pack removed.",
+    "daily_quota_desc": "You’ve used your {0} free daily scans! Watch 1 quick ad for a bonus scan, or get Unlimited Scans with Vowl Premium.",
+    "daily_quota_title": "DAILY SCANS USED ({0}/{1})"
   },
   "vocabulary": {
     "analyzing": "Analyzing objects...",
@@ -4188,7 +4365,9 @@
     "status_bar_text": "Status OK",
     "sync_ready": "SYNC READY",
     "tab_boutique": "BOUTIQUE",
-    "tab_companion": "COMPANION"
+    "tab_companion": "COMPANION",
+    "feedback_insufficient_coins_accessory": "Not enough coins to unlock this accessory.",
+    "feedback_insufficient_coins_mascot": "Not enough coins to unlock this buddy."
   },
   "welcome_showcase": {
     "continue_btn": "Continue",
@@ -4539,5 +4718,15 @@
     "translate_meaning_label": "Translate explanation",
     "back_to_english": "Back to English",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_subtitle": "Discover the latest quests, enhancements, and speed upgrades!",
+    "available_title": "New Version Available!",
+    "default_notes": "• Performance enhancements & smoother animations\n• Stability upgrades & user experience polish\n• Bug fixes to keep your learning seamless",
+    "maybe_later": "Maybe Later",
+    "required_subtitle": "A critical update is needed to keep your progress synced and secure.",
+    "required_title": "Update Required",
+    "update_now": "Update Now",
+    "whats_new": "What's New"
   }
 }

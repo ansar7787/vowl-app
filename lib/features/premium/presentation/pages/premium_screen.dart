@@ -47,7 +47,8 @@ class PremiumScreen extends StatefulWidget {
 }
 
 class _PremiumScreenState extends State<PremiumScreen> {
-  final _paymentService = di.sl<PaymentService>();
+  late final PaymentService? _paymentService =
+      di.sl.isRegistered<PaymentService>() ? di.sl<PaymentService>() : null;
   int _selectedPlanIndexVal = 0;
   bool _isProcessingVal = false;
   bool _paymentCompletedVal = false;
@@ -94,6 +95,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
 
   List<SubscriptionPlan> _activePlansVal = _fallbackPlans;
 
+  HapticService? get _haptic =>
+      di.sl.isRegistered<HapticService>() ? di.sl<HapticService>() : null;
+
+  AppLogger? get _logger =>
+      di.sl.isRegistered<AppLogger>() ? di.sl<AppLogger>() : null;
+
   /// Triggers a UI rebuild. Uses setState instead of an orphaned ValueNotifier
   /// that nothing in the widget tree was listening to.
   void _updateState() {
@@ -109,7 +116,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
     if (!InAppPurchaseService.isUserInIndia) {
       _selectedPaymentMethod = PaymentMethod.googlePlay;
     }
-    _paymentService.init(
+    _paymentService?.init(
       onSuccess: _handlePaymentSuccess,
       onFailure: _handlePaymentFailure,
       onExternalWallet: _handleExternalWallet,
@@ -127,18 +134,19 @@ class _PremiumScreenState extends State<PremiumScreen> {
     if (user?.hasActivePremium == true && !_showExtendPlans) {
       return;
     }
+    if (!di.sl.isRegistered<SubscriptionPlansService>()) return;
 
     try {
       final plans = await di.sl<SubscriptionPlansService>().fetchPlans();
       if (mounted && plans.isNotEmpty) {
         _activePlansVal = plans;
         if (_selectedPlanIndexVal >= _activePlansVal.length) {
-          _selectedPlanIndexVal = _activePlansVal.isNotEmpty ? 0 : 0;
+          _selectedPlanIndexVal = 0;
         }
         _updateState();
       }
     } catch (e) {
-      di.sl<AppLogger>().warning(
+      _logger?.warning(
         'Failed to load dynamic plans, falling back to local defaults.',
       );
     }
@@ -160,7 +168,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   }
 
   void _handlePaymentTimeout() {
-    di.sl<HapticService>().error();
+    _haptic?.error();
     if (mounted) {
       _isProcessingVal = false;
       _paymentCompletedVal = true;
@@ -175,7 +183,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) async {
     _cancelPaymentTimeout();
-    if (!mounted) return;
+    final paymentService = _paymentService;
+    if (!mounted || paymentService == null) return;
 
     final user = context.read<AuthBloc>().state.user;
     if (user == null) {
@@ -195,7 +204,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
     void triggerCelebration() {
       if (!mounted) return;
       context.read<AuthBloc>().add(const AuthReloadUser());
-      di.sl<HapticService>().success();
+      _haptic?.success();
       _confettiController.play();
 
       _showExtendPlans = false;
@@ -208,8 +217,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
     }
 
     try {
-      final selectedPlan = _activePlansVal[_selectedPlanIndexVal];
-      await _paymentService.upgradeToPremium(
+      final safeIndex = _selectedPlanIndexVal.clamp(
+        0,
+        _activePlansVal.length - 1,
+      );
+      final selectedPlan = _activePlansVal[safeIndex];
+      await paymentService.upgradeToPremium(
         orderId: response.orderId ?? '',
         paymentId: response.paymentId ?? '',
         signature: response.signature ?? '',
@@ -220,7 +233,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
         triggerCelebration();
       }
     } catch (e, stackTrace) {
-      di.sl<AppLogger>().error(
+      _logger?.error(
         'Initial upgrade call encountered error, starting resilient verification',
         error: e,
         stackTrace: stackTrace,
@@ -238,7 +251,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       if (!mounted) return;
 
       if (context.read<AuthBloc>().state.user?.hasActivePremium == true) {
-        di.sl<AppLogger>().debug(
+        _logger?.debug(
           'User already has active premium status in Firestore. Displaying success overlay.',
         );
         triggerCelebration();
@@ -247,8 +260,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
 
       // Retry verification once with backoff (backend endpoint is idempotent)
       try {
-        final selectedPlan = _activePlansVal[_selectedPlanIndexVal];
-        await _paymentService.upgradeToPremium(
+        final safeIndex = _selectedPlanIndexVal.clamp(
+          0,
+          _activePlansVal.length - 1,
+        );
+        final selectedPlan = _activePlansVal[safeIndex];
+        await paymentService.upgradeToPremium(
           orderId: response.orderId ?? '',
           paymentId: response.paymentId ?? '',
           signature: response.signature ?? '',
@@ -259,7 +276,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
           return;
         }
       } catch (retryError) {
-        di.sl<AppLogger>().error(
+        _logger?.error(
           'Payment upgrade retry also failed',
           error: retryError,
         );
@@ -278,13 +295,14 @@ class _PremiumScreenState extends State<PremiumScreen> {
       }
 
       // Reassuring pending status notice — money was debited, never prompt user to retry card!
-      di.sl<HapticService>().error();
+      _haptic?.error();
       _isProcessingVal = false;
       _paymentCompletedVal = true;
       _paymentSuccessVal = false;
       _transactionIdVal = response.paymentId;
       _errorMessageVal = context.tr(
         'premium.payment_verifying_notice',
+        args: [response.paymentId ?? 'N/A'],
         fallback:
             'Payment received (Ref: ${response.paymentId}). Your transaction was confirmed by your bank, but server synchronization is delayed. Your Pro access will activate shortly. Please do not pay again.',
       );
@@ -294,11 +312,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
 
   void _handlePaymentFailure(PaymentFailureResponse response) {
     _cancelPaymentTimeout();
-    if (!mounted) return;
+    final paymentService = _paymentService;
+    if (!mounted || paymentService == null) return;
 
     if (response.code == Razorpay.PAYMENT_CANCELLED) {
       // User cancelled checkout / swiped back -- not a failure!
-      di.sl<HapticService>().light();
+      _haptic?.light();
       _isProcessingVal = false;
       _paymentCompletedVal = false;
       _paymentSuccessVal = null;
@@ -315,7 +334,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       return;
     }
 
-    di.sl<HapticService>().error();
+    _haptic?.error();
     _isProcessingVal = false;
     _paymentCompletedVal = true;
     _paymentSuccessVal = false;
@@ -473,7 +492,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                           ),
                           actions: [
                             Padding(
-                              padding: EdgeInsets.only(right: 16.w),
+                              padding: EdgeInsetsDirectional.only(end: 16.w),
                               child: Container(
                                 padding: EdgeInsets.symmetric(
                                   horizontal: 12.w,
@@ -657,7 +676,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     ),
                     child: Icon(
                       LucideIcons.checkCircle,
-                      color: AppColors.emerald500,
+                      color: isDark
+                          ? AppColors.emerald400
+                          : AppColors.emerald600,
                       size: 16.r,
                     ),
                   ),
@@ -707,7 +728,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       context.tr('premium.status_active', fallback: 'ACTIVE'),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        color: AppColors.emerald500,
+                        color: isDark
+                            ? AppColors.emerald400
+                            : const Color(0xFF047857),
                         fontSize: 10.sp,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.0,
@@ -809,7 +832,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
               children: [
                 Icon(
                   LucideIcons.sparkles,
-                  color: AppColors.amber400,
+                  color: isDark ? AppColors.goldLight : AppColors.goldSolid,
                   size: 18.sp,
                 ),
                 SizedBox(width: 10.w),
@@ -856,7 +879,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
                             fontFamily: 'Outfit',
                             fontSize: 11.sp,
                             fontWeight: FontWeight.w500,
-                            color: isDark ? Colors.white60 : AppColors.slate500,
+                            color: isDark
+                                ? Colors.white60
+                                : AppColors.slate600,
                           ),
                         ),
                       ],
@@ -881,7 +906,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
             ),
             child: ScaleButton(
               onTap: () {
-                di.sl<HapticService>().selection();
+                _haptic?.selection();
                 if (context.canPop()) {
                   context.pop();
                 } else {
@@ -906,28 +931,35 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     ),
                   ],
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(LucideIcons.compass, color: Colors.white, size: 18.sp),
-                    SizedBox(width: 8.w),
-                    Text(
-                      context.tr(
-                        'premium.continue_learning',
-                        fallback: context.tr(
-                          'premium.start_questing',
-                          fallback: 'Continue Learning',
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(LucideIcons.compass, color: Colors.white, size: 18.sp),
+                      SizedBox(width: 8.w),
+                      Flexible(
+                        child: Text(
+                          context.tr(
+                            'premium.continue_learning',
+                            fallback: context.tr(
+                              'premium.start_questing',
+                              fallback: 'Continue Learning',
+                            ),
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            color: Colors.white,
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.5,
+                          ),
                         ),
                       ),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        color: Colors.white,
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -946,7 +978,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                   ),
             child: ScaleButton(
               onTap: () {
-                di.sl<HapticService>().selection();
+                _haptic?.selection();
                 setState(() {
                   _showExtendPlans = !_showExtendPlans;
                 });
@@ -1044,7 +1076,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
                   children: [
                     Icon(
                       LucideIcons.alertCircle,
-                      color: AppColors.rose500,
+                      color: isDark
+                          ? const Color(0xFFFB7185)
+                          : const Color(0xFFBE123C),
                       size: 16.sp,
                     ),
                     SizedBox(width: 8.w),
@@ -1190,7 +1224,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                   onRetry: () {
                     context.read<AuthBloc>().add(const AuthReloadUser());
                     final user = context.read<AuthBloc>().state.user;
-                    if (user?.isPremium == true) {
+                    if (user?.hasActivePremium == true) {
                       _paymentSuccessVal = true;
                       _errorMessageVal = null;
                       _updateState();
@@ -1241,7 +1275,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
           isSelected: _selectedPlanIndexVal == index,
           googlePlayPrice: googlePlayPrice,
           onTap: () {
-            di.sl<HapticService>().selection();
+            _haptic?.selection();
             _selectedPlanIndexVal = index;
             _updateState();
           },
@@ -1269,7 +1303,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                   .toUpperCase(),
               style: TextStyle(
                 fontFamily: 'Outfit',
-                color: isDark ? Colors.white70 : AppColors.slate500,
+                color: isDark ? Colors.white70 : AppColors.slate600,
                 fontSize: 11.sp,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.5,
@@ -1343,7 +1377,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
                   icon: Platform.isIOS
                       ? Icons.apple_rounded
                       : Icons.play_arrow_rounded,
-                  iconColor: AppColors.emerald500,
+                  iconColor: isDark
+                      ? AppColors.emerald400
+                      : AppColors.emerald600,
                   isFirst: false,
                   isLast: true,
                 ),
@@ -1369,7 +1405,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
     return GestureDetector(
       onTap: () {
         if (!isSelected) {
-          di.sl<HapticService>().selection();
+          _haptic?.selection();
           setState(() {
             _selectedPaymentMethod = method;
           });
@@ -1419,7 +1455,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     subtitle,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      color: isDark ? Colors.white60 : AppColors.slate500,
+                      color: isDark ? Colors.white60 : AppColors.slate600,
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w500,
                     ),
@@ -1459,7 +1495,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
   }
 
   Widget _buildCTAButton() {
-    final selectedPlan = _activePlansVal[_selectedPlanIndexVal];
+    final safeIndex = _selectedPlanIndexVal.clamp(0, _activePlansVal.length - 1);
+    final selectedPlan = _activePlansVal[safeIndex];
 
     String priceFormatted;
     if (_selectedPaymentMethod == PaymentMethod.googlePlay) {
@@ -1469,7 +1506,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
         planId: selectedPlan.id,
         planName: selectedPlan.name,
         days: selectedPlan.days,
-        index: _selectedPlanIndexVal,
+        index: safeIndex,
       );
       final iap = InAppPurchaseService.instance;
       final matchingProducts = iap.products.where((p) => p.id == productId);
@@ -1605,14 +1642,15 @@ class _PremiumScreenState extends State<PremiumScreen> {
   }
 
   Future<void> _onActivatePressed() async {
-    di.sl<HapticService>().heavy();
+    _haptic?.heavy();
     final user = context.read<AuthBloc>().state.user;
     if (user == null) return;
 
     _isProcessingVal = true;
     _updateState();
 
-    final plan = _activePlansVal[_selectedPlanIndexVal];
+    final safeIndex = _selectedPlanIndexVal.clamp(0, _activePlansVal.length - 1);
+    final plan = _activePlansVal[safeIndex];
 
     try {
       final internetConnection = di.sl.isRegistered<InternetConnection>()
@@ -1621,7 +1659,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       final hasConnection = await internetConnection.hasInternetAccess;
       if (!hasConnection) {
         if (!mounted) return;
-        di.sl<HapticService>().error();
+        _haptic?.error();
         _isProcessingVal = false;
         _paymentCompletedVal = true;
         _paymentSuccessVal = false;
@@ -1639,7 +1677,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
           planId: plan.id,
           planName: plan.name,
           days: plan.days,
-          index: _selectedPlanIndexVal,
+          index: safeIndex,
         );
 
         final iap = InAppPurchaseService.instance;
@@ -1674,7 +1712,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 if (mounted) {
                   context.read<AuthBloc>().add(const AuthRefreshUser());
                   context.read<AuthBloc>().add(const AuthReloadUser());
-                  di.sl<HapticService>().success();
+                  _haptic?.success();
                   _confettiController.play();
                   _isProcessingVal = false;
                   _paymentCompletedVal = true;
@@ -1694,13 +1732,13 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 _updateState();
               }
             } catch (e, stackTrace) {
-              di.sl<AppLogger>().error(
+              _logger?.error(
                 'IAP upgrade failed after purchase',
                 error: e,
                 stackTrace: stackTrace,
               );
               if (mounted) {
-                di.sl<HapticService>().error();
+                _haptic?.error();
                 _isProcessingVal = false;
                 _paymentCompletedVal = true;
                 _paymentSuccessVal = false;
@@ -1715,14 +1753,13 @@ class _PremiumScreenState extends State<PremiumScreen> {
           };
           iap.onPurchaseError = (error) {
             _cancelPaymentTimeout();
-            di.sl<HapticService>().error();
-            if (mounted) {
-              _isProcessingVal = false;
-              _paymentCompletedVal = true;
-              _paymentSuccessVal = false;
-              _errorMessageVal = error;
-              _updateState();
-            }
+            if (!mounted) return;
+            _haptic?.error();
+            _isProcessingVal = false;
+            _paymentCompletedVal = true;
+            _paymentSuccessVal = false;
+            _errorMessageVal = error;
+            _updateState();
           };
           iap.onPurchaseCanceled = (message) {
             if (!mounted) return;
@@ -1730,7 +1767,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
             _isProcessingVal = false;
             // Just reset to plan selection, no error overlay
             _updateState();
-            di.sl<HapticService>().light();
+            _haptic?.light();
           };
           await iap.buyProduct(product);
           _startPaymentTimeout();
@@ -1746,7 +1783,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
           _updateState();
         }
       } else {
-        final prefs = await SharedPreferences.getInstance();
+        final prefs = di.sl.isRegistered<SharedPreferences>()
+            ? di.sl<SharedPreferences>()
+            : await SharedPreferences.getInstance();
         String contact = prefs.getString('user_payment_contact') ?? '';
         if (contact.isEmpty) {
           try {
@@ -1775,21 +1814,24 @@ class _PremiumScreenState extends State<PremiumScreen> {
           _updateState();
         }
 
-        final checkoutOpened = await _paymentService.purchaseSubscription(
-          contact: contact,
-          email: user.email,
-          planId: plan.id,
-          days: plan.days,
-          planName: plan.name,
-          currency: plan.currency,
-        );
+        final paymentService = _paymentService;
+        final checkoutOpened = paymentService != null
+            ? await paymentService.purchaseSubscription(
+                contact: contact,
+                email: user.email,
+                planId: plan.id,
+                days: plan.days,
+                planName: plan.name,
+                currency: plan.currency,
+              )
+            : false;
 
         if (checkoutOpened) {
           _startPaymentTimeout();
         } else {
           // Checkout failed to open (missing key, uninitialized SDK, etc.)
           if (!mounted) return;
-          di.sl<HapticService>().error();
+          _haptic?.error();
           _isProcessingVal = false;
           _paymentCompletedVal = true;
           _paymentSuccessVal = false;
@@ -1803,7 +1845,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
     } catch (e) {
       // Order creation failed (network, server error, etc.)
       if (!mounted) return;
-      di.sl<HapticService>().error();
+      _haptic?.error();
       _isProcessingVal = false;
       _paymentCompletedVal = true;
       _paymentSuccessVal = false;
@@ -1821,12 +1863,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
   }
 
   Future<void> _launchLegalUrl(String urlString) async {
-    di.sl<HapticService>().selection();
+    _haptic?.selection();
     final url = Uri.parse(urlString);
     try {
       await launchUrl(url, mode: LaunchMode.externalApplication);
     } catch (e) {
-      di.sl<AppLogger>().warning('Could not launch legal url $urlString: $e');
+      _logger?.warning('Could not launch legal url $urlString: $e');
     }
   }
 
@@ -1840,7 +1882,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       textAlign: TextAlign.center,
       style: TextStyle(
         fontFamily: 'Outfit',
-        color: isDark ? Colors.white60 : AppColors.slate500,
+        color: isDark ? Colors.white60 : AppColors.slate600,
         fontSize: 9.sp,
         fontWeight: FontWeight.w900,
         letterSpacing: 1.5,
@@ -1850,7 +1892,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
 
   Widget _buildTermsAndPolicy() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final muted = isDark ? Colors.white60 : AppColors.slate500;
+    final muted = isDark ? Colors.white60 : AppColors.slate600;
 
     return Column(
       children: [

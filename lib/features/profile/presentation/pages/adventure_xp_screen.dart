@@ -50,10 +50,12 @@ class AdventureXPScreen extends StatelessWidget {
             );
           } else if (rawMessage.startsWith('Exception: ') ||
               rawMessage.startsWith('ServerFailure: ')) {
-            di.sl<AppLogger>().error(
-              'Unhandled ProgressionBloc message shown as generic error',
-              error: rawMessage,
-            );
+            if (di.sl.isRegistered<AppLogger>()) {
+              di.sl<AppLogger>().error(
+                'Unhandled ProgressionBloc message shown as generic error',
+                error: rawMessage,
+              );
+            }
             displayMessage = context.tr(
               'adventure.generic_error',
               fallback: 'Something went wrong. Please try again.',
@@ -62,7 +64,9 @@ class AdventureXPScreen extends StatelessWidget {
             displayMessage = rawMessage;
           }
 
-          di.sl<HapticService>().light();
+          if (di.sl.isRegistered<HapticService>()) {
+            di.sl<HapticService>().light();
+          }
 
           CustomSnackBar.show(
             context: context,
@@ -144,18 +148,22 @@ class AdventureXPScreen extends StatelessWidget {
                                     ),
                                   ),
                                   SizedBox(width: 6.r),
-                                  Text(
-                                    context.tr(
-                                      'adventure.screen_title',
-                                      fallback: 'Adventure XP',
-                                    ),
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w800,
-                                      color: isDark
-                                          ? Colors.white
-                                          : AppColors.slate900,
+                                  Flexible(
+                                    child: Text(
+                                      context.tr(
+                                        'adventure.screen_title',
+                                        fallback: 'Adventure XP',
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.w800,
+                                        color: isDark
+                                            ? Colors.white
+                                            : AppColors.slate900,
+                                      ),
                                     ),
                                   ),
                                 ],

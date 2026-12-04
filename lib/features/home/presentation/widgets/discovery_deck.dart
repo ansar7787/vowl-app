@@ -3,12 +3,29 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/utils/discovery_helper.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+
+/// Derives a contrast-safe foreground tint for category/activity icons and tags
+/// against dark (`#131A29` / `#0B0F19`) and light (`#FFFFFF`) card surfaces.
+Color _accessibleAccent(Color color, bool isDark) {
+  final hsl = HSLColor.fromColor(color);
+  if (isDark) {
+    return hsl
+        .withLightness(hsl.lightness < 0.72 ? 0.72 : hsl.lightness)
+        .withSaturation(hsl.saturation > 0.85 ? 0.85 : hsl.saturation)
+        .toColor();
+  }
+  return hsl
+      .withLightness(hsl.lightness > 0.36 ? 0.36 : hsl.lightness)
+      .toColor();
+}
 
 /// Discovery Hub / Daily Practice widget presenting curated quest sequences in an Apex Cockpit layout:
 /// - Flagship Hero Card: Adaptive "Smart Focus" recommendation.
@@ -125,7 +142,7 @@ class _DiscoveryDeckState extends State<DiscoveryDeck> {
     final isSentenceLabDone = _completedSequences['sentence_lab'] ?? false;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -272,28 +289,34 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isMidnight = context.isMidnight;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final cardBg = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? const Color(0xFF131A29) : tokens.surface);
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
+    final cardBorder = isCompleted
+        ? AppColors.emerald500.withValues(alpha: isDark ? 0.30 : 0.24)
+        : (isMidnight
+              ? Colors.white.withValues(alpha: 0.14)
+              : (isDark
+                    ? Colors.white.withValues(alpha: 0.08)
+                    : tokens.border));
+
     return Semantics(
       button: true,
       label: '$title, $badge, $subtitle. Double tap to start quest sequence.',
       child: ScaleButton(
         onTap: onTap,
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
           decoration: BoxDecoration(
-            color: isMidnight
-                ? AppColors.midnightSurface
-                : (isDark ? const Color(0xFF111827) : Colors.white),
-            borderRadius: BorderRadius.circular(18.r),
+            color: cardBg,
+            borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
-              color: isCompleted
-                  ? AppColors.emerald500.withValues(alpha: isDark ? 0.22 : 0.16)
-                  : (isMidnight
-                        ? Colors.white.withValues(alpha: 0.12)
-                        : (isDark
-                              ? Colors.white.withValues(alpha: 0.08)
-                              : AppColors.slate100)),
+              color: cardBorder,
               width: 1.r,
             ),
           ),
@@ -309,10 +332,10 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: isCompleted
                           ? AppColors.indigo500.withValues(
-                              alpha: isDark ? 0.20 : 0.14,
+                              alpha: isDark ? 0.20 : 0.12,
                             )
                           : AppColors.indigo500.withValues(
-                              alpha: isDark ? 0.18 : 0.12,
+                              alpha: isDark ? 0.18 : 0.10,
                             ),
                       borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
@@ -320,8 +343,8 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
                             ? AppColors.emerald500.withValues(
                                 alpha: isDark ? 0.45 : 0.30,
                               )
-                            : AppColors.indigo500.withValues(
-                                alpha: isDark ? 0.35 : 0.25,
+                            : indigoAccent.withValues(
+                                alpha: isDark ? 0.35 : 0.24,
                               ),
                         width: 1.r,
                       ),
@@ -330,32 +353,28 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
                       child: Icon(
                         Icons.lightbulb_rounded,
                         size: 22.r,
-                        color: isDark
-                            ? const Color(0xFFA5B4FC)
-                            : AppColors.indigo500,
+                        color: indigoAccent,
                       ),
                     ),
                   ),
                   if (isCompleted)
-                    Positioned(
+                    PositionedDirectional(
                       top: -4.r,
-                      right: -4.r,
+                      end: -4.r,
                       child: Container(
                         width: 16.r,
                         height: 16.r,
                         decoration: BoxDecoration(
-                          color: AppColors.emerald500,
+                          color: AppColors.emerald600,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: isDark
-                                ? const Color(0xFF111827)
-                                : Colors.white,
+                            color: cardBg,
                             width: 2.r,
                           ),
                           boxShadow: [
                             BoxShadow(
                               color: AppColors.emerald500.withValues(
-                                alpha: 0.5,
+                                alpha: 0.45,
                               ),
                               blurRadius: 6,
                               offset: const Offset(0, 2),
@@ -390,11 +409,9 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
                           title,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 14.5.sp,
+                            fontSize: 15.sp,
                             fontWeight: FontWeight.w800,
-                            color: isDark
-                                ? const Color(0xFFF8FAFC)
-                                : const Color(0xFF0F172A),
+                            color: tokens.textPrimary,
                             letterSpacing: -0.2,
                           ),
                           maxLines: 1,
@@ -413,22 +430,16 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
                                 : AppColors.indigo500.withValues(
                                     alpha: isDark ? 0.20 : 0.12,
                                   ),
-                            borderRadius: BorderRadius.circular(5.r),
+                            borderRadius: BorderRadius.circular(6.r),
                           ),
                           child: Text(
                             badge.toUpperCase(),
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 9.sp,
-                              fontWeight: FontWeight.w900,
-                              color: isCompleted
-                                  ? (isDark
-                                        ? const Color(0xFF6EE7B7)
-                                        : AppColors.emerald500)
-                                  : (isDark
-                                        ? const Color(0xFFA5B4FC)
-                                        : AppColors.indigo500),
-                              letterSpacing: 0.5,
+                              fontSize: 10.5.sp,
+                              fontWeight: FontWeight.w800,
+                              color: isCompleted ? emeraldAccent : indigoAccent,
+                              letterSpacing: 0.4,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -441,11 +452,9 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
                       subtitle,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 11.5.sp,
+                        fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
-                        color: isDark
-                            ? const Color(0xFF94A3B8)
-                            : const Color(0xFF64748B),
+                        color: tokens.textSecondary,
                         height: 1.25,
                       ),
                       maxLines: 2,
@@ -459,10 +468,10 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
 
               // Action Pill
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 6.h),
                 decoration: BoxDecoration(
                   color: isCompleted
-                      ? AppColors.emerald500
+                      ? AppColors.emerald600
                       : AppColors.indigo500,
                   borderRadius: BorderRadius.circular(100.r),
                 ),
@@ -473,17 +482,19 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
                       context.tr('home.play', fallback: 'Play'),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 11.sp,
+                        fontSize: 11.5.sp,
                         fontWeight: FontWeight.w800,
                         color: Colors.white,
                       ),
                     ),
-                    SizedBox(width: 3.w),
+                    SizedBox(width: 4.w),
                     Icon(
                       isCompleted
                           ? Icons.replay_rounded
-                          : Icons.arrow_forward_ios_rounded,
-                      size: isCompleted ? 12.r : 9.r,
+                          : (isRtl
+                                ? Icons.arrow_back_ios_new_rounded
+                                : Icons.arrow_forward_ios_rounded),
+                      size: isCompleted ? 13.r : 10.r,
                       color: Colors.white,
                     ),
                   ],
@@ -519,28 +530,33 @@ class _DiscoverySubCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isMidnight = context.isMidnight;
+    final accent = _accessibleAccent(color, isDark);
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
+    final cardBg = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? const Color(0xFF131A29) : tokens.surface);
+    final cardBorder = isCompleted
+        ? AppColors.emerald500.withValues(alpha: isDark ? 0.30 : 0.24)
+        : (isMidnight
+              ? Colors.white.withValues(alpha: 0.14)
+              : (isDark
+                    ? Colors.white.withValues(alpha: 0.08)
+                    : tokens.border));
+
     return Semantics(
       button: true,
       label: '$title, $tag. Double tap to start quest.',
       child: ScaleButton(
         onTap: onTap,
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 10.h),
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 11.h),
           decoration: BoxDecoration(
-            color: isMidnight
-                ? AppColors.midnightSurface
-                : (isDark ? const Color(0xFF111827) : Colors.white),
+            color: cardBg,
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
-              color: isCompleted
-                  ? AppColors.emerald500.withValues(alpha: isDark ? 0.22 : 0.16)
-                  : (isMidnight
-                        ? Colors.white.withValues(alpha: 0.12)
-                        : (isDark
-                              ? Colors.white.withValues(alpha: 0.08)
-                              : AppColors.slate100)),
+              color: cardBorder,
               width: 1.r,
             ),
           ),
@@ -565,34 +581,32 @@ class _DiscoverySubCell extends StatelessWidget {
                             ? AppColors.emerald500.withValues(
                                 alpha: isDark ? 0.40 : 0.25,
                               )
-                            : color.withValues(alpha: isDark ? 0.32 : 0.20),
+                            : accent.withValues(alpha: isDark ? 0.32 : 0.22),
                         width: 1.r,
                       ),
                     ),
                     child: Center(
-                      child: Icon(icon, size: 16.r, color: color),
+                      child: Icon(icon, size: 16.r, color: accent),
                     ),
                   ),
                   if (isCompleted)
-                    Positioned(
+                    PositionedDirectional(
                       top: -4.r,
-                      right: -4.r,
+                      end: -4.r,
                       child: Container(
                         width: 14.r,
                         height: 14.r,
                         decoration: BoxDecoration(
-                          color: AppColors.emerald500,
+                          color: AppColors.emerald600,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: isDark
-                                ? const Color(0xFF111827)
-                                : Colors.white,
+                            color: cardBg,
                             width: 1.5.r,
                           ),
                           boxShadow: [
                             BoxShadow(
                               color: AppColors.emerald500.withValues(
-                                alpha: 0.5,
+                                alpha: 0.45,
                               ),
                               blurRadius: 5,
                               offset: const Offset(0, 1),
@@ -621,9 +635,7 @@ class _DiscoverySubCell extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w800,
-                    color: isDark
-                        ? const Color(0xFFF8FAFC)
-                        : const Color(0xFF0F172A),
+                    color: tokens.textPrimary,
                     letterSpacing: -0.2,
                   ),
                   maxLines: 1,
@@ -642,20 +654,16 @@ class _DiscoverySubCell extends StatelessWidget {
                           Icon(
                             Icons.check_circle_rounded,
                             size: 11.r,
-                            color: isDark
-                                ? const Color(0xFF6EE7B7)
-                                : AppColors.emerald500,
+                            color: emeraldAccent,
                           ),
                           SizedBox(width: 3.w),
                           Text(
                             tag,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 10.sp,
+                              fontSize: 10.5.sp,
                               fontWeight: FontWeight.w800,
-                              color: isDark
-                                  ? const Color(0xFF6EE7B7)
-                                  : AppColors.emerald500,
+                              color: emeraldAccent,
                             ),
                             maxLines: 1,
                           ),
@@ -665,9 +673,9 @@ class _DiscoverySubCell extends StatelessWidget {
                         tag,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 10.sp,
+                          fontSize: 10.5.sp,
                           fontWeight: FontWeight.w700,
-                          color: color,
+                          color: accent,
                         ),
                         maxLines: 1,
                       ),

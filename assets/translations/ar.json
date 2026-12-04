@@ -83,7 +83,8 @@
     "today": "اليوم",
     "total_experience": "إجمالي الخبرة",
     "upcoming_milestones_header": "الإنجازات القادمة",
-    "your_balance": "الرصيد: {0}"
+    "your_balance": "الرصيد: {0}",
+    "completed": "مكتمل"
   },
   "auth": {
     "and": "و",
@@ -167,7 +168,15 @@
     "verified_confirmation_semantic": "تحقق مما إذا تم التحقق من البريد الإلكتروني",
     "verify_email_description": "لقد أرسلنا رابط التحقق إلى بريدك الإلكتروني. يرجى النقر على الرابط لتأكيد حسابك.",
     "verify_email_icon_label": "تحقق من البريد الإلكتروني",
-    "verify_email_title": "تحقق من صندوق الوارد الخاص بك"
+    "verify_email_title": "تحقق من صندوق الوارد الخاص بك",
+    "cannot_open_email_app": "تعذر فتح تطبيق البريد الإلكتروني. يرجى التحقق من بريدك الوارد يدويا.",
+    "open_email_app": "فتح البريد الإلكتروني",
+    "open_email_app_semantic": "فتح تطبيق البريد الإلكتروني الافتراضي",
+    "password_reset_sent": "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.",
+    "sending_verification_link": "جاري إرسال رابط التحقق...",
+    "stream_error": "انقطع الاتصال أثناء مزامنة حسابك. يرجى المحاولة مرة أخرى.",
+    "verification_link_sent_badge": "تم إرسال رابط التحقق إلى بريدك الوارد!",
+    "verification_send_failed_badge": "تعذر الإرسال تلقائيا. اضغط على إعادة الإرسال أدناه."
   },
   "auth_companion": {
     "default_forgot": "دعنا نعيدك إلى المسار الصحيح.",
@@ -243,30 +252,30 @@
   "category_map": {
     "cheer_boom": "جاهز للمستوى {}؟ هيا بنا!",
     "cheer_breathtaking": "حان وقت المستوى {}!",
+    "cheer_do_this": "هيا نفعلها!",
     "cheer_genius": "المستوى {}، هيا بنا!",
+    "cheer_got_this": "أنت تستطيع!",
+    "cheer_here_we_go": "المستوى {}، هيا بنا!",
     "cheer_impressed": "{} جاهز حينما تكون مستعداً!",
+    "cheer_looking_good": "رائع جداً! لنلعب الآن!",
     "cheer_magic": "رائع جداً! لنلعب الآن!",
     "cheer_momentum": "تقدم رائع! واصل هكذا!",
+    "cheer_next_up": "عمل رائع! المستوى {} بانتظارك!",
+    "cheer_on_a_roll": "تقدم رائع! واصل هكذا!",
+    "cheer_ready": "جاهز للمستوى {}؟ هيا بنا!",
     "cheer_rock": "أحسنت! التالي بانتظارك!",
     "cheer_smart": "عمل رائع! المستوى {} بانتظارك!",
+    "cheer_time_for": "حان وقت المستوى {}!",
     "cheer_unstoppable": "أنت تستطيع!",
+    "cheer_waiting": "أحسنت! التالي بانتظارك!",
     "cheer_winning": "هيا نفعلها!",
+    "cheer_with_you": "{} جاهز حينما تكون مستعداً!",
     "default_companion_name": "رفيق",
     "first_level_greeting": "أهلاً! أنا {}. لنبدأ المستوى 1!",
     "golden_keys_label": "المفاتيح الذهبية، {0} مفاتيح",
     "mascot_marker_action": "احصل على هتاف من تميمة فريقك",
     "master_previous_levels": "أتقن المستويات السابقة للفتح",
-    "star_vault_label": "خزنة النجوم، {0} نجوم",
-    "cheer_do_this": "هيا نفعلها!",
-    "cheer_got_this": "أنت تستطيع!",
-    "cheer_here_we_go": "المستوى {}، هيا بنا!",
-    "cheer_looking_good": "رائع جداً! لنلعب الآن!",
-    "cheer_next_up": "عمل رائع! المستوى {} بانتظارك!",
-    "cheer_on_a_roll": "تقدم رائع! واصل هكذا!",
-    "cheer_ready": "جاهز للمستوى {}؟ هيا بنا!",
-    "cheer_time_for": "حان وقت المستوى {}!",
-    "cheer_waiting": "أحسنت! التالي بانتظارك!",
-    "cheer_with_you": "{} جاهز حينما تكون مستعداً!"
+    "star_vault_label": "خزنة النجوم، {0} نجوم"
   },
   "coin_history": {
     "ad_reward": "مكافأة الإعلان",
@@ -300,7 +309,11 @@
     "spin_reward": "مكافأة الدوران",
     "streak_milestone_reward": "معلم التسلسل ({})",
     "vip_gift": "هدية VIP",
-    "weekly_league_reward": "مكافأة الدوري الأسبوعي"
+    "weekly_league_reward": "مكافأة الدوري الأسبوعي",
+    "arena_duel_perfect": "مكافأة الفوز المثالي في الساحة 1v1",
+    "badge_reward": "مكافأة الشارة",
+    "trophy_reward": "مكافأة الكأس – {0}",
+    "trophy_reward_default": "مكافأة الكأس"
   },
   "common": {
     "all": "الكل",
@@ -352,7 +365,12 @@
     "translate": "ترجم",
     "xp_suffix": "إكس بي",
     "yes": "نعم",
-    "skip": "تخطى"
+    "skip": "تخطى",
+    "edit": "تعديل",
+    "network_offline_banner": "لا يوجد اتصال بالإنترنت. يرجى التحقق من الشبكة والمحاولة مرة أخرى.",
+    "pause": "إيقاف اللعبة مؤقتا",
+    "quit_to_map": "العودة إلى الخريطة",
+    "share": "مشاركة"
   },
   "connectivity": {
     "go_premium": "العب بدون اتصال بالإنترنت مع النسخة المميزة",
@@ -381,6 +399,20 @@
     "watch_ad_cached_desc": "تم الحفظ على الجهاز · يتم تشغيله دون اتصال بالإنترنت",
     "watch_ad_continue": "شاهد الإعلان للحصول على +3 مستويات",
     "no_internet_title": "انقطع الاتصال"
+  },
+  "daily_challenges": {
+    "checking": "Checking...",
+    "completed_desc": "You solved today's daily challenge!",
+    "load_error": "Unable to load today's challenge",
+    "practice": "PRACTICE",
+    "practice_another": "Practice Another Word",
+    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
+    "practice_complete_title": "Practice Complete!",
+    "practice_done_desc": "Great stroke practice! Ready for more?",
+    "practice_mode": "Practice Mode",
+    "rewards_earned": "Rewards Earned",
+    "streak_count": "{0} Day Streak",
+    "target_word": "Target"
   },
   "daily_words": {
     "come_back_tomorrow": "عمل رائع! لقد أنهيت الدرس {}.",
@@ -445,7 +477,9 @@
     "watch_ad_button": "شاهد الإعلان لكسب {} عملات",
     "ways_to_earn": "طرق للكسب",
     "where_to_spend": "أين تنفق",
-    "hints_unlimited": "تلميحات غير محدودة"
+    "hints_unlimited": "تلميحات غير محدودة",
+    "adventure_store_subtitle": "اشتر المهارات ومخطوطة الحكمة والمزيد",
+    "treasury_title": "خزانة Vowl"
   },
   "error": {
     "return_to_base": "العودة إلى القاعدة",
@@ -939,7 +973,26 @@
     "unlock_final_2_levels": "افتح المستويين النهائيين!",
     "unlock_final_level": "افتح المستوى النهائي!",
     "vip_bonus_line": "ميزة عضو كبار الشخصيات: تم تطبيق مضاعف 3x للعملات!",
-    "life_nudge": "ركز! استخدم تلميحًا إذا كنت بحاجة لمساعدة في إنقاذ حياتك الأخيرة."
+    "life_nudge": "ركز! استخدم تلميحًا إذا كنت بحاجة لمساعدة في إنقاذ حياتك الأخيرة.",
+    "briefing_tooltip": "ملخص المستوى",
+    "correct_answer": "الإجابة الصحيحة",
+    "correct_answer_caps": "الإجابة الصحيحة",
+    "dialect_note_caps": "ملاحظة اللهجة",
+    "game_paused": "اللعبة متوقفة مؤقتا",
+    "how_to_play": "طريقة اللعب",
+    "pause_subtitle": "تم إيقاف المؤقت. نتيجتك الحالية محفوظة.",
+    "pvp_subtitle": "الدخول 30 عملة · مبارزة خماسية مباشرة من 7 جولات",
+    "pvp_title": "مبارزة 1v1",
+    "quick_resume": "استئناف سريع",
+    "required_points": "النقاط المطلوبة",
+    "required_points_caps": "النقاط المطلوبة",
+    "restart_level": "إعادة المستوى",
+    "resume": "مواصلة اللعب",
+    "sample_answer": "إجابة نموذجية",
+    "sample_answer_caps": "إجابة نموذجية",
+    "start_play": "العب",
+    "view_briefing": "قواعد وأهداف المستوى",
+    "vocabulary_caps": "المفردات"
   },
   "general": {
     "all": "الكل",
@@ -1101,6 +1154,7 @@
     "tools_arcade_vault": "أركيد قبو",
     "tools_brain_game": "لعبة العقل",
     "tools_challenge": "تحدٍ",
+    "tools_daily_all_learned": "تم إتقان جميع الكلمات الـ 10 اليوم!",
     "tools_daily_desc": "10 كلمات جديدة اليوم",
     "tools_daily_new": "جديد اليوم",
     "tools_daily_tag": "اليوم",
@@ -1152,7 +1206,23 @@
     "levels_to_reach_milestone_short": "{}_ المستويات للوصول إلى الهدف التالي",
     "level_to_reach_milestone_short": "1 مستوى للوصول إلى الهدف التالي",
     "milestone_completed_short": "الهدف المكتمل • استمر في الإتقان",
-    "tools_daily_all_learned": "تم إتقان جميع الكلمات الـ 10 اليوم!"
+    "arena_unlock_subtitle": "أكمل درسك الأول أعلاه لفتح ساحة بينتو للتخصصات الـ 9 وأدوات الذكاء الاصطناعي!",
+    "arena_unlock_title": "تفتح الساحة والأدوات عند المستوى 2",
+    "chest_coins_claimed_snackbar": "رائع! حصلت على +{0} عملة!",
+    "coins_label": "العملات المتاحة: {0}",
+    "curriculum_completed": "تم إتقان المنهج!",
+    "curriculum_mastery_subtitle": "الرحلة العالمية والتصنيف",
+    "curriculum_mastery_title": "إتقان المنهج",
+    "daily_words_hint": "انقر مرتين لفتح الكلمات اليومية",
+    "play": "العب",
+    "remaining_to_stage_target": "متبقي {0} للهدف التالي",
+    "show_all_features": "استكشف جميع الميزات الآن ←",
+    "stage_advanced": "متقدم",
+    "stage_foundation": "أساسي",
+    "stage_intermediate": "متوسط",
+    "stage_mastery": "إتقان",
+    "streak_label": "السلسلة الحالية: {0} يوم",
+    "unranked": "غير مصنف"
   },
   "instructions": {
     "academicWord": {
@@ -2348,7 +2418,8 @@
       "tip": "Tip: If you're stuck, look for words that share subtle sensory or contextual relationships!",
       "title": "Cluster Fusion",
       "topic_dictionary": "Word Meanings",
-      "words_in_batch": "Progress"
+      "words_in_batch": "Progress",
+      "matrix_hint": "ادمج المجموعات الموضوعية المتطابقة قبل انتهاء الوقت!"
     },
     "transport": {
       "actionText": "تشغيل المحرك",
@@ -2524,9 +2595,7 @@
     "unranked_countdown": "عدد مرات التشغيل في التحديث القادم (_{})",
     "updated_at": "تم التحديث {}",
     "updates_info": "يتم تحديث التصنيف تلقائيًا كل 4 ساعات. العب المهام لتعزيز مكانتك!",
-    "xp": "إكس بي",
-    "you": "أنت",
-    "your_standing": "موقعك",
+    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!",
     "live_sync": "مزامنة مباشرة",
     "syncing": "جارٍ المزامنة...",
     "sync_success": "تم تحديث لوحة الصدارة بأحدث النتائج!",
@@ -2534,7 +2603,31 @@
     "live_sync_tooltip": "مزامنة لوحة الصدارة",
     "league_leader": "متصدر الدوري",
     "defending": "دفاع",
-    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!"
+    "xp": "إكس بي",
+    "you": "أنت",
+    "your_standing": "موقعك",
+    "all_time_subtitle_short": "التصنيف العام",
+    "champion_sub_1": "تصدرت الدوري الأسبوعي العالمي في المركز #1!",
+    "champion_sub_2": "أداء رائع! حجزت المركز الثاني على المنصة.",
+    "champion_sub_3": "مجهود مذهل! حققت المركز البرونزي على المنصة.",
+    "champion_sub_top10": "تغلبت على التحدي وانهيت الأسبوع ضمن أفضل 10!",
+    "champion_title_1": "بطل الدوري",
+    "champion_title_2": "الوصيف الفضي",
+    "champion_title_3": "المنصة البرونزية",
+    "champion_title_top10": "ضمن أفضل 10",
+    "claim_and_celebrate": "المطالبة والاحتفال",
+    "empty_subtitle": "أكمل الدروس لتظهر في لوحة المتصدرين!",
+    "empty_title": "لا توجد تصنيفات بعد",
+    "find_me_label": "الانتقال إلى مركزي (#{0})",
+    "hall_of_fame": "قاعة المشاهير",
+    "last_week_champions_title": "أبطال الأسبوع الماضي",
+    "rewards_and_winners": "الجوائز والفائزون",
+    "share_victory": "مشاركة بطاقة الفوز",
+    "sync_countdown_tooltip": "التحديث التالي خلال {0}. انقر للمزامنة الآن.",
+    "unranked_info": "أكمل الدروس للانضمام إلى لوحة المتصدرين العالمية!",
+    "weekly_league": "الدوري الأسبوعي",
+    "weekly_subtitle_short": "تصنيفات هذا الأسبوع",
+    "weekly_xp": "XP الأسبوعي"
   },
   "listening": {
     "games": {
@@ -2638,7 +2731,19 @@
     "streak_reminder_title": "استمر في الحفاظ على سلسلتك",
     "tts_failed": "الصوت غير متاح في الوقت الحالي.",
     "weekly_motivation_body": "ابدأ أسبوعك بقوة مع جلسة تدريب سريعة.",
-    "weekly_motivation_title": "جلسة مراجعة يوم الأحد"
+    "weekly_motivation_title": "جلسة مراجعة يوم الأحد",
+    "daily_words_body": "يستغرق دقيقتين فقط. انقر لفتح مفردات اليوم.",
+    "daily_words_multiple_due": "{0} و {1} كلمات أخرى جاهزة للمراجعة المتباعدة اليوم!",
+    "daily_words_pair_due": "{0} جاهزتان للمراجعة المتباعدة اليوم!",
+    "daily_words_review_title": "مراجعة التكرار المتباعد 📚",
+    "daily_words_single_due": "\"{0}\" جاهزة للمراجعة اليوم! حافظ على نشاط ذاكرتك.",
+    "daily_words_streak_body": "كلماتك اليومية بانتظارك. دقيقتان فقط!",
+    "daily_words_streak_title": "حافظ على سلسلتك البالغة {0} يوم! 🔥",
+    "daily_words_title": "كلماتك الـ 10 جاهزة! 📚",
+    "leaderboard_body": "المتعلمون الآخرون يكسبون XP. دافع عن مركزك!",
+    "leaderboard_title": "ارتق في لوحة المتصدرين 🏆",
+    "league_reset_body": "مراكز المنصة تمنح حتى 3 أيام VIP مجانا! أمّن مركزك الآن.",
+    "league_reset_title": "إعادة تعيين الدوري الأسبوعي: متبقي 4 ساعات! 🏆"
   },
   "onboarding": {
     "continue": "متابعة",
@@ -2711,9 +2816,13 @@
     "feature_vip_loot": "100 عملة مكافأة مجانية يومياً",
     "feature_world_accents": "استوديو الصوت (سرعة 0.5x–1.5x ووضع بطيء)",
     "feature_zero_ads": "بدون إعلانات",
+    "feature_arena_refuel": "إعادة تعبئة فورية لساحة 1v1 (بدون إعلانات)",
     "free_trial": "ابدأ التجربة المجانية",
+    "hero_badge": "100% بدون إعلانات • أكثر من 20,000 مستوى",
     "hero_subtitle": "20,000 مستوى بدون إعلانات مع أدوات استوديو الصوت الاحترافي\nكل ما تحتاجه للتحدث بثقة",
     "hero_title": "النمو اللامحدود.",
+    "pillar_levels": "20,000 مستوى",
+    "pillar_levels_sub": "100 لعبة مفتوحة",
     "need_help": "هل تحتاج إلى مساعدة؟",
     "no_network": "لا يوجد اتصال بالإنترنت. يرجى التحقق من الشبكة الخاصة بك والمحاولة مرة أخرى.",
     "payment_google_play": "الفوترة في جوجل بلاي",
@@ -2753,12 +2862,25 @@
     "payment_verifying_notice": "تم استلام الدفع (مرجع: {0}). تم تأكيد معاملتك من قبل البنك الخاص بك، لكن تزامن الخادم متأخر. سيتم تفعيل وصولك الاحترافي قريبًا. يرجى عدم الدفع مرة أخرى.",
     "start_questing": "واصل التعلم",
     "continue_learning": "واصل التعلم",
-    "feature_arena_refuel": "إعادة تعبئة فورية لساحة 1v1 (بدون إعلانات)",
-    "hero_badge": "100% بدون إعلانات • أكثر من 20,000 مستوى",
-    "pillar_levels": "20,000 مستوى",
-    "pillar_levels_sub": "100 لعبة مفتوحة",
     "pillar_accents": "استوديو الصوت",
-    "pillar_accents_sub": "السرعة والبطيء"
+    "pillar_accents_sub": "السرعة والبطيء",
+    "chai_anchor": "نصف كوب شاي ☕",
+    "days_remaining": "متبقي {0} يوم",
+    "error_product_unavailable": "المنتج غير متاح. يرجى المحاولة لاحقا.",
+    "error_session_expired": "انتهت الجلسة. يرجى إعادة تشغيل التطبيق.",
+    "expiring_today": "ينتهي اليوم",
+    "feature_offline_translator": "مترجم دون اتصال لـ 50+ لغة",
+    "membership_expired_notice": "انتهت صلاحية عضوية Pro الخاصة بك في {0}. جدد أدناه لاستعادة مزايا VIP!",
+    "one_day_remaining": "متبقي يوم واحد",
+    "payment_app_store": "App Store",
+    "pillar_offline": "وضع عدم الاتصال",
+    "pillar_offline_sub": "تعلم في أي مكان",
+    "pillar_zero_ads": "بدون إعلانات",
+    "pillar_zero_ads_sub": "الألعاب وساحة 1v1",
+    "pro_member": "عضو Pro",
+    "show_less": "عرض أقل",
+    "status_active": "نشط",
+    "view_all_12": "عرض الكل 12"
   },
   "profile": {
     "picture_updated": "تم تحديث الصورة الشخصية بنجاح!",
@@ -2845,7 +2967,29 @@
     "store": "متجر",
     "premium_store": "متجر مميز",
     "arena_pvp_title": "ساحة الكلمات 1 ضد 1",
-    "arena_pvp_subtitle": "مبارزات المفردات المباشرة"
+    "arena_pvp_subtitle": "مبارزات المفردات المباشرة",
+    "activate_code_action": "تفعيل الرمز",
+    "activate_invite_code": "افتح المركز للتفعيل",
+    "ambassador_program": "ادعُ واكسب",
+    "ambassador_title": "ادعُ أصدقاءك واكسب VIP",
+    "code_copied": "تم نسخ رمز الدعوة!",
+    "copy": "نسخ",
+    "duel_losses": "هزائم",
+    "duel_today": "اليوم",
+    "duel_win_rate": "نسبة الفوز",
+    "duel_wins": "انتصارات",
+    "explore_trophy_room": "استكشف غرفة الكؤوس",
+    "get_code": "احصل على الرمز",
+    "level_tag": "مستوى {0}",
+    "mascot_buddy": "الرفيق",
+    "tab_journey": "الرحلة",
+    "tab_trophies": "الكؤوس",
+    "tab_vault": "الخزنة",
+    "total_xp_compact": "{0} إجمالي XP",
+    "upgrade_short": "VIP",
+    "vip_gift_already_claimed": "تم استلام مكافأة VIP اليومية! عد غدا.",
+    "vip_gift_claimed": "تمت المطالبة بـ +100 عملة مكافأة VIP!",
+    "your_referral_code": "رمز دعوتك"
   },
   "quest_archive": {
     "completed": "تم الإنجاز: {}%",
@@ -2884,6 +3028,7 @@
     "estimated_duration": "~_{} دقيقة",
     "finish_button": "إنهاء",
     "part_cancelled": "تم إلغاء جزء المهمة. يمكنك المحاولة مرة أخرى أو الخروج.",
+    "practice_again": "تدرب مرة أخرى",
     "progress_label": "التقدم: {} بالمئة",
     "reward_bounty": "+_{} XP • {} عملات معدنية",
     "start_part_button": "ابدأ الجزء {}",
@@ -2892,8 +3037,7 @@
     "step_completed": "مكتمل",
     "step_indicator": "الخطوة {}_ من {}",
     "step_locked": "التالي",
-    "track_briefing": "المسار خريطة الطريق",
-    "practice_again": "تدرب مرة أخرى"
+    "track_briefing": "المسار خريطة الطريق"
   },
   "quest_sequences": {
     "category_skill_enhance": "تعزيز مهارة الفئة",
@@ -3019,7 +3163,34 @@
     "language_selection_subtitle": "لغة واجهة التطبيق",
     "badge_new": "جديد",
     "voice_test": "تجربة",
-    "voice_playing": "يعمل الآن"
+    "voice_playing": "يعمل الآن",
+    "accessibility_motion": "سهولة الوصول والحركة",
+    "account_storage_privacy": "الحساب والتخزين والخصوصية",
+    "appearance_theme": "المظهر والسمة",
+    "audio_speech_studio": "استوديو الصوت والنطق",
+    "battery_optimization": "التسليم في الخلفية والبطارية",
+    "battery_optimization_subtitle": "اضمن وصول التذكيرات على Xiaomi و POCO و Samsung",
+    "cache_size_desc": "{0} MB ملفات مؤقتة",
+    "clear": "مسح",
+    "clear_cache_subtitle": "حذف الصور والبيانات المؤقتة",
+    "delete_account_subtitle": "مسح التقدم والإحصائيات والبيانات نهائيا",
+    "haptic_feedback": "الاهتزاز اللمسي",
+    "haptic_feedback_subtitle": "اهتزاز لمسي عند التفاعل",
+    "help_center_subtitle": "تواصل مع الدعم وأرسل ملاحظاتك",
+    "languages_title": "اللغات والتوطين",
+    "security_password_subtitle": "إرسال بريد استرداد لإعادة تعيين كلمة المرور",
+    "theme_auto_dark": "تلقائي (داكن)",
+    "theme_auto_light": "تلقائي (فاتح)",
+    "theme_dark": "داكن",
+    "theme_dark_sub": "رمادي داكن",
+    "theme_light": "فاتح",
+    "theme_light_sub": "ساطع دائما",
+    "theme_midnight": "منتصف الليل",
+    "theme_midnight_sub": "أسود OLED نقي",
+    "theme_status_manual": "المظهر اليدوي مقفل. اضغط النظام للمزامنة.",
+    "theme_status_system": "يتزامن تلقائيا مع إعدادات الجهاز ({0})",
+    "theme_system": "النظام",
+    "theme_system_sub": "مطابقة الجهاز"
   },
   "settings_dialogs": {
     "account_deleted_success": "تم حذف حسابك بنجاح.",
@@ -3054,7 +3225,10 @@
     "sign_out_confirm": "تسجيل الخروج",
     "sign_out_title": "تسجيل الخروج؟",
     "type_delete": "اكتب \"حذف\" أدناه لتأكيد إزالة الحساب.",
-    "yes_disable": "نعم، تعطيل"
+    "yes_disable": "نعم، تعطيل",
+    "battery_optimization_body": "تقيد أجهزة Xiaomi و Redmi و POCO و Samsung التنبيهات في الخلفية لتوفير البطارية.\n\nلضمان وصول التنبيهات في وقتها:\n• افتح إعدادات معلومات التطبيق\n• اضبط توفير البطارية على \"بلا قيود\"\n• فعّل \"التشغيل التلقائي\" (إن وجد)",
+    "battery_optimization_title": "موثوقية الإشعارات",
+    "open_app_settings": "فتح إعدادات التطبيق"
   },
   "snackbar": {
     "error": "خطأ",
@@ -3173,7 +3347,16 @@
     "your_stars": "نجومك",
     "toll_need_key_desc_1": "تحتاج إلى مفتاح ذهبي واحد لفتح المستوى النهائي {0}.",
     "toll_need_key_desc_2": "تحتاج إلى مفتاح ذهبي واحد لفتح المستويين النهائيين.",
-    "vault_stars": "نجوم الخزنة"
+    "vault_stars": "نجوم الخزنة",
+    "coins_payment_note": "دفعة واحدة للعملات. تُضاف فورا إلى رصيدك.",
+    "explorer_pack": "حزمة المستكشف",
+    "master_pack": "حزمة الأستاذ",
+    "pack": "حزمة عملات",
+    "payment_verifying_notice": "تم استلام الدفع (المرجع: {0}). أكد البنك معاملتك ولكن مزامنة الخادم متأخرة. ستُضاف عناصرك قريبا. يرجى عدم الدفع مرة أخرى.",
+    "processing": "جاري معالجة الشراء...",
+    "starter_pack": "حزمة البداية",
+    "subtitle": "احصل على حزم العملات لتعزيز تقدمك!",
+    "title": "متجر العملات"
   },
   "story": {
     "adventure_log": "سجل المغامرات",
@@ -3964,7 +4147,13 @@
     "this_week": "هذا الأسبوع",
     "time_remaining_hours": "تبقى لك {0}ساعات و {1}دقائق للحفاظ على سجلك!",
     "time_remaining_minutes": "{0} غادر للحفاظ على سلسلتك!",
-    "watch_ad_free": "شاهد إعلانًا للحصول على هذا مجانًا"
+    "watch_ad_free": "شاهد إعلانًا للحصول على هذا مجانًا",
+    "max_shields_reached": "تم الوصول للحد الأقصى (2/2 دروع).",
+    "repair_no_broken": "لا توجد سلسلة مفقودة لإصلاحها.",
+    "repair_restore_prev": "استعد سلسلتك المفقودة البالغة {0} يوم من الأمس.",
+    "repair_streak_active": "شعلتك مشتعلة! تُستخدم فقط عند فقدان السلسلة.",
+    "restore_label": "استعادة",
+    "shield_max_reached": "تم الوصول للحد الأقصى (2/2 دروع)."
   },
   "streak_boosters": {
     "subtitle": "شراء التجميد ومضاعفات الخبرة",
@@ -3983,10 +4172,10 @@
     "yesterday": "أمس"
   },
   "toll_gate": {
-    "unlock_failed_desc": "حدث خطأ ولم يتم استخدام مفتاحك. يرجى المحاولة مرة أخرى.",
-    "unlock_failed_title": "فشل الفتح",
     "toll_gate_badge": "TOLL GATE",
     "unlock_button": "UNLOCK",
+    "unlock_failed_desc": "حدث خطأ ولم يتم استخدام مفتاحك. يرجى المحاولة مرة أخرى.",
+    "unlock_failed_title": "فشل الفتح",
     "unlock_short": "UNLOCK"
   },
   "translation": {
@@ -4099,7 +4288,9 @@
     "words_count": "{} كلمات",
     "download_ready_msg": "{0} تم تنزيله وجاهز للاستخدام دون اتصال.",
     "fast_offline_desc": "ترجمة سريعة بدون اتصال بالإنترنت • إعداد لمرة واحدة لكل لغة",
-    "pack_deleted": "تمت إزالة الحزمة {0}."
+    "pack_deleted": "تمت إزالة الحزمة {0}.",
+    "daily_quota_desc": "لقد استخدمت عمليات المسح اليومية المجانية ({0})! شاهد إعلانا سريعا أو احصل على مسح غير محدود مع Vowl Premium.",
+    "daily_quota_title": "عمليات المسح اليومية ({0}/{1})"
   },
   "vocabulary": {
     "analyzing": "جارٍ تحليل الأشياء...",
@@ -4174,7 +4365,9 @@
     "status_bar_text": "الحالة جيدة",
     "sync_ready": "جاهز للمزامنة",
     "tab_boutique": "بوتيك",
-    "tab_companion": "رفيق"
+    "tab_companion": "رفيق",
+    "feedback_insufficient_coins_accessory": "لا توجد عملات كافية لفتح هذا الإكسسوار.",
+    "feedback_insufficient_coins_mascot": "لا توجد عملات كافية لفتح هذا الرفيق."
   },
   "welcome_showcase": {
     "continue_btn": "متابعة",
@@ -4225,20 +4418,6 @@
     "no_results": "لم يتم العثور على كلمات مطابقة.",
     "search_hint": "ابحث عن الكلمات المتعلمة...",
     "title": "بنك الكلمات"
-  },
-  "daily_challenges": {
-    "checking": "Checking...",
-    "completed_desc": "You solved today's daily challenge!",
-    "load_error": "Unable to load today's challenge",
-    "practice": "PRACTICE",
-    "practice_another": "Practice Another Word",
-    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
-    "practice_complete_title": "Practice Complete!",
-    "practice_done_desc": "Great stroke practice! Ready for more?",
-    "practice_mode": "Practice Mode",
-    "rewards_earned": "Rewards Earned",
-    "streak_count": "{0} Day Streak",
-    "target_word": "Target"
   },
   "arena": {
     "error_offline": "1v1 Arena Duels require an active internet connection. Please check your network and try again.",
@@ -4539,5 +4718,15 @@
     "translate_meaning_label": "Translate explanation",
     "back_to_english": "Back to English",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_subtitle": "اكتشف أحدث المهام والتحسينات وترقيات السرعة!",
+    "available_title": "إصدار جديد متاح!",
+    "default_notes": "• تحسينات في الأداء ورسوم متحركة أكثر سلاسة\n• ترقيات في الاستقرار وتجربة المستخدم\n• إصلاحات للأخطاء لتجربة تعلم سلسة",
+    "maybe_later": "ربما لاحقا",
+    "required_subtitle": "يلزم تحديث مهم للحفاظ على مزامنة تقدمك وأمانه.",
+    "required_title": "التحديث مطلوب",
+    "update_now": "تحديث الآن",
+    "whats_new": "ما الجديد"
   }
 }

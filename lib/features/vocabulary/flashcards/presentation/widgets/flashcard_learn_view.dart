@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
@@ -19,6 +20,7 @@ class FlashcardLearnView extends StatelessWidget {
   final VoidCallback onSpeakFullWord;
   final VoidCallback? onSpeakSlowWord;
   final VoidCallback? onSpeakExample;
+  final ValueListenable<int>? ttsInterruptSignal;
   final int clusterIndex;
   final int clusterTotal;
 
@@ -33,6 +35,7 @@ class FlashcardLearnView extends StatelessWidget {
     required this.onSpeakFullWord,
     this.onSpeakSlowWord,
     this.onSpeakExample,
+    this.ttsInterruptSignal,
     this.clusterIndex = 0,
     this.clusterTotal = 3,
   });
@@ -319,6 +322,7 @@ class FlashcardLearnView extends StatelessWidget {
             syllables: syllables,
             stressedIndex: stressedIndex,
             isDark: isDark,
+            interruptSignal: ttsInterruptSignal,
           ),
 
           SizedBox(height: 18.h),

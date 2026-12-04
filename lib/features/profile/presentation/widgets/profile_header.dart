@@ -1,4 +1,5 @@
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -81,20 +82,42 @@ class ProfileHeader extends StatelessWidget {
     }
   }
 
+  void _safeSelectionHaptic() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      }
+    } catch (_) {}
+  }
+
+  void _safeLightHaptic() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().light();
+      }
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final isPremium = user.isPremium;
     final isHighLevel = user.level >= 200;
     final primaryAccent = (isPremium || isHighLevel)
-        ? AppColors.amber500
+        ? AppColors.goldSolid
         : AppColors.indigo500;
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final goldGraphic = isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final accentInk = (isPremium || isHighLevel) ? goldInk : indigoInk;
+    final shieldIconColor = (isPremium || isHighLevel) ? goldGraphic : indigoInk;
 
     final standardBorderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
+        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
 
     // XP progress within current level (0.0 - 1.0)
     final xpProgress =
@@ -102,6 +125,29 @@ class ProfileHeader extends StatelessWidget {
                 UserGameConstants.kXpPerLevel)
             .clamp(0.0, 1.0);
     final rankTitle = _getRankTitle(context, user.level);
+    final levelTag = context
+        .tr(
+          'profile.level_tag',
+          fallback: 'LVL {0}',
+          args: ['${user.level}'],
+        )
+        .toUpperCase();
+    final mascotName = VowlAssets.getMascotName(
+      user.vowlMascot ?? 'vowl_prime',
+    ).toUpperCase();
+    final buddyLabel = context.tr(
+      'profile.mascot_buddy',
+      fallback: 'BUDDY',
+    );
+    final resolvedDisplayName =
+        (user.displayName != null && user.displayName!.trim().isNotEmpty)
+        ? user.displayName!.trim()
+        : user.getSafeDisplayName(
+            fallback: context.tr(
+              'profile.default_name',
+              fallback: 'Hero Explorer',
+            ),
+          );
 
     final cardContent = GlassTile(
       borderRadius: BorderRadius.circular(24.r),
@@ -114,7 +160,7 @@ class ProfileHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // ── 1. Top Row: Unified Insignia Crest (Left) + Mascot Companion Pod (Right) ──
+          // ── 1. Top Row: Unified Insignia Crest (Start) + Mascot Companion Pod (End) ──
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -127,24 +173,29 @@ class ProfileHeader extends StatelessWidget {
                     vertical: 4.5.h,
                   ),
                   decoration: BoxDecoration(
-                    color: primaryAccent.withValues(alpha: 0.08),
+                    color: (isPremium || isHighLevel) && !isDark
+                        ? AppColors.amber100
+                        : primaryAccent.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
-                      color: primaryAccent.withValues(alpha: 0.25),
+                      color: (isPremium || isHighLevel) && !isDark
+                          ? AppColors.amber400
+                          : primaryAccent.withValues(alpha: 0.25),
                       width: 1.0,
                     ),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.shield_rounded,
-                        color: primaryAccent,
-                        size: 13.r,
-                      ),
-                      SizedBox(width: 4.w),
-                      Flexible(
-                        child: Text(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.shield_rounded,
+                          color: shieldIconColor,
+                          size: 13.r,
+                        ),
+                        SizedBox(width: 4.w),
+                        Text(
                           rankTitle,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -152,115 +203,110 @@ class ProfileHeader extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 10.5.sp,
                             fontWeight: FontWeight.w900,
-                            color: primaryAccent,
+                            color: accentInk,
                             letterSpacing: 0.6,
                           ),
                         ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 4.w),
-                        child: Text(
-                          '•',
-                          style: TextStyle(
-                            color: isDark ? Colors.white38 : AppColors.slate400,
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.w900,
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 4.w),
+                          child: Text(
+                            '•',
+                            style: TextStyle(
+                              color: tokens.textSecondary,
+                              fontSize: 10.5.sp,
+                              fontWeight: FontWeight.w900,
+                            ),
                           ),
                         ),
-                      ),
-                      Icon(
-                        Icons.bolt_rounded,
-                        color: AppColors.indigo500,
-                        size: 13.r,
-                      ),
-                      SizedBox(width: 3.w),
-                      Text(
-                        context
-                            .tr(
-                              'profile.level_tag',
-                              fallback: 'LVL {0}',
-                              args: ['${user.level}'],
-                            )
-                            .toUpperCase(),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 10.5.sp,
-                          fontWeight: FontWeight.w900,
-                          color: AppColors.indigo500,
-                          letterSpacing: 0.6,
+                        Icon(
+                          Icons.bolt_rounded,
+                          color: indigoInk,
+                          size: 13.r,
                         ),
-                      ),
-                    ],
+                        SizedBox(width: 3.w),
+                        Text(
+                          levelTag,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 10.5.sp,
+                            fontWeight: FontWeight.w900,
+                            color: indigoInk,
+                            letterSpacing: 0.6,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
               SizedBox(width: 8.w),
 
-              // Right: Mascot Companion Pod (Clean solid design, "BUDDY" label, NO "CO-PILOT")
-              ScaleButton(
-                onTap: () {
-                  di.sl<HapticService>().light();
-                  context.push(AppRouter.vowlMascotRoute);
-                },
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 8.w,
-                    vertical: 4.5.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.amber500.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(12.r),
-                    border: Border.all(
-                      color: AppColors.amber500.withValues(alpha: 0.25),
-                      width: 1.0,
+              // Mascot Companion Pod ("BUDDY")
+              Semantics(
+                button: true,
+                label: '$mascotName, $buddyLabel',
+                child: ScaleButton(
+                  onTap: () {
+                    _safeLightHaptic();
+                    context.push(AppRouter.vowlMascotRoute);
+                  },
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 4.5.h,
                     ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      VowlMascot(
-                        state: VowlMascotState.happy,
-                        size: 22.r,
-                        mascotId: user.vowlMascot,
-                        accessoryId: user.vowlEquippedAccessory,
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? AppColors.amber500.withValues(alpha: 0.08)
+                          : AppColors.amber100,
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(
+                        color: isDark
+                            ? AppColors.amber500.withValues(alpha: 0.25)
+                            : AppColors.amber400,
+                        width: 1.0,
                       ),
-                      SizedBox(width: 5.w),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            VowlAssets.getMascotName(
-                              user.vowlMascot ?? 'vowl_prime',
-                            ).toUpperCase(),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 8.5.sp,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.amber500,
-                              letterSpacing: 0.8,
-                              height: 1.1,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        VowlMascot(
+                          state: VowlMascotState.happy,
+                          size: 22.r,
+                          mascotId: user.vowlMascot,
+                          accessoryId: user.vowlEquippedAccessory,
+                        ),
+                        SizedBox(width: 5.w),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              mascotName,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 10.5.sp,
+                                fontWeight: FontWeight.w900,
+                                color: goldInk,
+                                letterSpacing: 0.6,
+                                height: 1.1,
+                              ),
                             ),
-                          ),
-                          Text(
-                            context.tr(
-                              'profile.mascot_buddy',
-                              fallback: 'BUDDY',
+                            Text(
+                              buddyLabel,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 10.5.sp,
+                                fontWeight: FontWeight.w800,
+                                color: tokens.textSecondary,
+                                letterSpacing: 0.5,
+                                height: 1.1,
+                              ),
                             ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 8.sp,
-                              fontWeight: FontWeight.w900,
-                              color: isDark
-                                  ? Colors.white70
-                                  : AppColors.slate600,
-                              letterSpacing: 0.6,
-                              height: 1.1,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -273,7 +319,6 @@ class ProfileHeader extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                // Clean circular progress indicator (Solid color, NO glow, NO gradient)
                 SizedBox(
                   width: 74.r,
                   height: 74.r,
@@ -316,37 +361,51 @@ class ProfileHeader extends StatelessWidget {
                       ),
                     ),
                   ),
-                Positioned(
+                PositionedDirectional(
                   bottom: 0,
-                  right: 0,
-                  child: ScaleButton(
-                    onTap: () {
-                      di.sl<HapticService>().light();
-                      onEditPhoto();
-                    },
-                    child: Container(
-                      padding: EdgeInsets.all(5.5.r),
-                      decoration: BoxDecoration(
-                        color: primaryAccent,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Theme.of(context).cardColor,
-                          width: 2.0,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.2),
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
+                  end: 0,
+                  child: Semantics(
+                    button: true,
+                    label: isPremium
+                        ? context.tr(
+                            'profile.edit_photo_premium',
+                            fallback: 'Edit premium profile photo',
+                          )
+                        : context.tr(
+                            'profile.edit_photo',
+                            fallback: 'Edit profile photo',
                           ),
-                        ],
-                      ),
-                      child: Icon(
-                        isPremium
-                            ? Icons.star_rounded
-                            : Icons.camera_alt_rounded,
-                        color: Colors.white,
-                        size: 11.r,
+                    child: ScaleButton(
+                      onTap: () {
+                        _safeLightHaptic();
+                        onEditPhoto();
+                      },
+                      child: Container(
+                        padding: EdgeInsets.all(5.5.r),
+                        decoration: BoxDecoration(
+                          color: isPremium
+                              ? AppColors.amber500
+                              : AppColors.indigo600,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Theme.of(context).cardColor,
+                            width: 2.0,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.2),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          isPremium
+                              ? Icons.star_rounded
+                              : Icons.camera_alt_rounded,
+                          color: isPremium ? AppColors.slate900 : Colors.white,
+                          size: 11.r,
+                        ),
                       ),
                     ),
                   ),
@@ -356,91 +415,85 @@ class ProfileHeader extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
 
-          // Symmetrically Centered Name inside a Sleek Identity Card with a Tiny Filled Brand-Color "EDIT" Pill
-          ScaleButton(
-            onTap: () {
-              di.sl<HapticService>().selection();
-              onEditName();
-            },
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 7.h),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.04)
-                    : AppColors.slate50,
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(
+          // Symmetrically Centered Name inside a Sleek Identity Card with "EDIT" Pill
+          Semantics(
+            button: true,
+            label: '$resolvedDisplayName, ${context.tr('common.edit', fallback: 'Edit')}',
+            child: ScaleButton(
+              onTap: () {
+                _safeSelectionHaptic();
+                onEditName();
+              },
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 7.h),
+                decoration: BoxDecoration(
                   color: isDark
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : AppColors.slate200,
-                  width: 1.0,
+                      ? Colors.white.withValues(alpha: 0.04)
+                      : AppColors.slate50,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.08)
+                        : AppColors.slate200,
+                    width: 1.0,
+                  ),
                 ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Flexible(
-                    fit: FlexFit.loose,
-                    child: AutoSizeText(
-                      (user.displayName != null &&
-                              user.displayName!.trim().isNotEmpty)
-                          ? user.displayName!.trim()
-                          : user.getSafeDisplayName(
-                              fallback: context.tr(
-                                'profile.default_name',
-                                fallback: 'Hero Explorer',
-                              ),
-                            ),
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      minFontSize: 13,
-                      stepGranularity: 0.5,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 20.sp,
-                        fontWeight: FontWeight.w900,
-                        color: Theme.of(context).colorScheme.onSurface,
-                        letterSpacing: -0.4,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      fit: FlexFit.loose,
+                      child: AutoSizeText(
+                        resolvedDisplayName,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        minFontSize: 13,
+                        stepGranularity: 0.5,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w900,
+                          color: tokens.textPrimary,
+                          letterSpacing: -0.4,
+                        ),
                       ),
                     ),
-                  ),
-                  SizedBox(width: 8.w),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 6.w,
-                      vertical: 2.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.indigo500,
-                      borderRadius: BorderRadius.circular(5.r),
-                    ),
-                    child: Text(
-                      context.tr('common.edit', fallback: 'EDIT').toUpperCase(),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 8.5.sp,
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
-                        letterSpacing: 0.8,
+                    SizedBox(width: 8.w),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 7.w,
+                        vertical: 2.5.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.indigo600,
+                        borderRadius: BorderRadius.circular(6.r),
+                      ),
+                      child: Text(
+                        context.tr('common.edit', fallback: 'EDIT').toUpperCase(),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 10.5.sp,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                          letterSpacing: 0.6,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
           SizedBox(height: 18.h),
 
-          // ── 3. Integrated Lower Progression Tray (Solid Brand Color, ZERO Gradients!) ──
+          // ── 3. Integrated Lower Progression Tray ──
           Divider(
             height: 1,
             thickness: 0.5,
-            color: isDark
-                ? Colors.white.withValues(alpha: 0.08)
-                : AppColors.slate200,
+            color: tokens.border,
           ),
           SizedBox(height: 12.h),
 
@@ -460,22 +513,26 @@ class ProfileHeader extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w700,
-                    color: isDark ? AppColors.slate400 : AppColors.slate600,
+                    color: tokens.textSecondary,
                   ),
                 ),
               ),
               SizedBox(width: 8.w),
-              Text(
-                context.tr(
-                  'profile.total_xp_compact',
-                  fallback: '{0} Total XP',
-                  args: ['${user.totalExp}'],
-                ),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? AppColors.slate400 : AppColors.slate600,
+              Flexible(
+                child: Text(
+                  context.tr(
+                    'profile.total_xp_compact',
+                    fallback: '{0} Total XP',
+                    args: ['${user.totalExp}'],
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w700,
+                    color: tokens.textSecondary,
+                  ),
                 ),
               ),
               SizedBox(width: 8.w),
@@ -485,7 +542,7 @@ class ProfileHeader extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w900,
-                  color: primaryAccent,
+                  color: accentInk,
                 ),
               ),
             ],

@@ -144,11 +144,21 @@ void main() {
         fallback: any(named: 'fallback'),
         args: any(named: 'args'),
       ),
-    ).thenAnswer(
-      (inv) =>
+    ).thenAnswer((inv) {
+      var res =
           inv.namedArguments[#fallback] as String? ??
-          inv.positionalArguments.first as String,
-    );
+          inv.positionalArguments.first as String;
+      final args = inv.namedArguments[#args] as List<String>?;
+      if (args != null && args.isNotEmpty) {
+        for (int i = 0; i < args.length; i++) {
+          res = res.replaceAll('{$i}', args[i]);
+        }
+        for (final arg in args) {
+          res = res.replaceFirst('{}', arg);
+        }
+      }
+      return res;
+    });
 
     when(
       () => mockAuthBloc.state,
@@ -230,6 +240,15 @@ void main() {
               },
             ),
             GoRoute(
+              path: '/levels',
+              builder: (context, state) {
+                final cat = state.uri.queryParameters['category'] ?? '';
+                final gameType = state.uri.queryParameters['gameType'] ?? '';
+                navigatedRoutes.add('/levels?category=$cat&gameType=$gameType');
+                return Scaffold(body: Text('Levels: $cat/$gameType'));
+              },
+            ),
+            GoRoute(
               path: '/library',
               builder: (context, state) {
                 navigatedRoutes.add('/library');
@@ -308,6 +327,7 @@ void main() {
         await tester.pump();
 
         expect(find.byType(HomeShimmerLoading), findsOneWidget);
+        expect(find.byType(ContinueLearningCardSkeleton), findsOneWidget);
         expect(find.byType(HomeHeroHeader), findsNothing);
       },
     );
@@ -416,6 +436,51 @@ void main() {
         verify(() => mockHapticService.selection()).called(1);
         expect(navigatedRoutes.length, 1);
         expect(navigatedRoutes.first, startsWith('/category-games?category='));
+      },
+    );
+
+    testWidgets(
+      'tapping ContinueLearningCard with recent quest subtype resumes directly to levels route',
+      (tester) async {
+        const activeUser = UserEntity(
+          id: 'user_active',
+          email: 'active@vowl.app',
+          displayName: 'Aria Stark',
+          currentStreak: 12,
+          totalExp: 3500,
+          completedLevels: {
+            'academicWord': [1, 2, 3],
+          },
+          recentActivities: [
+            {'type': 'quest', 'gameType': 'academicWord'},
+          ],
+        );
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(activeUser));
+        when(
+          () => mockLeaderboardRepo.getTopUsers(limit: any(named: 'limit')),
+        ).thenAnswer(
+          (_) async => Right(
+            LeaderboardResult(users: [activeUser], lastUpdated: DateTime.now()),
+          ),
+        );
+
+        await pumpHomeScreen(tester);
+
+        expect(find.text('Academic Word'), findsOneWidget);
+        expect(find.text('Lv.4'), findsOneWidget);
+
+        await tester.tap(
+          find.byType(ContinueLearningCard),
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          navigatedRoutes,
+          contains('/levels?category=vocabulary&gameType=academicWord'),
+        );
       },
     );
   });

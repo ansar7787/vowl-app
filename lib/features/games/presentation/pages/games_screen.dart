@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +9,7 @@ import 'package:haptic_feedback/haptic_feedback.dart';
 
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -21,20 +24,12 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/utils/toll_gate_helper.dart';
 import 'package:vowl/core/data/constants/curriculum_manifest.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/utils/category_games_logic.dart';
 import 'package:vowl/features/home/presentation/widgets/category_overworld/category_overworld_map.dart';
 import 'package:vowl/features/games/presentation/widgets/overworld_realms_sliver.dart';
-
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color colorffa000 = Color(0xFFFFA000);
-  static const Color colorc0c0c0 = Color(0xFFC0C0C0);
-  static const Color colorcd7f32 = Color(0xFFCD7F32);
-}
 
 // ---------------------------------------------------------------------------
 // Main GamesScreen (Quest Hub & Arena)
@@ -180,6 +175,20 @@ class _GamesScreenState extends State<GamesScreen> {
                         onRealmSelected: (cat) {
                           _triggerHaptic();
                           setState(() => _selectedCategory = cat);
+                          if (di.sl.isRegistered<ScrollController>(
+                            instanceName: 'games',
+                          )) {
+                            final ctrl = di.sl<ScrollController>(
+                              instanceName: 'games',
+                            );
+                            if (ctrl.hasClients && ctrl.offset > 400.h) {
+                              ctrl.animateTo(
+                                340.h,
+                                duration: const Duration(milliseconds: 280),
+                                curve: Curves.easeOutCubic,
+                              );
+                            }
+                          }
                         },
                       ),
                   ],
@@ -208,16 +217,18 @@ class _GamesAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isMidnight = context.isMidnight;
     final pillBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark
-              ? AppColors.midnightNavy.withValues(alpha: 0.92)
-              : Colors.white.withValues(alpha: 0.92));
-    final pillBorder = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
+        ? tokens.surface
+        : tokens.surface.withValues(alpha: 0.94);
+    final pillBorder = tokens.border;
+    final hubIconColor = isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
+    final coinIconColor =
+        isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final streakIconColor = isDark
+        ? const Color(0xFFF87171)
+        : const Color(0xFFDC2626);
 
     return SliverAppBar(
       backgroundColor: Colors.transparent,
@@ -232,7 +243,7 @@ class _GamesAppBar extends StatelessWidget {
         title: FittedBox(
           fit: BoxFit.scaleDown,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -262,12 +273,12 @@ class _GamesAppBar extends StatelessWidget {
                       Container(
                         padding: EdgeInsets.all(5.r),
                         decoration: BoxDecoration(
-                          color: AppColors.blue500.withValues(alpha: 0.15),
+                          color: hubIconColor.withValues(alpha: 0.15),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           Icons.sports_esports_rounded,
-                          color: AppColors.blue500,
+                          color: hubIconColor,
                           size: 14.r,
                         ),
                       ),
@@ -281,7 +292,7 @@ class _GamesAppBar extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 15.sp,
                           fontWeight: FontWeight.w900,
-                          color: isDark ? Colors.white : AppColors.slate900,
+                          color: tokens.textPrimary,
                           letterSpacing: 1.5,
                         ),
                       ),
@@ -292,42 +303,50 @@ class _GamesAppBar extends StatelessWidget {
                 SizedBox(width: 8.w),
 
                 // Live Coins Pill (Tap opens Treasury / Quest Coins screen)
-                ScaleButton(
-                  onTap: () {
-                    try {
-                      Haptics.vibrate(HapticsType.light);
-                    } catch (_) {}
-                    context.push(AppRouter.questCoinsRoute);
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 7.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: pillBg,
-                      borderRadius: BorderRadius.circular(20.r),
-                      border: Border.all(color: pillBorder, width: 1.0),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          LucideIcons.coins,
-                          color: AppColors.amber500,
-                          size: 14.r,
-                        ),
-                        SizedBox(width: 5.w),
-                        Text(
-                          '${user.coins}',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white : AppColors.slate900,
+                Semantics(
+                  button: true,
+                  label: context.tr(
+                    'home.coins_value_label',
+                    args: ['${user.coins}'],
+                    fallback: '${user.coins} coins',
+                  ),
+                  child: ScaleButton(
+                    onTap: () {
+                      try {
+                        Haptics.vibrate(HapticsType.light);
+                      } catch (_) {}
+                      context.push(AppRouter.questCoinsRoute);
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 7.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: pillBg,
+                        borderRadius: BorderRadius.circular(20.r),
+                        border: Border.all(color: pillBorder, width: 1.0),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            LucideIcons.coins,
+                            color: coinIconColor,
+                            size: 14.r,
                           ),
-                        ),
-                      ],
+                          SizedBox(width: 5.w),
+                          Text(
+                            '${user.coins}',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w900,
+                              color: tokens.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -335,42 +354,50 @@ class _GamesAppBar extends StatelessWidget {
                 SizedBox(width: 6.w),
 
                 // Live Streak Pill (Tap opens Streak Calendar)
-                ScaleButton(
-                  onTap: () {
-                    try {
-                      Haptics.vibrate(HapticsType.light);
-                    } catch (_) {}
-                    context.push(AppRouter.streakRoute);
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 7.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: pillBg,
-                      borderRadius: BorderRadius.circular(20.r),
-                      border: Border.all(color: pillBorder, width: 1.0),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.local_fire_department_rounded,
-                          color: AppColors.red500,
-                          size: 15.r,
-                        ),
-                        SizedBox(width: 4.w),
-                        Text(
-                          '${user.currentStreak}',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white : AppColors.slate900,
+                Semantics(
+                  button: true,
+                  label: context.tr(
+                    'adventure.motivation_streak',
+                    args: ['${user.currentStreak}'],
+                    fallback: '${user.currentStreak}-day streak',
+                  ),
+                  child: ScaleButton(
+                    onTap: () {
+                      try {
+                        Haptics.vibrate(HapticsType.light);
+                      } catch (_) {}
+                      context.push(AppRouter.streakRoute);
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 7.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: pillBg,
+                        borderRadius: BorderRadius.circular(20.r),
+                        border: Border.all(color: pillBorder, width: 1.0),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.local_fire_department_rounded,
+                            color: streakIconColor,
+                            size: 15.r,
                           ),
-                        ),
-                      ],
+                          SizedBox(width: 4.w),
+                          Text(
+                            '${user.currentStreak}',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w900,
+                              color: tokens.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -386,6 +413,34 @@ class _GamesAppBar extends StatelessWidget {
 // ---------------------------------------------------------------------------
 // 2. Quick Resume Hero Card (Kills 5-Tap Friction with 1-Tap Play)
 // ---------------------------------------------------------------------------
+
+Color _accessibleCategoryAccent(Color base, bool isDark) {
+  final hsl = HSLColor.fromColor(base);
+  if (isDark) {
+    return hsl
+        .withLightness(math.max(hsl.lightness, 0.72))
+        .withSaturation(math.min(hsl.saturation, 0.85))
+        .toColor();
+  }
+  return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
+}
+
+int _countValidCleared(List<int> completed, int maxLevels) {
+  if (maxLevels <= 0 || completed.isEmpty) return 0;
+  return completed.where((l) => l >= 1 && l <= maxLevels).toSet().length;
+}
+
+int _resolveNextQuestLevel(List<int> completed, int maxLevels) {
+  if (maxLevels <= 0 || completed.isEmpty) return 1;
+  final valid = completed.where((l) => l >= 1 && l <= maxLevels).toSet();
+  if (valid.isEmpty) return 1;
+  final highest = valid.reduce(math.max);
+  if (highest < maxLevels) return highest + 1;
+  for (int level = 1; level <= maxLevels; level++) {
+    if (!valid.contains(level)) return level;
+  }
+  return maxLevels;
+}
 
 class _QuickResumeInfo {
   final GameSubtype subtype;
@@ -406,26 +461,43 @@ class _QuickResumeInfo {
     GameSubtype? bestSubtype;
     int highestCleared = -1;
 
-    // Prioritize an in-progress game (started but not mastered)
-    for (final type in QuestType.values) {
-      for (final s in type.subtypes) {
-        if (s.isLegacy) continue;
-        final cleared = user.completedLevels[s.name]?.length ?? 0;
-        final maxL = CurriculumManifest.getLevels(s.name);
-        if (cleared > 0 && cleared < maxL && cleared > highestCleared) {
-          highestCleared = cleared;
-          bestSubtype = s;
+    // 1. Honor the most recent unmastered quest from user.recentActivities
+    for (final activity in user.recentActivities) {
+      if (activity['type'] != 'quest') continue;
+      final gameTypeRaw = (activity['gameType'] as String?)?.trim();
+      if (gameTypeRaw == null || gameTypeRaw.isEmpty) continue;
+      final normalized = gameTypeRaw.toLowerCase();
+
+      GameSubtype? candidate;
+      for (final s in GameSubtype.values) {
+        if (!s.isLegacy && s.name.toLowerCase() == normalized) {
+          candidate = s;
+          break;
         }
+      }
+      if (candidate == null) continue;
+
+      final maxL = CurriculumManifest.getLevels(candidate.name);
+      final completed = user.completedLevels[candidate.name] ?? const <int>[];
+      final validCleared = _countValidCleared(completed, maxL);
+      if (maxL > 0 && validCleared < maxL) {
+        bestSubtype = candidate;
+        break;
       }
     }
 
-    // Fallback 1: Any started game
+    // 2. Otherwise prioritize an in-progress game (started but not mastered)
     if (bestSubtype == null) {
       for (final type in QuestType.values) {
         for (final s in type.subtypes) {
           if (s.isLegacy) continue;
-          final cleared = user.completedLevels[s.name]?.length ?? 0;
-          if (cleared > highestCleared) {
+          final maxL = CurriculumManifest.getLevels(s.name);
+          final completed = user.completedLevels[s.name] ?? const <int>[];
+          final cleared = _countValidCleared(completed, maxL);
+          if (maxL > 0 &&
+              cleared > 0 &&
+              cleared < maxL &&
+              cleared > highestCleared) {
             highestCleared = cleared;
             bestSubtype = s;
           }
@@ -433,23 +505,41 @@ class _QuickResumeInfo {
       }
     }
 
-    // Fallback 2: Default for brand new learners
+    // 3. Fallback: Any started game (only when user has completed levels)
+    if (bestSubtype == null) {
+      for (final type in QuestType.values) {
+        for (final s in type.subtypes) {
+          if (s.isLegacy) continue;
+          final maxL = CurriculumManifest.getLevels(s.name);
+          final completed = user.completedLevels[s.name] ?? const <int>[];
+          final cleared = _countValidCleared(completed, maxL);
+          if (cleared > 0 && cleared > highestCleared) {
+            highestCleared = cleared;
+            bestSubtype = s;
+          }
+        }
+      }
+    }
+
+    // 4. Default for brand new learners
     bestSubtype ??= GameSubtype.sentenceBuilder;
 
-    final cleared = user.completedLevels[bestSubtype.name]?.length ?? 0;
-    final maxL = CurriculumManifest.getLevels(bestSubtype.name);
-    final activeLevel = (cleared >= maxL ? maxL : cleared + 1).clamp(
-      1,
-      maxL > 0 ? maxL : 20,
-    );
-    final progress = maxL > 0 ? (cleared / maxL).clamp(0.0, 1.0) : 0.0;
+    final rawMax = CurriculumManifest.getLevels(bestSubtype.name);
+    final effectiveMax = rawMax > 0 ? rawMax : 20;
+    final completed = user.completedLevels[bestSubtype.name] ?? const <int>[];
+    final validCleared = _countValidCleared(completed, effectiveMax);
+    final activeLevel = _resolveNextQuestLevel(
+      completed,
+      effectiveMax,
+    ).clamp(1, effectiveMax);
+    final progress = (validCleared / effectiveMax).clamp(0.0, 1.0);
     final category = GameHelper.getCategoryForSubtype(bestSubtype);
 
     return _QuickResumeInfo(
       subtype: bestSubtype,
       category: category,
       activeLevel: activeLevel,
-      maxLevels: maxL > 0 ? maxL : 20,
+      maxLevels: effectiveMax,
       progress: progress,
     );
   }
@@ -463,23 +553,27 @@ class _QuickResumeHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final info = _QuickResumeInfo.resolve(user);
     final metadata = GameHelper.getGameMetadata(info.subtype, isDark: isDark);
-    final color = metadata.color;
+    final baseColor = CategoryColors.forCategory(info.category);
+    final accentColor = _accessibleCategoryAccent(baseColor, isDark);
+    final ctaTextColor = CategoryColors.onColor(info.category);
     final isTollGate = TollGateHelper.isTollGate(
       user: user,
       gameType: info.subtype.name,
       level: info.activeLevel,
     );
 
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
+    final ctaLabel = isTollGate
+        ? context.tr('toll_gate.unlock_short', fallback: 'UNLOCK')
+        : (info.progress > 0
+              ? context.tr('game.continue_button', fallback: 'PLAY')
+              : context.tr('games.start_play', fallback: 'PLAY'));
+
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -488,297 +582,335 @@ class _QuickResumeHeroCard extends StatelessWidget {
         AppSpacing.screen,
         8.h,
       ),
-      child: ScaleButton(
-        onTap: () {
-          try {
-            Haptics.vibrate(HapticsType.light);
-          } catch (_) {}
-          context.push(
-            '${AppRouter.levelsRoute}?category=${Uri.encodeQueryComponent(info.category)}&gameType=${Uri.encodeQueryComponent(info.subtype.name)}',
-          );
-        },
-        child: Container(
-          decoration: BoxDecoration(
-            color: cardBg,
-            borderRadius: BorderRadius.circular(24.r),
-            border: Border.all(color: borderColor, width: 1.0),
-            boxShadow: [
-              BoxShadow(
-                color: color.withValues(alpha: isDark ? 0.15 : 0.06),
-                blurRadius: 18,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24.r),
-            child: Stack(
-              children: [
-                // Subtle ambient glow behind the top-right circle
-                Positioned(
-                  right: -15.w,
-                  top: -15.h,
-                  child: Container(
-                    width: 110.r,
-                    height: 110.r,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: color.withValues(alpha: isDark ? 0.14 : 0.08),
+      child: Semantics(
+        button: true,
+        label:
+            '${metadata.title}, ${context.tr('games.level_label_short', args: [info.activeLevel.toString()], fallback: 'Level ${info.activeLevel}')} / ${info.maxLevels}',
+        child: ScaleButton(
+          onTap: () {
+            try {
+              Haptics.vibrate(HapticsType.light);
+            } catch (_) {}
+            context.push(
+              '${AppRouter.levelsRoute}?category=${Uri.encodeQueryComponent(info.category)}&gameType=${Uri.encodeQueryComponent(info.subtype.name)}',
+            );
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              color: cardBg,
+              borderRadius: BorderRadius.circular(22.r),
+              border: Border.all(color: borderColor, width: 1.0),
+              boxShadow: [
+                BoxShadow(
+                  color: baseColor.withValues(alpha: isDark ? 0.14 : 0.06),
+                  blurRadius: 18,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(22.r),
+              child: Stack(
+                children: [
+                  // Subtle ambient glow behind the top-end circle
+                  PositionedDirectional(
+                    end: -15.w,
+                    top: -15.h,
+                    child: ExcludeSemantics(
+                      child: Container(
+                        width: 110.r,
+                        height: 110.r,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: baseColor.withValues(
+                            alpha: isDark ? 0.14 : 0.08,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(AppSpacing.cardSpacious),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Top Row: Info on Left, Resumed Game Icon in Top-Right Circle
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // QUICK RESUME Tag
-                                Container(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 8.w,
-                                    vertical: 3.5.h,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: color.withValues(alpha: 0.15),
-                                    borderRadius: BorderRadius.circular(8.r),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        LucideIcons.playCircle,
-                                        size: 11.r,
-                                        color: color,
-                                      ),
-                                      SizedBox(width: 4.w),
-                                      Text(
-                                        context.tr(
-                                          'games.quick_resume',
-                                          fallback: 'QUICK RESUME',
-                                        ),
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 9.sp,
-                                          fontWeight: FontWeight.w900,
-                                          color: color,
-                                          letterSpacing: 1.0,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(height: 8.h),
-                                // Game Title
-                                Text(
-                                  metadata.title,
-                                  maxLines: 2,
-                                  softWrap: true,
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 18.sp,
-                                    fontWeight: FontWeight.w900,
-                                    color: isDark
-                                        ? Colors.white
-                                        : AppColors.slate900,
-                                    letterSpacing: -0.2,
-                                  ),
-                                ),
-                                SizedBox(height: 2.h),
-                                // Category Name
-                                Text(
-                                  metadata.categoryName,
-                                  maxLines: 2,
-                                  softWrap: true,
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.w600,
-                                    color: color,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(width: 12.w),
-                          // Top-right circular design displaying the resumed game icon
-                          Container(
-                            width: 48.r,
-                            height: 48.r,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: color.withValues(
-                                alpha: isDark ? 0.22 : 0.12,
-                              ),
-                              border: Border.all(
-                                color: color.withValues(
-                                  alpha: isDark ? 0.40 : 0.25,
-                                ),
-                                width: 1.5,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: color.withValues(
-                                    alpha: isDark ? 0.20 : 0.10,
-                                  ),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: Center(
-                              child: Icon(
-                                metadata.icon,
-                                color: color,
-                                size: 24.r,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      SizedBox(height: 16.h),
-
-                      // Bottom Row: Level text on top, Progress bar underneath & 1-Tap Play CTA
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Progress count placed on top of the progress bar
-                                Text(
-                                  '${context.tr('level_label_short', args: [info.activeLevel.toString()], fallback: 'Level ${info.activeLevel}')} / ${info.maxLevels}',
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 11.sp,
-                                    fontWeight: FontWeight.w700,
-                                    color: isDark
-                                        ? Colors.white60
-                                        : AppColors.slate500,
-                                  ),
-                                ),
-                                SizedBox(height: 6.h),
-                                // Progress bar underneath the text
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(4.r),
-                                  child: LinearProgressIndicator(
-                                    value: info.progress.clamp(0.04, 1.0),
-                                    minHeight: 6.h,
-                                    backgroundColor: color.withValues(
-                                      alpha: 0.12,
+                  Padding(
+                    padding: EdgeInsets.all(AppSpacing.cardSpacious),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Top Row: Info on Start, Resumed Game Icon in Top-End Circle
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // QUICK RESUME Tag
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 8.w,
+                                      vertical: 3.5.h,
                                     ),
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      color,
+                                    decoration: BoxDecoration(
+                                      color: baseColor.withValues(
+                                        alpha: isDark ? 0.22 : 0.12,
+                                      ),
+                                      borderRadius: BorderRadius.circular(8.r),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          LucideIcons.playCircle,
+                                          size: 12.r,
+                                          color: accentColor,
+                                        ),
+                                        SizedBox(width: 4.w),
+                                        Flexible(
+                                          child: Text(
+                                            context.tr(
+                                              'games.quick_resume',
+                                              fallback: 'QUICK RESUME',
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontFamily: 'Outfit',
+                                              fontSize: 10.5.sp,
+                                              fontWeight: FontWeight.w900,
+                                              color: accentColor,
+                                              letterSpacing: 0.9,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(width: 16.w),
-                          // 1-Tap Play / Toll Gate Unlock Button
-                          ScaleButton(
-                            onTap: () {
-                              try {
-                                Haptics.vibrate(HapticsType.medium);
-                              } catch (_) {}
-                              if (TollGateHelper.handleTollGateIfNeeded(
-                                context: context,
-                                user: user,
-                                gameType: info.subtype.name,
-                                level: info.activeLevel,
-                              )) {
-                                return;
-                              }
-                              context.push(
-                                '/game?category=${Uri.encodeQueryComponent(info.category)}&gameType=${Uri.encodeQueryComponent(info.subtype.name)}&level=${info.activeLevel}',
-                              );
-                            },
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 16.w,
-                                vertical: 9.h,
+                                  SizedBox(height: 8.h),
+                                  // Game Title
+                                  Text(
+                                    metadata.title,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 18.sp,
+                                      fontWeight: FontWeight.w900,
+                                      color: tokens.textPrimary,
+                                      letterSpacing: -0.2,
+                                    ),
+                                  ),
+                                  SizedBox(height: 2.h),
+                                  // Category Name
+                                  Text(
+                                    metadata.categoryName,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w700,
+                                      color: accentColor,
+                                    ),
+                                  ),
+                                ],
                               ),
+                            ),
+                            SizedBox(width: 12.w),
+                            // Top-end circular design displaying the resumed game icon
+                            Container(
+                              width: 48.r,
+                              height: 48.r,
                               decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: isTollGate
-                                      ? [
-                                          AppColors.amber500,
-                                          const Color(0xFFD97706),
-                                        ]
-                                      : [
-                                          color,
-                                          color.withValues(alpha: 0.85),
-                                        ],
+                                shape: BoxShape.circle,
+                                color: baseColor.withValues(
+                                  alpha: isDark ? 0.22 : 0.12,
                                 ),
-                                borderRadius: BorderRadius.circular(14.r),
+                                border: Border.all(
+                                  color: accentColor.withValues(
+                                    alpha: isDark ? 0.40 : 0.25,
+                                  ),
+                                  width: 1.5,
+                                ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: (isTollGate
-                                            ? AppColors.amber500
-                                            : color)
-                                        .withValues(alpha: 0.35),
+                                    color: baseColor.withValues(
+                                      alpha: isDark ? 0.20 : 0.10,
+                                    ),
                                     blurRadius: 10,
                                     offset: const Offset(0, 3),
                                   ),
                                 ],
                               ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
+                              child: Center(
+                                child: Icon(
+                                  metadata.icon,
+                                  color: accentColor,
+                                  size: 24.r,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        SizedBox(height: 16.h),
+
+                        // Bottom Row: Level text on top, Progress bar underneath & 1-Tap Play CTA
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Icon(
-                                    isTollGate
-                                        ? Icons.lock_rounded
-                                        : Icons.play_arrow_rounded,
-                                    color: Colors.white,
-                                    size: 16.r,
-                                  ),
-                                  SizedBox(width: 4.w),
+                                  // Progress count placed on top of the progress bar
                                   Text(
-                                    isTollGate
-                                        ? context.tr(
-                                            'toll_gate.unlock_short',
-                                            fallback: 'UNLOCK',
-                                          )
-                                        : context.tr(
-                                            'game.continue_button',
-                                            fallback: 'PLAY',
-                                          ),
+                                    '${context.tr('games.level_label_short', args: [info.activeLevel.toString()], fallback: 'Level ${info.activeLevel}')} / ${info.maxLevels}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 13.sp,
-                                      fontWeight: FontWeight.w900,
-                                      color: Colors.white,
-                                      letterSpacing: 0.8,
+                                      fontSize: 11.sp,
+                                      fontWeight: FontWeight.w700,
+                                      color: tokens.textSecondary,
                                     ),
                                   ),
-                                  if (isTollGate) ...[
-                                    SizedBox(width: 4.w),
-                                    Icon(
-                                      Icons.vpn_key_rounded,
-                                      color: Colors.white,
-                                      size: 14.r,
+                                  SizedBox(height: 6.h),
+                                  // Progress bar underneath the text
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(4.r),
+                                    child: LinearProgressIndicator(
+                                      value: info.progress <= 0
+                                          ? 0.0
+                                          : info.progress.clamp(0.04, 1.0),
+                                      minHeight: 6.h,
+                                      backgroundColor: isDark
+                                          ? Colors.white.withValues(alpha: 0.12)
+                                          : AppColors.slate200,
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                        accentColor,
+                                      ),
                                     ),
-                                  ],
+                                  ),
                                 ],
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                            SizedBox(width: 16.w),
+                            // 1-Tap Play / Toll Gate Unlock Button
+                            Semantics(
+                              button: true,
+                              label: '$ctaLabel ${metadata.title}',
+                              child: ScaleButton(
+                                onTap: () {
+                                  try {
+                                    Haptics.vibrate(HapticsType.medium);
+                                  } catch (_) {}
+                                  if (TollGateHelper.handleTollGateIfNeeded(
+                                    context: context,
+                                    user: user,
+                                    gameType: info.subtype.name,
+                                    level: info.activeLevel,
+                                  )) {
+                                    return;
+                                  }
+                                  context.push(
+                                    '/game?category=${Uri.encodeQueryComponent(info.category)}&gameType=${Uri.encodeQueryComponent(info.subtype.name)}&level=${info.activeLevel}',
+                                  );
+                                },
+                                child: Container(
+                                  constraints: BoxConstraints(minHeight: 40.h),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w,
+                                    vertical: 9.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: isTollGate
+                                          ? const [
+                                              Color(0xFFFBBF24),
+                                              Color(0xFFF59E0B),
+                                            ]
+                                          : info.category == 'eliteMastery'
+                                          ? const [
+                                              Color(0xFFFBBF24),
+                                              Color(0xFFF59E0B),
+                                            ]
+                                          : [
+                                              baseColor,
+                                              CategoryColors.darkVariant(
+                                                info.category,
+                                              ),
+                                            ],
+                                    ),
+                                    borderRadius: BorderRadius.circular(14.r),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color:
+                                            (isTollGate
+                                                    ? AppColors.amber500
+                                                    : baseColor)
+                                                .withValues(alpha: 0.35),
+                                        blurRadius: 10,
+                                        offset: const Offset(0, 3),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      if (isTollGate)
+                                        Icon(
+                                          Icons.lock_rounded,
+                                          color: AppColors.slate900,
+                                          size: 16.r,
+                                        )
+                                      else
+                                        Transform.flip(
+                                          flipX: isRtl,
+                                          child: Icon(
+                                            Icons.play_arrow_rounded,
+                                            color:
+                                                info.category == 'eliteMastery'
+                                                ? AppColors.slate900
+                                                : ctaTextColor,
+                                            size: 16.r,
+                                          ),
+                                        ),
+                                      SizedBox(width: 4.w),
+                                      Text(
+                                        ctaLabel,
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: 13.sp,
+                                          fontWeight: FontWeight.w900,
+                                          color:
+                                              (isTollGate ||
+                                                  info.category ==
+                                                      'eliteMastery')
+                                              ? AppColors.slate900
+                                              : ctaTextColor,
+                                          letterSpacing: 0.8,
+                                        ),
+                                      ),
+                                      if (isTollGate) ...[
+                                        SizedBox(width: 4.w),
+                                        Icon(
+                                          Icons.vpn_key_rounded,
+                                          color: AppColors.slate900,
+                                          size: 14.r,
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -834,29 +966,29 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
 
   @override
   Widget build(BuildContext context) {
-    final isMidnight =
-        widget.isDark &&
-        Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (widget.isDark ? const Color(0xFF131A29) : Colors.white);
-    final cardBorder = isMidnight
-        ? AppColors.indigo500.withValues(alpha: 0.25)
-        : (widget.isDark
-              ? AppColors.indigo500.withValues(alpha: 0.20)
-              : AppColors.indigo500.withValues(alpha: 0.16));
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final cardBorder = widget.isDark
+        ? AppColors.indigo400.withValues(alpha: 0.25)
+        : AppColors.indigo500.withValues(alpha: 0.18);
     final secondaryBg = widget.isDark
-        ? AppColors.indigo950.withValues(alpha: 0.35)
-        : AppColors.indigo50.withValues(alpha: 0.70);
+        ? AppColors.indigo950.withValues(alpha: 0.40)
+        : AppColors.indigo50.withValues(alpha: 0.80);
     final secondaryBorder = widget.isDark
-        ? AppColors.indigo400.withValues(alpha: 0.22)
-        : AppColors.indigo500.withValues(alpha: 0.20);
+        ? AppColors.indigo400.withValues(alpha: 0.28)
+        : AppColors.indigo500.withValues(alpha: 0.22);
     final secondaryTextColor = widget.isDark
         ? Colors.white
-        : AppColors.indigo600;
+        : const Color(0xFF4338CA);
     final secondaryIconColor = widget.isDark
-        ? AppColors.indigo400
-        : AppColors.indigo500;
+        ? const Color(0xFFA5B4FC)
+        : AppColors.indigo600;
+    final winColor = widget.isDark
+        ? AppColors.goldLight
+        : AppColors.goldInk;
+    final xpColor = widget.isDark
+        ? const Color(0xFFA5B4FC)
+        : AppColors.indigo600;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -868,23 +1000,25 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
       child: Container(
         decoration: BoxDecoration(
           color: cardBg,
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(22.r),
           border: Border.all(color: cardBorder, width: 1.0),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(22.r),
           child: Stack(
             children: [
-              Positioned(
-                right: -10.w,
+              PositionedDirectional(
+                end: -10.w,
                 top: -10.h,
-                child: Container(
-                  width: 80.r,
-                  height: 80.r,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.indigo500.withValues(
-                      alpha: widget.isDark ? 0.08 : 0.04,
+                child: ExcludeSemantics(
+                  child: Container(
+                    width: 80.r,
+                    height: 80.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.indigo500.withValues(
+                        alpha: widget.isDark ? 0.10 : 0.05,
+                      ),
                     ),
                   ),
                 ),
@@ -913,9 +1047,7 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                           child: Center(
                             child: Icon(
                               LucideIcons.swords,
-                              color: widget.isDark
-                                  ? AppColors.indigo400
-                                  : AppColors.indigo500,
+                              color: secondaryIconColor,
                               size: 22.r,
                             ),
                           ),
@@ -926,6 +1058,7 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Expanded(
                                     child: Wrap(
@@ -945,9 +1078,7 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                                             fontFamily: 'Outfit',
                                             fontSize: 15.sp,
                                             fontWeight: FontWeight.w900,
-                                            color: widget.isDark
-                                                ? Colors.white
-                                                : AppColors.slate900,
+                                            color: tokens.textPrimary,
                                           ),
                                         ),
                                         ArenaRankBadge.fromWins(
@@ -958,47 +1089,62 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                                     ),
                                   ),
                                   SizedBox(width: 8.w),
-                                  Container(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 7.w,
-                                      vertical: 2.5.h,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.amber500.withValues(
-                                        alpha: 0.14,
+                                  Flexible(
+                                    flex: 0,
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 7.w,
+                                        vertical: 2.5.h,
                                       ),
-                                      borderRadius: BorderRadius.circular(6.r),
-                                      border: Border.all(
-                                        color: AppColors.amber500.withValues(
-                                          alpha: 0.30,
+                                      decoration: BoxDecoration(
+                                        color: widget.isDark
+                                            ? AppColors.goldSolid.withValues(
+                                                alpha: 0.16,
+                                              )
+                                            : const Color(0xFFFEF9C3),
+                                        borderRadius: BorderRadius.circular(
+                                          6.r,
                                         ),
-                                        width: 0.8,
+                                        border: Border.all(
+                                          color: widget.isDark
+                                              ? winColor.withValues(alpha: 0.35)
+                                              : AppColors.goldSolid.withValues(
+                                                  alpha: 0.55,
+                                                ),
+                                          width: 0.8,
+                                        ),
                                       ),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Text(
-                                          'WIN 50🪙',
-                                          style: TextStyle(
-                                            fontFamily: 'Outfit',
-                                            fontSize: 9.5.sp,
-                                            fontWeight: FontWeight.w900,
-                                            color: AppColors.amber500,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            'WIN 50',
+                                            style: TextStyle(
+                                              fontFamily: 'Outfit',
+                                              fontSize: 10.5.sp,
+                                              fontWeight: FontWeight.w900,
+                                              color: winColor,
+                                            ),
                                           ),
-                                        ),
-                                        Text(
-                                          ' +5 XP',
-                                          style: TextStyle(
-                                            fontFamily: 'Outfit',
-                                            fontSize: 9.5.sp,
-                                            fontWeight: FontWeight.w800,
+                                          SizedBox(width: 3.w),
+                                          Icon(
+                                            LucideIcons.coins,
+                                            size: 11.sp,
                                             color: widget.isDark
-                                                ? AppColors.indigo400
-                                                : AppColors.indigo500,
+                                                ? AppColors.goldLight
+                                                : AppColors.goldSolid,
                                           ),
-                                        ),
-                                      ],
+                                          Text(
+                                            ' +5 XP',
+                                            style: TextStyle(
+                                              fontFamily: 'Outfit',
+                                              fontSize: 10.5.sp,
+                                              fontWeight: FontWeight.w800,
+                                              color: xpColor,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -1016,9 +1162,7 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                                   fontFamily: 'Outfit',
                                   fontSize: 11.5.sp,
                                   fontWeight: FontWeight.w500,
-                                  color: widget.isDark
-                                      ? AppColors.slate400
-                                      : AppColors.slate600,
+                                  color: tokens.textSecondary,
                                 ),
                               ),
                             ],
@@ -1035,64 +1179,74 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                         // 1. Primary Quick Match Battle CTA
                         Expanded(
                           flex: 5,
-                          child: ScaleButton(
-                            onTap: _isLoading ? null : _startQuickMatch,
-                            child: Container(
-                              height: 36.h,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    AppColors.indigo500,
-                                    AppColors.indigo600,
+                          child: Semantics(
+                            button: true,
+                            label: 'Battle 30 coins 1v1 Duel',
+                            child: ScaleButton(
+                              onTap: _isLoading ? null : _startQuickMatch,
+                              child: Container(
+                                constraints: BoxConstraints(minHeight: 40.h),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      AppColors.indigo600,
+                                      Color(0xFF4338CA),
+                                    ],
+                                  ),
+                                  borderRadius: BorderRadius.circular(10.r),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.indigo600.withValues(
+                                        alpha: 0.35,
+                                      ),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 2),
+                                    ),
                                   ],
                                 ),
-                                borderRadius: BorderRadius.circular(10.r),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.indigo500.withValues(
-                                      alpha: 0.35,
-                                    ),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: _isLoading
-                                  ? const VowlMicroLoader(
-                                      color: Colors.white,
-                                      size: 14,
-                                    )
-                                  : FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 6.w,
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              LucideIcons.swords,
-                                              size: 14.r,
-                                              color: Colors.white,
-                                            ),
-                                            SizedBox(width: 5.w),
-                                            Text(
-                                              'Battle 30🪙',
-                                              style: TextStyle(
-                                                fontFamily: 'Outfit',
-                                                fontSize: 11.5.sp,
-                                                fontWeight: FontWeight.w800,
+                                child: _isLoading
+                                    ? const VowlMicroLoader(
+                                        color: Colors.white,
+                                        size: 14,
+                                      )
+                                    : FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Padding(
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 6.w,
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Icon(
+                                                LucideIcons.swords,
+                                                size: 14.r,
                                                 color: Colors.white,
-                                                letterSpacing: 0.2,
                                               ),
-                                            ),
-                                          ],
+                                              SizedBox(width: 5.w),
+                                              Text(
+                                                'Battle 30',
+                                                style: TextStyle(
+                                                  fontFamily: 'Outfit',
+                                                  fontSize: 11.5.sp,
+                                                  fontWeight: FontWeight.w800,
+                                                  color: Colors.white,
+                                                  letterSpacing: 0.2,
+                                                ),
+                                              ),
+                                              SizedBox(width: 4.w),
+                                              Icon(
+                                                LucideIcons.coins,
+                                                size: 12.r,
+                                                color: AppColors.gold,
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ),
-                                    ),
+                              ),
                             ),
                           ),
                         ),
@@ -1100,41 +1254,46 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                         // 2. Join Code Button
                         Expanded(
                           flex: 4,
-                          child: ScaleButton(
-                            onTap: _showJoinRoomDialog,
-                            child: Container(
-                              height: 36.h,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: secondaryBg,
-                                borderRadius: BorderRadius.circular(10.r),
-                                border: Border.all(color: secondaryBorder),
-                              ),
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 6.w,
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        LucideIcons.keyRound,
-                                        size: 13.r,
-                                        color: secondaryIconColor,
-                                      ),
-                                      SizedBox(width: 4.w),
-                                      Text(
-                                        'Join Code',
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 11.sp,
-                                          fontWeight: FontWeight.w700,
-                                          color: secondaryTextColor,
+                          child: Semantics(
+                            button: true,
+                            label: 'Join 1v1 Duel by Code',
+                            child: ScaleButton(
+                              onTap: _showJoinRoomDialog,
+                              child: Container(
+                                constraints: BoxConstraints(minHeight: 40.h),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: secondaryBg,
+                                  borderRadius: BorderRadius.circular(10.r),
+                                  border: Border.all(color: secondaryBorder),
+                                ),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 6.w,
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          LucideIcons.keyRound,
+                                          size: 13.r,
+                                          color: secondaryIconColor,
                                         ),
-                                      ),
-                                    ],
+                                        SizedBox(width: 4.w),
+                                        Text(
+                                          'Join Code',
+                                          style: TextStyle(
+                                            fontFamily: 'Outfit',
+                                            fontSize: 11.sp,
+                                            fontWeight: FontWeight.w700,
+                                            color: secondaryTextColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -1145,41 +1304,46 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                         // 3. Invite Friend Button
                         Expanded(
                           flex: 3,
-                          child: ScaleButton(
-                            onTap: _isLoading ? null : _createDuelInvite,
-                            child: Container(
-                              height: 36.h,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: secondaryBg,
-                                borderRadius: BorderRadius.circular(10.r),
-                                border: Border.all(color: secondaryBorder),
-                              ),
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 6.w,
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        LucideIcons.userPlus,
-                                        size: 13.r,
-                                        color: secondaryIconColor,
-                                      ),
-                                      SizedBox(width: 4.w),
-                                      Text(
-                                        'Invite',
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 11.sp,
-                                          fontWeight: FontWeight.w700,
-                                          color: secondaryTextColor,
+                          child: Semantics(
+                            button: true,
+                            label: 'Invite friend to 1v1 Duel',
+                            child: ScaleButton(
+                              onTap: _isLoading ? null : _createDuelInvite,
+                              child: Container(
+                                constraints: BoxConstraints(minHeight: 40.h),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: secondaryBg,
+                                  borderRadius: BorderRadius.circular(10.r),
+                                  border: Border.all(color: secondaryBorder),
+                                ),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 6.w,
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          LucideIcons.userPlus,
+                                          size: 13.r,
+                                          color: secondaryIconColor,
                                         ),
-                                      ),
-                                    ],
+                                        SizedBox(width: 4.w),
+                                        Text(
+                                          'Invite',
+                                          style: TextStyle(
+                                            fontFamily: 'Outfit',
+                                            fontSize: 11.sp,
+                                            fontWeight: FontWeight.w700,
+                                            color: secondaryTextColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -1212,18 +1376,21 @@ class _CurriculumMasteryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Calculate total levels cleared across all non-legacy syllabus games
-    int totalCleared = user.totalLevelsCompleted;
-    if (totalCleared == 0) {
-      for (final type in QuestType.values) {
-        for (final s in type.subtypes) {
-          if (s.isLegacy) continue;
-          totalCleared += (user.completedLevels[s.name]?.length ?? 0);
-        }
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+
+    // Calculate valid non-legacy syllabus levels cleared cleanly (deduplicated)
+    int totalCleared = 0;
+    for (final type in QuestType.values) {
+      for (final s in type.subtypes) {
+        if (s.isLegacy) continue;
+        final maxL = CurriculumManifest.getLevels(s.name);
+        final completed = user.completedLevels[s.name] ?? const <int>[];
+        totalCleared += _countValidCleared(completed, maxL);
       }
     }
 
-    // Determine current authentic Vowl mastery tier
+    // Determine current authentic Vowl mastery tier with WCAG-AA contrast colors
     final String tierName;
     final String badgeEmoji;
     final Color tierColor;
@@ -1235,7 +1402,7 @@ class _CurriculumMasteryCard extends StatelessWidget {
     if (totalCleared < 25) {
       tierName = context.tr('adventure.tier_beginner', fallback: 'Beginner');
       badgeEmoji = '🥉';
-      tierColor = AppColors.amber500;
+      tierColor = isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C);
       tierMin = 0;
       tierMax = 25;
       nextTierName = context.tr('adventure.tier_novice', fallback: 'Novice');
@@ -1243,7 +1410,7 @@ class _CurriculumMasteryCard extends StatelessWidget {
     } else if (totalCleared < 75) {
       tierName = context.tr('adventure.tier_novice', fallback: 'Novice');
       badgeEmoji = '🥈';
-      tierColor = _LocalPalette.colorc0c0c0;
+      tierColor = isDark ? AppColors.slate200 : AppColors.slate600;
       tierMin = 25;
       tierMax = 75;
       nextTierName = context.tr('adventure.tier_adept', fallback: 'Adept');
@@ -1251,7 +1418,7 @@ class _CurriculumMasteryCard extends StatelessWidget {
     } else if (totalCleared < 150) {
       tierName = context.tr('adventure.tier_adept', fallback: 'Adept');
       badgeEmoji = '🥇';
-      tierColor = AppColors.gold;
+      tierColor = isDark ? AppColors.goldLight : AppColors.goldSolid;
       tierMin = 75;
       tierMax = 150;
       nextTierName = context.tr('adventure.tier_expert', fallback: 'Expert');
@@ -1259,7 +1426,7 @@ class _CurriculumMasteryCard extends StatelessWidget {
     } else if (totalCleared < 300) {
       tierName = context.tr('adventure.tier_expert', fallback: 'Expert');
       badgeEmoji = '💎';
-      tierColor = const Color(0xFF38BDF8);
+      tierColor = isDark ? const Color(0xFF38BDF8) : const Color(0xFF0369A1);
       tierMin = 150;
       tierMax = 300;
       nextTierName = context.tr('adventure.tier_master', fallback: 'Master');
@@ -1267,28 +1434,30 @@ class _CurriculumMasteryCard extends StatelessWidget {
     } else {
       tierName = context.tr('adventure.tier_master', fallback: 'Master');
       badgeEmoji = '👑';
-      tierColor = const Color(0xFFA855F7);
+      tierColor = isDark ? const Color(0xFFC084FC) : const Color(0xFF7E22CE);
       tierMin = 300;
       tierMax = 500;
-      nextTierName = '';
-      nextTierEmoji = '';
+      nextTierName = '500';
+      nextTierEmoji = '👑';
     }
+
+    final bool isGoldTier = totalCleared >= 75 && totalCleared < 150;
+    final tierTextColor = (!isDark && isGoldTier)
+        ? AppColors.goldInk
+        : tierColor;
+    final tierChevronColor = (!isDark && isGoldTier)
+        ? AppColors.goldSolid
+        : tierColor;
 
     final levelsInTier = (totalCleared - tierMin).clamp(0, tierMax - tierMin);
     final tierSpan = tierMax - tierMin;
-    final progress = tierSpan > 0
-        ? (levelsInTier / tierSpan).clamp(0.04, 1.0)
-        : 1.0;
+    final progress = tierSpan <= 0
+        ? 1.0
+        : (levelsInTier <= 0 ? 0.0 : (levelsInTier / tierSpan).clamp(0.04, 1.0));
     final toNext = tierMax - totalCleared;
 
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -1297,124 +1466,130 @@ class _CurriculumMasteryCard extends StatelessWidget {
         AppSpacing.screen,
         8.h,
       ),
-      child: ScaleButton(
-        onTap: () {
-          Haptics.vibrate(HapticsType.light);
-          context.push(AppRouter.trophyRoomRoute);
-        },
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-          decoration: BoxDecoration(
-            color: cardBg,
-            borderRadius: BorderRadius.circular(18.r),
-            border: Border.all(color: borderColor, width: 1.0),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 38.r,
-                height: 38.r,
-                decoration: BoxDecoration(
-                  color: tierColor.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12.r),
+      child: Semantics(
+        button: true,
+        label: '$tierName Tier, $totalCleared levels',
+        child: ScaleButton(
+          onTap: () {
+            try {
+              Haptics.vibrate(HapticsType.light);
+            } catch (_) {}
+            context.push(AppRouter.trophyRoomRoute);
+          },
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+            decoration: BoxDecoration(
+              color: cardBg,
+              borderRadius: BorderRadius.circular(22.r),
+              border: Border.all(color: borderColor, width: 1.0),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 38.r,
+                  height: 38.r,
+                  decoration: BoxDecoration(
+                    color: tierColor.withValues(alpha: isDark ? 0.20 : 0.12),
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(badgeEmoji, style: TextStyle(fontSize: 18.sp)),
                 ),
-                alignment: Alignment.center,
-                child: Text(badgeEmoji, style: TextStyle(fontSize: 18.sp)),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Flexible(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Flexible(
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    '$tierName Tier',
-                                    maxLines: 1,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 13.sp,
-                                      fontWeight: FontWeight.w900,
-                                      color: isDark
-                                          ? Colors.white
-                                          : AppColors.slate900,
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Flexible(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Flexible(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: Text(
+                                      '$tierName Tier',
+                                      maxLines: 1,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 13.sp,
+                                        fontWeight: FontWeight.w900,
+                                        color: tokens.textPrimary,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              SizedBox(width: 4.w),
-                              Text(
-                                '($totalCleared lvls)',
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: isDark
-                                      ? Colors.white54
-                                      : AppColors.slate500,
+                                SizedBox(width: 4.w),
+                                Text(
+                                  '($totalCleared lvls)',
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 10.5.sp,
+                                    fontWeight: FontWeight.w600,
+                                    color: tokens.textSecondary,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        SizedBox(width: 8.w),
-                        Flexible(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Flexible(
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: Alignment.centerRight,
-                                  child: Text(
-                                    toNext > 0
-                                        ? '$toNext to $nextTierName $nextTierEmoji'
-                                        : 'Mastered! 👑',
-                                    maxLines: 1,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 10.sp,
-                                      fontWeight: FontWeight.w700,
-                                      color: tierColor,
+                          SizedBox(width: 8.w),
+                          Flexible(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Flexible(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    child: Text(
+                                      toNext > 0
+                                          ? '$toNext to $nextTierName $nextTierEmoji'
+                                          : 'Mastered! 👑',
+                                      maxLines: 1,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 10.5.sp,
+                                        fontWeight: FontWeight.w700,
+                                        color: tierTextColor,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              SizedBox(width: 2.w),
-                              Icon(
-                                Icons.chevron_right_rounded,
-                                size: 14.r,
-                                color: tierColor,
-                              ),
-                            ],
+                                SizedBox(width: 2.w),
+                                Icon(
+                                  isRtl
+                                      ? Icons.chevron_left_rounded
+                                      : Icons.chevron_right_rounded,
+                                  size: 14.r,
+                                  color: tierChevronColor,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 6.h),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(3.r),
-                      child: LinearProgressIndicator(
-                        value: progress,
-                        minHeight: 5.h,
-                        backgroundColor: tierColor.withValues(alpha: 0.15),
-                        valueColor: AlwaysStoppedAnimation<Color>(tierColor),
+                        ],
                       ),
-                    ),
-                  ],
+                      SizedBox(height: 6.h),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(3.r),
+                        child: LinearProgressIndicator(
+                          value: progress,
+                          minHeight: 5.h,
+                          backgroundColor: isDark
+                              ? Colors.white.withValues(alpha: 0.12)
+                              : AppColors.slate200,
+                          valueColor: AlwaysStoppedAnimation<Color>(tierColor),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -1445,9 +1620,16 @@ class _CategoryFilterDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final categories = QuestType.values;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final blueAccent = isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
+    final selectedAccent = selectedCategory != null
+        ? _accessibleCategoryAccent(
+            CategoryColors.forCategory(selectedCategory!.name),
+            isDark,
+          )
+        : blueAccent;
 
     return Padding(
       padding: EdgeInsets.only(top: 8.h, bottom: 0),
@@ -1469,7 +1651,10 @@ class _CategoryFilterDock extends StatelessWidget {
                                 fallback: selectedCategory!.name.toUpperCase(),
                               )
                               .toUpperCase()
-                        : context.tr('games.title', fallback: 'QUEST ARCHIVE'),
+                        : context.tr(
+                            'quest_archive.title',
+                            fallback: 'QUEST ARCHIVE',
+                          ),
                     maxLines: 2,
                     softWrap: true,
                     style: TextStyle(
@@ -1477,111 +1662,122 @@ class _CategoryFilterDock extends StatelessWidget {
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 1.2,
-                      color: isDark ? Colors.white70 : AppColors.slate700,
+                      color: tokens.textSecondary,
                     ),
                   ),
                 ),
                 SizedBox(width: 8.w),
                 if (selectedCategory != null)
-                  ScaleButton(
-                    onTap: () {
-                      try {
-                        Haptics.vibrate(HapticsType.light);
-                      } catch (_) {}
-                      context.push(
-                        '${AppRouter.categoryGamesRoute}?category=${selectedCategory!.name}',
-                      );
-                    },
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 4.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: GameHelper.getCategoryColor(
-                          selectedCategory!.name,
-                        ).withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(
-                          color: GameHelper.getCategoryColor(
-                            selectedCategory!.name,
-                          ).withValues(alpha: 0.3),
+                  Semantics(
+                    button: true,
+                    label: context.tr('common.see_all', fallback: 'VIEW ALL'),
+                    child: ScaleButton(
+                      onTap: () {
+                        try {
+                          Haptics.vibrate(HapticsType.light);
+                        } catch (_) {}
+                        context.push(
+                          '${AppRouter.categoryGamesRoute}?category=${selectedCategory!.name}',
+                        );
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 5.h,
                         ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            context.tr('common.see_all', fallback: 'VIEW ALL'),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w800,
-                              color: GameHelper.getCategoryColor(
-                                selectedCategory!.name,
+                        decoration: BoxDecoration(
+                          color: selectedAccent.withValues(
+                            alpha: isDark ? 0.16 : 0.10,
+                          ),
+                          borderRadius: BorderRadius.circular(10.r),
+                          border: Border.all(
+                            color: selectedAccent.withValues(alpha: 0.35),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              context.tr(
+                                'common.see_all',
+                                fallback: 'VIEW ALL',
                               ),
-                              letterSpacing: 0.6,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 10.5.sp,
+                                fontWeight: FontWeight.w800,
+                                color: selectedAccent,
+                                letterSpacing: 0.6,
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 3.w),
-                          Icon(
-                            LucideIcons.chevronRight,
-                            size: 10.r,
-                            color: GameHelper.getCategoryColor(
-                              selectedCategory!.name,
+                            SizedBox(width: 3.w),
+                            Icon(
+                              isRtl
+                                  ? LucideIcons.chevronLeft
+                                  : LucideIcons.chevronRight,
+                              size: 12.r,
+                              color: selectedAccent,
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   )
                 else
                   // 100+ Games Flagship Counter Badge (1-Tap Navigates to Quest Archive Screen)
-                  ScaleButton(
-                    onTap: () {
-                      try {
-                        Haptics.vibrate(HapticsType.light);
-                      } catch (_) {}
-                      context.push(AppRouter.libraryRoute);
-                    },
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 4.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.blue500.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(
-                          color: AppColors.blue500.withValues(alpha: 0.28),
+                  Semantics(
+                    button: true,
+                    label: '100+ Games',
+                    child: ScaleButton(
+                      onTap: () {
+                        try {
+                          Haptics.vibrate(HapticsType.light);
+                        } catch (_) {}
+                        context.push(AppRouter.libraryRoute);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 5.h,
                         ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.sports_esports_rounded,
-                            size: 13.r,
-                            color: AppColors.blue500,
+                        decoration: BoxDecoration(
+                          color: blueAccent.withValues(
+                            alpha: isDark ? 0.16 : 0.10,
                           ),
-                          SizedBox(width: 5.w),
-                          Text(
-                            '100+ Games',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.blue500,
-                              letterSpacing: 0.5,
+                          borderRadius: BorderRadius.circular(10.r),
+                          border: Border.all(
+                            color: blueAccent.withValues(alpha: 0.32),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.sports_esports_rounded,
+                              size: 13.r,
+                              color: blueAccent,
                             ),
-                          ),
-                          SizedBox(width: 3.w),
-                          Icon(
-                            LucideIcons.chevronRight,
-                            size: 10.r,
-                            color: AppColors.blue500,
-                          ),
-                        ],
+                            SizedBox(width: 5.w),
+                            Text(
+                              '100+ Games',
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 10.5.sp,
+                                fontWeight: FontWeight.w900,
+                                color: blueAccent,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                            SizedBox(width: 3.w),
+                            Icon(
+                              isRtl
+                                  ? LucideIcons.chevronLeft
+                                  : LucideIcons.chevronRight,
+                              size: 12.r,
+                              color: blueAccent,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -1603,34 +1799,33 @@ class _CategoryFilterDock extends StatelessWidget {
                 fontFamily: 'Outfit',
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white : AppColors.slate900,
+                color: tokens.textPrimary,
               ),
               decoration: InputDecoration(
                 filled: true,
-                fillColor: isMidnight
-                    ? AppColors.midnightSurface
-                    : (isDark ? const Color(0xFF161F33) : Colors.white),
+                fillColor: tokens.surface,
                 hintText: context.tr(
-                  'category_games.search_hint',
-                  fallback: 'Search 100+ games, topics & skills...',
+                  'quest_archive.search_hint',
+                  fallback: 'Search quests...',
                 ),
                 hintStyle: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white38 : AppColors.slate400,
+                  color: tokens.textSecondary,
                 ),
                 prefixIcon: Icon(
                   LucideIcons.search,
                   size: 18.r,
-                  color: isDark ? Colors.white38 : AppColors.slate400,
+                  color: tokens.textSecondary,
                 ),
                 suffixIcon: searchQuery.isNotEmpty
                     ? IconButton(
+                        tooltip: context.tr('common.clear', fallback: 'Clear'),
                         icon: Icon(
                           Icons.close_rounded,
                           size: 18.r,
-                          color: isDark ? Colors.white60 : AppColors.slate600,
+                          color: tokens.textSecondary,
                         ),
                         splashRadius: 18.r,
                         onPressed: () {
@@ -1645,21 +1840,11 @@ class _CategoryFilterDock extends StatelessWidget {
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16.r),
-                  borderSide: BorderSide(
-                    color: isMidnight
-                        ? Colors.white.withValues(alpha: 0.12)
-                        : (isDark
-                              ? Colors.white.withValues(alpha: 0.08)
-                              : AppColors.slate200),
-                    width: 1.0,
-                  ),
+                  borderSide: BorderSide(color: tokens.border, width: 1.0),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16.r),
-                  borderSide: const BorderSide(
-                    color: AppColors.blue500,
-                    width: 1.5,
-                  ),
+                  borderSide: BorderSide(color: blueAccent, width: 1.5),
                 ),
               ),
             ),
@@ -1682,7 +1867,8 @@ class _CategoryFilterDock extends StatelessWidget {
                   ),
                   icon: Icons.auto_awesome_mosaic_rounded,
                   isSelected: selectedCategory == null,
-                  color: AppColors.blue500,
+                  color: const Color(0xFF1D4ED8),
+                  onSelectedColor: Colors.white,
                   isDark: isDark,
                   onTap: () => onCategorySelected(null),
                 ),
@@ -1690,7 +1876,8 @@ class _CategoryFilterDock extends StatelessWidget {
                 // Category Pills
                 ...categories.map((type) {
                   final isSelected = selectedCategory == type;
-                  final color = GameHelper.getCategoryColor(type.name);
+                  final color = CategoryColors.forCategory(type.name);
+                  final onColor = CategoryColors.onColor(type.name);
                   final icon = GameHelper.getIconForCategory(type);
                   final title = context.tr(
                     'games.${type.serializedName}.title',
@@ -1699,12 +1886,13 @@ class _CategoryFilterDock extends StatelessWidget {
                   );
 
                   return Padding(
-                    padding: EdgeInsets.only(right: 8.w),
+                    padding: EdgeInsetsDirectional.only(end: 8.w),
                     child: _FilterPill(
                       label: title,
                       icon: icon,
                       isSelected: isSelected,
                       color: color,
+                      onSelectedColor: onColor,
                       isDark: isDark,
                       onTap: () => onCategorySelected(type),
                     ),
@@ -1725,6 +1913,7 @@ class _FilterPill extends StatelessWidget {
   final IconData icon;
   final bool isSelected;
   final Color color;
+  final Color onSelectedColor;
   final bool isDark;
   final VoidCallback onTap;
 
@@ -1733,75 +1922,67 @@ class _FilterPill extends StatelessWidget {
     required this.icon,
     required this.isSelected,
     required this.color,
+    required this.onSelectedColor,
     required this.isDark,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-
-    final pillBg = isSelected
-        ? color
-        : (isMidnight
-              ? AppColors.midnightSurface
-              : (isDark ? const Color(0xFF161F33) : Colors.white));
-    final pillBorder = isSelected
-        ? color
-        : (isMidnight
-              ? Colors.white.withValues(alpha: 0.12)
-              : (isDark
-                    ? Colors.white.withValues(alpha: 0.08)
-                    : AppColors.slate200));
+    final tokens = context.tokens;
+    final pillBg = isSelected ? color : tokens.surface;
+    final pillBorder = isSelected ? color : tokens.border;
 
     return Builder(
       builder: (pillCtx) {
-        return ScaleButton(
-          onTap: () {
-            Scrollable.ensureVisible(
-              pillCtx,
-              alignment: 0.5,
-              duration: const Duration(milliseconds: 300),
+        return Semantics(
+          button: true,
+          selected: isSelected,
+          label: label,
+          child: ScaleButton(
+            onTap: () {
+              Scrollable.ensureVisible(
+                pillCtx,
+                alignment: 0.5,
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeOutCubic,
+              );
+              onTap();
+            },
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
               curve: Curves.easeOutCubic,
-            );
-            onTap();
-          },
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOutCubic,
-            padding: EdgeInsets.symmetric(
-              horizontal: isSelected ? 12.w : 10.w,
-              vertical: 7.h,
-            ),
-            decoration: BoxDecoration(
-              color: pillBg,
-              borderRadius: BorderRadius.circular(14.r),
-              border: Border.all(color: pillBorder, width: 1.0),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  icon,
-                  size: 13.r,
-                  color: isSelected
-                      ? Colors.white
-                      : (isDark ? Colors.white70 : AppColors.slate700),
-                ),
-                SizedBox(width: 5.w),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: isSelected ? FontWeight.w900 : FontWeight.w700,
-                    color: isSelected
-                        ? Colors.white
-                        : (isDark ? Colors.white70 : AppColors.slate800),
+              padding: EdgeInsets.symmetric(
+                horizontal: isSelected ? 12.w : 10.w,
+                vertical: 7.h,
+              ),
+              decoration: BoxDecoration(
+                color: pillBg,
+                borderRadius: BorderRadius.circular(14.r),
+                border: Border.all(color: pillBorder, width: 1.0),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    icon,
+                    size: 13.r,
+                    color: isSelected ? onSelectedColor : tokens.textSecondary,
                   ),
-                ),
-              ],
+                  SizedBox(width: 5.w),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 11.sp,
+                      fontWeight: isSelected
+                          ? FontWeight.w900
+                          : FontWeight.w700,
+                      color: isSelected ? onSelectedColor : tokens.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         );
@@ -1829,16 +2010,16 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final theme = LevelThemeHelper.getCategoryTheme(
       category.name,
       isDark: isDark,
       isMidnight: isMidnight,
     );
     final stats = CategoryGamesLogic.getCategoryStats(user, category.name);
-    final displayColor = theme.primaryColor;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : Colors.white);
+    final baseColor = CategoryColors.forCategory(category.name);
+    final accentColor = _accessibleCategoryAccent(baseColor, isDark);
+    final cardBg = tokens.surface;
 
     final titleText = context.tr(
       'games.${category.serializedName}.title',
@@ -1856,9 +2037,9 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
         decoration: BoxDecoration(
           color: cardBg,
-          borderRadius: BorderRadius.circular(18.r),
+          borderRadius: BorderRadius.circular(22.r),
           border: Border.all(
-            color: displayColor.withValues(alpha: isDark ? 0.28 : 0.20),
+            color: accentColor.withValues(alpha: isDark ? 0.28 : 0.22),
             width: 1.0,
           ),
           boxShadow: [
@@ -1874,10 +2055,10 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(8.r),
               decoration: BoxDecoration(
-                color: displayColor.withValues(alpha: 0.14),
+                color: baseColor.withValues(alpha: isDark ? 0.20 : 0.12),
                 shape: BoxShape.circle,
               ),
-              child: Icon(theme.icon, color: displayColor, size: 18.r),
+              child: Icon(theme.icon, color: accentColor, size: 18.r),
             ),
             SizedBox(width: 10.w),
             Expanded(
@@ -1896,27 +2077,29 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 0.6,
-                            color: isDark ? Colors.white : AppColors.slate900,
+                            color: tokens.textPrimary,
                           ),
                         ),
                       ),
                       SizedBox(width: 6.w),
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 6.w,
-                          vertical: 1.5.h,
+                          horizontal: 7.w,
+                          vertical: 2.h,
                         ),
                         decoration: BoxDecoration(
-                          color: displayColor.withValues(alpha: 0.12),
+                          color: baseColor.withValues(
+                            alpha: isDark ? 0.20 : 0.12,
+                          ),
                           borderRadius: BorderRadius.circular(6.r),
                         ),
                         child: Text(
                           '${stats.completedLevels}/${CategoryGamesLogic.formatNumber(stats.totalLevels)} Levels',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 9.sp,
+                            fontSize: 10.5.sp,
                             fontWeight: FontWeight.w800,
-                            color: displayColor,
+                            color: accentColor,
                           ),
                         ),
                       ),
@@ -1929,7 +2112,7 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w500,
-                      color: isDark ? AppColors.slate400 : AppColors.slate600,
+                      color: tokens.textSecondary,
                     ),
                   ),
                 ],
@@ -1957,6 +2140,7 @@ class _QuestSearchSliver extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     // Gather matching subtypes
     final List<GameSubtype> filtered = [];
 
@@ -1985,11 +2169,6 @@ class _QuestSearchSliver extends StatelessWidget {
     }
 
     if (filtered.isEmpty) {
-      final categoryLabel = selectedCategory != null
-          ? GameHelper.getCategoryForSubtype(
-              selectedCategory!.subtypes.first,
-            ).toUpperCase()
-          : null;
       return SliverToBoxAdapter(
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -2002,19 +2181,34 @@ class _QuestSearchSliver extends StatelessWidget {
                 Icon(
                   LucideIcons.searchX,
                   size: 36.r,
-                  color: isDark ? Colors.white30 : AppColors.slate300,
+                  color: tokens.textSecondary,
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  categoryLabel != null
-                      ? 'No quests found in $categoryLabel for "$searchQuery"'
-                      : 'No quests found for "$searchQuery"',
+                  context.tr(
+                    'quest_archive.no_results',
+                    fallback: 'No matching quests found',
+                  ),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white60 : AppColors.slate500,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: tokens.textPrimary,
+                  ),
+                ),
+                SizedBox(height: 4.h),
+                Text(
+                  context.tr(
+                    'quest_archive.no_results_sub',
+                    fallback: 'Try a different search or category',
+                  ),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                    color: tokens.textSecondary,
                   ),
                 ),
               ],
@@ -2023,6 +2217,9 @@ class _QuestSearchSliver extends StatelessWidget {
         ),
       );
     }
+
+    final textScale = MediaQuery.textScalerOf(context).scale(14.0) / 14.0;
+    final extraScaleHeight = math.max(0.0, textScale - 1.0) * 72.h;
 
     return SliverPadding(
       padding: EdgeInsets.fromLTRB(
@@ -2036,7 +2233,7 @@ class _QuestSearchSliver extends StatelessWidget {
           crossAxisCount: 2,
           crossAxisSpacing: 10.w,
           mainAxisSpacing: 10.h,
-          childAspectRatio: 0.88,
+          mainAxisExtent: 178.h + extraScaleHeight,
         ),
         delegate: SliverChildBuilderDelegate(
           (context, index) {
@@ -2063,17 +2260,22 @@ class _QuestGridCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final tokens = context.tokens;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final metadata = GameHelper.getGameMetadata(subtype, isDark: isDark);
-    final displayColor = metadata.color;
     final category = GameHelper.getCategoryForSubtype(subtype);
+    final baseColor = CategoryColors.forCategory(category);
+    final accentColor = _accessibleCategoryAccent(baseColor, isDark);
 
-    final maxLevels = CurriculumManifest.getLevels(subtype.name);
-    final levelsCleared = (user.completedLevels[subtype.name]?.length ?? 0)
-        .clamp(0, maxLevels);
+    final rawMax = CurriculumManifest.getLevels(subtype.name);
+    final maxLevels = rawMax > 0 ? rawMax : 20;
+    final completed = user.completedLevels[subtype.name] ?? const <int>[];
+    final levelsCleared = _countValidCleared(completed, maxLevels);
     final isMastered = levelsCleared >= maxLevels;
-    final currentLevel = isMastered ? maxLevels : levelsCleared + 1;
+    final currentLevel = _resolveNextQuestLevel(
+      completed,
+      maxLevels,
+    ).clamp(1, maxLevels);
     final isNew =
         levelsCleared == 0 && !user.categoryStats.containsKey(subtype.name);
     final isTollGate = TollGateHelper.isTollGate(
@@ -2081,173 +2283,199 @@ class _QuestGridCard extends StatelessWidget {
       gameType: subtype.name,
       level: currentLevel,
     );
+    final tollGateInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final tollGateGraphic =
+        isDark ? AppColors.goldLight : AppColors.goldSolid;
 
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
-
-    return ScaleButton(
-      // Tapping card body opens level roadmap
-      onTap: () {
-        context.push(
-          '${AppRouter.levelsRoute}?category=${Uri.encodeQueryComponent(category)}&gameType=${Uri.encodeQueryComponent(subtype.name)}',
-        );
-      },
-      child: Container(
-        padding: EdgeInsets.all(12.r),
-        decoration: BoxDecoration(
-          color: cardBg,
-          borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: borderColor, width: 1.0),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            // Top row: Icon + Level Badge
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  padding: EdgeInsets.all(8.r),
-                  decoration: BoxDecoration(
-                    color: displayColor.withValues(alpha: 0.12),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(metadata.icon, color: displayColor, size: 18.r),
-                ),
-                _buildCardBadge(
-                  context,
-                  isNew,
-                  isMastered,
-                  currentLevel,
-                  levelsCleared,
-                  displayColor,
-                ),
-              ],
-            ),
-
-            // Middle: Title & Category
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  metadata.title,
-                  maxLines: 2,
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white : AppColors.slate900,
-                    height: 1.15,
-                  ),
-                ),
-                SizedBox(height: 3.h),
-                Text(
-                  metadata.categoryName,
-                  maxLines: 2,
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 8.sp,
-                    fontWeight: FontWeight.w800,
-                    color: displayColor,
-                    letterSpacing: 0.8,
-                  ),
-                ),
-              ],
-            ),
-
-            // Bottom CTA: Direct Play Button (1-Tap Entry / Toll Gate Unlock!)
-            ScaleButton(
-              onTap: () {
-                try {
-                  Haptics.vibrate(HapticsType.light);
-                } catch (_) {}
-                if (TollGateHelper.handleTollGateIfNeeded(
-                  context: context,
-                  user: user,
-                  gameType: subtype.name,
-                  level: currentLevel,
-                )) {
-                  return;
-                }
-                context.push(
-                  '/game?category=${Uri.encodeQueryComponent(category)}&gameType=${Uri.encodeQueryComponent(subtype.name)}&level=$currentLevel',
-                );
-              },
-              child: Container(
-                width: double.infinity,
-                height: 28.h,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: isTollGate
-                      ? AppColors.amber500
-                          .withValues(alpha: isDark ? 0.25 : 0.15)
-                      : displayColor
-                          .withValues(alpha: isDark ? 0.2 : 0.12),
-                  borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(
-                    color: isTollGate
-                        ? AppColors.amber500.withValues(alpha: 0.45)
-                        : displayColor.withValues(alpha: 0.3),
-                    width: 1.0,
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      isTollGate
-                          ? Icons.lock_rounded
-                          : Icons.play_arrow_rounded,
-                      color: isTollGate
-                          ? AppColors.amber500
-                          : displayColor,
-                      size: isTollGate ? 11.r : 14.r,
+    return Semantics(
+      button: true,
+      label: '${metadata.title}, ${metadata.categoryName}',
+      child: ScaleButton(
+        // Tapping card body opens level roadmap
+        onTap: () {
+          context.push(
+            '${AppRouter.levelsRoute}?category=${Uri.encodeQueryComponent(category)}&gameType=${Uri.encodeQueryComponent(subtype.name)}',
+          );
+        },
+        child: Container(
+          padding: EdgeInsets.all(12.r),
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            borderRadius: BorderRadius.circular(22.r),
+            border: Border.all(color: tokens.border, width: 1.0),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
+                blurRadius: 8,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // Top row: Icon + Level Badge
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(8.r),
+                    decoration: BoxDecoration(
+                      color: baseColor.withValues(alpha: isDark ? 0.20 : 0.12),
+                      shape: BoxShape.circle,
                     ),
-                    SizedBox(width: 3.w),
+                    child: Icon(metadata.icon, color: accentColor, size: 18.r),
+                  ),
+                  Flexible(
+                    child: _buildCardBadge(
+                      context,
+                      isNew,
+                      isMastered,
+                      currentLevel,
+                      levelsCleared,
+                      accentColor,
+                      baseColor,
+                    ),
+                  ),
+                ],
+              ),
+
+              // Middle: Title & Category
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      isTollGate
-                          ? context.tr(
-                              'toll_gate.unlock_short',
-                              fallback: 'UNLOCK',
-                            )
-                          : 'PLAY',
+                      metadata.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: isTollGate ? 9.5.sp : 10.sp,
+                        fontSize: 13.sp,
                         fontWeight: FontWeight.w900,
-                        color: isTollGate
-                            ? AppColors.amber500
-                            : displayColor,
-                        letterSpacing: 0.8,
+                        color: tokens.textPrimary,
+                        height: 1.15,
                       ),
                     ),
-                    if (isTollGate) ...[
-                      SizedBox(width: 3.w),
-                      Icon(
-                        Icons.vpn_key_rounded,
-                        color: AppColors.amber500,
-                        size: 11.r,
+                    SizedBox(height: 3.h),
+                    Text(
+                      metadata.categoryName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 10.5.sp,
+                        fontWeight: FontWeight.w800,
+                        color: accentColor,
+                        letterSpacing: 0.4,
                       ),
-                    ],
+                    ),
                   ],
                 ),
               ),
-            ),
-          ],
+
+              // Bottom CTA: Direct Play Button (1-Tap Entry / Toll Gate Unlock!)
+              Semantics(
+                button: true,
+                label: isTollGate
+                    ? '${context.tr('toll_gate.unlock_short', fallback: 'UNLOCK')} ${metadata.title}'
+                    : 'PLAY ${metadata.title}',
+                child: ScaleButton(
+                  onTap: () {
+                    try {
+                      Haptics.vibrate(HapticsType.light);
+                    } catch (_) {}
+                    if (TollGateHelper.handleTollGateIfNeeded(
+                      context: context,
+                      user: user,
+                      gameType: subtype.name,
+                      level: currentLevel,
+                    )) {
+                      return;
+                    }
+                    context.push(
+                      '/game?category=${Uri.encodeQueryComponent(category)}&gameType=${Uri.encodeQueryComponent(subtype.name)}&level=$currentLevel',
+                    );
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    constraints: BoxConstraints(minHeight: 34.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 5.h,
+                    ),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: isTollGate
+                          ? (isDark
+                                ? AppColors.amber500.withValues(alpha: 0.22)
+                                : AppColors.amber100)
+                          : baseColor.withValues(alpha: isDark ? 0.22 : 0.12),
+                      borderRadius: BorderRadius.circular(10.r),
+                      border: Border.all(
+                        color: isTollGate
+                            ? (isDark
+                                  ? tollGateInk.withValues(alpha: 0.45)
+                                  : AppColors.amber500)
+                            : accentColor.withValues(alpha: 0.35),
+                        width: 1.0,
+                      ),
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          if (isTollGate)
+                            Icon(
+                              Icons.lock_rounded,
+                              color: tollGateGraphic,
+                              size: 13.r,
+                            )
+                          else
+                            Transform.flip(
+                              flipX: isRtl,
+                              child: Icon(
+                                Icons.play_arrow_rounded,
+                                color: accentColor,
+                                size: 15.r,
+                              ),
+                            ),
+                          SizedBox(width: 3.w),
+                          Text(
+                            isTollGate
+                                ? context.tr(
+                                    'toll_gate.unlock_short',
+                                    fallback: 'UNLOCK',
+                                  )
+                                : 'PLAY',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 10.5.sp,
+                              fontWeight: FontWeight.w900,
+                              color: isTollGate ? tollGateInk : accentColor,
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+                          if (isTollGate) ...[
+                            SizedBox(width: 3.w),
+                            Icon(
+                              Icons.vpn_key_rounded,
+                              color: tollGateGraphic,
+                              size: 12.r,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -2259,23 +2487,24 @@ class _QuestGridCard extends StatelessWidget {
     bool isMastered,
     int currentLevel,
     int levelsCleared,
-    Color color,
+    Color accentColor,
+    Color baseColor,
   ) {
     if (isNew) {
       return Container(
-        padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.h),
+        padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.15),
+          color: baseColor.withValues(alpha: isDark ? 0.22 : 0.12),
           borderRadius: BorderRadius.circular(6.r),
-          border: Border.all(color: color.withValues(alpha: 0.3)),
+          border: Border.all(color: accentColor.withValues(alpha: 0.35)),
         ),
         child: Text(
-          'NEW',
+          context.tr('quest_archive.new_badge', fallback: 'NEW'),
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 8.sp,
+            fontSize: 10.5.sp,
             fontWeight: FontWeight.w900,
-            color: color,
+            color: accentColor,
           ),
         ),
       );
@@ -2283,41 +2512,61 @@ class _QuestGridCard extends StatelessWidget {
 
     if (isMastered) {
       return Container(
-        padding: EdgeInsets.all(3.r),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [IllustrationColors.premiumGold, _LocalPalette.colorffa000],
+        padding: EdgeInsets.all(4.r),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFFBBF24), Color(0xFFF59E0B)],
           ),
           shape: BoxShape.circle,
         ),
-        child: Icon(Icons.check_rounded, color: Colors.white, size: 12.r),
+        child: Icon(Icons.check_rounded, color: AppColors.slate900, size: 12.r),
       );
     }
 
-    // Tier color ring
-    Color ringColor = color;
-    if (levelsCleared >= 100) {
-      ringColor = IllustrationColors.premiumGold;
+    // Tier badge colors with sunlit Light-mode pills (zero brown text)
+    final bool isGoldTier = levelsCleared >= 100;
+    final bool isOrangeTier =
+        !isGoldTier && levelsCleared < 50 && levelsCleared >= 25;
+    Color ringColor = accentColor;
+    if (isGoldTier) {
+      ringColor = const Color(0xFFFBBF24);
     } else if (levelsCleared >= 50) {
-      ringColor = _LocalPalette.colorc0c0c0;
-    } else if (levelsCleared >= 25) {
-      ringColor = _LocalPalette.colorcd7f32;
+      ringColor = isDark ? AppColors.slate200 : AppColors.slate600;
+    } else if (isOrangeTier) {
+      ringColor = isDark ? const Color(0xFFFB923C) : const Color(0xFFF97316);
+    }
+
+    final Color badgeBg;
+    final Color badgeBorder;
+    final Color badgeText;
+    if (!isDark && isGoldTier) {
+      badgeBg = AppColors.amber100;
+      badgeBorder = AppColors.amber500;
+      badgeText = AppColors.slate900;
+    } else if (!isDark && isOrangeTier) {
+      badgeBg = const Color(0xFFFFEDD5);
+      badgeBorder = const Color(0xFFF97316);
+      badgeText = AppColors.slate900;
+    } else {
+      badgeBg = ringColor.withValues(alpha: isDark ? 0.20 : 0.10);
+      badgeBorder = ringColor.withValues(alpha: 0.35);
+      badgeText = ringColor;
     }
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
       decoration: BoxDecoration(
-        color: ringColor.withValues(alpha: 0.12),
+        color: badgeBg,
         borderRadius: BorderRadius.circular(6.r),
-        border: Border.all(color: ringColor.withValues(alpha: 0.3)),
+        border: Border.all(color: badgeBorder),
       ),
       child: Text(
         'LVL $currentLevel',
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 9.sp,
+          fontSize: 10.5.sp,
           fontWeight: FontWeight.w900,
-          color: ringColor,
+          color: badgeText,
         ),
       ),
     );
@@ -2325,7 +2574,7 @@ class _QuestGridCard extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// 8. Shimmer Loading Skeleton Matching the New 10/10 Layout
+// 8. Shimmer Loading Skeleton Matching the GamesScreen 1:1 Layout
 // ---------------------------------------------------------------------------
 
 class _QuestHubShimmer extends StatelessWidget {
@@ -2333,15 +2582,9 @@ class _QuestHubShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -2349,216 +2592,352 @@ class _QuestHubShimmer extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: AppSpacing.screen,
-            vertical: 20.h,
+            vertical: 16.h,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top Bar Shimmer
+              // 1. Sticky Header Pills Shimmer
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   ShimmerLoading.rounded(
-                    width: 130.w,
+                    width: 136.w,
                     height: 36.h,
-                    borderRadius: 18,
+                    borderRadius: 20,
                   ),
-                  Row(
-                    children: [
-                      ShimmerLoading.rounded(
-                        width: 60.w,
-                        height: 36.h,
-                        borderRadius: 18,
-                      ),
-                      SizedBox(width: 6.w),
-                      ShimmerLoading.rounded(
-                        width: 50.w,
-                        height: 36.h,
-                        borderRadius: 18,
-                      ),
-                    ],
+                  SizedBox(width: 8.w),
+                  ShimmerLoading.rounded(
+                    width: 68.w,
+                    height: 36.h,
+                    borderRadius: 20,
+                  ),
+                  SizedBox(width: 6.w),
+                  ShimmerLoading.rounded(
+                    width: 54.w,
+                    height: 36.h,
+                    borderRadius: 20,
                   ),
                 ],
               ),
 
-              SizedBox(height: 20.h),
+              SizedBox(height: 16.h),
 
-              // Quick Resume Card Shimmer
+              // 2. 1v1 PvP Staking Arena Card Shimmer
               Container(
                 width: double.infinity,
-                height: 150.h,
-                padding: EdgeInsets.all(18.r),
+                padding: EdgeInsets.all(14.r),
                 decoration: BoxDecoration(
                   color: cardBg,
-                  borderRadius: BorderRadius.circular(24.r),
+                  borderRadius: BorderRadius.circular(22.r),
                   border: Border.all(color: borderColor, width: 1.0),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        ShimmerLoading.rounded(width: 100.w, height: 16.h, borderRadius: 6),
-                        ShimmerLoading.circular(width: 32.r, height: 32.r),
+                        ShimmerLoading.circular(width: 44.r, height: 44.r),
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  ShimmerLoading.rounded(
+                                    width: 120.w,
+                                    height: 16.h,
+                                    borderRadius: 6,
+                                  ),
+                                  ShimmerLoading.rounded(
+                                    width: 86.w,
+                                    height: 18.h,
+                                    borderRadius: 6,
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 6.h),
+                              ShimmerLoading.rounded(
+                                width: 190.w,
+                                height: 12.h,
+                                borderRadius: 4,
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
-                    const Spacer(),
-                    ShimmerLoading.rounded(width: 160.w, height: 22.h, borderRadius: 8),
-                    SizedBox(height: 8.h),
-                    ShimmerLoading.rounded(width: double.infinity, height: 8.h, borderRadius: 4),
+                    SizedBox(height: 12.h),
+                    Row(
+                      children: [
+                        Expanded(
+                          flex: 5,
+                          child: ShimmerLoading.rounded(
+                            width: double.infinity,
+                            height: 40.h,
+                            borderRadius: 10,
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          flex: 4,
+                          child: ShimmerLoading.rounded(
+                            width: double.infinity,
+                            height: 40.h,
+                            borderRadius: 10,
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          flex: 3,
+                          child: ShimmerLoading.rounded(
+                            width: double.infinity,
+                            height: 40.h,
+                            borderRadius: 10,
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
 
-              SizedBox(height: 12.h),
+              SizedBox(height: 16.h),
 
-              // Dual Action Row Shimmer
-              Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      height: 130.h,
-                      padding: EdgeInsets.all(14.r),
-                      decoration: BoxDecoration(
-                        color: cardBg,
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(color: borderColor, width: 1.0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ShimmerLoading.circular(width: 36.r, height: 36.r),
-                          const Spacer(),
-                          ShimmerLoading.rounded(width: 70.w, height: 16.h, borderRadius: 6),
-                          SizedBox(height: 6.h),
-                          ShimmerLoading.rounded(width: 50.w, height: 10.h, borderRadius: 4),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 10.w),
-                  Expanded(
-                    child: Container(
-                      height: 130.h,
-                      padding: EdgeInsets.all(14.r),
-                      decoration: BoxDecoration(
-                        color: cardBg,
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(color: borderColor, width: 1.0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ShimmerLoading.circular(width: 36.r, height: 36.r),
-                          const Spacer(),
-                          ShimmerLoading.rounded(width: 70.w, height: 16.h, borderRadius: 6),
-                          SizedBox(height: 6.h),
-                          ShimmerLoading.rounded(width: 50.w, height: 10.h, borderRadius: 4),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-
-              SizedBox(height: 12.h),
-
-              // Milestone Shimmer
+              // 3. Quick Resume Hero Card Shimmer
               Container(
-                height: 58.h,
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                width: double.infinity,
+                padding: EdgeInsets.all(AppSpacing.cardSpacious),
                 decoration: BoxDecoration(
                   color: cardBg,
-                  borderRadius: BorderRadius.circular(18.r),
+                  borderRadius: BorderRadius.circular(22.r),
+                  border: Border.all(color: borderColor, width: 1.0),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ShimmerLoading.rounded(
+                                width: 105.w,
+                                height: 20.h,
+                                borderRadius: 8,
+                              ),
+                              SizedBox(height: 8.h),
+                              ShimmerLoading.rounded(
+                                width: 155.w,
+                                height: 20.h,
+                                borderRadius: 6,
+                              ),
+                              SizedBox(height: 6.h),
+                              ShimmerLoading.rounded(
+                                width: 80.w,
+                                height: 12.h,
+                                borderRadius: 4,
+                              ),
+                            ],
+                          ),
+                        ),
+                        ShimmerLoading.circular(width: 48.r, height: 48.r),
+                      ],
+                    ),
+                    SizedBox(height: 16.h),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ShimmerLoading.rounded(
+                                width: 72.w,
+                                height: 12.h,
+                                borderRadius: 4,
+                              ),
+                              SizedBox(height: 6.h),
+                              ShimmerLoading.rounded(
+                                width: double.infinity,
+                                height: 6.h,
+                                borderRadius: 4,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: 16.w),
+                        ShimmerLoading.rounded(
+                          width: 92.w,
+                          height: 40.h,
+                          borderRadius: 14,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              SizedBox(height: 16.h),
+
+              // 4. Curriculum Mastery Tier Card Shimmer
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+                decoration: BoxDecoration(
+                  color: cardBg,
+                  borderRadius: BorderRadius.circular(22.r),
                   border: Border.all(color: borderColor, width: 1.0),
                 ),
                 child: Row(
                   children: [
-                    ShimmerLoading.circular(width: 28.r, height: 28.r),
+                    ShimmerLoading.rounded(
+                      width: 38.r,
+                      height: 38.r,
+                      borderRadius: 12,
+                    ),
                     SizedBox(width: 12.w),
-                    ShimmerLoading.rounded(width: 120.w, height: 14.h, borderRadius: 6),
-                    const Spacer(),
-                    ShimmerLoading.rounded(width: 40.w, height: 18.h, borderRadius: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              ShimmerLoading.rounded(
+                                width: 128.w,
+                                height: 14.h,
+                                borderRadius: 6,
+                              ),
+                              ShimmerLoading.rounded(
+                                width: 76.w,
+                                height: 12.h,
+                                borderRadius: 6,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 8.h),
+                          ShimmerLoading.rounded(
+                            width: double.infinity,
+                            height: 5.h,
+                            borderRadius: 3,
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
 
               SizedBox(height: 16.h),
 
-              // Dock Pills Shimmer
+              // 5. Category Filter Dock & Search Input Shimmer
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ShimmerLoading.rounded(
+                    width: 118.w,
+                    height: 14.h,
+                    borderRadius: 6,
+                  ),
+                  ShimmerLoading.rounded(
+                    width: 84.w,
+                    height: 22.h,
+                    borderRadius: 10,
+                  ),
+                ],
+              ),
+              SizedBox(height: 10.h),
+              ShimmerLoading.rounded(
+                width: double.infinity,
+                height: 46.h,
+                borderRadius: 16,
+              ),
+              SizedBox(height: 8.h),
               Row(
                 children: [
                   ShimmerLoading.rounded(
-                    width: 70.w,
-                    height: 30.h,
-                    borderRadius: 12,
+                    width: 78.w,
+                    height: 32.h,
+                    borderRadius: 14,
                   ),
-                  SizedBox(width: 6.w),
+                  SizedBox(width: 8.w),
                   ShimmerLoading.rounded(
-                    width: 90.w,
-                    height: 30.h,
-                    borderRadius: 12,
+                    width: 96.w,
+                    height: 32.h,
+                    borderRadius: 14,
                   ),
-                  SizedBox(width: 6.w),
+                  SizedBox(width: 8.w),
                   ShimmerLoading.rounded(
-                    width: 90.w,
-                    height: 30.h,
-                    borderRadius: 12,
+                    width: 92.w,
+                    height: 32.h,
+                    borderRadius: 14,
                   ),
                 ],
               ),
 
               SizedBox(height: 16.h),
 
-              // 2-Column Grid Shimmer
-              Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      height: 160.h,
-                      padding: EdgeInsets.all(14.r),
-                      decoration: BoxDecoration(
-                        color: cardBg,
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(color: borderColor, width: 1.0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+              // 6. Overworld Realm Cards Shimmer (matches OverworldRealmsSliver)
+              for (int i = 0; i < 3; i++) ...[
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(14.r),
+                  decoration: BoxDecoration(
+                    color: cardBg,
+                    borderRadius: BorderRadius.circular(22.r),
+                    border: Border.all(color: borderColor, width: 1.0),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
                         children: [
-                          ShimmerLoading.circular(width: 40.r, height: 40.r),
-                          const Spacer(),
-                          ShimmerLoading.rounded(width: 90.w, height: 16.h, borderRadius: 6),
-                          SizedBox(height: 6.h),
-                          ShimmerLoading.rounded(width: 60.w, height: 10.h, borderRadius: 4),
+                          ShimmerLoading.circular(width: 44.r, height: 44.r),
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    ShimmerLoading.rounded(
+                                      width: 110.w,
+                                      height: 15.h,
+                                      borderRadius: 6,
+                                    ),
+                                    SizedBox(width: 8.w),
+                                    ShimmerLoading.rounded(
+                                      width: 56.w,
+                                      height: 16.h,
+                                      borderRadius: 6,
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 6.h),
+                                ShimmerLoading.rounded(
+                                  width: 140.w,
+                                  height: 11.h,
+                                  borderRadius: 4,
+                                ),
+                                SizedBox(height: 8.h),
+                                ShimmerLoading.rounded(
+                                  width: double.infinity,
+                                  height: 6.h,
+                                  borderRadius: 4,
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
-                    ),
+                    ],
                   ),
-                  SizedBox(width: 10.w),
-                  Expanded(
-                    child: Container(
-                      height: 160.h,
-                      padding: EdgeInsets.all(14.r),
-                      decoration: BoxDecoration(
-                        color: cardBg,
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(color: borderColor, width: 1.0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ShimmerLoading.circular(width: 40.r, height: 40.r),
-                          const Spacer(),
-                          ShimmerLoading.rounded(width: 90.w, height: 16.h, borderRadius: 6),
-                          SizedBox(height: 6.h),
-                          ShimmerLoading.rounded(width: 60.w, height: 10.h, borderRadius: 4),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                if (i < 2) SizedBox(height: 10.h),
+              ],
             ],
           ),
         ),

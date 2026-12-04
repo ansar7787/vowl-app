@@ -29,49 +29,56 @@ void main() {
     }
   });
 
-  testWidgets('TopicWordPeekSheet renders word, theme, definition, and dismisses', (tester) async {
-    VowlMotion.lowAnimationModeOverride.value = true;
-    tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 2.0;
-    addTearDown(() => tester.view.resetPhysicalSize());
+  testWidgets(
+    'TopicWordPeekSheet renders word, theme, definition, and dismisses',
+    (tester) async {
+      VowlMotion.lowAnimationModeOverride.value = true;
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
 
-    await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(390, 844),
-        builder: (context, _) => MaterialApp(
-          home: Scaffold(
-            body: Builder(
-              builder: (ctx) => ElevatedButton(
-                onPressed: () {
-                  TopicWordPeekSheet.show(
-                    ctx,
-                    word: 'Scorching',
-                    definition: 'Extremely hot; parching the surface of something.',
-                    categoryHint: 'Intense Heat',
-                    accentColor: Colors.deepOrange,
-                  );
-                },
-                child: const Text('Open Peek'),
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(390, 844),
+          builder: (context, _) => MaterialApp(
+            home: Scaffold(
+              body: Builder(
+                builder: (ctx) => ElevatedButton(
+                  onPressed: () {
+                    TopicWordPeekSheet.show(
+                      ctx,
+                      word: 'Scorching',
+                      definition:
+                          'Extremely hot; parching the surface of something.',
+                      categoryHint: 'Intense Heat',
+                      accentColor: Colors.deepOrange,
+                    );
+                  },
+                  child: const Text('Open Peek'),
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
+      );
 
-    // Tap to open sheet and settle route animation
-    await tester.tap(find.text('Open Peek'));
-    await tester.pumpAndSettle();
+      // Tap to open sheet and settle route animation
+      await tester.tap(find.text('Open Peek'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Scorching'), findsOneWidget);
-    expect(find.text('Theme: Intense Heat'), findsOneWidget);
-    expect(find.text('Extremely hot; parching the surface of something.'), findsOneWidget);
-    expect(find.text('Got it'), findsOneWidget);
+      expect(find.text('Scorching'), findsOneWidget);
+      expect(find.text('Theme: Intense Heat'), findsOneWidget);
+      expect(
+        find.text('Extremely hot; parching the surface of something.'),
+        findsOneWidget,
+      );
+      expect(find.text('Got it'), findsOneWidget);
 
-    // Tap dismiss and settle dismiss animation
-    await tester.tap(find.text('Got it'));
-    await tester.pumpAndSettle();
+      // Tap dismiss and settle dismiss animation
+      await tester.tap(find.text('Got it'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Got it'), findsNothing);
-  });
+      expect(find.text('Got it'), findsNothing);
+    },
+  );
 }

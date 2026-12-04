@@ -6,9 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_tts_helper.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/controllers/topic_vocab_controller.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_cluster_banner.dart';
 import 'package:vowl/features/vocabulary/topic_vocab/presentation/widgets/topic_fusion_tile.dart';
@@ -24,6 +23,7 @@ class TopicMatrixGrid extends StatelessWidget {
   final String? instruction;
   final String? topicEmoji;
   final void Function(String word)? onTileLongPress;
+  final int maxAttempts;
 
   const TopicMatrixGrid({
     super.key,
@@ -35,6 +35,7 @@ class TopicMatrixGrid extends StatelessWidget {
     this.instruction,
     this.topicEmoji,
     this.onTileLongPress,
+    this.maxAttempts = 3,
   });
 
   @override
@@ -108,8 +109,9 @@ class TopicMatrixGrid extends StatelessWidget {
     List<String> remaining,
     Set<String> selected,
   ) {
-    final crossAxisCount =
-        (remaining.length == 3 || remaining.length >= 5) ? 3 : 2;
+    final crossAxisCount = (remaining.length == 3 || remaining.length >= 5)
+        ? 3
+        : 2;
     final rows = <Widget>[];
 
     for (var i = 0; i < remaining.length; i += crossAxisCount) {
@@ -128,6 +130,7 @@ class TopicMatrixGrid extends StatelessWidget {
             child: SizedBox(
               height: 78.h,
               child: TopicFusionTile(
+                key: ValueKey(word),
                 word: word,
                 isSelected: isTileSelected,
                 isError: isTileError,
@@ -135,13 +138,8 @@ class TopicMatrixGrid extends StatelessWidget {
                 onTap: isAnswered
                     ? () {}
                     : () {
-                        if (enableTtsOnTap &&
-                            di.sl.isRegistered<TtsService>()) {
-                          try {
-                            final tts = di.sl<TtsService>();
-                            tts.stop();
-                            tts.speak(word);
-                          } catch (_) {}
+                        if (enableTtsOnTap) {
+                          VocabularyTtsHelper.speak(word);
                         }
                         controller.toggleTile(word);
                       },
@@ -171,12 +169,17 @@ class TopicMatrixGrid extends StatelessWidget {
   }
 
   Widget _buildTopicalInstructionBanner(BuildContext context, bool isDark) {
-    final effectiveInstruction = instruction ??
+    final effectiveInstruction =
+        instruction ??
         context.tr(
           'instructions.topicVocab.matrix_hint',
           fallback: 'Fuse the matching topic clusters before time expires!',
         );
     final emoji = topicEmoji?.trim() ?? '';
+    final mistakesRemaining = (maxAttempts - controller.failedAttempts).clamp(
+      0,
+      maxAttempts,
+    );
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
@@ -195,11 +198,7 @@ class TopicMatrixGrid extends StatelessWidget {
           if (emoji.isNotEmpty)
             Text(emoji, style: TextStyle(fontSize: 15.sp))
           else
-            Icon(
-              Icons.hub_outlined,
-              size: 15.r,
-              color: accentColor,
-            ),
+            Icon(Icons.hub_outlined, size: 15.r, color: accentColor),
           SizedBox(width: 8.w),
           Expanded(
             child: Text(
@@ -212,20 +211,60 @@ class TopicMatrixGrid extends StatelessWidget {
               ),
             ),
           ),
+          SizedBox(width: 8.w),
+          Semantics(
+            label: '$mistakesRemaining of $maxAttempts mistakes remaining',
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.slate900 : Colors.white,
+                borderRadius: BorderRadius.circular(8.r),
+                border: Border.all(
+                  color: mistakesRemaining <= 1
+                      ? AppColors.rose500.withValues(alpha: 0.45)
+                      : (isDark ? AppColors.slate700 : AppColors.slate200),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: List.generate(maxAttempts, (index) {
+                  final isAvailable = index < mistakesRemaining;
+                  return Container(
+                    width: 6.r,
+                    height: 6.r,
+                    margin: EdgeInsets.symmetric(horizontal: 2.w),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: isAvailable
+                          ? (mistakesRemaining <= 1
+                                ? AppColors.rose500
+                                : accentColor)
+                          : (isDark ? AppColors.slate700 : AppColors.slate300),
+                    ),
+                  );
+                }),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 
   Widget _buildOneAwayBanner(BuildContext context) {
+    final oneAwayText = controller.targetClusterSize == 3
+        ? context.tr(
+            'instructions.topicVocab.one_away',
+            fallback: 'Almost there! 2 of 3 words match.',
+          )
+        : 'Almost there! ${controller.targetClusterSize - 1} of ${controller.targetClusterSize} words match.';
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
       decoration: BoxDecoration(
         color: AppColors.amber500.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: AppColors.amber500.withValues(alpha: 0.35),
-        ),
+        border: Border.all(color: AppColors.amber500.withValues(alpha: 0.35)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -236,24 +275,20 @@ class TopicMatrixGrid extends StatelessWidget {
             size: 15.r,
           ),
           SizedBox(width: 6.w),
-          Text(
-            context.tr(
-              'instructions.topicVocab.one_away',
-              fallback: 'Almost there! 2 of 3 words match.',
-            ),
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
-              color: AppColors.amber500,
+          Flexible(
+            child: Text(
+              oneAwayText,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.amber500,
+              ),
             ),
           ),
         ],
       ),
-    )
-        .animate()
-        .fadeIn(duration: 200.ms)
-        .slideY(begin: -0.15, end: 0);
+    ).animate().fadeIn(duration: 200.ms).slideY(begin: -0.15, end: 0);
   }
 
   Widget _buildControlsRow(
@@ -265,61 +300,77 @@ class TopicMatrixGrid extends StatelessWidget {
     return Row(
       children: [
         // Deselect button
-        ScaleButton(
-          onTap: selected.isEmpty ? null : controller.deselectAll,
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.slate800 : AppColors.slate100,
-              borderRadius: BorderRadius.circular(14.r),
-              border: Border.all(
-                color: isDark ? AppColors.slate700 : AppColors.slate200,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.clear_rounded,
-                  size: 18.r,
-                  color: selected.isEmpty
-                      ? (isDark ? AppColors.slate600 : AppColors.slate400)
-                      : (isDark ? AppColors.slate200 : AppColors.slate700),
-                ),
-                if (selected.isNotEmpty) ...[
-                  SizedBox(width: 4.w),
-                  Text(
-                    '${selected.length}',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                      color: isDark ? AppColors.slate200 : AppColors.slate700,
-                    ),
+        Semantics(
+          button: true,
+          label: 'Clear selection',
+          child: Tooltip(
+            message: 'Clear selection',
+            child: ScaleButton(
+              onTap: selected.isEmpty ? null : controller.deselectAll,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.slate800 : AppColors.slate100,
+                  borderRadius: BorderRadius.circular(14.r),
+                  border: Border.all(
+                    color: isDark ? AppColors.slate700 : AppColors.slate200,
                   ),
-                ],
-              ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.clear_rounded,
+                      size: 18.r,
+                      color: selected.isEmpty
+                          ? (isDark ? AppColors.slate600 : AppColors.slate400)
+                          : (isDark ? AppColors.slate200 : AppColors.slate700),
+                    ),
+                    if (selected.isNotEmpty) ...[
+                      SizedBox(width: 4.w),
+                      Text(
+                        '${selected.length}',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
+                          color: isDark
+                              ? AppColors.slate200
+                              : AppColors.slate700,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
             ),
           ),
         ),
         SizedBox(width: 8.w),
 
         // Shuffle button
-        ScaleButton(
-          onTap: controller.shuffleRemaining,
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.slate800 : AppColors.slate100,
-              borderRadius: BorderRadius.circular(14.r),
-              border: Border.all(
-                color: isDark ? AppColors.slate700 : AppColors.slate200,
+        Semantics(
+          button: true,
+          label: 'Shuffle tiles',
+          child: Tooltip(
+            message: 'Shuffle tiles',
+            child: ScaleButton(
+              onTap: controller.shuffleRemaining,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.slate800 : AppColors.slate100,
+                  borderRadius: BorderRadius.circular(14.r),
+                  border: Border.all(
+                    color: isDark ? AppColors.slate700 : AppColors.slate200,
+                  ),
+                ),
+                child: Icon(
+                  Icons.shuffle_rounded,
+                  size: 18.r,
+                  color: isDark ? AppColors.slate300 : AppColors.slate700,
+                ),
               ),
-            ),
-            child: Icon(
-              Icons.shuffle_rounded,
-              size: 18.r,
-              color: isDark ? AppColors.slate300 : AppColors.slate700,
             ),
           ),
         ),

@@ -83,7 +83,8 @@
     "today": "今日",
     "total_experience": "総合経験",
     "upcoming_milestones_header": "今後のマイルストーン",
-    "your_balance": "残高: {0}"
+    "your_balance": "残高: {0}",
+    "completed": "完了"
   },
   "auth": {
     "and": "そして",
@@ -167,7 +168,15 @@
     "verified_confirmation_semantic": "メールが確認済みかどうかを確認する",
     "verify_email_description": "確認リンクをあなたのメールに送信しました。アカウントを確認するためにリンクをクリックしてください。",
     "verify_email_icon_label": "メールを確認する",
-    "verify_email_title": "受信トレイを確認してください"
+    "verify_email_title": "受信トレイを確認してください",
+    "cannot_open_email_app": "メールアプリを開けませんでした。受信トレイを手動で確認してください。",
+    "open_email_app": "メールを開く",
+    "open_email_app_semantic": "既定のメールアプリを開く",
+    "password_reset_sent": "パスワード再設定リンクをメールに送信しました。",
+    "sending_verification_link": "確認リンクを送信中...",
+    "stream_error": "アカウント同期中に接続が中断されました。再試行してください。",
+    "verification_link_sent_badge": "確認リンクを送信しました！",
+    "verification_send_failed_badge": "自動送信できませんでした。下の再送信をタップしてください。"
   },
   "auth_companion": {
     "default_forgot": "あなたを軌道に戻しましょう。",
@@ -243,30 +252,30 @@
   "category_map": {
     "cheer_boom": "レベル{}の準備はいい？ 行こう！",
     "cheer_breathtaking": "レベル{}の時間だよ！",
+    "cheer_do_this": "さあ、やってみよう！",
     "cheer_genius": "レベル{}、いってみよう！",
+    "cheer_got_this": "キミならできる！",
+    "cheer_here_we_go": "レベル{}、いってみよう！",
     "cheer_impressed": "{}の準備はバッチリ！",
+    "cheer_looking_good": "いい調子！ 遊ぼう！",
     "cheer_magic": "いい調子！ 遊ぼう！",
     "cheer_momentum": "絶好調！ その調子！",
+    "cheer_next_up": "ナイス！ 次はレベル{}だよ！",
+    "cheer_on_a_roll": "絶好調！ その調子！",
+    "cheer_ready": "レベル{}の準備はいい？ 行こう！",
     "cheer_rock": "よくやった！ 次が待ってるよ！",
     "cheer_smart": "ナイス！ 次はレベル{}だよ！",
+    "cheer_time_for": "レベル{}の時間だよ！",
     "cheer_unstoppable": "キミならできる！",
+    "cheer_waiting": "よくやった！ 次が待ってるよ！",
     "cheer_winning": "さあ、やってみよう！",
+    "cheer_with_you": "{}の準備はバッチリ！",
     "default_companion_name": "仲間",
     "first_level_greeting": "やあ！ {}だよ。レベル1をはじめよう！",
     "golden_keys_label": "ゴールデンキー、{0} キー",
     "mascot_marker_action": "マスコットから応援をもらう",
     "master_previous_levels": "前のレベルをマスターして解除",
-    "star_vault_label": "スター・ヴォールト、{0} 星",
-    "cheer_do_this": "さあ、やってみよう！",
-    "cheer_got_this": "キミならできる！",
-    "cheer_here_we_go": "レベル{}、いってみよう！",
-    "cheer_looking_good": "いい調子！ 遊ぼう！",
-    "cheer_next_up": "ナイス！ 次はレベル{}だよ！",
-    "cheer_on_a_roll": "絶好調！ その調子！",
-    "cheer_ready": "レベル{}の準備はいい？ 行こう！",
-    "cheer_time_for": "レベル{}の時間だよ！",
-    "cheer_waiting": "よくやった！ 次が待ってるよ！",
-    "cheer_with_you": "{}の準備はバッチリ！"
+    "star_vault_label": "スター・ヴォールト、{0} 星"
   },
   "coin_history": {
     "ad_reward": "広告報酬",
@@ -300,7 +309,11 @@
     "spin_reward": "スピン報酬",
     "streak_milestone_reward": "ストリークマイルストーン ({})",
     "vip_gift": "VIPギフト",
-    "weekly_league_reward": "ウィークリーリーグ報酬"
+    "weekly_league_reward": "ウィークリーリーグ報酬",
+    "arena_duel_perfect": "1v1 アリーナ完全勝利ボーナス",
+    "badge_reward": "バッジ報酬",
+    "trophy_reward": "トロフィー報酬 – {0}",
+    "trophy_reward_default": "トロフィー報酬"
   },
   "common": {
     "all": "すべて",
@@ -352,7 +365,12 @@
     "translate": "翻訳する",
     "xp_suffix": "XP",
     "yes": "はい",
-    "skip": "スキップ"
+    "skip": "スキップ",
+    "edit": "編集",
+    "network_offline_banner": "インターネット接続がありません。ネットワークを確認して再試行してください。",
+    "pause": "一時停止",
+    "quit_to_map": "マップに戻る",
+    "share": "共有"
   },
   "connectivity": {
     "go_premium": "プレミアムでオフライン再生",
@@ -381,6 +399,20 @@
     "watch_ad_cached_desc": "デバイスに保存 · オフラインで再生",
     "watch_ad_continue": "広告を見てレベル+3",
     "no_internet_title": "接続が中断されました"
+  },
+  "daily_challenges": {
+    "checking": "Checking...",
+    "completed_desc": "You solved today's daily challenge!",
+    "load_error": "Unable to load today's challenge",
+    "practice": "PRACTICE",
+    "practice_another": "Practice Another Word",
+    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
+    "practice_complete_title": "Practice Complete!",
+    "practice_done_desc": "Great stroke practice! Ready for more?",
+    "practice_mode": "Practice Mode",
+    "rewards_earned": "Rewards Earned",
+    "streak_count": "{0} Day Streak",
+    "target_word": "Target"
   },
   "daily_words": {
     "come_back_tomorrow": "よくできました！レッスン{}を終えました。",
@@ -445,7 +477,9 @@
     "watch_ad_button": "広告を見て {} コインを獲得",
     "ways_to_earn": "稼ぐ方法",
     "where_to_spend": "どこで過ごす",
-    "hints_unlimited": "無制限のヒント"
+    "hints_unlimited": "無制限のヒント",
+    "adventure_store_subtitle": "マスターや知恵の巻物などを購入",
+    "treasury_title": "Vowl 宝庫"
   },
   "error": {
     "return_to_base": "基地に戻る",
@@ -939,7 +973,26 @@
     "unlock_final_2_levels": "最後の2レベルをアンロック！",
     "unlock_final_level": "最終レベルを解除！",
     "vip_bonus_line": "VIPメンバー特典：コインボーナス3倍適用！",
-    "life_nudge": "集中！最後の命を救うのに助けが必要なら、ヒントを使ってください。"
+    "life_nudge": "集中！最後の命を救うのに助けが必要なら、ヒントを使ってください。",
+    "briefing_tooltip": "レベル説明",
+    "correct_answer": "正解",
+    "correct_answer_caps": "正解",
+    "dialect_note_caps": "方言メモ",
+    "game_paused": "一時停止中",
+    "how_to_play": "遊び方",
+    "pause_subtitle": "タイマーは停止中です。現在のスコアは安全です。",
+    "pvp_subtitle": "参加費 30 コイン · 7ラウンド対戦",
+    "pvp_title": "1v1 対戦",
+    "quick_resume": "クイック再開",
+    "required_points": "必須ポイント",
+    "required_points_caps": "必須ポイント",
+    "restart_level": "レベルをやり直す",
+    "resume": "プレイ再開",
+    "sample_answer": "解答例",
+    "sample_answer_caps": "解答例",
+    "start_play": "プレイ",
+    "view_briefing": "レベルのルールと目標",
+    "vocabulary_caps": "重要語彙"
   },
   "general": {
     "all": "すべて",
@@ -1101,6 +1154,7 @@
     "tools_arcade_vault": "アーケード金庫",
     "tools_brain_game": "ブレインゲーム",
     "tools_challenge": "挑戦",
+    "tools_daily_all_learned": "本日10単語すべてマスターしました！",
     "tools_daily_desc": "今日の新しい単語は 10 個",
     "tools_daily_new": "本日新着",
     "tools_daily_tag": "今日",
@@ -1152,7 +1206,23 @@
     "levels_to_reach_milestone_short": "___PH_e30=次の目標に到達するための___レベル",
     "level_to_reach_milestone_short": "次の目標に到達するには 1 レベル",
     "milestone_completed_short": "目標は完了しました。マスタリングを続けます",
-    "tools_daily_all_learned": "本日10単語すべてマスターしました！"
+    "arena_unlock_subtitle": "上の最初のレッスンを完了して、9分野ベントーアリーナとAIツールを解放しよう！",
+    "arena_unlock_title": "レベル2でアリーナとツールを解放",
+    "chest_coins_claimed_snackbar": "すごい！+{0} コインを獲得しました！",
+    "coins_label": "所持コイン: {0}",
+    "curriculum_completed": "カリキュラム完全制覇！",
+    "curriculum_mastery_subtitle": "全体の進捗とランク",
+    "curriculum_mastery_title": "カリキュラム習熟度",
+    "daily_words_hint": "ダブルタップで今日の単語を開く",
+    "play": "プレイ",
+    "remaining_to_stage_target": "次の目標まであと {0}",
+    "show_all_features": "すべての機能を見る →",
+    "stage_advanced": "上級",
+    "stage_foundation": "基礎",
+    "stage_intermediate": "中級",
+    "stage_mastery": "マスター",
+    "streak_label": "現在の連続記録: {0} 日",
+    "unranked": "ランク外"
   },
   "instructions": {
     "academicWord": {
@@ -2348,7 +2418,8 @@
       "tip": "Tip: If you're stuck, look for words that share subtle sensory or contextual relationships!",
       "title": "Cluster Fusion",
       "topic_dictionary": "Word Meanings",
-      "words_in_batch": "Progress"
+      "words_in_batch": "Progress",
+      "matrix_hint": "制限時間内に一致するトピックグループを融合しよう！"
     },
     "transport": {
       "actionText": "エンジンを始動",
@@ -2524,9 +2595,7 @@
     "unranked_countdown": "次回のアップデートで再生数がカウントされます ({})",
     "updated_at": "更新された {}",
     "updates_info": "ランキングは 4 時間ごとに自動的に更新されます。クエストをプレイして順位を上げましょう！",
-    "xp": "XP",
-    "you": "あなた",
-    "your_standing": "あなたの立場",
+    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!",
     "live_sync": "ライブ同期",
     "syncing": "同期中...",
     "sync_success": "リーダーボードが最新スコアで更新されました！",
@@ -2534,7 +2603,31 @@
     "live_sync_tooltip": "リーダーボードを同期",
     "league_leader": "リーグリーダー",
     "defending": "防衛中",
-    "updates_info_hourly": "Rankings recalculate hourly at the top of the hour. Next update in {}. Play quests to climb the leaderboard!"
+    "xp": "XP",
+    "you": "あなた",
+    "your_standing": "あなたの立場",
+    "all_time_subtitle_short": "通算ランキング",
+    "champion_sub_1": "グローバル週間リーグで1位に輝きました！",
+    "champion_sub_2": "素晴らしいスプリント！表彰台2位を獲得しました。",
+    "champion_sub_3": "見事な活躍！表彰台3位を獲得しました。",
+    "champion_sub_top10": "今週を制しトップ10入りを果たしました！",
+    "champion_title_1": "リーグチャンピオン",
+    "champion_title_2": "準優勝（銀）",
+    "champion_title_3": "表彰台（銅）",
+    "champion_title_top10": "トップ10入賞",
+    "claim_and_celebrate": "受け取って祝う",
+    "empty_subtitle": "レッスンを完了してランキングに載ろう！",
+    "empty_title": "まだランキングがありません",
+    "find_me_label": "自分の順位へ移動 (#{0})",
+    "hall_of_fame": "殿堂入り",
+    "last_week_champions_title": "先週のチャンピオン",
+    "rewards_and_winners": "報酬と入賞者",
+    "share_victory": "勝利カードを共有",
+    "sync_countdown_tooltip": "次の更新まで {0}。タップして今すぐ同期。",
+    "unranked_info": "レッスンを完了してグローバルランキングに参加しよう！",
+    "weekly_league": "週間リーグ",
+    "weekly_subtitle_short": "今週のランキング",
+    "weekly_xp": "週間 XP"
   },
   "listening": {
     "games": {
@@ -2638,7 +2731,19 @@
     "streak_reminder_title": "連続記録を続けよう",
     "tts_failed": "オーディオは現在利用できません。",
     "weekly_motivation_body": "短い練習セッションで週のスタートを力強く始めましょう。",
-    "weekly_motivation_title": "日曜日の復習セッション"
+    "weekly_motivation_title": "日曜日の復習セッション",
+    "daily_words_body": "たった2分で完了。タップして今日の単語を開こう。",
+    "daily_words_multiple_due": "{0} など {1} 個の単語が今日の復習待ちです！",
+    "daily_words_pair_due": "{0} が今日の復習待ちです！",
+    "daily_words_review_title": "間隔反復レビュー 📚",
+    "daily_words_single_due": "「{0}」が今日の復習対象です！記憶を定着させましょう。",
+    "daily_words_streak_body": "今日の単語が待っています。たった2分！",
+    "daily_words_streak_title": "{0}日連続記録を守ろう！🔥",
+    "daily_words_title": "今日の10単語が準備完了！📚",
+    "leaderboard_body": "他の学習者がXPを獲得中です。順位を守ろう！",
+    "leaderboard_title": "ランキングを駆け上がろう 🏆",
+    "league_reset_body": "上位3位は最大3日間の無料VIPを獲得！今すぐ順位を固めよう。",
+    "league_reset_title": "週間リーグ終了まであと4時間！🏆"
   },
   "onboarding": {
     "continue": "続ける",
@@ -2711,9 +2816,13 @@
     "feature_vip_loot": "毎日100枚の無料ボーナスコイン",
     "feature_world_accents": "プロ音声スタジオ (0.5x–1.5x 速度・スロー練習)",
     "feature_zero_ads": "広告なし",
+    "feature_arena_refuel": "1v1アリーナの即時補給（広告なし）",
     "free_trial": "無料体験を始める",
+    "hero_badge": "100% 広告なし • 20,000以上のレベル",
     "hero_subtitle": "プロ音声スタジオ搭載の広告なし20,000レベル\n自信を持って話すためのすべてがここに",
     "hero_title": "無限の成長。",
+    "pillar_levels": "20,000 レベル",
+    "pillar_levels_sub": "100のゲームをアンロック",
     "need_help": "助けが必要ですか？",
     "no_network": "インターネットに接続されていません。ネットワークを確認して、もう一度お試しください。",
     "payment_google_play": "Google Play 課金",
@@ -2753,12 +2862,25 @@
     "payment_verifying_notice": "支払いが受領されました（参照: {0}）。あなたの取引は銀行によって確認されましたが、サーバーの同期が遅れています。Proアクセスはまもなく有効になります。再度支払わないでください。",
     "start_questing": "学び続ける",
     "continue_learning": "学び続ける",
-    "feature_arena_refuel": "1v1アリーナの即時補給（広告なし）",
-    "hero_badge": "100% 広告なし • 20,000以上のレベル",
-    "pillar_levels": "20,000 レベル",
-    "pillar_levels_sub": "100のゲームをアンロック",
     "pillar_accents": "音声スタジオ",
-    "pillar_accents_sub": "速度調整・スロー"
+    "pillar_accents_sub": "速度調整・スロー",
+    "chai_anchor": "紅茶半杯分の価格 ☕",
+    "days_remaining": "残り {0} 日",
+    "error_product_unavailable": "商品を利用できません。後ほどお試しください。",
+    "error_session_expired": "セッションが期限切れです。アプリを再起動してください。",
+    "expiring_today": "本日期限",
+    "feature_offline_translator": "50以上の言語のオフライン翻訳",
+    "membership_expired_notice": "Proメンバーシップは {0} に期限切れとなりました。下から更新してVIP特典を復元しよう！",
+    "one_day_remaining": "残り 1 日",
+    "payment_app_store": "App Store",
+    "pillar_offline": "オフラインモード",
+    "pillar_offline_sub": "どこでも学習",
+    "pillar_zero_ads": "広告なし",
+    "pillar_zero_ads_sub": "ゲームと1v1アリーナ",
+    "pro_member": "Proメンバー",
+    "show_less": "閉じる",
+    "status_active": "有効",
+    "view_all_12": "すべて見る (12)"
   },
   "profile": {
     "picture_updated": "プロフィール写真が正常に更新されました。",
@@ -2845,7 +2967,29 @@
     "store": "ショップ",
     "premium_store": "プレミアムショップ",
     "arena_pvp_title": "1対1ワードアリーナ",
-    "arena_pvp_subtitle": "リアルタイム語彙デュエル"
+    "arena_pvp_subtitle": "リアルタイム語彙デュエル",
+    "activate_code_action": "コードを有効化",
+    "activate_invite_code": "ハブをタップして有効化",
+    "ambassador_program": "招待して獲得",
+    "ambassador_title": "友達を招待してVIPを獲得",
+    "code_copied": "招待コードをコピーしました！",
+    "copy": "コピー",
+    "duel_losses": "敗北",
+    "duel_today": "今日",
+    "duel_win_rate": "勝率",
+    "duel_wins": "勝利",
+    "explore_trophy_room": "トロフィールームを見る",
+    "get_code": "コードを取得",
+    "level_tag": "LV {0}",
+    "mascot_buddy": "相棒",
+    "tab_journey": "履歴",
+    "tab_trophies": "トロフィー",
+    "tab_vault": "保管庫",
+    "total_xp_compact": "累計 {0} XP",
+    "upgrade_short": "VIP",
+    "vip_gift_already_claimed": "本日のVIP報酬は受取済みです！また明日。",
+    "vip_gift_claimed": "+100 VIPボーナスコインを獲得しました！",
+    "your_referral_code": "あなたの招待コード"
   },
   "quest_archive": {
     "completed": "完了: {}%",
@@ -2884,6 +3028,7 @@
     "estimated_duration": "~{} 分",
     "finish_button": "終了",
     "part_cancelled": "クエストの一部がキャンセルされました。再試行するか、終了できます。",
+    "practice_again": "もう一度練習",
     "progress_label": "進行状況: {} パーセント",
     "reward_bounty": "+{} XP • {} コイン",
     "start_part_button": "パート開始 {}",
@@ -2892,8 +3037,7 @@
     "step_completed": "完了しました",
     "step_indicator": "ステップ {} / {}",
     "step_locked": "次へ",
-    "track_briefing": "ロードマップを追跡する",
-    "practice_again": "もう一度練習"
+    "track_briefing": "ロードマップを追跡する"
   },
   "quest_sequences": {
     "category_skill_enhance": "カテゴリスキル強化",
@@ -3019,7 +3163,34 @@
     "language_selection_subtitle": "アプリのインターフェース言語",
     "badge_new": "新着",
     "voice_test": "試聴",
-    "voice_playing": "再生中"
+    "voice_playing": "再生中",
+    "accessibility_motion": "アクセシビリティとモーション",
+    "account_storage_privacy": "アカウント・保存・プライバシー",
+    "appearance_theme": "外観とテーマ",
+    "audio_speech_studio": "音声・スピーチスタジオ",
+    "battery_optimization": "バックグラウンド配信とバッテリー",
+    "battery_optimization_subtitle": "Xiaomi、POCO、Samsungで通知を確実に届ける",
+    "cache_size_desc": "{0} MB の一時ファイル",
+    "clear": "消去",
+    "clear_cache_subtitle": "画像と一時データを削除",
+    "delete_account_subtitle": "すべての進捗・統計・データを完全に削除",
+    "haptic_feedback": "触覚フィードバック",
+    "haptic_feedback_subtitle": "操作時のバイブレーション",
+    "help_center_subtitle": "サポートへ連絡してフィードバックを送信",
+    "languages_title": "言語とローカライズ",
+    "security_password_subtitle": "パスワード再設定メールを送信",
+    "theme_auto_dark": "自動（ダーク）",
+    "theme_auto_light": "自動（ライト）",
+    "theme_dark": "ダーク",
+    "theme_dark_sub": "ディープスレート",
+    "theme_light": "ライト",
+    "theme_light_sub": "常に明るく",
+    "theme_midnight": "ミッドナイト",
+    "theme_midnight_sub": "純粋な OLED ブラック",
+    "theme_status_manual": "手動設定で固定中。システムで再同期できます。",
+    "theme_status_system": "端末設定と自動同期中 ({0})",
+    "theme_system": "システム",
+    "theme_system_sub": "端末に合わせる"
   },
   "settings_dialogs": {
     "account_deleted_success": "あなたのアカウントは正常に削除されました。",
@@ -3054,7 +3225,10 @@
     "sign_out_confirm": "サインアウト",
     "sign_out_title": "サインアウトしますか?",
     "type_delete": "アカウント削除を確認するため、下に「DELETE」と入力してください。",
-    "yes_disable": "はい、無効にする"
+    "yes_disable": "はい、無効にする",
+    "battery_optimization_body": "Xiaomi、Redmi、POCO、Samsung端末では省電力のためバックグラウンド通知が制限されることがあります。\n\n確実に通知を受け取るには：\n• アプリ情報設定を開く\n• バッテリー節約を「制限なし」に設定\n• 可能なら「自動起動」を有効にする",
+    "battery_optimization_title": "通知の信頼性",
+    "open_app_settings": "アプリ設定を開く"
   },
   "snackbar": {
     "error": "エラー",
@@ -3173,7 +3347,16 @@
     "your_stars": "あなたの星",
     "toll_need_key_desc_1": "最終レベル {0} を解除するには、ゴールデンキーが1つ必要です。",
     "toll_need_key_desc_2": "最後の2つのレベルを解除するには、1つのゴールデンキーが必要です。",
-    "vault_stars": "ボールトスターズ"
+    "vault_stars": "ボールトスターズ",
+    "coins_payment_note": "コインの1回限りのお支払いです。残高へ即座に反映されます。",
+    "explorer_pack": "エクスプローラーパック",
+    "master_pack": "マスターパック",
+    "pack": "コインパック",
+    "payment_verifying_notice": "お支払いを受け付けました (参照: {0})。銀行での決済は完了していますが、サーバー同期が遅れています。間もなく付与されますので二重払いはしないでください。",
+    "processing": "購入を処理中...",
+    "starter_pack": "スターターパック",
+    "subtitle": "コインパックを手に入れて学習を加速させよう！",
+    "title": "コインストア"
   },
   "story": {
     "adventure_log": "冒険ログ",
@@ -3964,7 +4147,13 @@
     "this_week": "今週",
     "time_remaining_hours": "連続記録を維持するために {0} 時間 {1} 分残っています！",
     "time_remaining_minutes": "{0}が連続記録を維持するために去りました！",
-    "watch_ad_free": "これを無料で手に入れるには広告を見てください"
+    "watch_ad_free": "これを無料で手に入れるには広告を見てください",
+    "max_shields_reached": "上限に達しています (2/2 シールド)。",
+    "repair_no_broken": "修復できる途切れた連続記録はありません。",
+    "repair_restore_prev": "昨日失った {0} 日の炎を復活させます。",
+    "repair_streak_active": "連続記録は継続中です！記録が途切れた時のみ必要です。",
+    "restore_label": "復活",
+    "shield_max_reached": "上限に達しています (2/2 シールド)。"
   },
   "streak_boosters": {
     "subtitle": "フリーズとXP倍率を購入",
@@ -3983,10 +4172,10 @@
     "yesterday": "昨日"
   },
   "toll_gate": {
-    "unlock_failed_desc": "何かがうまくいかず、あなたのキーは消費されませんでした。もう一度お試しください。",
-    "unlock_failed_title": "解除失敗",
     "toll_gate_badge": "TOLL GATE",
     "unlock_button": "UNLOCK",
+    "unlock_failed_desc": "何かがうまくいかず、あなたのキーは消費されませんでした。もう一度お試しください。",
+    "unlock_failed_title": "解除失敗",
     "unlock_short": "UNLOCK"
   },
   "translation": {
@@ -4099,7 +4288,9 @@
     "words_count": "{} 単語",
     "download_ready_msg": "{0} はダウンロードされ、オフラインで使用できる準備ができています。",
     "fast_offline_desc": "高速オフライン翻訳 • 言語ごとの一度限りの設定",
-    "pack_deleted": "{0} パックが削除されました。"
+    "pack_deleted": "{0} パックが削除されました。",
+    "daily_quota_desc": "本日の無料スキャン {0} 回を使い切りました！短い広告を1本見るか、Vowl Premium で無制限にしよう。",
+    "daily_quota_title": "本日のスキャン回数 ({0}/{1})"
   },
   "vocabulary": {
     "analyzing": "オブジェクトを分析中...",
@@ -4174,7 +4365,9 @@
     "status_bar_text": "ステータスOK",
     "sync_ready": "同期準備完了",
     "tab_boutique": "ブティック",
-    "tab_companion": "仲間"
+    "tab_companion": "仲間",
+    "feedback_insufficient_coins_accessory": "このアクセサリーを解放するコインが不足しています。",
+    "feedback_insufficient_coins_mascot": "この相棒を解放するコインが不足しています。"
   },
   "welcome_showcase": {
     "continue_btn": "続ける",
@@ -4225,20 +4418,6 @@
     "no_results": "一致する単語が見つかりませんでした。",
     "search_hint": "学習した単語を検索...",
     "title": "単語バンク"
-  },
-  "daily_challenges": {
-    "checking": "Checking...",
-    "completed_desc": "You solved today's daily challenge!",
-    "load_error": "Unable to load today's challenge",
-    "practice": "PRACTICE",
-    "practice_another": "Practice Another Word",
-    "practice_complete_desc": "Great stroke work! Keep training to build muscle memory.",
-    "practice_complete_title": "Practice Complete!",
-    "practice_done_desc": "Great stroke practice! Ready for more?",
-    "practice_mode": "Practice Mode",
-    "rewards_earned": "Rewards Earned",
-    "streak_count": "{0} Day Streak",
-    "target_word": "Target"
   },
   "arena": {
     "error_offline": "1v1 Arena Duels require an active internet connection. Please check your network and try again.",
@@ -4539,5 +4718,15 @@
     "translate_meaning_label": "Translate explanation",
     "back_to_english": "Back to English",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_subtitle": "最新のクエストや機能改善・高速化をチェック！",
+    "available_title": "新しいバージョンが利用可能！",
+    "default_notes": "• パフォーマンス向上と滑らかなアニメーション\n• 安定性の向上とUXの改善\n• 快適な学習のための不具合修正",
+    "maybe_later": "あとで",
+    "required_subtitle": "進捗を安全に同期するため重要なアップデートが必要です。",
+    "required_title": "アップデートが必要です",
+    "update_now": "今すぐ更新",
+    "whats_new": "新機能"
   }
 }

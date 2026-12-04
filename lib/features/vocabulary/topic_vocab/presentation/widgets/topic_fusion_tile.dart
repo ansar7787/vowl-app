@@ -53,6 +53,7 @@ class TopicFusionTile extends StatelessWidget {
         onTap: onTap,
         onLongPress: onLongPress,
         scaleDown: 0.95,
+        debounceDuration: const Duration(milliseconds: 120),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOutCubic,

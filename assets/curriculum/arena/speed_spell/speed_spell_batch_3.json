@@ -1,206 +1,22 @@
-{
-  "mechanic": "speed_spell",
-  "batch": 1,
-  "challenges": [
-    {
-      "id": "ARENA_SP_B1_C1",
-      "prompt": "Fill the blanks — meaning: 'extremely large in size'",
-      "correctAnswer": "enormous",
-      "displayMask": "e_o_m_us",
-      "missingLetters": ["n", "r", "o"],
-      "missingPositions": [1, 3, 5],
-      "explanation": "Enormous: e-N-o-R-m-O-us. Three missing letters: n, r, o.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C2",
-      "prompt": "Fill the blanks — meaning: 'a person who watches an event'",
-      "correctAnswer": "spectator",
-      "displayMask": "sp_ct_t_r",
-      "missingLetters": ["e", "a", "o"],
-      "missingPositions": [2, 5, 7],
-      "explanation": "Spectator: sp-E-ct-A-t-O-r. Someone who watches a performance or game.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C3",
-      "prompt": "Fill the blanks — meaning: 'to make something clear or easy to understand'",
-      "correctAnswer": "clarify",
-      "displayMask": "cl_r_fy",
-      "missingLetters": ["a", "i"],
-      "missingPositions": [2, 4],
-      "explanation": "Clarify: cl-A-r-I-fy. To explain something so it's easily understood.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C4",
-      "prompt": "Fill the blanks — meaning: 'a building where students learn'",
-      "correctAnswer": "school",
-      "displayMask": "sc_o_l",
-      "missingLetters": ["h", "o"],
-      "missingPositions": [2, 4],
-      "explanation": "School: sc-H-o-O-l. An institution for educating children.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C5",
-      "prompt": "Fill the blanks — meaning: 'the season between summer and winter'",
-      "correctAnswer": "autumn",
-      "displayMask": "a_t_mn",
-      "missingLetters": ["u", "u"],
-      "missingPositions": [1, 3],
-      "explanation": "Autumn: a-U-t-U-mn. Also called 'fall' in American English.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C6",
-      "prompt": "Fill the blanks — meaning: 'a person who designs buildings'",
-      "correctAnswer": "architect",
-      "displayMask": "ar_hi_e_t",
-      "missingLetters": ["c", "t", "c"],
-      "missingPositions": [2, 5, 7],
-      "explanation": "Architect: ar-C-hi-T-e-C-t. From Greek 'arkhitekton'.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SP_B1_C7",
-      "prompt": "Fill the blanks — meaning: 'happening every day'",
-      "correctAnswer": "daily",
-      "displayMask": "d_i_y",
-      "missingLetters": ["a", "l"],
-      "missingPositions": [1, 3],
-      "explanation": "Daily: d-A-i-L-y. Done, produced, or occurring every day.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C8",
-      "prompt": "Fill the blanks — meaning: 'the ability to understand and share another person's feelings'",
-      "correctAnswer": "empathy",
-      "displayMask": "e_p_t_y",
-      "missingLetters": ["m", "a", "h"],
-      "missingPositions": [1, 3, 5],
-      "explanation": "Empathy: e-M-p-A-t-H-y. Understanding others' emotional states.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C9",
-      "prompt": "Fill the blanks — meaning: 'a small body of still water'",
-      "correctAnswer": "puddle",
-      "displayMask": "p_d_le",
-      "missingLetters": ["u", "d"],
-      "missingPositions": [1, 3],
-      "explanation": "Puddle: p-U-d-D-le. A small pool of liquid on a surface.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C10",
-      "prompt": "Fill the blanks — meaning: 'to find the answer to a problem'",
-      "correctAnswer": "solve",
-      "displayMask": "s_l_e",
-      "missingLetters": ["o", "v"],
-      "missingPositions": [1, 3],
-      "explanation": "Solve: s-O-l-V-e. To find a solution to a question or problem.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C11",
-      "prompt": "Fill the blanks — meaning: 'a device used to measure temperature'",
-      "correctAnswer": "thermometer",
-      "displayMask": "th_rm_me_er",
-      "missingLetters": ["e", "o", "t"],
-      "missingPositions": [2, 5, 8],
-      "explanation": "Thermometer: th-E-rm-O-me-T-er. From Greek 'thermos' (hot) + 'metron' (measure).",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SP_B1_C12",
-      "prompt": "Fill the blanks — meaning: 'a written or spoken request for someone to come'",
-      "correctAnswer": "invitation",
-      "displayMask": "inv_ta_i_n",
-      "missingLetters": ["i", "t", "o"],
-      "missingPositions": [3, 6, 8],
-      "explanation": "Invitation: inv-I-ta-T-i-O-n. A request to attend an event.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C13",
-      "prompt": "Fill the blanks — meaning: 'the act of choosing between options'",
-      "correctAnswer": "decision",
-      "displayMask": "d_ci_i_n",
-      "missingLetters": ["e", "s", "o"],
-      "missingPositions": [1, 4, 6],
-      "explanation": "Decision: d-E-ci-S-i-O-n. The act or process of deciding something.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C14",
-      "prompt": "Fill the blanks — meaning: 'a large area of salt water'",
-      "correctAnswer": "ocean",
-      "displayMask": "o_e_n",
-      "missingLetters": ["c", "a"],
-      "missingPositions": [1, 3],
-      "explanation": "Ocean: o-C-e-A-n. A vast body of salt water covering most of the earth.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C15",
-      "prompt": "Fill the blanks — meaning: 'to become aware of something through the senses'",
-      "correctAnswer": "perceive",
-      "displayMask": "p_rc_iv_",
-      "missingLetters": ["e", "e", "e"],
-      "missingPositions": [1, 4, 7],
-      "explanation": "Perceive: p-E-rc-E-iv-E. To become aware of through sight, hearing, or touch.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SP_B1_C16",
-      "prompt": "Fill the blanks — meaning: 'a tropical fruit with a hard shell and white flesh'",
-      "correctAnswer": "coconut",
-      "displayMask": "c_c_n_t",
-      "missingLetters": ["o", "o", "u"],
-      "missingPositions": [1, 3, 5],
-      "explanation": "Coconut: c-O-c-O-n-U-t. A large brown seed of a tropical palm.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C17",
-      "prompt": "Fill the blanks — meaning: 'a systematic plan of action'",
-      "correctAnswer": "strategy",
-      "displayMask": "str_te_y",
-      "missingLetters": ["a", "g"],
-      "missingPositions": [3, 6],
-      "explanation": "Strategy: str-A-te-G-y. A plan designed to achieve a long-term goal.",
-      "difficulty": "medium"
-    },
-    {
-      "id": "ARENA_SP_B1_C18",
-      "prompt": "Fill the blanks — meaning: 'the opposite of success'",
-      "correctAnswer": "failure",
-      "displayMask": "f_il_re",
-      "missingLetters": ["a", "u"],
-      "missingPositions": [1, 4],
-      "explanation": "Failure: f-A-il-U-re. Lack of success or the act of not achieving.",
-      "difficulty": "easy"
-    },
-    {
-      "id": "ARENA_SP_B1_C19",
-      "prompt": "Fill the blanks — meaning: 'a formal statement saying something is true'",
-      "correctAnswer": "certificate",
-      "displayMask": "c_rt_fi_at_",
-      "missingLetters": ["e", "i", "c", "e"],
-      "missingPositions": [1, 4, 7, 10],
-      "explanation": "Certificate: c-E-rt-I-fi-C-at-E. An official document confirming something.",
-      "difficulty": "hard"
-    },
-    {
-      "id": "ARENA_SP_B1_C20",
-      "prompt": "Fill the blanks — meaning: 'the feeling of wanting to know something'",
-      "correctAnswer": "curiosity",
-      "displayMask": "c_ri_si_y",
-      "missingLetters": ["u", "o", "t"],
-      "missingPositions": [1, 4, 7],
-      "explanation": "Curiosity: c-U-ri-O-si-T-y. A strong desire to know or learn something.",
-      "difficulty": "medium"
-    }
-  ]
-}
+{"mechanic":"speed_spell","batch":3,"challenges":[
+{"id":"ARENA_SP_B3_C1","prompt":"Fill the blanks — meaning: 'a woven container for carrying things'","correctAnswer":"basket","displayMask":"ba_k_t","missingLetters":["s","e"],"missingPositions":[2,4],"explanation":"Basket: ba-S-k-E-t. A woven container for carrying things.","difficulty":"easy"},
+{"id":"ARENA_SP_B3_C2","prompt":"Fill the blanks — meaning: 'a way of thinking or feeling about something'","correctAnswer":"attitude","displayMask":"at_i_ud_","missingLetters":["t","t","e"],"missingPositions":[2,4,7],"explanation":"Attitude: at-T-i-T-ud-E. A way of thinking or feeling about something.","difficulty":"medium"},
+{"id":"ARENA_SP_B3_C3","prompt":"Fill the blanks — meaning: 'to give help or money toward something'","correctAnswer":"contribute","displayMask":"con_r_b_te","missingLetters":["t","i","u"],"missingPositions":[3,5,7],"explanation":"Contribute: con-T-r-I-b-U-te. To give help or money toward something.","difficulty":"hard"},
+{"id":"ARENA_SP_B3_C4","prompt":"Fill the blanks — meaning: 'to find something for the first time'","correctAnswer":"discover","displayMask":"d_s_ove_","missingLetters":["i","c","r"],"missingPositions":[1,3,7],"explanation":"Discover: d-I-s-C-ove-R. To find something for the first time.","difficulty":"medium"},
+{"id":"ARENA_SP_B3_C5","prompt":"Fill the blanks — meaning: 'tools and machines needed for a job'","correctAnswer":"equipment","displayMask":"e_u_pm_nt","missingLetters":["q","i","e"],"missingPositions":[1,3,6],"explanation":"Equipment: e-Q-u-I-pm-E-nt. Tools and machines needed for a job.","difficulty":"medium"},
+{"id":"ARENA_SP_B3_C6","prompt":"Fill the blanks — meaning: 'to suggest something as good'","correctAnswer":"recommend","displayMask":"r_co_men_","missingLetters":["e","m","d"],"missingPositions":[1,4,8],"explanation":"Recommend: r-E-co-M-men-D. To suggest something as good.","difficulty":"hard"},
+{"id":"ARENA_SP_B3_C7","prompt":"Fill the blanks — meaning: 'extremely important and required'","correctAnswer":"essential","displayMask":"e_sent_a_","missingLetters":["s","i","l"],"missingPositions":[1,6,8],"explanation":"Essential: e-S-sent-I-a-L. Extremely important and required.","difficulty":"medium"},
+{"id":"ARENA_SP_B3_C8","prompt":"Fill the blanks — meaning: 'a proposed explanation that can be tested'","correctAnswer":"hypothesis","displayMask":"h_p_t_e_is","missingLetters":["y","o","h","s"],"missingPositions":[1,3,5,7],"explanation":"Hypothesis: h-Y-p-O-t-H-e-S-is. A proposed explanation that can be tested.","difficulty":"hard"},
+{"id":"ARENA_SP_B3_C9","prompt":"Fill the blanks — meaning: 'the blooming part of a plant'","correctAnswer":"flower","displayMask":"f_ow_r","missingLetters":["l","e"],"missingPositions":[1,4],"explanation":"Flower: f-L-ow-E-r. The blooming part of a plant.","difficulty":"easy"},
+{"id":"ARENA_SP_B3_C10","prompt":"Fill the blanks — meaning: 'a small furry animal with long ears'","correctAnswer":"rabbit","displayMask":"ra_b_t","missingLetters":["b","i"],"missingPositions":[2,4],"explanation":"Rabbit: ra-B-b-I-t. A small furry animal with long ears.","difficulty":"easy"},
+{"id":"ARENA_SP_B3_C11","prompt":"Fill the blanks — meaning: 'a person who works without pay'","correctAnswer":"volunteer","displayMask":"vol_n_ee_","missingLetters":["u","t","r"],"missingPositions":[3,5,8],"explanation":"Volunteer: vol-U-n-T-ee-R. A person who works without pay.","difficulty":"medium"},
+{"id":"ARENA_SP_B3_C12","prompt":"Fill the blanks — meaning: 'a large area covered with trees'","correctAnswer":"forest","displayMask":"f_res_","missingLetters":["o","t"],"missingPositions":[1,5],"explanation":"Forest: f-O-res-T. A large area covered with trees.","difficulty":"easy"},
+{"id":"ARENA_SP_B3_C13","prompt":"Fill the blanks — meaning: 'a result of an action'","correctAnswer":"consequence","displayMask":"c_n_e_ue_ce","missingLetters":["o","s","q","n"],"missingPositions":[1,3,5,8],"explanation":"Consequence: c-O-n-S-e-Q-ue-N-ce. A result of an action.","difficulty":"hard"},
+{"id":"ARENA_SP_B3_C14","prompt":"Fill the blanks — meaning: 'a piece of ground surrounded by water'","correctAnswer":"island","displayMask":"isl_n_","missingLetters":["a","d"],"missingPositions":[3,5],"explanation":"Island: isl-A-n-D. A piece of ground surrounded by water.","difficulty":"easy"},
+{"id":"ARENA_SP_B3_C15","prompt":"Fill the blanks — meaning: 'an inner sense of right and wrong'","correctAnswer":"conscience","displayMask":"c_ns_ie_c_","missingLetters":["o","c","n","e"],"missingPositions":[1,4,7,9],"explanation":"Conscience: c-O-ns-C-ie-N-c-E. An inner sense of right and wrong.","difficulty":"hard"},
+{"id":"ARENA_SP_B3_C16","prompt":"Fill the blanks — meaning: 'to control by rules'","correctAnswer":"regulate","displayMask":"re_u_at_","missingLetters":["g","l","e"],"missingPositions":[2,4,7],"explanation":"Regulate: re-G-u-L-at-E. To control by rules.","difficulty":"medium"},
+{"id":"ARENA_SP_B3_C17","prompt":"Fill the blanks — meaning: 'a period of one thousand years'","correctAnswer":"millennium","displayMask":"m_ll_nn_u_","missingLetters":["i","e","i","m"],"missingPositions":[1,4,7,9],"explanation":"Millennium: m-I-ll-E-nn-I-u-M. A period of one thousand years.","difficulty":"hard"},
+{"id":"ARENA_SP_B3_C18","prompt":"Fill the blanks — meaning: 'a large fortified medieval building'","correctAnswer":"castle","displayMask":"cas_l_","missingLetters":["t","e"],"missingPositions":[3,5],"explanation":"Castle: cas-T-l-E. A large fortified medieval building.","difficulty":"easy"},
+{"id":"ARENA_SP_B3_C19","prompt":"Fill the blanks — meaning: 'a family member from long ago'","correctAnswer":"ancestor","displayMask":"a_c_s_or","missingLetters":["n","e","t"],"missingPositions":[1,3,5],"explanation":"Ancestor: a-N-c-E-s-T-or. A family member from long ago.","difficulty":"medium"},
+{"id":"ARENA_SP_B3_C20","prompt":"Fill the blanks — meaning: 'to make someone believe something'","correctAnswer":"convince","displayMask":"c_nvi_c_","missingLetters":["o","n","e"],"missingPositions":[1,5,7],"explanation":"Convince: c-O-nvi-N-c-E. To make someone believe something.","difficulty":"medium"}
+]}
