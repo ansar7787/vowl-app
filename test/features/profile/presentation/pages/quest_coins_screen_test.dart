@@ -587,6 +587,43 @@ void main() {
         expect(find.text('Yesterday'), findsOneWidget);
       },
     );
+
+    testWidgets('renders Mastery vs Computer coin ledger entries with proper titles', (
+      tester,
+    ) async {
+      final masteryUser = testUser.copyWith(
+        coinHistory: [
+          {
+            'titleKey': 'coin_history.mastery_duel_win',
+            'amount': 5,
+            'isEarned': true,
+            'date': now.subtract(const Duration(minutes: 5)).toIso8601String(),
+          },
+          {
+            'titleKey': 'coin_history.mastery_duel_ad_bonus',
+            'amount': 10,
+            'isEarned': true,
+            'date': now.subtract(const Duration(minutes: 2)).toIso8601String(),
+          },
+        ],
+      );
+      when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(masteryUser));
+
+      await tester.pumpWidget(buildTestWidget());
+      await tester.pumpAndSettle();
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('Mastery vs Computer Ad Bonus'),
+        100.0,
+        scrollable: scrollable,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mastery vs Computer Win'), findsOneWidget);
+      expect(find.text('Mastery vs Computer Ad Bonus'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('Group 9: Refresh Indicator', () {

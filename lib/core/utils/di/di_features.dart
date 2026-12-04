@@ -88,6 +88,11 @@ import 'package:vowl/features/referral/presentation/bloc/referral_cubit.dart';
 import 'package:vowl/features/arena/domain/repositories/arena_repository.dart';
 import 'package:vowl/features/arena/data/repositories/arena_repository_impl.dart';
 
+// Mastery Duel
+import 'package:vowl/features/mastery_duel/domain/repositories/mastery_duel_repository.dart';
+import 'package:vowl/features/mastery_duel/data/repositories/mastery_duel_repository_impl.dart';
+import 'package:vowl/features/mastery_duel/presentation/bloc/mastery_duel_cubit.dart';
+
 // Shared use cases
 import 'package:vowl/features/auth/domain/usecases/update_user_coins.dart';
 import 'package:vowl/features/auth/domain/usecases/update_user_rewards.dart';
@@ -116,6 +121,7 @@ void initFeatures(GetIt sl) {
   _initTranslation(sl);
   _initReferral(sl);
   _initArena(sl);
+  _initMasteryDuel(sl);
 }
 
 // ── Reading ───────────────────────────────────────────────────────────────────
@@ -461,5 +467,21 @@ void _initReferral(GetIt sl) {
 void _initArena(GetIt sl) {
   sl.registerLazySingleton<ArenaRepository>(
     () => ArenaRepositoryImpl(sl<FirebaseFirestore>()),
+  );
+}
+
+// ── Mastery Duel ────────────────────────────────────────────────────────────
+
+void _initMasteryDuel(GetIt sl) {
+  sl.registerLazySingleton<MasteryDuelRepository>(
+    () => MasteryDuelRepositoryImpl(),
+  );
+  sl.registerFactory<MasteryDuelCubit>(
+    () => MasteryDuelCubit(
+      repository: sl<MasteryDuelRepository>(),
+      soundService: sl<SoundService>(),
+      hapticService: sl<HapticService>(),
+      networkInfo: sl<NetworkInfo>(),
+    ),
   );
 }

@@ -30,6 +30,7 @@ class TranslateButtonWidget extends StatefulWidget {
   final Color? backgroundColor;
   final Color? borderColor;
   final double? borderRadius;
+  final double? minHeight;
 
   const TranslateButtonWidget({
     super.key,
@@ -44,6 +45,7 @@ class TranslateButtonWidget extends StatefulWidget {
     this.backgroundColor,
     this.borderColor,
     this.borderRadius,
+    this.minHeight,
   });
 
   @override
@@ -162,7 +164,9 @@ class _TranslateButtonWidgetState extends State<TranslateButtonWidget> {
                 onTap: isTranslating ? null : _handleTranslatePress,
                 borderRadius: radius,
                 child: Container(
-                  constraints: BoxConstraints(minHeight: 44.h),
+                  constraints: BoxConstraints(
+                    minHeight: widget.minHeight ?? 44.h,
+                  ),
                   padding:
                       widget.padding ??
                       EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),

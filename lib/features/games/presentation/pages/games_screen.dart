@@ -30,6 +30,7 @@ import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/utils/category_games_logic.dart';
 import 'package:vowl/features/home/presentation/widgets/category_overworld/category_overworld_map.dart';
 import 'package:vowl/features/games/presentation/widgets/overworld_realms_sliver.dart';
+import 'package:vowl/features/mastery_duel/presentation/widgets/mastery_duel_entry_button.dart';
 
 // ---------------------------------------------------------------------------
 // Main GamesScreen (Quest Hub & Arena)
@@ -2065,23 +2066,23 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: 6.w,
+                    runSpacing: 4.h,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Flexible(
-                        child: Text(
-                          titleText.toUpperCase(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 0.6,
-                            color: tokens.textPrimary,
-                          ),
+                      Text(
+                        titleText.toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.6,
+                          color: tokens.textPrimary,
                         ),
                       ),
-                      SizedBox(width: 6.w),
                       Container(
                         padding: EdgeInsets.symmetric(
                           horizontal: 7.w,
@@ -2118,6 +2119,8 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
                 ],
               ),
             ),
+            SizedBox(width: 8.w),
+            MasteryDuelEntryButton(categoryId: category.name, compact: true),
           ],
         ),
       ),

@@ -20,6 +20,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/utils/category_games_logic.dart';
 import 'package:vowl/features/home/presentation/widgets/category_overworld/category_overworld_map.dart';
+import 'package:vowl/features/mastery_duel/presentation/widgets/mastery_duel_entry_button.dart';
 
 /// Category-specific hub screen displaying games, mastery progress, and level roadmaps.
 class CategoryGamesPage extends StatefulWidget {
@@ -135,6 +136,11 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
                 // 3. Mastery Dashboard Header
                 SliverToBoxAdapter(
                   child: _buildMasteryDashboard(theme, user, _games, isDark),
+                ),
+
+                // 3b. Conditional Offline Mastery Duel Entry (Vocabulary only for now)
+                SliverToBoxAdapter(
+                  child: MasteryDuelEntryButton(categoryId: widget.categoryId),
                 ),
 
                 // 4. Category Overworld Adventure Map

@@ -1518,6 +1518,16 @@ class VowlCoinsScreen extends StatelessWidget {
           'coin_history.weekly_league_reward',
           fallback: 'Weekly League Reward',
         );
+      case 'coin_history.mastery_duel_win':
+        return context.tr(
+          'coin_history.mastery_duel_win',
+          fallback: 'Mastery vs Computer Win',
+        );
+      case 'coin_history.mastery_duel_ad_bonus':
+        return context.tr(
+          'coin_history.mastery_duel_ad_bonus',
+          fallback: 'Mastery vs Computer Ad Bonus',
+        );
       default:
         // Legacy raw-English entries or unknown keys — display as-is.
         return rawKey;

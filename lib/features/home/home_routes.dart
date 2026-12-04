@@ -26,6 +26,7 @@ import 'package:vowl/features/arena/domain/entities/arena_duel_session.dart';
 import 'package:vowl/features/arena/presentation/pages/arena_duel_screen.dart';
 import 'package:vowl/features/arena/presentation/pages/arena_deep_link_resolver_screen.dart';
 import 'package:vowl/features/arena/presentation/pages/arena_match_history_screen.dart';
+import 'package:vowl/features/mastery_duel/presentation/pages/mastery_duel_hub_page.dart';
 
 import 'package:vowl/core/utils/app_router.dart';
 
@@ -281,6 +282,18 @@ class HomeRoutes {
         }
         return fadeTransitionPage(
           child: ArenaMatchHistoryScreen(user: authUser),
+          state: state,
+        );
+      },
+    ),
+    GoRoute(
+      path: AppRouter.masteryDuelRoute,
+      parentNavigatorKey: AppRouter.rootNavigatorKey,
+      pageBuilder: (context, state) {
+        final categoryId =
+            state.uri.queryParameters['categoryId'] ?? 'vocabulary';
+        return fadeTransitionPage(
+          child: MasteryDuelHubPage(categoryId: categoryId),
           state: state,
         );
       },
