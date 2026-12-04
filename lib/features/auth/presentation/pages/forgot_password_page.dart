@@ -174,11 +174,6 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                                                   fallback:
                                                       'Reset your password',
                                                 ),
-                                                subtitle: context.tr(
-                                                  'auth_companion.default_forgot',
-                                                  fallback:
-                                                      'We will send a secure recovery link',
-                                                ),
                                               ),
                                               SizedBox(height: 24.h),
                                               HolographicCard(

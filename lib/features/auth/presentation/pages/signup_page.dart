@@ -267,13 +267,9 @@ class _SignUpViewState extends State<SignUpView> {
                                         children: [
                                           AuthBrandHeader(
                                             title: context.tr(
-                                              'auth.create_account_title',
-                                              fallback: 'Create your account',
-                                            ),
-                                            subtitle: context.tr(
-                                              'auth_companion.default_signup',
+                                              'auth.create_vowl_account',
                                               fallback:
-                                                  'Track your fluency and compete in arenas',
+                                                  'Create your Vowl account',
                                             ),
                                           ),
                                           SizedBox(height: 24.h),

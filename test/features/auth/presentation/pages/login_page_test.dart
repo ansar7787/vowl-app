@@ -65,8 +65,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
-    expect(find.text('Vowl'), findsOneWidget);
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Sign in to Vowl'), findsOneWidget);
     expect(find.bySemanticsLabel('Vowl logo'), findsOneWidget);
     expect(find.text('Enter your email address'), findsOneWidget);
     expect(find.text('Enter your password'), findsWidgets);
@@ -85,13 +84,13 @@ void main() {
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pump();
 
-    expect(find.text('Sign in to continue your progress'), findsOneWidget);
+    expect(find.text('Sign in to Vowl'), findsOneWidget);
 
     final fields = find.byType(TextFormField);
     await tester.tap(fields.at(1));
     await tester.pump();
 
-    expect(find.text('Sign in to continue your progress'), findsOneWidget);
+    expect(find.text('Sign in to Vowl'), findsOneWidget);
     expect(FocusManager.instance.primaryFocus is FocusScopeNode, isFalse);
 
     await tester.tap(find.text('Log In').last);
