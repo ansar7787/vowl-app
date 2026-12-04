@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/prefix_suffix/presentation/pages/prefix_suffix_practice_screen.dart';
 import 'package:vowl/features/vocabulary/prefix_suffix/presentation/widgets/prefix_suffix_clue_banner.dart';
+import 'package:vowl/features/vocabulary/prefix_suffix/presentation/widgets/prefix_suffix_option_grid.dart';
 
 class MockHapticService extends Mock implements HapticService {}
 
@@ -92,18 +94,31 @@ void main() {
 
         expect(find.byType(PrefixSuffixPracticeScreen), findsOneWidget);
         expect(find.byType(PrefixSuffixClueBanner), findsOneWidget);
+        expect(find.byType(PrefixSuffixOptionGrid), findsOneWidget);
         expect(find.text('Find the missing affix'), findsOneWidget);
 
-        // Verify incorrect choice triggers jammed feedback
+        // Verify incorrect choice triggers jammed feedback with crisp rose keycap
         final wrongOption = find.text('RE-');
         if (wrongOption.evaluate().isNotEmpty) {
           await tester.tap(wrongOption.first);
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 200));
           expect(find.text('Not quite — try again'), findsOneWidget);
+          expect(find.byIcon(Icons.cancel_rounded), findsOneWidget);
+
+          final wrongContainer = tester
+              .widgetList<AnimatedContainer>(
+                find.ancestor(
+                  of: wrongOption.first,
+                  matching: find.byType(AnimatedContainer),
+                ),
+              )
+              .first;
+          final wrongDec = wrongContainer.decoration! as BoxDecoration;
+          expect(wrongDec.color, AppColors.rose700);
         }
 
-        // Tap correct choice
+        // Tap correct choice and verify solid emerald keycap + check icon
         final correctOption = find.text('PRE-');
         expect(correctOption, findsWidgets);
         await tester.tap(correctOption.first);
@@ -113,6 +128,18 @@ void main() {
         // Vault is unlatched
         expect(find.text('Unlocked!'), findsOneWidget);
         expect(find.text('Word unlocked! Great job.'), findsOneWidget);
+        expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+
+        final correctContainer = tester
+            .widgetList<AnimatedContainer>(
+              find.ancestor(
+                of: correctOption.first,
+                matching: find.byType(AnimatedContainer),
+              ),
+            )
+            .first;
+        final correctDec = correctContainer.decoration! as BoxDecoration;
+        expect(correctDec.color, AppColors.emerald600);
 
         // Hint trigger
         final hintButton = find.text('Need a hint?');

@@ -109,15 +109,25 @@ class _PrefixSuffixClueBannerState extends State<PrefixSuffixClueBanner>
         ? widget.targetWord!
         : (widget.slottedAffix ?? ' _ _ _ ');
 
-    Color slotColor;
+    final Color slotBorder;
+    final Color slotBg;
+    final Color slotFg;
     if (widget.isUnlocked) {
-      slotColor = AppColors.emerald500;
+      slotBorder = isDark ? AppColors.emerald400 : AppColors.emerald600;
+      slotBg = isDark ? const Color(0xFF0A2E23) : AppColors.emerald50;
+      slotFg = isDark ? AppColors.emerald400 : AppColors.emerald950;
     } else if (widget.isJammed) {
-      slotColor = AppColors.red500;
+      slotBorder = AppColors.rose500;
+      slotBg = isDark ? const Color(0xFF2B1218) : AppColors.red50;
+      slotFg = isDark ? const Color(0xFFFDA4AF) : AppColors.rose700;
     } else if (hasSlotted) {
-      slotColor = AppColors.indigo500;
+      slotBorder = isDark ? AppColors.indigo400 : AppColors.indigo500;
+      slotBg = isDark ? AppColors.indigo950 : AppColors.indigo50;
+      slotFg = isDark ? AppColors.indigo400 : AppColors.indigo600;
     } else {
-      slotColor = isDark ? AppColors.slate500 : AppColors.slate400;
+      slotBorder = isDark ? AppColors.slate600 : AppColors.slate300;
+      slotBg = isDark ? AppColors.slate800 : AppColors.slate100;
+      slotFg = isDark ? AppColors.slate400 : AppColors.slate500;
     }
 
     return RichText(
@@ -139,9 +149,9 @@ class _PrefixSuffixClueBannerState extends State<PrefixSuffixClueBanner>
               margin: EdgeInsets.symmetric(horizontal: 4.w),
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
               decoration: BoxDecoration(
-                color: slotColor.withValues(alpha: 0.15),
+                color: slotBg,
                 borderRadius: BorderRadius.circular(6.r),
-                border: Border.all(color: slotColor, width: 1.5),
+                border: Border.all(color: slotBorder, width: 1.5),
               ),
               child: Text(
                 slotText,
@@ -150,7 +160,7 @@ class _PrefixSuffixClueBannerState extends State<PrefixSuffixClueBanner>
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
-                  color: slotColor,
+                  color: slotFg,
                 ),
               ),
             ),
@@ -164,24 +174,28 @@ class _PrefixSuffixClueBannerState extends State<PrefixSuffixClueBanner>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    Color borderColor;
-    Color statusBg;
-    IconData lockIcon;
-    String statusLabel;
+    final Color borderColor;
+    final Color statusBg;
+    final Color statusFg;
+    final IconData lockIcon;
+    final String statusLabel;
 
     if (widget.isUnlocked) {
       borderColor = AppColors.emerald500;
-      statusBg = AppColors.emerald500.withValues(alpha: 0.15);
+      statusBg = isDark ? const Color(0xFF0A2E23) : AppColors.emerald50;
+      statusFg = isDark ? AppColors.emerald400 : AppColors.emerald600;
       lockIcon = Icons.lock_open_rounded;
       statusLabel = 'Unlocked!';
     } else if (widget.isJammed) {
-      borderColor = AppColors.red500;
-      statusBg = AppColors.red500.withValues(alpha: 0.15);
+      borderColor = AppColors.rose500;
+      statusBg = isDark ? const Color(0xFF2B1218) : AppColors.red50;
+      statusFg = isDark ? const Color(0xFFFDA4AF) : AppColors.rose700;
       lockIcon = Icons.lock_clock_rounded;
       statusLabel = 'Not quite — try again';
     } else {
-      borderColor = isDark ? AppColors.slate700 : AppColors.slate300;
+      borderColor = isDark ? AppColors.slate700 : AppColors.slate200;
       statusBg = isDark ? AppColors.slate800 : AppColors.slate100;
+      statusFg = isDark ? AppColors.slate300 : AppColors.slate600;
       lockIcon = Icons.lock_outline_rounded;
       statusLabel = 'Find the missing affix';
     }
@@ -229,7 +243,7 @@ class _PrefixSuffixClueBannerState extends State<PrefixSuffixClueBanner>
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(lockIcon, size: 14.sp, color: borderColor),
+                      Icon(lockIcon, size: 14.sp, color: statusFg),
                       SizedBox(width: 4.w),
                       Text(
                         statusLabel,
@@ -238,7 +252,7 @@ class _PrefixSuffixClueBannerState extends State<PrefixSuffixClueBanner>
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.2,
-                          color: borderColor,
+                          color: statusFg,
                         ),
                       ),
                     ],
@@ -249,10 +263,10 @@ class _PrefixSuffixClueBannerState extends State<PrefixSuffixClueBanner>
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   decoration: BoxDecoration(
-                    color: AppColors.indigo500.withValues(alpha: 0.1),
+                    color: isDark ? AppColors.indigo950 : AppColors.indigo50,
                     borderRadius: BorderRadius.circular(8.r),
                     border: Border.all(
-                      color: AppColors.indigo500.withValues(alpha: 0.3),
+                      color: AppColors.indigo500.withValues(alpha: 0.35),
                     ),
                   ),
                   child: Row(
@@ -264,7 +278,9 @@ class _PrefixSuffixClueBannerState extends State<PrefixSuffixClueBanner>
                           fontFamily: 'Inter',
                           fontSize: 10.5.sp,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.slate400,
+                          color: isDark
+                              ? AppColors.slate400
+                              : AppColors.slate600,
                         ),
                       ),
                       Text(
@@ -274,7 +290,9 @@ class _PrefixSuffixClueBannerState extends State<PrefixSuffixClueBanner>
                           fontSize: 11.5.sp,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
-                          color: AppColors.indigo400,
+                          color: isDark
+                              ? AppColors.indigo400
+                              : AppColors.indigo600,
                         ),
                       ),
                     ],
