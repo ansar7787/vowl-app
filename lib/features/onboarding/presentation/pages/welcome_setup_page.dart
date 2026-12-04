@@ -4,15 +4,13 @@ import 'dart:ui';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
-import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
+import 'package:vowl/core/presentation/widgets/vowl_brand_badge.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -287,8 +285,12 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
     final bg = isMidnight
         ? Colors.black
         : (isDark ? AppColors.slate900 : AppColors.white);
-    final scheme = Theme.of(context).colorScheme;
-    final reduceMotion = VowlMotion.shouldReduceMotion(context);
+    final brandColor = isDark ? AppColors.indigo400 : AppColors.indigo500;
+    final titleColor = isDark ? Colors.white : AppColors.slate900;
+    final subtitleColor = isDark
+        ? Colors.white.withValues(alpha: 0.70)
+        : AppColors.slate600;
+    final noteColor = isDark ? AppColors.slate400 : AppColors.slate500;
 
     final systemLocale = PlatformDispatcher.instance.locale;
     final fallbackInfo = WelcomeSetupService.detectSupportedLocale(
@@ -346,30 +348,16 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  Center(
-                                    child: VowlMascot(
-                                      state: VowlMascotState.happy,
-                                      size: 68.r.clamp(52.0, 96.0),
-                                      useFloatingAnimation: !reduceMotion,
-                                    ).animate(
-                                      effects: reduceMotion
-                                          ? const []
-                                          : [
-                                              ScaleEffect(
-                                                begin: const Offset(0.85, 0.85),
-                                                end: const Offset(1.0, 1.0),
-                                                duration: 450.ms,
-                                                curve: Curves.easeOutBack,
-                                              ),
-                                              FadeEffect(duration: 350.ms),
-                                            ],
-                                    ),
-                                  ),
+                                  const Center(child: VowlBrandBadge()),
                                   SizedBox(height: 16.h),
-                                  Text(
-                                    context.tr(
-                                      'welcome_setup.title',
-                                      fallback: "Let's set up your Vowl",
+                                  Text.rich(
+                                    buildVowlBrandTitleSpan(
+                                      title: context.tr(
+                                        'welcome_setup.title',
+                                        fallback: "Let's set up your Vowl",
+                                      ),
+                                      titleColor: titleColor,
+                                      brandColor: brandColor,
                                     ),
                                     textAlign: TextAlign.center,
                                     softWrap: true,
@@ -379,7 +367,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: -0.5,
                                       height: 1.15,
-                                      color: scheme.onSurface,
+                                      color: titleColor,
                                     ),
                                   ),
                                   SizedBox(height: 6.h),
@@ -400,9 +388,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
                                           fontFamily: 'Outfit',
                                           fontSize: 13.5.sp,
                                           height: 1.4,
-                                          color: scheme.onSurface.withValues(
-                                            alpha: 0.65,
-                                          ),
+                                          color: subtitleColor,
                                         ),
                                       ),
                                     ),
@@ -550,7 +536,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
                                       fontFamily: 'Outfit',
                                       fontSize: 12.sp,
                                       height: 1.35,
-                                      color: AppColors.slate500,
+                                      color: noteColor,
                                     ),
                                   ),
                                 ],

@@ -726,14 +726,7 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
                         width: 3.w,
                         height: 14.h,
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              AppColors.indigo500.withValues(alpha: 0.8),
-                              AppColors.blue500.withValues(alpha: 0.4),
-                            ],
-                          ),
+                          color: AppColors.indigo500,
                           borderRadius: BorderRadius.circular(2.r),
                         ),
                       ),
@@ -1003,15 +996,10 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
                         vertical: 10.h,
                       ),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [
-                            AppColors.indigo600,
-                            Color(0xFF2563EB),
-                          ],
-                        ),
+                        color: AppColors.indigo600,
                         borderRadius: BorderRadius.circular(24.r),
                         border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.3),
+                          color: Colors.white.withValues(alpha: 0.25),
                           width: 1.5,
                         ),
                       ),
@@ -1342,14 +1330,7 @@ class _LeaderboardHeroSwitch extends StatelessWidget {
                   duration: const Duration(milliseconds: 250),
                   curve: Curves.easeOutCubic,
                   decoration: BoxDecoration(
-                    gradient: !isWeekly
-                        ? const LinearGradient(
-                            colors: AppColors.goldGradient,
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          )
-                        : null,
-                    color: !isWeekly ? null : Colors.transparent,
+                    color: !isWeekly ? AppColors.indigo600 : Colors.transparent,
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   alignment: Alignment.center,
@@ -1364,15 +1345,6 @@ class _LeaderboardHeroSwitch extends StatelessWidget {
                           color: !isWeekly
                               ? Colors.white
                               : tokens.textSecondary,
-                          shadows: !isWeekly
-                              ? const [
-                                  Shadow(
-                                    color: AppColors.goldShadow,
-                                    offset: Offset(0, 1),
-                                    blurRadius: 2,
-                                  ),
-                                ]
-                              : null,
                         ),
                         SizedBox(width: 6.w),
                         Text(
@@ -1384,15 +1356,6 @@ class _LeaderboardHeroSwitch extends StatelessWidget {
                             color: !isWeekly
                                 ? Colors.white
                                 : tokens.textSecondary,
-                            shadows: !isWeekly
-                                ? const [
-                                    Shadow(
-                                      color: AppColors.goldShadow,
-                                      offset: Offset(0, 1),
-                                      blurRadius: 2,
-                                    ),
-                                  ]
-                                : null,
                             letterSpacing: 0.3,
                           ),
                         ),

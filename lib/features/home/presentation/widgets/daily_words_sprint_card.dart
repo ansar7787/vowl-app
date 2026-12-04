@@ -133,16 +133,8 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
                         : (isDark
                               ? Colors.white.withValues(alpha: 0.08)
                               : tokens.border)),
-              width: 1.2.r,
+              width: 1.0,
             ),
-            boxShadow: [
-              if (!isDark)
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.03),
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
-                ),
-            ],
           ),
           child: Row(
             children: [

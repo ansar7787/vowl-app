@@ -38,10 +38,7 @@ class LeaderboardOvertakeHud extends StatelessWidget {
     final myRank = myIndex + 1;
     final contrastColor = tokens.textPrimary;
     final secondaryTextColor = tokens.textSecondary;
-    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
-    final goldGraphic =
-        isDark ? AppColors.goldLight : AppColors.goldSolid;
-    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final flameInk = isDark ? const Color(0xFFFB923C) : const Color(0xFFEA580C);
 
     // -------------------------------------------------------------------------
@@ -59,7 +56,7 @@ class LeaderboardOvertakeHud extends StatelessWidget {
           blur: 0,
           borderColor: isMidnight
               ? tokens.border
-              : goldGraphic.withValues(alpha: isDark ? 0.30 : 0.45),
+              : indigoInk.withValues(alpha: isDark ? 0.30 : 0.22),
           color: tokens.surface,
           borderWidth: 1.0,
           child: Column(
@@ -72,16 +69,8 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                     width: 36.r,
                     height: 36.r,
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: AppColors.goldGradient,
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      color: AppColors.indigo600,
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.35),
-                        width: 1,
-                      ),
                     ),
                     child: Center(
                       child: Text(
@@ -91,13 +80,6 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
-                          shadows: const [
-                            Shadow(
-                              color: AppColors.goldShadow,
-                              offset: Offset(0, 1),
-                              blurRadius: 2,
-                            ),
-                          ],
                         ),
                       ),
                     ),
@@ -107,7 +89,7 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                     photoUrl: currentUser.photoUrl,
                     size: 36.r,
                     border: Border.all(
-                      color: goldGraphic.withValues(alpha: 0.70),
+                      color: indigoInk.withValues(alpha: 0.45),
                       width: 1.5,
                     ),
                   ),
@@ -122,7 +104,7 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 10.5.sp,
                             fontWeight: FontWeight.w900,
-                            color: goldInk,
+                            color: indigoInk,
                             letterSpacing: 1.1,
                           ),
                           maxLines: 1,
@@ -149,11 +131,7 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                       vertical: 5.h,
                     ),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: AppColors.goldGradient,
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      color: AppColors.indigo600,
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Row(
@@ -163,13 +141,6 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                           LucideIcons.trophy,
                           size: 12.sp,
                           color: Colors.white,
-                          shadows: const [
-                            Shadow(
-                              color: AppColors.goldShadow,
-                              offset: Offset(0, 1),
-                              blurRadius: 2,
-                            ),
-                          ],
                         ),
                         SizedBox(width: 4.w),
                         Text(
@@ -179,13 +150,6 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                             fontSize: 10.5.sp,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
-                            shadows: const [
-                              Shadow(
-                                color: AppColors.goldShadow,
-                                offset: Offset(0, 1),
-                                blurRadius: 2,
-                              ),
-                            ],
                           ),
                         ),
                       ],
@@ -194,12 +158,12 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 12.h),
-              // Full Gold Progress Bar (Solid single accent, no 2-color gradient)
+              // Full Brand Indigo Progress Bar (single cohesive color, zero gradient)
               Container(
                 height: 6.h,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: goldGraphic,
+                  color: indigoInk,
                   borderRadius: BorderRadius.circular(3.r),
                 ),
               ),
@@ -233,7 +197,7 @@ class LeaderboardOvertakeHud extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 10.5.sp,
                             fontWeight: FontWeight.w800,
-                            color: isDark ? goldInk : secondaryTextColor,
+                            color: secondaryTextColor,
                           ),
                         ),
                         SizedBox(width: 3.w),

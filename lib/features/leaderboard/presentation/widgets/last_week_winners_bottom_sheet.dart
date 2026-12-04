@@ -349,32 +349,14 @@ class _LastWeekWinnersBottomSheetState
               children: [
                 Container(
                   padding: EdgeInsets.all(8.r),
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: AppColors.goldGradient,
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.goldSolid.withValues(alpha: 0.28),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
+                    color: AppColors.indigo600,
                   ),
                   child: Icon(
                     LucideIcons.trophy,
                     size: 18.sp,
                     color: Colors.white,
-                    shadows: const [
-                      Shadow(
-                        color: AppColors.goldShadow,
-                        offset: Offset(0, 1),
-                        blurRadius: 2,
-                      ),
-                    ],
                   ),
                 ),
                 SizedBox(width: 10.w),
@@ -602,16 +584,9 @@ class _LastWeekWinnersBottomSheetState
         color: cardBg,
         borderRadius: BorderRadius.circular(18.r),
         border: Border.all(
-          color: accentColor.withValues(alpha: isDark ? 0.45 : 0.35),
-          width: 1.2.w,
+          color: accentColor.withValues(alpha: isDark ? 0.35 : 0.28),
+          width: 1.0,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: accentColor.withValues(alpha: isDark ? 0.12 : 0.06),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

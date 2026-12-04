@@ -3,7 +3,6 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -292,9 +291,7 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
     _animationController.duration = reduceMotion
         ? Duration.zero
         : const Duration(milliseconds: 400);
-    final amberAccent = isDark
-        ? const Color(0xFFFB923C)
-        : const Color(0xFFEA580C);
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
     return ValueListenableBuilder<bool>(
       valueListenable: _isVisible,
       builder: (context, isVisible, _) {
@@ -341,20 +338,26 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        // Leading Notification Icon — Vertically Centered Anchor
+                        // Leading Notification Icon — Brand Indigo Anchor
                         Container(
                           width: 36.r,
                           height: 36.r,
                           decoration: BoxDecoration(
-                            color: IllustrationColors.warmOrange.withValues(
-                              alpha: isDark ? 0.20 : 0.12,
+                            color: AppColors.indigo500.withValues(
+                              alpha: isDark ? 0.16 : 0.10,
                             ),
                             shape: BoxShape.circle,
+                            border: Border.all(
+                              color: indigoAccent.withValues(
+                                alpha: isDark ? 0.35 : 0.24,
+                              ),
+                              width: 1.0,
+                            ),
                           ),
                           child: Center(
                             child: Icon(
                               Icons.notifications_active_rounded,
-                              color: amberAccent,
+                              color: indigoAccent,
                               size: 18.r,
                             ),
                           ),
@@ -452,29 +455,21 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
-                                  SizedBox(width: 8.w),
+                                   SizedBox(width: 10.w),
 
-                                  // Remind Me Action Pill
+                                  // Remind Me Action Pill (clean Brand Indigo + white text)
                                   ScaleButton(
                                     onTap: _requestPermission,
                                     child: Container(
                                       padding: EdgeInsets.symmetric(
-                                        horizontal: 11.w,
-                                        vertical: 6.h,
+                                        horizontal: 12.w,
+                                        vertical: 7.h,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.amber500,
+                                        color: AppColors.indigo600,
                                         borderRadius: BorderRadius.circular(
-                                          9.r,
+                                          10.r,
                                         ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: IllustrationColors.warmOrange
-                                                .withValues(alpha: 0.30),
-                                            blurRadius: 5,
-                                            offset: const Offset(0, 1.5),
-                                          ),
-                                        ],
                                       ),
                                       child: Text(
                                         context.tr(
@@ -483,9 +478,9 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                                         ),
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
-                                          fontSize: 11.sp,
+                                          fontSize: 11.5.sp,
                                           fontWeight: FontWeight.w800,
-                                          color: AppColors.slate900,
+                                          color: Colors.white,
                                           letterSpacing: 0.2,
                                           height: 1.1,
                                         ),

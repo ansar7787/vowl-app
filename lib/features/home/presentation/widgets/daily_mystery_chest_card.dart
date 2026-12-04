@@ -280,8 +280,8 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
     _collapseController.duration = reduceMotion
         ? Duration.zero
         : const Duration(milliseconds: 380);
-    final goldAccent = isDark ? AppColors.goldLight : AppColors.goldInk;
-    final goldGraphic = isDark ? AppColors.goldLight : AppColors.goldSolid;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final successAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
 
     // Main Card Widget wrapped in Semantics for accessibility
     Widget cardContent = Semantics(
@@ -299,15 +299,6 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
           color: isMidnight
               ? AppColors.midnightSurface
               : (isDark ? const Color(0xFF131A29) : tokens.surface),
-          gradient: isDark
-              ? LinearGradient(
-                  colors: isMidnight
-                      ? const [Color(0xFF0B0F19), Color(0xFF060910)]
-                      : const [Color(0xFF161F33), Color(0xFF0F1524)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                )
-              : null,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
             color: isMidnight
@@ -318,192 +309,143 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
             width: 1.0,
           ),
         ),
-        child: Stack(
-          alignment: Alignment.center,
-          clipBehavior: Clip.none,
-          children: [
-            // Subtle warm glow accent along the leading edge
-            PositionedDirectional(
-              start: 0,
-              top: 0,
-              bottom: 0,
-              child: Container(
-                width: 3.5.r,
-                decoration: BoxDecoration(
-                  color: AppColors.goldSolid,
-                  borderRadius: BorderRadiusDirectional.only(
-                    topStart: Radius.circular(20.r),
-                    bottomStart: Radius.circular(20.r),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _handleClaim,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.card,
+              vertical: 11.h,
+            ),
+            child: Row(
+              children: [
+                // Circular Brand Indigo gift icon anchor
+                Container(
+                  width: 36.r,
+                  height: 36.r,
+                  decoration: BoxDecoration(
+                    color: AppColors.indigo500.withValues(
+                      alpha: isDark ? 0.16 : 0.10,
+                    ),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: indigoAccent.withValues(alpha: isDark ? 0.35 : 0.24),
+                      width: 1.0,
+                    ),
+                  ),
+                  child: Center(
+                    child: Icon(
+                      LucideIcons.gift,
+                      color: indigoAccent,
+                      size: 17.r,
+                    ),
                   ),
                 ),
-              ),
-            ),
+                SizedBox(width: 10.w),
 
-            // Main horizontal capsule content with full-card tap recognition
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _handleClaim,
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSpacing.card,
-                  vertical: 10.h,
-                ),
-                child: Row(
-                  children: [
-                    // Glowing circular gift badge
-                    Container(
-                      width: 34.r,
-                      height: 34.r,
-                      decoration: BoxDecoration(
-                        color: AppColors.goldSolid.withValues(
-                          alpha: isDark ? 0.16 : 0.10,
-                        ),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: goldGraphic.withValues(alpha: 0.45),
-                          width: 1,
-                        ),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          LucideIcons.gift,
-                          color: goldGraphic,
-                          size: 16.r,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 10.w),
-
-                    // Title & Subtitle or Victory state
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                // Title & Subtitle or Victory state
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Flexible(
-                                child: AutoSizeText(
-                                  _awardedCoins != null
-                                      ? context.tr(
-                                          'home.chest_coins_collected',
-                                          fallback: 'COINS COLLECTED',
-                                        )
-                                      : context.tr(
-                                          'home.chest_daily_mystery',
-                                          fallback: 'DAILY MYSTERY',
-                                        ),
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 13.sp,
-                                    fontWeight: FontWeight.w800,
-                                    color: tokens.textPrimary,
-                                    letterSpacing: 0.4,
-                                  ),
-                                  maxLines: 1,
-                                  minFontSize: 10,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                          Flexible(
+                            child: AutoSizeText(
+                              _awardedCoins != null
+                                  ? context.tr(
+                                      'home.chest_coins_collected',
+                                      fallback: 'COINS COLLECTED',
+                                    )
+                                  : context.tr(
+                                      'home.chest_daily_mystery',
+                                      fallback: 'DAILY MYSTERY',
+                                    ),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w800,
+                                color: tokens.textPrimary,
+                                letterSpacing: 0.4,
                               ),
-                              SizedBox(width: 4.w),
-                              Icon(
-                                LucideIcons.sparkles,
-                                color: goldGraphic,
-                                size: 11.r,
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 2.h),
-                          AutoSizeText(
-                            _awardedCoins != null
-                                ? '+$_awardedCoins ${context.tr('home.coins', fallback: 'COINS')}!'
-                                : context.tr(
-                                    'home.chest_tap_unveil',
-                                    fallback: 'TAP TO UNVEIL',
-                                  ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.sp,
-                              fontWeight: _awardedCoins != null
-                                  ? FontWeight.w800
-                                  : FontWeight.w500,
-                              color: _awardedCoins != null
-                                  ? goldAccent
-                                  : tokens.textSecondary,
+                              maxLines: 1,
+                              minFontSize: 10,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            maxLines: 1,
-                            minFontSize: 10,
-                            overflow: TextOverflow.ellipsis,
+                          ),
+                          SizedBox(width: 4.w),
+                          Icon(
+                            LucideIcons.sparkles,
+                            color: indigoAccent,
+                            size: 11.r,
                           ),
                         ],
                       ),
-                    ),
-                    SizedBox(width: 8.w),
-
-                    // Tactile Claim CTA
-                    ScaleButton(
-                      onTap: _handleClaim,
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 12.w,
-                          vertical: 6.h,
-                        ),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: AppColors.goldGradient,
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(12.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.goldSolid.withValues(alpha: 0.30),
-                              blurRadius: 8,
-                              offset: const Offset(0, 2),
-                            ),
-                          ],
-                        ),
-                        child: _awardedCoins != null
-                            ? Icon(
-                                LucideIcons.check,
-                                size: 14.r,
-                                color: Colors.white,
-                                shadows: const [
-                                  Shadow(
-                                    color: AppColors.goldShadow,
-                                    offset: Offset(0, 1),
-                                    blurRadius: 2,
-                                  ),
-                                ],
-                              )
-                            : Text(
-                                context.tr(
-                                  'streak.milestone_claim_cta',
-                                  fallback: 'CLAIM',
-                                ),
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 11.5.sp,
-                                  fontWeight: FontWeight.w900,
-                                  color: Colors.white,
-                                  shadows: const [
-                                    Shadow(
-                                      color: AppColors.goldShadow,
-                                      offset: Offset(0, 1),
-                                      blurRadius: 2,
-                                    ),
-                                  ],
-                                  letterSpacing: 0.8,
-                                ),
+                      SizedBox(height: 2.h),
+                      AutoSizeText(
+                        _awardedCoins != null
+                            ? '+$_awardedCoins ${context.tr('home.coins', fallback: 'COINS')}!'
+                            : context.tr(
+                                'home.chest_tap_unveil',
+                                fallback: 'TAP TO UNVEIL',
                               ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.sp,
+                          fontWeight: _awardedCoins != null
+                              ? FontWeight.w800
+                              : FontWeight.w500,
+                          color: _awardedCoins != null
+                              ? successAccent
+                              : tokens.textSecondary,
+                        ),
+                        maxLines: 1,
+                        minFontSize: 10,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
+                SizedBox(width: 10.w),
+
+                // Clean Claim CTA (solid Brand Indigo fill + white text)
+                ScaleButton(
+                  onTap: _handleClaim,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 13.w,
+                      vertical: 7.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.indigo600,
+                      borderRadius: BorderRadius.circular(11.r),
+                    ),
+                    child: _awardedCoins != null
+                        ? Icon(
+                            LucideIcons.check,
+                            size: 14.r,
+                            color: Colors.white,
+                          )
+                        : Text(
+                            context.tr(
+                              'streak.milestone_claim_cta',
+                              fallback: 'CLAIM',
+                            ),
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.5.sp,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

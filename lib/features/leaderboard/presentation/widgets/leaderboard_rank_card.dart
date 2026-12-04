@@ -123,15 +123,9 @@ class LeaderboardRankCard extends StatelessWidget {
                 Container(
                   width: 36.r,
                   height: 36.r,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppColors.indigo600, Color(0xFF2563EB)],
-                    ),
+                  decoration: const BoxDecoration(
+                    color: AppColors.indigo600,
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.25),
-                      width: 1,
-                    ),
                   ),
                   child: Center(
                     child: Padding(

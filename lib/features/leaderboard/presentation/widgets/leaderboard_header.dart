@@ -152,24 +152,13 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
               Container(
                 padding: EdgeInsets.all(8.r),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: AppColors.goldGradient,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.indigo600,
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Icon(
                   Icons.leaderboard_rounded,
                   color: Colors.white,
                   size: 18.r,
-                  shadows: const [
-                    Shadow(
-                      color: AppColors.goldShadow,
-                      offset: Offset(0, 1),
-                      blurRadius: 2,
-                    ),
-                  ],
                 ),
               ),
               SizedBox(width: 12.w),

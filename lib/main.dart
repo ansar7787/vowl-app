@@ -365,8 +365,9 @@ class _MyAppState extends State<MyApp> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      // Pre-cache frequently shown mascot assets to avoid jank on first display.
+      // Pre-cache brand badge and frequently shown mascot assets to avoid jank on first display.
       for (final path in const [
+        'assets/images/vowl_logo.webp',
         'assets/images/mascot/vowly_happy.webp',
         'assets/images/mascot/vowly_neutral.webp',
         'assets/images/mascot/vowly_thinking.webp',

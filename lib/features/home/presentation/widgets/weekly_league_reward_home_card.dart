@@ -78,56 +78,31 @@ class _WeeklyLeagueRewardHomeCardState
     final weekKey = WeeklyLeagueRewardHelper.getTargetWeekKey(widget.user);
 
     final title = WeeklyLeagueRewardHelper.getRankTitle(rank);
-    final subtitle =
-        '${WeeklyLeagueRewardHelper.getRankSubtitle(rank)} · ${WeeklyLeagueRewardHelper.getPrizeSummary(rank)}';
+    final placeLabel = switch (rank) {
+      1 => '1st Place',
+      2 => '2nd Place',
+      3 => '3rd Place',
+      _ => 'Rank #$rank',
+    };
+    final subtitlePrefix = vipDays > 0
+        ? '$placeLabel · ${vipDays}d VIP · '
+        : '$placeLabel · ';
 
-    final Color accentColor;
-    final Color ctaBgStart;
-    final Color ctaBgEnd;
-    final Color ctaTextColor;
-    final IconData icon;
-    switch (rank) {
-      case 1:
-        accentColor =
-            isDark ? AppColors.goldLight : AppColors.goldInk;
-        ctaBgStart = AppColors.gold;
-        ctaBgEnd = AppColors.amber500;
-        ctaTextColor = Colors.white;
-        icon = LucideIcons.trophy;
-        break;
-      case 2:
-        accentColor = isDark
-            ? const Color(0xFFCBD5E1)
-            : const Color(0xFF475569);
-        ctaBgStart = isDark
-            ? const Color(0xFFCBD5E1)
-            : const Color(0xFF475569);
-        ctaBgEnd = isDark ? const Color(0xFF94A3B8) : const Color(0xFF334155);
-        ctaTextColor = isDark ? Colors.black : Colors.white;
-        icon = LucideIcons.medal;
-        break;
-      case 3:
-        accentColor = isDark
-            ? const Color(0xFFE5A467)
-            : const Color(0xFF9A5B22);
-        ctaBgStart = isDark
-            ? const Color(0xFFE5A467)
-            : const Color(0xFF9A5B22);
-        ctaBgEnd = const Color(0xFF8C4E19);
-        ctaTextColor = isDark ? Colors.black : Colors.white;
-        icon = LucideIcons.award;
-        break;
-      default:
-        accentColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
-        ctaBgStart = AppColors.indigo500;
-        ctaBgEnd = AppColors.indigo600;
-        ctaTextColor = Colors.white;
-        icon = LucideIcons.zap;
-    }
+    final accentColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final coinColor = isDark ? AppColors.amber400 : AppColors.amber500;
+    final IconData icon = switch (rank) {
+      1 => LucideIcons.trophy,
+      2 => LucideIcons.medal,
+      3 => LucideIcons.award,
+      _ => LucideIcons.zap,
+    };
 
     final cardBg = isMidnight
         ? AppColors.midnightSurface
         : (isDark ? const Color(0xFF131A29) : tokens.surface);
+    final borderColor = isMidnight
+        ? Colors.white.withValues(alpha: 0.14)
+        : (isDark ? Colors.white.withValues(alpha: 0.08) : tokens.border);
 
     return RepaintBoundary(
       child: Semantics(
@@ -144,43 +119,28 @@ class _WeeklyLeagueRewardHomeCardState
           decoration: BoxDecoration(
             color: cardBg,
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(
-              color: accentColor.withValues(alpha: isDark ? 0.45 : 0.35),
-              width: 1.5.w,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: accentColor.withValues(alpha: isDark ? 0.16 : 0.10),
-                blurRadius: 14,
-                offset: const Offset(0, 4),
-              ),
-            ],
+            border: Border.all(color: borderColor, width: 1.0),
           ),
           child: Row(
             children: [
-              // Glowing Icon Badge
+              // Clean Brand Indigo Icon Badge
               Container(
                 padding: EdgeInsets.all(9.r),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    colors: [
-                      accentColor.withValues(alpha: 0.28),
-                      accentColor.withValues(alpha: 0.12),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                  color: AppColors.indigo500.withValues(
+                    alpha: isDark ? 0.16 : 0.10,
                   ),
                   border: Border.all(
-                    color: accentColor.withValues(alpha: 0.45),
-                    width: 1.2,
+                    color: accentColor.withValues(alpha: isDark ? 0.35 : 0.24),
+                    width: 1.0,
                   ),
                 ),
                 child: Icon(icon, size: 20.sp, color: accentColor),
               ),
               SizedBox(width: 12.w),
 
-              // Title & Subtitle Column
+              // Title & Compact Subtitle Row
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,23 +159,45 @@ class _WeeklyLeagueRewardHomeCardState
                       ),
                     ),
                     SizedBox(height: 2.h),
-                    Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w600,
-                        color: tokens.textSecondary,
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            subtitlePrefix,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.5.sp,
+                              fontWeight: FontWeight.w600,
+                              color: tokens.textSecondary,
+                            ),
+                          ),
+                          Icon(
+                            LucideIcons.coins,
+                            size: 12.sp,
+                            color: coinColor,
+                          ),
+                          SizedBox(width: 3.w),
+                          Text(
+                            '$coins',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.5.sp,
+                              fontWeight: FontWeight.w800,
+                              color: tokens.textPrimary,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 12.w),
 
-              // 1-Tap Claim Button
+              // 1-Tap Claim Button (clean Brand Indigo + white text)
               Semantics(
                 button: true,
                 label: 'Claim $title',
@@ -229,37 +211,19 @@ class _WeeklyLeagueRewardHomeCardState
                       vertical: 8.5.h,
                     ),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [ctaBgStart, ctaBgEnd],
-                      ),
+                      color: AppColors.indigo600,
                       borderRadius: BorderRadius.circular(12.r),
-                      boxShadow: [
-                        BoxShadow(
-                          color: ctaBgStart.withValues(alpha: 0.30),
-                          blurRadius: 6,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
                     ),
                     child: _isClaiming
-                        ? VowlMicroLoader(size: 14, color: ctaTextColor)
+                        ? const VowlMicroLoader(size: 14, color: Colors.white)
                         : Text(
                             'Claim',
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 12.sp,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 0.5,
-                              color: ctaTextColor,
-                              shadows: rank == 1
-                                  ? const [
-                                      Shadow(
-                                        color: AppColors.goldShadow,
-                                        offset: Offset(0, 1),
-                                        blurRadius: 2,
-                                      ),
-                                    ]
-                                  : null,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.3,
+                              color: Colors.white,
                             ),
                           ),
                   ),

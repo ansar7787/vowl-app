@@ -85,14 +85,6 @@ class HomeArenaDuelCard extends StatelessWidget {
                   : (isDark ? const Color(0xFF131A29) : tokens.surface),
               borderRadius: BorderRadius.circular(22.r),
               border: Border.all(color: borderColor, width: 1.0),
-              boxShadow: [
-                if (!isMidnight)
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.22 : 0.04),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -110,13 +102,6 @@ class HomeArenaDuelCard extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: AppColors.indigo500,
                           borderRadius: BorderRadius.circular(13.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.indigo500.withValues(alpha: 0.26),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
                         ),
                         child: Center(
                           child: Icon(
@@ -255,15 +240,6 @@ class HomeArenaDuelCard extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: AppColors.indigo500,
                               borderRadius: BorderRadius.circular(12.r),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.indigo500.withValues(
-                                    alpha: 0.28,
-                                  ),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 3),
-                                ),
-                              ],
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,

@@ -11,6 +11,10 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
+import 'package:vowl/core/presentation/widgets/vowl_brand_badge.dart';
+import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -139,6 +143,7 @@ void main() {
     Size size = const Size(390, 844),
     double textScale = 1.0,
     bool isReturningUser = false,
+    ThemeData? theme,
   }) {
     final router = GoRouter(
       initialLocation: AppRouter.welcomeSetupRoute,
@@ -175,7 +180,7 @@ void main() {
             disableAnimations: true,
             textScaler: TextScaler.linear(textScale),
           ),
-          child: MaterialApp.router(routerConfig: router),
+          child: MaterialApp.router(theme: theme, routerConfig: router),
         ),
       ),
     );
@@ -194,6 +199,8 @@ void main() {
         // Reset mock interactions triggered by unmounting the prior test widget.
         clearInteractions(mockTtsService);
 
+        expect(find.byType(VowlMascot), findsNothing);
+        expect(find.byType(VowlBrandBadge), findsOneWidget);
         expect(find.text("Let's set up your Vowl"), findsOneWidget);
         final subtitleFinder = find.text(
           'Choose your languages and learning voice.',
@@ -578,6 +585,81 @@ void main() {
             ),
           ),
         ).called(1);
+      },
+    );
+
+    testWidgets(
+      'renders VowlBrandBadge and Indigo Vowl accent cleanly in Light, Dark, and Midnight modes',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(tester.view.resetPhysicalSize);
+
+        Future<void> verifyTheme({
+          required ThemeData theme,
+          required Color expectedBadgeBg,
+          required Color expectedTitleColor,
+          required Color expectedBrandColor,
+        }) async {
+          await tester.pumpWidget(const SizedBox());
+          await tester.pumpWidget(buildHarness(theme: theme));
+          await tester.pumpAndSettle();
+
+          expect(find.byType(VowlMascot), findsNothing);
+          expect(find.byType(VowlBrandBadge), findsOneWidget);
+
+          final badgeContainer = tester.widget<Container>(
+            find
+                .descendant(
+                  of: find.byType(VowlBrandBadge),
+                  matching: find.byType(Container),
+                )
+                .first,
+          );
+          final badgeDecoration = badgeContainer.decoration! as BoxDecoration;
+          expect(badgeDecoration.color, expectedBadgeBg);
+
+          final logoImage = tester.widget<Image>(
+            find.descendant(
+              of: find.byType(VowlBrandBadge),
+              matching: find.byType(Image),
+            ),
+          );
+          expect(
+            (logoImage.image as AssetImage).assetName,
+            'assets/images/vowl_logo.webp',
+          );
+
+          final headline = tester.widget<Text>(
+            find.text("Let's set up your Vowl"),
+          );
+          final rootSpan = headline.textSpan! as TextSpan;
+          final prefixSpan = rootSpan.children![0] as TextSpan;
+          final brandSpan = rootSpan.children![1] as TextSpan;
+          expect(prefixSpan.style!.color, expectedTitleColor);
+          expect(brandSpan.text, 'Vowl');
+          expect(brandSpan.style!.color, expectedBrandColor);
+          expect(tester.takeException(), isNull);
+        }
+
+        await verifyTheme(
+          theme: AppTheme.lightTheme,
+          expectedBadgeBg: AppColors.indigo50,
+          expectedTitleColor: AppColors.slate900,
+          expectedBrandColor: AppColors.indigo500,
+        );
+        await verifyTheme(
+          theme: AppTheme.darkTheme,
+          expectedBadgeBg: AppColors.indigo950.withValues(alpha: 0.75),
+          expectedTitleColor: Colors.white,
+          expectedBrandColor: AppColors.indigo400,
+        );
+        await verifyTheme(
+          theme: AppTheme.midnightTheme,
+          expectedBadgeBg: AppColors.midnightSurface,
+          expectedTitleColor: Colors.white,
+          expectedBrandColor: AppColors.indigo400,
+        );
       },
     );
   });

@@ -42,7 +42,7 @@ void main() {
     });
 
     testWidgets(
-      'renders 1st Place Champion card with exact gold badges and prize breakdown',
+      'renders 1st Place Champion card cleanly with coin icon, Brand Indigo CTA, and zero shadows or gradients',
       (tester) async {
         final championUser = UserEntity(
           id: 'u_champ',
@@ -57,12 +57,28 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Weekly League Champion'), findsOneWidget);
-        expect(
-          find.text('1st Place Winner · 7d VIP & 500 Coins'),
-          findsOneWidget,
-        );
+        expect(find.text('1st Place · 7d VIP · '), findsOneWidget);
+        expect(find.text('500'), findsOneWidget);
+        expect(find.byIcon(LucideIcons.coins), findsOneWidget);
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
+
+        // Clean card: no outer shadow and no gradients inside card or CTA
+        final outerCard = tester.widget<Container>(find.byType(Container).first);
+        final outerDecoration = outerCard.decoration! as BoxDecoration;
+        expect(outerDecoration.boxShadow, isNull);
+        expect(outerDecoration.gradient, isNull);
+
+        for (final c in tester.widgetList<Container>(find.byType(Container))) {
+          final dec = c.decoration;
+          if (dec is BoxDecoration) {
+            expect(dec.gradient, isNull);
+          }
+        }
+        expect(
+          tester.widget<Text>(find.text('Claim')).style!.color,
+          Colors.white,
+        );
       },
     );
 
@@ -82,10 +98,9 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Weekly Silver Runner-Up'), findsOneWidget);
-        expect(
-          find.text('2nd Place Winner · 3d VIP & 300 Coins'),
-          findsOneWidget,
-        );
+        expect(find.text('2nd Place · 3d VIP · '), findsOneWidget);
+        expect(find.text('300'), findsOneWidget);
+        expect(find.byIcon(LucideIcons.coins), findsOneWidget);
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.medal), findsOneWidget);
         expect(
@@ -111,10 +126,9 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Weekly Bronze Podium'), findsOneWidget);
-        expect(
-          find.text('3rd Place Winner · 1d VIP & 200 Coins'),
-          findsOneWidget,
-        );
+        expect(find.text('3rd Place · 1d VIP · '), findsOneWidget);
+        expect(find.text('200'), findsOneWidget);
+        expect(find.byIcon(LucideIcons.coins), findsOneWidget);
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.award), findsOneWidget);
       },

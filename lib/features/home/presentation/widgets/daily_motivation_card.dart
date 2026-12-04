@@ -13,6 +13,7 @@ import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
@@ -346,26 +347,11 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
             : (isDark ? Colors.white.withValues(alpha: 0.08) : tokens.border);
 
         final cardDecoration = BoxDecoration(
-          color: tokens.surface,
-          gradient: isDark
-              ? LinearGradient(
-                  colors: isMidnight
-                      ? const [Color(0xFF0B0F19), Color(0xFF060910)]
-                      : const [Color(0xFF131A29), Color(0xFF0D1320)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                )
-              : null,
+          color: isMidnight
+              ? AppColors.midnightSurface
+              : (isDark ? const Color(0xFF131A29) : tokens.surface),
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(color: cardBorderColor, width: 1.0),
-          boxShadow: [
-            if (!isDark)
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 10,
-                offset: const Offset(0, 3),
-              ),
-          ],
         );
 
         if (_status.value == _HootStatus.loading) {

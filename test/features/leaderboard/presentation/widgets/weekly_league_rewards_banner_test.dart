@@ -112,7 +112,8 @@ void main() {
       expect(find.text('Live'), findsOneWidget);
       expect(find.text('1st'), findsOneWidget);
       expect(find.text('7d VIP'), findsOneWidget);
-      expect(find.text('+500'), findsNWidgets(3)); // in grid, in user card, and in claim button
+      expect(find.text('+500'), findsOneWidget); // 1st prize column
+      expect(find.text('500'), findsOneWidget); // winner banner coin value
       expect(find.text('2nd'), findsOneWidget);
       expect(find.text('3d VIP'), findsOneWidget);
       expect(find.text('+300'), findsOneWidget);
@@ -124,9 +125,18 @@ void main() {
       expect(find.text('+100'), findsOneWidget);
       expect(find.byIcon(LucideIcons.coins), findsWidgets);
 
-      // Unclaimed banner
+      // Unclaimed banner shows rank + compact placement/prizes with clear gap before Claim
       expect(find.text('Rank #1 Last Week!'), findsOneWidget);
-      expect(find.text('Claim'), findsOneWidget);
+      expect(find.text('Weekly League Champion'), findsNothing);
+      final subtitleFinder = find.text('1st Place · 7d VIP · ');
+      expect(subtitleFinder, findsOneWidget);
+      final claimFinder = find.text('Claim');
+      expect(claimFinder, findsOneWidget);
+      expect(
+        tester.getTopLeft(claimFinder).dx -
+            tester.getTopRight(find.text('500')).dx,
+        greaterThan(8.0),
+      );
     },
   );
 
@@ -156,9 +166,9 @@ void main() {
 
       expect(find.text('Rank #1 Last Week!'), findsOneWidget);
       expect(find.text('Claimed'), findsOneWidget);
-      expect(find.text('Awarded: '), findsOneWidget);
-      expect(find.text('7d VIP · '), findsOneWidget);
-      expect(find.text('+500'), findsNWidgets(2)); // in grid and in user card
+      expect(find.text('Awarded · 7d VIP · '), findsOneWidget);
+      expect(find.text('+500'), findsOneWidget);
+      expect(find.text('500'), findsOneWidget);
       expect(find.text('Claim'), findsNothing);
     },
   );

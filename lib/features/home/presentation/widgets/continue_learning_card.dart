@@ -502,26 +502,11 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
               width: double.infinity,
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                color: tokens.surface,
-                gradient: isDark
-                    ? LinearGradient(
-                        colors: isMidnight
-                            ? const [Color(0xFF0B0F19), Color(0xFF060910)]
-                            : const [Color(0xFF131A29), Color(0xFF0D1320)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      )
-                    : null,
+                color: isMidnight
+                    ? AppColors.midnightSurface
+                    : (isDark ? const Color(0xFF131A29) : tokens.surface),
                 borderRadius: BorderRadius.circular(22.r),
                 border: Border.all(color: cardBorderColor, width: 1.0),
-                boxShadow: [
-                  if (!isDark)
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.03),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                ],
               ),
               child: Stack(
                 children: [
@@ -867,15 +852,6 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
                                           width: 1,
                                         )
                                       : null,
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: baseColor.withValues(
-                                        alpha: !isTodayActive ? 0.42 : 0.28,
-                                      ),
-                                      blurRadius: !isTodayActive ? 10 : 6,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,

@@ -73,15 +73,6 @@ class UnifiedStatsRow extends StatelessWidget {
           color: isMidnight
               ? AppColors.midnightSurface
               : (isDark ? const Color(0xFF131A29) : Colors.white),
-          gradient: isDark
-              ? LinearGradient(
-                  colors: isMidnight
-                      ? const [Color(0xFF0B0F19), Color(0xFF060910)]
-                      : const [Color(0xFF131A29), Color(0xFF0F1522)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                )
-              : null,
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(
             color: isMidnight
