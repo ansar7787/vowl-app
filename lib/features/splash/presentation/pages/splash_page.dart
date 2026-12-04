@@ -193,9 +193,9 @@ class _SplashPageState extends State<SplashPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image.asset(
-                  'assets/images/vowl_logo.webp',
-                  width: 88,
-                  height: 88,
+                  'assets/images/vowl_splash_logo.png',
+                  width: 190,
+                  height: 190,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) => Container(
                     width: 90,
