@@ -65,10 +65,37 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('Vowl'), findsOneWidget);
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.bySemanticsLabel('Vowl logo'), findsOneWidget);
     expect(find.text('Enter your email address'), findsOneWidget);
     expect(find.text('Enter your password'), findsWidgets);
     expect(find.text('Log In'), findsWidgets);
     expect(find.text('Continue with Google'), findsOneWidget);
+  });
+
+  testWidgets('should show focus-reactive subtitle when focusing inputs', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(createWidgetUnderTest());
+    await tester.pump();
+
+    expect(
+      find.text('Sign in to continue your English progress'),
+      findsOneWidget,
+    );
+
+    final fields = find.byType(TextFormField);
+    await tester.tap(fields.at(1));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+
+    expect(find.text('Credentials are encrypted end-to-end'), findsOneWidget);
+    expect(find.byIcon(Icons.verified_user_outlined), findsOneWidget);
   });
 
   testWidgets('should show error message when LoginState has error', (

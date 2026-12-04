@@ -19,9 +19,9 @@ import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/signup_cubit.dart';
 import 'package:vowl/features/auth/presentation/bloc/login_cubit.dart';
+import 'package:vowl/features/auth/presentation/widgets/auth_brand_header.dart';
 import 'package:vowl/features/auth/presentation/widgets/signup_widgets.dart';
 import 'package:vowl/features/auth/presentation/widgets/login_widgets.dart';
-import 'package:vowl/features/home/presentation/widgets/vowly_auth_companion.dart';
 import 'package:vowl/core/constants/app_urls.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
@@ -151,13 +151,11 @@ class _SignUpViewState extends State<SignUpView> {
                     ?.displayName;
                 final name = (authName != null && authName.trim().isNotEmpty)
                     ? authName
-                    : (user?.displayName ?? 'Traveler');
+                    : (user?.displayName ?? 'Learner');
                 final targetRoute = !WelcomeSetupService.isCompletedCached
                     ? AppRouter.welcomeSetupRoute
                     : AppRouter.hatchingRoute;
-                context.go(
-                  '$targetRoute?name=${Uri.encodeComponent(name)}',
-                );
+                context.go('$targetRoute?name=${Uri.encodeComponent(name)}');
               }
             }
             if (state.errorMessage != null) {
@@ -197,10 +195,6 @@ class _SignUpViewState extends State<SignUpView> {
         builder: (context) {
           final bgColor = Theme.of(context).scaffoldBackgroundColor;
 
-          final signUpPassword = context.select(
-            (SignUpCubit c) => c.state.password,
-          );
-          final signUpName = context.select((SignUpCubit c) => c.state.name);
           final signUpSubmitting = context.select(
             (SignUpCubit c) => c.state.isSubmitting,
           );
@@ -230,7 +224,7 @@ class _SignUpViewState extends State<SignUpView> {
             isLoading: isLoading,
             message: context.tr(
               'auth.preparing_journey',
-              fallback: 'Getting things ready...',
+              fallback: 'Creating your account...',
             ),
             child: PopScope(
               canPop: !isLoading,
@@ -241,23 +235,7 @@ class _SignUpViewState extends State<SignUpView> {
                   resizeToAvoidBottomInset: false,
                   body: Stack(
                     children: [
-                      ListenableBuilder(
-                        listenable: _passwordFocus,
-                        builder: (context, _) {
-                          Color? auraColor;
-                          if (_passwordFocus.hasFocus &&
-                              signUpPassword.isNotEmpty) {
-                            if (signUpPassword.length < 6) {
-                              auraColor = Colors.red;
-                            } else if (signUpPassword.length < 10) {
-                              auraColor = Colors.blue;
-                            } else {
-                              auraColor = Colors.green;
-                            }
-                          }
-                          return MeshGradientBackground(auraColor: auraColor);
-                        },
-                      ),
+                      const MeshGradientBackground(),
                       SafeArea(
                         child: LayoutBuilder(
                           builder: (context, constraints) {
@@ -283,350 +261,331 @@ class _SignUpViewState extends State<SignUpView> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        // --- Header: Brand (Perfectly Centered) ---
-                                        Hero(
-                                          tag: 'auth_title',
-                                          child: Material(
-                                            color: Colors.transparent,
-                                            child: FittedBox(
-                                              fit: BoxFit.scaleDown,
-                                              child: Text(
-                                                'Vowl',
-                                                style: TextStyle(
-                                                  fontFamily: 'Outfit',
-                                                  fontSize: 48.sp,
-                                                  fontWeight: FontWeight.w900,
-                                                  color: const Color(
-                                                    0xFF6366F1,
-                                                  ), // Solid premium brand color
-                                                  letterSpacing: -1.5,
-                                                  height: 1.0,
-                                                ),
-                                              ),
-                                            ),
+                                        AuthBrandHeader(
+                                          title: context.tr(
+                                            'auth.create_account_title',
+                                            fallback: 'Create your account',
+                                          ),
+                                          defaultSubtitle: context.tr(
+                                            'auth_companion.default_signup',
+                                            fallback:
+                                                'Set up your profile to track progress and arenas',
+                                          ),
+                                          nameFocus: _nameFocus,
+                                          emailFocus: _emailFocus,
+                                          passwordFocus: _passwordFocus,
+                                          nameFocusedSubtitle: context.tr(
+                                            'auth_companion.name_focus_empty',
+                                            fallback:
+                                                'Choose the display name shown on your profile',
+                                          ),
+                                          emailFocusedSubtitle: context.tr(
+                                            'auth_companion.email_focus_signup',
+                                            fallback:
+                                                'Enter an email address you can verify',
+                                          ),
+                                          passwordFocusedSubtitle: context.tr(
+                                            'auth_companion.password_focus',
+                                            fallback:
+                                                'Credentials are encrypted end-to-end',
                                           ),
                                         ),
-                                        SizedBox(
-                                          height: 36.h,
-                                        ), // Perfect premium gap without disconnecting the UI
-                                        // --- Interactive Form Card ---
-                                        Stack(
-                                          clipBehavior: Clip.none,
-                                          alignment: Alignment.topCenter,
-                                          children: [
-                                            // The card itself, pushed down slightly so the mascot can straddle the top border
-                                            Padding(
-                                              padding: EdgeInsets.only(
-                                                top: 30.r,
-                                              ),
-                                              child: HolographicCard(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment
-                                                          .stretch,
-                                                  children: [
-                                                    ValueListenableBuilder<int>(
-                                                      valueListenable:
-                                                          _nameShake,
-                                                      builder:
-                                                          (
-                                                            context,
-                                                            shakeCount,
-                                                            child,
-                                                          ) {
-                                                            return ShakeableWrapper(
-                                                              shakeCount:
-                                                                  shakeCount,
-                                                              child: child!,
-                                                            );
-                                                          },
-                                                      child: SignUpNameInput(
-                                                        fieldKey: _nameKey,
-                                                        focusNode: _nameFocus,
-                                                        onSubmitted: () =>
-                                                            _emailFocus
-                                                                .requestFocus(),
-                                                      ),
-                                                    ),
-                                                    SizedBox(height: 16.h),
-                                                    ValueListenableBuilder<int>(
-                                                      valueListenable:
-                                                          _emailShake,
-                                                      builder:
-                                                          (
-                                                            context,
-                                                            shakeCount,
-                                                            child,
-                                                          ) {
-                                                            return ShakeableWrapper(
-                                                              shakeCount:
-                                                                  shakeCount,
-                                                              child: child!,
-                                                            );
-                                                          },
-                                                      child: SignUpEmailInput(
-                                                        fieldKey: _emailKey,
-                                                        focusNode: _emailFocus,
-                                                        onSubmitted: () =>
-                                                            _passwordFocus
-                                                                .requestFocus(),
-                                                      ),
-                                                    ),
-                                                    SizedBox(height: 16.h),
-                                                    ValueListenableBuilder<int>(
-                                                      valueListenable:
-                                                          _passwordShake,
-                                                      builder:
-                                                          (
-                                                            context,
-                                                            shakeCount,
-                                                            child,
-                                                          ) {
-                                                            return ShakeableWrapper(
-                                                              shakeCount:
-                                                                  shakeCount,
-                                                              child: child!,
-                                                            );
-                                                          },
-                                                      child:
-                                                          SignUpPasswordInput(
-                                                            fieldKey:
-                                                                _passwordKey,
-                                                            focusNode:
-                                                                _passwordFocus,
-                                                            onSubmitted: () =>
-                                                                _submitForm(
-                                                                  context,
-                                                                ),
-                                                          ),
-                                                    ),
-                                                    SizedBox(height: 24.h),
-                                                    ValueListenableBuilder<int>(
-                                                      valueListenable:
-                                                          _legalShake,
-                                                      builder:
-                                                          (
-                                                            context,
-                                                            shakeCount,
-                                                            child,
-                                                          ) {
-                                                            return ShakeableWrapper(
-                                                              shakeCount:
-                                                                  shakeCount,
-                                                              child: child!,
-                                                            );
-                                                          },
-                                                      child: FormField<bool>(
-                                                        key: _legalKey,
-                                                        initialValue: false,
-                                                        validator: (value) {
-                                                          if (value != true) {
-                                                            return context.tr(
-                                                              'auth.legal_consent_required',
-                                                              fallback:
-                                                                  'You must agree to the Terms & Privacy Policy',
-                                                            );
-                                                          }
-                                                          return null;
-                                                        },
-                                                        builder: (state) {
-                                                          final isDark =
-                                                              Theme.of(
-                                                                context,
-                                                              ).brightness ==
-                                                              Brightness.dark;
-                                                          return Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Row(
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .start,
-                                                                children: [
-                                                                  SizedBox(
-                                                                    width: 24.r,
-                                                                    height:
-                                                                        24.r,
-                                                                    child: Checkbox(
-                                                                      value: state
-                                                                          .value,
-                                                                      onChanged: (val) {
-                                                                        state.didChange(
-                                                                          val,
-                                                                        );
-                                                                        _acceptedLegal.value =
-                                                                            val ??
-                                                                            false;
-                                                                      },
-                                                                      activeColor:
-                                                                          const Color(
-                                                                            0xFF6366F1,
-                                                                          ),
-                                                                      shape: RoundedRectangleBorder(
-                                                                        borderRadius:
-                                                                            BorderRadius.circular(
-                                                                              6.r,
-                                                                            ),
-                                                                      ),
-                                                                      side: BorderSide(
-                                                                        color:
-                                                                            state.hasError
-                                                                            ? Colors.red
-                                                                            : (isDark
-                                                                                  ? Colors.white54
-                                                                                  : Colors.black54),
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                  SizedBox(
-                                                                    width: 12.w,
-                                                                  ),
-                                                                  Expanded(
-                                                                    child: GestureDetector(
-                                                                      onTap: () {
-                                                                        state.didChange(
-                                                                          !(state.value ??
-                                                                              false),
-                                                                        );
-                                                                        _acceptedLegal.value =
-                                                                            state.value ??
-                                                                            false;
-                                                                      },
-                                                                      child: Text.rich(
-                                                                        TextSpan(
-                                                                          children: [
-                                                                            TextSpan(
-                                                                              text: '${context.tr('auth.i_agree_to', fallback: 'I agree to the')} ',
-                                                                              style: TextStyle(
-                                                                                fontFamily: 'Outfit',
-                                                                                color: isDark
-                                                                                    ? Colors.white70
-                                                                                    : Colors.black87,
-                                                                                fontSize: 14.sp,
-                                                                              ),
-                                                                            ),
-                                                                            TextSpan(
-                                                                              text: context.tr(
-                                                                                'auth.terms_of_service',
-                                                                                fallback: 'Terms of Service',
-                                                                              ),
-                                                                              style: TextStyle(
-                                                                                fontFamily: 'Outfit',
-                                                                                color: const Color(
-                                                                                  0xFF6366F1,
-                                                                                ),
-                                                                                fontWeight: FontWeight.bold,
-                                                                                fontSize: 14.sp,
-                                                                              ),
-                                                                              recognizer: TapGestureRecognizer()
-                                                                                ..onTap = () async {
-                                                                                  final url = Uri.parse(
-                                                                                    AppUrls.termsOfService,
-                                                                                  );
-                                                                                  if (await canLaunchUrl(
-                                                                                    url,
-                                                                                  )) {
-                                                                                    await launchUrl(
-                                                                                      url,
-                                                                                      mode: LaunchMode.externalApplication,
-                                                                                    );
-                                                                                  }
-                                                                                },
-                                                                            ),
-                                                                            TextSpan(
-                                                                              text: ' ${context.tr('auth.and', fallback: 'and')} ',
-                                                                              style: TextStyle(
-                                                                                fontFamily: 'Outfit',
-                                                                                color: isDark
-                                                                                    ? Colors.white70
-                                                                                    : Colors.black87,
-                                                                                fontSize: 14.sp,
-                                                                              ),
-                                                                            ),
-                                                                            TextSpan(
-                                                                              text: context.tr(
-                                                                                'auth.privacy_policy',
-                                                                                fallback: 'Privacy Policy',
-                                                                              ),
-                                                                              style: TextStyle(
-                                                                                fontFamily: 'Outfit',
-                                                                                color: const Color(
-                                                                                  0xFF6366F1,
-                                                                                ),
-                                                                                fontWeight: FontWeight.bold,
-                                                                                fontSize: 14.sp,
-                                                                              ),
-                                                                              recognizer: TapGestureRecognizer()
-                                                                                ..onTap = () async {
-                                                                                  final url = Uri.parse(
-                                                                                    AppUrls.privacyPolicy,
-                                                                                  );
-                                                                                  if (await canLaunchUrl(
-                                                                                    url,
-                                                                                  )) {
-                                                                                    await launchUrl(
-                                                                                      url,
-                                                                                      mode: LaunchMode.externalApplication,
-                                                                                    );
-                                                                                  }
-                                                                                },
-                                                                            ),
-                                                                          ],
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                              if (state
-                                                                  .hasError) ...[
-                                                                SizedBox(
-                                                                  height: 8.h,
-                                                                ),
-                                                                Text(
-                                                                  state
-                                                                      .errorText!,
-                                                                  style: TextStyle(
-                                                                    fontFamily:
-                                                                        'Outfit',
-                                                                    color: Colors
-                                                                        .red,
-                                                                    fontSize:
-                                                                        12.sp,
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ],
-                                                          );
-                                                        },
-                                                      ),
-                                                    ),
-                                                    SizedBox(height: 32.h),
-                                                    SignUpButton(
-                                                      onPressed: () =>
-                                                          _submitForm(context),
-                                                    ),
-                                                    SizedBox(height: 16.h),
-                                                    const GoogleLoginButton(),
-                                                  ],
+                                        SizedBox(height: 24.h),
+                                        HolographicCard(
+                                          borderRadius: 28,
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.stretch,
+                                            children: [
+                                              ValueListenableBuilder<int>(
+                                                valueListenable: _nameShake,
+                                                builder:
+                                                    (
+                                                      context,
+                                                      shakeCount,
+                                                      child,
+                                                    ) {
+                                                      return ShakeableWrapper(
+                                                        shakeCount: shakeCount,
+                                                        child: child!,
+                                                      );
+                                                    },
+                                                child: SignUpNameInput(
+                                                  fieldKey: _nameKey,
+                                                  focusNode: _nameFocus,
+                                                  onSubmitted: () => _emailFocus
+                                                      .requestFocus(),
                                                 ),
                                               ),
-                                            ), // Close Padding
-                                            Positioned(
-                                              top: 0,
-                                              child: VowlyAuthCompanion(
-                                                nameFocus: _nameFocus,
-                                                nameValue: signUpName,
-                                                emailFocus: _emailFocus,
-                                                passwordFocus: _passwordFocus,
-                                                size: 60,
-                                                isSignup: true,
+                                              SizedBox(height: 16.h),
+                                              ValueListenableBuilder<int>(
+                                                valueListenable: _emailShake,
+                                                builder:
+                                                    (
+                                                      context,
+                                                      shakeCount,
+                                                      child,
+                                                    ) {
+                                                      return ShakeableWrapper(
+                                                        shakeCount: shakeCount,
+                                                        child: child!,
+                                                      );
+                                                    },
+                                                child: SignUpEmailInput(
+                                                  fieldKey: _emailKey,
+                                                  focusNode: _emailFocus,
+                                                  onSubmitted: () =>
+                                                      _passwordFocus
+                                                          .requestFocus(),
+                                                ),
                                               ),
-                                            ),
-                                          ],
-                                        ), // Close Stack
+                                              SizedBox(height: 16.h),
+                                              ValueListenableBuilder<int>(
+                                                valueListenable: _passwordShake,
+                                                builder:
+                                                    (
+                                                      context,
+                                                      shakeCount,
+                                                      child,
+                                                    ) {
+                                                      return ShakeableWrapper(
+                                                        shakeCount: shakeCount,
+                                                        child: child!,
+                                                      );
+                                                    },
+                                                child: SignUpPasswordInput(
+                                                  fieldKey: _passwordKey,
+                                                  focusNode: _passwordFocus,
+                                                  onSubmitted: () =>
+                                                      _submitForm(context),
+                                                ),
+                                              ),
+                                              SizedBox(height: 24.h),
+                                              ValueListenableBuilder<int>(
+                                                valueListenable: _legalShake,
+                                                builder:
+                                                    (
+                                                      context,
+                                                      shakeCount,
+                                                      child,
+                                                    ) {
+                                                      return ShakeableWrapper(
+                                                        shakeCount: shakeCount,
+                                                        child: child!,
+                                                      );
+                                                    },
+                                                child: FormField<bool>(
+                                                  key: _legalKey,
+                                                  initialValue: false,
+                                                  validator: (value) {
+                                                    if (value != true) {
+                                                      return context.tr(
+                                                        'auth.legal_consent_required',
+                                                        fallback:
+                                                            'You must agree to the Terms & Privacy Policy',
+                                                      );
+                                                    }
+                                                    return null;
+                                                  },
+                                                  builder: (state) {
+                                                    final isDark =
+                                                        Theme.of(
+                                                          context,
+                                                        ).brightness ==
+                                                        Brightness.dark;
+                                                    return Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Row(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            SizedBox(
+                                                              width: 24.r,
+                                                              height: 24.r,
+                                                              child: Checkbox(
+                                                                value:
+                                                                    state.value,
+                                                                onChanged: (val) {
+                                                                  state
+                                                                      .didChange(
+                                                                        val,
+                                                                      );
+                                                                  _acceptedLegal
+                                                                          .value =
+                                                                      val ??
+                                                                      false;
+                                                                },
+                                                                activeColor:
+                                                                    const Color(
+                                                                      0xFF6366F1,
+                                                                    ),
+                                                                shape: RoundedRectangleBorder(
+                                                                  borderRadius:
+                                                                      BorderRadius.circular(
+                                                                        6.r,
+                                                                      ),
+                                                                ),
+                                                                side: BorderSide(
+                                                                  color:
+                                                                      state
+                                                                          .hasError
+                                                                      ? Colors
+                                                                            .red
+                                                                      : (isDark
+                                                                            ? Colors.white54
+                                                                            : Colors.black54),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            SizedBox(
+                                                              width: 12.w,
+                                                            ),
+                                                            Expanded(
+                                                              child: GestureDetector(
+                                                                onTap: () {
+                                                                  state.didChange(
+                                                                    !(state.value ??
+                                                                        false),
+                                                                  );
+                                                                  _acceptedLegal
+                                                                          .value =
+                                                                      state
+                                                                          .value ??
+                                                                      false;
+                                                                },
+                                                                child: Text.rich(
+                                                                  TextSpan(
+                                                                    children: [
+                                                                      TextSpan(
+                                                                        text:
+                                                                            '${context.tr('auth.i_agree_to', fallback: 'I agree to the')} ',
+                                                                        style: TextStyle(
+                                                                          fontFamily:
+                                                                              'Outfit',
+                                                                          color:
+                                                                              isDark
+                                                                              ? Colors.white70
+                                                                              : Colors.black87,
+                                                                          fontSize:
+                                                                              14.sp,
+                                                                        ),
+                                                                      ),
+                                                                      TextSpan(
+                                                                        text: context.tr(
+                                                                          'auth.terms_of_service',
+                                                                          fallback:
+                                                                              'Terms of Service',
+                                                                        ),
+                                                                        style: TextStyle(
+                                                                          fontFamily:
+                                                                              'Outfit',
+                                                                          color: const Color(
+                                                                            0xFF6366F1,
+                                                                          ),
+                                                                          fontWeight:
+                                                                              FontWeight.bold,
+                                                                          fontSize:
+                                                                              14.sp,
+                                                                        ),
+                                                                        recognizer: TapGestureRecognizer()
+                                                                          ..onTap = () async {
+                                                                            final url = Uri.parse(
+                                                                              AppUrls.termsOfService,
+                                                                            );
+                                                                            if (await canLaunchUrl(
+                                                                              url,
+                                                                            )) {
+                                                                              await launchUrl(
+                                                                                url,
+                                                                                mode: LaunchMode.externalApplication,
+                                                                              );
+                                                                            }
+                                                                          },
+                                                                      ),
+                                                                      TextSpan(
+                                                                        text:
+                                                                            ' ${context.tr('auth.and', fallback: 'and')} ',
+                                                                        style: TextStyle(
+                                                                          fontFamily:
+                                                                              'Outfit',
+                                                                          color:
+                                                                              isDark
+                                                                              ? Colors.white70
+                                                                              : Colors.black87,
+                                                                          fontSize:
+                                                                              14.sp,
+                                                                        ),
+                                                                      ),
+                                                                      TextSpan(
+                                                                        text: context.tr(
+                                                                          'auth.privacy_policy',
+                                                                          fallback:
+                                                                              'Privacy Policy',
+                                                                        ),
+                                                                        style: TextStyle(
+                                                                          fontFamily:
+                                                                              'Outfit',
+                                                                          color: const Color(
+                                                                            0xFF6366F1,
+                                                                          ),
+                                                                          fontWeight:
+                                                                              FontWeight.bold,
+                                                                          fontSize:
+                                                                              14.sp,
+                                                                        ),
+                                                                        recognizer: TapGestureRecognizer()
+                                                                          ..onTap = () async {
+                                                                            final url = Uri.parse(
+                                                                              AppUrls.privacyPolicy,
+                                                                            );
+                                                                            if (await canLaunchUrl(
+                                                                              url,
+                                                                            )) {
+                                                                              await launchUrl(
+                                                                                url,
+                                                                                mode: LaunchMode.externalApplication,
+                                                                              );
+                                                                            }
+                                                                          },
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                        if (state.hasError) ...[
+                                                          SizedBox(height: 8.h),
+                                                          Text(
+                                                            state.errorText!,
+                                                            style: TextStyle(
+                                                              fontFamily:
+                                                                  'Outfit',
+                                                              color: Colors.red,
+                                                              fontSize: 12.sp,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ],
+                                                    );
+                                                  },
+                                                ),
+                                              ),
+                                              SizedBox(height: 32.h),
+                                              SignUpButton(
+                                                onPressed: () =>
+                                                    _submitForm(context),
+                                              ),
+                                              SizedBox(height: 16.h),
+                                              const GoogleLoginButton(),
+                                            ],
+                                          ),
+                                        ),
                                         SizedBox(height: 16.h),
                                         Row(
                                           mainAxisAlignment:
