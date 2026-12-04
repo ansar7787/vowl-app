@@ -8,7 +8,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
@@ -316,7 +315,7 @@ void main() {
   // =========================================================================
   group('Group 3: Theming, System UI Overlay & Viewports', () {
     testWidgets(
-      'renders white background and dark system overlay in Light theme mode',
+      'renders brand indigo background and light system overlay in Light theme mode',
       (tester) async {
         when(() => mockAuthBloc.state).thenReturn(const AuthState.unknown());
         final router = createTestRouter(onRouteNavigated: (_) {});
@@ -332,7 +331,7 @@ void main() {
         await tester.pump();
 
         final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-        expect(scaffold.backgroundColor, equals(Colors.white));
+        expect(scaffold.backgroundColor, equals(const Color(0xFF5850EC)));
 
         final annotatedRegion = tester
             .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
@@ -340,11 +339,11 @@ void main() {
             );
         expect(
           annotatedRegion.value.systemNavigationBarColor,
-          equals(Colors.white),
+          equals(const Color(0xFF5850EC)),
         );
         expect(
           annotatedRegion.value.statusBarIconBrightness,
-          equals(Brightness.dark),
+          equals(Brightness.light),
         );
 
         await tester.pumpWidget(const SizedBox());
@@ -352,7 +351,7 @@ void main() {
     );
 
     testWidgets(
-      'renders slate900 background and light system overlay in Dark theme mode',
+      'renders deep indigo background and light system overlay in Dark theme mode',
       (tester) async {
         when(() => mockAuthBloc.state).thenReturn(const AuthState.unknown());
         final router = createTestRouter(onRouteNavigated: (_) {});
@@ -368,7 +367,7 @@ void main() {
         await tester.pump();
 
         final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-        expect(scaffold.backgroundColor, equals(AppColors.slate900));
+        expect(scaffold.backgroundColor, equals(const Color(0xFF1E1B4B)));
 
         final annotatedRegion = tester
             .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
@@ -376,7 +375,7 @@ void main() {
             );
         expect(
           annotatedRegion.value.systemNavigationBarColor,
-          equals(AppColors.slate900),
+          equals(const Color(0xFF1E1B4B)),
         );
         expect(
           annotatedRegion.value.statusBarIconBrightness,

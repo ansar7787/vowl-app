@@ -165,7 +165,9 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final backgroundColor = isDark ? AppColors.slate900 : Colors.white;
+    final backgroundColor = isDark
+        ? const Color(0xFF1E1B4B)
+        : const Color(0xFF5850EC);
 
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (prev, curr) => prev.status != curr.status,
@@ -177,12 +179,10 @@ class _SplashPageState extends State<SplashPage> {
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
-          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-          statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
           systemNavigationBarColor: backgroundColor,
-          systemNavigationBarIconBrightness: isDark
-              ? Brightness.light
-              : Brightness.dark,
+          systemNavigationBarIconBrightness: Brightness.light,
         ),
         child: Scaffold(
           backgroundColor: backgroundColor,
@@ -194,8 +194,8 @@ class _SplashPageState extends State<SplashPage> {
               children: [
                 Image.asset(
                   'assets/images/vowl_splash_logo.png',
-                  width: 190,
-                  height: 190,
+                  width: 280,
+                  height: 280,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) => Container(
                     width: 90,
@@ -238,7 +238,7 @@ class _SplashPageState extends State<SplashPage> {
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
                     valueColor: AlwaysStoppedAnimation<Color>(
-                      AppColors.indigo500,
+                      Colors.white,
                     ),
                   ),
                 ),
