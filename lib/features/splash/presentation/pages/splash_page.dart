@@ -8,6 +8,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -164,10 +165,15 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final backgroundColor = isDark
-        ? const Color(0xFF1E1B4B)
-        : const Color(0xFF5850EC);
+    final isDark = context.isDark;
+    final isMidnight = context.isMidnight;
+    final backgroundColor = !isDark
+        ? Colors.white
+        : (isMidnight ? AppColors.midnightBase : AppColors.slate900);
+    final splashLogoAsset = isDark
+        ? 'assets/images/vowl_splash_logo_dark.png'
+        : 'assets/images/vowl_splash_logo.png';
+    final spinnerColor = isDark ? Colors.white : AppColors.indigo500;
 
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (prev, curr) => prev.status != curr.status,
@@ -179,10 +185,12 @@ class _SplashPageState extends State<SplashPage> {
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
+          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+          statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
           systemNavigationBarColor: backgroundColor,
-          systemNavigationBarIconBrightness: Brightness.light,
+          systemNavigationBarIconBrightness: isDark
+              ? Brightness.light
+              : Brightness.dark,
         ),
         child: Scaffold(
           backgroundColor: backgroundColor,
@@ -193,7 +201,7 @@ class _SplashPageState extends State<SplashPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image.asset(
-                  'assets/images/vowl_splash_logo.png',
+                  splashLogoAsset,
                   width: 280,
                   height: 280,
                   fit: BoxFit.contain,
@@ -232,14 +240,12 @@ class _SplashPageState extends State<SplashPage> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const SizedBox(
+                SizedBox(
                   width: 24,
                   height: 24,
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      Colors.white,
-                    ),
+                    valueColor: AlwaysStoppedAnimation<Color>(spinnerColor),
                   ),
                 ),
               ],

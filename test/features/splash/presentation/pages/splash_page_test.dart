@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
@@ -52,6 +53,7 @@ void main() {
     required AuthBloc authBloc,
     required GoRouter router,
     ThemeMode themeMode = ThemeMode.light,
+    ThemeData? darkTheme,
     Size screenSize = const Size(390, 844),
     WidgetTester? tester,
   }) {
@@ -68,7 +70,7 @@ void main() {
       child: MaterialApp.router(
         routerConfig: router,
         theme: ThemeData.light(),
-        darkTheme: ThemeData.dark(),
+        darkTheme: darkTheme ?? ThemeData.dark(),
         themeMode: themeMode,
       ),
     );
@@ -315,7 +317,7 @@ void main() {
   // =========================================================================
   group('Group 3: Theming, System UI Overlay & Viewports', () {
     testWidgets(
-      'renders brand indigo background and light system overlay in Light theme mode',
+      'renders white background, light logo, and dark system overlay in Light theme mode',
       (tester) async {
         when(() => mockAuthBloc.state).thenReturn(const AuthState.unknown());
         final router = createTestRouter(onRouteNavigated: (_) {});
@@ -331,7 +333,13 @@ void main() {
         await tester.pump();
 
         final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-        expect(scaffold.backgroundColor, equals(const Color(0xFF5850EC)));
+        expect(scaffold.backgroundColor, equals(Colors.white));
+
+        final imageWidget = tester.widget<Image>(find.byType(Image));
+        expect(
+          (imageWidget.image as AssetImage).assetName,
+          equals('assets/images/vowl_splash_logo.png'),
+        );
 
         final annotatedRegion = tester
             .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
@@ -339,11 +347,11 @@ void main() {
             );
         expect(
           annotatedRegion.value.systemNavigationBarColor,
-          equals(const Color(0xFF5850EC)),
+          equals(Colors.white),
         );
         expect(
           annotatedRegion.value.statusBarIconBrightness,
-          equals(Brightness.light),
+          equals(Brightness.dark),
         );
 
         await tester.pumpWidget(const SizedBox());
@@ -351,7 +359,7 @@ void main() {
     );
 
     testWidgets(
-      'renders deep indigo background and light system overlay in Dark theme mode',
+      'renders slate900 background, dark logo, and light system overlay in Dark theme mode',
       (tester) async {
         when(() => mockAuthBloc.state).thenReturn(const AuthState.unknown());
         final router = createTestRouter(onRouteNavigated: (_) {});
@@ -367,7 +375,13 @@ void main() {
         await tester.pump();
 
         final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-        expect(scaffold.backgroundColor, equals(const Color(0xFF1E1B4B)));
+        expect(scaffold.backgroundColor, equals(AppColors.slate900));
+
+        final imageWidget = tester.widget<Image>(find.byType(Image));
+        expect(
+          (imageWidget.image as AssetImage).assetName,
+          equals('assets/images/vowl_splash_logo_dark.png'),
+        );
 
         final annotatedRegion = tester
             .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
@@ -375,7 +389,52 @@ void main() {
             );
         expect(
           annotatedRegion.value.systemNavigationBarColor,
-          equals(const Color(0xFF1E1B4B)),
+          equals(AppColors.slate900),
+        );
+        expect(
+          annotatedRegion.value.statusBarIconBrightness,
+          equals(Brightness.light),
+        );
+
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+
+    testWidgets(
+      'renders pure midnight black background, dark logo, and light system overlay in Midnight mode',
+      (tester) async {
+        when(() => mockAuthBloc.state).thenReturn(const AuthState.unknown());
+        final router = createTestRouter(onRouteNavigated: (_) {});
+
+        await tester.pumpWidget(
+          buildTestableSplash(
+            authBloc: mockAuthBloc,
+            router: router,
+            themeMode: ThemeMode.dark,
+            darkTheme: ThemeData.dark().copyWith(
+              scaffoldBackgroundColor: Colors.black,
+            ),
+            tester: tester,
+          ),
+        );
+        await tester.pump();
+
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+        expect(scaffold.backgroundColor, equals(AppColors.midnightBase));
+
+        final imageWidget = tester.widget<Image>(find.byType(Image));
+        expect(
+          (imageWidget.image as AssetImage).assetName,
+          equals('assets/images/vowl_splash_logo_dark.png'),
+        );
+
+        final annotatedRegion = tester
+            .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+              find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+            );
+        expect(
+          annotatedRegion.value.systemNavigationBarColor,
+          equals(AppColors.midnightBase),
         );
         expect(
           annotatedRegion.value.statusBarIconBrightness,
