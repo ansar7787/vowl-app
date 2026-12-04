@@ -310,17 +310,23 @@ class _LoginViewState extends State<LoginView> {
                                                               fallback:
                                                                   'Forgot your password?',
                                                             ),
-                                                            style:
-                                                                const TextStyle(
-                                                                  fontFamily:
-                                                                      'Outfit',
-                                                                  color: Color(
-                                                                    0xFF6366F1,
-                                                                  ),
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w700,
-                                                                ),
+                                                            style: TextStyle(
+                                                              fontFamily:
+                                                                  'Outfit',
+                                                              color:
+                                                                  Theme.of(
+                                                                        context,
+                                                                      ).brightness ==
+                                                                      Brightness
+                                                                          .dark
+                                                                  ? AppColors
+                                                                        .indigo400
+                                                                  : AppColors
+                                                                        .indigo500,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w700,
+                                                            ),
                                                           ),
                                                         ),
                                                       ),
@@ -388,10 +394,17 @@ class _LoginViewState extends State<LoginView> {
                                                         'auth.signup',
                                                         fallback: 'Sign Up',
                                                       ),
-                                                      style: const TextStyle(
+                                                      style: TextStyle(
                                                         fontFamily: 'Outfit',
                                                         color:
-                                                            AppColors.indigo500,
+                                                            Theme.of(
+                                                                  context,
+                                                                ).brightness ==
+                                                                Brightness.dark
+                                                            ? AppColors
+                                                                  .indigo400
+                                                            : AppColors
+                                                                  .indigo500,
                                                         fontWeight:
                                                             FontWeight.w900,
                                                       ),

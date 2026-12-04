@@ -92,7 +92,7 @@ class VerifyEmailStatusText extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 28.sp,
             fontWeight: FontWeight.w800,
-            color: AppColors.indigo500,
+            color: isDark ? AppColors.indigo400 : AppColors.indigo500,
           ),
           textAlign: TextAlign.center,
         ),

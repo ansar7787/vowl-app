@@ -298,7 +298,7 @@ class GoogleLoginButton extends StatelessWidget {
               ),
             ),
             child: state.isSubmitting
-                ? const VowlButtonSpinner(size: 24, color: Colors.white)
+                ? VowlButtonSpinner(size: 24, color: contrastColor)
                 : Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

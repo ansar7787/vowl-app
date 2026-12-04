@@ -471,9 +471,10 @@ class _SignUpViewState extends State<SignUpView> {
                                                                           style: TextStyle(
                                                                             fontFamily:
                                                                                 'Outfit',
-                                                                            color: const Color(
-                                                                              0xFF6366F1,
-                                                                            ),
+                                                                            color:
+                                                                                isDark
+                                                                                ? AppColors.indigo400
+                                                                                : AppColors.indigo500,
                                                                             fontWeight:
                                                                                 FontWeight.bold,
                                                                             fontSize:
@@ -481,6 +482,7 @@ class _SignUpViewState extends State<SignUpView> {
                                                                           ),
                                                                           recognizer: TapGestureRecognizer()
                                                                             ..onTap = () async {
+                                                                              FocusManager.instance.primaryFocus?.unfocus();
                                                                               final url = Uri.parse(
                                                                                 AppUrls.termsOfService,
                                                                               );
@@ -517,9 +519,10 @@ class _SignUpViewState extends State<SignUpView> {
                                                                           style: TextStyle(
                                                                             fontFamily:
                                                                                 'Outfit',
-                                                                            color: const Color(
-                                                                              0xFF6366F1,
-                                                                            ),
+                                                                            color:
+                                                                                isDark
+                                                                                ? AppColors.indigo400
+                                                                                : AppColors.indigo500,
                                                                             fontWeight:
                                                                                 FontWeight.bold,
                                                                             fontSize:
@@ -527,6 +530,7 @@ class _SignUpViewState extends State<SignUpView> {
                                                                           ),
                                                                           recognizer: TapGestureRecognizer()
                                                                             ..onTap = () async {
+                                                                              FocusManager.instance.primaryFocus?.unfocus();
                                                                               final url = Uri.parse(
                                                                                 AppUrls.privacyPolicy,
                                                                               );
@@ -635,9 +639,15 @@ class _SignUpViewState extends State<SignUpView> {
                                                     'auth.login',
                                                     fallback: 'Log In',
                                                   ),
-                                                  style: const TextStyle(
+                                                  style: TextStyle(
                                                     fontFamily: 'Outfit',
-                                                    color: AppColors.indigo500,
+                                                    color:
+                                                        Theme.of(
+                                                              context,
+                                                            ).brightness ==
+                                                            Brightness.dark
+                                                        ? AppColors.indigo400
+                                                        : AppColors.indigo500,
                                                     fontWeight: FontWeight.w900,
                                                   ),
                                                 ),

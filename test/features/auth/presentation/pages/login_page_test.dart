@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/theme_cubit.dart';
 import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
@@ -38,7 +40,10 @@ void main() {
     ).thenReturn(ThemeState(themeMode: ThemeMode.system, isMidnight: false));
   });
 
-  Widget createWidgetUnderTest() {
+  Widget createWidgetUnderTest({
+    ThemeMode themeMode = ThemeMode.light,
+    ThemeData? darkTheme,
+  }) {
     // Force designSize to match physical size to prevent scaling artifacts in tests
     return ScreenUtilInit(
       designSize: const Size(800, 600),
@@ -49,7 +54,12 @@ void main() {
           BlocProvider<AuthBloc>.value(value: mockAuthBloc),
           BlocProvider<ThemeCubit>.value(value: mockThemeCubit),
         ],
-        child: const MaterialApp(home: LoginPage()),
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          darkTheme: darkTheme ?? AppTheme.darkTheme,
+          themeMode: themeMode,
+          home: const LoginPage(),
+        ),
       ),
     );
   }
@@ -130,4 +140,54 @@ void main() {
 
     expect(find.text('Invalid credentials'), findsOneWidget);
   });
+
+  testWidgets(
+    'renders Light, Dark, and Midnight themes cleanly with proper colors',
+    (tester) async {
+      tester.view.physicalSize = const Size(800, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      // Light Mode
+      await tester.pumpWidget(
+        createWidgetUnderTest(themeMode: ThemeMode.light),
+      );
+      await tester.pumpAndSettle();
+      var richText = tester.widget<Text>(find.text('Sign in to Vowl'));
+      var rootSpan = richText.textSpan! as TextSpan;
+      expect(rootSpan.children![0].style?.color, equals(AppColors.slate900));
+      expect(rootSpan.children![1].style?.color, equals(AppColors.indigo500));
+
+      // Dark Mode
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        createWidgetUnderTest(
+          themeMode: ThemeMode.dark,
+          darkTheme: AppTheme.darkTheme,
+        ),
+      );
+      await tester.pumpAndSettle();
+      richText = tester.widget<Text>(find.text('Sign in to Vowl'));
+      rootSpan = richText.textSpan! as TextSpan;
+      expect(rootSpan.children![0].style?.color, equals(Colors.white));
+      expect(rootSpan.children![1].style?.color, equals(AppColors.indigo400));
+
+      // Midnight Mode (#000000 canvas)
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        createWidgetUnderTest(
+          themeMode: ThemeMode.dark,
+          darkTheme: AppTheme.midnightTheme,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+      expect(scaffold.backgroundColor, equals(Colors.black));
+      richText = tester.widget<Text>(find.text('Sign in to Vowl'));
+      rootSpan = richText.textSpan! as TextSpan;
+      expect(rootSpan.children![0].style?.color, equals(Colors.white));
+      expect(rootSpan.children![1].style?.color, equals(AppColors.indigo400));
+    },
+  );
 }

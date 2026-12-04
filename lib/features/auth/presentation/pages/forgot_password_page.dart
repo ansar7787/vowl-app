@@ -14,6 +14,7 @@ import 'package:vowl/features/auth/presentation/bloc/forgot_password_cubit.dart'
 import 'package:vowl/features/auth/presentation/widgets/auth_brand_header.dart';
 import 'package:vowl/features/auth/presentation/widgets/forgot_password_widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/app_router.dart';
 
@@ -188,8 +189,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                                                             Icons
                                                                 .mark_email_read_outlined,
                                                             size: 64.sp,
-                                                            color: Colors
-                                                                .greenAccent,
+                                                            color: AppColors
+                                                                .emerald500,
                                                           ),
                                                           SizedBox(
                                                             height: 16.h,

@@ -204,9 +204,11 @@ class RememberPasswordFooter extends StatelessWidget {
           ),
           child: Text(
             context.tr('auth.login', fallback: 'Log In'),
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Outfit',
-              color: AppColors.indigo500,
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.indigo400
+                  : AppColors.indigo500,
               fontWeight: FontWeight.w900,
             ),
           ),
