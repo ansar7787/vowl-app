@@ -11,6 +11,7 @@ class IdiomsMasterySituationCard extends StatelessWidget {
   final int comboStreak;
   final bool isCompact;
   final bool isAnswered;
+  final bool highlightEvidence;
   final Color primaryColor;
   final ValueChanged<String>? onSpeak;
 
@@ -20,6 +21,7 @@ class IdiomsMasterySituationCard extends StatelessWidget {
     required this.comboStreak,
     required this.isCompact,
     this.isAnswered = false,
+    this.highlightEvidence = false,
     required this.primaryColor,
     this.onSpeak,
   });
@@ -158,10 +160,12 @@ class IdiomsMasterySituationCard extends StatelessWidget {
     );
 
     final blankParts = text.split('___');
-    final evidence = (quest.evidenceWords ?? const <String>[])
-        .map((e) => e.trim())
-        .where((e) => e.isNotEmpty)
-        .toList();
+    final evidence = highlightEvidence
+        ? (quest.evidenceWords ?? const <String>[])
+              .map((e) => e.trim())
+              .where((e) => e.isNotEmpty)
+              .toList()
+        : const <String>[];
 
     final spans = <InlineSpan>[];
     for (var i = 0; i < blankParts.length; i++) {

@@ -5,6 +5,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
+import 'package:vowl/features/vocabulary/idioms/data/idioms_phase_models.dart';
 
 /// Reactive controller for Idioms Mastery ("Rapid Idiom Swipe Rush").
 class IdiomsMasteryController {
@@ -20,6 +21,7 @@ class IdiomsMasteryController {
   final ValueNotifier<int> shakeCount = ValueNotifier(0);
   final ValueNotifier<String?> lastSwipeBadge = ValueNotifier(null);
   final ValueNotifier<bool> showHintBanner = ValueNotifier(false);
+  final ValueNotifier<String> typedAnswer = ValueNotifier('');
 
   String? _loadedQuestId;
   bool _isLocked = false;
@@ -60,6 +62,7 @@ class IdiomsMasteryController {
     bestStreak.value = 0;
     lastSwipeBadge.value = null;
     showHintBanner.value = false;
+    typedAnswer.value = '';
   }
 
   void loadQuest(VocabularyQuest quest, {bool forceReset = false}) {
@@ -76,6 +79,63 @@ class IdiomsMasteryController {
     currentCardIndex.value = _cardOrder.isEmpty ? 0 : _cardOrder[0];
     lastSwipeBadge.value = null;
     showHintBanner.value = false;
+    typedAnswer.value = '';
+  }
+
+  String expectedAnswerFor(VocabularyQuest quest) {
+    final ans = quest.correctAnswer?.trim() ?? '';
+    if (ans.isNotEmpty) return ans;
+    return quest.word?.trim() ?? '';
+  }
+
+  /// Final quest in multi-quest Mastery rounds steps up to blind recall typing.
+  bool isRecallQuest({
+    required int currentIndex,
+    required int totalQuests,
+    required VocabularyQuest quest,
+  }) {
+    return totalQuests >= 2 &&
+        currentIndex == totalQuests - 1 &&
+        expectedAnswerFor(quest).isNotEmpty;
+  }
+
+  void setTypedAnswer(String value) {
+    if (_isLocked) return;
+    typedAnswer.value = value;
+  }
+
+  void submitRecallAnswer(
+    VocabularyQuest quest, {
+    required VoidCallback onCorrect,
+    required VoidCallback onWrong,
+  }) {
+    if (_isLocked) return;
+    final typed = typedAnswer.value.trim();
+    if (typed.isEmpty) return;
+
+    final primaryExpected = expectedAnswerFor(quest);
+    final baseWord = quest.word?.trim() ?? '';
+    var (matched, _) = evaluateBlindIdiomAnswer(typed, primaryExpected);
+    if (!matched && baseWord.isNotEmpty && baseWord != primaryExpected) {
+      final (wordMatched, _) = evaluateBlindIdiomAnswer(typed, baseWord);
+      matched = wordMatched;
+    }
+
+    _isLocked = true;
+    if (matched) {
+      final nextStreak = comboStreak.value + 1;
+      comboStreak.value = nextStreak;
+      if (nextStreak > bestStreak.value) {
+        bestStreak.value = nextStreak;
+      }
+      lastSwipeBadge.value = 'EXACT RECALL';
+      onCorrect();
+    } else {
+      comboStreak.value = 0;
+      shakeCount.value = shakeCount.value + 1;
+      lastSwipeBadge.value = 'WRONG RECALL';
+      onWrong();
+    }
   }
 
   int resolveCorrectOptionIndex(VocabularyQuest quest) {
@@ -156,28 +216,11 @@ class IdiomsMasteryController {
     }
   }
 
+  /// Clue-only hint in Mastery: reveals context clues without deleting cards.
   void activateHint(VocabularyQuest? quest) {
+    if (showHintBanner.value) return;
     showHintBanner.value = true;
-    if (quest == null || _isLocked) return;
-    final opts = quest.options ?? const <String>[];
-    final correctIdx = resolveCorrectOptionIndex(quest);
-    if (opts.length <= 1 || _cardOrder.isEmpty) return;
-
-    // Eliminate the first non-eliminated wrong card strictly after current deck position.
-    for (var p = _orderPos + 1; p < _cardOrder.length; p++) {
-      final optIdx = _cardOrder[p];
-      if (optIdx != correctIdx && !eliminatedIndices.value.contains(optIdx)) {
-        eliminatedIndices.value = {...eliminatedIndices.value, optIdx};
-        _haptic?.selection();
-        return;
-      }
-    }
-
-    // If top card itself is wrong and no wrong cards remain after it, pass it cleanly.
-    if (_orderPos < _cardOrder.length && _cardOrder[_orderPos] != correctIdx) {
-      _advanceToNextAvailable();
-      _haptic?.selection();
-    }
+    _haptic?.selection();
   }
 
   void lockOnTimeout() {
@@ -231,5 +274,6 @@ class IdiomsMasteryController {
     shakeCount.dispose();
     lastSwipeBadge.dispose();
     showHintBanner.dispose();
+    typedAnswer.dispose();
   }
 }

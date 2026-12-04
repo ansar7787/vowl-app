@@ -267,17 +267,100 @@ void main() {
       },
     );
 
-    test('activateHint eliminates one wrong card after top card', () {
+    test('activateHint reveals clue banner without deleting cards', () {
       final ctrl = IdiomsMasteryController(shuffleCards: false);
       ctrl.loadQuest(quest);
       expect(ctrl.remainingCount(quest), 4);
 
       ctrl.activateHint(quest);
       expect(ctrl.showHintBanner.value, isTrue);
-      expect(ctrl.eliminatedIndices.value, contains(2));
-      expect(ctrl.remainingCount(quest), 3);
+      expect(ctrl.eliminatedIndices.value, isEmpty);
+      expect(ctrl.remainingCount(quest), 4);
       ctrl.dispose();
     });
+
+    test('isRecallQuest triggers on final multi-quest item and evaluates recall', () {
+      final ctrl = IdiomsMasteryController();
+      expect(
+        ctrl.isRecallQuest(currentIndex: 0, totalQuests: 3, quest: quest),
+        isFalse,
+      );
+      expect(
+        ctrl.isRecallQuest(currentIndex: 2, totalQuests: 3, quest: quest),
+        isTrue,
+      );
+      expect(
+        ctrl.isRecallQuest(currentIndex: 0, totalQuests: 1, quest: quest),
+        isFalse,
+      );
+
+      ctrl.loadQuest(quest);
+      var correctCalls = 0;
+      var wrongCalls = 0;
+      ctrl.setTypedAnswer('piece of cake');
+      ctrl.submitRecallAnswer(
+        quest,
+        onCorrect: () => correctCalls++,
+        onWrong: () => wrongCalls++,
+      );
+      expect(correctCalls, 1);
+      expect(wrongCalls, 0);
+      expect(ctrl.comboStreak.value, 1);
+
+      ctrl.loadQuest(quest, forceReset: true);
+      ctrl.setTypedAnswer('wrong phrase');
+      ctrl.submitRecallAnswer(
+        quest,
+        onCorrect: () => correctCalls++,
+        onWrong: () => wrongCalls++,
+      );
+      expect(wrongCalls, 1);
+      expect(ctrl.comboStreak.value, 0);
+      ctrl.dispose();
+    });
+
+    test(
+      'isRecallQuest triggers on final multi-quest item and evaluates recall',
+      () {
+        final ctrl = IdiomsMasteryController();
+        expect(
+          ctrl.isRecallQuest(currentIndex: 0, totalQuests: 3, quest: quest),
+          isFalse,
+        );
+        expect(
+          ctrl.isRecallQuest(currentIndex: 2, totalQuests: 3, quest: quest),
+          isTrue,
+        );
+        expect(
+          ctrl.isRecallQuest(currentIndex: 0, totalQuests: 1, quest: quest),
+          isFalse,
+        );
+
+        ctrl.loadQuest(quest);
+        var correctCalls = 0;
+        var wrongCalls = 0;
+        ctrl.setTypedAnswer('piece of cake');
+        ctrl.submitRecallAnswer(
+          quest,
+          onCorrect: () => correctCalls++,
+          onWrong: () => wrongCalls++,
+        );
+        expect(correctCalls, 1);
+        expect(wrongCalls, 0);
+        expect(ctrl.comboStreak.value, 1);
+
+        ctrl.loadQuest(quest, forceReset: true);
+        ctrl.setTypedAnswer('wrong phrase');
+        ctrl.submitRecallAnswer(
+          quest,
+          onCorrect: () => correctCalls++,
+          onWrong: () => wrongCalls++,
+        );
+        expect(wrongCalls, 1);
+        expect(ctrl.comboStreak.value, 0);
+        ctrl.dispose();
+      },
+    );
 
     test(
       'default shuffled deck prevents card-0 exploit on correctAnswerIndex: 0 quests',

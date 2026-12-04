@@ -30,8 +30,10 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/pages/idioms_mastery_screen.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_mastery_recall_card.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_mastery_swipe_deck.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
+import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_in_app_keyboard.dart';
 
 class _MockVocabularyBloc extends MockBloc<VocabularyEvent, VocabularyState>
     implements VocabularyBloc {}
@@ -341,15 +343,56 @@ void main() {
       },
     );
 
-    testWidgets('uses 16s timer at Level 100', (tester) async {
+    testWidgets('uses 11s timer at Level 100 for Swipe Rush', (tester) async {
       await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 100)));
       await tester.pump(const Duration(milliseconds: 500));
 
       final timer = tester.widget<SpeedChallengeTimer>(
         find.byType(SpeedChallengeTimer),
       );
-      expect(timer.durationSeconds, 16);
+      expect(timer.durationSeconds, 11);
     });
+
+    testWidgets(
+      'final quest in multi-quest Mastery round uses 22s Timed Recall keyboard',
+      (tester) async {
+        const finalState = VocabularyLoaded(
+          quests: [quest1, quest1],
+          currentIndex: 1,
+          livesRemaining: 3,
+        );
+        when(() => mockVocabularyBloc.state).thenReturn(finalState);
+
+        await tester.pumpWidget(wrap(const IdiomsMasteryScreen(level: 1)));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        expect(find.byType(IdiomsMasteryRecallCard), findsOneWidget);
+        expect(find.byType(IdiomsMasterySwipeDeck), findsNothing);
+        expect(find.byType(VocabularyInAppKeyboard), findsOneWidget);
+
+        final timer = tester.widget<SpeedChallengeTimer>(
+          find.byType(SpeedChallengeTimer),
+        );
+        expect(timer.durationSeconds, 22);
+
+        for (final ch in 'piece of cake'.split('')) {
+          final keyFinder = ch == ' '
+              ? find.byKey(const ValueKey('idioms_mastery_qwerty_space'))
+              : find.byKey(ValueKey('idioms_mastery_qwerty_$ch'));
+          await tester.ensureVisible(keyFinder);
+          await tester.tap(keyFinder);
+          await tester.pump(const Duration(milliseconds: 20));
+        }
+
+        await tester.ensureVisible(find.text('Check Answer'));
+        await tester.tap(find.text('Check Answer'));
+        await tester.pump(const Duration(milliseconds: 200));
+
+        verify(
+          () => mockVocabularyBloc.add(const SubmitAnswer(true)),
+        ).called(1);
+      },
+    );
 
     testWidgets(
       'speaker button speaks blanked prompt without spoiling answer before solving',

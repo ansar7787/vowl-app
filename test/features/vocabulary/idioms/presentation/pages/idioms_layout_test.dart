@@ -361,4 +361,23 @@ void main() {
       expect(snappedRect.center.dx, closeTo(frontCardRect.center.dx, 1.0));
     },
   );
+
+  testWidgets(
+    'Mastery Final Recall keyboard renders cleanly on small_320x568 at 1.4x scale',
+    (tester) async {
+      when(() => mockVocabularyBloc.state).thenReturn(
+        const VocabularyLoaded(
+          quests: [longMasteryQuest, longMasteryQuest],
+          currentIndex: 1,
+          livesRemaining: 3,
+        ),
+      );
+      await verifyNoOverflowOrEllipsis(
+        tester,
+        const Size(320, 568),
+        const IdiomsMasteryScreen(level: 8),
+      );
+      expect(find.text('Check Answer'), findsOneWidget);
+    },
+  );
 }

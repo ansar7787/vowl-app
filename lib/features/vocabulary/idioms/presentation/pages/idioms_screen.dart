@@ -12,6 +12,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/domain/entities/vocabulary_quest.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/controllers/idioms_mastery_controller.dart';
+import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_mastery_recall_card.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_mastery_swipe_deck.dart';
 import 'package:vowl/features/vocabulary/idioms/presentation/widgets/idioms_translate_bar.dart';
 import 'package:vowl/features/vocabulary/presentation/bloc/vocabulary_bloc.dart';
@@ -97,7 +98,6 @@ class _IdiomsScreenState extends State<IdiomsScreen>
   @override
   Widget build(BuildContext context) {
     final theme = LevelThemeHelper.getTheme('vocabulary', level: widget.level);
-    final timerSeconds = widget.level >= 100 ? 16 : 20;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return BlocConsumer<VocabularyBloc, VocabularyState>(
@@ -127,6 +127,18 @@ class _IdiomsScreenState extends State<IdiomsScreen>
         final quest = (state is VocabularyLoaded)
             ? state.currentQuestOrNull
             : _lastQuest;
+        final totalQuests = (state is VocabularyLoaded) ? state.totalQuests : 1;
+        final currentIdx = (state is VocabularyLoaded) ? state.currentIndex : 0;
+        final isRecall =
+            quest != null &&
+            _controller.isRecallQuest(
+              currentIndex: currentIdx,
+              totalQuests: totalQuests,
+              quest: quest,
+            );
+        final timerSeconds = isRecall
+            ? (widget.level >= 100 ? 18 : 22)
+            : (widget.level >= 100 ? 11 : 14);
 
         return ListenableBuilder(
           listenable: Listenable.merge([
@@ -147,6 +159,9 @@ class _IdiomsScreenState extends State<IdiomsScreen>
               hasStage2: false,
               onContinue: () {
                 _controller.stopTts();
+                if (_scrollController.hasClients) {
+                  _scrollController.jumpTo(0);
+                }
                 dispatchNextQuestion();
               },
               onHint: () => _controller.activateHint(quest),
@@ -205,8 +220,42 @@ class _IdiomsScreenState extends State<IdiomsScreen>
                                           _controller.comboStreak,
                                           _controller.shakeCount,
                                           _controller.showHintBanner,
+                                          _controller.typedAnswer,
                                         ]),
                                         builder: (context, _) {
+                                          if (isRecall) {
+                                            return IdiomsMasteryRecallCard(
+                                              quest: quest,
+                                              expectedAnswer: _controller
+                                                  .expectedAnswerFor(quest),
+                                              typedAnswer:
+                                                  _controller.typedAnswer.value,
+                                              comboStreak:
+                                                  _controller.comboStreak.value,
+                                              shakeCount:
+                                                  _controller.shakeCount.value,
+                                              showHintBanner:
+                                                  _controller
+                                                      .showHintBanner
+                                                      .value ||
+                                                  hintVisibleFromBloc,
+                                              isAnswered:
+                                                  isAnsweredNotifier.value,
+                                              isCompact: isCompact,
+                                              primaryColor: theme.primaryColor,
+                                              onTypedChanged:
+                                                  _controller.setTypedAnswer,
+                                              onSubmit: () => _controller
+                                                  .submitRecallAnswer(
+                                                    quest,
+                                                    onCorrect:
+                                                        _handleCorrectLock,
+                                                    onWrong: () =>
+                                                        _handleWrongMiss(quest),
+                                                  ),
+                                              onSpeak: _controller.speak,
+                                            );
+                                          }
                                           return IdiomsMasterySwipeDeck(
                                             quest: quest,
                                             currentCardIndex: _controller

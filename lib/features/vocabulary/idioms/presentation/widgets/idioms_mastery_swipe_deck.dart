@@ -154,6 +154,7 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck>
                 comboStreak: widget.comboStreak,
                 isCompact: widget.isCompact,
                 isAnswered: widget.isAnswered,
+                highlightEvidence: widget.showHintBanner || widget.isAnswered,
                 primaryColor: widget.primaryColor,
                 onSpeak: widget.onSpeak,
               ),
@@ -292,33 +293,14 @@ class _IdiomsMasterySwipeDeckState extends State<IdiomsMasterySwipeDeck>
           ),
         ),
         SizedBox(width: 8.w),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ...List.generate(widget.remainingCount.clamp(0, 4), (i) {
-              return Container(
-                width: i == 0 ? 10.w : 5.w,
-                height: 5.h,
-                margin: EdgeInsets.only(right: 3.w),
-                decoration: BoxDecoration(
-                  color: i == 0
-                      ? widget.primaryColor
-                      : (isDark ? AppColors.slate700 : AppColors.slate300),
-                  borderRadius: BorderRadius.circular(3.r),
-                ),
-              );
-            }),
-            SizedBox(width: 4.w),
-            Text(
-              '${widget.remainingCount} left',
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
-                color: widget.primaryColor,
-              ),
-            ),
-          ],
+        Text(
+          context.tr('idioms_game.choose_carefully', fallback: 'Pick the fit'),
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w600,
+            color: widget.primaryColor,
+          ),
         ),
       ],
     );
