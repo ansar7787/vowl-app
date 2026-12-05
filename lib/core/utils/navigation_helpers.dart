@@ -107,6 +107,13 @@ class NavigationHelpers {
       reverseTransitionDuration: reverseDuration,
     );
   }
+  /// Returns `true` if the active [GoRouter] can pop to an underlying route,
+  /// or if no [GoRouter] is present in [context] (e.g. isolated widget tests).
+  static bool canPopInRouterOrTest(BuildContext context) {
+    final goRouter = GoRouter.maybeOf(context);
+    if (goRouter == null) return true;
+    return goRouter.canPop();
+  }
 }
 
 /// Kept top-level [fadeTransitionPage] for 100% backward compatibility

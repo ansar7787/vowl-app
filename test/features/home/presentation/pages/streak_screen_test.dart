@@ -335,6 +335,72 @@ void main() {
     });
 
     testWidgets(
+      'system back button navigates to /home when canPop is false instead of closing app',
+      (tester) async {
+        await pumpStreakScreen(tester);
+
+        expect(find.text('DAILY STREAK'), findsOneWidget);
+
+        final handled = await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(handled, isTrue);
+        expect(navigatedRoutes, contains('/home'));
+        expect(find.text('Home Screen'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'system back button pops back to previous route when canPop is true',
+      (tester) async {
+        final router = GoRouter(
+          initialLocation: '/initial',
+          routes: [
+            GoRoute(
+              path: '/initial',
+              builder: (context, state) => Scaffold(
+                body: Center(
+                  child: ElevatedButton(
+                    onPressed: () => context.push('/streak'),
+                    child: const Text('Open Streak'),
+                  ),
+                ),
+              ),
+            ),
+            GoRoute(
+              path: '/streak',
+              builder: (context, state) => MultiBlocProvider(
+                providers: [
+                  BlocProvider<AuthBloc>.value(value: mockAuthBloc),
+                  BlocProvider<ProgressionBloc>.value(value: mockProgressionBloc),
+                  BlocProvider<EconomyBloc>.value(value: mockEconomyBloc),
+                ],
+                child: const StreakScreen(),
+              ),
+            ),
+          ],
+        );
+
+        await pumpStreakScreen(
+          tester,
+          routerConfig: router,
+          initialLocation: '/initial',
+        );
+
+        await tester.tap(find.text('Open Streak'));
+        await tester.pumpAndSettle();
+        expect(find.text('DAILY STREAK'), findsOneWidget);
+
+        final handled = await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(handled, isTrue);
+        expect(find.text('Open Streak'), findsOneWidget);
+        expect(find.text('DAILY STREAK'), findsNothing);
+      },
+    );
+
+    testWidgets(
       'renders streak freeze inventory chip with shield icon and freeze count',
       (tester) async {
         await pumpStreakScreen(tester);

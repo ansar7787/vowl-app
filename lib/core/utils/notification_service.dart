@@ -496,12 +496,13 @@ class NotificationService {
       return;
     }
 
-    // ROBUST FIX: Try immediate navigation, but if the router context isn't
-    // ready yet (cold-start race), fall back to pendingDeepLink so the
-    // router's redirect logic picks it up on its next evaluation cycle.
+    // ROBUST FIX: Navigate through AppRouter.navigateFromNotification so that
+    // sub-screens (e.g. /streak, /daily-words, /leaderboard) are always pushed
+    // onto /home instead of replacing the stack, ensuring the system back
+    // button returns to Home rather than closing the app.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       try {
-        AppRouter.router.go(path);
+        AppRouter.navigateFromNotification(path);
         if (kDebugMode) {
           debugPrint('NotificationService: navigated to $path');
         }
@@ -515,6 +516,7 @@ class NotificationService {
         }
       }
     });
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   /// Saves the current FCM token to the authenticated user's Firestore document.

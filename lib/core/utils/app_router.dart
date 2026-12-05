@@ -79,31 +79,182 @@ class AppRouter {
 
   // ── Router instance ───────────────────────────────────────────────────────
 
+  /// Root tab routes hosted inside the [MainWrapper] bottom navigation shell.
+  static const Set<String> rootShellRoutes = {
+    homeRoute,
+    gamesRoute,
+    ranksRoute,
+    profileRoute,
+  };
+
+  /// Splash, auth, and onboarding gate routes that must resolve before
+  /// entering the main application shell.
+  static const Set<String> preHomeGateRoutes = {
+    splashRoute,
+    onboardingRoute,
+    loginRoute,
+    signupRoute,
+    forgotPasswordRoute,
+    verifyEmailRoute,
+    welcomeSetupRoute,
+    hatchingRoute,
+  };
+
+  /// Returns `true` if [pathOrUri] targets a root bottom-navigation shell tab.
+  static bool isRootShellRoute(String pathOrUri) {
+    final path = Uri.tryParse(pathOrUri)?.path ?? pathOrUri;
+    return rootShellRoutes.contains(path);
+  }
+
+  /// Returns `true` if [pathOrUri] targets a splash, auth, or onboarding gate.
+  static bool isPreHomeGateRoute(String pathOrUri) {
+    final path = Uri.tryParse(pathOrUri)?.path ?? pathOrUri;
+    return preHomeGateRoutes.contains(path);
+  }
+
+  static bool _isConsumingPendingDeepLink = false;
+
   /// The global [GoRouter] instance configured with observers, redirects, and routes.
-  static final GoRouter router = GoRouter(
-    navigatorKey: rootNavigatorKey,
-    initialLocation: initialRoute,
-    observers: [
-      // Guard: FirebaseAnalyticsObserver is only attached when Firebase is
-      // initialised, preventing crashes in unit tests that don't boot Firebase.
-      if (Firebase.apps.isNotEmpty)
-        FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
-    ],
-    // Refreshes the router whenever the AuthBloc stream emits a new state,
-    // triggering the redirect logic below.
-    refreshListenable: _StreamListenable(di.sl<AuthBloc>().stream),
-    redirect: _redirect,
-    routes: [
-      ...AuthRoutes.routes,
-      ...GameRoutes.routes,
-      ...HomeRoutes.routes,
-      ...DailyWordsRoutes.routes,
-      ...translationRoutes,
-    ],
-    // FIX (HIGH-6): Replace bare Text with an actionable error page that
-    // gives the user a path back to safety instead of a dead-end screen.
-    errorBuilder: (context, state) => _RouterErrorPage(path: state.uri.path),
-  );
+  static final GoRouter router = _createRouter();
+
+  static GoRouter _createRouter() {
+    final instance = GoRouter(
+      navigatorKey: rootNavigatorKey,
+      initialLocation: initialRoute,
+      observers: [
+        // Guard: FirebaseAnalyticsObserver is only attached when Firebase is
+        // initialised, preventing crashes in unit tests that don't boot Firebase.
+        if (Firebase.apps.isNotEmpty)
+          FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
+      ],
+      // Refreshes the router whenever the AuthBloc stream emits a new state,
+      // triggering the redirect logic below.
+      refreshListenable: _StreamListenable(di.sl<AuthBloc>().stream),
+      redirect: _redirect,
+      routes: [
+        ...AuthRoutes.routes,
+        ...GameRoutes.routes,
+        ...HomeRoutes.routes,
+        ...DailyWordsRoutes.routes,
+        ...translationRoutes,
+      ],
+      // FIX (HIGH-6): Replace bare Text with an actionable error page that
+      // gives the user a path back to safety instead of a dead-end screen.
+      errorBuilder: (context, state) => _RouterErrorPage(path: state.uri.path),
+    );
+    attachDeepLinkListener(instance);
+    return instance;
+  }
+
+  /// Attaches the listener that pushes queued sub-route deep links onto `/home`
+  /// once the router settles on `/home`, guaranteeing a synthetic back stack.
+  @visibleForTesting
+  static void attachDeepLinkListener(GoRouter targetRouter) {
+    targetRouter.routerDelegate.addListener(
+      () => _onRouterChanged(targetRouter),
+    );
+  }
+
+  static void _onRouterChanged(GoRouter targetRouter) {
+    if (pendingDeepLink == null || _isConsumingPendingDeepLink) return;
+    final config = targetRouter.routerDelegate.currentConfiguration;
+    if (config.isEmpty) return;
+    if (config.uri.path == homeRoute) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        consumePendingDeepLinkIfAtHome(targetRouter: targetRouter);
+      });
+      WidgetsBinding.instance.ensureVisualUpdate();
+    }
+  }
+
+  /// Consumes [pendingDeepLink] when [targetRouter] (defaults to [router]) is
+  /// currently at `/home`, pushing sub-routes on top of `/home` so system and
+  /// in-app back navigation returns to Home instead of exiting the app.
+  static void consumePendingDeepLinkIfAtHome({
+    @visibleForTesting GoRouter? targetRouter,
+  }) {
+    final activeRouter = targetRouter ?? router;
+    final rawLink = pendingDeepLink;
+    if (rawLink == null || _isConsumingPendingDeepLink) return;
+    final link = rawLink == '/' ? homeRoute : rawLink;
+
+    final config = activeRouter.routerDelegate.currentConfiguration;
+    if (config.isEmpty || config.uri.path != homeRoute) return;
+
+    if (isRootShellRoute(link) || isPreHomeGateRoute(link)) {
+      pendingDeepLink = null;
+      if (link != homeRoute) {
+        activeRouter.go(link);
+      }
+      return;
+    }
+
+    _isConsumingPendingDeepLink = true;
+    pendingDeepLink = null;
+    try {
+      // Clear any pageless modals/sheets sitting over /home before pushing.
+      final rootNav = activeRouter.routerDelegate.navigatorKey.currentState;
+      if (rootNav != null && rootNav.canPop()) {
+        rootNav.popUntil((route) => route.isFirst);
+      }
+      activeRouter.push(link);
+    } finally {
+      _isConsumingPendingDeepLink = false;
+    }
+  }
+
+  /// Navigates to a notification or deep-link [path] while preserving a
+  /// production-standard back stack anchored at `/home`:
+  /// - If still in splash/auth/onboarding/setup, queues [pendingDeepLink].
+  /// - If [path] is a root shell tab, navigates directly with `go`.
+  /// - If [path] is a sub-screen (e.g. `/streak`, `/daily-words`,
+  ///   `/leaderboard`), ensures `/home` is the base route and pushes [path]
+  ///   on top so pressing Back returns to Home instead of closing the app.
+  static void navigateFromNotification(
+    String path, {
+    @visibleForTesting GoRouter? targetRouter,
+  }) {
+    final normalizedPath = path == '/' ? homeRoute : path;
+    final activeRouter = targetRouter ?? router;
+    final config = activeRouter.routerDelegate.currentConfiguration;
+    final currentPath = config.isEmpty ? '' : config.uri.path;
+    final currentFullUri = config.isEmpty ? '' : config.uri.toString();
+
+    if (currentPath.isEmpty || isPreHomeGateRoute(currentPath)) {
+      pendingDeepLink = normalizedPath;
+      return;
+    }
+
+    if (isRootShellRoute(normalizedPath)) {
+      pendingDeepLink = null;
+      activeRouter.go(normalizedPath);
+      return;
+    }
+
+    final targetPath = Uri.tryParse(normalizedPath)?.path ?? normalizedPath;
+    final rootNav = activeRouter.routerDelegate.navigatorKey.currentState;
+
+    // Already on the destination with a real route underneath: keep stack clean.
+    if ((currentFullUri == normalizedPath || currentPath == targetPath) &&
+        activeRouter.canPop()) {
+      return;
+    }
+
+    // Already on /home: clear any open dialog/sheet and push directly.
+    if (currentPath == homeRoute) {
+      pendingDeepLink = null;
+      if (rootNav != null && rootNav.canPop()) {
+        rootNav.popUntil((route) => route.isFirst);
+      }
+      activeRouter.push(normalizedPath);
+      return;
+    }
+
+    // On another tab (/games, /ranks, /profile) or another pushed flow:
+    // reset to /home first, then the router listener pushes `normalizedPath` on top.
+    pendingDeepLink = normalizedPath;
+    activeRouter.go(homeRoute);
+  }
 
   // ── Deep-link normalization ───────────────────────────────────────────────
 
@@ -188,6 +339,22 @@ class AppRouter {
   // ── Redirect logic ────────────────────────────────────────────────────────
 
   static String? _redirect(BuildContext context, GoRouterState state) {
+    final config = router.routerDelegate.currentConfiguration;
+    final normalized = normalizeDeepLink(state.uri);
+    if (normalized != null &&
+        !isRootShellRoute(normalized) &&
+        !isPreHomeGateRoute(normalized)) {
+      pendingDeepLink ??= normalized;
+      // When already settled on /home, redirecting back to /home is a no-op in
+      // RouterDelegate.setNewRoutePath and won't trigger notifyListeners, so
+      // schedule post-frame consumption explicitly.
+      if (config.isNotEmpty && config.uri.path == homeRoute) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          consumePendingDeepLinkIfAtHome(targetRouter: router);
+        });
+        WidgetsBinding.instance.ensureVisualUpdate();
+      }
+    }
     return resolveRedirectForState(
       uri: state.uri,
       authState: di.sl<AuthBloc>().state,
@@ -281,9 +448,21 @@ class AppRouter {
 
     // Process pending deep link if app cold-started from notification or unauth state
     if (AppRouter.pendingDeepLink != null) {
-      final link = AppRouter.pendingDeepLink!;
-      AppRouter.pendingDeepLink = null;
-      return link;
+      final link = AppRouter.pendingDeepLink == '/'
+          ? homeRoute
+          : AppRouter.pendingDeepLink!;
+      if (isRootShellRoute(link) || isPreHomeGateRoute(link)) {
+        AppRouter.pendingDeepLink = null;
+        return path == link ? null : link;
+      }
+      // Sub-route (e.g. /streak, /daily-words, /leaderboard, /duel/..., /invite/...):
+      // Land on /home first so the back stack is [/home, link] and pressing
+      // Back returns to Home instead of closing the app.
+      if (path != homeRoute) {
+        return homeRoute;
+      }
+      // Arriving at /home now; keep pendingDeepLink for post-navigation push.
+      return null;
     }
 
     // Redirect to canonical path if an external deep link arrived with non-canonical URI

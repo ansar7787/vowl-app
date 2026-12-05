@@ -715,5 +715,21 @@ void main() {
         expect(findGamesDot(), findsNothing);
       },
     );
+
+    testWidgets(
+      'system back on non-Home tab switches back to Home tab instead of exiting',
+      (tester) async {
+        final router = createTestRouter(initialLocation: '/ranks');
+        await pumpMainWrapper(tester, router: router);
+
+        expect(find.text('Ranks Screen Content'), findsOneWidget);
+
+        final handled = await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(handled, isTrue);
+        expect(find.text('Home Item 0'), findsOneWidget);
+      },
+    );
   });
 }

@@ -27,6 +27,7 @@ import 'package:vowl/features/leaderboard/presentation/widgets/leaderboard_rank_
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/navigation_helpers.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/features/leaderboard/presentation/widgets/leaderboard_overtake_hud.dart';
 import 'package:vowl/features/leaderboard/presentation/widgets/weekly_league_rewards_banner.dart';
@@ -83,12 +84,22 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         ? Colors.black
         : (isDark ? AppColors.slate900 : AppColors.white);
 
+    final hasStandaloneBackButton = widget.showBackButton ?? false;
     return BlocProvider(
       create: (ctx) {
         ctx.read<AuthBloc>().add(const AuthRefreshUser());
         return di.sl<LeaderboardBloc>()..add(const LoadLeaderboard());
       },
-      child: Scaffold(
+      child: PopScope(
+        canPop:
+            !hasStandaloneBackButton ||
+            NavigationHelpers.canPopInRouterOrTest(context),
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && hasStandaloneBackButton) {
+            context.go(AppRouter.homeRoute);
+          }
+        },
+        child: Scaffold(
         backgroundColor: bgColor,
         body: BlocBuilder<LeaderboardBloc, LeaderboardState>(
           builder: (context, state) {
@@ -227,6 +238,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
             );
           },
         ),
+      ),
       ),
     );
   }

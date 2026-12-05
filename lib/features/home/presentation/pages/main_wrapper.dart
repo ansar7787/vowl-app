@@ -153,7 +153,14 @@ class _MainWrapperState extends State<MainWrapper> {
       ],
     );
 
-    return Scaffold(
+    return PopScope(
+      canPop: widget.navigationShell.currentIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && widget.navigationShell.currentIndex != 0) {
+          widget.navigationShell.goBranch(0);
+        }
+      },
+      child: Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       extendBody: true,
       resizeToAvoidBottomInset: false,
@@ -232,6 +239,7 @@ class _MainWrapperState extends State<MainWrapper> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

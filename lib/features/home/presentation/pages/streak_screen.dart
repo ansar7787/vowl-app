@@ -10,6 +10,7 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/core/presentation/widgets/ad_reward_card.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/navigation_helpers.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
@@ -53,7 +54,14 @@ class _StreakScreenState extends State<StreakScreen> {
         : (isDark ? AppColors.slate900 : AppColors.white);
     final contentColor = Theme.of(context).colorScheme.onSurface;
 
-    return Scaffold(
+    return PopScope(
+      canPop: NavigationHelpers.canPopInRouterOrTest(context),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          context.go(AppRouter.homeRoute);
+        }
+      },
+      child: Scaffold(
       backgroundColor: bgColor,
       body: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
@@ -159,6 +167,7 @@ class _StreakScreenState extends State<StreakScreen> {
             ],
           );
         },
+      ),
       ),
     );
   }

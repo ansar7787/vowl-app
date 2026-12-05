@@ -1,5 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -345,6 +347,327 @@ void main() {
           ),
           '/welcome-setup?name=Aria&returning=1',
         );
+      },
+    );
+  });
+
+  group('AppRouter.resolveRedirectForState (pendingDeepLink back stack)', () {
+    final verifiedUser = AuthState.authenticated(
+      const UserEntity(
+        id: 'u-notif',
+        email: 'notif@vowl.app',
+        displayName: 'Aria',
+        isEmailVerified: true,
+        hasCompletedWelcomeSetup: true,
+      ),
+    );
+
+    setUp(() async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      SharedPreferences.setMockInitialValues({});
+      await WelcomeSetupService.completeSetup();
+      AppRouter.pendingDeepLink = null;
+    });
+
+    tearDown(() async {
+      AppRouter.pendingDeepLink = null;
+      await WelcomeSetupService.resetSetup();
+    });
+
+    test(
+      'preserves sub-route pendingDeepLink through auth/home so /home sits underneath',
+      () {
+        AppRouter.pendingDeepLink = AppRouter.streakRoute;
+
+        // Coming from login/root redirects to /home first, keeping pendingDeepLink.
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/login'),
+            authState: verifiedUser,
+          ),
+          AppRouter.homeRoute,
+        );
+        expect(AppRouter.pendingDeepLink, AppRouter.streakRoute);
+
+        // Arriving at /home allows /home to mount before pushing /streak.
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.homeRoute),
+            authState: verifiedUser,
+          ),
+          isNull,
+        );
+        expect(AppRouter.pendingDeepLink, AppRouter.streakRoute);
+      },
+    );
+
+    test(
+      'consumes root shell tab pendingDeepLink directly via redirect',
+      () {
+        AppRouter.pendingDeepLink = AppRouter.ranksRoute;
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.homeRoute),
+            authState: verifiedUser,
+          ),
+          AppRouter.ranksRoute,
+        );
+        expect(AppRouter.pendingDeepLink, isNull);
+      },
+    );
+
+    test(
+      'keeps sub-route pendingDeepLink intact when user is unauthenticated',
+      () {
+        AppRouter.pendingDeepLink = AppRouter.dailyWordsRoute;
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.homeRoute),
+            authState: const AuthState.unauthenticated(),
+          ),
+          AppRouter.onboardingRoute,
+        );
+        expect(AppRouter.pendingDeepLink, AppRouter.dailyWordsRoute);
+      },
+    );
+  });
+
+  group('AppRouter notification synthetic back stack (widget)', () {
+    GoRouter buildTestRouter({String initialLocation = AppRouter.homeRoute}) {
+      late final GoRouter router;
+      router = GoRouter(
+        initialLocation: initialLocation,
+        routes: [
+          GoRoute(
+            path: AppRouter.splashRoute,
+            builder: (context, state) => const Scaffold(body: Text('Splash')),
+          ),
+          StatefulShellRoute.indexedStack(
+            builder: (context, state, shell) => Scaffold(
+              body: shell,
+              bottomNavigationBar: const SizedBox(height: 40),
+            ),
+            branches: [
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: AppRouter.homeRoute,
+                    builder: (context, state) =>
+                        const Scaffold(body: Text('Home Tab')),
+                  ),
+                ],
+              ),
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: AppRouter.gamesRoute,
+                    builder: (context, state) =>
+                        const Scaffold(body: Text('Games Tab')),
+                  ),
+                ],
+              ),
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: AppRouter.ranksRoute,
+                    builder: (context, state) =>
+                        const Scaffold(body: Text('Ranks Tab')),
+                  ),
+                ],
+              ),
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: AppRouter.profileRoute,
+                    builder: (context, state) =>
+                        const Scaffold(body: Text('Profile Tab')),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          GoRoute(
+            path: AppRouter.streakRoute,
+            builder: (context, state) =>
+                const Scaffold(body: Text('Streak Screen')),
+          ),
+          GoRoute(
+            path: AppRouter.dailyWordsRoute,
+            builder: (context, state) =>
+                const Scaffold(body: Text('Daily Words Screen')),
+          ),
+          GoRoute(
+            path: AppRouter.leaderboardRoute,
+            builder: (context, state) =>
+                const Scaffold(body: Text('Leaderboard Screen')),
+          ),
+          GoRoute(
+            path: AppRouter.settingsRoute,
+            builder: (context, state) =>
+                const Scaffold(body: Text('Settings Screen')),
+          ),
+        ],
+      );
+      AppRouter.attachDeepLinkListener(router);
+      return router;
+    }
+
+    setUp(() {
+      AppRouter.pendingDeepLink = null;
+    });
+
+    tearDown(() {
+      AppRouter.pendingDeepLink = null;
+    });
+
+    testWidgets(
+      'cold-start notification pushes /streak onto /home so system back returns to /home',
+      (tester) async {
+        final router = buildTestRouter(initialLocation: AppRouter.splashRoute);
+        AppRouter.pendingDeepLink = AppRouter.streakRoute;
+
+        await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+        await tester.pumpAndSettle();
+
+        // Simulate splash completing navigation to /home.
+        router.go(AppRouter.homeRoute);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Streak Screen'), findsOneWidget);
+        expect(router.canPop(), isTrue);
+
+        // System back button returns to /home instead of exiting the app.
+        final handled = await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(handled, isTrue);
+        expect(find.text('Home Tab'), findsOneWidget);
+        expect(router.canPop(), isFalse);
+      },
+    );
+
+    testWidgets(
+      'warm notification tap from /games tab resets to /home and pushes /streak',
+      (tester) async {
+        final router = buildTestRouter(initialLocation: AppRouter.gamesRoute);
+
+        await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+        await tester.pumpAndSettle();
+        expect(find.text('Games Tab'), findsOneWidget);
+
+        AppRouter.navigateFromNotification(
+          AppRouter.streakRoute,
+          targetRouter: router,
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Streak Screen'), findsOneWidget);
+        expect(router.canPop(), isTrue);
+
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(find.text('Home Tab'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'warm notification tap from /settings clears /settings and opens /daily-words over /home',
+      (tester) async {
+        final router = buildTestRouter(initialLocation: AppRouter.homeRoute);
+
+        await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+        await tester.pumpAndSettle();
+
+        router.push(AppRouter.settingsRoute);
+        await tester.pumpAndSettle();
+        expect(find.text('Settings Screen'), findsOneWidget);
+
+        AppRouter.navigateFromNotification(
+          AppRouter.dailyWordsRoute,
+          targetRouter: router,
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Daily Words Screen'), findsOneWidget);
+
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(find.text('Home Tab'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'warm notification tap while on /home pushes /leaderboard directly and back returns to /home',
+      (tester) async {
+        final router = buildTestRouter(initialLocation: AppRouter.homeRoute);
+
+        await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+        await tester.pumpAndSettle();
+
+        AppRouter.navigateFromNotification(
+          AppRouter.leaderboardRoute,
+          targetRouter: router,
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Leaderboard Screen'), findsOneWidget);
+        expect(router.canPop(), isTrue);
+
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(find.text('Home Tab'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'tapping /streak notification while already on /streak over /home does not duplicate route',
+      (tester) async {
+        final router = buildTestRouter(initialLocation: AppRouter.homeRoute);
+
+        await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+        await tester.pumpAndSettle();
+
+        AppRouter.navigateFromNotification(
+          AppRouter.streakRoute,
+          targetRouter: router,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Streak Screen'), findsOneWidget);
+
+        // Tap same notification again.
+        AppRouter.navigateFromNotification(
+          AppRouter.streakRoute,
+          targetRouter: router,
+        );
+        await tester.pumpAndSettle();
+
+        // Single back press returns straight to Home Tab.
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.text('Home Tab'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'root shell tab notification switches directly to /ranks',
+      (tester) async {
+        final router = buildTestRouter(initialLocation: AppRouter.homeRoute);
+
+        await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+        await tester.pumpAndSettle();
+
+        AppRouter.navigateFromNotification(
+          AppRouter.ranksRoute,
+          targetRouter: router,
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Ranks Tab'), findsOneWidget);
       },
     );
   });

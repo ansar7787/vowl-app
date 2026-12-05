@@ -8,6 +8,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/navigation_helpers.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -860,11 +861,16 @@ class _DailyWordsScreenState extends State<DailyWordsScreen>
       },
       builder: (context, state) {
         final canDirectPop = state.isSessionDone || state.currentIndex == 0;
+        final canPopRoute = NavigationHelpers.canPopInRouterOrTest(context);
         return PopScope(
-          canPop: canDirectPop,
+          canPop: canDirectPop && canPopRoute,
           onPopInvokedWithResult: (didPop, result) {
             if (didPop) return;
-            _confirmExitSession(state);
+            if (canDirectPop) {
+              context.go(AppRouter.homeRoute);
+            } else {
+              _confirmExitSession(state);
+            }
           },
           child: Scaffold(
             resizeToAvoidBottomInset: false,
