@@ -1,0 +1,142 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+
+const toc = [
+  { id: 'collect', label: 'Information We Collect' },
+  { id: 'permissions', label: 'Device Permissions' },
+  { id: 'use', label: 'How We Use Data' },
+  { id: 'ads', label: 'Advertising & Analytics' },
+  { id: 'payments', label: 'Payments & Purchases' },
+  { id: 'storage', label: 'Storage & Security' },
+  { id: 'deletion', label: 'Account Deletion' },
+  { id: 'children', label: "Children's Privacy" },
+  { id: 'rights', label: 'Your Rights' },
+  { id: 'contact', label: 'Contact Us' },
+];
+---
+
+<LegalLayout
+  title="Privacy Policy • VOWL"
+  description="Learn how Vowl collects, uses, and protects your data, including on-device speech and translation processing, permissions, and account deletion."
+  heading="Privacy Policy"
+  toc={toc}
+>
+  <h2 id="collect">1. Information We Collect</h2>
+  <p>We collect only the information needed to deliver and sync your learning experience:</p>
+  <ul>
+    <li>
+      <strong>Account Data:</strong> Display name, email address, and optional profile avatar (via
+      Email/Password registration or Google Sign-In).
+    </li>
+    <li>
+      <strong>Learning &amp; Arena Data:</strong> Quest progress, XP, streaks, coin balances, Vowl
+      Nest companions, trophy unlocks, and 1v1 Arena match outcomes.
+    </li>
+    <li>
+      <strong>Diagnostics:</strong> App version, OS version, device identifiers, and anonymous crash
+      reports used solely to fix bugs and improve stability.
+    </li>
+  </ul>
+  <p>
+    We do <strong>not</strong> sell your personal data, and we do <strong>not</strong> collect GPS
+    location, contacts, or phone numbers.
+  </p>
+
+  <h2 id="permissions">2. Device Permissions &amp; On-Device Processing</h2>
+  <ul>
+    <li>
+      <strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Used only when you actively tap
+      speak/pronunciation exercises. Speech recognition runs on-device and raw audio is not
+      uploaded or stored on our servers.
+    </li>
+    <li>
+      <strong>Camera / Photos (<code>CAMERA</code>):</strong> Optional permission used strictly if
+      you choose to upload or update a profile avatar (images capped at 5 MB).
+    </li>
+    <li>
+      <strong>Notifications &amp; Alarms (<code>POST_NOTIFICATIONS</code>):</strong> Optional study
+      streak and Weekly League reminders that you can toggle off anytime in Settings.
+    </li>
+    <li>
+      <strong>On-Device Translation:</strong> 58-language offline translation (plus 18 UI
+      languages) runs on-device via Google ML Kit translation pack models.
+    </li>
+  </ul>
+
+  <h2 id="use">3. How We Use Your Information</h2>
+  <ul>
+    <li>To create, authenticate, and sync your Vowl account across sessions.</li>
+    <li>To track 9-realm S-curve progress, streaks, trophies, and Weekly League standings.</li>
+    <li>To verify and fulfill optional one-time VIP Passes and Coin Packs.</li>
+    <li>To detect abuse, enforce Arena fairness, and maintain crash-free reliability.</li>
+  </ul>
+
+  <h2 id="ads">4. Advertising &amp; Analytics</h2>
+  <p>
+    The mobile app shows optional advertisements via <strong>Google AdMob</strong>. We use
+    Google's User Messaging Platform (UMP) to collect consent in compliance with GDPR/EEA rules:
+  </p>
+  <ul>
+    <li><strong>With consent:</strong> Personalized ads may be shown.</li>
+    <li><strong>Without consent:</strong> Only non-personalized ads are shown.</li>
+    <li><strong>VIP Pass holders:</strong> All third-party ads are removed while VIP is active.</li>
+  </ul>
+  <p>
+    We use <strong>Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong> to
+    understand feature stability and performance. You can manage analytics preferences inside app
+    Settings.
+  </p>
+
+  <h2 id="payments">5. In-App Purchases &amp; Payments</h2>
+  <ul>
+    <li><strong>India:</strong> Payments are processed securely by <strong>Razorpay</strong>.</li>
+    <li>
+      <strong>International:</strong> Payments are processed via{' '}
+      <strong>Google Play Billing</strong>.
+    </li>
+  </ul>
+  <p>
+    We never collect or store credit card, UPI, or bank credentials on our servers. All payment
+    details are handled directly by Razorpay or Google Play.
+  </p>
+
+  <h2 id="storage">6. Data Storage &amp; Security</h2>
+  <ul>
+    <li>Firebase Authentication, Cloud Firestore, and Firebase Storage (Google Cloud encryption).</li>
+    <li>Strict Firestore &amp; Storage security rules isolating each user's private records.</li>
+    <li>HTTPS/TLS encryption in transit and Firebase App Check protection on backend endpoints.</li>
+  </ul>
+
+  <h2 id="deletion">7. Account &amp; Data Deletion</h2>
+  <div class="callout">
+    <p>
+      You can delete your account anytime inside the app at{' '}
+      <strong>Profile → Settings → Danger Zone → Delete Account</strong>, or directly on the web at{' '}
+      <a href="/delete-account">vowl.in/delete-account</a>. Deletion permanently removes your user
+      profile, learning progress, and authentication credentials.
+    </p>
+  </div>
+
+  <h2 id="children">8. Age Restrictions &amp; Children's Privacy</h2>
+  <p>
+    Vowl is intended for learners aged <strong>13 and older</strong> (or <strong>16 and older</strong>{' '}
+    in the EEA/UK). We do not knowingly collect personal information from children below these ages.
+    If you believe a minor has created an account without required consent, contact us immediately
+    and we will delete the account.
+  </p>
+
+  <h2 id="rights">9. Your Privacy Rights (GDPR &amp; India DPDPA)</h2>
+  <p>
+    Depending on your region (including EEA/UK GDPR and India's Digital Personal Data Protection
+    Act), you have the right to access, correct, or erase your personal data and withdraw ad
+    consent.
+  </p>
+
+  <h2 id="contact">10. Contact Us</h2>
+  <p>
+    Privacy questions or deletion requests:{' '}
+    <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> ·{' '}
+    <a href="/contact">Support Form</a>
+  </p>
+</LegalLayout>

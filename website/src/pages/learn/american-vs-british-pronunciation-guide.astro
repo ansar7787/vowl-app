@@ -1,0 +1,64 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { SITE } from '../../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'American vs. British vs. Indian English Pronunciation Guide',
+  author: { '@type': 'Organization', name: 'VOWL' },
+  publisher: { '@type': 'Organization', name: 'VOWL' },
+  datePublished: '2026-12-05',
+  mainEntityOfPage: `${SITE.domain}/learn/american-vs-british-pronunciation-guide`,
+};
+---
+
+<LegalLayout
+  title="American vs. British vs. Indian English Pronunciation | VOWL"
+  description="Clear guide to how American, British, Australian, and Indian English accents differ and what matters most for IELTS and everyday speaking."
+  keywords="american vs british pronunciation, indian english accent clarity, IELTS listening pronunciation practice, english accent training app"
+  heading="American vs. British vs. Indian English Pronunciation"
+  badgeLabel="English Learning Guide"
+  ogType="article"
+  lastUpdated="December 5, 2026"
+  structuredData={schema}
+>
+  <h2>1. Clarity Comes From Stress, Not Faking an Accent</h2>
+  <p>
+    Whether you use Clear American, British (UK), Australian, or Indian English pronunciation,
+    listeners understand you effortlessly when word stress and vowel length are consistent.
+  </p>
+
+  <h2>2. Key Differences Worth Training Your Ear For</h2>
+  <ul>
+    <li>
+      <strong>Rhotic /r/:</strong> American and most Indian English speakers pronounce the{' '}
+      <em>r</em> in <em>car</em> and <em>water</em>, whereas standard British RP drops it at the
+      end of syllables.
+    </li>
+    <li>
+      <strong>Flap /t/ vs. Crisp /t/:</strong> Words like <em>better</em> or <em>city</em> sound
+      closer to a soft <em>d</em> in General American, while British and Indian English retain a
+      clearer <em>t</em>.
+    </li>
+    <li>
+      <strong>Listening Across All Accents:</strong> Real global workplaces mix accents. Training
+      with multiple voice profiles stops you from freezing on unfamiliar speakers.
+    </li>
+  </ul>
+
+  <div class="callout">
+    <p>
+      Switch between <strong>Friendly Teacher</strong>, <strong>Clear Guide (US)</strong>,{' '}
+      <strong>British</strong>, <strong>Australian</strong>, and <strong>Indian English</strong>{' '}
+      voices inside Vowl Settings.{' '}
+      <a href={SITE.playStoreUrl} target="_blank" rel="noopener noreferrer">Get Vowl free →</a>
+    </p>
+  </div>
+
+  <p>
+    <strong>More guides:</strong> <a href="/learn">All English Guides</a> ·{' '}
+    <a href="/learn/common-english-word-traps">6 Everyday Word Traps</a> ·{' '}
+    <a href="/learn/how-to-practice-english-speaking-alone">Practice Speaking Alone</a>
+  </p>
+</LegalLayout>

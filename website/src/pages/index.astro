@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/landing/Hero.astro';
+import StatsStrip from '../components/landing/StatsStrip.astro';
+import RealmsGrid from '../components/landing/RealmsGrid.astro';
+import FeatureShowcase from '../components/landing/FeatureShowcase.astro';
+import PlatformCapabilities from '../components/landing/PlatformCapabilities.astro';
+import PricingSection from '../components/landing/PricingSection.astro';
+import FaqSection from '../components/landing/FaqSection.astro';
+import CodeEntryModal from '../components/ui/CodeEntryModal.astro';
+import { SITE } from '../data/site';
+import { FAQS } from '../data/faq';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'VOWL',
+    alternateName: 'Vowl English Learning App',
+    url: SITE.domain,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'VOWL - Learn English for Real',
+    operatingSystem: 'Android',
+    applicationCategory: 'EducationalApplication',
+    applicationSubCategory: 'LanguageLearning',
+    url: SITE.domain,
+    downloadUrl: SITE.playStoreUrl,
+    image: `${SITE.domain}/icons/icon-512.png`,
+    screenshot: `${SITE.domain}/og/vowl-og.png`,
+    areaServed: 'Worldwide',
+    inLanguage: [
+      'en',
+      'hi',
+      'ml',
+      'ta',
+      'te',
+      'kn',
+      'mr',
+      'bn',
+      'gu',
+      'ar',
+      'es',
+      'pt',
+      'fr',
+      'ru',
+      'zh',
+      'ko',
+      'ja',
+      'de',
+    ],
+    featureList: [
+      '100 English learning games across 9 skills (20,000 levels)',
+      '58-language on-device offline translator (Google ML Kit)',
+      '6 free world English accent voices + Pro Voice Studio',
+      'Live 1v1 PvP Arena & Offline 1v1 Mastery Duels',
+      '10 collectible study buddies and 14 boutique accessories',
+      '18 app interface languages with full RTL support',
+    ],
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'INR',
+      availability: 'https://schema.org/InStock',
+    },
+    description:
+      'Free English learning app for speaking, listening, reading, writing, grammar, vocabulary, accent training, and roleplay. Includes 100 games, 20,000 levels, 58-language offline translation, and 1v1 duels.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'VOWL',
+    url: SITE.domain,
+    logo: `${SITE.domain}/icons/icon-512.png`,
+    sameAs: [SITE.playStoreUrl],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: SITE.supportEmail,
+      contactType: 'customer support',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="VOWL: English Learning App | Spoken English, Grammar & 1v1 Duels (Free)"
+  description="Learn English speaking, grammar, vocabulary, and pronunciation free with Vowl. 100 mini-games, 20,000 levels, 58-language offline translator, 18 app languages (Hindi, Malayalam, Tamil, Telugu, Arabic, Spanish & more), and 1v1 Arena duels."
+  keywords="english learning app, spoken english app, learn english speaking free, english grammar app, english learning app india, learn english from hindi malayalam tamil telugu, offline english translator, IELTS pronunciation practice, english quiz duel app"
+  canonicalPath="/"
+  structuredData={structuredData}
+>
+  <Hero />
+  <StatsStrip />
+  <RealmsGrid />
+  <FeatureShowcase />
+  <PlatformCapabilities />
+  <PricingSection />
+  <FaqSection />
+  <CodeEntryModal />
+</BaseLayout>

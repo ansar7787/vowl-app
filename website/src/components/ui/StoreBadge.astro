@@ -1,0 +1,71 @@
+---
+import { SITE } from '../../data/site';
+
+interface Props {
+  compact?: boolean;
+  label?: string;
+}
+
+const { compact = false, label = 'Get it on Google Play' } = Astro.props;
+---
+
+<a
+  href={SITE.playStoreUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={['play-badge', { 'play-badge--compact': compact }]}
+  aria-label={label}
+>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M3.609 1.814L13.793 12 3.61 22.186c-.234-.236-.379-.57-.379-.942V2.756c0-.372.145-.706.378-.942zm11.24 11.24l2.094 2.094-11.83 6.83 9.736-8.924zm0-2.108L5.113 2.022l11.83 6.83-2.094 2.094zm1.485 1.054l3.774 2.18c.65.376.65.989 0 1.365l-3.774 2.18-2.37-2.37 2.37-2.355z" />
+  </svg>
+  <span class="play-badge__text">
+    <span class="play-badge__eyebrow">GET IT ON</span>
+    <span class="play-badge__store">Google Play</span>
+  </span>
+</a>
+
+<style>
+  .play-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: #090d16;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .play-badge:hover {
+    transform: translateY(-2px);
+    border-color: var(--indigo-400);
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+  }
+
+  .play-badge--compact {
+    padding: 8px 14px;
+    border-radius: 12px;
+  }
+
+  .play-badge__text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.15;
+  }
+
+  .play-badge__eyebrow {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    opacity: 0.8;
+  }
+
+  .play-badge__store {
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+</style>

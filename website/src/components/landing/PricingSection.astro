@@ -1,0 +1,346 @@
+---
+import { VIP_PLANS, COIN_PACKS } from '../../data/pricing';
+import { SITE } from '../../data/site';
+---
+
+<section id="pricing" class="section container">
+  <div class="section-header">
+    <span class="section-tag">Optional Passes &amp; Store</span>
+    <h2 class="section-title">Free 20,000-Level Core. One-Time VIP Passes.</h2>
+    <p class="section-desc">
+      Learn free across all 100 games. Pick a one-time VIP Pass only if you want zero ads,
+      unlimited offline play, and Pro Voice Studio — never an auto-renewing subscription.
+    </p>
+  </div>
+
+  <div class="currency-wrap">
+    <div class="currency-switch" role="group" aria-label="Select display currency">
+      <button type="button" class="currency-btn is-active" data-currency="INR">INR (₹)</button>
+      <button type="button" class="currency-btn" data-currency="USD">USD ($)</button>
+      <button type="button" class="currency-btn" data-currency="EUR">EUR (€)</button>
+      <button type="button" class="currency-btn" data-currency="GBP">GBP (£)</button>
+    </div>
+  </div>
+
+  <div class="pricing-grid">
+    {VIP_PLANS.map((plan) => (
+      <article
+        class:list={['pricing-card card', { 'pricing-card--featured': plan.featured }]}
+        style={`--plan-accent:${plan.accentColor};`}
+      >
+        {plan.tag && <span class="pricing-badge">{plan.tag}</span>}
+        <h3>{plan.name}</h3>
+        <p class="pricing-subtitle">{plan.durationLabel}</p>
+
+        <div class="pricing-price-row">
+          <span
+            class="pricing-current"
+            data-plan-price={plan.id}
+            data-prices={JSON.stringify(plan.prices)}
+          >
+            {plan.prices.INR.current}
+          </span>
+          <span class="pricing-original" data-plan-original={plan.id}>
+            {plan.prices.INR.original}
+          </span>
+          <span class="pricing-period" data-plan-period={plan.id}>
+            {plan.prices.INR.period}
+          </span>
+        </div>
+
+        <ul class="pricing-features">
+          {plan.features.map((feat) => (
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <span>{feat}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href={SITE.playStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={['btn btn--full', plan.featured ? 'btn--primary' : 'btn--secondary']}
+        >
+          Unlock in Vowl App
+        </a>
+      </article>
+    ))}
+  </div>
+
+  <div class="coin-packs-wrap">
+    <h3 class="coin-packs-title">Coin Store, Hint Packs &amp; Golden Keys (India Razorpay Catalog)</h3>
+    <p class="coin-packs-sub">
+      International players see equivalent Google Play Billing packs in local currency inside the app.
+    </p>
+    <div class="coin-packs-grid">
+      {COIN_PACKS.map((pack) => (
+        <article class="coin-pack card">
+          <div class="coin-pack__head">
+            <strong>{pack.name}</strong>
+            <span class="coin-pack__price">{pack.inrPrice}</span>
+          </div>
+          <div class="coin-pack__reward">
+            {pack.coins.toLocaleString('en-US')} Coins
+            {pack.keys > 0 && ` + ${pack.keys} Keys`}
+          </div>
+          <p>{pack.description}</p>
+        </article>
+      ))}
+    </div>
+    <p class="pricing-note">
+      * VIP Passes include Zero Ads, All 20,000 Levels, Unlimited Offline Mode, Pro Voice Studio,
+      100 Daily Bonus Coins, Unlimited Daily Words, 2x Speed Progress, and VIP Badges. In India,
+      VIP Passes, Coin Packs, Hint Packs, and Golden Keys are processed securely via{' '}
+      <strong>Razorpay</strong>. Internationally, purchases use{' '}
+      <strong>Google Play Billing</strong> localized to your region (with coin SKUs{' '}
+      <code>vowl_coins_100</code>, <code>vowl_coins_500</code>, and <code>vowl_coins_1000</code>).
+      All items are digital goods delivered immediately inside the app.
+    </p>
+  </div>
+</section>
+
+<script>
+  type Currency = 'INR' | 'USD' | 'EUR' | 'GBP';
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-currency]');
+  const priceEls = document.querySelectorAll<HTMLElement>('[data-plan-price]');
+
+  function applyCurrency(currency: Currency) {
+    buttons.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.currency === currency);
+    });
+
+    priceEls.forEach((el) => {
+      const raw = el.dataset.prices;
+      const planId = el.dataset.planPrice;
+      if (!raw || !planId) return;
+      const map = JSON.parse(raw) as Record<Currency, { current: string; original: string; period: string }>;
+      const entry = map[currency] || map.INR;
+      el.textContent = entry.current;
+      const orig = document.querySelector(`[data-plan-original="${planId}"]`);
+      const period = document.querySelector(`[data-plan-period="${planId}"]`);
+      if (orig) orig.textContent = entry.original;
+      if (period) period.textContent = entry.period;
+    });
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyCurrency((btn.dataset.currency as Currency) || 'INR');
+    });
+  });
+
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const isIndiaRegion = tz.includes('Kolkata') || tz.includes('Calcutta') || tz.includes('Colombo');
+    applyCurrency(isIndiaRegion ? 'INR' : 'USD');
+  } catch (_) {
+    applyCurrency('INR');
+  }
+</script>
+
+<style>
+  .currency-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 34px;
+  }
+
+  .currency-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .currency-btn {
+    padding: 8px 18px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .currency-btn.is-active {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 42px;
+  }
+
+  .pricing-card {
+    position: relative;
+    padding: 34px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pricing-card--featured {
+    border: 2px solid var(--indigo-500);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--plan-accent);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .pricing-card h3 {
+    font-size: 1.24rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .pricing-subtitle {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+  }
+
+  .pricing-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .pricing-current {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .pricing-original {
+    font-size: 1rem;
+    color: var(--text-sub);
+    text-decoration: line-through;
+    font-weight: 700;
+  }
+
+  .pricing-period {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .pricing-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 26px;
+    flex: 1;
+  }
+
+  .pricing-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+  }
+
+  .coin-packs-wrap {
+    text-align: center;
+  }
+
+  .coin-packs-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .coin-packs-sub {
+    font-size: 0.88rem;
+    color: var(--text-sub);
+    margin-bottom: 18px;
+  }
+
+  .coin-packs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    text-align: left;
+  }
+
+  .coin-pack {
+    padding: 20px;
+  }
+
+  .coin-pack__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .coin-pack__price {
+    font-weight: 800;
+    font-size: 1.12rem;
+    color: var(--accent-text);
+  }
+
+  .coin-pack__reward {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary-text);
+    margin-bottom: 6px;
+  }
+
+  .coin-pack p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .pricing-note {
+    margin: 22px auto 0;
+    max-width: 760px;
+    font-size: 0.84rem;
+    color: var(--text-sub);
+    line-height: 1.65;
+  }
+
+  .pricing-note code {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.8rem;
+    background: var(--bg-card-muted);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 900px) {
+    .pricing-grid,
+    .coin-packs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pricing-card {
+      padding: 28px 20px;
+    }
+  }
+</style>

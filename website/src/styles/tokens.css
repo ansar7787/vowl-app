@@ -1,0 +1,157 @@
+/* ==========================================================================
+   VOWL Design System Tokens — Solid Brand Palette (Synced with app_colors.dart
+   & category_colors.dart). Zero neon gradient fluff.
+   ========================================================================== */
+
+:root {
+  /* Brand Primary, Secondary & Accent (AppColors) */
+  --indigo-50: #eef2ff;
+  --indigo-100: #e0e7ff;
+  --indigo-400: #818cf8;
+  --indigo-500: #6366f1;
+  --indigo-600: #4f46e5;
+  --indigo-950: #1e1b4b;
+
+  --emerald-50: #ecfdf5;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+
+  --rose-500: #f43f5e;
+  --danger-500: #ef4444;
+
+  /* 9 Category Realm Tokens (category_colors.dart) */
+  --realm-speaking: #d84315;
+  --realm-listening: #ad1457;
+  --realm-reading: #2e7d32;
+  --realm-writing: #5e35b1;
+  --realm-grammar: #1565c0;
+  --realm-vocabulary: #6a1b9a;
+  --realm-accent: #00838f;
+  --realm-roleplay: #b71c1c;
+  --realm-mastery: #f57f17;
+
+  /* Default Theme: Crisp Daylight (Matches Vowl Mobile App UI) */
+  --primary: var(--indigo-600);
+  --primary-text: var(--indigo-600);
+  --primary-solid: var(--indigo-600);
+  --primary-hover: #4338ca;
+  --primary-soft: var(--indigo-50);
+  --primary-border: #c7d2fe;
+
+  --secondary: var(--emerald-600);
+  --secondary-soft: var(--emerald-50);
+  --secondary-border: #a7f3d0;
+
+  --accent: var(--amber-600);
+  --accent-text: var(--amber-600);
+  --accent-soft: var(--amber-50);
+  --accent-border: #fde68a;
+
+  --link: var(--indigo-600);
+
+  --bg-canvas: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-muted: #f1f5f9;
+  --bg-nav: rgba(255, 255, 255, 0.94);
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --text-sub: #475569;
+  --text-on-primary: #ffffff;
+
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 12px 24px -10px rgba(15, 23, 42, 0.12);
+
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --container-max: 1200px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme='dark'] {
+  --primary: var(--indigo-500);
+  --primary-text: var(--indigo-400);
+  --primary-solid: var(--indigo-500);
+  --primary-hover: var(--indigo-600);
+  --primary-soft: rgba(99, 102, 241, 0.14);
+  --primary-border: rgba(129, 140, 248, 0.32);
+
+  --secondary: var(--emerald-400);
+  --secondary-soft: rgba(16, 185, 129, 0.14);
+  --secondary-border: rgba(52, 211, 153, 0.32);
+
+  --accent: var(--amber-400);
+  --accent-text: var(--amber-400);
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-border: rgba(251, 191, 36, 0.32);
+
+  --link: var(--indigo-400);
+
+  --bg-canvas: #0b1120;
+  --bg-elevated: #111827;
+  --bg-card: #162033;
+  --bg-card-muted: #0f172a;
+  --bg-nav: rgba(11, 17, 32, 0.94);
+
+  --border-subtle: #243047;
+  --border-strong: #334155;
+
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-sub: #94a3b8;
+
+  --shadow-card: 0 6px 20px -8px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 18px 36px -12px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme='midnight'] {
+  --primary: var(--indigo-500);
+  --primary-text: var(--indigo-400);
+  --primary-solid: var(--indigo-500);
+  --primary-hover: var(--indigo-600);
+  --primary-soft: rgba(99, 102, 241, 0.16);
+  --primary-border: rgba(129, 140, 248, 0.35);
+
+  --secondary: var(--emerald-400);
+  --secondary-soft: rgba(16, 185, 129, 0.16);
+  --secondary-border: rgba(52, 211, 153, 0.35);
+
+  --accent: var(--amber-400);
+  --accent-text: var(--amber-400);
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-border: rgba(251, 191, 36, 0.35);
+
+  --link: var(--indigo-400);
+
+  --bg-canvas: #000000;
+  --bg-elevated: #090b10;
+  --bg-card: #10131a;
+  --bg-card-muted: #05070b;
+  --bg-nav: rgba(0, 0, 0, 0.94);
+
+  --border-subtle: #1f2430;
+  --border-strong: #2e3646;
+
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-sub: #94a3b8;
+
+  --shadow-card: 0 0 0 1px #1f2430;
+  --shadow-elevated: 0 12px 28px rgba(0, 0, 0, 0.8);
+}

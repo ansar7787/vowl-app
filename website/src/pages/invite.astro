@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import ollieHappy from '../assets/mascot/ollie-happy.svg';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="VIP Referral Invite • +100 Coins & 1-Day VIP Pass | VOWL"
+  description="Claim your Vowl referral welcome reward: +100 coins and a 1-day VIP Pass when you join with an Ambassador code."
+  canonicalPath="/invite"
+  minimalHeader
+>
+  <section class="portal-wrap container">
+    <div class="portal-card card">
+      <div class="invite-mascot">
+        <Image src={ollieHappy} alt="Ollie welcoming you" width={88} height={88} />
+      </div>
+
+      <span class="pill pill--primary">Ambassador Welcome Pass</span>
+      <h1>+100 Coins &amp; 1-Day VIP</h1>
+      <p class="portal-subtitle">
+        You've been invited to Vowl! Claim your welcome coins and a 1-day ad-free VIP trial inside
+        the app.
+      </p>
+
+      <div id="inviteCodeBox" class="code-box" hidden>
+        <div class="code-box__label">Ambassador Invite Code</div>
+        <div class="code-box__value" id="inviteCodeDisplay">------</div>
+        <button type="button" class="copy-btn" id="copyInviteBtn">📋 Copy Invite Code</button>
+        <p class="sr-only" id="inviteCopyStatus" aria-live="polite"></p>
+      </div>
+
+      <form id="manualInviteForm" class="manual-form" hidden>
+        <label for="manualInviteInput" class="manual-label">Enter Referral Code</label>
+        <div class="manual-row">
+          <input
+            id="manualInviteInput"
+            type="text"
+            maxlength="20"
+            placeholder="e.g. VOWLFRIEND"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn--primary">Apply</button>
+        </div>
+        <p class="manual-error" id="manualInviteError" hidden>
+          Enter a valid referral code (at least 2 characters).
+        </p>
+      </form>
+
+      <div class="portal-actions">
+        <button type="button" class="btn btn--primary btn--full" id="claimAppBtn" hidden>
+          🎁 Claim in Vowl App
+        </button>
+        <a
+          href={SITE.playStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--secondary btn--full"
+        >
+          📱 Download on Google Play
+        </a>
+      </div>
+
+      <div class="portal-steps">
+        <strong>How to claim your bonus:</strong>
+        <ol>
+          <li>Tap <strong>Claim in Vowl App</strong> if Vowl is already installed.</li>
+          <li>Otherwise install Vowl from Google Play above.</li>
+          <li>Open <strong>Profile → Ambassador Hub</strong> and complete Adventure Level 1 to activate your +100 Bonus Coins &amp; 1-Day VIP pass.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    extractRouteCode,
+    launchAppSafely,
+    copyCodeWithFeedback,
+    isMobileDevice,
+  } from '../scripts/deep-link-resolver';
+
+  const code = extractRouteCode(['invite']);
+  const codeBox = document.getElementById('inviteCodeBox');
+  const manualForm = document.getElementById('manualInviteForm') as HTMLFormElement | null;
+  const manualInput = document.getElementById('manualInviteInput') as HTMLInputElement | null;
+  const manualError = document.getElementById('manualInviteError');
+  const codeDisplay = document.getElementById('inviteCodeDisplay');
+  const copyBtn = document.getElementById('copyInviteBtn');
+  const copyStatus = document.getElementById('inviteCopyStatus');
+  const claimBtn = document.getElementById('claimAppBtn');
+
+  if (code) {
+    if (codeDisplay) codeDisplay.textContent = code;
+    if (codeBox) codeBox.hidden = false;
+    if (claimBtn) {
+      claimBtn.hidden = false;
+      if (!isMobileDevice()) {
+        claimBtn.textContent = '📱 Get Vowl on Google Play';
+      }
+      claimBtn.addEventListener('click', () => {
+        launchAppSafely(
+          `vowl://vowl.in/invite/${encodeURIComponent(code)}`,
+          `vowl.in/invite/${encodeURIComponent(code)}`,
+          'https',
+        );
+      });
+    }
+    copyBtn?.addEventListener('click', () => {
+      copyCodeWithFeedback(code, copyBtn, copyStatus, '📋 Copy Invite Code');
+    });
+  } else {
+    if (manualForm) manualForm.hidden = false;
+  }
+
+  manualForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cleaned = (manualInput?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    if (cleaned.length < 2) {
+      if (manualError) manualError.hidden = false;
+      return;
+    }
+    if (manualError) manualError.hidden = true;
+    window.location.href = `/invite/${encodeURIComponent(cleaned)}`;
+  });
+</script>
+
+<style>
+  .portal-wrap {
+    padding-block: 36px 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .portal-card {
+    width: min(100%, 490px);
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .invite-mascot {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  .portal-card h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 14px 0 10px;
+  }
+
+  .portal-subtitle {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  .code-box {
+    background: var(--bg-card-muted);
+    border: 2px dashed var(--primary-border);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+
+  .code-box__label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+  }
+
+  .code-box__value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--primary-text);
+    margin-bottom: 12px;
+    user-select: all;
+    word-break: break-all;
+  }
+
+  .copy-btn {
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .manual-form {
+    text-align: left;
+    margin-bottom: 22px;
+  }
+
+  .manual-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .manual-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .manual-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-card-muted);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .manual-error {
+    color: var(--danger-500);
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  .portal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .portal-steps {
+    background: var(--bg-card-muted);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: left;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .portal-steps strong {
+    display: block;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+
+  .portal-steps ol {
+    margin-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  @media (max-width: 420px) {
+    .manual-row {
+      flex-direction: column;
+    }
+  }
+</style>

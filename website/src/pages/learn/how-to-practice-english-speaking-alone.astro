@@ -1,0 +1,58 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { SITE } from '../../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'How to Practice English Speaking Alone in 10 Minutes a Day',
+  author: { '@type': 'Organization', name: 'VOWL' },
+  publisher: { '@type': 'Organization', name: 'VOWL' },
+  datePublished: '2026-12-05',
+  mainEntityOfPage: `${SITE.domain}/learn/how-to-practice-english-speaking-alone`,
+};
+---
+
+<LegalLayout
+  title="How to Practice Spoken English Alone at Home | VOWL"
+  description="A simple 10-minute daily spoken English routine using shadow playback, everyday sentences, and roleplay practice without needing a partner."
+  keywords="how to practice english speaking alone, spoken english daily routine, english shadowing practice app, improve fluency at home"
+  heading="Practice Spoken English Alone in 10 Minutes a Day"
+  badgeLabel="English Learning Guide"
+  ogType="article"
+  lastUpdated="December 5, 2026"
+  structuredData={schema}
+>
+  <h2>1. Use Shadow Playback (3 Minutes)</h2>
+  <p>
+    Listen to one natural sentence at normal speed, tap slow playback once if needed, and repeat it
+    immediately matching the rhythm and stressed syllables — not just individual words.
+  </p>
+
+  <h2>2. Turn Grammar Into Speech (4 Minutes)</h2>
+  <p>
+    Reading a rule silently rarely transfers to real conversation. Whenever you finish a phrasal
+    verb or idiom prompt, say the full sentence aloud twice so muscle memory locks in the word
+    order.
+  </p>
+
+  <h2>3. Rehearse Real Scenarios (3 Minutes)</h2>
+  <p>
+    Run through one short everyday situation — ordering at a cafe, answering a job interview
+    question, or handling an airport desk — focusing on clarity over speed.
+  </p>
+
+  <div class="callout">
+    <p>
+      Vowl includes built-in <strong>"Say it aloud"</strong> prompts, slow-speed native playback,
+      and branching Roleplay quests that run on-device.{' '}
+      <a href={SITE.playStoreUrl} target="_blank" rel="noopener noreferrer">Try Vowl on Android →</a>
+    </p>
+  </div>
+
+  <p>
+    <strong>More guides:</strong> <a href="/learn">All English Guides</a> ·{' '}
+    <a href="/learn/common-english-word-traps">6 Everyday Word Traps</a> ·{' '}
+    <a href="/learn/american-vs-british-pronunciation-guide">Pronunciation Guide</a>
+  </p>
+</LegalLayout>

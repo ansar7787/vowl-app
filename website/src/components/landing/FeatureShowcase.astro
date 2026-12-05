@@ -1,0 +1,351 @@
+---
+import { Image } from 'astro:assets';
+import arenaDuelImg from '../../assets/screenshots/arena-duel.webp';
+import weeklyLeaderboardImg from '../../assets/screenshots/weekly-leaderboard.webp';
+import pronunciationVoicesImg from '../../assets/screenshots/pronunciation-voices.webp';
+import phrasalGymImg from '../../assets/screenshots/phrasal-gym-speak.webp';
+import wordFormationImg from '../../assets/screenshots/word-formation.webp';
+import lessonTranslateImg from '../../assets/screenshots/lesson-translate.webp';
+import vowlNestImg from '../../assets/screenshots/vowl-nest-buddies.webp';
+import trophyRoomImg from '../../assets/screenshots/trophy-room.webp';
+import ollieHappy from '../../assets/mascot/ollie-happy.svg';
+import rioHappy from '../../assets/mascot/rio-happy.svg';
+import rexHappy from '../../assets/mascot/rex-happy.svg';
+import pipHappy from '../../assets/mascot/pip-happy.svg';
+import { ARENA_MODES, ARENA_RANKS, MASCOT_BUDDIES } from '../../data/features';
+---
+
+<section id="showcase" class="section container">
+  <div class="section-header">
+    <span class="section-tag">Inside the App</span>
+    <h2 class="section-title">See How Vowl Works on Your Phone</h2>
+    <p class="section-desc">
+      Pick a tab below to see real screens from the app — 1v1 word duels, pronunciation voices,
+      58-language offline translation, daily practice tools, and study buddies.
+    </p>
+  </div>
+
+  <div class="showcase-tabs" role="tablist" aria-label="App feature showcase">
+    <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-showcase-tab="arena">
+      ⚔️ 1v1 Arena &amp; Duels
+    </button>
+    <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="speech">
+      🎙️ Voices &amp; 58-Lang Translate
+    </button>
+    <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="lessons">
+      🧠 Study Tools &amp; Smart Tutor
+    </button>
+    <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="buddies">
+      🦉 10 Buddies &amp; Trophies
+    </button>
+  </div>
+
+  <!-- Panel 1: Arena -->
+  <div class="showcase-panel card" data-showcase-panel="arena">
+    <div class="showcase-copy">
+      <span class="pill pill--amber">Live 1v1 PvP &amp; Offline AI Duels</span>
+      <h3>5 Competitive Ranks and 10 Arena Game Modes</h3>
+      <p>
+        Join live 1v1 coin matches (30 coins entry · 50 coins winner pot + XP) with quick
+        matchmaking, Ghost Rival fallback, friend room invites (<code>/duel/:roomCode</code>),
+        instant rematches, and Offline 1v1 Mastery Duels (3-Lives Knockout + Speed Score AI).
+      </p>
+      <div class="mini-tags">
+        <strong>Ranks:</strong> {ARENA_RANKS.join(' → ')}
+      </div>
+      <div class="mini-tags">
+        <strong>10 Modes:</strong> {ARENA_MODES.join(', ')} (+ MCQ Classic &amp; Voice Duel)
+      </div>
+      <ul class="showcase-bullets">
+        <li><span class="check">✓</span> Weekly League &amp; All-Time Leaderboards with podium rewards, Last Week&apos;s Winners Hall, Champion Dialog, and Overtake HUD alerts</li>
+        <li><span class="check">✓</span> Full Arena Match History, win/loss stats, Prestige Trophy Sheet, and daily bonus coins</li>
+      </ul>
+      <div class="showcase-actions">
+        <a href="/duel" class="btn btn--amber" data-open-duel-modal>Enter Duel Room Code</a>
+      </div>
+    </div>
+    <div class="showcase-screens">
+      <div class="phone-frame">
+        <div class="phone-frame__screen">
+          <Image src={arenaDuelImg} widths={[280, 560]} sizes="(max-width: 540px) 155px, 270px" alt="Vowl 1v1 Arena matchmaking screen" />
+        </div>
+      </div>
+      <div class="phone-frame phone-frame--offset">
+        <div class="phone-frame__screen">
+          <Image src={weeklyLeaderboardImg} widths={[280, 560]} sizes="(max-width: 540px) 155px, 270px" alt="Vowl Weekly League leaderboard podium" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 2: Voice & 58-Lang Translator -->
+  <div class="showcase-panel card" data-showcase-panel="speech" hidden>
+    <div class="showcase-copy">
+      <span class="pill pill--emerald">Voice Engine &amp; 58-Language Offline Translator</span>
+      <h3>6 Free World Accents Plus Pro Voice Studio</h3>
+      <p>
+        Check your spoken English with live Mic Speech Recognition and Shadow Playback Compare
+        (record your voice, view the waveform, and compare against native audio). Translate
+        offline across 58 languages via Google ML Kit with downloadable language packs.
+      </p>
+      <ul class="showcase-bullets">
+        <li><span class="check">✓</span> 6 Free Accents: Friendly Teacher, Clear Guide (US), British (IELTS), Australian, Indian English, Device Default + Voice Discovery Card</li>
+        <li><span class="check">✓</span> Pro Voice Studio (VIP): custom speech speed (0.5x–1.5x) and Slow Practice Mode (0.65x)</li>
+        <li><span class="check">✓</span> Voice Speech-to-Text input, TTS playback, and one-tap language swap</li>
+      </ul>
+    </div>
+    <div class="showcase-screens">
+      <div class="phone-frame">
+        <div class="phone-frame__screen">
+          <Image src={pronunciationVoicesImg} widths={[280, 560]} sizes="(max-width: 540px) 155px, 270px" alt="Vowl Pronunciation Voice accent picker screen" />
+        </div>
+      </div>
+      <div class="phone-frame phone-frame--offset">
+        <div class="phone-frame__screen">
+          <Image src={phrasalGymImg} widths={[280, 560]} sizes="(max-width: 540px) 155px, 270px" alt="Vowl Phrasal Gym screen with Say it aloud speech prompt" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 3: Study Tools & Smart Tutor -->
+  <div class="showcase-panel card" data-showcase-panel="lessons" hidden>
+    <div class="showcase-copy">
+      <span class="pill pill--primary">Daily Words, Word Bank &amp; Smart Tutor</span>
+      <h3>Tools Built for Everyday Study</h3>
+      <p>
+        Review 10 Daily Words with 3D flip cards, TTS audio, and native translations, save words in
+        your searchable Personal Word Bank (All / Today / Practice / Mastered with spaced
+        repetition), and follow Discovery Deck sessions led by Smart Focus.
+      </p>
+      <ul class="showcase-bullets">
+        <li><span class="check">✓</span> Blind Dictation, Custom QWERTY Keyboard, Smart Typo Controller, and Gibberish Detector</li>
+        <li><span class="check">✓</span> Anagram &amp; Jigsaw builders, Evidence Highlighting, Snap Quiz Dialog, and Mistake Vaults</li>
+        <li><span class="check">✓</span> Discovery Deck (Smart Focus, Daily Workout, Rapid Recall, Sentence Lab), Daily Linguistic Calendar Tips &amp; Home Smart Cards</li>
+      </ul>
+    </div>
+    <div class="showcase-screens">
+      <div class="phone-frame">
+        <div class="phone-frame__screen">
+          <Image src={wordFormationImg} widths={[280, 560]} sizes="(max-width: 540px) 155px, 270px" alt="Vowl Word Formation interactive root word card" />
+        </div>
+      </div>
+      <div class="phone-frame phone-frame--offset">
+        <div class="phone-frame__screen">
+          <Image src={lessonTranslateImg} widths={[280, 560]} sizes="(max-width: 540px) 155px, 270px" alt="Vowl lesson card with instant native translation toggle" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 4: Mascots, Boutique & Hall of Fame -->
+  <div class="showcase-panel card" data-showcase-panel="buddies" hidden>
+    <div class="showcase-copy">
+      <span class="pill pill--amber">Mascot Boutique &amp; Trophy Room</span>
+      <h3>Egg Hatching, 10 Buddies &amp; 8 Trophy Tiers</h3>
+      <p>
+        Hatch your first companion after signup, equip 14 accessories across 4 slots (Head, Neck,
+        Aura, Charm) with 6 expressive emotions, and unlock milestone badges from Bronze Wings to
+        Galactic Grandmaster.
+      </p>
+      <div class="buddies-strip" aria-label="Featured study buddies">
+        <Image src={ollieHappy} alt="Ollie the Owl buddy" width={48} height={48} />
+        <Image src={rioHappy} alt="Rio the Parrot buddy" width={48} height={48} />
+        <Image src={rexHappy} alt="Rex the Dragon buddy" width={48} height={48} />
+        <Image src={pipHappy} alt="Pip the Penguin buddy" width={48} height={48} />
+      </div>
+      <div class="mini-tags">
+        <strong>All 10 Buddies:</strong> {MASCOT_BUDDIES.map((b) => `${b.name} (${b.species})`).join(', ')}
+      </div>
+      <ul class="showcase-bullets">
+        <li><span class="check">✓</span> Pinned Badge Hero Showcase, Next-in-Reach Radar &amp; Interactive Trophy Dossiers</li>
+        <li><span class="check">✓</span> Player Passport Share Cards &amp; Ambassador Hub (/invite/:code: clipboard detector, Monthly Cup, +100 Coins &amp; 1-Day VIP)</li>
+      </ul>
+    </div>
+    <div class="showcase-screens">
+      <div class="phone-frame">
+        <div class="phone-frame__screen">
+          <Image src={vowlNestImg} widths={[280, 560]} sizes="(max-width: 540px) 155px, 270px" alt="Vowl Nest companion selection with collectible buddies" />
+        </div>
+      </div>
+      <div class="phone-frame phone-frame--offset">
+        <div class="phone-frame__screen">
+          <Image src={trophyRoomImg} widths={[280, 560]} sizes="(max-width: 540px) 155px, 270px" alt="Vowl Trophy Room achievements and milestones" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-showcase-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-showcase-panel]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.showcaseTab;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.showcasePanel !== target;
+      });
+    });
+  });
+</script>
+
+<style>
+  .showcase-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .showcase-tab {
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .showcase-tab:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+  }
+
+  .showcase-tab.is-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .showcase-panel {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 32px;
+    padding: 32px;
+    align-items: center;
+  }
+
+  .showcase-panel[hidden] {
+    display: none;
+  }
+
+  .showcase-copy h3 {
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.22;
+    margin: 12px 0 10px;
+  }
+
+  .showcase-copy p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .showcase-copy code {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.85em;
+    background: var(--bg-card-muted);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .buddies-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: var(--bg-card-muted);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 12px;
+  }
+
+  .mini-tags {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: var(--bg-card-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .mini-tags strong {
+    color: var(--text-main);
+  }
+
+  .showcase-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+
+  .showcase-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .showcase-screens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: center;
+  }
+
+  .phone-frame--offset {
+    transform: translateY(12px);
+  }
+
+  @media (max-width: 960px) {
+    .showcase-panel {
+      grid-template-columns: 1fr;
+      padding: 24px 20px;
+    }
+
+    .phone-frame--offset {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .showcase-panel {
+      padding: 20px 16px;
+    }
+
+    .showcase-screens {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .showcase-screens .phone-frame {
+      padding: 5px;
+      border-radius: 20px;
+      border-width: 1.5px;
+    }
+
+    .showcase-screens .phone-frame__screen {
+      border-radius: 15px;
+    }
+  }
+</style>

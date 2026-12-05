@@ -1,0 +1,246 @@
+---
+import { Image } from 'astro:assets';
+import ollieHappy from '../../assets/mascot/ollie-happy.svg';
+import homeScreenshot from '../../assets/screenshots/home-dashboard.webp';
+import { SITE } from '../../data/site';
+---
+
+<section class="hero container">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-mascot-pill">
+        <Image src={ollieHappy} alt="Ollie the Vowl study owl" width={30} height={30} loading="eager" class="hero-mascot-pill__img" />
+        <span>9 Skills · 100 Mini-Games · 20,000 Levels</span>
+      </div>
+
+      <h1>
+        Practice Real English Every Day With <span class="hero-accent">100 Games &amp; 1v1 Duels</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Build speaking confidence, grammar accuracy, vocabulary, and clear pronunciation through
+        short daily lessons. Includes a 58-language offline translator, 6 world accent voices, 10
+        study buddies, and live 1v1 coin matches — free to start.
+      </p>
+
+      <div class="hero-actions">
+        <a
+          href={SITE.playStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary"
+        >
+          Download on Google Play
+        </a>
+        <a href="/duel" class="btn btn--secondary" data-open-duel-modal>
+          Join 1v1 Duel Code
+        </a>
+      </div>
+
+      <ul class="hero-trust-list">
+        <li>✓ Free 20,000-level core</li>
+        <li>✓ 58-language offline translator</li>
+        <li>✓ 18 app languages (+ RTL)</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-float-chip hero-float-chip--top card">
+        <span class="chip-dot chip-dot--amber" aria-hidden="true"></span>
+        <div>
+          <strong>1v1 Word Arena</strong>
+          <span>30 coins entry · 50 coins win</span>
+        </div>
+      </div>
+
+      <div class="phone-frame hero-phone">
+        <div class="phone-frame__screen">
+          <Image
+            src={homeScreenshot}
+            widths={[300, 560]}
+            sizes="(max-width: 960px) 264px, 270px"
+            alt="Vowl Android app home screen showing Daily Words, Idioms progress, and 1v1 Duel Arena"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+
+      <div class="hero-float-chip hero-float-chip--bottom card">
+        <span class="chip-dot chip-dot--emerald" aria-hidden="true"></span>
+        <div>
+          <strong>6 World Accents</strong>
+          <span>US, UK, AU, IN &amp; voice check</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: 40px 28px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-mascot-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    padding: 5px 14px 5px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    color: var(--primary-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .hero-mascot-pill__img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.05rem, 4.1vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+    color: var(--text-main);
+  }
+
+  .hero-accent {
+    color: var(--primary-text);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .hero-trust-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-sub);
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .hero-float-chip {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .hero-float-chip strong {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .hero-float-chip span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-sub);
+  }
+
+  .hero-float-chip--top {
+    top: 26px;
+    left: -8px;
+  }
+
+  .hero-float-chip--bottom {
+    bottom: 34px;
+    right: -8px;
+  }
+
+  .chip-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .chip-dot--amber {
+    background: var(--amber-500);
+  }
+
+  .chip-dot--emerald {
+    background: var(--emerald-500);
+  }
+
+  @media (max-width: 960px) {
+    .hero {
+      padding-block: 26px 20px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .hero-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions,
+    .hero-trust-list {
+      justify-content: center;
+    }
+
+    .hero-float-chip {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding-block: 20px 16px;
+    }
+
+    .hero-mascot-pill {
+      font-size: 0.72rem;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

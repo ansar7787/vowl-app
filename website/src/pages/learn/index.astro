@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const guides = [
+  {
+    href: '/learn/common-english-word-traps',
+    tag: 'Vocabulary & Grammar',
+    title: 'Damage vs. Injure & 6 Everyday English Word Traps',
+    summary:
+      'Why you damage a phone screen but injure an ankle — plus quick rules for big vs. large, lend vs. borrow, and more.',
+    readTime: '4 min read',
+  },
+  {
+    href: '/learn/how-to-practice-english-speaking-alone',
+    tag: 'Speaking Fluency',
+    title: 'How to Practice English Speaking Alone in 10 Minutes a Day',
+    summary:
+      'A repeatable shadow-playback and micro-drills routine that builds vocal confidence without needing a tutor.',
+    readTime: '5 min read',
+  },
+  {
+    href: '/learn/american-vs-british-pronunciation-guide',
+    tag: 'Accent & Listening',
+    title: 'American vs. British vs. Indian English Pronunciation: What Actually Matters',
+    summary:
+      'Clear vowels, rhoticity, and stress patterns so international listeners understand you effortlessly.',
+    readTime: '5 min read',
+  },
+];
+---
+
+<BaseLayout
+  title="Free English Speaking & Grammar Guides | VOWL"
+  description="Practical everyday English grammar, pronunciation, and speaking practice guides for learners in India and worldwide."
+  keywords="spoken english tips, english grammar mistakes, indian english pronunciation vs british american, learn english speaking daily"
+  canonicalPath="/learn"
+>
+  <section class="learn-hub container">
+    <header class="section-header">
+      <span class="section-tag">Free English Guides</span>
+      <h1 class="section-title">Everyday English Guides</h1>
+      <p class="section-desc">
+        Clear 5-minute lessons on real mistakes, spoken confidence, and pronunciation — backed by
+        100 practice games inside the Vowl app.
+      </p>
+    </header>
+
+    <div class="guides-grid">
+      {guides.map((guide) => (
+        <article class="guide-card card">
+          <div class="guide-card__meta">
+            <span class="pill pill--primary">{guide.tag}</span>
+            <span class="guide-time">{guide.readTime}</span>
+          </div>
+          <h2>
+            <a href={guide.href}>{guide.title}</a>
+          </h2>
+          <p>{guide.summary}</p>
+          <a href={guide.href} class="guide-link">Read Guide →</a>
+        </article>
+      ))}
+    </div>
+
+    <div class="learn-cta card">
+      <h2>Want Interactive Practice Instead of Passive Reading?</h2>
+      <p>
+        Drill these exact traps in Vowl's Learn + Practice + Mastery quests across 9 realms — 100%
+        free on Android.
+      </p>
+      <a href={SITE.playStoreUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+        Download Vowl Free on Google Play
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .learn-hub {
+    padding-block: 36px 24px;
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 42px;
+  }
+
+  .guide-card {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .guide-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .guide-time {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .guide-card h2 {
+    font-size: 1.22rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .guide-card h2 a {
+    text-decoration: none;
+  }
+
+  .guide-card h2 a:hover {
+    color: var(--primary);
+  }
+
+  .guide-card p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    flex: 1;
+    margin-bottom: 18px;
+  }
+
+  .guide-link {
+    font-weight: 700;
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  .learn-cta {
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .learn-cta h2 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .learn-cta p {
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto 22px;
+  }
+
+  @media (max-width: 900px) {
+    .guides-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

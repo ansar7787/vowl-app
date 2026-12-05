@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import ollieWorried from '../assets/mascot/ollie-worried.svg';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Page Not Found • VOWL"
+  description="The page you requested could not be found on vowl.in."
+  noIndex
+>
+  <section class="notfound-wrap container">
+    <div class="notfound-card card">
+      <div class="notfound-mascot">
+        <Image src={ollieWorried} alt="Ollie looking concerned" width={92} height={92} />
+      </div>
+      <span class="pill pill--amber">404 • Route Not Found</span>
+      <h1>Oops — This Quest Doesn't Exist</h1>
+      <p>
+        The page you followed may have moved or the link may be mistyped. Jump back to Vowl's home
+        or enter a duel code directly.
+      </p>
+      <div class="notfound-actions">
+        <a href="/" class="btn btn--primary btn--full">🏠 Back to Vowl Home</a>
+        <a href="/duel" class="btn btn--secondary btn--full">⚔️ Enter a 1v1 Duel Code</a>
+        <a
+          href={SITE.playStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--ghost btn--full"
+        >
+          📱 Download on Google Play
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound-wrap {
+    padding-block: 44px 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .notfound-card {
+    width: min(100%, 480px);
+    padding: 38px 28px;
+    text-align: center;
+  }
+
+  .notfound-mascot {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--bg-card-muted);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .notfound-card h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 14px 0 10px;
+  }
+
+  .notfound-card p {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  .notfound-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+</style>

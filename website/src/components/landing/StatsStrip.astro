@@ -1,0 +1,70 @@
+<section class="stats-wrap container" aria-label="App scale summary">
+  <div class="stats-bar card">
+    <div class="stat-item">
+      <div class="stat-value stat-value--primary">100</div>
+      <div class="stat-label">Mini-Games</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value stat-value--amber">20,000</div>
+      <div class="stat-label">Total Levels</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value stat-value--secondary">58</div>
+      <div class="stat-label">Offline Translator Languages</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value stat-value--primary">18</div>
+      <div class="stat-label">App Languages (+ RTL)</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats-wrap {
+    padding-block: 8px 20px;
+  }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 20px 24px;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  .stat-value--amber {
+    color: var(--accent);
+  }
+
+  .stat-value--primary {
+    color: var(--primary);
+  }
+
+  .stat-value--secondary {
+    color: var(--secondary);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-sub);
+  }
+
+  @media (max-width: 760px) {
+    .stats-bar {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 16px 14px;
+      gap: 14px;
+    }
+  }
+</style>

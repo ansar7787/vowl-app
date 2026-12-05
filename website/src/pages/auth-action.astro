@@ -1,0 +1,527 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import ollieThinking from '../assets/mascot/ollie-thinking.svg';
+import ollieHappy from '../assets/mascot/ollie-happy.svg';
+import ollieWorried from '../assets/mascot/ollie-worried.svg';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Account Verification & Security • VOWL"
+  description="Secure email verification, password reset, and account recovery for your Vowl account."
+  canonicalPath="/auth-action"
+  noIndex
+  minimalHeader
+>
+  <section class="auth-wrap container">
+    <div class="auth-card card">
+      <!-- 1. LOADING -->
+      <div id="stateLoading" class="auth-state">
+        <div class="auth-icon auth-icon--primary" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+        <h1 id="loadingTitle">Verifying Security Request</h1>
+        <p id="loadingDesc">Please wait a moment while we validate your link...</p>
+      </div>
+
+      <!-- 2. RESET PASSWORD -->
+      <div id="stateReset" class="auth-state" hidden>
+        <div class="auth-mascot">
+          <Image src={ollieThinking} alt="Ollie thinking" width={72} height={72} />
+        </div>
+        <h1>Create New Password</h1>
+        <p id="resetEmailSubtitle">Enter a new password for your Vowl account.</p>
+
+        <form id="resetForm" class="reset-form" novalidate>
+          <div class="field-group">
+            <label for="newPassword">New Password</label>
+            <div class="pw-input-wrap">
+              <input
+                id="newPassword"
+                type="password"
+                minlength="6"
+                required
+                autocomplete="new-password"
+                placeholder="At least 6 characters"
+              />
+              <button type="button" class="pw-toggle" data-toggle-pw="newPassword" aria-label="Show password">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="pw-input-wrap">
+              <input
+                id="confirmPassword"
+                type="password"
+                minlength="6"
+                required
+                autocomplete="new-password"
+                placeholder="Re-enter new password"
+              />
+              <button type="button" class="pw-toggle" data-toggle-pw="confirmPassword" aria-label="Show password">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <p id="resetFormError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" id="savePasswordBtn" class="btn btn--primary btn--full">
+            Save New Password
+          </button>
+        </form>
+      </div>
+
+      <!-- 3. SUCCESS / CONTINUEURL LANDING -->
+      <div id="stateSuccess" class="auth-state" hidden>
+        <div class="auth-mascot">
+          <Image src={ollieHappy} alt="Ollie celebrating" width={76} height={76} />
+        </div>
+        <h1 id="successTitle">Email Verified!</h1>
+        <p id="successDesc">
+          Your Vowl account is confirmed. You can jump right back into learning.
+        </p>
+
+        <div class="auth-actions">
+          <button type="button" id="openMobileAppBtn" class="btn btn--primary btn--full" hidden>
+            Open Vowl App
+          </button>
+          <a
+            id="desktopPlayLink"
+            href={SITE.playStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary btn--full"
+            hidden
+          >
+            Get Vowl on Google Play
+          </a>
+          <a href="/" class="btn btn--secondary btn--full">Visit Vowl Homepage</a>
+        </div>
+
+        <p id="successNote" class="auth-note">
+          Already have the Vowl app open on your phone? It checks verification automatically every 3
+          seconds.
+        </p>
+      </div>
+
+      <!-- 4. ERROR -->
+      <div id="stateError" class="auth-state" hidden>
+        <div class="auth-mascot">
+          <Image src={ollieWorried} alt="Ollie concerned" width={76} height={76} />
+        </div>
+        <h1 id="errorTitle">Link Expired or Already Used</h1>
+        <p id="errorDesc">
+          This security link is no longer valid. Request a fresh link directly inside the Vowl app.
+        </p>
+        <div class="auth-actions">
+          <button type="button" id="errorMobileBtn" class="btn btn--primary btn--full" hidden>
+            Return to Vowl App
+          </button>
+          <a href="/" class="btn btn--secondary btn--full">Visit Vowl Homepage</a>
+          <a href="/contact" class="btn btn--ghost btn--full">Need Help? Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // @ts-ignore - Loaded from official Firebase Web SDK CDN for zero bundle bloat
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+  // @ts-ignore
+  import {
+    getAuth,
+    applyActionCode,
+    verifyPasswordResetCode,
+    confirmPasswordReset,
+  } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  import { isMobileDevice, launchAppSafely } from '../scripts/deep-link-resolver';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyCQW28i4Mcb7qx4BCB4kY_KPher_-g_Bhc',
+    authDomain: 'vowl-acbc5.firebaseapp.com',
+    projectId: 'vowl-acbc5',
+    storageBucket: 'vowl-acbc5.firebasestorage.app',
+    messagingSenderId: '497469756340',
+    appId: '1:497469756340:web:0c6158771d3696aa65d8e1',
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get('mode');
+  const oobCode = params.get('oobCode');
+
+  const stateLoading = document.getElementById('stateLoading');
+  const stateReset = document.getElementById('stateReset');
+  const stateSuccess = document.getElementById('stateSuccess');
+  const stateError = document.getElementById('stateError');
+
+  const loadingTitle = document.getElementById('loadingTitle');
+  const loadingDesc = document.getElementById('loadingDesc');
+  const successTitle = document.getElementById('successTitle');
+  const successDesc = document.getElementById('successDesc');
+  const successNote = document.getElementById('successNote');
+  const errorTitle = document.getElementById('errorTitle');
+  const errorDesc = document.getElementById('errorDesc');
+
+  const openMobileAppBtn = document.getElementById('openMobileAppBtn');
+  const desktopPlayLink = document.getElementById('desktopPlayLink');
+  const errorMobileBtn = document.getElementById('errorMobileBtn');
+
+  let targetDeepLinkPath = 'verify-email';
+  const mobile = isMobileDevice();
+
+  function showState(name: 'loading' | 'reset' | 'success' | 'error') {
+    if (stateLoading) stateLoading.hidden = name !== 'loading';
+    if (stateReset) stateReset.hidden = name !== 'reset';
+    if (stateSuccess) stateSuccess.hidden = name !== 'success';
+    if (stateError) stateError.hidden = name !== 'error';
+
+    if (name === 'success') {
+      if (openMobileAppBtn) openMobileAppBtn.hidden = !mobile;
+      if (desktopPlayLink) desktopPlayLink.hidden = mobile;
+    }
+    if (name === 'error' && errorMobileBtn) {
+      errorMobileBtn.hidden = !mobile;
+    }
+  }
+
+  function mapFirebaseAuthError(err: { code?: string }): string {
+    switch (err?.code) {
+      case 'auth/expired-action-code':
+        return 'This link has expired. Please request a fresh link from the Vowl app.';
+      case 'auth/invalid-action-code':
+        return 'This link is invalid or has already been used.';
+      case 'auth/weak-password':
+        return 'Choose a stronger password (at least 6 characters).';
+      case 'auth/user-disabled':
+        return 'This account has been disabled. Contact support for help.';
+      case 'auth/network-request-failed':
+        return 'Network error while contacting Vowl Auth. Check your connection and retry.';
+      default:
+        return 'We could not complete this request. Please request a new link from the app.';
+    }
+  }
+
+  openMobileAppBtn?.addEventListener('click', () => {
+    launchAppSafely(`vowl://${targetDeepLinkPath}`, targetDeepLinkPath, 'vowl');
+  });
+
+  errorMobileBtn?.addEventListener('click', () => {
+    launchAppSafely('vowl://login', 'login', 'vowl');
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-toggle-pw]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.togglePw;
+      const input = targetId ? (document.getElementById(targetId) as HTMLInputElement | null) : null;
+      if (!input) return;
+      const nextType = input.type === 'password' ? 'text' : 'password';
+      input.type = nextType;
+      btn.textContent = nextType === 'password' ? 'Show' : 'Hide';
+    });
+  });
+
+  async function processAction() {
+    // Graceful landing when Firebase redirects to continueUrl after __/auth/action
+    if (!mode || !oobCode) {
+      if (successTitle) successTitle.textContent = 'Account Action Complete';
+      if (successDesc) {
+        successDesc.textContent = mobile
+          ? 'If you just confirmed your email or password change, tap below to return to Vowl.'
+          : 'You are verified! Return to the Vowl app on your phone — it detects verification automatically within 3 seconds.';
+      }
+      targetDeepLinkPath = 'verify-email';
+      showState('success');
+      return;
+    }
+
+    if (mode === 'verifyEmail') {
+      if (loadingTitle) loadingTitle.textContent = 'Verifying Your Email';
+      if (loadingDesc) loadingDesc.textContent = 'Confirming your Vowl account credentials...';
+      try {
+        await applyActionCode(auth, oobCode);
+        if (successTitle) successTitle.textContent = 'Email Verified!';
+        if (successDesc) {
+          successDesc.textContent = mobile
+            ? 'Your Vowl account is active. Tap below to open the app and start learning!'
+            : 'Your Vowl account is active! Return to the Vowl app on your phone — it unlocks automatically in ~3 seconds.';
+        }
+        targetDeepLinkPath = 'verify-email';
+        showState('success');
+      } catch (err: any) {
+        if (err?.code === 'auth/invalid-action-code') {
+          if (successTitle) successTitle.textContent = 'Email Already Verified';
+          if (successDesc) {
+            successDesc.textContent =
+              'This verification link was already completed. You can sign into your Vowl account.';
+          }
+          targetDeepLinkPath = 'verify-email';
+          showState('success');
+        } else {
+          if (errorTitle) errorTitle.textContent = 'Verification Failed';
+          if (errorDesc) errorDesc.textContent = mapFirebaseAuthError(err);
+          showState('error');
+        }
+      }
+      return;
+    }
+
+    if (mode === 'resetPassword') {
+      if (loadingTitle) loadingTitle.textContent = 'Checking Reset Link';
+      if (loadingDesc) loadingDesc.textContent = 'Validating your password reset security code...';
+      try {
+        const email = await verifyPasswordResetCode(auth, oobCode);
+        const subtitle = document.getElementById('resetEmailSubtitle');
+        if (subtitle && email) {
+          subtitle.textContent = `Enter a new secure password for ${email}.`;
+        }
+        showState('reset');
+      } catch (err: any) {
+        if (errorTitle) errorTitle.textContent = 'Reset Link Expired';
+        if (errorDesc) errorDesc.textContent = mapFirebaseAuthError(err);
+        showState('error');
+      }
+      return;
+    }
+
+    if (mode === 'recoverEmail' || mode === 'verifyAndChangeEmail') {
+      if (loadingTitle) loadingTitle.textContent = 'Updating Email Address';
+      if (loadingDesc) loadingDesc.textContent = 'Applying your email change request...';
+      try {
+        await applyActionCode(auth, oobCode);
+        if (successTitle) successTitle.textContent = 'Email Updated!';
+        if (successDesc) {
+          successDesc.textContent =
+            'Your email address has been updated. You can now sign in to Vowl.';
+        }
+        if (successNote) {
+          successNote.textContent = 'Use your updated email address next time you log in.';
+        }
+        targetDeepLinkPath = 'login';
+        showState('success');
+      } catch (err: any) {
+        if (errorTitle) errorTitle.textContent = 'Email Update Failed';
+        if (errorDesc) errorDesc.textContent = mapFirebaseAuthError(err);
+        showState('error');
+      }
+      return;
+    }
+
+    if (errorTitle) errorTitle.textContent = 'Unsupported Action';
+    if (errorDesc) {
+      errorDesc.textContent = 'Please complete this action directly inside the Vowl mobile app.';
+    }
+    showState('error');
+  }
+
+  const resetForm = document.getElementById('resetForm') as HTMLFormElement | null;
+  resetForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const newPw = (document.getElementById('newPassword') as HTMLInputElement | null)?.value || '';
+    const confirmPw =
+      (document.getElementById('confirmPassword') as HTMLInputElement | null)?.value || '';
+    const errEl = document.getElementById('resetFormError');
+    const saveBtn = document.getElementById('savePasswordBtn') as HTMLButtonElement | null;
+
+    if (newPw.length < 6) {
+      if (errEl) {
+        errEl.textContent = 'Password must be at least 6 characters long.';
+        errEl.hidden = false;
+      }
+      return;
+    }
+
+    if (newPw !== confirmPw) {
+      if (errEl) {
+        errEl.textContent = 'Passwords do not match.';
+        errEl.hidden = false;
+      }
+      return;
+    }
+
+    if (errEl) errEl.hidden = true;
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Updating Password...';
+    }
+
+    try {
+      await confirmPasswordReset(auth, oobCode!, newPw);
+      if (successTitle) successTitle.textContent = 'Password Updated!';
+      if (successDesc) {
+        successDesc.textContent =
+          'Your password has been saved. Return to the Vowl app to sign in with your new password.';
+      }
+      if (successNote) {
+        successNote.textContent = 'Your previous sessions may require signing in again.';
+      }
+      targetDeepLinkPath = 'login';
+      showState('success');
+    } catch (err: any) {
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save New Password';
+      }
+      if (errEl) {
+        errEl.textContent = mapFirebaseAuthError(err);
+        errEl.hidden = false;
+      }
+    }
+  });
+
+  processAction();
+</script>
+
+<style>
+  .auth-wrap {
+    padding-block: 36px 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .auth-card {
+    width: min(100%, 460px);
+    padding: 38px 28px;
+    text-align: center;
+  }
+
+  .auth-state[hidden] {
+    display: none;
+  }
+
+  .auth-icon {
+    width: 78px;
+    height: 78px;
+    border-radius: 24px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .auth-icon--primary {
+    background: var(--primary-soft);
+  }
+
+  .auth-mascot {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--bg-card-muted);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  .spinner {
+    width: 34px;
+    height: 34px;
+    border: 3.5px solid var(--primary-border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .auth-card h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .auth-card p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  .reset-form {
+    text-align: left;
+  }
+
+  .field-group {
+    margin-bottom: 16px;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .pw-input-wrap {
+    display: flex;
+    align-items: center;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-card-muted);
+    overflow: hidden;
+  }
+
+  .pw-input-wrap input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.98rem;
+  }
+
+  .pw-input-wrap input:focus {
+    outline: none;
+  }
+
+  .pw-input-wrap:focus-within {
+    border-color: var(--primary);
+  }
+
+  .pw-toggle {
+    padding: 8px 14px;
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .form-error {
+    color: var(--danger-500) !important;
+    font-size: 0.86rem !important;
+    font-weight: 700;
+    margin-bottom: 14px !important;
+  }
+
+  .auth-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .auth-note {
+    margin-top: 20px !important;
+    margin-bottom: 0 !important;
+    font-size: 0.84rem !important;
+    color: var(--text-sub) !important;
+  }
+</style>

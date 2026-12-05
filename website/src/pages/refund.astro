@@ -1,0 +1,95 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+
+const toc = [
+  { id: 'general', label: 'General Digital Goods Policy' },
+  { id: 'eligible', label: 'Eligible Refund Scenarios' },
+  { id: 'non-refundable', label: 'Non-Refundable Cases' },
+  { id: 'delivery', label: 'Instant Digital Delivery' },
+  { id: 'razorpay', label: 'Razorpay & Google Play Process' },
+  { id: 'request', label: 'How to Request a Refund' },
+];
+---
+
+<LegalLayout
+  title="Cancellation & Refund Policy • VOWL"
+  description="Clear refund, cancellation, and instant digital delivery terms for Vowl VIP Passes and Coin Packs purchased via Razorpay or Google Play."
+  heading="Cancellation & Refund Policy"
+  toc={toc}
+>
+  <h2 id="general">1. General Policy</h2>
+  <p>
+    All purchases inside Vowl — including <strong>one-time VIP Passes</strong> (Weekly, Monthly,
+    Yearly) and <strong>Coin Packs</strong> — are digital educational entitlements. Because access
+    is activated immediately upon payment verification, completed purchases are generally final.
+  </p>
+  <div class="callout">
+    <p>
+      <strong>Summary:</strong> Because VIP Passes do not auto-renew, no subscription cancellation is
+      required to avoid future charges. Refunds are granted for failed delivery, duplicate
+      charges, or unauthorized transactions reported within 48 hours.
+    </p>
+  </div>
+
+  <h2 id="eligible">2. Eligible Refund Scenarios</h2>
+  <ul>
+    <li>
+      <strong>Failed Delivery:</strong> Your payment was debited, but VIP access or coins were not
+      credited to your account due to a server or network error.
+    </li>
+    <li>
+      <strong>Duplicate Charge:</strong> You were billed twice for the exact same order.
+    </li>
+    <li>
+      <strong>Unauthorized Transaction:</strong> Reported within <strong>48 hours</strong> of the
+      charge.
+    </li>
+  </ul>
+
+  <h2 id="non-refundable">3. Non-Refundable Cases</h2>
+  <div class="callout callout--danger">
+    <p>Refunds are not available in the following situations:</p>
+  </div>
+  <ul>
+    <li>VIP Passes already activated and used inside the app.</li>
+    <li>Coin Packs where any portion of the credited coins or keys has been spent.</li>
+    <li>Requests submitted more than 48 hours after a verified, delivered transaction.</li>
+  </ul>
+
+  <h2 id="delivery">4. Shipping &amp; Digital Delivery</h2>
+  <p>
+    Vowl sells zero physical merchandise. All VIP Passes, virtual coins, and unlock keys are
+    delivered <strong>electronically and immediately</strong> to your authenticated Vowl UID upon
+    payment confirmation.
+  </p>
+
+  <h2 id="razorpay">5. Razorpay (India) &amp; Google Play Billing</h2>
+  <ul>
+    <li>
+      <strong>Razorpay Auto-Refund:</strong> Dropped or unverified Razorpay transactions are
+      automatically refunded by Razorpay to your original UPI/card/bank account within{' '}
+      <strong>5 to 7 business days</strong>.
+    </li>
+    <li>
+      <strong>Google Play Purchases:</strong> Outside India, refunds follow Google Play Billing
+      review timelines or can be requested via your Google Play order history.
+    </li>
+  </ul>
+
+  <h2 id="request">6. How to Request a Refund</h2>
+  <ol>
+    <li>
+      Email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> or use our{' '}
+      <a href="/contact">Support Form</a>.
+    </li>
+    <li>
+      Include your registered account email and your Razorpay Payment ID (<code>pay_...</code>) or
+      Google Play Order ID (<code>GPA....</code>).
+    </li>
+    <li>
+      Our team reviews requests within <strong>24–48 business hours</strong>. Approved refunds are
+      credited back within <strong>5–7 business days</strong> depending on your bank.
+    </li>
+  </ol>
+</LegalLayout>

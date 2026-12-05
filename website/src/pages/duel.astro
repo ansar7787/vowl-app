@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import duelVs from '../assets/illustrations/duel_vs.svg';
+import duelTrophy from '../assets/illustrations/duel_trophy.svg';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="1v1 English Duel Challenge • VOWL Arena"
+  description="Accept a 7-round 1v1 English duel challenge on Vowl Arena. Entry: 30 coins · Winner payout: 50 coins + 5 XP."
+  canonicalPath="/duel"
+  minimalHeader
+>
+  <section class="portal-wrap container">
+    <div class="portal-card card">
+      <div class="duel-emblem" aria-hidden="true">
+        <Image src={duelVs} alt="" width={68} height={68} />
+      </div>
+
+      <span class="pill pill--amber">1v1 Arena Duel • 10 Modes</span>
+      <h1 id="duelHeading">Accept Duel Challenge</h1>
+      <p class="portal-subtitle" id="duelSubtitle">
+        Stake <strong>30 coins</strong> and compete across Word Clash, Type Duel, Rapid Judge,
+        Sentence Build, Spot Error, Speed Spell &amp; more. Winner claims{' '}
+        <strong>50 coins + XP</strong>!
+      </p>
+
+      <!-- Active Code View -->
+      <div id="duelCodeBox" class="code-box" hidden>
+        <div class="code-box__label">Arena Room Code</div>
+        <div class="code-box__value" id="roomCodeDisplay">------</div>
+        <button type="button" class="copy-btn" id="copyCodeBtn">📋 Copy Code</button>
+        <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+      </div>
+
+      <!-- Manual Entry View (when /duel opened without a code) -->
+      <form id="manualDuelForm" class="manual-form" hidden>
+        <label for="manualRoomInput" class="manual-label">Enter Friend's Room Code</label>
+        <div class="manual-row">
+          <input
+            id="manualRoomInput"
+            type="text"
+            maxlength="32"
+            placeholder="e.g. VOWL-DUEL-482910"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn--amber">Load</button>
+        </div>
+        <p class="manual-error" id="manualDuelError" hidden>
+          Enter at least 2 alphanumeric characters.
+        </p>
+      </form>
+
+      <div class="portal-actions">
+        <button type="button" class="btn btn--amber btn--full" id="openAppBtn" hidden>
+          ⚔️ Open Duel in Vowl App
+        </button>
+        <a
+          href={SITE.playStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--secondary btn--full"
+        >
+          📱 Get Vowl on Google Play
+        </a>
+      </div>
+
+      <div class="portal-steps">
+        <div class="portal-steps__title">
+          <Image src={duelTrophy} alt="" width={20} height={20} />
+          <strong>How to join in 10 seconds</strong>
+        </div>
+        <ol>
+          <li>Tap <strong>Open Duel in Vowl App</strong> if Vowl is installed.</li>
+          <li>New to Vowl? Install from Google Play above.</li>
+          <li>Inside Vowl, open <strong>Arena → Join Code</strong> and enter your room code.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    extractRouteCode,
+    launchAppSafely,
+    copyCodeWithFeedback,
+    isMobileDevice,
+  } from '../scripts/deep-link-resolver';
+
+  const code = extractRouteCode(['duel', 'arena']);
+  const codeBox = document.getElementById('duelCodeBox');
+  const manualForm = document.getElementById('manualDuelForm') as HTMLFormElement | null;
+  const manualInput = document.getElementById('manualRoomInput') as HTMLInputElement | null;
+  const manualError = document.getElementById('manualDuelError');
+  const codeDisplay = document.getElementById('roomCodeDisplay');
+  const copyBtn = document.getElementById('copyCodeBtn');
+  const copyStatus = document.getElementById('copyStatus');
+  const openBtn = document.getElementById('openAppBtn');
+  const heading = document.getElementById('duelHeading');
+
+  if (code) {
+    if (heading) heading.textContent = "You've Been Challenged!";
+    if (codeDisplay) codeDisplay.textContent = code;
+    if (codeBox) codeBox.hidden = false;
+    if (openBtn) {
+      openBtn.hidden = false;
+      if (!isMobileDevice()) {
+        openBtn.textContent = '📱 Open on Android / Get Google Play';
+      }
+      openBtn.addEventListener('click', () => {
+        launchAppSafely(
+          `vowl://vowl.in/duel/${encodeURIComponent(code)}`,
+          `vowl.in/duel/${encodeURIComponent(code)}`,
+          'https',
+        );
+      });
+    }
+
+    copyBtn?.addEventListener('click', () => {
+      copyCodeWithFeedback(code, copyBtn, copyStatus, '📋 Copy Code');
+    });
+  } else {
+    if (manualForm) manualForm.hidden = false;
+  }
+
+  manualForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cleaned = (manualInput?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    if (cleaned.length < 2) {
+      if (manualError) manualError.hidden = false;
+      return;
+    }
+    if (manualError) manualError.hidden = true;
+    window.location.href = `/duel/${encodeURIComponent(cleaned)}`;
+  });
+</script>
+
+<style>
+  .portal-wrap {
+    padding-block: 36px 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .portal-card {
+    width: min(100%, 490px);
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .duel-emblem {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portal-card h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 14px 0 10px;
+  }
+
+  .portal-subtitle {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  .portal-subtitle strong {
+    color: var(--text-main);
+  }
+
+  .code-box {
+    background: var(--bg-card-muted);
+    border: 2px dashed rgba(245, 158, 11, 0.5);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+
+  .code-box__label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+  }
+
+  .code-box__value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--accent-text);
+    margin-bottom: 12px;
+    user-select: all;
+    word-break: break-all;
+  }
+
+  .copy-btn {
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .manual-form {
+    text-align: left;
+    margin-bottom: 22px;
+  }
+
+  .manual-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .manual-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .manual-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-card-muted);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .manual-error {
+    color: var(--danger-500);
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  .portal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .portal-steps {
+    background: var(--bg-card-muted);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: left;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .portal-steps__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-main);
+    margin-bottom: 8px;
+  }
+
+  .portal-steps ol {
+    margin-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  @media (max-width: 420px) {
+    .manual-row {
+      flex-direction: column;
+    }
+  }
+</style>

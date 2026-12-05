@@ -1,0 +1,153 @@
+<div class="code-modal" id="duelCodeModal" hidden>
+  <div class="code-modal__card card" role="dialog" aria-modal="true" aria-labelledby="duelModalTitle">
+    <div class="code-modal__head">
+      <h2 id="duelModalTitle">Enter 1v1 Duel Room Code</h2>
+      <button type="button" class="code-modal__close" id="closeDuelModal" aria-label="Close dialog">
+        ✕
+      </button>
+    </div>
+    <p class="code-modal__desc">
+      Paste the room code shared by your friend to open the match directly in Vowl Arena
+      (30 coins entry · 50 coins + XP winner pot).
+    </p>
+    <form id="duelCodeForm" class="code-modal__form">
+      <label class="sr-only" for="heroDuelCodeInput">Duel room code</label>
+      <input
+        id="heroDuelCodeInput"
+        type="text"
+        maxlength="32"
+        autocomplete="off"
+        placeholder="e.g. VOWL-DUEL-482910"
+        required
+      />
+      <p class="code-modal__error" id="heroDuelCodeError" hidden>
+        Please enter a valid room code (3–32 characters).
+      </p>
+      <button type="submit" class="btn btn--amber btn--full">Open Duel Room</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('duelCodeModal');
+  const closeBtn = document.getElementById('closeDuelModal');
+  const form = document.getElementById('duelCodeForm') as HTMLFormElement | null;
+  const input = document.getElementById('heroDuelCodeInput') as HTMLInputElement | null;
+  const errorEl = document.getElementById('heroDuelCodeError');
+
+  function setModalOpen(open: boolean) {
+    if (!modal) return;
+    modal.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      input?.focus();
+    }
+  }
+
+  document.querySelectorAll('[data-open-duel-modal]').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      setModalOpen(true);
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => setModalOpen(false));
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) setModalOpen(false);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) {
+      setModalOpen(false);
+    }
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cleaned = (input?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    if (cleaned.length < 3) {
+      if (errorEl) errorEl.hidden = false;
+      return;
+    }
+    if (errorEl) errorEl.hidden = true;
+    window.location.href = `/duel/${encodeURIComponent(cleaned)}`;
+  });
+</script>
+
+<style>
+  .code-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(7, 11, 20, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .code-modal[hidden] {
+    display: none;
+  }
+
+  .code-modal__card {
+    width: min(100%, 430px);
+    padding: 28px;
+  }
+
+  .code-modal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .code-modal__head h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .code-modal__close {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--bg-card-muted);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .code-modal__desc {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    margin-bottom: 18px;
+  }
+
+  .code-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .code-modal__form input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-card-muted);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .code-modal__error {
+    color: var(--danger-500);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+</style>

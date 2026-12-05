@@ -33,4 +33,7 @@ Join thousands of learners worldwide who are mastering English effortlessly. **D
 english learning, learn english, speak english, grammar practice, english pronunciation, vocabulary builder, language app, ESL, IELTS prep, TOEFL, english conversation, free language learning, english roleplay, accent training, english games.
 
 ## Privacy Policy URL
-https://vowlapp.com/privacy-policy
+https://vowl.in/privacy
+
+## Account Deletion URL
+https://vowl.in/delete-account

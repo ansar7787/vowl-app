@@ -1,0 +1,196 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '../data/site';
+
+interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  heading: string;
+  badgeLabel?: string;
+  ogType?: 'website' | 'article';
+  lastUpdated?: string;
+  toc?: TocItem[];
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  keywords,
+  heading,
+  badgeLabel = 'Legal & Trust',
+  ogType = 'website',
+  lastUpdated = SITE.legalLastUpdated,
+  toc = [],
+  structuredData,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} keywords={keywords} ogType={ogType} structuredData={structuredData}>
+  <article class="legal-page container">
+    <header class="legal-hero">
+      <span class="pill pill--primary">{badgeLabel}</span>
+      <h1>{heading}</h1>
+      <p class="legal-date">Last Updated: {lastUpdated}</p>
+    </header>
+
+    <div class="legal-layout">
+      {toc.length > 0 && (
+        <aside class="legal-toc card" aria-label="On this page">
+          <h2>Contents</h2>
+          <ol>
+            {toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`}>{item.label}</a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )}
+
+      <div class="legal-content card">
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding-block: 36px 28px;
+  }
+
+  .legal-hero {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 36px;
+  }
+
+  .legal-hero h1 {
+    font-size: clamp(1.8rem, 3.6vw, 2.45rem);
+    font-weight: 800;
+    margin: 12px 0 8px;
+    letter-spacing: -0.025em;
+  }
+
+  .legal-date {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .legal-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .legal-toc {
+    position: sticky;
+    top: 96px;
+    padding: 22px;
+  }
+
+  .legal-toc h2 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent-text);
+    margin-bottom: 12px;
+  }
+
+  .legal-toc ol {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .legal-toc a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .legal-toc a:hover {
+    color: var(--primary);
+  }
+
+  .legal-content {
+    padding: 36px 40px;
+    max-width: 82ch;
+  }
+
+  .legal-content :global(h2) {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    scroll-margin-top: 96px;
+  }
+
+  .legal-content :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .legal-content :global(p),
+  .legal-content :global(li) {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .legal-content :global(strong) {
+    color: var(--text-main);
+  }
+
+  .legal-content :global(ul),
+  .legal-content :global(ol) {
+    padding-left: 22px;
+    margin-bottom: 16px;
+  }
+
+  .legal-content :global(a) {
+    color: var(--link);
+    font-weight: 600;
+  }
+
+  .legal-content :global(.callout) {
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin: 18px 0;
+    border-left: 4px solid var(--amber-500);
+    background: rgba(245, 158, 11, 0.1);
+  }
+
+  .legal-content :global(.callout--danger) {
+    border-left-color: var(--danger-500);
+    background: rgba(239, 68, 68, 0.1);
+  }
+
+  @media (max-width: 900px) {
+    .legal-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .legal-toc {
+      position: static;
+    }
+
+    .legal-content {
+      padding: 24px 20px;
+    }
+  }
+</style>

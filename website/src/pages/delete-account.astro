@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Delete Account & Data • VOWL"
+  description="Permanently delete your Vowl account and associated personal data from the mobile app or directly on the web."
+  canonicalPath="/delete-account"
+>
+  <section class="delete-page container">
+    <header class="section-header">
+      <span class="section-tag">Data Control</span>
+      <h1 class="section-title">Delete Your Vowl Account</h1>
+      <p class="section-desc">
+        You can permanently delete your Vowl account and personal data inside the app or directly
+        from this page without reinstalling the app.
+      </p>
+    </header>
+
+    <div class="delete-grid">
+      <div class="card delete-info">
+        <h2>What Gets Deleted Immediately</h2>
+        <ul>
+          <li>Firebase Authentication credentials (email / Google link)</li>
+          <li>User profile, display name, avatar image, XP, streaks, coins, and Arena history</li>
+          <li>Saved word bank, quest progress, and referral link bindings</li>
+        </ul>
+
+        <h3>What May Be Retained for Legal Compliance</h3>
+        <p>
+          Payment verification records required under Indian tax/accounting regulations (such as
+          anonymized Razorpay/Google Play order IDs) cannot be altered retroactively, though
+          personal profile identifiers are purged via Firebase's automated deletion pipeline.
+        </p>
+
+        <h3>Option 1 — In-App Deletion (Fastest)</h3>
+        <p>
+          Open Vowl → <strong>Profile → Settings → Danger Zone → Delete Account</strong>.
+        </p>
+      </div>
+
+      <div class="card delete-form-card">
+        <h2>Option 2 — Delete Directly on Web</h2>
+        <p class="muted">
+          Sign in below with your registered email &amp; password or Google account to immediately
+          delete your account.
+        </p>
+
+        <form id="webDeleteForm" class="del-form" novalidate>
+          <div class="field">
+            <label for="delEmail">Registered Email</label>
+            <input id="delEmail" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="delPassword">Password</label>
+            <input id="delPassword" type="password" required placeholder="Your Vowl password" />
+          </div>
+          <label class="confirm-check">
+            <input type="checkbox" id="confirmIrreversible" required />
+            <span>I understand account deletion is permanent and cannot be undone.</span>
+          </label>
+
+          <p id="delError" class="form-error" role="alert" hidden></p>
+          <p id="delSuccess" class="form-success" aria-live="polite" hidden></p>
+
+          <button type="submit" id="delSubmitBtn" class="btn btn--danger btn--full">
+            Permanently Delete My Account
+          </button>
+        </form>
+
+        <div class="oauth-divider"><span>Or signed up with Google?</span></div>
+
+        <button type="button" id="googleDeleteBtn" class="btn btn--secondary btn--full">
+          Verify With Google &amp; Delete Account
+        </button>
+
+        <p class="fallback-note">
+          Locked out or forgot credentials? Email{' '}
+          <a href={`mailto:${SITE.supportEmail}?subject=${encodeURIComponent('[VOWL] Account Deletion Request')}`}>
+            {SITE.supportEmail}
+          </a>{' '}
+          from your registered email address and we will purge your data within 48 hours.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // @ts-ignore
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+  // @ts-ignore
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    deleteUser,
+  } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyCQW28i4Mcb7qx4BCB4kY_KPher_-g_Bhc',
+    authDomain: 'vowl-acbc5.firebaseapp.com',
+    projectId: 'vowl-acbc5',
+    storageBucket: 'vowl-acbc5.firebasestorage.app',
+    messagingSenderId: '497469756340',
+    appId: '1:497469756340:web:0c6158771d3696aa65d8e1',
+  };
+
+  const auth = getAuth(initializeApp(firebaseConfig));
+
+  const form = document.getElementById('webDeleteForm') as HTMLFormElement | null;
+  const googleBtn = document.getElementById('googleDeleteBtn') as HTMLButtonElement | null;
+  const errEl = document.getElementById('delError');
+  const okEl = document.getElementById('delSuccess');
+  const submitBtn = document.getElementById('delSubmitBtn') as HTMLButtonElement | null;
+
+  function showErr(msg: string) {
+    if (errEl) {
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    }
+    if (okEl) okEl.hidden = true;
+  }
+
+  function showOk(msg: string) {
+    if (okEl) {
+      okEl.textContent = msg;
+      okEl.hidden = false;
+    }
+    if (errEl) errEl.hidden = true;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = (document.getElementById('delEmail') as HTMLInputElement | null)?.value.trim() || '';
+    const pw = (document.getElementById('delPassword') as HTMLInputElement | null)?.value || '';
+    const confirmed = (document.getElementById('confirmIrreversible') as HTMLInputElement | null)?.checked;
+
+    if (!email || !pw) return showErr('Please enter your registered email and password.');
+    if (!confirmed) return showErr('Please confirm that deletion is permanent.');
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Deleting Account...';
+    }
+
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, pw);
+      await deleteUser(cred.user);
+      showOk('Your Vowl account has been permanently deleted and data purge is underway.');
+      form.reset();
+    } catch (err: any) {
+      const code = err?.code || '';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        showErr('Email or password is incorrect. If you signed in with Google, use the Google button below.');
+      } else {
+        showErr('Unable to verify credentials right now. You can also request deletion via support email below.');
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Permanently Delete My Account';
+      }
+    }
+  });
+
+  googleBtn?.addEventListener('click', async () => {
+    const confirmed = (document.getElementById('confirmIrreversible') as HTMLInputElement | null)?.checked;
+    if (!confirmed) {
+      return showErr('Please check the confirmation box above before deleting with Google.');
+    }
+    try {
+      const provider = new GoogleAuthProvider();
+      const cred = await signInWithPopup(auth, provider);
+      await deleteUser(cred.user);
+      showOk('Your Google-linked Vowl account has been permanently deleted.');
+    } catch (err: any) {
+      const code = err?.code || '';
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+        showErr('Popup was blocked by your browser or in-app WebView. Allow popups or use the support email below.');
+      } else {
+        showErr('Google verification was cancelled or failed. Please retry or email support.');
+      }
+    }
+  });
+</script>
+
+<style>
+  .delete-page {
+    padding-block: 36px 24px;
+  }
+
+  .delete-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .delete-info,
+  .delete-form-card {
+    padding: 32px 28px;
+  }
+
+  .delete-info h2,
+  .delete-form-card h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .delete-info h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 22px 0 8px;
+  }
+
+  .delete-info ul {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-muted);
+  }
+
+  .delete-info p,
+  .muted {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .del-form {
+    margin-top: 18px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-card-muted);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  .confirm-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin: 14px 0 18px;
+    cursor: pointer;
+  }
+
+  .confirm-check input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .btn--danger {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .btn--danger:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+  }
+
+  .oauth-divider {
+    text-align: center;
+    margin: 18px 0 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .fallback-note {
+    margin-top: 18px;
+    font-size: 0.84rem;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
+
+  .fallback-note a {
+    color: var(--link);
+    font-weight: 700;
+  }
+
+  .form-error {
+    color: var(--danger-500);
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .form-success {
+    color: var(--emerald-500);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .delete-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

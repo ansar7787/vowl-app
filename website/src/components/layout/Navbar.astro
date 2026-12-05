@@ -1,0 +1,306 @@
+---
+import { Image } from 'astro:assets';
+import appIcon from '../../assets/brand/app-icon.webp';
+import ThemeToggle from '../ui/ThemeToggle.astro';
+import { SITE } from '../../data/site';
+
+interface Props {
+  minimal?: boolean;
+}
+
+const { minimal = false } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="brand-link" aria-label="VOWL Home">
+      <Image src={appIcon} alt="Vowl App Icon" width={38} height={38} densities={[1, 2]} loading="eager" class="brand-link__icon" />
+      <span class="brand-link__text">VOWL<span class="brand-link__dot">.</span></span>
+    </a>
+
+    {!minimal && (
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/#realms">100 Games</a>
+        <a href="/#showcase">App Showcase</a>
+        <a href="/#platform">All Features</a>
+        <a href="/#pricing">VIP &amp; Coins</a>
+        <a href="/learn">Guides</a>
+      </nav>
+    )}
+
+    <div class="header-actions">
+      <ThemeToggle />
+      <a
+        href={SITE.playStoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary header-cta"
+      >
+        Get App
+      </a>
+      {!minimal && (
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuOpen"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      )}
+    </div>
+  </div>
+</header>
+
+{!minimal && (
+  <div class="mobile-drawer" id="mobileNavDrawer" hidden>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile menu">
+      <div class="mobile-drawer__top">
+        <a href="/" class="brand-link" aria-label="VOWL Home">
+          <Image src={appIcon} alt="Vowl App Icon" width={34} height={34} densities={[1, 2]} class="brand-link__icon" />
+          <span class="brand-link__text">VOWL<span class="brand-link__dot">.</span></span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuClose" aria-label="Close navigation menu">
+          ✕
+        </button>
+      </div>
+      <nav class="mobile-drawer__links" aria-label="Mobile navigation">
+        <a href="/#realms">9 Realms &amp; 100 Games</a>
+        <a href="/#showcase">Arena, Voice &amp; Buddies</a>
+        <a href="/#platform">Complete Feature Directory</a>
+        <a href="/#pricing">VIP Passes &amp; Coins</a>
+        <a href="/duel">Join a 1v1 Duel</a>
+        <a href="/learn">English Guides</a>
+        <a href="/contact">Contact Support</a>
+        <a href="/privacy">Privacy Policy</a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <a
+          href={SITE.playStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary btn--full"
+        >
+          Download on Google Play
+        </a>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  const themeOrder = ['light', 'dark', 'midnight'] as const;
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const current = (document.documentElement.getAttribute('data-theme') || 'light') as (typeof themeOrder)[number];
+      const next = themeOrder[(themeOrder.indexOf(current) + 1) % themeOrder.length];
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('vowl-theme', next);
+      } catch (_) {}
+    });
+  });
+
+  const openBtn = document.getElementById('mobileMenuOpen');
+  const closeBtn = document.getElementById('mobileMenuClose');
+  const drawer = document.getElementById('mobileNavDrawer');
+
+  function setDrawer(open: boolean) {
+    if (!drawer || !openBtn) return;
+    drawer.hidden = !open;
+    openBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  openBtn?.addEventListener('click', () => setDrawer(true));
+  closeBtn?.addEventListener('click', () => setDrawer(false));
+  drawer?.addEventListener('click', (e) => {
+    if (e.target === drawer) setDrawer(false);
+  });
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setDrawer(false));
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer && !drawer.hidden) {
+      setDrawer(false);
+    }
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-nav);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 74px;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .brand-link__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .brand-link__text {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text-main);
+  }
+
+  .brand-link__dot {
+    color: var(--amber-500);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .desktop-nav a {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .desktop-nav a:hover {
+    color: var(--text-main);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-cta {
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: 120;
+    background: rgba(7, 11, 20, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .mobile-drawer__panel {
+    width: min(86vw, 340px);
+    height: 100dvh;
+    max-height: 100dvh;
+    background: var(--bg-elevated);
+    border-left: 1px solid var(--border-subtle);
+    padding: 18px 20px max(28px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+    box-shadow: -16px 0 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .mobile-drawer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .mobile-drawer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .mobile-drawer__links a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+  }
+
+  .mobile-drawer__links a:hover {
+    background: var(--primary-soft);
+  }
+
+  .mobile-drawer__footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 900px) {
+    .desktop-nav {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header-cta {
+      display: none;
+    }
+  }
+</style>

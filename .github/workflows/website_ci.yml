@@ -1,0 +1,44 @@
+name: Website CI
+
+on:
+  push:
+    branches: ['master', 'portfolio']
+    paths:
+      - 'website/**'
+      - 'firebase.json'
+      - '.github/workflows/website_ci.yml'
+  pull_request:
+    branches: ['master', 'portfolio']
+    paths:
+      - 'website/**'
+      - 'firebase.json'
+      - '.github/workflows/website_ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_and_check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck and build static site
+        run: npm run build

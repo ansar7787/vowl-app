@@ -1,0 +1,97 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+
+const toc = [
+  { id: 'acceptance', label: 'Acceptance of Terms' },
+  { id: 'service', label: 'Description of Service' },
+  { id: 'accounts', label: 'User Accounts' },
+  { id: 'conduct', label: 'Fair Play & Conduct' },
+  { id: 'purchases', label: 'VIP Passes & Coin Packs' },
+  { id: 'ip', label: 'Intellectual Property' },
+  { id: 'liability', label: 'Limitation of Liability' },
+  { id: 'law', label: 'Governing Law' },
+  { id: 'contact', label: 'Contact Us' },
+];
+---
+
+<LegalLayout
+  title="Terms of Service • VOWL"
+  description="Terms of Service governing use of the Vowl English learning mobile app, 1v1 Arena, and vowl.in web services."
+  heading="Terms of Service"
+  toc={toc}
+>
+  <h2 id="acceptance">1. Acceptance of Terms</h2>
+  <p>
+    By downloading, accessing, or using Vowl or visiting <code>vowl.in</code>, you agree to these
+    Terms of Service and our <a href="/privacy">Privacy Policy</a>. You must be at least 13 years
+    old (or 16 in the EEA/UK), or have verified parent/guardian consent where permitted by law.
+  </p>
+
+  <h2 id="service">2. Description of Service</h2>
+  <p>
+    Vowl is a gamified English learning application offering 9 realms, interactive mini-games,
+    on-device speech exercises, and 1v1 Arena vocabulary duels. Vowl is designed for self-paced
+    educational practice and does not issue formal academic degrees or guaranteed test scores.
+  </p>
+
+  <h2 id="accounts">3. User Accounts &amp; Referrals</h2>
+  <ul>
+    <li>You are responsible for safeguarding your login credentials.</li>
+    <li>
+      You must not create duplicate or automated accounts to exploit coin bonuses, referral codes,
+      or Weekly League rankings.
+    </li>
+  </ul>
+
+  <h2 id="conduct">4. Fair Play &amp; Conduct</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>Reverse-engineer, decompile, or tamper with app binaries, APIs, or Arena matchmaking.</li>
+    <li>Use bots, scripts, or exploits to manipulate coins, XP, streaks, or duel outcomes.</li>
+    <li>Attempt unauthorized access to other users' accounts or cloud infrastructure.</li>
+  </ul>
+
+  <h2 id="purchases">5. VIP Passes &amp; Virtual Coin Packs</h2>
+  <ul>
+    <li>
+      <strong>One-Time VIP Passes:</strong> Time-limited Weekly (7-day), Monthly (30-day), or
+      Yearly (365-day) passes unlocking ad-free access and Pro Voice features. These are{' '}
+      <strong>one-time purchases</strong>, not auto-renewing subscriptions.
+    </li>
+    <li>
+      <strong>Virtual Coins &amp; Keys:</strong> In-app virtual items used inside 1v1 Arena and Vowl
+      Nest. Virtual coins have no monetary value and cannot be withdrawn or exchanged for cash.
+    </li>
+    <li>
+      <strong>Billing:</strong> Processed via <strong>Razorpay</strong> in India and{' '}
+      <strong>Google Play Billing</strong> elsewhere. See our{' '}
+      <a href="/refund">Cancellation &amp; Refund Policy</a>.
+    </li>
+  </ul>
+
+  <h2 id="ip">6. Intellectual Property</h2>
+  <p>
+    All Vowl branding, Ollie &amp; Vowl Nest buddies, curriculum content, audio, illustrations, and
+    software remain the exclusive property of Vowl and its creators.
+  </p>
+
+  <h2 id="liability">7. Limitation of Liability &amp; Termination</h2>
+  <p>
+    To the maximum extent permitted by law, Vowl is provided "as is" without liability for
+    indirect or consequential damages. We may suspend accounts that violate fair-play rules or
+    compromise platform security.
+  </p>
+
+  <h2 id="law">8. Governing Law</h2>
+  <p>
+    These Terms are governed by the laws of India, with exclusive jurisdiction of competent courts
+    in Kerala, India.
+  </p>
+
+  <h2 id="contact">9. Contact Us</h2>
+  <p>
+    Questions about these Terms: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> or
+    via <a href="/contact">Contact Support</a>.
+  </p>
+</LegalLayout>

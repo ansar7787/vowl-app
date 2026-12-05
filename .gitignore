@@ -149,3 +149,13 @@ serviceAccountKey.json
 scratch_*
 
 android/.kotlin/
+
+# Raw device screenshots used only for curating website/src/assets/screenshots/ (excluded from app bundle & git)
+/assets/images/screenshots/
+
+# ─── Website (Astro build artifacts) ───────────────────────────────────────
+/website/dist/
+/website/.astro/
+!/website/public/app-ads.txt
+!/website/public/google32658a3601624fb2.txt
+!/website/public/robots.txt

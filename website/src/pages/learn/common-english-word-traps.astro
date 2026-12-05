@@ -1,0 +1,74 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { SITE } from '../../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Damage vs. Injure & Common English Word Traps',
+  author: { '@type': 'Organization', name: 'VOWL' },
+  publisher: { '@type': 'Organization', name: 'VOWL' },
+  datePublished: '2026-12-05',
+  mainEntityOfPage: `${SITE.domain}/learn/common-english-word-traps`,
+};
+---
+
+<LegalLayout
+  title="Damage vs. Injure & Common English Word Traps | VOWL"
+  description="Learn everyday English word traps like damage vs. injure, big vs. large, lend vs. borrow, and phrasal verb word order with simple examples."
+  keywords="damage vs injure difference, big vs large english grammar, lend vs borrow rules, phrasal verbs word order, common english mistakes"
+  heading="Damage vs. Injure & Everyday English Traps"
+  badgeLabel="English Learning Guide"
+  ogType="article"
+  lastUpdated="December 5, 2026"
+  structuredData={schema}
+>
+  <h2>1. Damage vs. Injure</h2>
+  <p>
+    In everyday conversation, learners often mix up <strong>damage</strong> and{' '}
+    <strong>injure</strong>. The rule is straightforward:
+  </p>
+  <ul>
+    <li>
+      <strong>Damage</strong> applies to objects, electronics, cars, and abstract things like a
+      company's reputation. Example: <em>"Don't damage the laptop screen."</em>
+    </li>
+    <li>
+      <strong>Injure</strong> applies to living beings — people, athletes, or animals. Example:{' '}
+      <em>"The worker injured his wrist lifting the crate."</em>
+    </li>
+  </ul>
+
+  <h2>2. Big vs. Large (Quantities &amp; Mistakes)</h2>
+  <p>
+    We say <em>"a large amount of winter stock"</em> for measurable quantities and volume, while{' '}
+    <em>"a big mistake"</em> sounds natural for abstract impact or importance.
+  </p>
+
+  <h2>3. Lend vs. Borrow</h2>
+  <p>
+    Think of direction: you <strong>lend</strong> something <em>out</em> to someone, and you{' '}
+    <strong>borrow</strong> something <em>from</em> someone.
+  </p>
+
+  <h2>4. Short Pronouns in Phrasal Verbs (Put It On)</h2>
+  <p>
+    With separable phrasal verbs like <em>put on</em>, a short pronoun like <strong>it</strong>{' '}
+    must split the verb and particle: <em>"Put it on before leaving"</em> (never{' '}
+    <em>"Put on it"</em>).
+  </p>
+
+  <div class="callout">
+    <p>
+      Practice all of these traps with audio playback and instant hints in Vowl's{' '}
+      <strong>Word Guide</strong> and <strong>Phrasal Gym</strong> modules.{' '}
+      <a href={SITE.playStoreUrl} target="_blank" rel="noopener noreferrer">Download Vowl free →</a>
+    </p>
+  </div>
+
+  <p>
+    <strong>More guides:</strong> <a href="/learn">All English Guides</a> ·{' '}
+    <a href="/learn/how-to-practice-english-speaking-alone">Practice Speaking Alone</a> ·{' '}
+    <a href="/learn/american-vs-british-pronunciation-guide">Pronunciation Guide</a>
+  </p>
+</LegalLayout>
