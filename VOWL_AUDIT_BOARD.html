@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOWL — Production Audit & Action Board</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a29;
+      --card-2: #192235;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --p0: #ef4444;
+      --p1: #f97316;
+      --p2: #eab308;
+      --p3: #22c55e;
+      --accent: #6366f1;
+      --done: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 22px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 14px; }
+    .score-pill {
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 14px;
+      padding: 12px 18px;
+      text-align: center;
+    }
+    .score-pill strong { display: block; font-size: 24px; color: #a5b4fc; }
+    .score-pill span { font-size: 12px; color: var(--muted); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .stat-box .label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-box .val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+
+    .progress-bar-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    .progress-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+    .bar-track { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #10b981); transition: width 0.25s ease; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .action-btn {
+      margin-left: auto;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .score-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .score-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .score-head h3 { margin: 0; font-size: 15px; }
+    .num-badge { font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 999px; background: rgba(99,102,241,0.18); color: #c7d2fe; }
+    .mini-box {
+      background: var(--card-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .mini-box strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 4px; }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 12px;
+    }
+    .task-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: 14px;
+      padding: 15px 16px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .task-card.p0 { border-left-color: var(--p0); }
+    .task-card.p1 { border-left-color: var(--p1); }
+    .task-card.p2 { border-left-color: var(--p2); }
+    .task-card.p3 { border-left-color: var(--p3); }
+    .task-card.is-done {
+      border-color: rgba(16, 185, 129, 0.45);
+      border-left-color: var(--done);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .id-tag { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; background: #1e293b; padding: 3px 8px; border-radius: 6px; }
+    .prio-tag { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+    .prio-p0 { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .prio-p1 { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
+    .prio-p2 { background: rgba(234, 179, 8, 0.18); color: #fde047; }
+    .prio-p3 { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+
+    .status-toggle {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .task-card.is-done .status-toggle {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+    .task-title { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+    .task-card.is-done .task-title { text-decoration: line-through; opacity: 0.75; }
+    .file-line { font-family: ui-monospace, monospace; font-size: 11.5px; color: #93c5fd; margin-bottom: 8px; word-break: break-word; }
+    .steps { margin: 0; padding-left: 18px; font-size: 13px; color: #cbd5e1; }
+    .steps li { margin-bottom: 4px; }
+
+    .infra-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .infra-table th, .infra-table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    .infra-table th { background: var(--card-2); color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .free-tag { color: #6ee7b7; font-weight: 800; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>VOWL — Brutal Audit &amp; 10/10 Action Board</h1>
+        <p>Click any <strong>⬜ Pending</strong> button to mark it <strong>✅ Fixed</strong>. Saved automatically in your browser.</p>
+      </div>
+      <div class="score-pill">
+        <strong>6.8 / 10 → 9.6 / 10</strong>
+        <span>Current → Target Score</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="label">🔴 P0 Critical</div><div class="val" id="count-p0">0 / 6</div></div>
+      <div class="stat-box"><div class="label">🟠 P1 High</div><div class="val" id="count-p1">0 / 7</div></div>
+      <div class="stat-box"><div class="label">🟡 P2 Medium</div><div class="val" id="count-p2">0 / 5</div></div>
+      <div class="stat-box"><div class="label">🟢 P3 Low</div><div class="val" id="count-p3">0 / 3</div></div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-top">
+        <strong>Overall Completion</strong>
+        <span id="progress-text">0 / 21 Fixed (0%)</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setFilter('all', this)">All Boxes</button>
+      <button class="tab-btn" onclick="setFilter('p0', this)">🔴 P0 Critical</button>
+      <button class="tab-btn" onclick="setFilter('p1', this)">🟠 P1 High</button>
+      <button class="tab-btn" onclick="setFilter('p2', this)">🟡 P2 Medium</button>
+      <button class="tab-btn" onclick="setFilter('p3', this)">🟢 P3 Low</button>
+      <button class="tab-btn" onclick="setFilter('money', this)">💰 Earn Money</button>
+      <button class="tab-btn" onclick="setFilter('pending', this)">⬜ Pending Only</button>
+      <button class="action-btn" onclick="copyPendingPrompt()">📋 Copy Next Fix Prompt</button>
+    </div>
+
+    <div class="section-title">📊 Scorecard (Out of 10) &amp; How Each Reaches 10/10</div>
+    <div class="score-cards" id="score-cards"></div>
+
+    <div class="section-title">🛠️ Action Boxes (Pending ⬜ → Fixed ✅)</div>
+    <div class="task-grid" id="task-grid"></div>
+
+    <div class="section-title">💸 Zero-Cost &amp; Low-Cost Server Stack ($0–$20/mo)</div>
+    <table class="infra-table">
+      <thead>
+        <tr><th>System</th><th>Free / Low-Cost Production Setup</th><th>Cost</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Speech &amp; Pronunciation</td><td>On-device <code>speech_to_text</code> + <code>flutter_tts</code> + <code>record</code></td><td class="free-tag">$0/mo</td></tr>
+        <tr><td>58-Lang Translator</td><td>On-device <code>google_mlkit_translation</code></td><td class="free-tag">$0/mo</td></tr>
+        <tr><td>Levels 11–200 Packs</td><td>Bundle 1–10 in app + host 11–200 on Cloudflare R2 (10 GB free, 0 egress)</td><td class="free-tag">$0/mo</td></tr>
+        <tr><td>Leaderboards &amp; Crons</td><td>Indexed <code>reminderUtcHour</code> (24x less) + <code>weeklyExp</code> (1,000x less)</td><td class="free-tag">$0–$2/mo</td></tr>
+        <tr><td>Mistake Review &amp; SRS</td><td>Local SQLite / capped JSON in <code>path_provider</code></td><td class="free-tag">$0/mo</td></tr>
+        <tr><td>Crash, Analytics, Push</td><td>Firebase Crashlytics, Analytics, Remote Config, FCM</td><td class="free-tag">$0/mo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const SCORECARD = [
+      { id: "ROW-1", title: "Features (Breadth)", score: "9.0 / 10", bad: "8 of 9 pillars skip Learn/Practice phase; no global Mistake Review Hub yet.", path10: "Ship Mistake Hub (FIX-3.2) + roll out Learn/Practice phase to Grammar & Speaking (FIX-3.4)." },
+      { id: "ROW-2", title: "Useful Features (Learning)", score: "7.0 / 10", bad: "No CEFR level test; naive tutor; no missed-question replay.", path10: "Add 60s placement check (FIX-2.3) + local SM-2 spaced repetition & Mistake Hub (FIX-3.2)." },
+      { id: "ROW-3", title: "Architecture", score: "6.5 / 10", bad: "1 MiB doc risk; 9 duplicated BLoCs; static lastEarnedStars hack.", path10: "Slim leaderboard_cache (FIX-1.2), subcollections/bitsets (FIX-3.3), 1 generic QuestSessionBloc (FIX-4.2)." },
+      { id: "ROW-4", title: "Code Quality", score: "6.0 / 10", bad: "25+ god-files (1,360–2,950 lines) & hardcoded English strings.", path10: "Wrap all raw strings in context.tr (FIX-1.4) + split >1,350-line files under 400 lines (FIX-4.1)." },
+      { id: "ROW-5", title: "Design / UI", score: "8.0 / 10", bad: "Strong visual themes & mascot, but Home & Profile are cluttered.", path10: "1 primary CTA per viewport & move secondary promos into sheets (FIX-2.4)." },
+      { id: "ROW-6", title: "User Experience (UX)", score: "6.0 / 10", bad: "Hard login wall before Level 1 + too many early gates & tokens.", path10: "Try-Before-Signup guest flow (FIX-2.1) + 48h/5-level honeymoon (FIX-2.2)." },
+      { id: "ROW-7", title: "Security, Cost & Scale", score: "5.0 / 10", bad: "Client-trusted XP/VIP/Arena writes, 2.4M/day scan risk, Store traps.", path10: "Fix manifests & AdMob guard (FIX-1.5), index crons (FIX-1.6), server payouts (FIX-3.3), iOS StoreKit/Apple Sign-In (FIX-4.3)." }
+    ];
+
+    const TASKS = [
+      { id: "FIX-1.1", prio: "p0", tag: "🔴 P0", money: false, title: "Remove Phantom Camera & Mistake Journal Claims", files: "vowl_showcase_catalog.dart · profile_screen.dart · ml_monetization_controller.dart", steps: ["Delete Photo Vocabulary & Scan & Learn slides", "Hide Review Mistake Journal until FIX-3.2 ships", "Fix stale 'DAILY SCANS USED' copy"] },
+      { id: "FIX-1.2", prio: "p0", tag: "🔴 P0", money: false, title: "Fix leaderboard_cache 1 MiB Crash", files: "functions/index.js · leaderboard_repository_impl.dart", steps: ["Strip completedLevels & dailyXpHistory from cache doc", "Store only weeklyXp & completedCount integers"] },
+      { id: "FIX-1.5", prio: "p0", tag: "🔴 P0", money: true, title: "Fix Store Policy Permissions, iOS Test AdMob ID & ProductionGuard", files: "AndroidManifest.xml · ios/Runner/Info.plist · production_guard.dart · .env.template", steps: ["Remove unused CAMERA & SCHEDULE_EXACT_ALARM on Android", "Replace iOS test GADApplicationIdentifier with live AdMob App ID", "Remove fake camera/OCR strings in Info.plist", "Assert ADMOB_INTERSTITIAL_* & ADMOB_REWARDED_* in ProductionGuard"] },
+      { id: "FIX-1.6", prio: "p0", tag: "🔴 P0", money: false, title: "Stop Cloud Functions 2.4M/Day Read Cost Bomb", files: "functions/index.js (sendStreakReminders & sendWeeklyRankings)", steps: ["Add reminderUtcHour field for 24x fewer hourly reads", "Add weeklyExp + weeklyExpWeekKey index for 1,000x fewer Sunday reads"] },
+      { id: "FIX-1.3", prio: "p0", tag: "🔴 P0", money: false, title: "Fix Silent App Check 2s Boot Timeout", files: "lib/main.dart", steps: ["Increase timeout to 5s and schedule background token retry"] },
+      { id: "FIX-4.3", prio: "p0", tag: "🔴 P0 (iOS)", money: true, title: "Fix iOS Apple IAP, Razorpay Ban & Sign in with Apple", files: "in_app_purchase_service.dart · functions/index.js · premium_screen.dart · login_page.dart", steps: ["Return true on Platform.isIOS in shouldUseIAP (never Razorpay on iOS)", "Add Apple receipt verification in validateIAPReceipt + Restore button", "Add sign_in_with_apple to LoginPage"] },
+
+      { id: "FIX-2.1", prio: "p1", tag: "🟠 P1", money: true, title: "Try-Before-Signup Guest Flow", files: "app_router.dart · features/auth/", steps: ["Let new users play Hatch + Level 1 with Anonymous Auth", "Prompt Google/Email bind right after Level 1 win"] },
+      { id: "FIX-2.2", prio: "p1", tag: "🟠 P1", money: true, title: "48-Hour / First-5-Level Honeymoon", files: "toll_gate_helper.dart · ad_service.dart · daily_words_screen.dart", steps: ["Disable Toll Gates & Interstitials when totalLevelsCompleted < 5", "Keep Daily Words 1–10 unlocked in first 48h"] },
+      { id: "FIX-2.3", prio: "p1", tag: "🟠 P1", money: false, title: "60-Second English Placement Check", files: "welcome_setup_page.dart", steps: ["Add Beginner / Intermediate / Advanced + Goal selector", "Jump-unlock Level 10/25 for higher-level learners"] },
+      { id: "FIX-1.4", prio: "p1", tag: "🟠 P1", money: false, title: "Wrap Hardcoded English Strings & Sync Docs", files: "tense_mastery_screen.dart · arena_matchmaking_screen.dart · snap_quiz_dialog.dart · vowl_assets.dart", steps: ["Move remaining raw English strings to context.tr(...)", "Align AppConstants.totalCurriculumLevels docs (20,000)"] },
+      { id: "MONEY-1/2", prio: "p1", tag: "🟠 P1 💰", money: true, title: "Outcome Paywall, 3–7d Free Trial & Lifetime Pass", files: "premium_screen.dart · subscription_plans_service.dart · functions/index.js", steps: ["Add Free Trial on Yearly VIP", "Add one-time Lifetime Pass (₹1,499 / $29.99–$39.99) for UPI buyers", "Trigger upsell on Slow Mode, Streak Break & Offline Quota"] },
+      { id: "MONEY-3/5", prio: "p1", tag: "🟠 P1 💰", money: true, title: "High-eCPM Rewarded Ads & Referral-to-VIP Loop", files: "ad_service.dart · features/referral/", steps: ["Spotlight 3x Post-Game Coins & Streak Rescue rewarded ads", "Grant 3-Day VIP Trial after invited friend clears 3 levels"] },
+      { id: "FIX-2.4", prio: "p1", tag: "🟠 P1", money: false, title: "Declutter Home/Profile & Simplify Currencies", files: "home_screen.dart · profile_screen.dart", steps: ["1 primary CTA per viewport", "Keep Coins + XP + Streak as core loop"] },
+
+      { id: "FIX-3.1", prio: "p2", tag: "🟡 P2", money: false, title: "Cut App Size 98 MB → 20 MB ($0 CDN)", files: "pubspec.yaml · asset_quest_service.dart", steps: ["Keep Levels 1–10 bundled", "Host Levels 11–200 on Cloudflare R2 (10 GB free, $0 egress)"] },
+      { id: "FIX-3.2", prio: "p2", tag: "🟡 P2", money: false, title: "Build Mistake Review Hub + SM-2 Spaced Repetition", files: "local_smart_tutor.dart · game_screen_mixin.dart · home_screen.dart", steps: ["Store last 100 wrong answers locally ($0)", "Add Review Mistakes (N) 5-question replay card"] },
+      { id: "FIX-3.3", prio: "p2", tag: "🟡 P2", money: false, title: "Lock Client Economy, Arena DoS & 1 MiB User Doc", files: "firestore.rules · functions/index.js · user_entity.dart", steps: ["Restrict arena_queue deletes to owner/match tx", "Move Weekly VIP, Ambassador & Arena payouts to Cloud Functions", "Compact completedLevels into bitsets/subcollections"] },
+      { id: "FIX-3.4", prio: "p2", tag: "🟡 P2", money: false, title: "Expand Learn → Practice → Mastery to Grammar & Speaking", files: "quest_registry.dart", steps: ["Add grammar, speaking & listening to phasedCategories"] },
+      { id: "FIX-3.5", prio: "p2", tag: "🟡 P2", money: false, title: "Remove api.country.is Dependency & Review minSdk", files: "in_app_purchase_service.dart · android/app/build.gradle.kts", steps: ["Detect India via Play currency / Remote Config", "Test lowering minSdk from 26 to 23/24"] },
+
+      { id: "FIX-4.1", prio: "p3", tag: "🟢 P3", money: false, title: "Split Top 10 God-Files (1,360–2,950 lines)", files: "games_screen.dart · vowl_mascot_screen.dart · premium_screen.dart · settings_screen.dart", steps: ["Break each >1,350-line file into <400-line widgets & cubits"] },
+      { id: "FIX-4.2", prio: "p3", tag: "🟢 P3", money: false, title: "Merge 9 Duplicated Game BLoCs & Remove Static Star Hack", files: "di_features.dart · *_bloc.dart · gamification_repository_impl.dart", steps: ["Create 1 generic QuestSessionBloc<T>", "Replace static lastEarnedStars with Stream<int>"] },
+      { id: "FIX-4.4", prio: "p3", tag: "🟢 P3", money: false, title: "Add CI Guardrails for File Size & Missing i18n", files: ".github/", steps: ["Warn on files >600 lines and raw UI English strings"] }
+    ];
+
+    const STORAGE_KEY = "vowl_audit_done_v2";
+    const DEFAULT_DONE = ["FIX-1.1"];
+    const savedRaw = localStorage.getItem(STORAGE_KEY);
+    let doneSet = new Set(savedRaw ? JSON.parse(savedRaw) : DEFAULT_DONE);
+    let activeFilter = "all";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+    }
+
+    function toggleTask(id) {
+      if (doneSet.has(id)) doneSet.delete(id);
+      else doneSet.add(id);
+      saveState();
+      render();
+    }
+
+    function setFilter(filter, btn) {
+      activeFilter = filter;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function copyPendingPrompt() {
+      const next = TASKS.filter(t => !doneSet.has(t.id)).slice(0, 2).map(t => t.id);
+      const text = next.length ? `Do ${next.join(" and ")} from VOWL_AUDIT_BOARD.html` : "All tasks are marked done!";
+      navigator.clipboard.writeText(text).then(() => alert("Copied: " + text));
+    }
+
+    function render() {
+      document.getElementById("score-cards").innerHTML = SCORECARD.map(s => `
+        <div class="score-card">
+          <div class="score-head">
+            <h3>${s.id} · ${s.title}</h3>
+            <span class="num-badge">${s.score}</span>
+          </div>
+          <div class="mini-box"><strong>Why Not 10</strong>${s.bad}</div>
+          <div class="mini-box"><strong>How to Hit 10/10 ($0/Low-Cost)</strong>${s.path10}</div>
+        </div>
+      `).join("");
+
+      const counts = { p0: [0,0], p1: [0,0], p2: [0,0], p3: [0,0] };
+      let totalDone = 0;
+      TASKS.forEach(t => {
+        counts[t.prio][1]++;
+        if (doneSet.has(t.id)) { counts[t.prio][0]++; totalDone++; }
+      });
+
+      ["p0","p1","p2","p3"].forEach(p => {
+        document.getElementById("count-" + p).textContent = `${counts[p][0]} / ${counts[p][1]}`;
+      });
+      const pct = Math.round((totalDone / TASKS.length) * 100);
+      document.getElementById("progress-text").textContent = `${totalDone} / ${TASKS.length} Fixed (${pct}%)`;
+      document.getElementById("progress-fill").style.width = pct + "%";
+
+      const visible = TASKS.filter(t => {
+        if (activeFilter === "all") return true;
+        if (activeFilter === "money") return t.money;
+        if (activeFilter === "pending") return !doneSet.has(t.id);
+        return t.prio === activeFilter;
+      });
+
+      document.getElementById("task-grid").innerHTML = visible.map(t => {
+        const isDone = doneSet.has(t.id);
+        return `
+          <div class="task-card ${t.prio} ${isDone ? "is-done" : ""}">
+            <div class="task-top">
+              <div class="badge-row">
+                <span class="id-tag">${t.id}</span>
+                <span class="prio-tag prio-${t.prio}">${t.tag}</span>
+              </div>
+              <button class="status-toggle" onclick="toggleTask('${t.id}')">
+                ${isDone ? "✅ Fixed" : "⬜ Pending"}
+              </button>
+            </div>
+            <div class="task-title">${t.title}</div>
+            <div class="file-line">${t.files}</div>
+            <ol class="steps">${t.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+          </div>
+        `;
+      }).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
