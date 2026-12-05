@@ -70,7 +70,11 @@ const jsonLdList = structuredData
     // Prevent mobile pull-to-refresh from restoring a tiny hero scroll offset
     window.addEventListener('pageshow', function () {
       if (!window.location.hash && window.scrollY > 0 && window.scrollY < 110) {
-        window.scrollTo(0, 0);
+        try {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        } catch (_) {
+          window.scrollTo(0, 0);
+        }
       }
     });
   })();

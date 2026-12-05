@@ -115,14 +115,14 @@ const { minimal = false } = Astro.props;
   const closeBtn = document.getElementById('mobileMenuClose');
   const drawer = document.getElementById('mobileNavDrawer');
 
-  function setDrawer(open: boolean) {
+  function setDrawer(open: boolean, restoreFocus = true) {
     if (!drawer || !openBtn) return;
     drawer.hidden = !open;
     openBtn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) {
       closeBtn?.focus();
-    } else {
+    } else if (restoreFocus) {
       openBtn.focus();
     }
   }
@@ -133,7 +133,7 @@ const { minimal = false } = Astro.props;
     if (e.target === drawer) setDrawer(false);
   });
   drawer?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setDrawer(false));
+    link.addEventListener('click', () => setDrawer(false, false));
   });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer && !drawer.hidden) {
