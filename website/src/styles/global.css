@@ -292,17 +292,6 @@ h2[id] {
   }
 }
 
-@media (max-width: 768px) {
-  html {
-    scroll-padding-top: 20px;
-  }
-
-  section[id],
-  h2[id] {
-    scroll-margin-top: 20px;
-  }
-}
-
 @media (max-width: 640px) {
   .container {
     padding-inline: 18px;

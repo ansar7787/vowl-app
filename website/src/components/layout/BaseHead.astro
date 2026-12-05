@@ -67,14 +67,30 @@ const jsonLdList = structuredData
       document.documentElement.setAttribute('data-theme', 'light');
     }
 
-    // Prevent mobile pull-to-refresh from restoring a tiny hero scroll offset
+    // Prevent mobile pull-to-refresh from restoring a partial scroll offset
+    function snapTopInstant() {
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch (_) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    var isReload = false;
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      isReload = !!(nav && nav[0] && nav[0].type === 'reload');
+      if (isReload && !window.location.hash && 'scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+    } catch (_) {}
+
+    window.addEventListener('DOMContentLoaded', function () {
+      if (isReload && !window.location.hash) snapTopInstant();
+    });
     window.addEventListener('pageshow', function () {
-      if (!window.location.hash && window.scrollY > 0 && window.scrollY < 110) {
-        try {
-          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-        } catch (_) {
-          window.scrollTo(0, 0);
-        }
+      if (!window.location.hash && (isReload || (window.scrollY > 0 && window.scrollY < 160))) {
+        snapTopInstant();
       }
     });
   })();
