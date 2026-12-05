@@ -116,6 +116,11 @@ const { minimal = false } = Astro.props;
     drawer.hidden = !open;
     openBtn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      closeBtn?.focus();
+    } else {
+      openBtn.focus();
+    }
   }
 
   openBtn?.addEventListener('click', () => setDrawer(true));
@@ -130,6 +135,9 @@ const { minimal = false } = Astro.props;
     if (e.key === 'Escape' && drawer && !drawer.hidden) {
       setDrawer(false);
     }
+  });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => {
+    if (e.matches && drawer && !drawer.hidden) setDrawer(false);
   });
 </script>
 

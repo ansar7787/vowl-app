@@ -23,7 +23,8 @@ const {
   structuredData,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
+const rawPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
+const canonicalUrl = new URL(rawPath, SITE.domain).toString();
 const ogImageUrl = new URL(ogImage, SITE.domain).toString();
 const jsonLdList = structuredData
   ? Array.isArray(structuredData)
@@ -37,9 +38,9 @@ const jsonLdList = structuredData
 <title>{title}</title>
 <meta name="description" content={description} />
 {keywords && <meta name="keywords" content={keywords} />}
-<link rel="canonical" href={canonicalUrl} />
 {!noIndex && (
   <>
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={canonicalUrl} />
     <link rel="alternate" hreflang="en-IN" href={canonicalUrl} />
