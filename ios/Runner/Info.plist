@@ -63,6 +63,7 @@
 			<string>message</string>
 			<string>mailto</string>
 		</array>
+		<!-- TODO(iOS-Release): Replace Google sample test App ID with your live iOS AdMob App ID from AdMob Console before App Store submission -->
 		<key>GADApplicationIdentifier</key>
 		<string>ca-app-pub-3940256099942544~1458002511</string>
 		<key>UIStatusBarHidden</key>
@@ -72,9 +73,9 @@
 		<key>NSSpeechRecognitionUsageDescription</key>
 		<string>Vowl needs speech recognition access to analyze and evaluate your pronunciation accuracy.</string>
 		<key>NSCameraUsageDescription</key>
-		<string>Vowl needs camera access to let you scan text and identify objects for vocabulary learning.</string>
+		<string>Vowl needs camera access so you can take a profile avatar photo.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Vowl needs photo library access to let you select images for text extraction and object identification.</string>
+		<string>Vowl needs photo library access so you can choose a profile avatar photo.</string>
 		<key>NSUserTrackingUsageDescription</key>
 		<string>This identifier will be used to deliver personalized ads to you. You can change this in Settings at any time.</string>
 		<key>SKAdNetworkItems</key>

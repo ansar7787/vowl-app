@@ -15,6 +15,7 @@ import 'dart:io';
 import 'dart:async';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/firebase_options.dart';
 
 @pragma('vm:entry-point')
@@ -571,9 +572,13 @@ class NotificationService {
         return;
       }
 
+      final tzOffsetMinutes = DateTime.now().timeZoneOffset.inMinutes;
       await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
         'fcmToken': token,
-        'timeZoneOffsetMinutes': DateTime.now().timeZoneOffset.inMinutes,
+        'timeZoneOffsetMinutes': tzOffsetMinutes,
+        'reminderUtcHour': UserGameConstants.computeReminderUtcHour(
+          tzOffsetMinutes,
+        ),
         'platform': Platform.operatingSystem,
         'lastTokenUpdate': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
@@ -649,12 +654,6 @@ class NotificationService {
       if (!kIsWeb && Platform.isAndroid) {
         final status = await Permission.notification.request();
         isGranted = status.isGranted;
-
-        final alarmStatus = await Permission.scheduleExactAlarm.status;
-        if (alarmStatus.isDenied) {
-          // Check status without throwing user out of app; inexact fallback handles the rest
-          await Permission.scheduleExactAlarm.request();
-        }
       }
 
       if (isGranted) {

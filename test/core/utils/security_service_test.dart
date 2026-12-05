@@ -221,5 +221,80 @@ void main() {
         expect(ProductionGuard.checkConfiguration, returnsNormally);
       },
     );
+
+    test(
+      'validateReleaseConfiguration throws when production Android AdMob unit is missing or test ID',
+      () {
+        expect(
+          () => ProductionGuard.validateReleaseConfiguration(
+            logger: mockLogger,
+            platform: TargetPlatform.android,
+            isProductionEnv: true,
+            razorpayKey: 'rzp_live_abc123',
+            interstitialAndroid: '',
+            rewardedAndroid: 'ca-app-pub-9686661146215349/1111111111',
+          ),
+          throwsAssertionError,
+        );
+
+        expect(
+          () => ProductionGuard.validateReleaseConfiguration(
+            logger: mockLogger,
+            platform: TargetPlatform.android,
+            isProductionEnv: true,
+            razorpayKey: 'rzp_live_abc123',
+            interstitialAndroid: 'ca-app-pub-9686661146215349/1111111111',
+            rewardedAndroid: 'ca-app-pub-3940256099942544/5224354917',
+          ),
+          throwsAssertionError,
+        );
+      },
+    );
+
+    test(
+      'validateReleaseConfiguration passes when live Razorpay and AdMob IDs are provided',
+      () {
+        expect(
+          () => ProductionGuard.validateReleaseConfiguration(
+            logger: mockLogger,
+            platform: TargetPlatform.android,
+            isProductionEnv: true,
+            razorpayKey: 'rzp_live_abc123',
+            interstitialAndroid: 'ca-app-pub-9686661146215349/1111111111',
+            rewardedAndroid: 'ca-app-pub-9686661146215349/2222222222',
+          ),
+          returnsNormally,
+        );
+      },
+    );
+
+    test(
+      'validateReleaseConfiguration enforces iOS AdMob IDs in production and warns in staging',
+      () {
+        expect(
+          () => ProductionGuard.validateReleaseConfiguration(
+            logger: mockLogger,
+            platform: TargetPlatform.iOS,
+            isProductionEnv: true,
+            razorpayKey: 'rzp_live_abc123',
+            interstitialIos: '',
+            rewardedIos: 'ca-app-pub-9686661146215349/3333333333',
+          ),
+          throwsAssertionError,
+        );
+
+        expect(
+          () => ProductionGuard.validateReleaseConfiguration(
+            logger: mockLogger,
+            platform: TargetPlatform.iOS,
+            isProductionEnv: false,
+            razorpayKey: 'rzp_test_123',
+            interstitialIos: 'ca-app-pub-3940256099942544/4411468910',
+            rewardedIos: 'ca-app-pub-3940256099942544/1712485313',
+          ),
+          returnsNormally,
+        );
+      },
+    );
   });
 }
