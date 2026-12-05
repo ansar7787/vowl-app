@@ -18,6 +18,35 @@ class LeaderboardPodium extends StatelessWidget {
   final String? currentUserId;
   final void Function(UserEntity user, int rank, bool isMe)? onUserTap;
 
+  /// Returns the metallic badge/ring gradient for [rank] (1 = Gold, 2 = Silver,
+  /// 3 = Bronze, 4+ = Indigo).
+  static List<Color> medalGradientForRank(int rank) {
+    switch (rank) {
+      case 1:
+        return AppColors.goldGradient;
+      case 2:
+        return const [Color(0xFFE2E8F0), Color(0xFF94A3B8)];
+      case 3:
+        return const [Color(0xFFFDBA74), AppColors.bronze];
+      default:
+        return const [AppColors.indigo500, AppColors.indigo600];
+    }
+  }
+
+  /// Returns high-contrast foreground text color paired with [medalGradientForRank].
+  static Color medalForegroundForRank(int rank) {
+    switch (rank) {
+      case 1:
+        return const Color(0xFF451A03);
+      case 2:
+        return AppColors.slate900;
+      case 3:
+        return const Color(0xFF451A03);
+      default:
+        return Colors.white;
+    }
+  }
+
   const LeaderboardPodium({
     super.key,
     required this.top3,
@@ -123,23 +152,23 @@ class _PodiumSlot extends StatelessWidget {
     final podiumHeight = isFirst
         ? maxHeight * 0.50
         : (rank == 2 ? maxHeight * 0.40 : maxHeight * 0.34);
-    final rankColor = _rankColor(rank);
-    final badgeColor = _badgeBgColor(rank);
-    const badgeFgColor = Colors.white;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final rankColor = _rankColor(rank, isDark: isDark);
+    final medalGradient = LeaderboardPodium.medalGradientForRank(rank);
+    final badgeFgColor = LeaderboardPodium.medalForegroundForRank(rank);
     final levelsCleared = user.totalLevelsCompleted;
     final score = isWeekly ? user.currentWeeklyExp : user.totalExp;
     final scoreLabel = isWeekly
         ? context.tr('leaderboard.weekly_xp', fallback: 'Weekly XP')
         : context.tr('leaderboard.xp', fallback: 'XP');
     final isMe = currentUserId != null && user.id == currentUserId;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final delay = rank == 3 ? 0 : (rank == 2 ? 150 : 300);
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
     final safeDisplayName = user.getSafeDisplayName(
       fallback: context.tr('leaderboard.player', fallback: 'Player'),
     );
     final scoreColor = rank == 1
-        ? (isDark ? AppColors.amber400 : AppColors.amber600)
+        ? (isDark ? AppColors.goldLight : AppColors.goldInk)
         : rank == 2
         ? (isDark ? AppColors.slate200 : AppColors.slate700)
         : (isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C));
@@ -166,9 +195,13 @@ class _PodiumSlot extends StatelessWidget {
                 height: avatarSize,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: rankColor,
+                  gradient: LinearGradient(
+                    colors: medalGradient,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: isMe ? 0.6 : 0.3),
+                    color: Colors.white.withValues(alpha: isMe ? 0.7 : 0.35),
                     width: 1,
                   ),
                 ),
@@ -179,7 +212,7 @@ class _PodiumSlot extends StatelessWidget {
                 ),
               ),
 
-              // Rank badge (#1, #2, #3) with WCAG-AA contrast
+              // Rank badge (#1 Gold, #2 Silver, #3 Bronze) with high-contrast ink
               Positioned(
                 bottom: -5.h,
                 child: Container(
@@ -188,10 +221,14 @@ class _PodiumSlot extends StatelessWidget {
                     vertical: 2.5.h,
                   ),
                   decoration: BoxDecoration(
-                    color: badgeColor,
+                    gradient: LinearGradient(
+                      colors: medalGradient,
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
                     borderRadius: BorderRadius.circular(10.r),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.35),
+                      color: Colors.white.withValues(alpha: 0.45),
                       width: 1,
                     ),
                   ),
@@ -218,10 +255,14 @@ class _PodiumSlot extends StatelessWidget {
                       vertical: 2.h,
                     ),
                     decoration: BoxDecoration(
-                      color: badgeColor,
+                      gradient: LinearGradient(
+                        colors: medalGradient,
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
                       borderRadius: BorderRadius.circular(8.r),
                       border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.45),
                         width: 1,
                       ),
                     ),
@@ -247,11 +288,18 @@ class _PodiumSlot extends StatelessWidget {
             width: double.infinity,
             height: podiumHeight,
             decoration: BoxDecoration(
-              color: rankColor.withValues(alpha: isDark ? 0.14 : 0.09),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  medalGradient.first.withValues(alpha: isDark ? 0.22 : 0.18),
+                  medalGradient.last.withValues(alpha: isDark ? 0.08 : 0.06),
+                ],
+              ),
               borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
               border: Border.all(
                 color: rankColor.withValues(
-                  alpha: isDark ? 0.35 : 0.28,
+                  alpha: isDark ? 0.50 : 0.42,
                 ),
                 width: 1,
               ),
@@ -445,25 +493,12 @@ class _PodiumSlot extends StatelessWidget {
     }
   }
 
-  static Color _badgeBgColor(int rank) {
+  static Color _rankColor(int rank, {required bool isDark}) {
     switch (rank) {
       case 1:
-        return AppColors.indigo600;
+        return isDark ? AppColors.gold : AppColors.amber500;
       case 2:
-        return const Color(0xFF475569);
-      case 3:
-        return const Color(0xFFC2410C);
-      default:
-        return AppColors.indigo600;
-    }
-  }
-
-  static Color _rankColor(int rank) {
-    switch (rank) {
-      case 1:
-        return AppColors.amber500;
-      case 2:
-        return AppColors.slate400;
+        return isDark ? AppColors.slate300 : AppColors.slate400;
       case 3:
         return AppColors.bronze;
       default:

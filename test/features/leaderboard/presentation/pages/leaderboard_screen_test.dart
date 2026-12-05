@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -860,6 +861,96 @@ void main() {
         expect(find.text('Tied XP'), findsOneWidget);
         expect(find.text('+0 XP Gap'), findsNothing);
         expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'podium and rank card render Gold for #1, Silver for #2, and Bronze for #3',
+      (tester) async {
+        expect(
+          LeaderboardPodium.medalGradientForRank(1),
+          equals(AppColors.goldGradient),
+        );
+        expect(
+          LeaderboardPodium.medalGradientForRank(2),
+          equals(const [Color(0xFFE2E8F0), Color(0xFF94A3B8)]),
+        );
+        expect(
+          LeaderboardPodium.medalGradientForRank(3),
+          equals(const [Color(0xFFFDBA74), AppColors.bronze]),
+        );
+
+        // Make currentUser #1 on the leaderboard so both podium #1 and rank card #1 show Gold.
+        final championMe = UserEntity(
+          id: 'u_me',
+          email: 'me@vowl.app',
+          displayName: 'Champion Me',
+          totalExp: 9000,
+          dailyXpHistory: {todayKey: 900},
+          currentStreak: 15,
+          completedLevels: const {'reading': [1, 2, 3]},
+        );
+        final secondUser = UserEntity(
+          id: 'u_2',
+          email: 'second@vowl.app',
+          displayName: 'Silver Rival',
+          totalExp: 7000,
+          dailyXpHistory: {todayKey: 700},
+        );
+        final thirdUser = UserEntity(
+          id: 'u_3',
+          email: 'third@vowl.app',
+          displayName: 'Bronze Rival',
+          totalExp: 5000,
+          dailyXpHistory: {todayKey: 500},
+        );
+
+        when(() => mockAuthBloc.state).thenReturn(
+          AuthState.authenticated(championMe),
+        );
+        when(() => mockLeaderboardBloc.state).thenReturn(
+          LeaderboardLoaded([championMe, secondUser, thirdUser], now),
+        );
+
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+
+        // Verify #1 badge on podium uses Gold gradient, #2 uses Silver, #3 uses Bronze.
+        for (final entry in {
+          1: AppColors.goldGradient,
+          2: const [Color(0xFFE2E8F0), Color(0xFF94A3B8)],
+          3: const [Color(0xFFFDBA74), AppColors.bronze],
+        }.entries) {
+          final textFinder = find.descendant(
+            of: find.byType(LeaderboardPodium),
+            matching: find.text('#${entry.key}'),
+          );
+          expect(textFinder, findsOneWidget);
+          final badgeContainer = tester.widget<Container>(
+            find
+                .ancestor(of: textFinder, matching: find.byType(Container))
+                .first,
+          );
+          final decoration = badgeContainer.decoration as BoxDecoration;
+          final gradient = decoration.gradient as LinearGradient;
+          expect(gradient.colors, equals(entry.value));
+        }
+
+        // Verify LeaderboardRankCard's #1 circle uses Gold gradient instead of Indigo.
+        final cardRankText = find.descendant(
+          of: find.byType(LeaderboardRankCard),
+          matching: find.text('#1'),
+        );
+        expect(cardRankText, findsOneWidget);
+        final cardRankCircle = tester.widget<Container>(
+          find
+              .ancestor(of: cardRankText, matching: find.byType(Container))
+              .first,
+        );
+        final cardDecoration = cardRankCircle.decoration as BoxDecoration;
+        final cardGradient = cardDecoration.gradient as LinearGradient;
+        expect(cardGradient.colors, equals(AppColors.goldGradient));
       },
     );
   });

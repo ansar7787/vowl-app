@@ -8,6 +8,7 @@ import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vowl/features/leaderboard/presentation/widgets/leaderboard_podium.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
 /// Sticky card showing the current logged-in user's rank position, score, and league status.
@@ -119,12 +120,19 @@ class LeaderboardRankCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Rank circle (36.r matching avatar height perfectly)
+                // Rank circle (Gold for #1, Silver for #2, Bronze for #3, Indigo for #4+)
                 Container(
                   width: 36.r,
                   height: 36.r,
-                  decoration: const BoxDecoration(
-                    color: AppColors.indigo600,
+                  decoration: BoxDecoration(
+                    gradient: isRanked && rank <= 3
+                        ? LinearGradient(
+                            colors: LeaderboardPodium.medalGradientForRank(rank),
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          )
+                        : null,
+                    color: isRanked && rank <= 3 ? null : AppColors.indigo600,
                     shape: BoxShape.circle,
                   ),
                   child: Center(
@@ -138,7 +146,9 @@ class LeaderboardRankCard extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w900,
-                            color: Colors.white,
+                            color: isRanked && rank <= 3
+                                ? LeaderboardPodium.medalForegroundForRank(rank)
+                                : Colors.white,
                           ),
                         ),
                       ),

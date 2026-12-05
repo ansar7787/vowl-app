@@ -6,6 +6,7 @@ import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/leaderboard/presentation/widgets/leaderboard_podium.dart';
 
 class PrestigeTrophySheet extends StatelessWidget {
   final UserEntity user;
@@ -117,7 +118,9 @@ class PrestigeTrophySheet extends StatelessWidget {
                           width: 72.w,
                           height: 72.w,
                           decoration: BoxDecoration(
-                            color: AppColors.indigo500.withValues(alpha: 0.15),
+                            color: LeaderboardPodium.medalGradientForRank(rank)
+                                .last
+                                .withValues(alpha: 0.20),
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -131,19 +134,18 @@ class PrestigeTrophySheet extends StatelessWidget {
                               vertical: 2.h,
                             ),
                             decoration: BoxDecoration(
-                              gradient: rank == 1
-                                  ? const LinearGradient(
-                                      colors: AppColors.goldGradient,
+                              gradient: rank >= 1 && rank <= 3
+                                  ? LinearGradient(
+                                      colors:
+                                          LeaderboardPodium.medalGradientForRank(
+                                            rank,
+                                          ),
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                     )
                                   : null,
-                              color: rank == 1
+                              color: rank >= 1 && rank <= 3
                                   ? null
-                                  : rank == 2
-                                  ? const Color(0xFF475569)
-                                  : rank == 3
-                                  ? const Color(0xFFC2410C)
                                   : AppColors.indigo600,
                               borderRadius: BorderRadius.circular(8.r),
                             ),
@@ -152,16 +154,9 @@ class PrestigeTrophySheet extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 11.sp,
                                 fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                                shadows: rank == 1
-                                    ? const [
-                                        Shadow(
-                                          color: AppColors.goldShadow,
-                                          offset: Offset(0, 1),
-                                          blurRadius: 2,
-                                        ),
-                                      ]
-                                    : null,
+                                color: LeaderboardPodium.medalForegroundForRank(
+                                  rank,
+                                ),
                               ),
                             ),
                           ),
