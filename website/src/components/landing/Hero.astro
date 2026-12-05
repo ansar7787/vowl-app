@@ -14,13 +14,12 @@ import { SITE } from '../../data/site';
       </div>
 
       <h1>
-        Practice Real English Every Day With <span class="hero-accent">100 Games &amp; 1v1 Duels</span>
+        Speak Real English With <span class="hero-accent">100 Games &amp; 1v1 Duels</span>
       </h1>
 
       <p class="hero-subtitle">
-        Build speaking confidence, grammar accuracy, vocabulary, and clear pronunciation through
-        short daily lessons. Includes a 58-language offline translator, 6 world accent voices, 10
-        study buddies, and live 1v1 coin matches — free to start.
+        Short daily games for speaking, grammar, and pronunciation — with 58-language offline
+        translation and live 1v1 coin matches.
       </p>
 
       <div class="hero-actions">
@@ -40,7 +39,7 @@ import { SITE } from '../../data/site';
       <ul class="hero-trust-list">
         <li>★ {SITE.playStoreRating.value} Google Play ({SITE.playStoreRating.reviewCount} reviews)</li>
         <li>✓ Free 20,000-level core</li>
-        <li>✓ 58-language offline translator</li>
+        <li>✓ 58 offline languages</li>
         <li>✓ 18 app languages (+ RTL)</li>
       </ul>
     </div>
@@ -112,11 +111,11 @@ import { SITE } from '../../data/site';
   }
 
   .hero-copy h1 {
-    font-size: clamp(2.05rem, 4.1vw, 3.25rem);
+    font-size: clamp(1.75rem, 4.1vw, 3.15rem);
     font-weight: 800;
-    line-height: 1.14;
+    line-height: 1.15;
     letter-spacing: -0.025em;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     color: var(--text-main);
   }
 
@@ -125,11 +124,11 @@ import { SITE } from '../../data/site';
   }
 
   .hero-subtitle {
-    font-size: 1.05rem;
+    font-size: 1.03rem;
     color: var(--text-muted);
-    max-width: 560px;
-    line-height: 1.65;
-    margin-bottom: 24px;
+    max-width: 530px;
+    line-height: 1.58;
+    margin-bottom: 22px;
   }
 
   .hero-actions {
@@ -233,7 +232,7 @@ import { SITE } from '../../data/site';
 
   @media (max-width: 480px) {
     .hero {
-      padding-block: 28px 18px;
+      padding-block: 24px 16px;
     }
 
     .hero-mascot-pill {
@@ -241,6 +240,24 @@ import { SITE } from '../../data/site';
       line-height: 1.3;
       padding: 6px 12px 6px 8px;
       text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .hero-copy h1 {
+      font-size: 1.72rem;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      line-height: 1.52;
+      margin-bottom: 18px;
+    }
+
+    .hero-trust-list {
+      gap: 6px 12px;
+      font-size: 0.8rem;
     }
 
     .hero-actions .btn {
