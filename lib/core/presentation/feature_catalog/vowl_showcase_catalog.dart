@@ -81,36 +81,36 @@ abstract final class VowlShowcaseCatalog {
       ],
     ),
 
-    // ── Slide 2: AI Vision & Camera ─────────────────────────────────────────
+    // ── Slide 2: Offline Tools & 1v1 Duels ──────────────────────────────────
     ShowcaseSlide(
-      title: 'AI Vision & 50+ Languages',
+      title: 'Offline Translator & 1v1 Duels',
       subtitle:
-          'Point your camera at real-world objects or book pages, and translate offline anytime.',
-      heroIcon: LucideIcons.camera,
-      heroTag: 'CAMERA & OFFLINE TOOLS',
+          'Translate across 58 languages offline, save words to your Word Bank, and compete in 1v1 duels.',
+      heroIcon: LucideIcons.languages,
+      heroTag: 'OFFLINE TOOLS & DUELS',
       gradientColors: [Color(0xFF0EA5E9), Color(0xFF2563EB)],
       accentColor: AppColors.blue500,
       highlights: [
         ShowcaseHighlight(
-          icon: LucideIcons.camera,
-          title: 'Photo Vocabulary',
-          subtitle:
-              'Scan everyday objects to learn their English names instantly',
-          tint: Color(0xFF0EA5E9),
-        ),
-        ShowcaseHighlight(
-          icon: LucideIcons.scan,
-          title: 'Scan & Learn',
-          subtitle:
-              'Turn book pages and printed text into interactive study lists',
-          tint: Color(0xFF2563EB),
-        ),
-        ShowcaseHighlight(
           icon: LucideIcons.languages,
-          title: '50+ Languages Offline',
+          title: '58+ Languages Offline',
           subtitle:
               'Translate words and full sentences without needing internet',
           tint: Color(0xFF06B6D4),
+        ),
+        ShowcaseHighlight(
+          icon: LucideIcons.bookmark,
+          title: 'Daily Words & Word Bank',
+          subtitle:
+              'Build lasting vocabulary with curated daily flashcards and audio',
+          tint: Color(0xFF0EA5E9),
+        ),
+        ShowcaseHighlight(
+          icon: LucideIcons.swords,
+          title: '1v1 PvP & Mastery Duels',
+          subtitle:
+              'Challenge players live or sharpen speed in offline AI duels',
+          tint: Color(0xFF2563EB),
         ),
       ],
     ),
@@ -150,9 +150,9 @@ abstract final class VowlShowcaseCatalog {
 
     // ── Slide 4: Progress & Accents ─────────────────────────────────────────
     ShowcaseSlide(
-      title: 'Reports, Accents & Error Journal',
+      title: 'Reports, Accents & Roadmaps',
       subtitle:
-          'Track your weekly progress, review past mistakes at your own pace, and tune your ear to global accents.',
+          'Track your weekly progress, climb 200-level XP maps, and tune your ear to global accents.',
       heroIcon: LucideIcons.barChart2,
       heroTag: 'PROGRESS & ACCENTS',
       gradientColors: [Color(0xFF10B981), Color(0xFF0D9488)],
@@ -166,10 +166,10 @@ abstract final class VowlShowcaseCatalog {
           tint: Color(0xFF10B981),
         ),
         ShowcaseHighlight(
-          icon: LucideIcons.refreshCw,
-          title: 'Review Mistake Journal',
+          icon: LucideIcons.map,
+          title: '200-Level XP Roadmap',
           subtitle:
-              'Replay and practice words and questions you missed earlier',
+              'Unlock 3-star milestones and track mastery across all 9 pillars',
           tint: Color(0xFF14B8A6),
         ),
         ShowcaseHighlight(

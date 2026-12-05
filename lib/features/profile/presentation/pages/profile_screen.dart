@@ -50,7 +50,7 @@ class _LocalPalette {
 /// - Hero Passport Card with User Avatar & Equipped Mascot Companion.
 /// - Floating Quick-Action HUD for Treasury, Daily Streak, and VIP Gift Claim.
 /// - Fluid 3-Tab Segmented Controller:
-///   1. ⚔️ Journey & Arena (PvP Combat record, Bento XP/Level stats, Learning Report, Review Mistakes).
+///   1. ⚔️ Journey & Arena (PvP Combat record, Bento XP/Level stats, Learning Report).
 ///   2. 🏆 Hall of Fame (Badge Collection progress, 3D Badges, Direct Trophy Room link).
 ///   3. 💎 Vault & Rewards (Ambassador Referral Code, Store, Premium perks).
 class ProfileScreen extends StatefulWidget {

@@ -134,7 +134,7 @@ void main() {
         );
 
         // No modal sheet shown during first 3 scans
-        expect(find.text('DAILY SCANS USED (3/3)'), findsNothing);
+        expect(find.text('DAILY QUOTA USED (3/3)'), findsNothing);
       },
     );
 
@@ -182,7 +182,7 @@ void main() {
       expect(successCount, equals(3));
 
       // Monetization modal is displayed!
-      expect(find.text('DAILY SCANS USED (3/3)'), findsOneWidget);
+      expect(find.text('DAILY QUOTA USED (3/3)'), findsOneWidget);
       expect(find.text('Watch Ad (+1 Bonus)'), findsOneWidget);
     });
 
@@ -227,7 +227,7 @@ void main() {
           await MlMonetizationController.getUsedDailyScans('premium_test'),
           equals(0),
         );
-        expect(find.text('DAILY SCANS USED (3/3)'), findsNothing);
+        expect(find.text('DAILY QUOTA USED (3/3)'), findsNothing);
       },
     );
 

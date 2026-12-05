@@ -11,19 +11,19 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/premium/presentation/pages/premium_screen.dart';
 
-/// Unified monetization gate for ALL ML Kit features.
+/// Unified monetization gate for premium-assisted learning features.
 ///
 /// Supports both hard-gated features and high-retention Freemium Daily Quotas
-/// (e.g. 3 free daily camera scans per feature). Free users can experience the
+/// (e.g. 3 free daily uses per feature). Free users can experience the
 /// full value before hitting a monetization gate, while Premium users enjoy
 /// 100% unlimited daily usage with zero ads.
 class MlMonetizationController {
-  /// Attempts to use an ML feature, gating behind ads for free users.
+  /// Attempts to use a gated learning feature, showing ads or Premium upsell for free users.
   ///
   /// When [featureKey] and [freeDailyLimit] are provided, grants [freeDailyLimit]
   /// free uses per calendar day (resetting at midnight). Once the quota is
   /// exhausted (attempt 4+), displays the monetization gate offering Rewarded
-  /// Ads (+1 bonus scan) or Vowl Premium.
+  /// Ads (+1 bonus use) or Vowl Premium.
   ///
   /// Premium users always bypass immediately with zero ads.
   static Future<void> attemptFeature(
@@ -87,7 +87,7 @@ class MlMonetizationController {
         ? context.tr(
             'translation.daily_quota_title',
             args: [freeDailyLimit.toString(), freeDailyLimit.toString()],
-            fallback: 'DAILY SCANS USED ($freeDailyLimit/$freeDailyLimit)',
+            fallback: 'DAILY QUOTA USED ($freeDailyLimit/$freeDailyLimit)',
           )
         : featureTitle;
     final subtitle = isQuotaExhausted
@@ -95,7 +95,7 @@ class MlMonetizationController {
             'translation.daily_quota_desc',
             args: [freeDailyLimit.toString()],
             fallback:
-                'You’ve used your $freeDailyLimit free daily scans! Watch 1 quick ad for a bonus scan, or get Unlimited Scans with Vowl Premium.',
+                'You’ve used your $freeDailyLimit free daily uses! Watch 1 quick ad for a bonus use, or get Unlimited Access with Vowl Premium.',
           )
         : featureSubtitle;
 

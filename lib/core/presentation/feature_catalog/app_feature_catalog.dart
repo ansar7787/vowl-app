@@ -6,8 +6,8 @@ import 'package:vowl/core/utils/app_router.dart';
 /// Categories grouping the entire Vowl application ecosystem.
 enum FeatureCategory {
   games('100+ Games', LucideIcons.gamepad2, AppColors.indigo500),
-  aiTools('AI & Vision', LucideIcons.sparkles, AppColors.blue500),
-  analytics('Reports & Errors', LucideIcons.barChart2, AppColors.emerald500),
+  aiTools('Tools & Vocab', LucideIcons.sparkles, AppColors.blue500),
+  analytics('Reports & XP', LucideIcons.barChart2, AppColors.emerald500),
   gaming('Boutique & Rank', LucideIcons.trophy, AppColors.amber500),
   voice('Accents & Speech', LucideIcons.mic, AppColors.violet500);
 

@@ -191,7 +191,7 @@ void main() {
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
 
-      expect(find.text('AI Vision & 50+ Languages'), findsOneWidget);
+      expect(find.text('Offline Translator & 1v1 Duels'), findsOneWidget);
       expect(find.text('Step 2 of 4'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
