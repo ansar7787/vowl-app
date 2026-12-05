@@ -176,6 +176,7 @@ void main() {
     when(() => mockSoundService.playClick()).thenAnswer((_) async {});
     when(() => mockSoundService.playHint()).thenAnswer((_) async {});
     when(() => mockSoundService.stopAudio()).thenAnswer((_) async {});
+    when(() => mockSoundService.stopTts()).thenAnswer((_) async {});
 
     when(() => mockTtsService.stop()).thenAnswer((_) async {});
     when(
@@ -687,16 +688,20 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('26. respects level 1 game briefing dialog on first run', (
-      tester,
-    ) async {
-      SharedPreferences.setMockInitialValues({
-        'has_seen_briefing_tenseMastery': false,
-      });
+    testWidgets(
+      '26. opens on-demand game briefing layer when info button is tapped on level 1',
+      (tester) async {
+        await pumpTenseMasteryScreen(tester, level: 1);
+        expect(find.byType(GameBriefingLayer), findsNothing);
 
-      await pumpTenseMasteryScreen(tester, level: 1);
-      expect(find.byType(GameBriefingLayer), findsOneWidget);
-    });
+        final infoBtn = find.byIcon(Icons.info_outline_rounded);
+        expect(infoBtn, findsOneWidget);
+        await tester.tap(infoBtn);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(GameBriefingLayer), findsOneWidget);
+      },
+    );
 
     testWidgets(
       '27. renders CONFIRM TENSE action button with standard text without buzzwords',

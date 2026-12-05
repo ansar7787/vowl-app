@@ -9,6 +9,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/praise_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/auth/domain/usecases/update_user_coins.dart';
@@ -19,18 +20,18 @@ import 'package:vowl/features/auth/domain/usecases/update_user_coins.dart';
 /// ladder earcons (1.00x -> 1.12x -> 1.25x), and 10-coin reward economy.
 class SnapQuizDialog extends StatefulWidget {
   final List<GameQuest> quests;
-  final String title;
+  final String? title;
 
   const SnapQuizDialog({
     super.key,
     required this.quests,
-    this.title = 'SNAP CHALLENGE',
+    this.title,
   });
 
   static Future<void> show(
     BuildContext context, {
     required List<GameQuest> quests,
-    String title = 'SNAP CHALLENGE',
+    String? title,
   }) {
     return showDialog<void>(
       context: context,
@@ -130,10 +131,17 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
 
         // Authoritatively persist 10 coins into user economy
         if (di.sl.isRegistered<UpdateUserCoins>()) {
+          final resolvedTitle =
+              widget.title ??
+              context.tr('snap_quiz.default_title', fallback: 'SNAP CHALLENGE');
           di.sl<UpdateUserCoins>().call(
             UpdateUserCoinsParams(
               amountChange: 10,
-              title: 'Snap Challenge: ${widget.title}',
+              title: context.tr(
+                'snap_quiz.coin_history_title',
+                args: [resolvedTitle],
+                fallback: 'Snap Challenge: $resolvedTitle',
+              ),
               isEarned: true,
             ),
           );
@@ -234,7 +242,10 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
 
         // Header Title
         Text(
-          'CHALLENGE MASTERED!',
+          context.tr(
+            'snap_quiz.challenge_mastered',
+            fallback: 'CHALLENGE MASTERED!',
+          ),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'Outfit',
@@ -249,8 +260,15 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
         // Performance Subtitle
         Text(
           perfect
-              ? 'Flawless 3/3 Mastery! 🎯'
-              : '${3 - _mistakesMade}/3 Questions Correct!',
+              ? context.tr(
+                  'snap_quiz.flawless_mastery',
+                  fallback: 'Flawless 3/3 Mastery! 🎯',
+                )
+              : context.tr(
+                  'snap_quiz.score_correct',
+                  args: ['${3 - _mistakesMade}'],
+                  fallback: '${3 - _mistakesMade}/3 Questions Correct!',
+                ),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'Outfit',
@@ -281,7 +299,11 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
               ),
               SizedBox(width: 8.w),
               Text(
-                '+10 COINS ADDED',
+                context.tr(
+                  'snap_quiz.coins_added',
+                  args: ['10'],
+                  fallback: '+10 COINS ADDED',
+                ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 14.sp,
@@ -320,7 +342,10 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
                 SizedBox(width: 8.w),
                 Flexible(
                   child: Text(
-                    'Keep Exploring Scanned Words',
+                    context.tr(
+                      'snap_quiz.keep_exploring',
+                      fallback: 'Keep Exploring Scanned Words',
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -351,7 +376,10 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
               borderRadius: BorderRadius.circular(14.r),
             ),
             child: Text(
-              'Done & Return Home',
+              context.tr(
+                'snap_quiz.done_return_home',
+                fallback: 'Done & Return Home',
+              ),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Outfit',
@@ -387,7 +415,11 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
                 ),
                 SizedBox(width: 8.w),
                 Text(
-                  widget.title,
+                  widget.title ??
+                      context.tr(
+                        'snap_quiz.default_title',
+                        fallback: 'SNAP CHALLENGE',
+                      ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
@@ -448,7 +480,12 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
 
         // Question Prompt
         Text(
-          quest.sentence ?? quest.question ?? 'Select the correct answer:',
+          quest.sentence ??
+              quest.question ??
+              context.tr(
+                'snap_quiz.select_correct_answer',
+                fallback: 'Select the correct answer:',
+              ),
           style: TextStyle(
             fontFamily: 'Outfit',
             fontSize: 17.sp,

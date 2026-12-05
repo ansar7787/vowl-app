@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 /// Instruction banner guiding users to select or adjust the grammatical tense.
 class TenseMasteryInstruction extends StatelessWidget {
@@ -16,23 +17,28 @@ class TenseMasteryInstruction extends StatelessWidget {
     this.instruction,
   });
 
-  String get _displayInstruction {
+  String _resolveInstruction(BuildContext context) {
+    final fallback = context.tr(
+      'tense_mastery.select_correct_tense',
+      fallback: 'Select the correct tense',
+    );
     final text = instruction?.trim();
     if (text == null || text.isEmpty) {
-      return "Select the correct tense";
+      return fallback;
     }
     // Normalize legacy/buzzwordy prompts if present
     final lower = text.toLowerCase();
     if (lower.contains("timeline") || lower.contains("shift through time")) {
-      return "Select the correct tense";
+      return fallback;
     }
     return text;
   }
 
   @override
   Widget build(BuildContext context) {
+    final displayInstruction = _resolveInstruction(context);
     return Semantics(
-      label: _displayInstruction,
+      label: displayInstruction,
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 20.w),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
@@ -52,7 +58,7 @@ class TenseMasteryInstruction extends StatelessWidget {
             SizedBox(width: 8.w),
             Flexible(
               child: Text(
-                _displayInstruction,
+                displayInstruction,
                 textAlign: TextAlign.center,
                 softWrap: true,
                 style: TextStyle(

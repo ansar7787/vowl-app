@@ -221,7 +221,7 @@
         <p>Click any <strong>⬜ Pending</strong> button to mark it <strong>✅ Fixed</strong>. Saved automatically in your browser.</p>
       </div>
       <div class="score-pill">
-        <strong>6.8 / 10 → 9.6 / 10</strong>
+        <strong>7.3 / 10 → 9.6 / 10</strong>
         <span>Current → Target Score</span>
       </div>
     </div>
@@ -278,11 +278,11 @@
     const SCORECARD = [
       { id: "ROW-1", title: "Features (Breadth)", score: "9.0 / 10", bad: "8 of 9 pillars skip Learn/Practice phase; no global Mistake Review Hub yet.", path10: "Ship Mistake Hub (FIX-3.2) + roll out Learn/Practice phase to Grammar & Speaking (FIX-3.4)." },
       { id: "ROW-2", title: "Useful Features (Learning)", score: "7.0 / 10", bad: "No CEFR level test; naive tutor; no missed-question replay.", path10: "Add 60s placement check (FIX-2.3) + local SM-2 spaced repetition & Mistake Hub (FIX-3.2)." },
-      { id: "ROW-3", title: "Architecture", score: "6.5 / 10", bad: "1 MiB doc risk; 9 duplicated BLoCs; static lastEarnedStars hack.", path10: "Slim leaderboard_cache (FIX-1.2), subcollections/bitsets (FIX-3.3), 1 generic QuestSessionBloc (FIX-4.2)." },
-      { id: "ROW-4", title: "Code Quality", score: "6.0 / 10", bad: "25+ god-files (1,360–2,950 lines) & hardcoded English strings.", path10: "Wrap all raw strings in context.tr (FIX-1.4) + split >1,350-line files under 400 lines (FIX-4.1)." },
+      { id: "ROW-3", title: "Architecture", score: "7.0 / 10", bad: "1 MiB users doc risk; 9 duplicated BLoCs; static lastEarnedStars hack.", path10: "Compact users/{uid} via subcollections/bitsets (FIX-3.3) + 1 generic QuestSessionBloc (FIX-4.2)." },
+      { id: "ROW-4", title: "Code Quality", score: "6.8 / 10", bad: "25+ god-files (1,360–2,950 lines) & 9 duplicated game BLoCs.", path10: "Split top >1,350-line files under 400 lines (FIX-4.1) & merge game BLoCs (FIX-4.2)." },
       { id: "ROW-5", title: "Design / UI", score: "8.0 / 10", bad: "Strong visual themes & mascot, but Home & Profile are cluttered.", path10: "1 primary CTA per viewport & move secondary promos into sheets (FIX-2.4)." },
       { id: "ROW-6", title: "User Experience (UX)", score: "6.0 / 10", bad: "Hard login wall before Level 1 + too many early gates & tokens.", path10: "Try-Before-Signup guest flow (FIX-2.1) + 48h/5-level honeymoon (FIX-2.2)." },
-      { id: "ROW-7", title: "Security, Cost & Scale", score: "5.0 / 10", bad: "Client-trusted XP/VIP/Arena writes, 2.4M/day scan risk, Store traps.", path10: "Fix manifests & AdMob guard (FIX-1.5), index crons (FIX-1.6), server payouts (FIX-3.3), iOS StoreKit/Apple Sign-In (FIX-4.3)." }
+      { id: "ROW-7", title: "Security, Cost & Scale", score: "6.8 / 10", bad: "Client-trusted XP/VIP/Arena writes, iOS IAP/test-AdMob & StoreKit gaps.", path10: "Server payouts & receipts (FIX-3.3), iOS StoreKit/Apple Sign-In/live AdMob ID (FIX-4.3)." }
     ];
 
     const TASKS = [
@@ -291,7 +291,7 @@
       { id: "FIX-1.5", prio: "p0", tag: "🔴 P0", money: true, title: "Fix Store Policy Permissions, iOS Test AdMob ID & ProductionGuard", files: "AndroidManifest.xml · ios/Runner/Info.plist · production_guard.dart · .env.template", steps: ["Remove unused CAMERA & SCHEDULE_EXACT_ALARM on Android", "Replace iOS test GADApplicationIdentifier with live AdMob App ID", "Remove fake camera/OCR strings in Info.plist", "Assert ADMOB_INTERSTITIAL_* & ADMOB_REWARDED_* in ProductionGuard"] },
       { id: "FIX-1.6", prio: "p0", tag: "🔴 P0", money: false, title: "Stop Cloud Functions 2.4M/Day Read Cost Bomb", files: "functions/index.js (sendStreakReminders & sendWeeklyRankings)", steps: ["Add reminderUtcHour field for 24x fewer hourly reads", "Add weeklyExp + weeklyExpWeekKey index for 1,000x fewer Sunday reads"] },
       { id: "FIX-1.3", prio: "p0", tag: "🔴 P0", money: false, title: "Fix Silent App Check 2s Boot Timeout", files: "lib/main.dart", steps: ["Increase timeout to 5s and schedule background token retry"] },
-      { id: "FIX-4.3", prio: "p0", tag: "🔴 P0 (iOS)", money: true, title: "Fix iOS Apple IAP, Razorpay Ban & Sign in with Apple", files: "in_app_purchase_service.dart · functions/index.js · premium_screen.dart · login_page.dart", steps: ["Return true on Platform.isIOS in shouldUseIAP (never Razorpay on iOS)", "Add Apple receipt verification in validateIAPReceipt + Restore button", "Add sign_in_with_apple to LoginPage"] },
+      { id: "FIX-4.3", prio: "p0", tag: "🔴 P0 (iOS)", money: true, title: "Fix iOS Apple IAP, Live AdMob App ID, Razorpay Ban & Sign in with Apple", files: "in_app_purchase_service.dart · ios/Runner/Info.plist · functions/index.js · premium_screen.dart · login_page.dart", steps: ["Replace Google test GADApplicationIdentifier in Info.plist with live iOS AdMob App ID", "Return true on Platform.isIOS in shouldUseIAP (never Razorpay on iOS)", "Add Apple receipt verification in validateIAPReceipt + Restore button", "Add sign_in_with_apple to LoginPage"] },
 
       { id: "FIX-2.1", prio: "p1", tag: "🟠 P1", money: true, title: "Try-Before-Signup Guest Flow", files: "app_router.dart · features/auth/", steps: ["Let new users play Hatch + Level 1 with Anonymous Auth", "Prompt Google/Email bind right after Level 1 win"] },
       { id: "FIX-2.2", prio: "p1", tag: "🟠 P1", money: true, title: "48-Hour / First-5-Level Honeymoon", files: "toll_gate_helper.dart · ad_service.dart · daily_words_screen.dart", steps: ["Disable Toll Gates & Interstitials when totalLevelsCompleted < 5", "Keep Daily Words 1–10 unlocked in first 48h"] },
@@ -312,8 +312,8 @@
       { id: "FIX-4.4", prio: "p3", tag: "🟢 P3", money: false, title: "Add CI Guardrails for File Size & Missing i18n", files: ".github/", steps: ["Warn on files >600 lines and raw UI English strings"] }
     ];
 
-    const STORAGE_KEY = "vowl_audit_done_v2";
-    const DEFAULT_DONE = ["FIX-1.1"];
+    const STORAGE_KEY = "vowl_audit_done_v7";
+    const DEFAULT_DONE = ["FIX-1.1", "FIX-1.2", "FIX-1.5", "FIX-1.6", "FIX-1.3", "FIX-1.4"];
     const savedRaw = localStorage.getItem(STORAGE_KEY);
     let doneSet = new Set(savedRaw ? JSON.parse(savedRaw) : DEFAULT_DONE);
     let activeFilter = "all";

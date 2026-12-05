@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 /// Interactive timeline slider component for toggling between past, present, and future tenses.
 class TenseMasteryTimelineSlider extends StatefulWidget {
@@ -73,6 +74,18 @@ class _TenseMasteryTimelineSliderState
     }
   }
 
+  String _localizedTense(BuildContext context, String tense) {
+    switch (tense.toLowerCase()) {
+      case 'past':
+        return context.tr('tense_mastery.past', fallback: 'Past');
+      case 'future':
+        return context.tr('tense_mastery.future', fallback: 'Future');
+      case 'present':
+      default:
+        return context.tr('tense_mastery.present', fallback: 'Present');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final sphereWidth = 54.r;
@@ -115,11 +128,23 @@ class _TenseMasteryTimelineSliderState
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: tenses.map((tense) {
                   final isCurrent = widget.currentTense == tense;
+                  final displayTense = _localizedTense(context, tense);
                   return Semantics(
-                    label: '$tense Tense',
+                    label: context.tr(
+                      'tense_mastery.tense_label',
+                      args: [displayTense],
+                      fallback: '$displayTense Tense',
+                    ),
                     hint: isCurrent
-                        ? 'Currently selected'
-                        : 'Double tap to select $tense tense',
+                        ? context.tr(
+                            'tense_mastery.tense_hint_selected',
+                            fallback: 'Currently selected',
+                          )
+                        : context.tr(
+                            'tense_mastery.tense_hint_tap',
+                            args: [displayTense],
+                            fallback: 'Double tap to select $displayTense tense',
+                          ),
                     selected: isCurrent,
                     button: true,
                     excludeSemantics: true,
@@ -177,7 +202,7 @@ class _TenseMasteryTimelineSliderState
                             ),
                             SizedBox(height: 6.h),
                             Text(
-                              tense.toUpperCase(),
+                              displayTense.toUpperCase(),
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
@@ -210,10 +235,16 @@ class _TenseMasteryTimelineSliderState
                 left: leftPos,
                 top: 0,
                 child: Semantics(
-                  label: 'Timeline Slider',
-                  hint:
-                      'Drag left for Past, right for Future, center for Present',
-                  value: widget.currentTense,
+                  label: context.tr(
+                    'tense_mastery.timeline_slider_label',
+                    fallback: 'Timeline Slider',
+                  ),
+                  hint: context.tr(
+                    'tense_mastery.timeline_slider_hint',
+                    fallback:
+                        'Drag left for Past, right for Future, center for Present',
+                  ),
+                  value: _localizedTense(context, widget.currentTense),
                   slider: true,
                   child: GestureDetector(
                     onHorizontalDragStart: (_) {

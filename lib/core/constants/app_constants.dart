@@ -14,7 +14,7 @@ abstract class AppConstants {
 
   /// The total number of levels available across all game modes.
   ///
-  /// Calculation: 100 levels per game mode x ~200 items each (or similar scaling).
+  /// Calculation: 100 game modes x 200 levels each = 20,000 total curriculum levels.
   /// This number should be updated whenever new curriculum content is added.
   static const int totalCurriculumLevels = 20000;
 

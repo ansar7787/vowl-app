@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/features/grammar/presentation/bloc/grammar_bloc.dart';
@@ -46,7 +47,8 @@ class _TenseMasteryScreenState extends State<TenseMasteryScreen>
   int get level => widget.level;
 
   @override
-  String getCompletionTitle(BuildContext context) => 'LEVEL COMPLETE!';
+  String getCompletionTitle(BuildContext context) =>
+      context.tr('tense_mastery.level_complete', fallback: 'LEVEL COMPLETE!');
 
   final ValueNotifier<double> _sliderValue = ValueNotifier(
     0.5,
@@ -485,7 +487,11 @@ class _TenseMasteryScreenState extends State<TenseMasteryScreen>
                                                             ),
                                                             child: Center(
                                                               child: Text(
-                                                                "CONFIRM TENSE",
+                                                                context.tr(
+                                                                  'tense_mastery.confirm_tense',
+                                                                  fallback:
+                                                                      'CONFIRM TENSE',
+                                                                ),
                                                                 style: TextStyle(
                                                                   fontFamily:
                                                                       'Outfit',

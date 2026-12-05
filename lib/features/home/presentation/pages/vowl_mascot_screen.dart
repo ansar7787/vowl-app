@@ -637,17 +637,19 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     String previewEmotion,
   ) {
     final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
-    final buddyName = VowlAssets.getMascotName(buddyKey);
-    final buddyTrait = VowlAssets.getMascotTrait(buddyKey);
+    final buddyName = VowlAssets.getMascotName(buddyKey, context: context);
+    final buddyTrait = VowlAssets.getMascotTrait(buddyKey, context: context);
     final equipped = user.effectiveEquippedAccessories;
 
     Widget buildSlotCard(AccessorySlot slot) {
       final equippedId = equipped[slot];
       final hasItem = VowlAssets.hasAccessory(equippedId);
-      final slotTitle =
-          '${slot.name[0].toUpperCase()}${slot.name.substring(1)}';
+      final slotTitle = context.tr(
+        'vowl_mascot.slot_${slot.name}',
+        fallback: '${slot.name[0].toUpperCase()}${slot.name.substring(1)}',
+      );
       final itemLabel = hasItem
-          ? VowlAssets.getAccessoryName(equippedId!)
+          ? VowlAssets.getAccessoryName(equippedId!, context: context)
           : context.tr('vowl_mascot.slot_empty', fallback: 'Empty');
 
       return GestureDetector(
@@ -1192,7 +1194,10 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                     itemBuilder: (context, index) {
                       final id = accessories[index];
                       final emoji = VowlAssets.accessoryMap[id]!;
-                      final name = VowlAssets.accessoryNames[id]!;
+                      final name = VowlAssets.getAccessoryName(
+                        id,
+                        context: context,
+                      );
                       final price = VowlAssets.accessoryPrices[id]!;
                       final slot = VowlAssets.getAccessorySlot(id);
                       final isOwned = user.vowlOwnedAccessories.contains(id);
@@ -1286,13 +1291,17 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     final canAfford = isOwned || user.coins >= price;
     final isProcessing = processingId == id;
 
-    final trait = VowlAssets.getMascotTrait(id);
+    final trait = VowlAssets.getMascotTrait(id, context: context);
     final statusLabel = isSelected
         ? context.tr('vowl_mascot.equipped_status', fallback: 'Equipped')
         : isOwned
         ? context.tr('vowl_mascot.owned_label', fallback: 'SELECT')
         : (canAfford
-              ? '$price coins'
+              ? context.tr(
+                  'vowl_mascot.price_coins_label',
+                  args: ['$price'],
+                  fallback: '$price coins',
+                )
               : context.tr('vowl_mascot.locked_label', fallback: 'Locked'));
 
     // ── Avatar widget ──────────────────────────────────────────────────
@@ -1630,11 +1639,16 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     Color textColor,
   ) {
     final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
-    final mascotName = VowlAssets.getMascotName(buddyKey).toUpperCase();
-    final trait = VowlAssets.getMascotTrait(buddyKey);
+    final mascotName = VowlAssets.getMascotName(
+      buddyKey,
+      context: context,
+    ).toUpperCase();
+    final trait = VowlAssets.getMascotTrait(buddyKey, context: context);
     final equipped = user.effectiveEquippedAccessories;
     final accessoryLabel = equipped.isNotEmpty
-        ? equipped.values.map(VowlAssets.getAccessoryName).join(', ')
+        ? equipped.values
+              .map((id) => VowlAssets.getAccessoryName(id, context: context))
+              .join(', ')
         : context.tr(
             'vowl_mascot.no_accessories',
             fallback: 'No accessories equipped',

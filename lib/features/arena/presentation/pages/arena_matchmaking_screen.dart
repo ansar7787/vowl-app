@@ -12,6 +12,7 @@ import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/arena/presentation/utils/arena_network_helper.dart';
@@ -75,11 +76,14 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
     }
   }
 
-  static const List<String> _statusMessages = [
-    'Finding an opponent...',
-    'Matching skill levels...',
-    'Checking for live players...',
-    'Preparing duel...',
+  static const List<({String key, String fallback})> _statusMessages = [
+    (key: 'arena.finding_opponent', fallback: 'Finding an opponent...'),
+    (key: 'arena.matching_skill_levels', fallback: 'Matching skill levels...'),
+    (
+      key: 'arena.checking_live_players',
+      fallback: 'Checking for live players...',
+    ),
+    (key: 'arena.preparing_duel', fallback: 'Preparing duel...'),
   ];
 
   @override
@@ -128,7 +132,11 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
       if (mounted) {
         CustomSnackBar.show(
           context: context,
-          message: 'Matchmaking failed. Please check your connection and try again!',
+          message: context.tr(
+            'arena.matchmaking_failed',
+            fallback:
+                'Matchmaking failed. Please check your connection and try again!',
+          ),
           type: CustomSnackBarType.error,
         );
         Navigator.of(context).pop();
@@ -339,7 +347,11 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
                               SizedBox(width: 5.w),
                               Flexible(
                                 child: Text(
-                                  'Entry 30 coins · Win 50 coins + 5 XP',
+                                  context.tr(
+                                    'arena.matchmaking_stakes_banner',
+                                    fallback:
+                                        'Entry 30 coins · Win 50 coins + 5 XP',
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -399,7 +411,10 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
                         ),
                       ),
                       child: Text(
-                        'Cancel Matchmaking',
+                        context.tr(
+                          'arena.cancel_matchmaking',
+                          fallback: 'Cancel Matchmaking',
+                        ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,
@@ -467,7 +482,10 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 250),
           child: Text(
-            _statusMessages[_messageIndex],
+            context.tr(
+              _statusMessages[_messageIndex].key,
+              fallback: _statusMessages[_messageIndex].fallback,
+            ),
             key: ValueKey(_messageIndex),
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -489,7 +507,9 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
     Color textPrimary,
     Color textSecondary,
   ) {
-    final rivalName = _session?.opponentName(widget.user.id) ?? 'Challenger';
+    final rivalName =
+        _session?.opponentName(widget.user.id) ??
+        context.tr('arena.default_challenger', fallback: 'Challenger');
     final rivalPhoto = _session?.opponentPhotoUrl(widget.user.id);
     final myName = _session?.myName(widget.user.id) ?? widget.user.safeDisplayName;
     final myPhoto = _session?.myPhotoUrl(widget.user.id) ?? widget.user.photoUrl;
@@ -516,7 +536,7 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
             ),
           ),
           child: Text(
-            '7-Round Match',
+            context.tr('arena.seven_round_match', fallback: '7-Round Match'),
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 12.sp,
@@ -604,43 +624,64 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
                 children: [
                   _disciplineChip(
                     icon: LucideIcons.zap,
-                    label: 'R1 Snap',
+                    label: context.tr(
+                      'arena.round_chip_snap',
+                      fallback: 'R1 Snap',
+                    ),
                     color: AppColors.indigo500,
                     isDark: isDark,
                   ),
                   _disciplineChip(
                     icon: LucideIcons.keyboard,
-                    label: 'R2 Type',
+                    label: context.tr(
+                      'arena.round_chip_type',
+                      fallback: 'R2 Type',
+                    ),
                     color: AppColors.emerald500,
                     isDark: isDark,
                   ),
                   _disciplineChip(
                     icon: LucideIcons.checkSquare,
-                    label: 'R3 Judge',
+                    label: context.tr(
+                      'arena.round_chip_judge',
+                      fallback: 'R3 Judge',
+                    ),
                     color: AppColors.blue500,
                     isDark: isDark,
                   ),
                   _disciplineChip(
                     icon: LucideIcons.puzzle,
-                    label: 'R4 Build',
+                    label: context.tr(
+                      'arena.round_chip_build',
+                      fallback: 'R4 Build',
+                    ),
                     color: AppColors.violet500,
                     isDark: isDark,
                   ),
                   _disciplineChip(
                     icon: LucideIcons.target,
-                    label: 'R5 Error',
+                    label: context.tr(
+                      'arena.round_chip_error',
+                      fallback: 'R5 Error',
+                    ),
                     color: AppColors.rose500,
                     isDark: isDark,
                   ),
                   _disciplineChip(
                     icon: LucideIcons.helpCircle,
-                    label: 'R6 MCQ',
+                    label: context.tr(
+                      'arena.round_chip_mcq',
+                      fallback: 'R6 MCQ',
+                    ),
                     color: AppColors.teal500,
                     isDark: isDark,
                   ),
                   _disciplineChip(
                     icon: LucideIcons.award,
-                    label: 'R7 Spell',
+                    label: context.tr(
+                      'arena.round_chip_spell',
+                      fallback: 'R7 Spell',
+                    ),
                     color: AppColors.amber500,
                     isDark: isDark,
                   ),
@@ -648,7 +689,10 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
               ),
               SizedBox(height: 5.h),
               Text(
-                '7 rounds · Easy to Hard',
+                context.tr(
+                  'arena.seven_rounds_difficulty',
+                  fallback: '7 rounds · Easy to Hard',
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -669,7 +713,11 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 200),
             child: Text(
-              'Starting in $_countdownNumber...',
+              context.tr(
+                'arena.starting_in',
+                args: ['$_countdownNumber'],
+                fallback: 'Starting in $_countdownNumber...',
+              ),
               key: ValueKey(_countdownNumber),
               style: TextStyle(
                 fontFamily: 'Outfit',

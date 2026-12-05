@@ -1,4 +1,5 @@
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:flutter/material.dart';
 
 class _LocalPalette {
@@ -239,14 +240,36 @@ class VowlAssets {
       mascotMap[key] ?? fallback;
 
   /// Resolves the display name for a mascot [key].
-  static String getMascotName(String key, {String fallback = 'Companion'}) =>
-      mascotNames[key] ?? fallback;
+  static String getMascotName(
+    String key, {
+    BuildContext? context,
+    String? fallback,
+  }) {
+    final resolvedFallback =
+        fallback ??
+        context?.tr('vowl_mascot.companion_fallback', fallback: 'Companion') ??
+        'Companion';
+    return mascotNames[key] ?? resolvedFallback;
+  }
 
   /// Resolves the lore trait for a mascot [key].
   static String getMascotTrait(
     String key, {
-    String fallback = 'Study Buddy',
-  }) => mascotTraits[key] ?? fallback;
+    BuildContext? context,
+    String? fallback,
+  }) {
+    final raw = mascotTraits[key];
+    if (context != null && raw != null) {
+      return context.tr('vowl_mascot.trait_$key', fallback: raw);
+    }
+    if (raw != null) return raw;
+    return fallback ??
+        context?.tr(
+          'vowl_mascot.study_buddy_fallback',
+          fallback: 'Study Buddy',
+        ) ??
+        'Study Buddy';
+  }
 
   /// Resolves the Vowl Coin price for a mascot [key].
   static int getMascotPrice(String key, {int fallback = 800}) =>
@@ -257,8 +280,20 @@ class VowlAssets {
       accessoryMap[key] ?? fallback;
 
   /// Resolves the display name for an accessory [key].
-  static String getAccessoryName(String key, {String fallback = 'Item'}) =>
-      accessoryNames[key] ?? fallback;
+  static String getAccessoryName(
+    String key, {
+    BuildContext? context,
+    String? fallback,
+  }) {
+    final raw = accessoryNames[key];
+    if (context != null && raw != null) {
+      return context.tr('vowl_mascot.acc_$key', fallback: raw);
+    }
+    if (raw != null) return raw;
+    return fallback ??
+        context?.tr('vowl_mascot.item_fallback', fallback: 'Item') ??
+        'Item';
+  }
 
   /// Resolves a buddy key safely to a valid key in [mascotMap].
   static String resolveMascotKey(String? key) =>
