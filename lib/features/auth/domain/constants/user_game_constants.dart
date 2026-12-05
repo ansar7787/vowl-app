@@ -278,4 +278,38 @@ abstract final class UserGameConstants {
     'vocabulary': 1,
     'elitemastery': 1,
   };
+
+  /// Computes the UTC hour (0..23) during which a user with [offsetMinutes]
+  /// experiences local hour 20:00 (used by the hourly streak-reminder job).
+  static int computeReminderUtcHour(int offsetMinutes) =>
+      ((20 - (offsetMinutes / 60).floor()) % 24 + 24) % 24;
+
+  /// Computes the UTC ISO-8601 week key (`YYYY-Www`) and summed XP across
+  /// the UTC Monday..Sunday days of that week from [dailyXpHistory].
+  static ({int weeklyExp, String weekKey}) computeCurrentWeeklyExpSnapshot(
+    Map<String, int> dailyXpHistory, {
+    DateTime? nowUtc,
+  }) {
+    final utc = (nowUtc ?? DateTime.now()).toUtc();
+    final todayUtc = DateTime.utc(utc.year, utc.month, utc.day);
+    final startOfWeek = todayUtc.subtract(
+      Duration(days: todayUtc.weekday - 1),
+    );
+    final thursday = startOfWeek.add(const Duration(days: 3));
+    final firstJanOfIsoYear = DateTime.utc(thursday.year, 1, 1);
+    final isoWeekNumber =
+        (thursday.difference(firstJanOfIsoYear).inDays ~/ 7) + 1;
+    final weekKey =
+        '${thursday.year}-W${isoWeekNumber.toString().padLeft(2, '0')}';
+
+    var weeklyExp = 0;
+    for (var i = 0; i < 7; i++) {
+      final d = startOfWeek.add(Duration(days: i));
+      final key =
+          '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+      weeklyExp += dailyXpHistory[key] ?? 0;
+    }
+
+    return (weeklyExp: weeklyExp, weekKey: weekKey);
+  }
 }

@@ -126,7 +126,6 @@ class LeaderboardRepositoryImpl implements LeaderboardRepository {
           .get()
           .timeout(_kNetworkTimeout);
 
-      final List<Map<String, dynamic>> usersData = [];
       final List<UserEntity> users = [];
       final fetchTime = DateTime.now();
 
@@ -134,19 +133,7 @@ class LeaderboardRepositoryImpl implements LeaderboardRepository {
         try {
           final data = Map<String, dynamic>.from(doc.data());
           data['id'] = (data['id'] as String?) ?? doc.id;
-          final user = UserModel.fromMap(data);
-          users.add(user);
-          usersData.add({
-            'id': data['id'],
-            'displayName': user.safeDisplayName,
-            'photoUrl': data['photoUrl'],
-            'totalExp': data['totalExp'],
-            'currentStreak': data['currentStreak'],
-            'completedLevels': data['completedLevels'],
-            'isPremium': data['isPremium'] ?? false,
-            'previousRank': data['previousRank'],
-            'previousRankWeekKey': data['previousRankWeekKey'],
-          });
+          users.add(UserModel.fromMap(data));
         } catch (e) {
           if (kDebugMode) debugPrint('LeaderboardRepo: Corrupted user doc: $e');
         }

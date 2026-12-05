@@ -579,43 +579,33 @@ exports.sendWeeklyRankings = onSchedule({
   memory: '1GiB',
 }, async (event) => {
   const db = admin.firestore();
+  const nowUtc = new Date();
+  const currentWeekKey = getIsoWeekKey(nowUtc);
 
-  // 1. Paginated retrieval of learners to evaluate this week's active performance (scaled for 100k+ downloads)
+  // 1. Indexed retrieval of top active learners for the current week (eliminates full-collection scan)
+  const snapshot = await db
+    .collection('users')
+    .where('weeklyExpWeekKey', '==', currentWeekKey)
+    .where('weeklyExp', '>', 0)
+    .orderBy('weeklyExp', 'desc')
+    .limit(150)
+    .get();
+
   const activeLearners = [];
-  let lastDoc = null;
-  const BATCH_SIZE = 500;
-  const MAX_EVALUATED = 100000;
-  let totalEvaluated = 0;
-
-  while (totalEvaluated < MAX_EVALUATED) {
-    let query = db
-      .collection('users')
-      .orderBy(admin.firestore.FieldPath.documentId())
-      .limit(BATCH_SIZE);
-    if (lastDoc) {
-      query = query.startAfter(lastDoc);
+  snapshot.docs.forEach((doc) => {
+    const user = doc.data();
+    const weeklyXp = typeof user.weeklyExp === 'number'
+      ? user.weeklyExp
+      : getWeeklyExp(user, nowUtc);
+    if (weeklyXp > 0) {
+      activeLearners.push({
+        id: doc.id,
+        user: user,
+        weeklyXp: weeklyXp,
+        currentStreak: user.currentStreak || 0,
+      });
     }
-    const snapshot = await query.get();
-    if (snapshot.empty) break;
-
-    totalEvaluated += snapshot.docs.length;
-    lastDoc = snapshot.docs[snapshot.docs.length - 1];
-
-    snapshot.docs.forEach((doc) => {
-      const user = doc.data();
-      const weeklyXp = getWeeklyExp(user);
-      if (weeklyXp > 0) {
-        activeLearners.push({
-          id: doc.id,
-          user: user,
-          weeklyXp: weeklyXp,
-          currentStreak: user.currentStreak || 0,
-        });
-      }
-    });
-
-    if (snapshot.docs.length < BATCH_SIZE) break;
-  }
+  });
 
   if (activeLearners.length === 0) return;
 
@@ -626,7 +616,6 @@ exports.sendWeeklyRankings = onSchedule({
   });
 
   const top100 = activeLearners.slice(0, 100);
-  const currentWeekKey = getIsoWeekKey(new Date());
 
   // 1.5 Batch write previousRank and previousRankWeekKey so users can claim weekly rewards!
   const rankBatch = db.batch();
@@ -816,8 +805,9 @@ exports.sendStreakReminders = onSchedule({
 }, async (event) => {
   const db = admin.firestore();
   const nowUtc = new Date();
+  const currentUtcHour = nowUtc.getUTCHours();
 
-  // Paginated query for users with active streaks in batches of 500 (scaled for 100k+ downloads)
+  // Paginated query scoped to users whose 8:00 PM local reminder falls in this UTC hour
   let lastDoc = null;
   const eligibleDocs = [];
   const BATCH_SIZE = 500;
@@ -827,6 +817,7 @@ exports.sendStreakReminders = onSchedule({
   while (totalEvaluated < MAX_EVALUATED) {
     let query = db
       .collection('users')
+      .where('reminderUtcHour', '==', currentUtcHour)
       .where('currentStreak', '>', 0)
       .orderBy('currentStreak')
       .limit(BATCH_SIZE);
@@ -1067,6 +1058,19 @@ function resolveDisplayName(data) {
 }
 
 // Calculates top 50 users server-side to prevent Cache Stampedes on mobile clients.
+// Counts total completed levels across all game types without shipping
+// massive level arrays inside metadata/leaderboard_cache.
+function countCompletedLevels(completedLevels) {
+  if (!completedLevels || typeof completedLevels !== 'object') return 0;
+  let total = 0;
+  for (const levels of Object.values(completedLevels)) {
+    if (Array.isArray(levels)) {
+      total += levels.length;
+    }
+  }
+  return total;
+}
+
 // Runs hourly at minute 0 for active, near-real-time global & weekly competition.
 // Previous rank (daily baseline) is anchored at 00:00 UTC for clean daily +/- movement deltas.
 exports.updateLeaderboardCache = onSchedule('0 * * * *', async (event) => {
@@ -1076,6 +1080,8 @@ exports.updateLeaderboardCache = onSchedule('0 * * * *', async (event) => {
   try {
     const now = new Date();
     const isMidnightUtc = now.getUTCHours() === 0;
+    const currentWeekKey = getIsoWeekKey(now);
+    const prevWeekDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
     const cacheRef = db.collection('metadata').doc('leaderboard_cache');
     const oldCacheSnap = await cacheRef.get();
@@ -1125,8 +1131,10 @@ exports.updateLeaderboardCache = onSchedule('0 * * * *', async (event) => {
         photoUrl: data.photoUrl || null,
         totalExp: data.totalExp || 0,
         currentStreak: data.currentStreak || 0,
-        completedLevels: data.completedLevels || {},
-        dailyXpHistory: data.dailyXpHistory || {},
+        weeklyXp: getWeeklyExp(data, now),
+        previousWeeklyXp: getWeeklyExp(data, prevWeekDate),
+        weeklyExpWeekKey: currentWeekKey,
+        completedCount: countCompletedLevels(data.completedLevels),
         isPremium: isUserPremium,
         currentRank: currentRank,
         previousRank: prevRank,

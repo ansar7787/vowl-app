@@ -410,7 +410,10 @@ service cloud.firestore {
         && request.resource.data.get('dailyDuelsPlayedToday', 0) == 0
         && request.resource.data.get('duelWins', 0) == 0
         && request.resource.data.get('duelLosses', 0) == 0
-        && (!('pendingReferralCode' in request.resource.data) || request.resource.data.pendingReferralCode == null || (request.resource.data.pendingReferralCode is string && request.resource.data.pendingReferralCode.size() <= 30));
+        && (!('pendingReferralCode' in request.resource.data) || request.resource.data.pendingReferralCode == null || (request.resource.data.pendingReferralCode is string && request.resource.data.pendingReferralCode.size() <= 30))
+        && (!('reminderUtcHour' in request.resource.data) || (request.resource.data.reminderUtcHour is int && request.resource.data.reminderUtcHour >= 0 && request.resource.data.reminderUtcHour <= 23))
+        && (!('weeklyExp' in request.resource.data) || (request.resource.data.weeklyExp is int && request.resource.data.weeklyExp >= 0 && request.resource.data.weeklyExp <= request.resource.data.get('totalExp', 0)))
+        && (!('weeklyExpWeekKey' in request.resource.data) || (request.resource.data.weeklyExpWeekKey is string && request.resource.data.weeklyExpWeekKey.size() <= 10));
 
       // UPDATE: Only own document with robust anti-cheat & rate-limit guards.
       // Defensively guards against resource == null (merge writes creating documents)
@@ -434,6 +437,9 @@ service cloud.firestore {
                 && request.resource.data.get('duelLosses', 0) == 0
                 && (!('pendingReferralCode' in request.resource.data) || request.resource.data.pendingReferralCode == null || (request.resource.data.pendingReferralCode is string && request.resource.data.pendingReferralCode.size() <= 30))
                 && (!('claimedBadgeRewards' in request.resource.data) || request.resource.data.claimedBadgeRewards is list)
+                && (!('reminderUtcHour' in request.resource.data) || (request.resource.data.reminderUtcHour is int && request.resource.data.reminderUtcHour >= 0 && request.resource.data.reminderUtcHour <= 23))
+                && (!('weeklyExp' in request.resource.data) || (request.resource.data.weeklyExp is int && request.resource.data.weeklyExp >= 0 && request.resource.data.weeklyExp <= request.resource.data.get('totalExp', 0)))
+                && (!('weeklyExpWeekKey' in request.resource.data) || (request.resource.data.weeklyExpWeekKey is string && request.resource.data.weeklyExpWeekKey.size() <= 10))
               )
             // Existing document update
             : (
@@ -553,6 +559,23 @@ service cloud.firestore {
                 && (
                   !('claimedBadgeRewards' in request.resource.data)
                   || request.resource.data.claimedBadgeRewards is list
+                )
+                // STREAK REMINDER BUCKET & WEEKLY LEADERBOARD PROJECTION INTEGRITY
+                && (
+                  !request.resource.data.diff(resource.data).affectedKeys().hasAny(['reminderUtcHour'])
+                  || (request.resource.data.reminderUtcHour is int && request.resource.data.reminderUtcHour >= 0 && request.resource.data.reminderUtcHour <= 23)
+                )
+                && (
+                  !request.resource.data.diff(resource.data).affectedKeys().hasAny(['weeklyExp'])
+                  || (
+                    request.resource.data.weeklyExp is int
+                    && request.resource.data.weeklyExp >= 0
+                    && request.resource.data.weeklyExp <= request.resource.data.get('totalExp', 0)
+                  )
+                )
+                && (
+                  !request.resource.data.diff(resource.data).affectedKeys().hasAny(['weeklyExpWeekKey'])
+                  || (request.resource.data.weeklyExpWeekKey is string && request.resource.data.weeklyExpWeekKey.size() <= 10)
                 )
               )
         );

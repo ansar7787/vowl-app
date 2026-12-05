@@ -237,6 +237,22 @@ class UserEntity {
   /// Whether this account has completed the one-time WelcomeSetupScreen.
   final bool hasCompletedWelcomeSetup;
 
+  // ---------------------------------------------------------------------------
+  // Slim Leaderboard Cache Summaries (used when dailyXpHistory / completedLevels
+  // are omitted from metadata/leaderboard_cache to stay well under 1 MiB)
+  // ---------------------------------------------------------------------------
+  /// Precomputed weekly XP from `metadata/leaderboard_cache` (nullable on full docs).
+  final int? cachedWeeklyExp;
+
+  /// Precomputed previous-week XP from `metadata/leaderboard_cache`.
+  final int? cachedPreviousWeeklyExp;
+
+  /// ISO-8601 week key matching [cachedWeeklyExp] (e.g. '2026-W49').
+  final String? cachedWeeklyExpWeekKey;
+
+  /// Precomputed completed levels count from `metadata/leaderboard_cache`.
+  final int? cachedCompletedLevelsCount;
+
   /// Creates a [UserEntity] instance.
   const UserEntity({
     required this.id,
@@ -300,6 +316,10 @@ class UserEntity {
     this.translationTargetLang,
     this.ttsVoicePreset,
     this.hasCompletedWelcomeSetup = false,
+    this.cachedWeeklyExp,
+    this.cachedPreviousWeeklyExp,
+    this.cachedWeeklyExpWeekKey,
+    this.cachedCompletedLevelsCount,
   }) : _rawIsPremium = isPremium;
 
   // ---------------------------------------------------------------------------
@@ -324,11 +344,14 @@ class UserEntity {
 
   /// Total number of individual game levels completed.
   int get totalLevelsCompleted {
-    var count = 0;
-    for (final levels in completedLevels.values) {
-      count += levels.length;
+    if (completedLevels.isNotEmpty) {
+      var count = 0;
+      for (final levels in completedLevels.values) {
+        count += levels.length;
+      }
+      return count;
     }
-    return count;
+    return cachedCompletedLevelsCount ?? 0;
   }
 
   /// Whether the Double XP power-up is currently active.
@@ -395,47 +418,77 @@ class UserEntity {
         (lastStreakDate != null && lastStreakDate == todayKey);
   }
 
+  static String _isoWeekKeyUtc(DateTime utcDate) {
+    final midnight = DateTime.utc(utcDate.year, utcDate.month, utcDate.day);
+    final thursday = midnight.add(Duration(days: 4 - midnight.weekday));
+    final firstDayOfYear = DateTime.utc(thursday.year, 1, 1);
+    final dayOfYear = thursday.difference(firstDayOfYear).inDays;
+    final weekNumber = (dayOfYear ~/ 7) + 1;
+    return '${thursday.year}-W${weekNumber.toString().padLeft(2, '0')}';
+  }
+
   /// Computes the total XP earned in the current ISO week (Monday through Sunday)
-  /// by summing entries in [dailyXpHistory] matching the dates of this week.
+  /// by summing entries in [dailyXpHistory] matching the dates of this week,
+  /// or falling back to slim `leaderboard_cache` summaries when omitted.
   /// Automatically rolls over to 0 on Monday 00:00 UTC without database wipes.
   int get currentWeeklyExp {
-    if (dailyXpHistory.isEmpty) return 0;
     final now = DateTime.now().toUtc();
-    final daysSinceMonday = (now.weekday - 1) % 7;
-    final monday = DateTime.utc(
-      now.year,
-      now.month,
-      now.day,
-    ).subtract(Duration(days: daysSinceMonday));
-    var sum = 0;
-    for (int i = 0; i < 7; i++) {
-      final day = monday.add(Duration(days: i));
-      final key =
-          '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
-      sum += dailyXpHistory[key] ?? 0;
+    if (dailyXpHistory.isNotEmpty) {
+      final daysSinceMonday = (now.weekday - 1) % 7;
+      final monday = DateTime.utc(
+        now.year,
+        now.month,
+        now.day,
+      ).subtract(Duration(days: daysSinceMonday));
+      var sum = 0;
+      for (int i = 0; i < 7; i++) {
+        final day = monday.add(Duration(days: i));
+        final key =
+            '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+        sum += dailyXpHistory[key] ?? 0;
+      }
+      return sum;
     }
-    return sum;
+    if (cachedWeeklyExp != null) {
+      final curKey = _isoWeekKeyUtc(now);
+      if (cachedWeeklyExpWeekKey == null || cachedWeeklyExpWeekKey == curKey) {
+        return cachedWeeklyExp!;
+      }
+    }
+    return 0;
   }
 
   /// Computes the total XP earned in the previous ISO week (Monday through Sunday)
-  /// by summing entries in [dailyXpHistory] matching the dates of that week.
+  /// by summing entries in [dailyXpHistory] matching the dates of that week,
+  /// or falling back to slim `leaderboard_cache` summaries when omitted.
   int get previousWeeklyExp {
-    if (dailyXpHistory.isEmpty) return 0;
     final now = DateTime.now().toUtc();
-    final daysSinceMonday = (now.weekday - 1) % 7;
-    final prevMonday = DateTime.utc(
-      now.year,
-      now.month,
-      now.day,
-    ).subtract(Duration(days: daysSinceMonday + 7));
-    var sum = 0;
-    for (int i = 0; i < 7; i++) {
-      final day = prevMonday.add(Duration(days: i));
-      final key =
-          '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
-      sum += dailyXpHistory[key] ?? 0;
+    if (dailyXpHistory.isNotEmpty) {
+      final daysSinceMonday = (now.weekday - 1) % 7;
+      final prevMonday = DateTime.utc(
+        now.year,
+        now.month,
+        now.day,
+      ).subtract(Duration(days: daysSinceMonday + 7));
+      var sum = 0;
+      for (int i = 0; i < 7; i++) {
+        final day = prevMonday.add(Duration(days: i));
+        final key =
+            '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+        sum += dailyXpHistory[key] ?? 0;
+      }
+      return sum;
     }
-    return sum;
+    final curKey = _isoWeekKeyUtc(now);
+    final prevKey = _isoWeekKeyUtc(now.subtract(const Duration(days: 7)));
+    if (cachedWeeklyExpWeekKey == prevKey && cachedWeeklyExp != null) {
+      return cachedWeeklyExp!;
+    }
+    if ((cachedWeeklyExpWeekKey == null || cachedWeeklyExpWeekKey == curKey) &&
+        cachedPreviousWeeklyExp != null) {
+      return cachedPreviousWeeklyExp!;
+    }
+    return 0;
   }
 
   // ---------------------------------------------------------------------------
@@ -637,6 +690,10 @@ class UserEntity {
     Object? appLocale = _absent,
     Object? translationTargetLang = _absent,
     Object? ttsVoicePreset = _absent,
+    Object? cachedWeeklyExp = _absent,
+    Object? cachedPreviousWeeklyExp = _absent,
+    Object? cachedWeeklyExpWeekKey = _absent,
+    Object? cachedCompletedLevelsCount = _absent,
   }) {
     return UserEntity(
       id: id,
@@ -748,6 +805,18 @@ class UserEntity {
       ttsVoicePreset: identical(ttsVoicePreset, _absent)
           ? this.ttsVoicePreset
           : ttsVoicePreset as String?,
+      cachedWeeklyExp: identical(cachedWeeklyExp, _absent)
+          ? this.cachedWeeklyExp
+          : cachedWeeklyExp as int?,
+      cachedPreviousWeeklyExp: identical(cachedPreviousWeeklyExp, _absent)
+          ? this.cachedPreviousWeeklyExp
+          : cachedPreviousWeeklyExp as int?,
+      cachedWeeklyExpWeekKey: identical(cachedWeeklyExpWeekKey, _absent)
+          ? this.cachedWeeklyExpWeekKey
+          : cachedWeeklyExpWeekKey as String?,
+      cachedCompletedLevelsCount: identical(cachedCompletedLevelsCount, _absent)
+          ? this.cachedCompletedLevelsCount
+          : cachedCompletedLevelsCount as int?,
     );
   }
 
@@ -828,7 +897,11 @@ class UserEntity {
         other.appLocale == appLocale &&
         other.translationTargetLang == translationTargetLang &&
         other.ttsVoicePreset == ttsVoicePreset &&
-        other.hasCompletedWelcomeSetup == hasCompletedWelcomeSetup;
+        other.hasCompletedWelcomeSetup == hasCompletedWelcomeSetup &&
+        other.cachedWeeklyExp == cachedWeeklyExp &&
+        other.cachedPreviousWeeklyExp == cachedPreviousWeeklyExp &&
+        other.cachedWeeklyExpWeekKey == cachedWeeklyExpWeekKey &&
+        other.cachedCompletedLevelsCount == cachedCompletedLevelsCount;
   }
 
   @override
@@ -902,6 +975,10 @@ class UserEntity {
       translationTargetLang,
       ttsVoicePreset,
       hasCompletedWelcomeSetup,
+      cachedWeeklyExp,
+      cachedPreviousWeeklyExp,
+      cachedWeeklyExpWeekKey,
+      cachedCompletedLevelsCount,
     ]);
     return Object.hash(h1, h2, h3);
   }

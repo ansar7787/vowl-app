@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vowl/features/auth/data/models/user_model.dart';
+import 'package:vowl/features/leaderboard/domain/utils/weekly_league_reward_helper.dart';
 
 void main() {
   group('UserModel displayName sanitization', () {
@@ -192,5 +193,48 @@ void main() {
       expect(copy.previousStreak, 12);
       expect(copy.lastStreakDate, '2026-11-13');
     });
+
+    test(
+      'parses slim leaderboard_cache summaries without completedLevels or dailyXpHistory',
+      () {
+        final currentWeekKey = WeeklyLeagueRewardHelper.getCurrentWeekKey();
+        final model = UserModel.fromMap({
+          'id': 'u_cache_1',
+          'displayName': 'Aria',
+          'totalExp': 4500,
+          'currentStreak': 9,
+          'weeklyXp': 320,
+          'previousWeeklyExp': 180,
+          'weeklyExpWeekKey': currentWeekKey,
+          'completedCount': 42,
+        });
+
+        expect(model.totalLevelsCompleted, 42);
+        expect(model.currentWeeklyExp, 320);
+        expect(model.previousWeeklyExp, 180);
+
+        final serialized = model.toMap();
+        expect(serialized.containsKey('weeklyXp'), isFalse);
+        expect(serialized.containsKey('completedCount'), isFalse);
+      },
+    );
+
+    test(
+      'rolls slim cached weeklyXp over to previousWeeklyExp on Monday UTC',
+      () {
+        final prevWeekKey = WeeklyLeagueRewardHelper.getPreviousWeekKey();
+        final model = UserModel.fromMap({
+          'id': 'u_cache_2',
+          'displayName': 'Leo',
+          'weeklyXp': 275,
+          'previousWeeklyExp': 90,
+          'weeklyExpWeekKey': prevWeekKey,
+          'completedCount': 15,
+        });
+
+        expect(model.currentWeeklyExp, 0);
+        expect(model.previousWeeklyExp, 275);
+      },
+    );
   });
 }

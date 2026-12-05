@@ -31,6 +31,22 @@
         { "fieldPath": "isPremium", "order": "ASCENDING" },
         { "fieldPath": "premiumExpiryDate", "order": "ASCENDING" }
       ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "reminderUtcHour", "order": "ASCENDING" },
+        { "fieldPath": "currentStreak", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "weeklyExpWeekKey", "order": "ASCENDING" },
+        { "fieldPath": "weeklyExp", "order": "DESCENDING" }
+      ]
     }
   ],
   "fieldOverrides": []

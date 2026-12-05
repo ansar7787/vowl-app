@@ -117,5 +117,33 @@ void main() {
       );
       expect(LeaderboardRankingHelper.getRankPosition(sorted, null), isNull);
     });
+
+    test(
+      'sortWeekly and sortAllTime rank slim cached users without dailyXpHistory or completedLevels',
+      () {
+        final slimA = UserEntity(
+          id: 'slim_a',
+          email: '',
+          totalExp: 2000,
+          currentStreak: 3,
+          cachedWeeklyExp: 120,
+          cachedCompletedLevelsCount: 10,
+        );
+        final slimB = UserEntity(
+          id: 'slim_b',
+          email: '',
+          totalExp: 1500,
+          currentStreak: 5,
+          cachedWeeklyExp: 340,
+          cachedCompletedLevelsCount: 25,
+        );
+
+        final weekly = LeaderboardRankingHelper.sortWeekly([slimA, slimB]);
+        expect(weekly.map((u) => u.id).toList(), ['slim_b', 'slim_a']);
+
+        final allTime = LeaderboardRankingHelper.sortAllTime([slimA, slimB]);
+        expect(allTime.map((u) => u.id).toList(), ['slim_a', 'slim_b']);
+      },
+    );
   });
 }

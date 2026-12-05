@@ -1319,6 +1319,7 @@ class ArenaRepositoryImpl implements ArenaRepository {
           : rawActivities;
 
       Map<String, int>? updatedDailyXpHistory;
+      ({int weeklyExp, String weekKey})? weeklySnapshot;
       if (isWinner) {
         final rawDailyXp = Map<String, int>.from(
           (userDoc.data()?['dailyXpHistory'] as Map?)?.cast<String, int>() ??
@@ -1337,6 +1338,9 @@ class ArenaRepositoryImpl implements ArenaRepository {
           }
         }
         updatedDailyXpHistory = rawDailyXp;
+        weeklySnapshot = UserGameConstants.computeCurrentWeeklyExpSnapshot(
+          rawDailyXp,
+        );
       }
 
       final now = DateTime.now();
@@ -1362,7 +1366,11 @@ class ArenaRepositoryImpl implements ArenaRepository {
         'coinHistory': updatedHistory,
         'recentActivities': updatedActivities,
         ...updatedDailyXpHistory != null
-            ? {'dailyXpHistory': updatedDailyXpHistory}
+            ? {
+                'dailyXpHistory': updatedDailyXpHistory,
+                'weeklyExp': weeklySnapshot!.weeklyExp,
+                'weeklyExpWeekKey': weeklySnapshot.weekKey,
+              }
             : <String, dynamic>{},
         'lastDuelDate': FieldValue.serverTimestamp(),
         'lastRewardTimestamp': FieldValue.serverTimestamp(),

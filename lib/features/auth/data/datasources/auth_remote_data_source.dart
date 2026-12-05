@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import 'package:google_sign_in/google_sign_in.dart' as gsignin;
 import 'package:vowl/features/auth/data/models/user_model.dart';
+import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -122,8 +123,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     if (map['fcmToken'] == null) {
       map.remove('fcmToken');
     }
+    final tzOffsetMinutes = DateTime.now().timeZoneOffset.inMinutes;
     map['lastRewardTimestamp'] = FieldValue.serverTimestamp();
-    map['timeZoneOffsetMinutes'] = DateTime.now().timeZoneOffset.inMinutes;
+    map['timeZoneOffsetMinutes'] = tzOffsetMinutes;
+    map['reminderUtcHour'] = UserGameConstants.computeReminderUtcHour(
+      tzOffsetMinutes,
+    );
     for (int attempt = 1; attempt <= 3; attempt++) {
       try {
         await _firestore
@@ -321,8 +326,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
       try {
         final map = newUser.toMap();
+        final tzOffsetMinutes = DateTime.now().timeZoneOffset.inMinutes;
         map['lastRewardTimestamp'] = FieldValue.serverTimestamp();
-        map['timeZoneOffsetMinutes'] = DateTime.now().timeZoneOffset.inMinutes;
+        map['timeZoneOffsetMinutes'] = tzOffsetMinutes;
+        map['reminderUtcHour'] = UserGameConstants.computeReminderUtcHour(
+          tzOffsetMinutes,
+        );
         await userDocRef.set(map, SetOptions(merge: true));
       } catch (e, stack) {
         di.sl<AppLogger>().error(
@@ -369,8 +378,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         await user.reload();
       } catch (_) {}
 
+      final tzOffsetMinutes = DateTime.now().timeZoneOffset.inMinutes;
       final updates = <String, dynamic>{
-        'timeZoneOffsetMinutes': DateTime.now().timeZoneOffset.inMinutes,
+        'timeZoneOffsetMinutes': tzOffsetMinutes,
+        'reminderUtcHour': UserGameConstants.computeReminderUtcHour(
+          tzOffsetMinutes,
+        ),
         if (AuthVerificationHelper.isVerifiedUser(user))
           'isEmailVerified': true,
       };

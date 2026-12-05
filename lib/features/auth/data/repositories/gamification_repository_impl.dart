@@ -602,6 +602,8 @@ class GamificationRepositoryImpl
       }
     }
 
+    final weeklySnapshot =
+        UserGameConstants.computeCurrentWeeklyExpSnapshot(dailyHistory);
     final updates = <String, dynamic>{
       'totalExp': userData.totalExp + finalXpIncrease,
       'coins': FieldValue.increment(
@@ -610,6 +612,8 @@ class GamificationRepositoryImpl
       'lastRewardTimestamp': FieldValue.serverTimestamp(),
       'coinHistory': coinHistoryList,
       'dailyXpHistory': dailyHistory,
+      'weeklyExp': weeklySnapshot.weeklyExp,
+      'weeklyExpWeekKey': weeklySnapshot.weekKey,
       'recentActivities': trimmedActivities,
       'completedLevels': completedLevels,
       'unlockedLevels': unlockedLevels,
@@ -1435,12 +1439,16 @@ class GamificationRepositoryImpl
 
         final totalExp = (data['totalExp'] as num?)?.toInt() ?? 0;
 
+        final weeklySnapshot =
+            UserGameConstants.computeCurrentWeeklyExpSnapshot(dailyHistory);
         transaction.update(docRef, {
           'badges': FieldValue.arrayUnion([canonicalId]),
           'claimedBadgeRewards': FieldValue.arrayUnion([canonicalId]),
           'coins': FieldValue.increment(coinReward),
           'totalExp': totalExp + xpReward,
           'dailyXpHistory': dailyHistory,
+          'weeklyExp': weeklySnapshot.weeklyExp,
+          'weeklyExpWeekKey': weeklySnapshot.weekKey,
           'coinHistory': history,
           'recentActivities': trimmedActivities,
           'lastRewardTimestamp': FieldValue.serverTimestamp(),

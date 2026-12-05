@@ -92,6 +92,10 @@ class UserModel extends UserEntity {
     super.translationTargetLang,
     super.ttsVoicePreset,
     super.hasCompletedWelcomeSetup,
+    super.cachedWeeklyExp,
+    super.cachedPreviousWeeklyExp,
+    super.cachedWeeklyExpWeekKey,
+    super.cachedCompletedLevelsCount,
   });
 
   // ---------------------------------------------------------------------------
@@ -190,6 +194,10 @@ class UserModel extends UserEntity {
       ttsVoicePreset: _parseOptionalString(map['ttsVoicePreset']),
       hasCompletedWelcomeSetup:
           (map['hasCompletedWelcomeSetup'] as bool?) ?? false,
+      cachedWeeklyExp: (map['weeklyXp'] as num?)?.toInt(),
+      cachedPreviousWeeklyExp: (map['previousWeeklyExp'] as num?)?.toInt(),
+      cachedWeeklyExpWeekKey: _parseOptionalString(map['weeklyExpWeekKey']),
+      cachedCompletedLevelsCount: (map['completedCount'] as num?)?.toInt(),
     );
   }
 
@@ -270,6 +278,10 @@ class UserModel extends UserEntity {
       translationTargetLang: entity.translationTargetLang,
       ttsVoicePreset: entity.ttsVoicePreset,
       hasCompletedWelcomeSetup: entity.hasCompletedWelcomeSetup,
+      cachedWeeklyExp: entity.cachedWeeklyExp,
+      cachedPreviousWeeklyExp: entity.cachedPreviousWeeklyExp,
+      cachedWeeklyExpWeekKey: entity.cachedWeeklyExpWeekKey,
+      cachedCompletedLevelsCount: entity.cachedCompletedLevelsCount,
     );
   }
 
@@ -449,6 +461,10 @@ class UserModel extends UserEntity {
     Object? appLocale = _absent,
     Object? translationTargetLang = _absent,
     Object? ttsVoicePreset = _absent,
+    Object? cachedWeeklyExp = _absent,
+    Object? cachedPreviousWeeklyExp = _absent,
+    Object? cachedWeeklyExpWeekKey = _absent,
+    Object? cachedCompletedLevelsCount = _absent,
   }) {
     return UserModel(
       id: id,
@@ -559,6 +575,18 @@ class UserModel extends UserEntity {
       ttsVoicePreset: identical(ttsVoicePreset, _absent)
           ? this.ttsVoicePreset
           : ttsVoicePreset as String?,
+      cachedWeeklyExp: identical(cachedWeeklyExp, _absent)
+          ? this.cachedWeeklyExp
+          : cachedWeeklyExp as int?,
+      cachedPreviousWeeklyExp: identical(cachedPreviousWeeklyExp, _absent)
+          ? this.cachedPreviousWeeklyExp
+          : cachedPreviousWeeklyExp as int?,
+      cachedWeeklyExpWeekKey: identical(cachedWeeklyExpWeekKey, _absent)
+          ? this.cachedWeeklyExpWeekKey
+          : cachedWeeklyExpWeekKey as String?,
+      cachedCompletedLevelsCount: identical(cachedCompletedLevelsCount, _absent)
+          ? this.cachedCompletedLevelsCount
+          : cachedCompletedLevelsCount as int?,
     );
   }
 
