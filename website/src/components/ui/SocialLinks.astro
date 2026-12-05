@@ -1,0 +1,78 @@
+---
+import { SITE } from '../../data/site';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['social-links', { 'social-links--compact': compact }]} aria-label="Official Vowl social channels">
+  <a
+    href={SITE.social.youtube}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="social-chip"
+    aria-label="Vowl on YouTube (@VowlEnglishApp)"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M23.498 6.186a2.994 2.994 0 0 0-2.107-2.118C19.532 3.57 12 3.57 12 3.57s-7.532 0-9.391.498A2.994 2.994 0 0 0 .502 6.186C0 8.057 0 12 0 12s0 3.943.502 5.814a2.994 2.994 0 0 0 2.107 2.118C4.468 20.43 12 20.43 12 20.43s7.532 0 9.391-.498a2.994 2.994 0 0 0 2.107-2.118C24 15.943 24 12 24 12s0-3.943-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+    <span>YouTube</span>
+  </a>
+
+  <a
+    href={SITE.social.instagram}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="social-chip"
+    aria-label="Vowl on Instagram (@vowl.app)"
+  >
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+    <span>Instagram</span>
+  </a>
+</div>
+
+<style>
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .social-links--compact {
+    gap: 8px;
+  }
+
+  .social-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card-muted);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .social-links--compact .social-chip {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+
+  .social-chip:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+    color: var(--link);
+  }
+</style>

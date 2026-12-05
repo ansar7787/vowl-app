@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import appIcon from '../../assets/brand/app-icon.webp';
 import ThemeToggle from '../ui/ThemeToggle.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
 import { SITE } from '../../data/site';
 
 interface Props {
@@ -81,6 +82,9 @@ const { minimal = false } = Astro.props;
         <a href="/privacy">Privacy Policy</a>
       </nav>
       <div class="mobile-drawer__footer">
+        <div class="mobile-drawer__social">
+          <SocialLinks compact />
+        </div>
         <a
           href={SITE.playStoreUrl}
           target="_blank"
@@ -295,6 +299,14 @@ const { minimal = false } = Astro.props;
   .mobile-drawer__footer {
     padding-top: 12px;
     border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobile-drawer__social :global(.social-links) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @media (max-width: 900px) {

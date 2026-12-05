@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import appIcon from '../../assets/brand/app-icon.webp';
 import StoreBadge from '../ui/StoreBadge.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
 import { SITE } from '../../data/site';
 ---
 
@@ -19,6 +20,9 @@ import { SITE } from '../../data/site';
         </p>
         <div class="footer-badge">
           <StoreBadge compact />
+        </div>
+        <div class="footer-social">
+          <SocialLinks compact />
         </div>
       </div>
 
@@ -112,6 +116,10 @@ import { SITE } from '../../data/site';
     line-height: 1.65;
     max-width: 360px;
     margin: 14px 0 18px;
+  }
+
+  .footer-badge {
+    margin-bottom: 14px;
   }
 
   .footer-col h3 {

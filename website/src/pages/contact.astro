@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/ui/SocialLinks.astro';
 import { SITE } from '../data/site';
 ---
 
@@ -38,6 +39,11 @@ import { SITE } from '../data/site';
             <strong>Developer Region</strong>
             <span>{SITE.region}</span>
           </div>
+        </div>
+
+        <div class="quick-links">
+          <h3>Follow Vowl</h3>
+          <SocialLinks />
         </div>
 
         <div class="quick-links">
@@ -248,6 +254,7 @@ import { SITE } from '../data/site';
   .quick-links {
     border-top: 1px solid var(--border-subtle);
     padding-top: 20px;
+    margin-top: 20px;
   }
 
   .quick-links h3 {
