@@ -75,63 +75,38 @@ class VowlBuddyBadge extends StatelessWidget {
     final innerMascotSize = mascotSize ?? 18.r;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
-    // Premium Enamel / Glass Gradient (eliminates muddy dark-mode hole & washed-out light mode)
-    final Gradient defaultGradient = isMidnight
-        ? const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF1E293B), Color(0xFF0F172A)],
-          )
-        : (isDark
-              ? LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    const Color(0xFF1E293B).withValues(alpha: 0.95),
-                    const Color(0xFF0F172A).withValues(alpha: 0.95),
-                  ],
-                )
-              // Soft sky-indigo porcelain fill in light mode so pale/icy buddies
-              // (e.g. Crystal Swan, Frost Penguin, Silver Wing) keep crisp edges
-              // instead of washing out on pure white.
-              : const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFFEEF2FF), Color(0xFFE0E7FF)],
-                ));
+    // Clean neutral matte surface matching standard iOS/Discord/Duolingo
+    // companion pins (eliminates flashy gradients and pale-buddy washout).
+    final Color defaultBackgroundColor = isMidnight
+        ? const Color(0xFF161618)
+        : (isDark ? AppColors.slate800 : AppColors.slate100);
 
-    // Refined hairline border that catches light instead of pitch-black harshness
+    // Subtle neutral hairline border instead of glowing colored outlines.
     final BoxBorder defaultBorder = Border.all(
       color: isMidnight
-          ? Colors.white.withValues(alpha: 0.24)
+          ? Colors.white.withValues(alpha: 0.14)
           : (isDark
-                ? Colors.white.withValues(alpha: 0.22)
-                : AppColors.indigo500.withValues(alpha: 0.28)),
-      width: 1.2.r,
+                ? Colors.white.withValues(alpha: 0.14)
+                : Colors.black.withValues(alpha: 0.08)),
+      width: 1.0.r,
     );
 
-    // Luminous brand elevation shadow
+    // Subtle, grounded neutral shadow (no neon color glow).
     final List<BoxShadow> defaultShadow = [
       BoxShadow(
-        color: isDark
-            ? AppColors.indigo500.withValues(alpha: 0.28)
-            : AppColors.indigo500.withValues(alpha: 0.14),
-        blurRadius: 6,
-        offset: const Offset(0, 1.5),
-      ),
-      BoxShadow(
-        color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.06),
-        blurRadius: 3,
+        color: Colors.black.withValues(alpha: isDark ? 0.30 : 0.07),
+        blurRadius: 4,
         offset: const Offset(0, 1),
       ),
     ];
 
+    final hasCustomGradient = gradient != null;
     final badgeDecoration = BoxDecoration(
       shape: BoxShape.circle,
-      color: (gradient != null || backgroundColor != null)
-          ? backgroundColor
-          : null,
-      gradient: backgroundColor != null ? null : (gradient ?? defaultGradient),
+      color: hasCustomGradient
+          ? null
+          : (backgroundColor ?? defaultBackgroundColor),
+      gradient: hasCustomGradient ? gradient : null,
       border: border ?? defaultBorder,
       boxShadow: boxShadow ?? defaultShadow,
     );
@@ -177,6 +152,7 @@ class VowlBuddyBadge extends StatelessWidget {
     Widget badge = Container(
       width: badgeDiameter,
       height: badgeDiameter,
+      clipBehavior: Clip.antiAlias,
       decoration: badgeDecoration,
       child: Center(child: mascotContent),
     );

@@ -349,8 +349,8 @@ class HomeHeroHeader extends StatelessWidget {
 
           // Docked Companion / Buddy Pin (Top-Left) -> opens Mascot
           PositionedDirectional(
-            start: -4.w,
-            top: -4.h,
+            start: -5.w,
+            top: -5.h,
             child: _buildBuddyPin(context, isDark: isDark),
           ),
 
@@ -374,14 +374,18 @@ class HomeHeroHeader extends StatelessWidget {
                     color: rankColor,
                     borderRadius: BorderRadius.circular(10.r),
                     border: Border.all(
-                      color: isDark ? AppColors.slate950 : Colors.white,
-                      width: 1.5,
+                      color: context.isMidnight
+                          ? Colors.black
+                          : (isDark ? AppColors.slate950 : Colors.white),
+                      width: 1.8.r,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: rankColor.withValues(alpha: 0.35),
-                        blurRadius: 6,
-                        offset: const Offset(0, 2),
+                        color: Colors.black.withValues(
+                          alpha: isDark ? 0.30 : 0.08,
+                        ),
+                        blurRadius: 4,
+                        offset: const Offset(0, 1),
                       ),
                     ],
                   ),
@@ -436,11 +440,17 @@ class HomeHeroHeader extends StatelessWidget {
           padding: EdgeInsets.all(4.r),
           color: Colors.transparent,
           child: VowlBuddyBadge(
-            size: 26.r,
-            mascotSize: 20.r,
+            size: 27.r,
+            mascotSize: 18.5.r,
             mascotId: mascotId,
             equippedAccessories: equipped,
-            animate: !VowlMotion.shouldReduceMotion(context),
+            animate: false,
+            border: Border.all(
+              color: context.isMidnight
+                  ? Colors.black
+                  : (isDark ? AppColors.slate950 : Colors.white),
+              width: 1.8.r,
+            ),
           ),
         ),
       ),
