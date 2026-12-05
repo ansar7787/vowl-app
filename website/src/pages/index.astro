@@ -65,6 +65,14 @@ const structuredData = [
       priceCurrency: 'INR',
       availability: 'https://schema.org/InStock',
     },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: SITE.playStoreRating.value,
+      ratingCount: SITE.playStoreRating.reviewCount,
+      reviewCount: SITE.playStoreRating.reviewCount,
+      bestRating: '5',
+      worstRating: '1',
+    },
     description:
       'Free English learning app for speaking, listening, reading, writing, grammar, vocabulary, accent training, and roleplay. Includes 100 games, 20,000 levels, 58-language offline translation, and 1v1 duels.',
   },
@@ -74,7 +82,7 @@ const structuredData = [
     name: 'VOWL',
     url: SITE.domain,
     logo: `${SITE.domain}/icons/icon-512.png`,
-    sameAs: [SITE.playStoreUrl],
+    sameAs: [SITE.playStoreUrl, SITE.social.youtube, SITE.social.instagram],
     contactPoint: {
       '@type': 'ContactPoint',
       email: SITE.supportEmail,
