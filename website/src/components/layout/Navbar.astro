@@ -319,6 +319,13 @@ const { minimal = false } = Astro.props;
     }
   }
 
+  @media (max-width: 768px) {
+    .site-header {
+      position: relative;
+      top: auto;
+    }
+  }
+
   @media (max-width: 640px) {
     .site-header__inner {
       height: 64px;

@@ -66,6 +66,13 @@ const jsonLdList = structuredData
     } catch (_) {
       document.documentElement.setAttribute('data-theme', 'light');
     }
+
+    // Prevent mobile pull-to-refresh from restoring a tiny hero scroll offset
+    window.addEventListener('pageshow', function () {
+      if (!window.location.hash && window.scrollY > 0 && window.scrollY < 110) {
+        window.scrollTo(0, 0);
+      }
+    });
   })();
 </script>
 
