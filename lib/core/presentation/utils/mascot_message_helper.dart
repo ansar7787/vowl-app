@@ -78,6 +78,14 @@ class MascotMessageHelper {
   // ─── Public API ──────────────────────────────────────────────────────────
 
   /// Determines the mascot's emotional display state from current game context.
+  ///
+  /// Production UX rules:
+  /// - `happy` on completion or correct answer
+  /// - `sad` during wrong-answer feedback or game over
+  /// - `worried` when a hint is used or player is on their last life (`<= 1`)
+  /// - `thinking` during AI/loading
+  /// - `closed` when idle > 60s
+  /// - `neutral` otherwise (losing 1 of 3 lives stays encouraging, not permanently sad/worried)
   static VowlMascotState getMascotState({
     required bool isComplete,
     required bool isGameOver,
@@ -85,18 +93,25 @@ class MascotMessageHelper {
     required bool? isCorrect,
     required int lives,
     int maxLives = 3,
+    bool isHintUsed = false,
+    bool isThinking = false,
+    bool isIdle = false,
   }) {
+    if (isThinking) return VowlMascotState.thinking;
+    if (isIdle) return VowlMascotState.closed;
     if (isComplete) return VowlMascotState.happy;
-    if (isGameOver) return VowlMascotState.worried;
+    if (isGameOver) return VowlMascotState.sad;
     if (isAnswered) {
       return isCorrect == true
           ? VowlMascotState.happy
-          : VowlMascotState.thinking;
+          : VowlMascotState.sad;
     }
     // isCorrect can be non-null before isAnswered is set (e.g., mid-transition).
     if (isCorrect == true) return VowlMascotState.happy;
-    if (isCorrect == false) return VowlMascotState.thinking;
-    if (lives < maxLives) return VowlMascotState.worried;
+    if (isCorrect == false) return VowlMascotState.sad;
+    if (isHintUsed || (lives <= 1 && maxLives > 1)) {
+      return VowlMascotState.worried;
+    }
     return VowlMascotState.neutral;
   }
 

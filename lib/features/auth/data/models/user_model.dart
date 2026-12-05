@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 
@@ -63,6 +64,7 @@ class UserModel extends UserEntity {
     super.lastDailyRewardDate,
     super.vowlMascot,
     super.vowlEquippedAccessory,
+    super.vowlEquippedAccessories,
     super.vowlOwnedAccessories,
     super.vowlOwnedMascots,
     super.claimedStreakMilestones,
@@ -148,6 +150,10 @@ class UserModel extends UserEntity {
       lastDailyRewardDate: _parseDateTime(map['lastDailyRewardDate']),
       vowlMascot: map['vowlMascot'] as String?,
       vowlEquippedAccessory: map['vowlEquippedAccessory'] as String?,
+      vowlEquippedAccessories: VowlAssets.parseEquippedAccessories(
+        map['vowlEquippedAccessories'],
+        legacyAccessory: map['vowlEquippedAccessory'] as String?,
+      ),
       vowlOwnedAccessories: _parseStringList(map['vowlOwnedAccessories']),
       vowlOwnedMascots: map['vowlOwnedMascots'] != null
           ? _parseStringList(map['vowlOwnedMascots'])
@@ -236,6 +242,7 @@ class UserModel extends UserEntity {
       lastDailyRewardDate: entity.lastDailyRewardDate,
       vowlMascot: entity.vowlMascot,
       vowlEquippedAccessory: entity.vowlEquippedAccessory,
+      vowlEquippedAccessories: entity.vowlEquippedAccessories,
       vowlOwnedAccessories: entity.vowlOwnedAccessories,
       vowlOwnedMascots: entity.vowlOwnedMascots,
       claimedStreakMilestones: entity.claimedStreakMilestones,
@@ -323,6 +330,10 @@ class UserModel extends UserEntity {
           : null,
       'vowlMascot': vowlMascot,
       'vowlEquippedAccessory': vowlEquippedAccessory,
+      'vowlEquippedAccessories': {
+        for (final entry in vowlEquippedAccessories.entries)
+          entry.key.name: entry.value,
+      },
       'vowlOwnedAccessories': vowlOwnedAccessories,
       'vowlOwnedMascots': vowlOwnedMascots,
       'claimedStreakMilestones': claimedStreakMilestones,
@@ -404,6 +415,7 @@ class UserModel extends UserEntity {
     bool? hasPermanentXPBoost,
     List<String>? vowlOwnedAccessories,
     List<String>? vowlOwnedMascots,
+    Map<AccessorySlot, String>? vowlEquippedAccessories,
     List<Map<String, dynamic>>? recentActivities,
     int? keys,
     int? previousRank,
@@ -468,6 +480,8 @@ class UserModel extends UserEntity {
       hasPermanentXPBoost: hasPermanentXPBoost ?? this.hasPermanentXPBoost,
       vowlOwnedAccessories: vowlOwnedAccessories ?? this.vowlOwnedAccessories,
       vowlOwnedMascots: vowlOwnedMascots ?? this.vowlOwnedMascots,
+      vowlEquippedAccessories:
+          vowlEquippedAccessories ?? this.vowlEquippedAccessories,
       recentActivities: recentActivities ?? this.recentActivities,
       keys: keys ?? this.keys,
       previousRank: previousRank ?? this.previousRank,

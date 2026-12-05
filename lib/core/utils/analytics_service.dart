@@ -116,4 +116,41 @@ class AnalyticsService {
   Future<void> logSelfEvaluation(String evaluation) async {
     await _safeLog('self_evaluation', {'evaluation': evaluation});
   }
+
+  /// Reports that the native in-app review flow was requested.
+  Future<void> logInAppReviewRequested({bool forced = false}) async {
+    await _safeLog('in_app_review_requested', {'forced': forced});
+  }
+
+  /// Reports that the user opened the app store listing to rate or update.
+  Future<void> logStoreListingOpened({required String source}) async {
+    await _safeLog('store_listing_opened', {'source': source});
+  }
+
+  /// Reports when an app update dialog is displayed.
+  Future<void> logAppUpdatePromptShown({
+    required String updateType,
+    required String targetVersion,
+  }) async {
+    await _safeLog('app_update_prompt_shown', {
+      'update_type': updateType,
+      'target_version': targetVersion,
+    });
+  }
+
+  /// Reports when the user taps Update Now on the update dialog.
+  Future<void> logAppUpdateAccepted({
+    required String updateType,
+    required String targetVersion,
+  }) async {
+    await _safeLog('app_update_accepted', {
+      'update_type': updateType,
+      'target_version': targetVersion,
+    });
+  }
+
+  /// Reports when the user dismisses a flexible update dialog.
+  Future<void> logAppUpdateDismissed({required String targetVersion}) async {
+    await _safeLog('app_update_dismissed', {'target_version': targetVersion});
+  }
 }

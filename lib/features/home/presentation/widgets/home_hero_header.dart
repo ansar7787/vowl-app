@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
@@ -99,6 +100,13 @@ class HomeHeroHeader extends StatelessWidget {
 
     final displayName = _resolveDisplayName(context);
     final greeting = _resolveGreeting(context);
+
+    // Pre-warm the user's active buddy + equipped accessories in SVG cache.
+    BuddyAvatar.precache(
+      VowlAssets.resolveMascotKey(user.vowlMascot),
+      emotion: 'happy',
+      equipped: user.effectiveEquippedAccessories,
+    ).catchError((_) {});
 
     Widget header = Padding(
       padding: EdgeInsets.symmetric(vertical: 4.h),
@@ -401,13 +409,13 @@ class HomeHeroHeader extends StatelessWidget {
   /// Docked companion mascot pin displaying the user's active buddy and equipped accessory.
   Widget _buildBuddyPin(BuildContext context, {required bool isDark}) {
     final mascotId = user.vowlMascot ?? 'vowl_prime';
-    final accessoryId = user.vowlEquippedAccessory;
+    final equipped = user.effectiveEquippedAccessories;
     final mascotName = VowlAssets.mascotNames[mascotId] ?? mascotId;
-    final accessoryName = accessoryId != null
-        ? VowlAssets.getAccessoryName(accessoryId)
-        : null;
-    final displayLabel = accessoryName != null
-        ? '$mascotName ($accessoryName)'
+    final accessoryNames = equipped.values
+        .map(VowlAssets.getAccessoryName)
+        .join(', ');
+    final displayLabel = accessoryNames.isNotEmpty
+        ? '$mascotName ($accessoryNames)'
         : mascotName;
 
     return Semantics(
@@ -431,7 +439,7 @@ class HomeHeroHeader extends StatelessWidget {
             size: 26.r,
             mascotSize: 20.r,
             mascotId: mascotId,
-            accessoryId: accessoryId,
+            equippedAccessories: equipped,
             animate: !VowlMotion.shouldReduceMotion(context),
           ),
         ),

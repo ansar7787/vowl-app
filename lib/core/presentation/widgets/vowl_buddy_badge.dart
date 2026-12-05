@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -27,6 +28,9 @@ class VowlBuddyBadge extends StatelessWidget {
 
   /// Explicit accessory key. If omitted, falls back to `AuthBloc.user.vowlEquippedAccessory`.
   final String? accessoryId;
+
+  /// Explicit multi-slot accessory map. Takes precedence over [accessoryId].
+  final Map<AccessorySlot, String>? equippedAccessories;
 
   /// Optional tap callback. When provided, wraps the badge in a [ScaleButton].
   final VoidCallback? onTap;
@@ -53,6 +57,7 @@ class VowlBuddyBadge extends StatelessWidget {
     this.mascotSize,
     this.mascotId,
     this.accessoryId,
+    this.equippedAccessories,
     this.onTap,
     this.animate = false,
     this.backgroundColor,
@@ -86,10 +91,13 @@ class VowlBuddyBadge extends StatelessWidget {
                     const Color(0xFF0F172A).withValues(alpha: 0.95),
                   ],
                 )
+              // Soft sky-indigo porcelain fill in light mode so pale/icy buddies
+              // (e.g. Crystal Swan, Frost Penguin, Silver Wing) keep crisp edges
+              // instead of washing out on pure white.
               : const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Colors.white, Color(0xFFF8FAFC)],
+                  colors: [Color(0xFFEEF2FF), Color(0xFFE0E7FF)],
                 ));
 
     // Refined hairline border that catches light instead of pitch-black harshness
@@ -98,7 +106,7 @@ class VowlBuddyBadge extends StatelessWidget {
           ? Colors.white.withValues(alpha: 0.24)
           : (isDark
                 ? Colors.white.withValues(alpha: 0.22)
-                : AppColors.indigo500.withValues(alpha: 0.22)),
+                : AppColors.indigo500.withValues(alpha: 0.28)),
       width: 1.2.r,
     );
 
@@ -140,86 +148,30 @@ class VowlBuddyBadge extends StatelessWidget {
         size: innerMascotSize,
         mascotId: mascotId,
         accessoryId: accessoryId,
+        equippedAccessories: equippedAccessories,
         state: VowlMascotState.happy,
         useFloatingAnimation: false,
       );
     } else {
       // Standalone/fallback rendering for isolated widget tests without AuthBloc
-      final effectiveMascotId = mascotId ?? 'vowl_prime';
-      final isVowly = effectiveMascotId == 'vowly';
-      final emoji = VowlAssets.getMascotEmoji(effectiveMascotId);
-      final effectiveAccessory = accessoryId;
-
-      Widget baseWidget = isVowly
-          ? Image.asset(
-              VowlAssets.vowlyHappy,
-              width: innerMascotSize,
-              height: innerMascotSize,
-              fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => Text(
-                '🦉',
-                style: TextStyle(fontSize: innerMascotSize * 0.6, height: 1.0),
-              ),
-            )
-          : Text(
-              emoji,
-              style: TextStyle(fontSize: innerMascotSize * 0.6, height: 1.0),
-            );
-
-      if (effectiveAccessory != null && effectiveAccessory.isNotEmpty) {
-        final accessoryEmoji = VowlAssets.getAccessoryEmoji(effectiveAccessory);
-        final slot = VowlAssets.getAccessorySlot(effectiveAccessory);
-
-        Widget overlay;
-        switch (slot) {
-          case AccessorySlot.head:
-            overlay = Positioned(
-              top: -innerMascotSize * 0.16,
-              child: Text(
-                accessoryEmoji,
-                style: TextStyle(fontSize: innerMascotSize * 0.42, height: 1.0),
-              ),
-            );
-            break;
-          case AccessorySlot.neck:
-            overlay = Positioned(
-              bottom: -innerMascotSize * 0.08,
-              child: Text(
-                accessoryEmoji,
-                style: TextStyle(fontSize: innerMascotSize * 0.38, height: 1.0),
-              ),
-            );
-            break;
-          case AccessorySlot.aura:
-            overlay = Positioned(
-              top: -innerMascotSize * 0.08,
-              right: -innerMascotSize * 0.04,
-              child: Text(
-                accessoryEmoji,
-                style: TextStyle(fontSize: innerMascotSize * 0.3, height: 1.0),
-              ),
-            );
-            break;
-          case AccessorySlot.charm:
-            overlay = Positioned(
-              bottom: innerMascotSize * 0.02,
-              right: -innerMascotSize * 0.04,
-              child: Text(
-                accessoryEmoji,
-                style: TextStyle(fontSize: innerMascotSize * 0.34, height: 1.0),
-              ),
-            );
-            break;
-        }
-
-        mascotContent = Stack(
-          alignment: Alignment.center,
-          clipBehavior: Clip.none,
-          children: [baseWidget, overlay],
-        );
+      final effectiveMascotId = VowlAssets.resolveMascotKey(mascotId);
+      final Map<AccessorySlot, String> effectiveEquipped;
+      if (equippedAccessories != null) {
+        effectiveEquipped = equippedAccessories!;
+      } else if (VowlAssets.hasAccessory(accessoryId)) {
+        effectiveEquipped = {
+          VowlAssets.getAccessorySlot(accessoryId!): accessoryId!,
+        };
       } else {
-        mascotContent = baseWidget;
+        effectiveEquipped = const {};
       }
+
+      mascotContent = BuddyAvatar(
+        buddyKey: effectiveMascotId,
+        emotion: 'happy',
+        equipped: effectiveEquipped,
+        size: innerMascotSize,
+      );
     }
 
     Widget badge = Container(

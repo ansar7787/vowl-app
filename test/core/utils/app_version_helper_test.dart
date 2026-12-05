@@ -51,6 +51,7 @@ void main() {
     test('cleanDisplayVersion strips metadata and leading v', () {
       expect(AppVersionHelper.cleanDisplayVersion('v1.2.3'), '1.2.3');
       expect(AppVersionHelper.cleanDisplayVersion('V2.0.0+4'), '2.0.0');
+      expect(AppVersionHelper.cleanDisplayVersion('1.0.7-beta.1+9'), '1.0.7');
       expect(AppVersionHelper.cleanDisplayVersion('1.0.0'), '1.0.0');
       expect(AppVersionHelper.cleanDisplayVersion(''), '0.0.0');
     });

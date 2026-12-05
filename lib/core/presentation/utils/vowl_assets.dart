@@ -35,7 +35,34 @@ enum AccessorySlot {
 /// they must never throw or return null to prevent UI layout crashes.
 @immutable
 class VowlAssets {
-  // ── Mascot emoji map ────────────────────────────────────────────────────
+  // ── Supported buddy emotions ────────────────────────────────────────────
+  static const List<String> supportedEmotions = [
+    'neutral',
+    'happy',
+    'closed',
+    'sad',
+    'worried',
+    'thinking',
+  ];
+
+  /// Previewable expressive emotions shown in the wardrobe emotion switcher.
+  static const List<String> previewEmotions = [
+    'happy',
+    'closed',
+    'sad',
+    'worried',
+    'thinking',
+  ];
+
+  /// Paint order of foreground accessory slots above the buddy SVG.
+  /// (`AccessorySlot.aura` is always painted first, behind the buddy.)
+  static const List<AccessorySlot> slotPaintOrder = [
+    AccessorySlot.neck,
+    AccessorySlot.head,
+    AccessorySlot.charm,
+  ];
+
+  // ── Mascot emoji map (ordered low-to-high by coin price) ────────────────
   static const Map<String, String> mascotMap = {
     'vowl_prime': '🦉',
     'silver_wing': '🦅',
@@ -43,107 +70,106 @@ class VowlAssets {
     'neon_parrot': '🦜',
     'night_bat': '🦇',
     'emerald_peacock': '🦚',
-    'golden_dragon': '🐉',
-    'shadow_wolf': '🐺',
     'frost_penguin': '🐧',
+    'shadow_wolf': '🐺',
+    'golden_dragon': '🐉',
     'cosmic_unicorn': '🦄',
   };
 
-  // ── Vowly image assets ─────────────────────────────────────────────────
-  static const String vowlyHappy = 'assets/images/mascot/vowly_happy.webp';
-  static const String vowlyNeutral = 'assets/images/mascot/vowly_neutral.webp';
-  static const String vowlyThinking =
-      'assets/images/mascot/vowly_thinking.webp';
-  static const String vowlyWorried = 'assets/images/mascot/vowly_worried.webp';
-
-  // ── Mascot display names (Friendly, memorable 1-word character names) ──
+  // ── Mascot display names (Short, natural, memorable names) ────────────────
   static const Map<String, String> mascotNames = {
-    'vowl_prime': 'Barnaby',
-    'silver_wing': 'Zephyr',
+    'vowl_prime': 'Ollie',
+    'silver_wing': 'Sky',
     'crystal_swan': 'Luna',
-    'neon_parrot': 'Echo',
-    'night_bat': 'Nyx',
-    'emerald_peacock': 'Beau',
-    'golden_dragon': 'Blaze',
-    'shadow_wolf': 'Shadow',
-    'frost_penguin': 'Pippin',
-    'cosmic_unicorn': 'Nova',
+    'neon_parrot': 'Rio',
+    'night_bat': 'Bram',
+    'emerald_peacock': 'Bea',
+    'golden_dragon': 'Rex',
+    'shadow_wolf': 'Ash',
+    'frost_penguin': 'Pip',
+    'cosmic_unicorn': 'Star',
   };
 
-  // ── Mascot learning traits ───────────────────────────────────────────────
+  // ── Mascot short tags (2-3 words, plain English) ─────────────────────────
   static const Map<String, String> mascotTraits = {
-    'vowl_prime': 'Wise Guide of English',
-    'silver_wing': 'Swift Master of Reading',
-    'crystal_swan': 'Grace of Pure Grammar',
-    'neon_parrot': 'Echo of Fluent Speech',
-    'night_bat': 'Guardian of Night Study',
-    'emerald_peacock': 'Keeper of Rich Vocabulary',
-    'golden_dragon': 'Spark of Bold Confidence',
-    'shadow_wolf': 'Spirit of Calm Focus',
-    'frost_penguin': 'Champion of Daily Streaks',
-    'cosmic_unicorn': 'Explorer of Boundless Words',
+    'vowl_prime': 'Daily Study Owl',
+    'silver_wing': 'Reading & Speed',
+    'crystal_swan': 'Grammar & Clarity',
+    'neon_parrot': 'Speaking & Flow',
+    'night_bat': 'Night Study',
+    'emerald_peacock': 'Word Builder',
+    'golden_dragon': 'Confidence Boost',
+    'shadow_wolf': 'Deep Focus',
+    'frost_penguin': 'Streak Keeper',
+    'cosmic_unicorn': 'Mastery Goal',
   };
 
-  // ── Mascot prices (Vowl Coins) ────────────────────────────────────────
+  // ── Mascot prices (Balanced for real coin earnings: 10/quest + 50-90/day)
   static const Map<String, int> mascotPrices = {
     'vowl_prime': 0,
     'silver_wing': 0,
     'crystal_swan': 0,
     'neon_parrot': 0,
-    'night_bat': 5000,
-    'emerald_peacock': 10000,
-    'golden_dragon': 20000,
-    'shadow_wolf': 35000,
-    'frost_penguin': 50000,
-    'cosmic_unicorn': 75000,
+    'night_bat': 800,
+    'emerald_peacock': 1500,
+    'frost_penguin': 2500,
+    'shadow_wolf': 4000,
+    'golden_dragon': 6000,
+    'cosmic_unicorn': 8500,
   };
 
-  // ── Accessory emoji map ──────────────────────────────────────────────────
+  // ── Accessory emoji map (ordered low-to-high by coin price) ─────────────
   static const Map<String, String> accessoryMap = {
     'scholar_cap': '🎓',
     'red_scarf': '🧣',
+    'round_glasses': '👓',
+    'bowtie': '🎀',
+    'golden_bell': '🔔',
     'cyber_visor': '🥽',
     'magic_wand': '🪄',
-    'golden_bell': '🔔',
     'frost_aura': '❄️',
     'wind_whistler': '🌪️',
-    'phoenix_wings': '🔥',
     'dragon_gem': '💎',
-    'golden_crown': '👑',
-    'starlight_aura': '✨',
+    'phoenix_wings': '🔥',
     'mystic_amulet': '🧿',
+    'starlight_aura': '✨',
+    'golden_crown': '👑',
   };
 
-  // ── Accessory display names ──────────────────────────────────────────────
+  // ── Accessory display names (Short, natural 2-word names) ───────────────
   static const Map<String, String> accessoryNames = {
-    'scholar_cap': "Scholar's Cap",
-    'red_scarf': 'Crimson Scarf',
-    'cyber_visor': 'Cyber Visor',
-    'magic_wand': 'Arcane Wand',
-    'golden_bell': 'Golden Bell',
-    'frost_aura': 'Frost Aura',
-    'wind_whistler': 'Cyclone Aura',
-    'phoenix_wings': 'Phoenix Fire',
-    'dragon_gem': 'Dragon Gem',
-    'golden_crown': 'Royal Crown',
-    'starlight_aura': 'Starlight Aura',
-    'mystic_amulet': 'Mystic Amulet',
+    'scholar_cap': 'Grad Cap',
+    'red_scarf': 'Red Scarf',
+    'cyber_visor': 'Tech Visor',
+    'magic_wand': 'Star Wand',
+    'golden_bell': 'Gold Bell',
+    'frost_aura': 'Frost Ring',
+    'wind_whistler': 'Wind Aura',
+    'phoenix_wings': 'Flame Wings',
+    'dragon_gem': 'Ruby Gem',
+    'golden_crown': 'Gold Crown',
+    'starlight_aura': 'Star Aura',
+    'mystic_amulet': 'Lucky Charm',
+    'round_glasses': 'Round Glasses',
+    'bowtie': 'Bow Tie',
   };
 
-  // ── Accessory prices (Vowl Coins) ────────────────────────────────────────
+  // ── Accessory prices (Starter 250 -> Week 1-2 650-1200 -> Prestige 6000) ─
   static const Map<String, int> accessoryPrices = {
-    'scholar_cap': 1500,
-    'red_scarf': 2500,
-    'cyber_visor': 4000,
-    'magic_wand': 6000,
-    'golden_bell': 8500,
-    'frost_aura': 12000,
-    'wind_whistler': 15000,
-    'phoenix_wings': 25000,
-    'dragon_gem': 40000,
-    'golden_crown': 65000,
-    'starlight_aura': 85000,
-    'mystic_amulet': 100000,
+    'scholar_cap': 250,
+    'red_scarf': 350,
+    'round_glasses': 450,
+    'bowtie': 650,
+    'golden_bell': 800,
+    'cyber_visor': 1000,
+    'magic_wand': 1200,
+    'frost_aura': 1500,
+    'wind_whistler': 1800,
+    'dragon_gem': 2200,
+    'phoenix_wings': 3000,
+    'mystic_amulet': 3500,
+    'starlight_aura': 4500,
+    'golden_crown': 6000,
   };
 
   // ── Accessory slot classification ────────────────────────────────────────
@@ -160,6 +186,8 @@ class VowlAssets {
     'golden_crown': AccessorySlot.head,
     'starlight_aura': AccessorySlot.aura,
     'mystic_amulet': AccessorySlot.charm,
+    'round_glasses': AccessorySlot.head,
+    'bowtie': AccessorySlot.neck,
   };
 
   /// Resolves the visual equipment slot for an accessory [key].
@@ -192,6 +220,8 @@ class VowlAssets {
     'golden_crown': AppColors.amber500,
     'starlight_aura': _LocalPalette.colorfef08a,
     'mystic_amulet': AppColors.violet500,
+    'round_glasses': AppColors.amber500,
+    'bowtie': _LocalPalette.color6366f1,
   };
 
   // =========================================================================
@@ -215,11 +245,11 @@ class VowlAssets {
   /// Resolves the lore trait for a mascot [key].
   static String getMascotTrait(
     String key, {
-    String fallback = 'Ancient Spirit of Vowl',
+    String fallback = 'Study Buddy',
   }) => mascotTraits[key] ?? fallback;
 
   /// Resolves the Vowl Coin price for a mascot [key].
-  static int getMascotPrice(String key, {int fallback = 5000}) =>
+  static int getMascotPrice(String key, {int fallback = 800}) =>
       mascotPrices[key] ?? fallback;
 
   /// Resolves the emoji for an accessory [key].
@@ -229,6 +259,87 @@ class VowlAssets {
   /// Resolves the display name for an accessory [key].
   static String getAccessoryName(String key, {String fallback = 'Item'}) =>
       accessoryNames[key] ?? fallback;
+
+  /// Resolves a buddy key safely to a valid key in [mascotMap].
+  static String resolveMascotKey(String? key) =>
+      (key != null && mascotMap.containsKey(key)) ? key : 'vowl_prime';
+
+  /// Returns `true` when [key] is a registered accessory in [accessoryMap].
+  static bool hasAccessory(String? key) =>
+      key != null && accessoryMap.containsKey(key);
+
+  /// SVG path for a buddy's neutral pose. Unknown keys fall back to `vowl_prime`.
+  static String mascotSvg(String key) =>
+      'assets/images/mascot/buddies/${resolveMascotKey(key)}.svg';
+
+  /// SVG path for a buddy's [emotion] pose (`neutral`, `happy`, `closed`,
+  /// `sad`, `worried`, `thinking`). Unknown keys/emotions fall back safely.
+  static String mascotEmotionSvg(String key, String emotion) {
+    final safeKey = resolveMascotKey(key);
+    if (emotion == 'neutral' || !supportedEmotions.contains(emotion)) {
+      return mascotSvg(safeKey);
+    }
+    return 'assets/images/mascot/buddies/emotions/${safeKey}_$emotion.svg';
+  }
+
+  /// Positioned 200x200 SVG layer path for an equipped accessory [key].
+  static String accessorySvg(String key) =>
+      'assets/images/mascot/accessories/$key.svg';
+
+  /// Cropped, centered SVG shop icon path for an accessory card.
+  static String accessoryShopIconSvg(String key) =>
+      'assets/images/mascot/accessories/icons/$key.svg';
+
+  /// Equips [accessoryId] into its [AccessorySlot], replacing any item in that slot.
+  static Map<AccessorySlot, String> equipAccessoryInSlot(
+    Map<AccessorySlot, String> current,
+    String accessoryId,
+  ) {
+    if (!hasAccessory(accessoryId)) {
+      return Map<AccessorySlot, String>.unmodifiable(current);
+    }
+    final next = Map<AccessorySlot, String>.from(current);
+    next[getAccessorySlot(accessoryId)] = accessoryId;
+    return Map<AccessorySlot, String>.unmodifiable(next);
+  }
+
+  /// Unequips whatever accessory is currently in [slot].
+  static Map<AccessorySlot, String> unequipSlot(
+    Map<AccessorySlot, String> current,
+    AccessorySlot slot,
+  ) {
+    if (!current.containsKey(slot)) {
+      return Map<AccessorySlot, String>.unmodifiable(current);
+    }
+    final next = Map<AccessorySlot, String>.from(current)..remove(slot);
+    return Map<AccessorySlot, String>.unmodifiable(next);
+  }
+
+  /// Parses Firestore `vowlEquippedAccessories` (`{slotName: accessoryId}`),
+  /// migrating a legacy single [legacyAccessory] into its slot when empty.
+  static Map<AccessorySlot, String> parseEquippedAccessories(
+    dynamic raw, {
+    String? legacyAccessory,
+  }) {
+    final parsed = <AccessorySlot, String>{};
+    if (raw is Map) {
+      for (final entry in raw.entries) {
+        final slotName = entry.key?.toString();
+        final accId = entry.value?.toString();
+        if (slotName == null || accId == null || !hasAccessory(accId)) continue;
+        for (final slot in AccessorySlot.values) {
+          if (slot.name == slotName) {
+            parsed[slot] = accId;
+            break;
+          }
+        }
+      }
+    }
+    if (parsed.isEmpty && hasAccessory(legacyAccessory)) {
+      parsed[getAccessorySlot(legacyAccessory!)] = legacyAccessory;
+    }
+    return Map<AccessorySlot, String>.unmodifiable(parsed);
+  }
 
   /// Resolves the Vowl Coin price for an accessory [key].
   static int getAccessoryPrice(String key, {int fallback = 0}) =>

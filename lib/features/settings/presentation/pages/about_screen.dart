@@ -8,7 +8,9 @@ import 'package:vowl/core/utils/app_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/review_service.dart';
 
 /// Informational screen presenting application version details, legal terms,
 /// privacy policies, and developer contact channels.
@@ -190,6 +192,23 @@ class _AboutScreenState extends State<AboutScreen> {
                         onTap: () => _launchUrl(
                           AppUrls.termsOfService,
                         ),
+                      ),
+                      SizedBox(height: 16.h),
+                      _buildActionBtn(
+                        context,
+                        title: context.tr(
+                          'settings.rate_app',
+                          fallback: 'Rate Vowl',
+                        ),
+                        icon: Icons.star_rounded,
+                        isDark: isDark,
+                        onTap: () async {
+                          if (di.sl.isRegistered<ReviewService>()) {
+                            await di.sl<ReviewService>().openStoreListing();
+                          } else {
+                            await _launchUrl(AppUrls.playStoreWebUrl);
+                          }
+                        },
                       ),
                     ],
                   ),

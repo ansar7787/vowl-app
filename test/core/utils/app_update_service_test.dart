@@ -9,12 +9,20 @@ class MockRemoteConfigService implements RemoteConfigService {
   String mockLatestVersion;
   String mockReleaseNotes;
   String mockStoreUrl;
+  bool mockIsRemoteDataFresh;
+  int ensureInitializedCalls = 0;
+  int refreshCalls = 0;
+  Future<void> Function()? onEnsureInitialized;
+  Future<bool> Function()? onRefresh;
 
   MockRemoteConfigService({
     this.mockMinVersion = '1.0.0',
     this.mockLatestVersion = '1.0.0',
     this.mockReleaseNotes = '',
     this.mockStoreUrl = '',
+    this.mockIsRemoteDataFresh = true,
+    this.onEnsureInitialized,
+    this.onRefresh,
   });
 
   @override
@@ -45,10 +53,28 @@ class MockRemoteConfigService implements RemoteConfigService {
   Future<void> init() async {}
 
   @override
+  Future<void> ensureInitialized() async {
+    ensureInitializedCalls++;
+    if (onEnsureInitialized != null) {
+      await onEnsureInitialized!();
+    }
+  }
+
+  @override
+  Future<bool> refresh() async {
+    refreshCalls++;
+    if (onRefresh != null) {
+      return await onRefresh!();
+    }
+    mockIsRemoteDataFresh = true;
+    return true;
+  }
+
+  @override
   int get interstitialCooldownMinutes => 3;
 
   @override
-  bool get isRemoteDataFresh => true;
+  bool get isRemoteDataFresh => mockIsRemoteDataFresh;
 
   @override
   double get levelDifficultyModifier => 1.0;
@@ -142,6 +168,36 @@ void main() {
       },
     );
 
+    test('normalizes v-prefix when checking dismissed version', () async {
+      final mockConfig = MockRemoteConfigService(
+        mockMinVersion: '1.0.0',
+        mockLatestVersion: 'v1.0.5',
+      );
+      final service = AppUpdateServiceImpl(remoteConfig: mockConfig);
+
+      await service.recordDismissal('1.0.5');
+      final result = await service.checkForUpdate();
+      expect(result.type, AppUpdateType.none);
+    });
+
+    test('re-prompts after 24-hour cooldown expires', () async {
+      var now = DateTime(2026, 12, 1, 10, 0);
+      final mockConfig = MockRemoteConfigService(
+        mockMinVersion: '1.0.0',
+        mockLatestVersion: '1.0.5',
+      );
+      final service = AppUpdateServiceImpl(
+        remoteConfig: mockConfig,
+        nowProvider: () => now,
+      );
+
+      await service.recordDismissal('1.0.5');
+      expect((await service.checkForUpdate()).type, AppUpdateType.none);
+
+      now = now.add(const Duration(hours: 25));
+      expect((await service.checkForUpdate()).type, AppUpdateType.flexible);
+    });
+
     test('force update bypasses frequency capping', () async {
       final mockConfig = MockRemoteConfigService(
         mockMinVersion: '2.0.0',
@@ -156,6 +212,76 @@ void main() {
       final result = await service.checkForUpdate();
       expect(result.type, AppUpdateType.force);
       expect(result.isForced, isTrue);
+    });
+
+    test(
+      'awaits RemoteConfigService.ensureInitialized when remote data is not yet fresh',
+      () async {
+        late MockRemoteConfigService mockConfig;
+        mockConfig = MockRemoteConfigService(
+          mockMinVersion: '1.0.0',
+          mockLatestVersion: '1.0.0',
+          mockIsRemoteDataFresh: false,
+          onEnsureInitialized: () async {
+            mockConfig.mockLatestVersion = '1.2.0';
+            mockConfig.mockIsRemoteDataFresh = true;
+          },
+        );
+        final service = AppUpdateServiceImpl(remoteConfig: mockConfig);
+
+        final result = await service.checkForUpdate();
+        expect(mockConfig.ensureInitializedCalls, 1);
+        expect(result.type, AppUpdateType.flexible);
+        expect(result.latestVersion, '1.2.0');
+        expect(result.isRemoteDataFresh, isTrue);
+      },
+    );
+
+    test(
+      'calls RemoteConfigService.refresh when forceRemoteRefresh is true',
+      () async {
+        final mockConfig = MockRemoteConfigService(
+          mockMinVersion: '1.0.0',
+          mockLatestVersion: '1.0.0',
+        );
+        final service = AppUpdateServiceImpl(remoteConfig: mockConfig);
+
+        await service.checkForUpdate(forceRemoteRefresh: true);
+        expect(mockConfig.refreshCalls, 1);
+      },
+    );
+
+    test(
+      'clamps latestVersion up to minVersion if minVersion > latestVersion',
+      () async {
+        final mockConfig = MockRemoteConfigService(
+          mockMinVersion: '1.5.0',
+          mockLatestVersion: '1.0.0',
+        );
+        final service = AppUpdateServiceImpl(remoteConfig: mockConfig);
+
+        final result = await service.checkForUpdate();
+        expect(result.type, AppUpdateType.force);
+        expect(result.latestVersion, '1.5.0');
+      },
+    );
+
+    test('launchStore falls back to web Play Store URL if market fails', () async {
+      final mockConfig = MockRemoteConfigService();
+      final attemptedUris = <Uri>[];
+      final service = AppUpdateServiceImpl(
+        remoteConfig: mockConfig,
+        urlLauncher: (uri) async {
+          attemptedUris.add(uri);
+          return uri.scheme == 'https';
+        },
+      );
+
+      final launched = await service.launchStore();
+      expect(launched, isTrue);
+      expect(attemptedUris.length, 2);
+      expect(attemptedUris.first.scheme, 'market');
+      expect(attemptedUris.last.scheme, 'https');
     });
   });
 }

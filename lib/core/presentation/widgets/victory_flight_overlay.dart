@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
 
 // Pre-computed, immutable sparkle data to avoid re-generating random values
@@ -29,12 +30,14 @@ class VictoryFlightOverlay extends StatefulWidget {
   final VoidCallback onFinished;
   final int level;
   final String? accessoryId;
+  final Map<AccessorySlot, String>? equippedAccessories;
 
   const VictoryFlightOverlay({
     super.key,
     required this.onFinished,
     this.level = 1,
     this.accessoryId,
+    this.equippedAccessories,
   });
 
   @override
@@ -116,6 +119,7 @@ class _VictoryFlightOverlayState extends State<VictoryFlightOverlay> {
                           useFloatingAnimation: false,
                           level: widget.level,
                           accessoryId: widget.accessoryId,
+                          equippedAccessories: widget.equippedAccessories,
                         )
                         .animate(
                           onComplete: (_) {

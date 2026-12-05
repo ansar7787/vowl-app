@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:meta/meta.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 
 // ---------------------------------------------------------------------------
@@ -140,8 +141,11 @@ class UserEntity {
   /// Identifier of the primary Vowl mascot chosen by user.
   final String? vowlMascot;
 
-  /// Identifier of the equipped Vowl mascot accessory.
+  /// Identifier of the equipped Vowl mascot accessory (legacy single-slot).
   final String? vowlEquippedAccessory;
+
+  /// Multi-slot equipped accessories (`AccessorySlot` -> accessory key).
+  final Map<AccessorySlot, String> vowlEquippedAccessories;
 
   /// List of Vowl mascot accessories unlocked.
   final List<String> vowlOwnedAccessories;
@@ -268,6 +272,7 @@ class UserEntity {
     this.lastDailyRewardDate,
     this.vowlMascot,
     this.vowlEquippedAccessory,
+    this.vowlEquippedAccessories = const {},
     this.vowlOwnedAccessories = const [],
     this.vowlOwnedMascots = UserGameConstants.kDefaultVowlOwnedMascots,
     this.claimedStreakMilestones = const [],
@@ -303,6 +308,19 @@ class UserEntity {
 
   /// Current user level derived from total XP.
   int get level => (totalExp / UserGameConstants.kXpPerLevel).floor() + 1;
+
+  /// Effective multi-slot accessory map, falling back to legacy [vowlEquippedAccessory]
+  /// when [vowlEquippedAccessories] has not yet been populated.
+  Map<AccessorySlot, String> get effectiveEquippedAccessories {
+    if (vowlEquippedAccessories.isNotEmpty) return vowlEquippedAccessories;
+    if (VowlAssets.hasAccessory(vowlEquippedAccessory)) {
+      return {
+        VowlAssets.getAccessorySlot(vowlEquippedAccessory!):
+            vowlEquippedAccessory!,
+      };
+    }
+    return const {};
+  }
 
   /// Total number of individual game levels completed.
   int get totalLevelsCompleted {
@@ -583,6 +601,7 @@ class UserEntity {
     bool? hasPermanentXPBoost,
     List<String>? vowlOwnedAccessories,
     List<String>? vowlOwnedMascots,
+    Map<AccessorySlot, String>? vowlEquippedAccessories,
     List<Map<String, dynamic>>? recentActivities,
     int? keys,
     int? previousRank,
@@ -650,6 +669,8 @@ class UserEntity {
       hasPermanentXPBoost: hasPermanentXPBoost ?? this.hasPermanentXPBoost,
       vowlOwnedAccessories: vowlOwnedAccessories ?? this.vowlOwnedAccessories,
       vowlOwnedMascots: vowlOwnedMascots ?? this.vowlOwnedMascots,
+      vowlEquippedAccessories:
+          vowlEquippedAccessories ?? this.vowlEquippedAccessories,
       recentActivities: recentActivities ?? this.recentActivities,
       keys: keys ?? this.keys,
       previousRank: previousRank ?? this.previousRank,
@@ -771,6 +792,7 @@ class UserEntity {
         other.lastDailyRewardDate == lastDailyRewardDate &&
         other.vowlMascot == vowlMascot &&
         other.vowlEquippedAccessory == vowlEquippedAccessory &&
+        _mapEq.equals(other.vowlEquippedAccessories, vowlEquippedAccessories) &&
         _listEq.equals(other.vowlOwnedAccessories, vowlOwnedAccessories) &&
         _listEq.equals(other.vowlOwnedMascots, vowlOwnedMascots) &&
         _listEq.equals(
@@ -850,6 +872,7 @@ class UserEntity {
       lastDailyRewardDate,
       vowlMascot,
       vowlEquippedAccessory,
+      _mapEq.hash(vowlEquippedAccessories),
       _listEq.hash(vowlOwnedAccessories),
       _listEq.hash(vowlOwnedMascots),
       _listEq.hash(claimedStreakMilestones),

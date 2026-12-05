@@ -168,7 +168,12 @@ Future<void> initExternalAndCore(GetIt sl) async {
   );
   sl.registerLazySingleton<GamePraiseSignal>(() => GamePraiseSignal());
   sl.registerLazySingleton<AnalyticsService>(() => AnalyticsService());
-  sl.registerLazySingleton<ReviewService>(() => ReviewService());
+  sl.registerLazySingleton<ReviewService>(
+    () => ReviewService(
+      networkInfo: sl<NetworkInfo>(),
+      analytics: sl<AnalyticsService>(),
+    ),
+  );
   sl.registerLazySingleton<LocaleService>(() => LocaleService());
   sl.registerLazySingleton<DailyWordsService>(() => DailyWordsService());
   sl.registerLazySingleton<OfflineRewardSyncService>(

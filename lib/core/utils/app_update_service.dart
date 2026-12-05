@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:vowl/core/constants/app_urls.dart';
+import 'package:vowl/core/utils/analytics_service.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/app_version_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart';
@@ -26,6 +29,7 @@ class AppUpdateInfo {
   final String minVersion;
   final String releaseNotes;
   final String storeUrl;
+  final bool isRemoteDataFresh;
 
   const AppUpdateInfo({
     required this.type,
@@ -34,6 +38,7 @@ class AppUpdateInfo {
     required this.minVersion,
     required this.releaseNotes,
     required this.storeUrl,
+    this.isRemoteDataFresh = true,
   });
 
   bool get hasUpdate => type != AppUpdateType.none;
@@ -45,7 +50,11 @@ class AppUpdateInfo {
 abstract class AppUpdateService {
   /// Evaluates remote configuration against the currently installed build.
   /// If [ignoreFrequencyCap] is true, checks update status even if previously dismissed today.
-  Future<AppUpdateInfo> checkForUpdate({bool ignoreFrequencyCap = false});
+  /// If [forceRemoteRefresh] is true, attempts a fresh fetch from Remote Config first.
+  Future<AppUpdateInfo> checkForUpdate({
+    bool ignoreFrequencyCap = false,
+    bool forceRemoteRefresh = false,
+  });
 
   /// Records that the user dismissed an optional update prompt for [version].
   Future<void> recordDismissal(String version);
@@ -60,33 +69,66 @@ class AppUpdateServiceImpl implements AppUpdateService {
       'vowl_last_dismissed_update_version';
   static const String _prefKeyDismissedTimestamp =
       'vowl_last_dismissed_update_timestamp';
-  static const String _defaultPackageId = 'com.vowl.app';
-  static const String _marketScheme = 'market://details?id=$_defaultPackageId';
-  static const String _webPlayStoreUrl =
-      'https://play.google.com/store/apps/details?id=$_defaultPackageId';
+
+  static const int flexibleDismissCooldownHours = 24;
 
   final RemoteConfigService _remoteConfig;
   final SharedPreferences? _preferences;
+  final Future<PackageInfo> Function() _packageInfoProvider;
+  final DateTime Function() _nowProvider;
+  final Future<bool> Function(Uri uri)? _urlLauncher;
+  final AnalyticsService? _analytics;
 
   AppUpdateServiceImpl({
     required RemoteConfigService remoteConfig,
     SharedPreferences? preferences,
+    Future<PackageInfo> Function()? packageInfoProvider,
+    DateTime Function()? nowProvider,
+    Future<bool> Function(Uri uri)? urlLauncher,
+    AnalyticsService? analytics,
   }) : _remoteConfig = remoteConfig,
-       _preferences = preferences;
+       _preferences = preferences,
+       _packageInfoProvider = packageInfoProvider ?? PackageInfo.fromPlatform,
+       _nowProvider = nowProvider ?? DateTime.now,
+       _urlLauncher = urlLauncher,
+       _analytics = analytics;
 
   Future<SharedPreferences> _getPrefs() async {
     return _preferences ?? await SharedPreferences.getInstance();
   }
 
+  AnalyticsService? get _effectiveAnalytics =>
+      _analytics ??
+      (sl.isRegistered<AnalyticsService>() ? sl<AnalyticsService>() : null);
+
   @override
   Future<AppUpdateInfo> checkForUpdate({
     bool ignoreFrequencyCap = false,
+    bool forceRemoteRefresh = false,
   }) async {
     try {
-      final packageInfo = await PackageInfo.fromPlatform();
+      // CRITICAL: Prevent startup race condition where MainWrapper checks for
+      // updates before _initDeferredServices has fetched Firebase Remote Config.
+      final bool isFresh;
+      if (forceRemoteRefresh) {
+        isFresh = await _remoteConfig.refresh();
+      } else {
+        if (!_remoteConfig.isRemoteDataFresh) {
+          await _remoteConfig.ensureInitialized();
+        }
+        isFresh = _remoteConfig.isRemoteDataFresh;
+      }
+
+      final packageInfo = await _packageInfoProvider();
       final currentVersion = packageInfo.version;
-      final minVersion = _remoteConfig.minAppVersion;
-      final latestVersion = _remoteConfig.latestAppVersion;
+      final minVersion = _remoteConfig.minAppVersion.trim();
+      final rawLatest = _remoteConfig.latestAppVersion.trim();
+      // Ensure displayed target version is never older than minVersion if only
+      // min_app_version was bumped in Remote Config.
+      final latestVersion =
+          AppVersionHelper.compare(minVersion, rawLatest) > 0
+              ? minVersion
+              : rawLatest;
       final releaseNotes = _remoteConfig.updateReleaseNotes;
       final storeUrl = _remoteConfig.updateStoreUrl;
 
@@ -99,6 +141,7 @@ class AppUpdateServiceImpl implements AppUpdateService {
           minVersion: minVersion,
           releaseNotes: releaseNotes,
           storeUrl: storeUrl,
+          isRemoteDataFresh: isFresh,
         );
       }
 
@@ -106,18 +149,23 @@ class AppUpdateServiceImpl implements AppUpdateService {
       if (AppVersionHelper.isUpdateAvailable(currentVersion, latestVersion)) {
         if (!ignoreFrequencyCap) {
           final prefs = await _getPrefs();
-          final dismissedVersion =
-              prefs.getString(_prefKeyDismissedVersion) ?? '';
+          final dismissedVersion = AppVersionHelper.cleanDisplayVersion(
+            prefs.getString(_prefKeyDismissedVersion) ?? '',
+          );
+          final cleanTarget = AppVersionHelper.cleanDisplayVersion(
+            latestVersion,
+          );
           final dismissedTimestamp =
               prefs.getInt(_prefKeyDismissedTimestamp) ?? 0;
 
           // If dismissed for the exact same target version in the last 24 hours, suppress
-          if (dismissedVersion == latestVersion && dismissedTimestamp > 0) {
+          if (dismissedVersion == cleanTarget && dismissedTimestamp > 0) {
             final lastDismissed = DateTime.fromMillisecondsSinceEpoch(
               dismissedTimestamp,
             );
-            final hoursSince = DateTime.now().difference(lastDismissed).inHours;
-            if (hoursSince < 24) {
+            final hoursSince =
+                _nowProvider().difference(lastDismissed).inHours;
+            if (hoursSince >= 0 && hoursSince < flexibleDismissCooldownHours) {
               return AppUpdateInfo(
                 type: AppUpdateType.none,
                 currentVersion: currentVersion,
@@ -125,6 +173,7 @@ class AppUpdateServiceImpl implements AppUpdateService {
                 minVersion: minVersion,
                 releaseNotes: releaseNotes,
                 storeUrl: storeUrl,
+                isRemoteDataFresh: isFresh,
               );
             }
           }
@@ -137,6 +186,7 @@ class AppUpdateServiceImpl implements AppUpdateService {
           minVersion: minVersion,
           releaseNotes: releaseNotes,
           storeUrl: storeUrl,
+          isRemoteDataFresh: isFresh,
         );
       }
 
@@ -147,6 +197,7 @@ class AppUpdateServiceImpl implements AppUpdateService {
         minVersion: minVersion,
         releaseNotes: releaseNotes,
         storeUrl: storeUrl,
+        isRemoteDataFresh: isFresh,
       );
     } catch (e, stack) {
       if (sl.isRegistered<AppLogger>()) {
@@ -163,6 +214,7 @@ class AppUpdateServiceImpl implements AppUpdateService {
         minVersion: '1.0.0',
         releaseNotes: '',
         storeUrl: '',
+        isRemoteDataFresh: false,
       );
     }
   }
@@ -171,10 +223,17 @@ class AppUpdateServiceImpl implements AppUpdateService {
   Future<void> recordDismissal(String version) async {
     try {
       final prefs = await _getPrefs();
-      await prefs.setString(_prefKeyDismissedVersion, version);
+      final cleanVersion = AppVersionHelper.cleanDisplayVersion(version);
+      await prefs.setString(_prefKeyDismissedVersion, cleanVersion);
       await prefs.setInt(
         _prefKeyDismissedTimestamp,
-        DateTime.now().millisecondsSinceEpoch,
+        _nowProvider().millisecondsSinceEpoch,
+      );
+      unawaited(
+        _effectiveAnalytics?.logAppUpdateDismissed(
+              targetVersion: cleanVersion,
+            ) ??
+            Future.value(),
       );
     } catch (e) {
       if (sl.isRegistered<AppLogger>()) {
@@ -185,6 +244,25 @@ class AppUpdateServiceImpl implements AppUpdateService {
     }
   }
 
+  Future<bool> _tryLaunchUri(Uri uri) async {
+    if (_urlLauncher != null) {
+      return await _urlLauncher(uri);
+    }
+    try {
+      if (await canLaunchUrl(uri)) {
+        return await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
+    } catch (_) {}
+    // Even if canLaunchUrl returns false on some Android 11+ OEMs,
+    // attempt direct externalApplication launch for https links.
+    if (uri.scheme == 'https' || uri.scheme == 'http') {
+      try {
+        return await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } catch (_) {}
+    }
+    return false;
+  }
+
   @override
   Future<bool> launchStore({String? customUrl}) async {
     final target = (customUrl != null && customUrl.trim().isNotEmpty)
@@ -193,32 +271,43 @@ class AppUpdateServiceImpl implements AppUpdateService {
 
     if (target != null) {
       final uri = Uri.tryParse(target);
-      if (uri != null) {
-        try {
-          if (await canLaunchUrl(uri)) {
-            return await launchUrl(uri, mode: LaunchMode.externalApplication);
-          }
-        } catch (_) {}
+      const allowedSchemes = {'https', 'http', 'market', 'itms-apps'};
+      if (uri != null && allowedSchemes.contains(uri.scheme.toLowerCase())) {
+        if (await _tryLaunchUri(uri)) {
+          unawaited(
+            _effectiveAnalytics?.logStoreListingOpened(source: 'update_custom') ??
+                Future.value(),
+          );
+          return true;
+        }
       }
     }
 
     // Try native Android market scheme first
-    try {
-      final marketUri = Uri.parse(_marketScheme);
-      if (await canLaunchUrl(marketUri)) {
-        return await launchUrl(marketUri, mode: LaunchMode.externalApplication);
-      }
-    } catch (_) {}
+    final marketUri = Uri.parse(AppUrls.playStoreMarketUrl);
+    if (await _tryLaunchUri(marketUri)) {
+      unawaited(
+        _effectiveAnalytics?.logStoreListingOpened(source: 'update_market') ??
+            Future.value(),
+      );
+      return true;
+    }
 
     // Fall back to web Play Store link
-    try {
-      final webUri = Uri.parse(_webPlayStoreUrl);
-      if (await canLaunchUrl(webUri)) {
-        return await launchUrl(webUri, mode: LaunchMode.externalApplication);
-      }
-      return await launchUrl(webUri, mode: LaunchMode.externalApplication);
-    } catch (_) {
-      return false;
+    final webUri = Uri.parse(AppUrls.playStoreWebUrl);
+    if (await _tryLaunchUri(webUri)) {
+      unawaited(
+        _effectiveAnalytics?.logStoreListingOpened(source: 'update_web') ??
+            Future.value(),
+      );
+      return true;
     }
+
+    if (sl.isRegistered<AppLogger>()) {
+      sl<AppLogger>().warning(
+        'AppUpdateService: Failed to launch Play Store listing',
+      );
+    }
+    return false;
   }
 }

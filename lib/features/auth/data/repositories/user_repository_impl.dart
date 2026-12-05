@@ -116,6 +116,25 @@ class UserRepositoryImpl
         updatePayload['lastRewardTimestamp'] = FieldValue.serverTimestamp();
       }
 
+      // SetOptions(merge: true) deep-merges nested maps in Firestore, so removed
+      // slots in vowlEquippedAccessories must be explicitly marked for deletion.
+      if (oldMap != null &&
+          updatePayload.containsKey('vowlEquippedAccessories')) {
+        final prevAcc = oldMap['vowlEquippedAccessories'];
+        final nextAcc = Map<String, dynamic>.from(
+          updatePayload['vowlEquippedAccessories'] as Map,
+        );
+        if (prevAcc is Map) {
+          for (final oldKey in prevAcc.keys) {
+            final k = oldKey.toString();
+            if (!nextAcc.containsKey(k)) {
+              nextAcc[k] = FieldValue.delete();
+            }
+          }
+        }
+        updatePayload['vowlEquippedAccessories'] = nextAcc;
+      }
+
       await docRef.set(updatePayload, SetOptions(merge: true));
       await _localDataSource.cacheUser(userModel);
       return const Right(null);

@@ -256,7 +256,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     }
     if (index == 3 && mounted) {
       try {
-        precacheImage(const AssetImage(kVowlyHead), context);
         precacheImage(const AssetImage(kVowlLogo), context);
       } catch (_) {}
     }

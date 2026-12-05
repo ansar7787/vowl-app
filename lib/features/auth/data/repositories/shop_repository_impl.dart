@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/error/failures.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/utils/coin_ledger_helper.dart';
 import 'package:vowl/features/auth/data/models/user_model.dart';
 import 'package:vowl/features/auth/data/repositories/firebase_failure_handler_mixin.dart';
@@ -318,6 +319,9 @@ class ShopRepositoryImpl
     required int cost,
   }) async {
     try {
+      if (!VowlAssets.mascotMap.containsKey(mascotId)) {
+        return Left(ServerFailure('invalid-mascot'));
+      }
       final user = _firebaseAuth.currentUser;
       if (user == null) return Left(AuthFailure('user-not-logged-in'));
 
@@ -337,18 +341,19 @@ class ShopRepositoryImpl
         );
 
         final alreadyOwned = owned.contains(mascotId);
-        if (!alreadyOwned && currentCoins < cost) {
+        final canonicalCost = VowlAssets.mascotPrices[mascotId] ?? cost;
+        if (!alreadyOwned && currentCoins < canonicalCost) {
           return Left(AuthFailure('insufficient-coins'));
         }
 
         final updates = <String, dynamic>{'vowlMascot': mascotId};
         if (!alreadyOwned) {
-          updates['coins'] = currentCoins - cost;
+          updates['coins'] = currentCoins - canonicalCost;
           updates['vowlOwnedMascots'] = FieldValue.arrayUnion([mascotId]);
           updates['coinHistory'] = CoinLedgerHelper.recordEntry(
             CoinLedgerHelper.parseMapList(data['coinHistory']),
             titleKey: 'coin_history.purchased_mascot',
-            amount: -cost,
+            amount: -canonicalCost,
             isEarned: false,
           );
         }
@@ -374,6 +379,9 @@ class ShopRepositoryImpl
     required int cost,
   }) async {
     try {
+      if (!VowlAssets.hasAccessory(accessoryId)) {
+        return Left(ServerFailure('invalid-accessory'));
+      }
       final user = _firebaseAuth.currentUser;
       if (user == null) return Left(AuthFailure('user-not-logged-in'));
 
@@ -393,20 +401,41 @@ class ShopRepositoryImpl
         );
 
         final alreadyOwned = owned.contains(accessoryId);
-        if (!alreadyOwned && currentCoins < cost) {
+        final canonicalCost = VowlAssets.accessoryPrices[accessoryId] ?? cost;
+        if (!alreadyOwned && currentCoins < canonicalCost) {
           return Left(AuthFailure('insufficient-coins'));
         }
 
-        final updates = <String, dynamic>{'vowlEquippedAccessory': accessoryId};
+        final slot = VowlAssets.getAccessorySlot(accessoryId);
+        final equippedMap = <String, String>{};
+        final rawEquipped = data['vowlEquippedAccessories'];
+        if (rawEquipped is Map) {
+          for (final entry in rawEquipped.entries) {
+            if (entry.key != null && entry.value != null) {
+              equippedMap[entry.key.toString()] = entry.value.toString();
+            }
+          }
+        } else {
+          final legacy = data['vowlEquippedAccessory'] as String?;
+          if (VowlAssets.hasAccessory(legacy)) {
+            equippedMap[VowlAssets.getAccessorySlot(legacy!).name] = legacy;
+          }
+        }
+        equippedMap[slot.name] = accessoryId;
+
+        final updates = <String, dynamic>{
+          'vowlEquippedAccessory': accessoryId,
+          'vowlEquippedAccessories': equippedMap,
+        };
         if (!alreadyOwned) {
-          updates['coins'] = currentCoins - cost;
+          updates['coins'] = currentCoins - canonicalCost;
           updates['vowlOwnedAccessories'] = FieldValue.arrayUnion([
             accessoryId,
           ]);
           updates['coinHistory'] = CoinLedgerHelper.recordEntry(
             CoinLedgerHelper.parseMapList(data['coinHistory']),
             titleKey: 'coin_history.purchased_accessory',
-            amount: -cost,
+            amount: -canonicalCost,
             isEarned: false,
           );
         }

@@ -4,7 +4,10 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/utils/locale_service.dart';
@@ -72,21 +75,31 @@ class ModernGameDialog extends StatelessWidget {
                       padding: EdgeInsets.all(16.r),
                       decoration: BoxDecoration(
                         color:
-                            (customIcon != null
+                            (isExitConfirmation
                                     ? AppColors.amber500
-                                    : primaryColor)
-                                .withValues(alpha: 0.1),
+                                    : (customIcon != null
+                                          ? AppColors.amber500
+                                          : primaryColor))
+                                .withValues(alpha: isExitConfirmation ? 0.14 : 0.1),
                         shape: BoxShape.circle,
                       ),
                       child:
                           customIcon ??
-                          (isSuccess
-                              ? _VictoryMascot(size: 80.r)
-                              : Icon(
-                                  Icons.heart_broken_rounded,
-                                  color: primaryColor,
-                                  size: 48.r,
-                                )),
+                          (isExitConfirmation
+                              ? _CompanionDialogMascot(
+                                  size: 82.r,
+                                  state: VowlMascotState.sad,
+                                )
+                              : (isSuccess
+                                    ? _CompanionDialogMascot(
+                                        size: 80.r,
+                                        state: VowlMascotState.happy,
+                                      )
+                                    : Icon(
+                                        Icons.heart_broken_rounded,
+                                        color: primaryColor,
+                                        size: 48.r,
+                                      ))),
                     ).animateIf(
                       context,
                       (w) => w.animate().scale(
@@ -379,19 +392,33 @@ class ModernGameDialog extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Private victory mascot
+// Private dialog companion mascot
 // ---------------------------------------------------------------------------
 
-class _VictoryMascot extends StatelessWidget {
+class _CompanionDialogMascot extends StatelessWidget {
   final double size;
-  const _VictoryMascot({required this.size});
+  final VowlMascotState state;
+  const _CompanionDialogMascot({required this.size, required this.state});
 
   @override
   Widget build(BuildContext context) {
-    return VowlMascot(
+    final hasAuthBloc =
+        context.findAncestorWidgetOfExactType<BlocProvider<AuthBloc>>() !=
+            null ||
+        context.findAncestorWidgetOfExactType<MultiBlocProvider>() != null;
+
+    if (hasAuthBloc) {
+      return VowlMascot(
+        size: size,
+        state: state,
+        useFloatingAnimation: true,
+      );
+    }
+
+    return BuddyAvatar(
+      buddyKey: 'vowl_prime',
+      emotion: state == VowlMascotState.sad ? 'sad' : 'happy',
       size: size,
-      state: VowlMascotState.happy,
-      useFloatingAnimation: true,
     );
   }
 }

@@ -9,9 +9,9 @@ import 'package:vowl/core/theme/app_colors.dart';
 /// only transformed – never repositioned.
 ///
 /// Pass REAL avatars (e.g. `NetworkImage(user.photoUrl)` or `CachedNetworkImageProvider`).
-/// Falls back to the Vowly head for "me" and a neutral person icon (or Vowly head for AI) for the opponent.
+/// Falls back to the Vowl logo for "me" and a neutral person icon (or Vowl logo for AI) for the opponent.
 /// Set [searching] while matchmaking: the opponent slot shows a pulsing "?" with ripples.
-/// Set [isOpponentAi] to true when matched against computer/AI so it uses the Vowly mascot head/logo.
+/// Set [isOpponentAi] to true when matched against computer/AI so it uses the Vowl logo.
 class DuelIllustration extends StatefulWidget {
   const DuelIllustration({
     super.key,
@@ -34,7 +34,7 @@ class DuelIllustration extends StatefulWidget {
 
 const double _w = 360, _h = 320;
 const String _dir = 'assets/illustrations/duel_';
-const String _defaultMe = 'assets/images/vowly_head.webp';
+const String _defaultMe = 'assets/images/vowl_logo.webp';
 const Offset _meCenter = Offset(80, 148), _oppCenter = Offset(280, 148);
 
 double _seg(

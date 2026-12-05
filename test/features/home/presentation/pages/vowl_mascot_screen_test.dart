@@ -59,11 +59,11 @@ void main() {
     registerFallbackValue(const ProfileClearPurchaseFeedback());
     registerFallbackValue(const ProfileUpdateVowlMascotRequested('vowl_prime'));
     registerFallbackValue(
-      const ProfileBuyVowlMascotRequested('night_bat', 5000),
+      const ProfileBuyVowlMascotRequested('night_bat', 800),
     );
     registerFallbackValue(const ProfileEquipVowlAccessoryRequested(null));
     registerFallbackValue(
-      const ProfileBuyVowlAccessoryRequested('scholar_cap', 1500),
+      const ProfileBuyVowlAccessoryRequested('scholar_cap', 250),
     );
 
     mockLocaleService = MockLocaleService();
@@ -334,69 +334,67 @@ void main() {
   });
 
   // ===========================================================================
-  // GROUP 3: TAB SWITCHER (COMPANION VS BOUTIQUE)
+  // GROUP 3: TAB SWITCHER (BUDDIES VS ACCESSORIES)
   // ===========================================================================
-  group('Group 3: Tab Switcher (COMPANION vs BOUTIQUE)', () {
+  group('Group 3: Tab Switcher (BUDDIES vs ACCESSORIES)', () {
     testWidgets(
-      'renders COMPANION and BOUTIQUE tabs with COMPANION active by default',
+      'renders BUDDIES and ACCESSORIES tabs with BUDDIES active by default',
       (tester) async {
         await pumpMascotScreen(tester);
 
-        expect(find.text('COMPANION'), findsOneWidget);
-        expect(find.text('BOUTIQUE'), findsOneWidget);
-        expect(find.text('BUDDY COLLECTION'), findsOneWidget);
-        expect(find.text('ACCESSORIES BOUTIQUE'), findsNothing);
+        expect(find.text('BUDDIES'), findsNWidgets(2));
+        expect(find.text('ACCESSORIES'), findsOneWidget);
       },
     );
 
-    testWidgets('tapping BOUTIQUE switches view and plays selection haptic', (
+    testWidgets('tapping ACCESSORIES switches view and plays selection haptic', (
       tester,
     ) async {
       await pumpMascotScreen(tester);
 
-      await tester.tap(find.text('BOUTIQUE'));
+      await tester.tap(find.text('ACCESSORIES').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
       verify(() => mockHapticService.selection()).called(1);
-      expect(find.text('ACCESSORIES BOUTIQUE'), findsOneWidget);
-      expect(find.text('BUDDY COLLECTION'), findsNothing);
+      expect(find.text('ACCESSORIES'), findsNWidgets(2));
+      expect(find.text('BUDDIES'), findsOneWidget);
     });
 
-    testWidgets('tapping COMPANION switches view back to companion grid', (
+    testWidgets('tapping BUDDIES switches view back to buddies grid', (
       tester,
     ) async {
       await pumpMascotScreen(tester);
 
-      await tester.tap(find.text('BOUTIQUE'));
+      await tester.tap(find.text('ACCESSORIES').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.text('ACCESSORIES BOUTIQUE'), findsOneWidget);
+      expect(find.text('ACCESSORIES'), findsNWidgets(2));
 
-      await tester.tap(find.text('COMPANION'));
+      await tester.tap(find.text('BUDDIES').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
       verify(() => mockHapticService.selection()).called(2);
-      expect(find.text('BUDDY COLLECTION'), findsOneWidget);
-      expect(find.text('ACCESSORIES BOUTIQUE'), findsNothing);
+      expect(find.text('BUDDIES'), findsNWidgets(2));
+      expect(find.text('ACCESSORIES'), findsOneWidget);
     });
   });
 
   // ===========================================================================
-  // GROUP 4: COMPANION TAB — MASCOT SELECTION & EQUIPPING
+  // GROUP 4: BUDDIES TAB — MASCOT SELECTION & EQUIPPING
   // ===========================================================================
-  group('Group 4: Companion Tab — Mascot Selection & Equipping', () {
-    testWidgets('renders mascots with names, emojis, and equipped indicator', (
+  group('Group 4: Buddies Tab — Mascot Selection & Equipping', () {
+    testWidgets('renders mascots with names, tags, and equipped indicator', (
       tester,
     ) async {
       await pumpMascotScreen(tester);
 
-      expect(find.text('BARNABY'), findsWidgets);
-      expect(find.text('ZEPHYR'), findsOneWidget);
+      expect(find.text('OLLIE'), findsWidgets);
+      expect(find.text('SKY'), findsOneWidget);
       expect(find.text('LUNA'), findsOneWidget);
-      expect(find.text('ECHO'), findsOneWidget);
+      expect(find.text('RIO'), findsOneWidget);
       expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
     });
 
@@ -405,7 +403,7 @@ void main() {
       (tester) async {
         await pumpMascotScreen(tester);
 
-        await tester.tap(find.text('ZEPHYR'));
+        await tester.tap(find.text('SKY'));
         await tester.pump();
         await tester.pump(const Duration(seconds: 4));
 
@@ -423,17 +421,17 @@ void main() {
       (tester) async {
         await pumpMascotScreen(tester);
 
-        await tester.ensureVisible(find.text('NYX'));
+        await tester.ensureVisible(find.text('BRAM'));
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('NYX'));
+        await tester.tap(find.text('BRAM'));
         await tester.pump();
         await tester.pump(const Duration(seconds: 4));
 
         verify(() => mockHapticService.light()).called(1);
         verify(
           () => mockProfileBloc.add(
-            const ProfileBuyVowlMascotRequested('night_bat', 5000),
+            const ProfileBuyVowlMascotRequested('night_bat', 800),
           ),
         ).called(1);
       },
@@ -448,10 +446,10 @@ void main() {
 
         await pumpMascotScreen(tester);
 
-        await tester.ensureVisible(find.text('NYX'));
+        await tester.ensureVisible(find.text('BRAM'));
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('NYX'));
+        await tester.tap(find.text('BRAM'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
@@ -471,23 +469,23 @@ void main() {
     );
 
     testWidgets(
-      'renders Active Companion section with equipped mascot details',
+      'renders Current Look section with equipped mascot details',
       (tester) async {
         await pumpMascotScreen(tester);
 
         await tester.scrollUntilVisible(
-          find.text('ACTIVE COMPANION'),
+          find.text('CURRENT LOOK'),
           300,
           scrollable: find.byType(Scrollable).first,
         );
 
-        expect(find.text('ACTIVE COMPANION'), findsOneWidget);
-        expect(find.text('CURRENT BUDDY:'), findsOneWidget);
-        expect(find.text('No accessory equipped'), findsOneWidget);
+        expect(find.text('CURRENT LOOK'), findsOneWidget);
+        expect(find.text('ACTIVE BUDDY'), findsOneWidget);
+        expect(find.text('No accessories equipped'), findsOneWidget);
       },
     );
 
-    testWidgets('renders equipped accessory in Active Companion when present', (
+    testWidgets('renders equipped accessory in Current Look when present', (
       tester,
     ) async {
       when(
@@ -497,30 +495,30 @@ void main() {
       await pumpMascotScreen(tester);
 
       await tester.scrollUntilVisible(
-        find.text('ACTIVE COMPANION'),
+        find.text('CURRENT LOOK'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
 
-      expect(find.text('ACTIVE COMPANION'), findsOneWidget);
-      expect(find.text("Scholar's Cap"), findsOneWidget);
+      expect(find.text('CURRENT LOOK'), findsOneWidget);
+      expect(find.text('Grad Cap'), findsWidgets);
     });
   });
 
   // ===========================================================================
-  // GROUP 5: BOUTIQUE TAB — CYBERNETIC AUGMENTS & ACCESSORY EQUIPPING
+  // GROUP 5: ACCESSORIES TAB — ACCESSORY EQUIPPING & SHOP
   // ===========================================================================
-  group('Group 5: Boutique Tab — Cybernetic Augments & Accessory Equipping', () {
-    testWidgets('displays cybernetic augments in boutique tab', (tester) async {
+  group('Group 5: Accessories Tab — Accessory Equipping & Shop', () {
+    testWidgets('displays accessories in accessories tab', (tester) async {
       await pumpMascotScreen(tester);
 
-      await tester.tap(find.text('BOUTIQUE'));
+      await tester.tap(find.text('ACCESSORIES').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.text("SCHOLAR'S CAP"), findsOneWidget);
-      expect(find.text('CRIMSON SCARF'), findsOneWidget);
-      expect(find.text('CYBER VISOR'), findsOneWidget);
+      expect(find.text('GRAD CAP'), findsOneWidget);
+      expect(find.text('RED SCARF'), findsOneWidget);
+      expect(find.text('TECH VISOR'), findsOneWidget);
     });
 
     testWidgets(
@@ -528,7 +526,7 @@ void main() {
       (tester) async {
         await pumpMascotScreen(tester);
 
-        await tester.tap(find.text('BOUTIQUE'));
+        await tester.tap(find.text('ACCESSORIES').first);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
@@ -559,7 +557,7 @@ void main() {
 
         await pumpMascotScreen(tester);
 
-        await tester.tap(find.text('BOUTIQUE'));
+        await tester.tap(find.text('ACCESSORIES').first);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
@@ -586,11 +584,11 @@ void main() {
       (tester) async {
         await pumpMascotScreen(tester);
 
-        await tester.tap(find.text('BOUTIQUE'));
+        await tester.tap(find.text('ACCESSORIES').first);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        final priceButton = find.text('2,500');
+        final priceButton = find.text('350');
         expect(priceButton, findsOneWidget);
 
         await tester.tap(priceButton);
@@ -602,7 +600,7 @@ void main() {
         ).called(greaterThanOrEqualTo(1));
         verify(
           () => mockProfileBloc.add(
-            const ProfileBuyVowlAccessoryRequested('red_scarf', 2500),
+            const ProfileBuyVowlAccessoryRequested('red_scarf', 350),
           ),
         ).called(1);
       },
@@ -617,11 +615,11 @@ void main() {
 
         await pumpMascotScreen(tester);
 
-        await tester.tap(find.text('BOUTIQUE'));
+        await tester.tap(find.text('ACCESSORIES').first);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        final unaffordableButton = find.text('2,500');
+        final unaffordableButton = find.text('350');
         expect(unaffordableButton, findsOneWidget);
 
         await tester.tap(unaffordableButton);
@@ -640,6 +638,36 @@ void main() {
         );
 
         await tester.pump(const Duration(seconds: 4));
+      },
+    );
+
+    testWidgets(
+      'wardrobe emotion chips update preview emotion and slot filters filter boutique',
+      (tester) async {
+        await pumpMascotScreen(tester);
+
+        expect(find.text('HAPPY'), findsOneWidget);
+        expect(find.text('CLOSED'), findsOneWidget);
+        expect(find.text('SAD'), findsOneWidget);
+        expect(find.text('WORRIED'), findsOneWidget);
+        expect(find.text('THINKING'), findsOneWidget);
+
+        await tester.tap(find.text('HAPPY'));
+        await tester.pump();
+
+        await tester.tap(find.text('ACCESSORIES').first);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        final neckFilter = find.byKey(const ValueKey('slot_filter_neck'));
+        await tester.ensureVisible(neckFilter);
+        await tester.tap(neckFilter);
+        await tester.pump();
+
+        expect(find.text('RED SCARF'), findsOneWidget);
+        expect(find.text('GOLD BELL'), findsOneWidget);
+        expect(find.text('BOW TIE'), findsOneWidget);
+        expect(find.text('GRAD CAP'), findsNothing);
       },
     );
   });
@@ -732,7 +760,7 @@ void main() {
       ) async {
         await pumpMascotScreen(tester);
 
-        await tester.tap(find.text('ZEPHYR'));
+        await tester.tap(find.text('SKY'));
         await tester.pump();
 
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -769,12 +797,12 @@ void main() {
         expect(backSemantics, findsOneWidget);
 
         final companionSemantics = find.byWidgetPredicate(
-          (w) => w is Semantics && w.properties.label == 'COMPANION',
+          (w) => w is Semantics && w.properties.label == 'BUDDIES',
         );
         expect(companionSemantics, findsOneWidget);
 
         final boutiqueSemantics = find.byWidgetPredicate(
-          (w) => w is Semantics && w.properties.label == 'BOUTIQUE',
+          (w) => w is Semantics && w.properties.label == 'ACCESSORIES',
         );
         expect(boutiqueSemantics, findsOneWidget);
 

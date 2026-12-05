@@ -567,6 +567,7 @@ class _QuestSequencePageState extends State<QuestSequencePage> {
         fallback: 'FINISH',
       ),
       popResult: true,
+      isSequenceCompletion: true,
     );
   }
 

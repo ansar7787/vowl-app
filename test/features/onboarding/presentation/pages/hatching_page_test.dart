@@ -240,7 +240,7 @@ void main() {
     'Group 3: Hatching Animation, Mascot Reveal & Audio (Stage 1 -> Stage 2)',
     () {
       testWidgets(
-        'advancing timer hatches companion, triggers confetti, TTS and reveals Owly',
+        'advancing timer hatches companion, triggers confetti, TTS and reveals Ollie',
         (tester) async {
           tester.view.physicalSize = const Size(390 * 3, 844 * 3);
           tester.view.devicePixelRatio = 3.0;
@@ -264,17 +264,17 @@ void main() {
           // Mascot is now revealed
           expect(find.byType(VowlMascot), findsOneWidget);
 
-          // Speech synthesis is triggered with userName embedded
+          // Speech synthesis is triggered with both buddy name (Ollie) and userName
           verify(
             () => mockTts.speak(
-              any(that: contains('Aria')),
+              any(that: allOf(contains('Ollie'), contains('Aria'))),
               locale: 'en-US',
               rate: 0.5,
             ),
           ).called(1);
 
-          // Owly dialogue box is shown
-          expect(find.text('Owly'), findsOneWidget);
+          // Ollie dialogue box is shown
+          expect(find.text('Ollie'), findsOneWidget);
           expect(find.byIcon(Icons.format_quote_rounded), findsOneWidget);
 
           // Pump typewriter text animation and button animation

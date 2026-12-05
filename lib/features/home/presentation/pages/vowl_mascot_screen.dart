@@ -1,5 +1,4 @@
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'dart:ui';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -7,9 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
@@ -36,7 +37,10 @@ class VowlMascotScreen extends StatefulWidget {
 
 class _VowlMascotScreenState extends State<VowlMascotScreen> {
   final ValueNotifier<int> _activeTabIndex = ValueNotifier(0);
+  final ValueNotifier<String> _previewEmotion = ValueNotifier('neutral');
+  final ValueNotifier<AccessorySlot?> _selectedSlotFilter = ValueNotifier(null);
   late final HapticService _hapticService;
+  String? _lastPrecachedSignature;
 
   /// Tracks the ID of the specific item currently being purchased/equipped.
   /// `null` means no item is processing. Replaces the old global boolean
@@ -48,6 +52,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
   void initState() {
     super.initState();
     _hapticService = di.sl<HapticService>();
+    BuddyAvatar.precacheShopCatalog();
   }
 
   /// Starts a 5-second safety timeout that clears [_processingItemId] if
@@ -76,8 +81,20 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
   @override
   void dispose() {
     _activeTabIndex.dispose();
+    _previewEmotion.dispose();
+    _selectedSlotFilter.dispose();
     _processingItemId.dispose();
     super.dispose();
+  }
+
+  void _precacheActiveCompanion(UserEntity user) {
+    final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
+    final equipped = user.effectiveEquippedAccessories;
+    final signature =
+        '$buddyKey:${equipped.entries.map((e) => '${e.key.name}=${e.value}').join(',')}';
+    if (_lastPrecachedSignature == signature) return;
+    _lastPrecachedSignature = signature;
+    BuddyAvatar.precache(buddyKey, equipped: equipped);
   }
 
   @override
@@ -94,11 +111,21 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
 
     return BlocListener<ProfileBloc, ProfileState>(
       listenWhen: (prev, curr) =>
-          curr.lastPurchaseType != null &&
-          curr.lastPurchaseType != prev.lastPurchaseType,
+          (curr.lastPurchaseType != null &&
+              curr.lastPurchaseType != prev.lastPurchaseType) ||
+          (prev.isLoading && !curr.isLoading),
       listener: (context, state) {
-        // Clear per-item processing immediately on any server response.
+        // Clear per-item processing immediately on any server response
+        // (both purchases AND non-purchase equip / buddy switch actions).
         if (mounted) _processingItemId.value = null;
+
+        if (state.lastPurchaseType == null) {
+          if (state.message != null && state.message!.isNotEmpty) {
+            _hapticService.error();
+            _showModernSnackbar(context, state.message!, false);
+          }
+          return;
+        }
 
         if (state.lastPurchaseSuccess == true) {
           _hapticService.success();
@@ -139,6 +166,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
             );
           }
 
+          _precacheActiveCompanion(user);
           final bottomPad = MediaQuery.of(context).padding.bottom;
 
           return Scaffold(
@@ -151,55 +179,81 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                     return ValueListenableBuilder<String?>(
                       valueListenable: _processingItemId,
                       builder: (context, processingId, _) {
-                        return CustomScrollView(
-                          physics: const BouncingScrollPhysics(),
-                          slivers: [
-                            _buildSliverAppBar(
-                              context,
-                              user,
-                              textColor,
-                              isDark,
-                              primaryColor,
-                            ),
+                        return ValueListenableBuilder<String>(
+                          valueListenable: _previewEmotion,
+                          builder: (context, previewEmotion, _) {
+                            return CustomScrollView(
+                              physics: const BouncingScrollPhysics(),
+                              slivers: [
+                                _buildSliverAppBar(
+                                  context,
+                                  user,
+                                  textColor,
+                                  isDark,
+                                  primaryColor,
+                                ),
 
-                            SliverToBoxAdapter(
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(vertical: 20.h),
-                                child: RepaintBoundary(
-                                  child: _buildTabSwitcher(
-                                    isDark,
-                                    primaryColor,
-                                    textColor,
-                                    activeTabIndex,
+                                SliverToBoxAdapter(
+                                  child: Padding(
+                                    padding: EdgeInsets.fromLTRB(
+                                      20.w,
+                                      14.h,
+                                      20.w,
+                                      0,
+                                    ),
+                                    child: RepaintBoundary(
+                                      child: _buildWardrobePreviewCard(
+                                        context,
+                                        user,
+                                        isDark,
+                                        primaryColor,
+                                        textColor,
+                                        previewEmotion,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ),
 
-                            // Bottom padding accounts for device safe area
-                            SliverPadding(
-                              padding: EdgeInsets.only(
-                                bottom: bottomPad + 32.h,
-                              ),
-                              sliver: activeTabIndex == 0
-                                  ? _buildSelectionSliver(
-                                      context,
-                                      user,
-                                      isDark,
-                                      primaryColor,
-                                      textColor,
-                                      processingId,
-                                    )
-                                  : _buildBoutiqueSliver(
-                                      context,
-                                      user,
-                                      isDark,
-                                      primaryColor,
-                                      textColor,
-                                      processingId,
+                                SliverToBoxAdapter(
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(vertical: 16.h),
+                                    child: RepaintBoundary(
+                                      child: _buildTabSwitcher(
+                                        isDark,
+                                        primaryColor,
+                                        textColor,
+                                        activeTabIndex,
+                                      ),
                                     ),
-                            ),
-                          ],
+                                  ),
+                                ),
+
+                                // Bottom padding accounts for device safe area
+                                SliverPadding(
+                                  padding: EdgeInsets.only(
+                                    bottom: bottomPad + 32.h,
+                                  ),
+                                  sliver: activeTabIndex == 0
+                                      ? _buildSelectionSliver(
+                                          context,
+                                          user,
+                                          isDark,
+                                          primaryColor,
+                                          textColor,
+                                          processingId,
+                                        )
+                                      : _buildBoutiqueSliver(
+                                          context,
+                                          user,
+                                          isDark,
+                                          primaryColor,
+                                          textColor,
+                                          processingId,
+                                        ),
+                                ),
+                              ],
+                            );
+                          },
                         );
                       },
                     );
@@ -481,45 +535,37 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     int activeTabIndex,
   ) {
     final tabs = [
-      context.tr('vowl_mascot.tab_companion', fallback: 'COMPANION'),
-      context.tr('vowl_mascot.tab_boutique', fallback: 'BOUTIQUE'),
+      context.tr('vowl_mascot.tab_buddies', fallback: 'BUDDIES'),
+      context.tr('vowl_mascot.tab_accessories', fallback: 'ACCESSORIES'),
     ];
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: GlassTile(
-        borderRadius: BorderRadius.circular(24.r),
-        padding: EdgeInsets.all(6.r),
+        borderRadius: BorderRadius.circular(20.r),
+        padding: EdgeInsets.all(5.r),
         blur: 0,
         child: SizedBox(
-          height: 48.h,
+          height: 44.h,
           child: Stack(
             children: [
               // ── Sliding pill indicator ─────────────────────────────
-              // AnimatedAlign slides the pill smoothly between tabs.
               AnimatedAlign(
                 alignment: activeTabIndex == 0
                     ? Alignment.centerLeft
                     : Alignment.centerRight,
-                duration: const Duration(milliseconds: 300),
+                duration: const Duration(milliseconds: 280),
                 curve: Curves.easeOutCubic,
                 child: FractionallySizedBox(
                   widthFactor: 0.5,
                   child: Container(
                     height: double.infinity,
                     decoration: BoxDecoration(
-                      color: primaryColor.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(18.r),
+                      color: primaryColor.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(15.r),
                       border: Border.all(
-                        color: primaryColor.withValues(alpha: 0.4),
+                        color: primaryColor.withValues(alpha: 0.35),
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: primaryColor.withValues(alpha: 0.15),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
                     ),
                   ),
                 ),
@@ -543,7 +589,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                         child: ExcludeSemantics(
                           child: Center(
                             child: AnimatedDefaultTextStyle(
-                              duration: const Duration(milliseconds: 250),
+                              duration: const Duration(milliseconds: 220),
                               curve: Curves.easeOutCubic,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
@@ -555,8 +601,8 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                                           : primaryColor)
                                     : (isDark
                                           ? AppColors.slate400
-                                          : AppColors.slate500),
-                                letterSpacing: 1.5,
+                                          : AppColors.slate600),
+                                letterSpacing: 1.0,
                               ),
                               child: Text(
                                 tabs[index],
@@ -579,6 +625,387 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
   }
 
   // ===========================================================================
+  // Wardrobe Preview Stage — Large BuddyAvatar, Mood Preview & 2x2 Slot Grid
+  // ===========================================================================
+
+  Widget _buildWardrobePreviewCard(
+    BuildContext context,
+    UserEntity user,
+    bool isDark,
+    Color primaryColor,
+    Color textColor,
+    String previewEmotion,
+  ) {
+    final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
+    final buddyName = VowlAssets.getMascotName(buddyKey);
+    final buddyTrait = VowlAssets.getMascotTrait(buddyKey);
+    final equipped = user.effectiveEquippedAccessories;
+
+    Widget buildSlotCard(AccessorySlot slot) {
+      final equippedId = equipped[slot];
+      final hasItem = VowlAssets.hasAccessory(equippedId);
+      final slotTitle =
+          '${slot.name[0].toUpperCase()}${slot.name.substring(1)}';
+      final itemLabel = hasItem
+          ? VowlAssets.getAccessoryName(equippedId!)
+          : context.tr('vowl_mascot.slot_empty', fallback: 'Empty');
+
+      return GestureDetector(
+        onTap: () => _onTapWardrobeSlotChip(context, user, slot, equippedId),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+          decoration: BoxDecoration(
+            color: hasItem
+                ? primaryColor.withValues(alpha: 0.1)
+                : textColor.withValues(alpha: 0.035),
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(
+              color: hasItem
+                  ? primaryColor.withValues(alpha: 0.35)
+                  : textColor.withValues(alpha: 0.09),
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 24.r,
+                height: 24.r,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: hasItem
+                      ? primaryColor.withValues(alpha: 0.14)
+                      : textColor.withValues(alpha: 0.05),
+                ),
+                child: Center(
+                  child: hasItem
+                      ? SvgPicture.asset(
+                          VowlAssets.accessoryShopIconSvg(equippedId!),
+                          width: 16.r,
+                          height: 16.r,
+                          fit: BoxFit.contain,
+                          placeholderBuilder: (_) =>
+                              SizedBox(width: 16.r, height: 16.r),
+                          errorBuilder: (_, _, _) => Text(
+                            VowlAssets.getAccessoryEmoji(equippedId),
+                            style: TextStyle(fontSize: 12.sp, height: 1.0),
+                          ),
+                        )
+                      : Icon(
+                          Icons.add_rounded,
+                          size: 14.r,
+                          color: isDark
+                              ? AppColors.slate400
+                              : AppColors.slate500,
+                        ),
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      slotTitle.toUpperCase(),
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 8.sp,
+                        fontWeight: FontWeight.w800,
+                        color: isDark
+                            ? AppColors.slate400
+                            : AppColors.slate500,
+                        letterSpacing: 0.8,
+                      ),
+                      maxLines: 1,
+                    ),
+                    Text(
+                      itemLabel,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 10.5.sp,
+                        fontWeight: FontWeight.w800,
+                        color: hasItem
+                            ? (isDark ? Colors.white : textColor)
+                            : (isDark
+                                  ? AppColors.slate400
+                                  : AppColors.slate500),
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              if (hasItem)
+                Icon(
+                  Icons.close_rounded,
+                  size: 14.r,
+                  color: isDark ? AppColors.slate300 : primaryColor,
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return GlassTile(
+      borderRadius: BorderRadius.circular(24.r),
+      blur: 0,
+      child: Container(
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(color: primaryColor.withValues(alpha: 0.2)),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              primaryColor.withValues(alpha: isDark ? 0.12 : 0.07),
+              Colors.transparent,
+            ],
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 92.r,
+                  height: 92.r,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: primaryColor.withValues(alpha: 0.1),
+                    border: Border.all(
+                      color: primaryColor.withValues(alpha: 0.25),
+                    ),
+                  ),
+                  child: Center(
+                    child: RepaintBoundary(
+                      child: BuddyAvatar(
+                        buddyKey: buddyKey,
+                        emotion: previewEmotion,
+                        equipped: equipped,
+                        size: 82.r,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 14.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              buddyName.toUpperCase(),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.w900,
+                                color: textColor,
+                                letterSpacing: 0.8,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 7.w,
+                              vertical: 3.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: primaryColor.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            child: Text(
+                              '${equipped.length}/4',
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 9.sp,
+                                fontWeight: FontWeight.w900,
+                                color: isDark
+                                    ? AppColors.indigo400
+                                    : primaryColor,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 2.h),
+                      Text(
+                        buddyTrait,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.5.sp,
+                          fontWeight: FontWeight.w600,
+                          color: isDark
+                              ? AppColors.slate300
+                              : AppColors.slate600,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              context.tr(
+                'vowl_mascot.preview_mood_label',
+                fallback: 'Preview Mood',
+              ),
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 9.sp,
+                fontWeight: FontWeight.w800,
+                color: isDark ? AppColors.slate400 : AppColors.slate500,
+                letterSpacing: 0.6,
+              ),
+            ),
+            SizedBox(height: 6.h),
+            // Full-width emotion preview buttons under the buddy header
+            Row(
+              children: [
+                for (int i = 0; i < VowlAssets.previewEmotions.length; i++) ...[
+                  if (i > 0) SizedBox(width: 6.w),
+                  Expanded(
+                    child: Builder(
+                      builder: (context) {
+                        final emotion = VowlAssets.previewEmotions[i];
+                        final isActive = previewEmotion == emotion;
+                        return Semantics(
+                          button: true,
+                          selected: isActive,
+                          label: 'Preview $emotion emotion',
+                          child: GestureDetector(
+                            onTap: () {
+                              _hapticService.selection();
+                              _previewEmotion.value =
+                                  isActive ? 'neutral' : emotion;
+                            },
+                            child: Container(
+                              constraints: BoxConstraints(minHeight: 30.h),
+                              alignment: Alignment.center,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 4.w,
+                                vertical: 6.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isActive
+                                    ? primaryColor.withValues(alpha: 0.2)
+                                    : textColor.withValues(alpha: 0.05),
+                                borderRadius: BorderRadius.circular(10.r),
+                                border: Border.all(
+                                  color: isActive
+                                      ? primaryColor
+                                      : textColor.withValues(alpha: 0.12),
+                                ),
+                              ),
+                              child: AutoSizeText(
+                                emotion.toUpperCase(),
+                                maxLines: 1,
+                                minFontSize: 6,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 9.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: isActive
+                                      ? (isDark
+                                            ? AppColors.indigo400
+                                            : primaryColor)
+                                      : (isDark
+                                            ? AppColors.slate300
+                                            : AppColors.slate600),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            SizedBox(height: 12.h),
+            // 2x2 evenly aligned Wardrobe Slot Grid (Head, Neck, Aura, Charm)
+            Row(
+              children: [
+                Expanded(child: buildSlotCard(AccessorySlot.head)),
+                SizedBox(width: 8.w),
+                Expanded(child: buildSlotCard(AccessorySlot.neck)),
+              ],
+            ),
+            SizedBox(height: 8.h),
+            Row(
+              children: [
+                Expanded(child: buildSlotCard(AccessorySlot.aura)),
+                SizedBox(width: 8.w),
+                Expanded(child: buildSlotCard(AccessorySlot.charm)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _onTapWardrobeSlotChip(
+    BuildContext context,
+    UserEntity user,
+    AccessorySlot slot,
+    String? equippedId,
+  ) {
+    if (equippedId != null) {
+      if (_processingItemId.value != null) return;
+      _processingItemId.value = equippedId;
+      _hapticService.selection();
+      final equipped = user.effectiveEquippedAccessories;
+      context.read<ProfileBloc>().add(
+        equipped.length <= 1
+            ? const ProfileEquipVowlAccessoryRequested(null)
+            : ProfileEquipVowlAccessoryRequested(null, slot: slot),
+      );
+      _startSafetyTimeout(equippedId);
+      return;
+    }
+
+    // Quick-equip when exactly one owned item matches the slot; otherwise
+    // jump straight to the Accessories tab filtered by that slot so the user
+    // can pick among options or browse items to unlock.
+    final ownedForSlot = user.vowlOwnedAccessories
+        .where(
+          (id) =>
+              VowlAssets.hasAccessory(id) &&
+              VowlAssets.getAccessorySlot(id) == slot,
+        )
+        .toList();
+
+    _hapticService.selection();
+    if (ownedForSlot.length == 1) {
+      if (_processingItemId.value != null) return;
+      final itemId = ownedForSlot.first;
+      _processingItemId.value = itemId;
+      context.read<ProfileBloc>().add(
+        ProfileEquipVowlAccessoryRequested(itemId),
+      );
+      _startSafetyTimeout(itemId);
+    } else {
+      _selectedSlotFilter.value = slot;
+      _activeTabIndex.value = 1;
+    }
+  }
+
+  // ===========================================================================
   // Companion Tab — Mascot Selection Grid
   // ===========================================================================
 
@@ -590,7 +1017,12 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     Color textColor,
     String? processingId,
   ) {
-    final mascots = VowlAssets.mascotMap.keys.toList();
+    final mascots = VowlAssets.mascotMap.keys.toList()
+      ..sort(
+        (a, b) => VowlAssets.getMascotPrice(
+          a,
+        ).compareTo(VowlAssets.getMascotPrice(b)),
+      );
     // Responsive: 3 columns on tablets (>600dp), 2 on phones.
     final crossAxisCount = MediaQuery.sizeOf(context).width > 600 ? 3 : 2;
 
@@ -599,14 +1031,11 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
       sliver: SliverList(
         delegate: SliverChildListDelegate([
           _buildSectionHeader(
-            context.tr(
-              'vowl_mascot.section_synchronized_elites',
-              fallback: 'BUDDY COLLECTION',
-            ),
+            context.tr('vowl_mascot.section_buddies', fallback: 'BUDDIES'),
             textColor,
             isDark,
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 16.h),
           MediaQuery.withClampedTextScaling(
             minScaleFactor: 1.0,
             maxScaleFactor: 1.3,
@@ -616,9 +1045,9 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: crossAxisCount,
-                  childAspectRatio: crossAxisCount > 2 ? 0.82 : 0.85,
-                  crossAxisSpacing: 16.w,
-                  mainAxisSpacing: 16.h,
+                  childAspectRatio: crossAxisCount > 2 ? 0.76 : 0.78,
+                  crossAxisSpacing: 14.w,
+                  mainAxisSpacing: 14.h,
                 ),
                 itemCount: mascots.length,
                 itemBuilder: (context, index) {
@@ -677,64 +1106,161 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     Color textColor,
     String? processingId,
   ) {
-    final accessories = VowlAssets.accessoryMap.keys.toList();
+    final equipped = user.effectiveEquippedAccessories;
     final crossAxisCount = MediaQuery.sizeOf(context).width > 600 ? 3 : 2;
 
-    return SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
-      sliver: SliverList(
-        delegate: SliverChildListDelegate([
-          _buildSectionHeader(
-            context.tr(
-              'vowl_mascot.section_cybernetic_augments',
-              fallback: 'ACCESSORIES BOUTIQUE',
-            ),
-            textColor,
-            isDark,
-          ),
-          SizedBox(height: 20.h),
-          MediaQuery.withClampedTextScaling(
-            minScaleFactor: 1.0,
-            maxScaleFactor: 1.3,
-            child: RepaintBoundary(
-              child: GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  childAspectRatio: crossAxisCount > 2 ? 0.75 : 0.78,
-                  crossAxisSpacing: 16.w,
-                  mainAxisSpacing: 16.h,
-                ),
-                itemCount: accessories.length,
-                itemBuilder: (context, index) {
-                  final id = accessories[index];
-                  final emoji = VowlAssets.accessoryMap[id]!;
-                  final name = VowlAssets.accessoryNames[id]!;
-                  final price = VowlAssets.accessoryPrices[id]!;
-                  final isOwned = user.vowlOwnedAccessories.contains(id);
-                  final isEquipped = user.vowlEquippedAccessory == id;
+    return ValueListenableBuilder<AccessorySlot?>(
+      valueListenable: _selectedSlotFilter,
+      builder: (context, selectedSlot, _) {
+        final accessories =
+            VowlAssets.accessoryMap.keys
+                .where(
+                  (id) =>
+                      selectedSlot == null ||
+                      VowlAssets.getAccessorySlot(id) == selectedSlot,
+                )
+                .toList()
+              ..sort(
+                (a, b) => VowlAssets.getAccessoryPrice(
+                  a,
+                ).compareTo(VowlAssets.getAccessoryPrice(b)),
+              );
 
-                  return _buildAccessoryTile(
-                    context,
-                    id,
-                    name,
-                    emoji,
-                    price,
-                    isOwned,
-                    isEquipped,
-                    isDark,
-                    primaryColor,
-                    textColor,
-                    user,
-                    processingId,
-                  );
-                },
+        return SliverPadding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          sliver: SliverList(
+            delegate: SliverChildListDelegate([
+              _buildSectionHeader(
+                context.tr(
+                  'vowl_mascot.section_accessories',
+                  fallback: 'ACCESSORIES',
+                ),
+                textColor,
+                isDark,
               ),
-            ),
+              SizedBox(height: 12.h),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                child: Row(
+                  children: [
+                    _buildSlotFilterChip(
+                      key: const ValueKey('slot_filter_all'),
+                      label: 'ALL',
+                      isSelected: selectedSlot == null,
+                      isDark: isDark,
+                      primaryColor: primaryColor,
+                      textColor: textColor,
+                      onTap: () {
+                        _hapticService.selection();
+                        _selectedSlotFilter.value = null;
+                      },
+                    ),
+                    for (final slot in AccessorySlot.values) ...[
+                      SizedBox(width: 8.w),
+                      _buildSlotFilterChip(
+                        key: ValueKey('slot_filter_${slot.name}'),
+                        label: slot.name.toUpperCase(),
+                        isSelected: selectedSlot == slot,
+                        isDark: isDark,
+                        primaryColor: primaryColor,
+                        textColor: textColor,
+                        onTap: () {
+                          _hapticService.selection();
+                          _selectedSlotFilter.value = slot;
+                        },
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              SizedBox(height: 14.h),
+              MediaQuery.withClampedTextScaling(
+                minScaleFactor: 1.0,
+                maxScaleFactor: 1.3,
+                child: RepaintBoundary(
+                  child: GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: crossAxisCount,
+                      childAspectRatio: crossAxisCount > 2 ? 0.74 : 0.76,
+                      crossAxisSpacing: 14.w,
+                      mainAxisSpacing: 14.h,
+                    ),
+                    itemCount: accessories.length,
+                    itemBuilder: (context, index) {
+                      final id = accessories[index];
+                      final emoji = VowlAssets.accessoryMap[id]!;
+                      final name = VowlAssets.accessoryNames[id]!;
+                      final price = VowlAssets.accessoryPrices[id]!;
+                      final slot = VowlAssets.getAccessorySlot(id);
+                      final isOwned = user.vowlOwnedAccessories.contains(id);
+                      final isEquipped = equipped[slot] == id;
+
+                      return _buildAccessoryTile(
+                        context,
+                        id,
+                        name,
+                        emoji,
+                        price,
+                        slot,
+                        isOwned,
+                        isEquipped,
+                        isDark,
+                        primaryColor,
+                        textColor,
+                        user,
+                        processingId,
+                      );
+                    },
+                  ),
+                ),
+              ),
+              SizedBox(height: 100.h),
+            ]),
           ),
-          SizedBox(height: 100.h),
-        ]),
+        );
+      },
+    );
+  }
+
+  Widget _buildSlotFilterChip({
+    Key? key,
+    required String label,
+    required bool isSelected,
+    required bool isDark,
+    required Color primaryColor,
+    required Color textColor,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      key: key,
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? primaryColor.withValues(alpha: 0.2)
+              : textColor.withValues(alpha: 0.04),
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isSelected
+                ? primaryColor
+                : textColor.withValues(alpha: 0.12),
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 10.sp,
+            fontWeight: FontWeight.w800,
+            color: isSelected
+                ? (isDark ? AppColors.indigo400 : primaryColor)
+                : (isDark ? AppColors.slate300 : AppColors.slate600),
+          ),
+        ),
       ),
     );
   }
@@ -760,10 +1286,11 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     final canAfford = isOwned || user.coins >= price;
     final isProcessing = processingId == id;
 
+    final trait = VowlAssets.getMascotTrait(id);
     final statusLabel = isSelected
         ? context.tr('vowl_mascot.equipped_status', fallback: 'Equipped')
         : isOwned
-        ? context.tr('vowl_mascot.sync_ready', fallback: 'READY')
+        ? context.tr('vowl_mascot.owned_label', fallback: 'SELECT')
         : (canAfford
               ? '$price coins'
               : context.tr('vowl_mascot.locked_label', fallback: 'Locked'));
@@ -788,15 +1315,16 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
         child: AnimatedOpacity(
           opacity: isProcessing ? 0.5 : ((!isOwned && !canAfford) ? 0.4 : 1.0),
           duration: const Duration(milliseconds: 300),
-          child: isSelected && user.vowlEquippedAccessory != null
-              ? VowlMascot(
-                  size: 48.r,
-                  mascotId: id,
-                  accessoryId: user.vowlEquippedAccessory,
-                  state: VowlMascotState.happy,
-                  useFloatingAnimation: false,
-                )
-              : Text(emoji, style: TextStyle(fontSize: 36.sp)),
+          child: RepaintBoundary(
+            child: BuddyAvatar(
+              buddyKey: id,
+              emotion: isSelected ? 'happy' : 'neutral',
+              equipped: isSelected
+                  ? user.effectiveEquippedAccessories
+                  : const {},
+              size: 50.r,
+            ),
+          ),
         ),
       ),
     );
@@ -871,13 +1399,14 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
               },
         child: ExcludeSemantics(
           child: GlassTile(
-            borderRadius: BorderRadius.circular(24.r),
+            borderRadius: BorderRadius.circular(22.r),
             blur: 0,
             child: Container(
               width: double.infinity,
               height: double.infinity,
+              padding: EdgeInsets.all(12.r),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24.r),
+                borderRadius: BorderRadius.circular(22.r),
                 border: Border.all(
                   color: isSelected
                       ? primaryColor
@@ -889,7 +1418,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          primaryColor.withValues(alpha: 0.15),
+                          primaryColor.withValues(alpha: 0.14),
                           Colors.transparent,
                         ],
                       )
@@ -898,62 +1427,107 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  avatar,
-
-                  SizedBox(height: 12.h),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 4.w),
-                    child: AutoSizeText(
-                      name.toUpperCase(),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w900,
-                        color: isSelected
-                            ? (isDark ? Colors.white : primaryColor)
-                            : (!isOwned && !canAfford)
-                            ? (isDark ? AppColors.slate400 : AppColors.slate500)
-                            : textColor,
-                        letterSpacing: 0.5,
-                      ),
-                      maxLines: 1,
-                      minFontSize: 6,
-                      overflow: TextOverflow.ellipsis,
+                  Expanded(child: Center(child: avatar)),
+                  SizedBox(height: 6.h),
+                  AutoSizeText(
+                    name.toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.w900,
+                      color: isSelected
+                          ? (isDark ? Colors.white : primaryColor)
+                          : (!isOwned && !canAfford)
+                          ? (isDark ? AppColors.slate400 : AppColors.slate500)
+                          : textColor,
+                      letterSpacing: 0.5,
                     ),
+                    maxLines: 1,
+                    minFontSize: 8,
+                    overflow: TextOverflow.ellipsis,
                   ),
-
+                  SizedBox(height: 2.h),
+                  AutoSizeText(
+                    trait,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 9.sp,
+                      fontWeight: FontWeight.w600,
+                      color: isDark
+                          ? AppColors.slate400
+                          : AppColors.slate500,
+                    ),
+                    maxLines: 1,
+                    minFontSize: 7,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   SizedBox(height: 8.h),
                   if (isSelected)
-                    () {
-                      final checkIcon = Icon(
-                        Icons.check_circle_rounded,
-                        color: primaryColor,
-                        size: 14.r,
-                      );
-                      return VowlMotion.shouldReduceMotion(context)
-                          ? checkIcon
-                          : checkIcon.animate().scale();
-                    }()
+                    Container(
+                      width: double.infinity,
+                      constraints: BoxConstraints(minHeight: 34.h),
+                      padding: EdgeInsets.symmetric(horizontal: 6.w),
+                      decoration: BoxDecoration(
+                        color: primaryColor.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color: primaryColor.withValues(alpha: 0.35),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.check_circle_rounded,
+                            color: isDark ? AppColors.indigo400 : primaryColor,
+                            size: 13.r,
+                          ),
+                          SizedBox(width: 4.w),
+                          Flexible(
+                            child: AutoSizeText(
+                              context
+                                  .tr(
+                                    'vowl_mascot.equipped_status',
+                                    fallback: 'Equipped',
+                                  )
+                                  .toUpperCase(),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 9.sp,
+                                fontWeight: FontWeight.w900,
+                                color: isDark
+                                    ? AppColors.indigo400
+                                    : primaryColor,
+                                letterSpacing: 0.5,
+                              ),
+                              maxLines: 1,
+                              minFontSize: 6,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
                   else
                     Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 4.h,
-                      ),
+                      width: double.infinity,
+                      constraints: BoxConstraints(minHeight: 34.h),
+                      padding: EdgeInsets.symmetric(horizontal: 8.w),
                       decoration: BoxDecoration(
                         color: isOwned
                             ? (isDark
-                                  ? AppColors.indigo500.withValues(alpha: 0.2)
-                                  : primaryColor.withValues(alpha: 0.15))
+                                  ? AppColors.indigo500.withValues(alpha: 0.18)
+                                  : primaryColor.withValues(alpha: 0.12))
                             : (canAfford
                                   ? (isDark
                                         ? AppColors.slate800
-                                        : primaryColor.withValues(alpha: 0.05))
+                                        : primaryColor.withValues(alpha: 0.06))
                                   : (isDark
                                         ? AppColors.slate800
-                                        : Colors.grey.withValues(alpha: 0.05))),
-                        borderRadius: BorderRadius.circular(10.r),
+                                        : Colors.grey.withValues(alpha: 0.06))),
+                        borderRadius: BorderRadius.circular(12.r),
                         border: Border.all(
                           color: isOwned
                               ? (isDark
@@ -963,67 +1537,77 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                                     ? (isDark
                                           ? AppColors.slate700
                                           : primaryColor.withValues(
-                                              alpha: 0.15,
+                                              alpha: 0.18,
                                             ))
                                     : (isDark
                                           ? AppColors.slate700
                                           : Colors.grey.withValues(
-                                              alpha: 0.15,
+                                              alpha: 0.18,
                                             ))),
                         ),
                       ),
-                      child: isOwned
-                          ? AutoSizeText(
-                              context.tr(
-                                'vowl_mascot.sync_ready',
-                                fallback: 'READY',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 8.sp,
-                                color: isDark
-                                    ? AppColors.indigo400
-                                    : primaryColor,
-                                fontWeight: FontWeight.w900,
-                              ),
-                              maxLines: 1,
-                              minFontSize: 5,
-                            )
-                          : Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  canAfford
-                                      ? LucideIcons.coins
-                                      : Icons.lock_rounded,
-                                  color: canAfford
-                                      ? (isDark
-                                            ? AppColors.indigo400
-                                            : primaryColor)
-                                      : (isDark
-                                            ? AppColors.slate400
-                                            : Colors.grey),
-                                  size: 10.r,
+                      child: Center(
+                        child: isOwned
+                            ? AutoSizeText(
+                                context.tr(
+                                  'vowl_mascot.owned_label',
+                                  fallback: 'SELECT',
                                 ),
-                                SizedBox(width: 2.w),
-                                Text(
-                                  NumberFormat.decimalPattern().format(price),
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 9.sp,
-                                    fontWeight: FontWeight.w900,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 9.5.sp,
+                                  color: isDark
+                                      ? AppColors.indigo400
+                                      : primaryColor,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 0.6,
+                                ),
+                                maxLines: 1,
+                                minFontSize: 7,
+                              )
+                            : Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    canAfford
+                                        ? LucideIcons.coins
+                                        : Icons.lock_rounded,
                                     color: canAfford
                                         ? (isDark
                                               ? AppColors.indigo400
                                               : primaryColor)
                                         : (isDark
-                                              ? AppColors.slate300
-                                              : AppColors.slate600),
+                                              ? AppColors.slate400
+                                              : Colors.grey),
+                                    size: 11.r,
                                   ),
-                                ),
-                              ],
-                            ),
+                                  SizedBox(width: 4.w),
+                                  Flexible(
+                                    child: AutoSizeText(
+                                      NumberFormat.decimalPattern().format(
+                                        price,
+                                      ),
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 9.5.sp,
+                                        fontWeight: FontWeight.w900,
+                                        color: canAfford
+                                            ? (isDark
+                                                  ? AppColors.indigo400
+                                                  : primaryColor)
+                                            : (isDark
+                                                  ? AppColors.slate300
+                                                  : AppColors.slate600),
+                                      ),
+                                      maxLines: 1,
+                                      minFontSize: 6,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                      ),
                     ),
                 ],
               ),
@@ -1045,39 +1629,40 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     Color primaryColor,
     Color textColor,
   ) {
-    final mascotName = VowlAssets.getMascotName(
-      user.vowlMascot ?? 'vowl_prime',
-    ).toUpperCase();
-    final accessoryLabel = user.vowlEquippedAccessory != null
-        ? VowlAssets.getAccessoryName(user.vowlEquippedAccessory!)
+    final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
+    final mascotName = VowlAssets.getMascotName(buddyKey).toUpperCase();
+    final trait = VowlAssets.getMascotTrait(buddyKey);
+    final equipped = user.effectiveEquippedAccessories;
+    final accessoryLabel = equipped.isNotEmpty
+        ? equipped.values.map(VowlAssets.getAccessoryName).join(', ')
         : context.tr(
-            'vowl_mascot.no_augmentations',
-            fallback: 'No accessory equipped',
+            'vowl_mascot.no_accessories',
+            fallback: 'No accessories equipped',
           );
 
     final section = Semantics(
       label:
-          '${context.tr('vowl_mascot.elite_interface_label', fallback: 'CURRENT BUDDY:')} $mascotName. $accessoryLabel',
+          '${context.tr('vowl_mascot.active_buddy_label', fallback: 'ACTIVE BUDDY')}: $mascotName. $accessoryLabel',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionHeader(
             context.tr(
-              'vowl_mascot.section_elite_neural_link',
-              fallback: 'ACTIVE COMPANION',
+              'vowl_mascot.section_current_look',
+              fallback: 'CURRENT LOOK',
             ),
             textColor,
             isDark,
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 14.h),
           ExcludeSemantics(
             child: GlassTile(
-              borderRadius: BorderRadius.circular(28.r),
+              borderRadius: BorderRadius.circular(22.r),
               blur: 0,
               child: Container(
-                padding: EdgeInsets.all(AppSpacing.cardSpacious),
+                padding: EdgeInsets.all(16.r),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(28.r),
+                  borderRadius: BorderRadius.circular(22.r),
                   border: Border.all(
                     color: primaryColor.withValues(alpha: 0.2),
                   ),
@@ -1087,13 +1672,10 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                     Stack(
                       alignment: Alignment.center,
                       children: [
-                        // Breathing glow ring — replaces the old infinite
-                        // rotate + shimmer combo that felt cheap. This
-                        // gentle fade pulse is premium and subtle.
                         () {
                           final ring = Container(
-                            width: 84.r,
-                            height: 84.r,
+                            width: 76.r,
+                            height: 76.r,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               border: Border.all(
@@ -1102,9 +1684,9 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: primaryColor.withValues(alpha: 0.15),
-                                  blurRadius: 20,
-                                  spreadRadius: 2,
+                                  color: primaryColor.withValues(alpha: 0.14),
+                                  blurRadius: 16,
+                                  spreadRadius: 1,
                                 ),
                               ],
                             ),
@@ -1125,42 +1707,57 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                         VowlMascot(
                           size: 56.r,
                           state: VowlMascotState.happy,
-                          mascotId: user.vowlMascot ?? 'vowl_prime',
-                          accessoryId: user.vowlEquippedAccessory,
+                          mascotId: buddyKey,
+                          equippedAccessories: equipped,
                           level: user.level,
                           useFloatingAnimation: false,
                         ),
                       ],
                     ),
-                    SizedBox(width: 24.w),
+                    SizedBox(width: 16.w),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             context.tr(
-                              'vowl_mascot.elite_interface_label',
-                              fallback: 'CURRENT BUDDY:',
+                              'vowl_mascot.active_buddy_label',
+                              fallback: 'ACTIVE BUDDY',
                             ),
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 10.sp,
+                              fontSize: 9.5.sp,
                               fontWeight: FontWeight.w900,
                               color: isDark
                                   ? AppColors.indigo400
                                   : primaryColor,
-                              letterSpacing: 2,
+                              letterSpacing: 1.4,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
+                          SizedBox(height: 2.h),
                           Text(
                             mascotName,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 20.sp,
+                              fontSize: 18.sp,
                               fontWeight: FontWeight.w900,
                               color: textColor,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          SizedBox(height: 2.h),
+                          Text(
+                            trait,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 10.5.sp,
+                              fontWeight: FontWeight.w600,
+                              color: isDark
+                                  ? AppColors.slate400
+                                  : AppColors.slate500,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -1171,10 +1768,10 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                               Icon(
                                 Icons.auto_fix_high_rounded,
                                 color: primaryColor,
-                                size: 14.r,
+                                size: 13.r,
                               ),
-                              SizedBox(width: 6.w),
-                              Flexible(
+                              SizedBox(width: 5.w),
+                              Expanded(
                                 child: Text(
                                   accessoryLabel,
                                   style: TextStyle(
@@ -1194,6 +1791,31 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                         ],
                       ),
                     ),
+                    SizedBox(width: 8.w),
+                    ScaleButton(
+                      onTap: () {
+                        _hapticService.selection();
+                        _activeTabIndex.value = 1;
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 8.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: primaryColor.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(
+                            color: primaryColor.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.chevron_right_rounded,
+                          color: isDark ? AppColors.indigo400 : primaryColor,
+                          size: 18.r,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -1204,7 +1826,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     );
 
     if (!VowlMotion.shouldReduceMotion(context)) {
-      return section.animate().fadeIn().slideY(begin: 0.2);
+      return section.animate().fadeIn().slideY(begin: 0.12);
     }
     return section;
   }
@@ -1219,6 +1841,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     String name,
     String emoji,
     int price,
+    AccessorySlot slot,
     bool isOwned,
     bool isEquipped,
     bool isDark,
@@ -1229,11 +1852,14 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
   ) {
     final canAfford = user.coins >= price;
     final isProcessing = processingId == id;
+    final equipped = user.effectiveEquippedAccessories;
+    final hasSlotConflict =
+        !isEquipped && equipped.containsKey(slot) && equipped[slot] != id;
 
     final statusLabel = isOwned
         ? (isEquipped
-              ? context.tr('vowl_mascot.action_disconnect', fallback: 'REMOVE')
-              : context.tr('vowl_mascot.action_link', fallback: 'EQUIP'))
+              ? context.tr('vowl_mascot.remove_btn', fallback: 'REMOVE')
+              : context.tr('vowl_mascot.equip_btn', fallback: 'EQUIP'))
         : context.tr(
             'vowl_mascot.price_label',
             fallback: 'Price',
@@ -1242,36 +1868,75 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     final accessibleActionLabel = '${name.toUpperCase()}, $statusLabel';
 
     final tile = GlassTile(
-      borderRadius: BorderRadius.circular(24.r),
+      borderRadius: BorderRadius.circular(22.r),
       blur: 0,
       child: Container(
         width: double.infinity,
         height: double.infinity,
-        padding: EdgeInsets.all(16.r),
+        padding: EdgeInsets.all(12.r),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24.r),
+          borderRadius: BorderRadius.circular(22.r),
           border: Border.all(
             color: isEquipped ? primaryColor : textColor.withValues(alpha: 0.1),
+            width: isEquipped ? 1.5 : 1,
           ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            Align(
+              alignment: Alignment.topRight,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                decoration: BoxDecoration(
+                  color: (hasSlotConflict && isOwned)
+                      ? AppColors.amber500.withValues(alpha: 0.15)
+                      : textColor.withValues(alpha: 0.06),
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: Text(
+                  slot.name.toUpperCase(),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 8.sp,
+                    fontWeight: FontWeight.w800,
+                    color: (hasSlotConflict && isOwned)
+                        ? AppColors.amber500
+                        : (isDark ? AppColors.slate300 : AppColors.slate500),
+                  ),
+                ),
+              ),
+            ),
             Expanded(
               child: () {
-                final emojiWidget = ExcludeSemantics(
+                final iconWidget = ExcludeSemantics(
                   child: Center(
                     child: AnimatedOpacity(
                       opacity: (!isOwned && !canAfford) ? 0.4 : 1.0,
                       duration: const Duration(milliseconds: 300),
-                      child: Text(emoji, style: TextStyle(fontSize: 48.sp)),
+                      child: RepaintBoundary(
+                        child: SvgPicture.asset(
+                          VowlAssets.accessoryShopIconSvg(id),
+                          width: 48.r,
+                          height: 48.r,
+                          fit: BoxFit.contain,
+                          placeholderBuilder: (_) => ShimmerLoading.circular(
+                            width: 44.r,
+                            height: 44.r,
+                          ),
+                          errorBuilder: (_, _, _) => Text(
+                            emoji,
+                            style: TextStyle(fontSize: 36.sp, height: 1.0),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 );
                 if (VowlMotion.shouldReduceMotion(context)) {
-                  return emojiWidget;
+                  return iconWidget;
                 }
-                return emojiWidget
+                return iconWidget
                     .animate(target: isEquipped ? 1 : 0)
                     .shimmer(color: primaryColor.withValues(alpha: 0.3));
               }(),
@@ -1292,7 +1957,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
               minFontSize: 6,
               overflow: TextOverflow.ellipsis,
             ),
-            SizedBox(height: 12.h),
+            SizedBox(height: 10.h),
             Semantics(
               button: true,
               enabled: isOwned || canAfford,
@@ -1302,11 +1967,11 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                     ? _buildActionButton(
                         label: isEquipped
                             ? context.tr(
-                                'vowl_mascot.action_disconnect',
+                                'vowl_mascot.remove_btn',
                                 fallback: 'REMOVE',
                               )
                             : context.tr(
-                                'vowl_mascot.action_link',
+                                'vowl_mascot.equip_btn',
                                 fallback: 'EQUIP',
                               ),
                         color: isEquipped
@@ -1323,9 +1988,16 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                                 _processingItemId.value = id;
                                 _hapticService.selection();
                                 context.read<ProfileBloc>().add(
-                                  ProfileEquipVowlAccessoryRequested(
-                                    isEquipped ? null : id,
-                                  ),
+                                  isEquipped
+                                      ? (equipped.length <= 1
+                                            ? const ProfileEquipVowlAccessoryRequested(
+                                                null,
+                                              )
+                                            : ProfileEquipVowlAccessoryRequested(
+                                                null,
+                                                slot: slot,
+                                              ))
+                                      : ProfileEquipVowlAccessoryRequested(id),
                                 );
                                 _startSafetyTimeout(id);
                               },
@@ -1399,11 +2071,11 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
       onTap: isLoading ? null : onTap,
       child: Container(
         width: double.infinity,
-        constraints: BoxConstraints(minHeight: 40.h),
-        padding: EdgeInsets.symmetric(vertical: 10.h),
+        constraints: BoxConstraints(minHeight: 36.h),
+        padding: EdgeInsets.symmetric(vertical: 8.h),
         decoration: BoxDecoration(
           color: isLoading ? color.withValues(alpha: 0.5) : color,
-          borderRadius: BorderRadius.circular(15.r),
+          borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
             color: isLoading
                 ? textColor.withValues(alpha: 0.15)

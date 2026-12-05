@@ -9,7 +9,8 @@ class AppVersionHelper {
   /// - A negative integer if [v1] < [v2]
   /// - 0 if [v1] == [v2]
   ///
-  /// Ignores leading 'v' or 'V' prefixes and build metadata following '+'.
+  /// Ignores leading 'v' or 'V' prefixes, pre-release suffixes ('-beta'),
+  /// and build metadata following '+'.
   static int compare(String v1, String v2) {
     final clean1 = _cleanVersion(v1);
     final clean2 = _cleanVersion(v2);
@@ -43,7 +44,8 @@ class AppVersionHelper {
     return compare(minVersion, currentVersion) > 0;
   }
 
-  /// Strips leading 'v', build metadata ('+3'), and leading/trailing whitespace.
+  /// Strips leading 'v', pre-release tags ('-rc.1'), build metadata ('+3'),
+  /// and leading/trailing whitespace.
   static String cleanDisplayVersion(String version) {
     return _cleanVersion(version);
   }
@@ -56,6 +58,10 @@ class AppVersionHelper {
     // Remove build metadata e.g. "+3"
     if (s.contains('+')) {
       s = s.split('+').first.trim();
+    }
+    // Remove pre-release suffix e.g. "-beta.1"
+    if (s.contains('-')) {
+      s = s.split('-').first.trim();
     }
     return s.isEmpty ? '0.0.0' : s;
   }

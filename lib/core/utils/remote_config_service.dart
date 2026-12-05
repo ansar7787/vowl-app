@@ -15,12 +15,18 @@ abstract class RemoteConfigService {
   /// Initializes default values and triggers remote fetch/activation sequences.
   Future<void> init();
 
+  /// Ensures initialization (defaults + first fetch attempt) has completed.
+  /// Safe to call concurrently; deduplicates in-flight fetches.
+  Future<void> ensureInitialized();
+
+  /// Attempts a fresh fetch and activation from Firebase Remote Config.
+  /// Returns `true` if remote values are fresh after the call.
+  Future<bool> refresh();
+
   /// True once `init()` has successfully fetched and activated values from
   /// the server at least once in this app session. False means every
-  /// getter below is currently serving local fallback defaults only (e.g.
-  /// because the device was offline during `init()`) - useful if a caller
-  /// needs to know whether it's safe to rely on a remote-controlled gate
-  /// (such as a forced-update check) versus the safe local default.
+  /// getter below is currently serving local fallback defaults or cached
+  /// disk values only (e.g. because the device was offline during `init()`).
   bool get isRemoteDataFresh;
 
   /// Gets the ad presentation frequency multiplier.
@@ -78,46 +84,109 @@ class FirebaseRemoteConfigService implements RemoteConfigService {
   FirebaseRemoteConfigService(this._remoteConfig);
 
   bool _isRemoteDataFresh = false;
+  bool _defaultsConfigured = false;
+  Future<void>? _initFuture;
+  DateTime? _lastManualRefreshAt;
 
   @override
   bool get isRemoteDataFresh => _isRemoteDataFresh;
 
   @override
-  Future<void> init() async {
-    try {
-      // 1. Establish offline local fallback defaults
-      await _remoteConfig.setDefaults(const {
-        keyAdFrequencyMultiplier: 1.0,
-        keyTripleRewardsEnabled: true,
-        keyMinAppVersion: '1.0.0',
-        keyLatestAppVersion: '1.0.0',
-        keyUpdateReleaseNotes: '',
-        keyUpdateStoreUrl: '',
-        keyLevelDifficultyModifier: 1.0,
-        keyCoinsPerVictory: 10,
-        keyDailyRewardLimit: 5,
-        keyInterstitialCooldownMinutes: 3,
-        keyHintCoinCost: 15,
-      });
+  Future<void> init() {
+    if (_isRemoteDataFresh) return Future.value();
+    _initFuture ??= _performInit().whenComplete(() => _initFuture = null);
+    return _initFuture!;
+  }
 
-      // 2. Configure fetch settings (instantly flush caches in local dev mode)
+  @override
+  Future<void> ensureInitialized() {
+    if (_isRemoteDataFresh) return Future.value();
+    if (_initFuture != null) return _initFuture!;
+    return init();
+  }
+
+  @override
+  Future<bool> refresh() async {
+    await ensureInitialized();
+    final now = DateTime.now();
+    final lastManual = _lastManualRefreshAt;
+    if (lastManual != null &&
+        now.difference(lastManual) < const Duration(seconds: 60)) {
+      return _isRemoteDataFresh;
+    }
+
+    try {
       await _remoteConfig.setConfigSettings(
         RemoteConfigSettings(
-          fetchTimeout: const Duration(seconds: 30),
-          minimumFetchInterval: kDebugMode
-              ? Duration.zero
-              : const Duration(hours: 1),
+          fetchTimeout: const Duration(seconds: 15),
+          minimumFetchInterval: Duration.zero,
         ),
       );
+      await _remoteConfig.fetchAndActivate();
+      _lastManualRefreshAt = DateTime.now();
+      _isRemoteDataFresh = true;
+      return true;
+    } catch (e) {
+      if (sl.isRegistered<AppLogger>()) {
+        sl<AppLogger>().warning(
+          'RemoteConfigService: Manual refresh failed ($e)',
+        );
+      }
+      return false;
+    } finally {
+      try {
+        await _remoteConfig.setConfigSettings(
+          RemoteConfigSettings(
+            fetchTimeout: const Duration(seconds: 15),
+            minimumFetchInterval: kDebugMode
+                ? Duration.zero
+                : const Duration(hours: 1),
+          ),
+        );
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _performInit() async {
+    try {
+      if (!_defaultsConfigured) {
+        // 1. Establish offline local fallback defaults
+        await _remoteConfig.setDefaults(const {
+          keyAdFrequencyMultiplier: 1.0,
+          keyTripleRewardsEnabled: true,
+          keyMinAppVersion: '1.0.0',
+          keyLatestAppVersion: '1.0.0',
+          keyUpdateReleaseNotes: '',
+          keyUpdateStoreUrl: '',
+          keyLevelDifficultyModifier: 1.0,
+          keyCoinsPerVictory: 10,
+          keyDailyRewardLimit: 5,
+          keyInterstitialCooldownMinutes: 3,
+          keyHintCoinCost: 15,
+        });
+
+        // 2. Configure fetch settings (instantly flush caches in local dev mode)
+        await _remoteConfig.setConfigSettings(
+          RemoteConfigSettings(
+            fetchTimeout: const Duration(seconds: 15),
+            minimumFetchInterval: kDebugMode
+                ? Duration.zero
+                : const Duration(hours: 1),
+          ),
+        );
+        _defaultsConfigured = true;
+      }
 
       // 3. Fetch and activate values from Google Remote servers
       await _remoteConfig.fetchAndActivate();
       _isRemoteDataFresh = true;
     } catch (e) {
-      sl<AppLogger>().error(
-        'RemoteConfigService: Local config initialization completed; remote fetch bypassed',
-        error: e,
-      );
+      if (sl.isRegistered<AppLogger>()) {
+        sl<AppLogger>().error(
+          'RemoteConfigService: Local config initialization completed; remote fetch bypassed',
+          error: e,
+        );
+      }
     }
   }
 

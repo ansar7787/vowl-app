@@ -26,6 +26,10 @@ import 'package:vowl/core/presentation/layout/game_briefing_scope.dart';
 import 'package:vowl/core/presentation/widgets/game_briefing_layer.dart';
 import 'package:vowl/core/presentation/widgets/voice_discovery_card.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/presentation/widgets/app_update_dialog.dart';
+import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/review_service.dart';
+import 'package:vowl/core/utils/voice_discovery_service.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  GameDialogHelper — Shared completion & game-over dialogs for ALL games.
@@ -44,6 +48,49 @@ class GameDialogHelper {
   // hidden initialisation-order dependencies.
   static SoundService get _sound => di.sl<SoundService>();
   static HapticService get _haptic => di.sl<HapticService>();
+  static int _activeCompletionDialogs = 0;
+
+  static Future<void> _schedulePostGamePrompts({
+    required String? gameType,
+    required int stars,
+    required bool isSequenceCompletion,
+  }) async {
+    // 1. Voice discovery takes priority when eligible so two sheets never stack.
+    if (VoiceDiscoveryService.shouldPromptForGameType(gameType)) {
+      await VoiceDiscoveryCard.maybeScheduleAfterGame(gameType);
+      return;
+    }
+
+    // 2. Organic Play Store in-app review after a positive level/sequence finish.
+    if (gameType == null && !isSequenceCompletion) return;
+    if (!di.sl.isRegistered<ReviewService>()) return;
+
+    // Synchronously verify an active root navigator overlay exists before
+    // scheduling any delayed future (keeps isolated widget tests timer-free).
+    final initialOverlayCtx =
+        AppRouter.rootNavigatorKey.currentState?.overlay?.context;
+    if (initialOverlayCtx == null || !initialOverlayCtx.mounted) return;
+
+    await Future<void>.delayed(const Duration(milliseconds: 1200));
+
+    final overlayCtx =
+        AppRouter.rootNavigatorKey.currentState?.overlay?.context;
+    if (overlayCtx == null || !overlayCtx.mounted) return;
+    if (_activeCompletionDialogs > 0 || AppUpdateDialog.isShowing) return;
+
+    // Do not interrupt mid-way through a multi-step QuestSequencePage;
+    // wait until the full sequence completes and returns to Home.
+    if (!isSequenceCompletion) {
+      try {
+        final currentPath =
+            AppRouter.router.routerDelegate.currentConfiguration.uri.path;
+        if (currentPath == AppRouter.questSequenceRoute) return;
+      } catch (_) {}
+    }
+
+    final effectiveStars = isSequenceCompletion ? 3 : stars;
+    await di.sl<ReviewService>().notifyQuestCompleted(stars: effectiveStars);
+  }
 
   // ─── Level Complete ───────────────────────────────────────────────────
 
@@ -63,6 +110,7 @@ class GameDialogHelper {
     int mistakesMade = 0,
     String? gameType,
     int? level,
+    bool isSequenceCompletion = false,
   }) {
     if (!context.mounted) return;
 
@@ -173,6 +221,7 @@ class GameDialogHelper {
       builder: (_) => VictoryFlightOverlay(
         level: userLevel,
         accessoryId: authState.user?.vowlEquippedAccessory,
+        equippedAccessories: authState.user?.effectiveEquippedAccessories,
         onFinished: () {
           // Guard: entry may already be removed if context disposed mid-flight.
           if (overlayEntry?.mounted == true) {
@@ -197,6 +246,7 @@ class GameDialogHelper {
       });
     }
 
+    _activeCompletionDialogs++;
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -232,7 +282,11 @@ class GameDialogHelper {
                       }
                     }
                     unawaited(
-                      VoiceDiscoveryCard.maybeScheduleAfterGame(gameType),
+                      _schedulePostGamePrompts(
+                        gameType: gameType,
+                        stars: stars,
+                        isSequenceCompletion: isSequenceCompletion,
+                      ),
                     );
                   },
                 );
@@ -282,7 +336,11 @@ class GameDialogHelper {
                           Navigator.of(context).pop(popResult);
                         }
                         unawaited(
-                          VoiceDiscoveryCard.maybeScheduleAfterGame(gameType),
+                          _schedulePostGamePrompts(
+                            gameType: gameType,
+                            stars: stars,
+                            isSequenceCompletion: isSequenceCompletion,
+                          ),
                         );
                       },
                     );
@@ -301,6 +359,8 @@ class GameDialogHelper {
         ],
       ),
     ).whenComplete(() {
+      _activeCompletionDialogs =
+          (_activeCompletionDialogs - 1).clamp(0, 999);
       coinTallyTimer?.cancel();
     });
   }
@@ -445,6 +505,7 @@ class GameDialogHelper {
         exitButtonText ??
         context.tr('common.exit', fallback: 'EXIT').toUpperCase();
 
+    _activeCompletionDialogs++;
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -497,6 +558,7 @@ class GameDialogHelper {
     final resolvedTitle =
         title ?? context.tr('games.hint', fallback: 'Hint').toUpperCase();
 
+    _activeCompletionDialogs++;
     showDialog(
       context: context,
       builder: (dialogCtx) => ModernGameDialog(
@@ -603,6 +665,7 @@ class GameDialogHelper {
     VoidCallback? onHintEarned,
     bool persistToAccount = true,
   }) {
+    _activeCompletionDialogs++;
     showDialog(
       context: context,
       builder: (dialogCtx) => ModernGameDialog(

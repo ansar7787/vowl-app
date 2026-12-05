@@ -2,8 +2,10 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
@@ -35,13 +37,14 @@ void main() {
   }
 
   group('VowlBuddyBadge Unit & Widget Tests', () {
-    testWidgets('renders fallback owl emoji when standalone without AuthBloc', (
+    testWidgets('renders fallback BuddyAvatar when standalone without AuthBloc', (
       tester,
     ) async {
       await tester.pumpWidget(buildSubject());
       await tester.pumpAndSettle();
 
-      expect(find.text('🦉'), findsOneWidget);
+      expect(find.byType(BuddyAvatar), findsOneWidget);
+      expect(find.byType(SvgPicture), findsOneWidget);
     });
 
     testWidgets('renders specific mascot and slot accessory when provided', (
@@ -57,8 +60,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('🦅'), findsOneWidget);
-      expect(find.text('👑'), findsOneWidget);
+      expect(find.byType(BuddyAvatar), findsOneWidget);
+      expect(find.byType(SvgPicture), findsNWidgets(2));
     });
 
     testWidgets('triggers onTap callback when tapped', (tester) async {
@@ -92,8 +95,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('🦢'), findsOneWidget);
-      expect(find.text('🧣'), findsOneWidget);
+      expect(find.byType(BuddyAvatar), findsOneWidget);
+      expect(find.byType(SvgPicture), findsNWidgets(2));
     });
 
     testWidgets('renders in light mode with correct subtle styling', (

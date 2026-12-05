@@ -63,12 +63,18 @@ class VowlPeekingCompanion extends StatefulWidget {
 class _VowlPeekingCompanionState extends State<VowlPeekingCompanion>
     with SingleTickerProviderStateMixin {
   Timer? _dismissTimer;
+  Timer? _idleTimer;
+  Timer? _sadRecoveryTimer;
   bool _isBubbleVisible = true;
+  bool _isIdleClosed = false;
+  bool _sadRecovered = false;
 
   @override
   void initState() {
     super.initState();
     _startDismissTimer();
+    _resetIdleTimer();
+    _scheduleSadRecoveryIfNeeded();
   }
 
   @override
@@ -76,14 +82,44 @@ class _VowlPeekingCompanionState extends State<VowlPeekingCompanion>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.message != widget.message ||
         oldWidget.mascotState != widget.mascotState) {
+      _isIdleClosed = false;
+      _sadRecovered = false;
       _showBubbleTemporarily();
+      _resetIdleTimer();
+      _scheduleSadRecoveryIfNeeded();
     }
   }
 
   @override
   void dispose() {
     _dismissTimer?.cancel();
+    _idleTimer?.cancel();
+    _sadRecoveryTimer?.cancel();
     super.dispose();
+  }
+
+  void _scheduleSadRecoveryIfNeeded() {
+    _sadRecoveryTimer?.cancel();
+    if (widget.mascotState == VowlMascotState.sad) {
+      _sadRecoveryTimer = Timer(const Duration(seconds: 4), () {
+        if (mounted && !_sadRecovered) {
+          setState(() {
+            _sadRecovered = true;
+          });
+        }
+      });
+    }
+  }
+
+  void _resetIdleTimer() {
+    _idleTimer?.cancel();
+    _idleTimer = Timer(const Duration(seconds: 60), () {
+      if (mounted && !_isIdleClosed) {
+        setState(() {
+          _isIdleClosed = true;
+        });
+      }
+    });
   }
 
   void _startDismissTimer() {
@@ -111,8 +147,10 @@ class _VowlPeekingCompanionState extends State<VowlPeekingCompanion>
     } catch (_) {}
 
     setState(() {
+      _isIdleClosed = false;
       _isBubbleVisible = !_isBubbleVisible;
     });
+    _resetIdleTimer();
 
     if (_isBubbleVisible) {
       _startDismissTimer();
@@ -181,8 +219,14 @@ class _VowlPeekingCompanionState extends State<VowlPeekingCompanion>
       ),
     );
 
+    final effectiveState = _isIdleClosed
+        ? VowlMascotState.closed
+        : (_sadRecovered && widget.mascotState == VowlMascotState.sad
+              ? VowlMascotState.neutral
+              : widget.mascotState);
+
     Widget mascot = VowlMascot(
-      state: widget.mascotState,
+      state: effectiveState,
       size: widget.mascotSize.r,
       mascotId: widget.mascotId,
     );

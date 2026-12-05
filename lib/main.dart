@@ -13,6 +13,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/connectivity_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/global_audio_feedback_listener.dart';
 import 'package:vowl/core/presentation/widgets/global_error_boundary.dart';
@@ -365,16 +366,12 @@ class _MyAppState extends State<MyApp> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      // Pre-cache brand badge and frequently shown mascot assets to avoid jank on first display.
-      for (final path in const [
-        'assets/images/vowl_logo.webp',
-        'assets/images/mascot/vowly_happy.webp',
-        'assets/images/mascot/vowly_neutral.webp',
-        'assets/images/mascot/vowly_thinking.webp',
-        'assets/images/mascot/vowly_worried.webp',
-      ]) {
-        precacheImage(AssetImage(path), context).catchError((_) {});
-      }
+      // Pre-cache brand badge & starter buddy SVG to avoid jank on first display.
+      precacheImage(
+        const AssetImage('assets/images/vowl_logo.webp'),
+        context,
+      ).catchError((_) {});
+      BuddyAvatar.precache('vowl_prime', emotion: 'happy').catchError((_) {});
     });
   }
 

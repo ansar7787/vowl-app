@@ -248,7 +248,7 @@ class ArenaWaitingView extends StatelessWidget {
                               ),
                               child: ClipOval(
                                 child: Image.asset(
-                                  'assets/images/vowly_head.webp',
+                                  'assets/images/vowl_logo.webp',
                                   fit: BoxFit.cover,
                                 ),
                               ),

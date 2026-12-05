@@ -16,6 +16,13 @@ abstract class AppUrls {
   static const String refundPolicy = '$baseDomain/refund.html';
   static const String contact = '$baseDomain/contact.html';
 
+  /// Play Store / Package identifiers.
+  static const String androidPackageId = 'com.vowl.app';
+  static const String playStoreMarketUrl =
+      'market://details?id=$androidPackageId';
+  static const String playStoreWebUrl =
+      'https://play.google.com/store/apps/details?id=$androidPackageId';
+
   /// Dynamic URL builders for multiplayer duels and referral invites.
   static String duel(String code) => '$baseDomain/duel/$code';
   static String invite(String code) => '$baseDomain/invite/$code';

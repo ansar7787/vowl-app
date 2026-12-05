@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/network/network_info.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/utils/auth_error_handler.dart';
 import 'package:vowl/features/auth/domain/usecases/add_golden_key.dart';
 import 'package:vowl/features/auth/domain/usecases/buy_vowl_accessory.dart';
@@ -77,9 +78,10 @@ class ProfileBuyVowlAccessoryRequested extends ProfileEvent {
 
 class ProfileEquipVowlAccessoryRequested extends ProfileEvent {
   final String? accessoryId;
-  const ProfileEquipVowlAccessoryRequested(this.accessoryId);
+  final AccessorySlot? slot;
+  const ProfileEquipVowlAccessoryRequested(this.accessoryId, {this.slot});
   @override
-  List<Object?> get props => [accessoryId];
+  List<Object?> get props => [accessoryId, slot];
 }
 
 class ProfileUpdateKeysRequested extends ProfileEvent {
@@ -559,7 +561,30 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       return;
     }
 
-    final updatedUser = user.copyWith(vowlEquippedAccessory: event.accessoryId);
+    final Map<AccessorySlot, String> nextEquipped;
+    final String? nextLegacyAccessory;
+    if (event.accessoryId != null) {
+      nextEquipped = VowlAssets.equipAccessoryInSlot(
+        user.effectiveEquippedAccessories,
+        event.accessoryId!,
+      );
+      nextLegacyAccessory = event.accessoryId;
+    } else if (event.slot != null) {
+      nextEquipped = VowlAssets.unequipSlot(
+        user.effectiveEquippedAccessories,
+        event.slot!,
+      );
+      nextLegacyAccessory =
+          nextEquipped.isEmpty ? null : nextEquipped.values.first;
+    } else {
+      nextEquipped = const {};
+      nextLegacyAccessory = null;
+    }
+
+    final updatedUser = user.copyWith(
+      vowlEquippedAccessory: nextLegacyAccessory,
+      vowlEquippedAccessories: nextEquipped,
+    );
     final result = await updateUser(UpdateUserParams(user: updatedUser));
     result.fold(
       (failure) => emit(

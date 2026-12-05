@@ -40,6 +40,8 @@
 
 # ─── Google Play Core & ML Kit ───────────────────────────────────
 -dontwarn com.google.android.play.core.**
+-keep class com.google.android.play.core.review.** { *; }
+-keep class dev.britannio.in_app_review.** { *; }
 -dontwarn com.google.mlkit.**
 
 # ─── Flutter Local Notifications ─────────────────────────────────

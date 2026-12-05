@@ -274,7 +274,7 @@ class ProfileHeader extends StatelessWidget {
                           state: VowlMascotState.happy,
                           size: 22.r,
                           mascotId: user.vowlMascot,
-                          accessoryId: user.vowlEquippedAccessory,
+                          equippedAccessories: user.effectiveEquippedAccessories,
                         ),
                         SizedBox(width: 5.w),
                         Column(

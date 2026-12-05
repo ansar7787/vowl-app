@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
+import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -221,7 +224,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
-      await tester.tap(find.text('🦉'));
+      await tester.tap(find.byType(VowlBuddyBadge));
       await tester.pumpAndSettle();
 
       verify(() => mockHapticService.selection()).called(1);
@@ -239,8 +242,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(find.text('🦉'), findsOneWidget);
-      expect(find.text('👑'), findsOneWidget);
+      expect(find.byType(BuddyAvatar), findsOneWidget);
+      expect(find.byType(SvgPicture), findsNWidgets(2));
     },
   );
 

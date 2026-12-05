@@ -6,7 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
@@ -53,6 +55,7 @@ class _HatchingPageState extends State<HatchingPage> {
   void initState() {
     super.initState();
     _preWarmTtsEngine();
+    BuddyAvatar.precache('vowl_prime', emotion: 'happy').catchError((_) {});
   }
 
   @override
@@ -142,13 +145,20 @@ class _HatchingPageState extends State<HatchingPage> {
     }
   }
 
-  /// FIX (H2): Intro message is now localized via context.tr().
-  String _getIntroMessage(BuildContext context) => context.tr(
-    'hatching.intro_message',
-    fallback:
-        "Hoot! I'm Owly, your learning buddy. Welcome to Vowl, {0}! We're not just here to beat levels—we're here to master English together. Let's embrace the journey and start your adventure!",
-    args: [widget.userName],
-  );
+  /// Localized intro message using the user's name and active starter buddy name.
+  String _getIntroMessage(BuildContext context) {
+    final trimmed = widget.userName.trim();
+    final safeUserName = trimmed.isNotEmpty
+        ? trimmed
+        : context.tr('routes.default_traveler_name', fallback: 'friend');
+    final buddyName = VowlAssets.getMascotName('vowl_prime');
+    return context.tr(
+      'hatching.intro_message',
+      fallback:
+          "Hoot! I'm $buddyName, your learning buddy. Welcome to Vowl, {0}! We're not just here to beat levels, we're here to master English together. Let's start your journey!",
+      args: [safeUserName],
+    );
+  }
 
   void _startTypewriter() {
     _ttsStartFallbackTimer?.cancel();
@@ -224,7 +234,7 @@ class _HatchingPageState extends State<HatchingPage> {
         if (!mounted) return;
 
         await tts.speak(
-          introMessage,
+          introMessage.replaceAll('—', ', '),
           locale: ttsLang,
           rate: TtsVoiceHelper.scaleExplicitRate(0.5),
         );
@@ -355,12 +365,38 @@ class _HatchingPageState extends State<HatchingPage> {
           children: [
             if (currentStage < 2)
               _buildEgg(currentStage)
-            else
-              // FIX (H10): Responsive mascot sizing with .r
+            else ...[
+              Container(
+                width: 154.r.clamp(112, 196).toDouble(),
+                height: 154.r.clamp(112, 196).toDouble(),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      AppColors.indigo500.withValues(alpha: 0.24),
+                      Colors.transparent,
+                    ],
+                  ),
+                ),
+              ).animate().fadeIn(duration: 450.ms).scale(
+                begin: const Offset(0.6, 0.6),
+                end: const Offset(1.0, 1.0),
+                duration: 600.ms,
+                curve: Curves.easeOutBack,
+              ),
               VowlMascot(
                 state: VowlMascotState.happy,
-                size: 70.r.clamp(50, 120).toDouble(),
-              ).animate().scale(duration: 600.ms, curve: Curves.elasticOut),
+                useFloatingAnimation: true,
+                size: 132.r.clamp(96, 172).toDouble(),
+              )
+                  .animate()
+                  .scale(duration: 600.ms, curve: Curves.elasticOut)
+                  .then()
+                  .shimmer(
+                    duration: 900.ms,
+                    color: Colors.white.withValues(alpha: 0.28),
+                  ),
+            ],
           ],
         ),
       ),
@@ -496,7 +532,7 @@ class _HatchingPageState extends State<HatchingPage> {
                                 ),
                                 SizedBox(width: 8.w),
                                 Text(
-                                  "Owly",
+                                  VowlAssets.getMascotName('vowl_prime'),
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 14.sp,

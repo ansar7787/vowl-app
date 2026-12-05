@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 
 /// Emotional and pedagogical states expressed by the [VowlMascot].
 enum VowlMascotState {
@@ -15,14 +16,20 @@ enum VowlMascotState {
   /// Celebratory pose for successful answers and milestone achievements.
   happy,
 
-  /// Concerned expression when player lives are low.
+  /// Concerned expression when player uses a hint or hesitates.
   worried,
 
-  /// Inquisitive contemplation state while pondering instructions.
+  /// Disappointed expression on wrong answer or defeat.
+  sad,
+
+  /// Inquisitive contemplation state while AI/loading or pondering instructions.
   thinking,
 
   /// Active learning pose holding curriculum materials.
   studying,
+
+  /// Closed-eyes calm/idle expression after prolonged inactivity.
+  closed,
 
   /// Resting night-time state when app is idle.
   sleeping,
@@ -37,29 +44,30 @@ enum VowlMascotState {
 class _MascotUserData extends Equatable {
   final int level;
   final String? vowlMascot;
-  final String? vowlAccessory;
+  final Map<AccessorySlot, String> equippedAccessories;
 
   const _MascotUserData({
     required this.level,
     this.vowlMascot,
-    this.vowlAccessory,
+    this.equippedAccessories = const {},
   });
 
   @override
   List<Object?> get props => [
     level,
     vowlMascot,
-    vowlAccessory,
+    equippedAccessories,
   ];
 }
 
-/// Interactive companion avatar showing Owly / emoji mascot with progressive
-/// aura states, equipped visual accessories, and state expressions.
+/// Interactive companion avatar showing the SVG buddy with progressive
+/// aura states, equipped multi-slot accessories, and state expressions.
 class VowlMascot extends StatelessWidget {
   final VowlMascotState state;
   final double? size;
   final bool useFloatingAnimation;
   final String? accessoryId;
+  final Map<AccessorySlot, String>? equippedAccessories;
   final String? mascotId;
   final int level;
 
@@ -69,22 +77,19 @@ class VowlMascot extends StatelessWidget {
     this.size,
     this.useFloatingAnimation = true,
     this.accessoryId,
+    this.equippedAccessories,
     this.mascotId,
     this.level = 1,
   });
 
-  /// Returns the Vowly image asset path for the current [state].
-  /// Returns an empty string if [mascotId] is not explicitly 'vowly'.
-  String _getAssetPath() {
-    if (mascotId != 'vowly') return '';
-    return switch (state) {
-      VowlMascotState.happy => 'assets/images/mascot/vowly_happy.webp',
-      VowlMascotState.worried => 'assets/images/mascot/vowly_worried.webp',
-      VowlMascotState.thinking ||
-      VowlMascotState.studying => 'assets/images/mascot/vowly_thinking.webp',
-      _ => 'assets/images/mascot/vowly_neutral.webp',
-    };
-  }
+  String get _emotionKey => switch (state) {
+    VowlMascotState.happy => 'happy',
+    VowlMascotState.sad => 'sad',
+    VowlMascotState.worried => 'worried',
+    VowlMascotState.thinking || VowlMascotState.studying => 'thinking',
+    VowlMascotState.closed || VowlMascotState.sleeping => 'closed',
+    VowlMascotState.neutral => 'neutral',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -94,80 +99,34 @@ class VowlMascot extends StatelessWidget {
       selector: (s) => _MascotUserData(
         level: s.user?.level ?? 1,
         vowlMascot: s.user?.vowlMascot,
-        vowlAccessory: s.user?.vowlEquippedAccessory,
+        equippedAccessories:
+            s.user?.effectiveEquippedAccessories ?? const {},
       ),
       builder: (context, userData) {
         final reduceMotion = VowlMotion.shouldReduceMotion(context);
-        final effectiveMascotId =
-            mascotId ?? (userData.vowlMascot ?? 'vowl_prime');
-
-        final isVowly = effectiveMascotId == 'vowly';
+        final effectiveMascotId = VowlAssets.resolveMascotKey(
+          mascotId ?? userData.vowlMascot,
+        );
         final botSize = size ?? 120.r;
 
-        final mascotMap = VowlAssets.mascotMap;
-        final accessoryMap = VowlAssets.accessoryMap;
+        final Map<AccessorySlot, String> effectiveEquipped;
+        if (equippedAccessories != null) {
+          effectiveEquipped = equippedAccessories!;
+        } else if (VowlAssets.hasAccessory(accessoryId)) {
+          effectiveEquipped = {
+            VowlAssets.getAccessorySlot(accessoryId!): accessoryId!,
+          };
+        } else {
+          effectiveEquipped = userData.equippedAccessories;
+        }
 
-        final buddyEmoji = mascotMap[effectiveMascotId] ?? '🦉';
-
-        // ── Aura colour ───────────────────────────────────────────────────
-        Color auraColor =
-            VowlAssets.itemColors[effectiveMascotId] ?? Colors.blueAccent;
-
-        // ── Base bot widget ───────────────────────────────────────────────
-        Widget bot = isVowly
-            ? Image.asset(
-                _getAssetPath(),
-                width: botSize,
-                height: botSize,
-                fit: BoxFit.contain,
-                semanticLabel: 'Vowly mascot',
-                color: state == VowlMascotState.sleeping
-                    ? Colors.black.withValues(alpha: 0.3)
-                    : null,
-                colorBlendMode: state == VowlMascotState.sleeping
-                    ? BlendMode.dstIn
-                    : null,
-                // FIX (CRASH SAFETY): a missing or corrupt Vowly asset
-                // would previously propagate up to the app's
-                // GlobalErrorBoundary, replacing the ENTIRE screen with a
-                // full "system anomaly" error page over what's ultimately
-                // a cosmetic avatar image. Falling back to the same
-                // emoji rendering used for every other mascot keeps a
-                // failure contained to just this small widget.
-                errorBuilder: (context, error, stackTrace) => Center(
-                  child: Text(
-                    buddyEmoji,
-                    style: TextStyle(fontSize: botSize * 0.6),
-                  ),
-                ),
-              )
-            : Container(
-                width: botSize,
-                height: botSize,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      auraColor.withValues(alpha: 0.2),
-                      Colors.transparent,
-                    ],
-                  ),
-                ),
-                child: Center(
-                  child: Text(
-                    buddyEmoji,
-                    style: TextStyle(
-                      fontSize: botSize * 0.6,
-                      shadows: [
-                        Shadow(
-                          color: auraColor.withValues(alpha: 0.3),
-                          blurRadius: 10,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
+        // ── Base SVG buddy + multi-slot accessories ────────────────────────
+        Widget bot = BuddyAvatar(
+          buddyKey: effectiveMascotId,
+          emotion: _emotionKey,
+          equipped: effectiveEquipped,
+          size: botSize,
+        );
 
         // ── Level-based aura (≥50) ────────────────────────────────────────
         if (level >= 50) {
@@ -198,126 +157,6 @@ class VowlMascot extends StatelessWidget {
           bot = Stack(alignment: Alignment.center, children: [aura, bot]);
         }
 
-        // ── Accessory overlay with slot-aware physical anchoring ──────────
-        final effectiveAccessory =
-            accessoryId ?? userData.vowlAccessory;
-
-        if (effectiveAccessory != null &&
-            accessoryMap.containsKey(effectiveAccessory)) {
-          final emoji = accessoryMap[effectiveAccessory]!;
-          final slot = VowlAssets.getAccessorySlot(effectiveAccessory);
-
-          late final Widget overlayChild;
-          Widget? backgroundChild;
-
-          switch (slot) {
-            case AccessorySlot.head:
-              overlayChild = Positioned(
-                top: -botSize * 0.16,
-                child: Text(
-                  emoji,
-                  style: TextStyle(fontSize: botSize * 0.42, height: 1.0),
-                ),
-              );
-              break;
-
-            case AccessorySlot.neck:
-              overlayChild = Positioned(
-                bottom: -botSize * 0.08,
-                child: Text(
-                  emoji,
-                  style: TextStyle(fontSize: botSize * 0.38, height: 1.0),
-                ),
-              );
-              break;
-
-            case AccessorySlot.aura:
-              final auraColor = VowlAssets.getItemColor(effectiveAccessory);
-              final auraGlow = Container(
-                width: botSize * 1.18,
-                height: botSize * 1.18,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      auraColor.withValues(alpha: 0.3),
-                      Colors.transparent,
-                    ],
-                  ),
-                ),
-              );
-              backgroundChild = reduceMotion
-                  ? auraGlow
-                  : auraGlow
-                        .animate(onPlay: (c) => c.repeat(reverse: true))
-                        .scale(
-                          begin: const Offset(1, 1),
-                          end: const Offset(1.12, 1.12),
-                          duration: 2500.ms,
-                          curve: Curves.easeInOut,
-                        );
-              overlayChild = Positioned(
-                top: -botSize * 0.08,
-                right: -botSize * 0.04,
-                child: Text(
-                  emoji,
-                  style: TextStyle(fontSize: botSize * 0.3, height: 1.0),
-                ),
-              );
-              break;
-
-            case AccessorySlot.charm:
-              overlayChild = Positioned(
-                bottom: botSize * 0.02,
-                right: -botSize * 0.04,
-                child: Text(
-                  emoji,
-                  style: TextStyle(
-                    fontSize: botSize * 0.34,
-                    height: 1.0,
-                    shadows: [
-                      Shadow(
-                        color: Colors.black.withValues(alpha: 0.25),
-                        blurRadius: 4,
-                      ),
-                    ],
-                  ),
-                ),
-              );
-              break;
-          }
-
-          bot = Stack(
-            alignment: Alignment.center,
-            clipBehavior: Clip.none,
-            children: [
-              ?backgroundChild,
-              bot,
-              overlayChild,
-              if (level >= 100)
-                Positioned(
-                  top: slot == AccessorySlot.head
-                      ? -botSize * 0.26
-                      : -botSize * 0.1,
-                  child: Text('👑', style: TextStyle(fontSize: botSize * 0.28)),
-                ),
-            ],
-          );
-        } else if (level >= 100) {
-          bot = Stack(
-            alignment: Alignment.center,
-            // FIX (VISUAL CORRECTNESS): same reason as above.
-            clipBehavior: Clip.none,
-            children: [
-              bot,
-              Positioned(
-                top: -botSize * 0.1,
-                child: Text('👑', style: TextStyle(fontSize: botSize * 0.3)),
-              ),
-            ],
-          );
-        }
-
         // ── Static (no floating) ──────────────────────────────────────────
         if (!useFloatingAnimation) {
           return RepaintBoundary(child: bot);
@@ -326,84 +165,48 @@ class VowlMascot extends StatelessWidget {
         // ── Floating + state animations ───────────────────────────────────
         var animatedBot = bot;
         if (!reduceMotion) {
+          final isCalm =
+              state == VowlMascotState.sleeping ||
+              state == VowlMascotState.closed;
           animatedBot = animatedBot
               .animate(onPlay: (c) => c.repeat(reverse: true))
               .moveY(
-                begin: state == VowlMascotState.sleeping ? -2 : -5,
-                end: state == VowlMascotState.sleeping ? 2 : 5,
-                duration: state == VowlMascotState.sleeping ? 4000.ms : 2000.ms,
+                begin: isCalm ? -2 : -5,
+                end: isCalm ? 2 : 5,
+                duration: isCalm ? 4000.ms : 2000.ms,
                 curve: Curves.easeInOutQuad,
               );
 
           if (state == VowlMascotState.happy) {
             animatedBot = animatedBot
                 .animate()
-                .shake(hz: 4, curve: Curves.easeInOutCubic)
                 .scale(
                   begin: const Offset(1, 1),
-                  end: const Offset(1.2, 1.2),
-                  duration: 400.ms,
+                  end: const Offset(1.12, 1.12),
+                  duration: 350.ms,
                 )
                 .then()
                 .scale(
-                  begin: const Offset(1.2, 1.2),
+                  begin: const Offset(1.12, 1.12),
                   end: const Offset(1, 1),
-                  duration: 400.ms,
+                  duration: 350.ms,
                 );
           }
 
           if (state == VowlMascotState.worried) {
             animatedBot = animatedBot
                 .animate()
-                .shake(hz: 8, curve: Curves.easeInOut)
-                .tint(color: Colors.blue.withValues(alpha: 0.2));
-          }
-
-          if (state == VowlMascotState.sleeping) {
-            animatedBot = animatedBot.animate().blur(
-              begin: const Offset(0, 0),
-              end: const Offset(1, 1),
-            );
+                .shake(hz: 6, curve: Curves.easeInOut);
           }
 
           if (state == VowlMascotState.thinking) {
             animatedBot = animatedBot.animate().rotate(
-              begin: -0.1,
-              end: 0.1,
+              begin: -0.06,
+              end: 0.06,
               duration: 2.seconds,
               curve: Curves.easeInOut,
             );
           }
-        }
-
-        // ── State emoji overlays ──────────────────────────────────────────
-        final stateEmoji = switch (state) {
-          VowlMascotState.thinking => '💡',
-          VowlMascotState.studying => '📚',
-          VowlMascotState.worried => '😰',
-          _ => null,
-        };
-
-        if (stateEmoji != null) {
-          Widget emojiWidget = Text(
-            stateEmoji,
-            style: TextStyle(fontSize: botSize * 0.2),
-          );
-          if (!reduceMotion) {
-            emojiWidget = emojiWidget
-                .animate(onPlay: (c) => c.repeat(reverse: true))
-                .moveY(begin: 0, end: -10);
-          }
-
-          return RepaintBoundary(
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                animatedBot,
-                Positioned(bottom: botSize * 0.1, right: 0, child: emojiWidget),
-              ],
-            ),
-          );
         }
 
         return RepaintBoundary(child: animatedBot);

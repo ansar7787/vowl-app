@@ -36,6 +36,9 @@ import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/translation_service.dart';
 import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
+import 'package:vowl/core/presentation/widgets/app_update_dialog.dart';
+import 'package:vowl/core/utils/app_update_service.dart';
+import 'package:vowl/core/utils/review_service.dart';
 import 'package:vowl/features/settings/presentation/widgets/tts_voice_selection_bottom_sheet.dart';
 
 class _LocalPalette {
@@ -76,6 +79,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _translationLanguageNameVal;
   TtsVoicePreset _voicePresetVal = TtsVoicePreset.clearGuide;
   bool _hasPlayedEntranceAnimation = false;
+  bool _isCheckingUpdates = false;
 
   late final ValueNotifier<int> _stateHash = ValueNotifier(0);
 
@@ -400,6 +404,77 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           type: CustomSnackBarType.error,
         );
+      }
+    }
+  }
+
+  Future<void> _handleRateApp(BuildContext context) async {
+    di.sl<HapticService>().light();
+    bool launched = false;
+    if (di.sl.isRegistered<ReviewService>()) {
+      launched = await di.sl<ReviewService>().openStoreListing();
+    } else {
+      final uri = Uri.parse(AppUrls.playStoreWebUrl);
+      if (await canLaunchUrl(uri)) {
+        launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
+    }
+    if (!launched && context.mounted) {
+      CustomSnackBar.show(
+        context: context,
+        message: context.tr(
+          'settings.rate_app_error',
+          fallback: 'Could not open store page right now.',
+        ),
+        type: CustomSnackBarType.error,
+      );
+    }
+  }
+
+  Future<void> _handleCheckForUpdates(BuildContext context) async {
+    if (_isCheckingUpdates) return;
+    di.sl<HapticService>().light();
+
+    if (!di.sl.isRegistered<AppUpdateService>()) return;
+
+    _isCheckingUpdates = true;
+    _updateState();
+
+    try {
+      final updateService = di.sl<AppUpdateService>();
+      final updateInfo = await updateService.checkForUpdate(
+        ignoreFrequencyCap: true,
+        forceRemoteRefresh: true,
+      );
+
+      if (!context.mounted) return;
+      if (updateInfo.hasUpdate) {
+        await AppUpdateDialog.show(context, updateInfo: updateInfo);
+      } else if (!updateInfo.isRemoteDataFresh) {
+        CustomSnackBar.show(
+          context: context,
+          message: context.tr(
+            'settings.update_check_failed',
+            fallback:
+                "Couldn't check for updates right now. Please check your connection.",
+          ),
+          type: CustomSnackBarType.warning,
+        );
+      } else {
+        CustomSnackBar.show(
+          context: context,
+          message: context.tr(
+            'settings.up_to_date',
+            args: [_appVersionVal],
+            fallback: "You're on the latest version (v$_appVersionVal)!",
+          ),
+          type: CustomSnackBarType.success,
+        );
+      }
+    } finally {
+      if (mounted) {
+        _isCheckingUpdates = false;
+        _updateState();
       }
     }
   }
@@ -1211,6 +1286,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                           isDark: isDark,
                                           appVersion: _appVersionVal,
                                           buildNumber: _buildNumberVal,
+                                          isCheckingUpdates: _isCheckingUpdates,
+                                          onRateAppTap: () =>
+                                              _handleRateApp(context),
+                                          onCheckUpdatesTap: () =>
+                                              _handleCheckForUpdates(context),
                                           onSupportTap: () =>
                                               _handleSupportLink(context),
                                           onLegalTap: (title) =>
@@ -1393,6 +1473,9 @@ class _SettingsSupportGroup extends StatelessWidget {
   final bool isDark;
   final String appVersion;
   final String buildNumber;
+  final bool isCheckingUpdates;
+  final VoidCallback onRateAppTap;
+  final VoidCallback onCheckUpdatesTap;
   final VoidCallback onSupportTap;
   final ValueChanged<String> onLegalTap;
 
@@ -1400,6 +1483,9 @@ class _SettingsSupportGroup extends StatelessWidget {
     required this.isDark,
     required this.appVersion,
     required this.buildNumber,
+    required this.isCheckingUpdates,
+    required this.onRateAppTap,
+    required this.onCheckUpdatesTap,
     required this.onSupportTap,
     required this.onLegalTap,
   });
@@ -1418,6 +1504,43 @@ class _SettingsSupportGroup extends StatelessWidget {
         ),
         SettingsGroup(
           children: [
+            SettingsTile(
+              title: context.tr(
+                'settings.rate_app',
+                fallback: 'Rate Vowl',
+              ),
+              subtitle: context.tr(
+                'settings.rate_app_subtitle',
+                fallback: 'Enjoying Vowl? Leave a review on Play Store',
+              ),
+              icon: Icons.star_rounded,
+              color: IllustrationColors.premiumGold,
+              onTap: onRateAppTap,
+            ),
+            SettingsTile(
+              title: context.tr(
+                'settings.check_updates',
+                fallback: 'Check for Updates',
+              ),
+              subtitle: context.tr(
+                'settings.check_updates_subtitle',
+                fallback: 'Check Google Play for the latest release',
+              ),
+              icon: Icons.system_update_rounded,
+              color: AppColors.indigo500,
+              onTap: isCheckingUpdates ? null : onCheckUpdatesTap,
+              trailing: isCheckingUpdates
+                  ? SizedBox(
+                      width: 18.r,
+                      height: 18.r,
+                      child: const CircularProgressIndicator(strokeWidth: 2.0),
+                    )
+                  : Icon(
+                      Icons.chevron_right_rounded,
+                      color: isDark ? Colors.white38 : Colors.grey[400],
+                      size: 18.r,
+                    ),
+            ),
             SettingsTile(
               title: context.tr(
                 'settings.help_center',
