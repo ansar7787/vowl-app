@@ -1,5 +1,4 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -12,6 +11,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/connectivity_wrapper.dart';
@@ -22,6 +22,7 @@ import 'package:vowl/core/presentation/widgets/loading_overlay.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/theme_cubit.dart';
 import 'package:vowl/core/utils/ad_service.dart';
+import 'package:vowl/core/utils/app_check_service.dart';
 import 'package:vowl/core/utils/consent_service.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
@@ -137,36 +138,16 @@ void main() async {
   await voiceStudioFuture;
   await OfflinePlayGateService.instance.init();
 
+  AppCheckService? appCheckService;
+
   if (firebaseApp != null) {
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-    try {
-      // SECURITY: Initialize App Check immediately (not deferred) so no
-      // backend calls can be made unprotected during app boot.
-      await FirebaseAppCheck.instance
-          .activate(
-            // ignore: deprecated_member_use
-            appleProvider: kDebugMode
-                ? AppleProvider.debug
-                : AppleProvider.deviceCheck,
-            // ignore: deprecated_member_use
-            androidProvider: kDebugMode
-                ? AndroidProvider.debug
-                : AndroidProvider.playIntegrity,
-          )
-          .timeout(
-            const Duration(seconds: 2),
-            onTimeout: () {
-              if (kDebugMode) {
-                debugPrint('Warning: App Check timed out during activation');
-              }
-            },
-          );
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('Warning: App Check failed to init: $e');
-      }
-    }
+    // SECURITY: Initialize App Check immediately (not deferred) with a 5s
+    // timeout and non-blocking background retry so slow/offline boots recover
+    // automatically instead of silently dropping App Check for the session.
+    appCheckService = AppCheckService();
+    await appCheckService.initializeAtBoot();
 
     try {
       FirebaseFirestore.instance.settings = const Settings(
@@ -294,14 +275,20 @@ void main() async {
   // 6. Defer heavy SDKs until UI is stable
   WidgetsBinding.instance.addPostFrameCallback((_) {
     Future.delayed(const Duration(milliseconds: 1500), () async {
-      await _initDeferredServices(firebaseApp);
+      await _initDeferredServices(
+        firebaseApp,
+        appCheckService: appCheckService,
+      );
     });
   });
 }
 
 /// Initializes non-critical services after the first frame is stable.
 /// Each service is wrapped individually so a single failure doesn't block others.
-Future<void> _initDeferredServices(FirebaseApp? firebaseApp) async {
+Future<void> _initDeferredServices(
+  FirebaseApp? firebaseApp, {
+  AppCheckService? appCheckService,
+}) async {
   Future<void> runSafe(String serviceName, Future<void> Function() fn) async {
     try {
       await fn();
@@ -342,6 +329,14 @@ Future<void> _initDeferredServices(FirebaseApp? firebaseApp) async {
       await di.sl<TtsService>().preWarm();
     }
   });
+  if (appCheckService != null && !appCheckService.isTokenReady) {
+    if (di.sl.isRegistered<NetworkInfo>()) {
+      appCheckService.attachConnectivityRecovery(
+        di.sl<NetworkInfo>().onStatusChange,
+      );
+    }
+    await runSafe('AppCheckRecovery', () => appCheckService.ensureReady());
+  }
   // NotificationService is now initialized in main() before runApp() to
   // ensure pendingDeepLink is set before the router's first redirect.
   // See the CRITICAL FIX comment in main() for details.
