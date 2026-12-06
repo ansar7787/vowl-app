@@ -208,13 +208,14 @@ import { SITE } from '../data/site';
 
   .contact-grid {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: 28px;
     align-items: start;
   }
 
   .contact-info,
   .contact-form {
+    min-width: 0;
     padding: 32px 28px;
   }
 
@@ -245,6 +246,7 @@ import { SITE } from '../data/site';
     font-weight: 700;
     color: var(--text-main);
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
 
   .info-list a:hover {

@@ -194,13 +194,14 @@ import { SITE } from '../data/site';
 
   .delete-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
     align-items: start;
   }
 
   .delete-info,
   .delete-form-card {
+    min-width: 0;
     padding: 32px 28px;
   }
 
@@ -303,6 +304,7 @@ import { SITE } from '../data/site';
   .fallback-note a {
     color: var(--link);
     font-weight: 700;
+    overflow-wrap: anywhere;
   }
 
   .form-error {
