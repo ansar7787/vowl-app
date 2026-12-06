@@ -9,49 +9,148 @@ const schema = {
   author: { '@type': 'Organization', name: 'VOWL' },
   publisher: { '@type': 'Organization', name: 'VOWL' },
   datePublished: '2026-12-05',
+  dateModified: '2026-12-06',
   mainEntityOfPage: `${SITE.domain}/learn/american-vs-british-pronunciation-guide`,
 };
+
+const toc = [
+  { id: 'stress-first', label: '1. Clarity Comes From Word Stress' },
+  { id: 'rhotic-r', label: '2. Rhotic /r/ Differences' },
+  { id: 't-sound', label: '3. Crisp /t/ vs. Flapped /t/' },
+  { id: 'minimal-pairs', label: '4. Vowel Length & Minimal Pairs' },
+  { id: 'multi-accent-ear', label: '5. Training With 6 World Voices' },
+];
 ---
 
 <LegalLayout
   title="American vs. British vs. Indian English Pronunciation | VOWL"
-  description="Clear guide to how American, British, Australian, and Indian English accents differ and what matters most for IELTS and everyday speaking."
+  description="Clear guide to how American, British, Australian, and Indian English accents differ on word stress, rhotic /r/, flapped /t/, and vowel length for IELTS and daily calls."
   keywords="american vs british pronunciation, indian english accent clarity, IELTS listening pronunciation practice, english accent training app"
   heading="American vs. British vs. Indian English Pronunciation"
-  badgeLabel="English Learning Guide"
+  badgeLabel="Accent & Listening · 3 min read"
   ogType="article"
-  lastUpdated="December 5, 2026"
+  lastUpdated="December 6, 2026"
+  toc={toc}
   structuredData={schema}
 >
-  <h2>1. Clarity Comes From Stress, Not Faking an Accent</h2>
   <p>
-    Whether you use Clear American, British (UK), Australian, or Indian English pronunciation,
-    listeners understand you effortlessly when word stress and vowel length are consistent.
+    Learners often ask whether they should imitate an American or British accent to sound
+    professional. In reality, global workplaces, universities, and IELTS examiners do not expect
+    you to erase your natural regional accent — they care about <strong>clarity</strong>,{' '}
+    <strong>word stress</strong>, and understanding different accents effortlessly when others speak.
   </p>
 
-  <h2>2. Key Differences Worth Training Your Ear For</h2>
+  <h2 id="stress-first">1. Clarity Comes From Word Stress, Not Faking an Accent</h2>
+  <p>
+    Whether you speak Clear American, British (UK), Australian, or Indian English, misplacing
+    stress inside a word confuses listeners far more than accent color. Compare how stress shifts
+    meaning and rhythm:
+  </p>
+  <ul>
+    <li><strong>PHO-to-graph</strong> vs. <strong>pho-TOG-ra-phy</strong> vs. <strong>pho-to-GRAPH-ic</strong></li>
+    <li><strong>PRE-sent</strong> (noun: gift) vs. <strong>pre-SENT</strong> (verb: show)</li>
+    <li><strong>DE-vel-op-ment</strong> (stress on the second syllable, not the first)</li>
+  </ul>
+  <p>
+    Practicing <strong>Syllable Stress</strong> and <strong>Intonation Mimic</strong> trains your
+    ear to hit the right beat naturally in multi-syllable words.
+  </p>
+
+  <h2 id="rhotic-r">2. Rhotic /r/ Differences (US, Indian, UK &amp; Australian)</h2>
+  <p>
+    Notice how the letter <em>r</em> behaves at the end of a syllable in words like <em>car</em>,{' '}
+    <em>water</em>, <em>park</em>, and <em>better</em>:
+  </p>
   <ul>
     <li>
-      <strong>Rhotic /r/:</strong> American and most Indian English speakers pronounce the{' '}
-      <em>r</em> in <em>car</em> and <em>water</em>, whereas standard British RP drops it at the
-      end of syllables.
+      <strong>General American &amp; most Indian English:</strong> Usually <em>rhotic</em> — the{' '}
+      <strong>/r/</strong> is pronounced clearly wherever an <em>r</em> appears in spelling.
     </li>
     <li>
-      <strong>Flap /t/ vs. Crisp /t/:</strong> Words like <em>better</em> or <em>city</em> sound
-      closer to a soft <em>d</em> in General American, while British and Indian English retain a
-      clearer <em>t</em>.
+      <strong>Standard British (RP) &amp; Australian English:</strong> Usually <em>non-rhotic</em> —
+      the trailing <strong>r</strong> in <em>car</em> or <em>water</em> drops unless followed directly
+      by a vowel sound in the next word (<em>"the car is outside"</em>).
+    </li>
+  </ul>
+
+  <h2 id="t-sound">3. Crisp /t/ vs. Flapped /t/</h2>
+  <p>
+    Listen to words like <em>water</em>, <em>better</em>, <em>city</em>, and <em>meeting</em> across
+    regions:
+  </p>
+  <ul>
+    <li>
+      <strong>British &amp; Indian English:</strong> Keep a crisp, distinct <strong>/t/</strong>{' '}
+      sound in the middle of the word.
     </li>
     <li>
-      <strong>Listening Across All Accents:</strong> Real global workplaces mix accents. Training
-      with multiple voice profiles stops you from freezing on unfamiliar speakers.
+      <strong>American &amp; casual Australian English:</strong> Often soften an intervocalic{' '}
+      <strong>t</strong> into a quick tap that sounds close to a soft <em>d</em> (<em>"wadder"</em>,{' '}
+      <em>"bedder"</em>). Knowing this helps immediately in fast US podcasts, movies, and client calls.
+    </li>
+  </ul>
+
+  <h2 id="minimal-pairs">4. Vowel Length &amp; Minimal Pairs</h2>
+  <p>
+    The single biggest pronunciation upgrade comes from separating short vs. long vowels and clear
+    consonants — pairs that change the entire meaning of a sentence:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Minimal Pair</th>
+        <th>Key Distinction</th>
+        <th>Example Contrast</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ship / sheep</strong></td>
+        <td>Short /ɪ/ vs. tense long /iː/</td>
+        <td>"Look at that ship" vs. "Look at that sheep"</td>
+      </tr>
+      <tr>
+        <td><strong>live / leave</strong></td>
+        <td>Short relaxed vowel vs. long vowel</td>
+        <td>"I live here" vs. "I leave here"</td>
+      </tr>
+      <tr>
+        <td><strong>full / fool</strong></td>
+        <td>Short /ʊ/ vs. rounded /uː/</td>
+        <td>"The cup is full" vs. "Don't act a fool"</td>
+      </tr>
+      <tr>
+        <td><strong>wet / vet</strong></td>
+        <td>Rounded /w/ lips vs. upper-teeth /v/</td>
+        <td>"Wet roads" vs. "Vet clinic"</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="multi-accent-ear">5. Train Across 6 Free World Voices Inside Vowl</h2>
+  <p>
+    Listening to only one voice makes real calls harder when you suddenly meet someone from London,
+    Sydney, Toronto, or Bengaluru. Switching voice presets in Vowl helps your ear adapt to all of
+    them automatically:
+  </p>
+  <ul>
+    <li>
+      <strong>6 Free World Accents:</strong> <em>Friendly Teacher</em>, <em>Clear Guide (US)</em>,{' '}
+      <em>British Accent (IELTS)</em>, <em>Australian Accent</em>, <em>Indian English</em>, and{' '}
+      <em>Device Default</em>.
+    </li>
+    <li>
+      <strong>12 Accent &amp; Phonology Games:</strong> Practice <em>Minimal Pairs</em>,{' '}
+      <em>Vowel Distinction</em>, <em>Consonant Clarity</em>, <em>Word Linking</em>,{' '}
+      <em>Connected Speech</em>, and <em>Dialect Drill</em> with optional{' '}
+      <strong>Pro Voice Studio</strong> speed control (0.5x–1.5x).
     </li>
   </ul>
 
   <div class="callout">
     <p>
-      Switch between <strong>Friendly Teacher</strong>, <strong>Clear Guide (US)</strong>,{' '}
-      <strong>British</strong>, <strong>Australian</strong>, and <strong>Indian English</strong>{' '}
-      voices inside Vowl Settings.{' '}
+      Switch accents anytime in Vowl Settings or via the <strong>Voice Discovery Card</strong> — all
+      6 core accent presets are included free.{' '}
       <a href={SITE.playStoreUrl} target="_blank" rel="noopener noreferrer">Get Vowl free →</a>
     </p>
   </div>
