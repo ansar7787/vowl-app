@@ -203,8 +203,9 @@ class _LoginViewState extends State<LoginView> {
                                             children: [
                                               AuthBrandHeader(
                                                 title: context.tr(
-                                                  'auth.sign_in_to_vowl',
-                                                  fallback: 'Sign in to Vowl',
+                                                  'auth.sign_in_continue',
+                                                  fallback:
+                                                      'Sign in to continue',
                                                 ),
                                               ),
                                               SizedBox(height: 24.h),

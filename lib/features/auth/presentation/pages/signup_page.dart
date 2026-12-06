@@ -278,9 +278,8 @@ class _SignUpViewState extends State<SignUpView> {
                                         children: [
                                           AuthBrandHeader(
                                             title: context.tr(
-                                              'auth.create_vowl_account',
-                                              fallback:
-                                                  'Create your Vowl account',
+                                              'auth.create_account_title',
+                                              fallback: 'Create your account',
                                             ),
                                           ),
                                           if (PreAuthOnboardingCache

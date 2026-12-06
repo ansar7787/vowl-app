@@ -66,40 +66,73 @@ class VowlBrandBadge extends StatelessWidget {
   }
 }
 
-/// Builds a [TextSpan] highlighting the `Vowl` brand token in [brandColor]
-/// when present, keeping the surrounding text in [titleColor].
-TextSpan buildVowlBrandTitleSpan({
-  required String title,
-  required Color titleColor,
-  required Color brandColor,
-}) {
-  const brandToken = 'Vowl';
-  final idx = title.indexOf(brandToken);
-  if (idx == -1) {
-    return TextSpan(
-      text: title,
-      style: TextStyle(color: titleColor),
+/// Unified side-by-side brand header (`[ 🦉 ] Vowl` + single-line/wrapping
+/// screen prompt) shared across Welcome Setup and Auth screens.
+class VowlBrandHeader extends StatelessWidget {
+  /// Concise screen prompt shown below the brand lockup.
+  final String subtitle;
+
+  /// Square badge size in logical pixels before `.r` scaling.
+  final double badgeSize;
+
+  const VowlBrandHeader({
+    super.key,
+    required this.subtitle,
+    this.badgeSize = 42,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final brandColor = isDark ? AppColors.indigo400 : AppColors.indigo500;
+    final subtitleColor = isDark
+        ? Colors.white.withValues(alpha: 0.72)
+        : AppColors.slate600;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Keep the Latin `[ 🦉 ] Vowl` lockup in LTR reading order even in RTL UIs.
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 10.w,
+            runSpacing: 6.h,
+            children: [
+              VowlBrandBadge(size: badgeSize.r),
+              Text(
+                'Vowl',
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 25.sp,
+                  fontWeight: FontWeight.w900,
+                  color: brandColor,
+                  letterSpacing: -0.5,
+                  height: 1.0,
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: 8.h),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 340),
+          child: Text(
+            subtitle,
+            textAlign: TextAlign.center,
+            softWrap: true,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w600,
+              height: 1.35,
+              color: subtitleColor,
+            ),
+          ),
+        ),
+      ],
     );
   }
-
-  final prefix = title.substring(0, idx);
-  final suffix = title.substring(idx + brandToken.length);
-  return TextSpan(
-    children: [
-      if (prefix.isNotEmpty)
-        TextSpan(
-          text: prefix,
-          style: TextStyle(color: titleColor),
-        ),
-      TextSpan(
-        text: brandToken,
-        style: TextStyle(color: brandColor, fontWeight: FontWeight.w900),
-      ),
-      if (suffix.isNotEmpty)
-        TextSpan(
-          text: suffix,
-          style: TextStyle(color: titleColor),
-        ),
-    ],
-  );
 }

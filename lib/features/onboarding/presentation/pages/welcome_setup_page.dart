@@ -342,11 +342,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
     final bg = isMidnight
         ? Colors.black
         : (isDark ? AppColors.slate900 : AppColors.white);
-    final brandColor = isDark ? AppColors.indigo400 : AppColors.indigo500;
     final titleColor = isDark ? Colors.white : AppColors.slate900;
-    final subtitleColor = isDark
-        ? Colors.white.withValues(alpha: 0.70)
-        : AppColors.slate600;
     final noteColor = isDark ? AppColors.slate400 : AppColors.slate500;
 
     final systemLocale = PlatformDispatcher.instance.locale;
@@ -440,55 +436,11 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.stretch,
                                         children: [
-                                          const Center(
-                                            child: VowlBrandBadge(),
-                                          ),
-                                          SizedBox(height: 14.h),
-                                          Text.rich(
-                                            buildVowlBrandTitleSpan(
-                                              title: context.tr(
-                                                'welcome_setup.title',
-                                                fallback:
-                                                    "Let's set up your Vowl",
-                                              ),
-                                              titleColor: titleColor,
-                                              brandColor: brandColor,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                            softWrap: true,
-                                            style: TextStyle(
-                                              fontFamily: 'Outfit',
-                                              fontSize: 25.sp,
-                                              fontWeight: FontWeight.w800,
-                                              letterSpacing: -0.5,
-                                              height: 1.15,
-                                              color: titleColor,
-                                            ),
-                                          ),
-                                          SizedBox(height: 6.h),
-                                          Center(
-                                            child: ConstrainedBox(
-                                              constraints: BoxConstraints(
-                                                maxWidth: 285.w.clamp(
-                                                  235.0,
-                                                  310.0,
-                                                ),
-                                              ),
-                                              child: Text(
-                                                context.tr(
-                                                  'welcome_setup.subtitle',
-                                                  fallback:
-                                                      'Choose your languages and learning voice.',
-                                                ),
-                                                textAlign: TextAlign.center,
-                                                softWrap: true,
-                                                style: TextStyle(
-                                                  fontFamily: 'Outfit',
-                                                  fontSize: 13.5.sp,
-                                                  height: 1.4,
-                                                  color: subtitleColor,
-                                                ),
-                                              ),
+                                          VowlBrandHeader(
+                                            subtitle: context.tr(
+                                              'welcome_setup.subtitle',
+                                              fallback:
+                                                  'Choose your languages and learning voice.',
                                             ),
                                           ),
                                           if (!_shouldSkipHatchingForReturningUser()) ...[

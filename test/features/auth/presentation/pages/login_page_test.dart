@@ -75,7 +75,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
-    expect(find.text('Sign in to Vowl'), findsOneWidget);
+    expect(find.text('Vowl'), findsOneWidget);
+    expect(find.text('Sign in to continue'), findsOneWidget);
     expect(find.bySemanticsLabel('Vowl logo'), findsOneWidget);
     expect(find.text('Enter your email address'), findsOneWidget);
     expect(find.text('Enter your password'), findsWidgets);
@@ -94,13 +95,13 @@ void main() {
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pump();
 
-    expect(find.text('Sign in to Vowl'), findsOneWidget);
+    expect(find.text('Sign in to continue'), findsOneWidget);
 
     final fields = find.byType(TextFormField);
     await tester.tap(fields.at(1));
     await tester.pump();
 
-    expect(find.text('Sign in to Vowl'), findsOneWidget);
+    expect(find.text('Sign in to continue'), findsOneWidget);
     expect(FocusManager.instance.primaryFocus is FocusScopeNode, isFalse);
 
     await tester.tap(find.text('Log In').last);
@@ -154,10 +155,10 @@ void main() {
         createWidgetUnderTest(themeMode: ThemeMode.light),
       );
       await tester.pumpAndSettle();
-      var richText = tester.widget<Text>(find.text('Sign in to Vowl'));
-      var rootSpan = richText.textSpan! as TextSpan;
-      expect(rootSpan.children![0].style?.color, equals(AppColors.slate900));
-      expect(rootSpan.children![1].style?.color, equals(AppColors.indigo500));
+      var brandText = tester.widget<Text>(find.text('Vowl'));
+      var subtitleText = tester.widget<Text>(find.text('Sign in to continue'));
+      expect(subtitleText.style?.color, equals(AppColors.slate600));
+      expect(brandText.style?.color, equals(AppColors.indigo500));
 
       // Dark Mode
       await tester.pumpWidget(const SizedBox());
@@ -168,10 +169,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      richText = tester.widget<Text>(find.text('Sign in to Vowl'));
-      rootSpan = richText.textSpan! as TextSpan;
-      expect(rootSpan.children![0].style?.color, equals(Colors.white));
-      expect(rootSpan.children![1].style?.color, equals(AppColors.indigo400));
+      brandText = tester.widget<Text>(find.text('Vowl'));
+      subtitleText = tester.widget<Text>(find.text('Sign in to continue'));
+      expect(
+        subtitleText.style?.color,
+        equals(Colors.white.withValues(alpha: 0.72)),
+      );
+      expect(brandText.style?.color, equals(AppColors.indigo400));
 
       // Midnight Mode (#000000 canvas)
       await tester.pumpWidget(const SizedBox());
@@ -184,10 +188,13 @@ void main() {
       await tester.pumpAndSettle();
       final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
       expect(scaffold.backgroundColor, equals(Colors.black));
-      richText = tester.widget<Text>(find.text('Sign in to Vowl'));
-      rootSpan = richText.textSpan! as TextSpan;
-      expect(rootSpan.children![0].style?.color, equals(Colors.white));
-      expect(rootSpan.children![1].style?.color, equals(AppColors.indigo400));
+      brandText = tester.widget<Text>(find.text('Vowl'));
+      subtitleText = tester.widget<Text>(find.text('Sign in to continue'));
+      expect(
+        subtitleText.style?.color,
+        equals(Colors.white.withValues(alpha: 0.72)),
+      );
+      expect(brandText.style?.color, equals(AppColors.indigo400));
     },
   );
 }

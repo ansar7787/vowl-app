@@ -213,7 +213,7 @@ void main() {
 
         expect(find.byType(VowlMascot), findsNothing);
         expect(find.byType(VowlBrandBadge), findsOneWidget);
-        expect(find.text("Let's set up your Vowl"), findsOneWidget);
+        expect(find.text('Vowl'), findsOneWidget);
         final subtitleFinder = find.text(
           'Choose your languages and learning voice.',
         );
@@ -644,7 +644,7 @@ void main() {
         expect(hintWidget.data, 'Your nickname (optional)');
 
         // Tap outside on the header title to dismiss the keyboard cleanly.
-        await tester.tap(find.text("Let's set up your Vowl"));
+        await tester.tap(find.text('Vowl'));
         tester.view.resetViewInsets();
         await tester.pumpAndSettle();
         expect(focusNode.hasFocus, isFalse);
@@ -736,34 +736,31 @@ void main() {
             'assets/images/vowl_logo.webp',
           );
 
-          final headline = tester.widget<Text>(
-            find.text("Let's set up your Vowl"),
+          final brandWordmark = tester.widget<Text>(find.text('Vowl'));
+          expect(brandWordmark.style!.color, expectedBrandColor);
+          final subtitleWidget = tester.widget<Text>(
+            find.text('Choose your languages and learning voice.'),
           );
-          final rootSpan = headline.textSpan! as TextSpan;
-          final prefixSpan = rootSpan.children![0] as TextSpan;
-          final brandSpan = rootSpan.children![1] as TextSpan;
-          expect(prefixSpan.style!.color, expectedTitleColor);
-          expect(brandSpan.text, 'Vowl');
-          expect(brandSpan.style!.color, expectedBrandColor);
+          expect(subtitleWidget.style!.color, expectedTitleColor);
           expect(tester.takeException(), isNull);
         }
 
         await verifyTheme(
           theme: AppTheme.lightTheme,
           expectedBadgeBg: AppColors.indigo50,
-          expectedTitleColor: AppColors.slate900,
+          expectedTitleColor: AppColors.slate600,
           expectedBrandColor: AppColors.indigo500,
         );
         await verifyTheme(
           theme: AppTheme.darkTheme,
           expectedBadgeBg: AppColors.indigo950.withValues(alpha: 0.75),
-          expectedTitleColor: Colors.white,
+          expectedTitleColor: Colors.white.withValues(alpha: 0.72),
           expectedBrandColor: AppColors.indigo400,
         );
         await verifyTheme(
           theme: AppTheme.midnightTheme,
           expectedBadgeBg: AppColors.midnightSurface,
-          expectedTitleColor: Colors.white,
+          expectedTitleColor: Colors.white.withValues(alpha: 0.72),
           expectedBrandColor: AppColors.indigo400,
         );
       },
