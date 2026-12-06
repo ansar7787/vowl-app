@@ -180,7 +180,10 @@
     "brand_logo_label": "Vowl logo",
     "sign_in_to_vowl": "Sign in to Vowl",
     "create_vowl_account": "Create your Vowl account",
-    "reset_password_title": "Reset your password"
+    "reset_password_title": "Reset your password",
+    "save_buddy_title": "Save {0} & your progress!",
+    "save_buddy_subtitle_coins": "{0} Match · +{1} Starter Coins",
+    "save_buddy_subtitle": "{0} Match ready to start"
   },
   "auth_companion": {
     "default_forgot": "Let's get you back on track.",
@@ -319,7 +322,8 @@
     "mastery_duel_ad_bonus": "Mastery vs Computer Ad Bonus",
     "mastery_duel_win": "Mastery vs Computer Win",
     "trophy_reward": "Trophy Bounty – {0}",
-    "trophy_reward_default": "Trophy Bounty"
+    "trophy_reward_default": "Trophy Bounty",
+    "egg_hatch_starter_bonus": "Egg Hatch Starter Gift"
   },
   "common": {
     "all": "All",
@@ -1012,7 +1016,16 @@
     "intro_message": "Hoot! I'm Ollie, your learning buddy. Welcome to Vowl, {0}! We're not just here to beat levels, we're here to master English together. Let's start your journey!",
     "mascot_semantics": "Mascot hatched",
     "something_happening": "Something is happening...",
-    "tap_to_begin": "Tap to begin"
+    "tap_to_begin": "Tap to begin",
+    "tap_to_hatch_ready": "Egg cracked! Tap to hatch your buddy!",
+    "tier_badge": "{0} Match",
+    "starter_gift_badge": "+{0} Starter Coins",
+    "rename_buddy_title": "Name your buddy",
+    "switch_buddies_note": "All 4 starter buddies are yours to switch anytime in Buddy Room.",
+    "save_buddy_cta": "Save {0} & Start",
+    "intro_beginner": "Hoot! I'm {0}, welcome {1}. Every fluent speaker starts somewhere—let's build your English step by step.",
+    "intro_intermediate": "Great start, {1}! I'm {0}. You already know the basics—let's practice natural conversation together.",
+    "intro_advanced": "Sharp ear, {1}! I'm {0}. Let's push your fluency further with fast rounds and 1v1 duels."
   },
   "hint": {
     "already_used_semantic": "Hint already used",
@@ -2773,7 +2786,7 @@
     "slide2_f2": "Daily 10\nWords",
     "slide2_f3": "Works\nOffline",
     "slide3_headline": "Build a Daily Habit",
-    "slide3_subtitle": "Save your streak with shields, dress up Vowly, and review past words.",
+    "slide3_subtitle": "Save your streak with shields, dress up your buddy, and review past words.",
     "slide3_f1": "Streak\nShields",
     "slide3_f2": "Outfits\n& Badges",
     "slide3_f3": "Word\nReview",
@@ -4586,7 +4599,31 @@
     "voice_test": "Test",
     "voice_playing": "Playing",
     "translation_count_tag": "58 Languages",
-    "translation_prompt": "Tap to choose"
+    "translation_prompt": "Tap to choose",
+    "egg_cue_subtitle": "Tune your voice so your egg wakes up in your accent!",
+    "nickname_hint": "Your nickname (optional)",
+    "wake_egg_cta": "Wake Up Your Egg"
+  },
+  "prologue": {
+    "step_setup": "Setup",
+    "step_game": "Egg Game",
+    "step_hatch": "Hatch"
+  },
+  "egg_challenge": {
+    "egg_semantics": "Your Vowl egg charging up",
+    "skip_link": "Skip",
+    "crack_orb": "Crack {0}",
+    "soft_nudge": "Almost there! Try another one.",
+    "glitch_snap_prompt": "Nice! Now tap the word that fits best below.",
+    "zap_first_nudge": "Tap the highlighted word in the sentence first.",
+    "tap_to_replay": "Tap to replay voice",
+    "cant_listen": "Can't listen?",
+    "rune_instruction": "Tap the stones in order to lock the shell!",
+    "skip_sheet_title": "Pick your comfort level",
+    "skip_sheet_subtitle": "Playing the 30s game unlocks extra starter coins!",
+    "skip_beginner_desc": "Start fresh with gentle everyday words",
+    "skip_intermediate_desc": "Understand basics, sharpen speaking flow",
+    "skip_advanced_desc": "Ready for nuance, speed, and 1v1 duels"
   },
   "voice_discovery": {
     "title": "Did you know?",
@@ -4605,7 +4642,11 @@
     "speed_title": "Speech Speed",
     "slow_active_hint": "Slow Practice Mode is active. Use the slider anytime for a custom speed.",
     "pro_info_title": "Pro Voice Studio",
-    "pro_info_body": "All 6 accent voices are free! Upgrade to Vowl Premium anytime for Slow Practice Mode (0.65x) and custom speech speed (0.5x–1.5x)."
+    "pro_info_body": "All 6 accent voices are free! Upgrade to Vowl Premium anytime for Slow Practice Mode (0.65x) and custom speech speed (0.5x–1.5x).",
+    "subtitle": "Natural on-device voices for lessons & games",
+    "no_engine_warning": "No Text-to-Speech engine detected on this device. Voice previews and audio may be unavailable until a speech engine is installed.",
+    "install_speech_services": "Install Speech Services",
+    "check_again": "Check Again"
   },
   "antonym_search_ui": {
     "learn_title_empty": "Opposites",
@@ -4894,5 +4935,10 @@
     "keep_exploring": "Keep Exploring Scanned Words",
     "done_return_home": "Done & Return Home",
     "select_correct_answer": "Select the correct answer:"
+  },
+  "tiers": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
   }
 }

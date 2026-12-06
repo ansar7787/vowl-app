@@ -92,6 +92,9 @@ class UserModel extends UserEntity {
     super.translationTargetLang,
     super.ttsVoicePreset,
     super.hasCompletedWelcomeSetup,
+    super.skillTier,
+    super.placementScore,
+    super.buddyNickname,
     super.cachedWeeklyExp,
     super.cachedPreviousWeeklyExp,
     super.cachedWeeklyExpWeekKey,
@@ -194,6 +197,9 @@ class UserModel extends UserEntity {
       ttsVoicePreset: _parseOptionalString(map['ttsVoicePreset']),
       hasCompletedWelcomeSetup:
           (map['hasCompletedWelcomeSetup'] as bool?) ?? false,
+      skillTier: _parseOptionalString(map['skillTier']),
+      placementScore: (map['placementScore'] as num?)?.toInt(),
+      buddyNickname: _parseOptionalString(map['buddyNickname']),
       cachedWeeklyExp: (map['weeklyXp'] as num?)?.toInt(),
       cachedPreviousWeeklyExp: (map['previousWeeklyExp'] as num?)?.toInt(),
       cachedWeeklyExpWeekKey: _parseOptionalString(map['weeklyExpWeekKey']),
@@ -278,6 +284,9 @@ class UserModel extends UserEntity {
       translationTargetLang: entity.translationTargetLang,
       ttsVoicePreset: entity.ttsVoicePreset,
       hasCompletedWelcomeSetup: entity.hasCompletedWelcomeSetup,
+      skillTier: entity.skillTier,
+      placementScore: entity.placementScore,
+      buddyNickname: entity.buddyNickname,
       cachedWeeklyExp: entity.cachedWeeklyExp,
       cachedPreviousWeeklyExp: entity.cachedPreviousWeeklyExp,
       cachedWeeklyExpWeekKey: entity.cachedWeeklyExpWeekKey,
@@ -375,6 +384,9 @@ class UserModel extends UserEntity {
       'translationTargetLang': translationTargetLang,
       'ttsVoicePreset': ttsVoicePreset,
       'hasCompletedWelcomeSetup': hasCompletedWelcomeSetup,
+      'skillTier': skillTier,
+      'placementScore': placementScore,
+      'buddyNickname': buddyNickname,
     };
   }
 
@@ -461,6 +473,9 @@ class UserModel extends UserEntity {
     Object? appLocale = _absent,
     Object? translationTargetLang = _absent,
     Object? ttsVoicePreset = _absent,
+    Object? skillTier = _absent,
+    Object? placementScore = _absent,
+    Object? buddyNickname = _absent,
     Object? cachedWeeklyExp = _absent,
     Object? cachedPreviousWeeklyExp = _absent,
     Object? cachedWeeklyExpWeekKey = _absent,
@@ -575,6 +590,15 @@ class UserModel extends UserEntity {
       ttsVoicePreset: identical(ttsVoicePreset, _absent)
           ? this.ttsVoicePreset
           : ttsVoicePreset as String?,
+      skillTier: identical(skillTier, _absent)
+          ? this.skillTier
+          : skillTier as String?,
+      placementScore: identical(placementScore, _absent)
+          ? this.placementScore
+          : placementScore as int?,
+      buddyNickname: identical(buddyNickname, _absent)
+          ? this.buddyNickname
+          : buddyNickname as String?,
       cachedWeeklyExp: identical(cachedWeeklyExp, _absent)
           ? this.cachedWeeklyExp
           : cachedWeeklyExp as int?,

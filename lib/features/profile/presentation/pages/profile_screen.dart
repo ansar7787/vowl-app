@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -882,7 +883,13 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
                     child: TextField(
                       controller: _nameController,
                       focusNode: _focusNode,
-                      maxLength: 40,
+                      maxLength: 30,
+                      textCapitalization: TextCapitalization.words,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r"[\p{L}\s\-']", unicode: true),
+                        ),
+                      ],
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 17.sp,
@@ -916,8 +923,11 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
                     ),
                     child: ScaleButton(
                       onTap: () {
-                        final newName = _nameController.text.trim();
-                        if (newName.isNotEmpty && newName != widget.currentName) {
+                        final newName = _nameController.text
+                            .replaceAll(RegExp(r'\s+'), ' ')
+                            .trim();
+                        if (newName.length >= 2 &&
+                            newName != widget.currentName.trim()) {
                           context.read<ProfileBloc>().add(
                             ProfileUpdateDisplayNameRequested(newName),
                           );

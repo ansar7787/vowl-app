@@ -118,7 +118,7 @@ const _slides = <_Slide>[
     headline: 'Build a Daily Habit',
     subtitleKey: 'onboarding.slide3_subtitle',
     subtitle:
-        'Save your streak with shields, dress up Vowly, and review past words.',
+        'Save your streak with shields, dress up your buddy, and review past words.',
     features: [
       _Feature(
         Icons.shield_rounded,
@@ -852,7 +852,6 @@ class _SlidePageState extends State<_SlidePage>
           fallback: widget.slide.subtitle,
         );
         final isCompactWidth = c.maxWidth < 350;
-        final textScale = MediaQuery.textScalerOf(context).scale(1.0);
 
         return SingleChildScrollView(
           physics: const ClampingScrollPhysics(),
@@ -920,7 +919,7 @@ class _SlidePageState extends State<_SlidePage>
                             child: Text(
                               headline,
                               textAlign: TextAlign.center,
-                              maxLines: textScale > 1.3 ? 2 : 1,
+                              softWrap: true,
                               style:
                                   (theme.textTheme.headlineSmall ??
                                           const TextStyle())
@@ -1251,59 +1250,65 @@ class _BottomDock extends StatelessWidget {
           children: [
             SizedBox(
               width: double.infinity,
-              height: 54,
               child: Semantics(
                 button: true,
                 child: ScaleButton(
                   onTap: onPrimary,
                   scaleDown: 0.97,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: slide.buttonGradient,
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.16),
-                        width: 1,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.indigo500.withValues(alpha: 0.34),
-                          blurRadius: 18,
-                          offset: const Offset(0, 6),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 54),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: slide.buttonGradient,
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
                         ),
-                      ],
-                    ),
-                    child: Center(
-                      child: AnimatedSwitcher(
-                        duration: VowlMotion.fast,
-                        transitionBuilder: (child, anim) => FadeTransition(
-                          opacity: anim,
-                          child: child,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.16),
+                          width: 1,
                         ),
-                        child: Padding(
-                          key: ValueKey<bool>(isLast),
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Text(
-                            isLast
-                                ? context.tr(
-                                    'onboarding.get_started',
-                                    fallback: 'Get Started',
-                                  )
-                                : context.tr(
-                                    'onboarding.continue',
-                                    fallback: 'Continue',
-                                  ),
-                            maxLines: 1,
-                            style: const TextStyle(
-                              fontFamily: 'Outfit',
-                              color: Colors.white,
-                              fontSize: 16.5,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.2,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.indigo500.withValues(alpha: 0.34),
+                            blurRadius: 18,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: AnimatedSwitcher(
+                          duration: VowlMotion.fast,
+                          transitionBuilder: (child, anim) => FadeTransition(
+                            opacity: anim,
+                            child: child,
+                          ),
+                          child: Padding(
+                            key: ValueKey<bool>(isLast),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 14,
+                            ),
+                            child: Text(
+                              isLast
+                                  ? context.tr(
+                                      'onboarding.get_started',
+                                      fallback: 'Get Started',
+                                    )
+                                  : context.tr(
+                                      'onboarding.continue',
+                                      fallback: 'Continue',
+                                    ),
+                              textAlign: TextAlign.center,
+                              softWrap: true,
+                              style: const TextStyle(
+                                fontFamily: 'Outfit',
+                                color: Colors.white,
+                                fontSize: 16.5,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.2,
+                              ),
                             ),
                           ),
                         ),

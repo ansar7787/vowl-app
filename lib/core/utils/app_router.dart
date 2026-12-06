@@ -10,6 +10,7 @@ import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
@@ -74,6 +75,7 @@ class AppRouter {
   static const String translateRoute = '/translate';
 
   static const String welcomeSetupRoute = '/welcome-setup';
+  static const String eggChallengeRoute = '/egg-challenge';
   static const String hatchingRoute = '/hatching';
   static const String vowlMascotRoute = '/vowl-mascot';
 
@@ -97,6 +99,7 @@ class AppRouter {
     forgotPasswordRoute,
     verifyEmailRoute,
     welcomeSetupRoute,
+    eggChallengeRoute,
     hatchingRoute,
   };
 
@@ -364,6 +367,24 @@ class AppRouter {
     );
   }
 
+  /// Resolves the immediate destination after a brand-new OAuth sign-in
+  /// (Google) succeeds, routing straight to [homeRoute] if the user already
+  /// finished pre-auth hatching before signing in (even after provisioning
+  /// synced and cleared [PreAuthOnboardingCache]).
+  static String resolvePostOAuthNewUserRoute({required String userName}) {
+    if (PreAuthOnboardingCache.hasCompletedOrSyncedHatching) {
+      return homeRoute;
+    }
+    final encoded = Uri.encodeComponent(userName);
+    if (!WelcomeSetupService.isCompletedCached) {
+      return '$welcomeSetupRoute?name=$encoded';
+    }
+    if (!PreAuthOnboardingCache.hasCompletedEggChallengeCached) {
+      return '$eggChallengeRoute?name=$encoded';
+    }
+    return '$hatchingRoute?name=$encoded';
+  }
+
   /// Evaluates navigation redirects deterministically for the current [uri],
   /// [authState], and optional [firebaseUser].
   @visibleForTesting
@@ -388,7 +409,12 @@ class AppRouter {
     final isSplashRoute = path == splashRoute;
 
     final isAuthRoute = isLoginRoute || isSignupRoute || isForgotPasswordRoute;
-    final isAllowedUnauth = isAuthRoute || isSplashRoute || isOnboardingRoute;
+    final isPrologueRoute =
+        path == welcomeSetupRoute ||
+        path == eggChallengeRoute ||
+        path == hatchingRoute;
+    final isAllowedUnauth =
+        isAuthRoute || isSplashRoute || isOnboardingRoute || isPrologueRoute;
 
     // Splash: always allowed while auth resolves.
     if (isSplashRoute) return null;
@@ -399,7 +425,7 @@ class AppRouter {
     // 2. Logout in progress — do not redirect mid-transition.
     if (authState.status == AuthStatus.loggingOut) return null;
 
-    // 3. Unauthenticated — capture duel/invite deep links before forcing onboarding/login.
+    // 3. Unauthenticated — capture duel/invite deep links before forcing onboarding/prologue.
     if (!isAuthenticated) {
       if (path.startsWith('/duel/') || path.startsWith('/invite/')) {
         AppRouter.pendingDeepLink = path;
@@ -407,7 +433,19 @@ class AppRouter {
       if (!OnboardingService.isCompletedCached) {
         return isOnboardingRoute ? null : onboardingRoute;
       }
-      return !isAllowedUnauth ? loginRoute : null;
+      if (!isAllowedUnauth) {
+        if (!WelcomeSetupService.isCompletedCached) {
+          return welcomeSetupRoute;
+        }
+        if (!PreAuthOnboardingCache.hasCompletedEggChallengeCached) {
+          return eggChallengeRoute;
+        }
+        if (!PreAuthOnboardingCache.hasCompletedHatchingCached) {
+          return hatchingRoute;
+        }
+        return signupRoute;
+      }
+      return null;
     }
 
     // 4. Authenticated but email not verified.
@@ -440,7 +478,9 @@ class AppRouter {
 
     // 5. Resume pending welcome setup until Start Learning is tapped,
     // even if the app was closed midway and cold-started through Splash.
-    if (WelcomeSetupService.isPendingCached && needsWelcomeSetup) {
+    if (WelcomeSetupService.isPendingCached &&
+        needsWelcomeSetup &&
+        !PreAuthOnboardingCache.hasCompletedHatchingCached) {
       if (path == welcomeSetupRoute) return null;
       final returningSuffix = isReturningAccount ? '&returning=1' : '';
       return '$welcomeSetupRoute?name=$encodedName$returningSuffix';
@@ -472,11 +512,19 @@ class AppRouter {
 
     // 6. Authenticated and verified — redirect away from auth/verify/root.
     if (isAuthRoute || path == verifyEmailRoute || path == '/') {
+      if (PreAuthOnboardingCache.hasCompletedOrSyncedHatching ||
+          hasCompletedRemoteSetup) {
+        return homeRoute;
+      }
+
       final isNewUser = isRecentAuth && !isReturningAccount;
 
       if (isNewUser) {
         if (needsWelcomeSetup) {
           return '$welcomeSetupRoute?name=$encodedName';
+        }
+        if (!PreAuthOnboardingCache.hasCompletedEggChallengeCached) {
+          return '$eggChallengeRoute?name=$encodedName';
         }
         return '$hatchingRoute?name=$encodedName';
       }

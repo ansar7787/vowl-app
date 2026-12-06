@@ -65,6 +65,13 @@ void main() {
     hintCount: 7,
     coinHistory: [
       {
+        'titleKey': 'coin_history.egg_hatch_starter_bonus',
+        'params': {'tier': 'advanced'},
+        'amount': 100,
+        'isEarned': true,
+        'date': now.subtract(const Duration(minutes: 5)).toIso8601String(),
+      },
+      {
         'titleKey': 'coin_history.beginner_quest_reward',
         'amount': 500,
         'isEarned': true,
@@ -722,5 +729,30 @@ void main() {
 
       expect(tester.takeException(), isNull);
     });
+  });
+
+  group('Group 11: Coin Ledger Starter Gift Localization', () {
+    testWidgets(
+      'displays human-readable Egg Hatch Starter Gift instead of raw key',
+      (tester) async {
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pumpAndSettle();
+
+        final scrollable = find.byType(Scrollable).first;
+        await tester.scrollUntilVisible(
+          find.text('COIN LEDGER'),
+          100.0,
+          scrollable: scrollable,
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Egg Hatch Starter Gift'), findsOneWidget);
+        expect(
+          find.text('coin_history.egg_hatch_starter_bonus'),
+          findsNothing,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }

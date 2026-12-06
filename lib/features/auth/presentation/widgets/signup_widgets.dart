@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/features/auth/presentation/bloc/signup_cubit.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/features/auth/domain/constants/auth_validators.dart';
@@ -42,7 +43,16 @@ class SignUpNameInput extends StatelessWidget {
           textField: true,
           child: TextFormField(
             key: fieldKey,
+            initialValue: PreAuthOnboardingCache.userNicknameCached?.trim(),
             focusNode: focusNode,
+            maxLength: 30,
+            buildCounter:
+                (
+                  context, {
+                  required currentLength,
+                  required isFocused,
+                  maxLength,
+                }) => null,
             onChanged: (name) => context.read<SignUpCubit>().nameChanged(name),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {

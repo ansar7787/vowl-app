@@ -27,7 +27,7 @@
     "insufficient_coins": "Moedas Vowl insuficientes!",
     "item_active": "ITEM ATIVO",
     "language_mastery": "DOMÍNIO DO IDIOMA",
-    "level_label": "LVL {0}",
+    "level_label": "Nível {0}",
     "level_mastery_perks_header": "BENEFÍCIOS DE MESTRIA DE NÍVEL",
     "levels": "níveis",
     "levels_dot": "níveis ·",
@@ -180,7 +180,10 @@
     "brand_logo_label": "Logotipo do Vowl",
     "sign_in_to_vowl": "Entrar no Vowl",
     "create_vowl_account": "Crie sua conta Vowl",
-    "reset_password_title": "Redefinir senha"
+    "reset_password_title": "Redefinir senha",
+    "save_buddy_title": "Salve {0} e seu progresso!",
+    "save_buddy_subtitle_coins": "{0} Partida · +{1} Moedas Iniciais",
+    "save_buddy_subtitle": "{0} Partida pronta para começar"
   },
   "auth_companion": {
     "default_forgot": "Vamos colocar você de volta nos trilhos.",
@@ -319,7 +322,8 @@
     "mastery_duel_ad_bonus": "Bônus de Mestre vs Computador",
     "mastery_duel_win": "Mestria vs Vitória do Computador",
     "trophy_reward": "Recompensa de troféu – {0}",
-    "trophy_reward_default": "Recompensa de troféu"
+    "trophy_reward_default": "Recompensa de troféu",
+    "egg_hatch_starter_bonus": "Presente inicial para incubação de ovos"
   },
   "common": {
     "all": "Tudo",
@@ -949,7 +953,7 @@
       "title": "Escrita"
     },
     "writingEmail_instruction": "Arraste as partes para colocar o e-mail na ordem correta.",
-    "xp_earned": "+{} XP",
+    "xp_earned": "+{}XP",
     "audioTrueFalse_instruction": "Esta afirmação é Verdadeira ou Falsa? Ouça com atenção.",
     "detailSpotlight_instruction": "Ouça atentamente e toque no detalhe correspondente",
     "dialect_note": "Nota Dialetal",
@@ -1012,7 +1016,16 @@
     "intro_message": "Hoot! Eu sou Ollie, seu parceiro de aprendizado. Bem-vindo ao Vowl, {0}! Não estamos aqui apenas para passar de fase—estamos aqui para dominar o inglês juntos. Vamos abraçar a jornada e começar sua aventura!",
     "mascot_semantics": "Mascote nasceu",
     "something_happening": "Algo está acontecendo...",
-    "tap_to_begin": "Toque para começar"
+    "tap_to_begin": "Toque para começar",
+    "tap_to_hatch_ready": "Ovo quebrado! Toque para chocar seu amigo!",
+    "tier_badge": "{0} Correspondência",
+    "starter_gift_badge": "+{0} Moedas iniciais",
+    "rename_buddy_title": "Dê um nome ao seu amigo",
+    "switch_buddies_note": "Todos os 4 amigos iniciais podem ser trocados a qualquer momento no Buddy Room.",
+    "save_buddy_cta": "Salve {0} e comece",
+    "intro_beginner": "Hoot! Eu sou {0}, seja bem-vindo {1}. Todo falante fluente começa de algum lugar—vamos construir seu inglês passo a passo.",
+    "intro_intermediate": "Ótimo começo, {1}! Eu sou {0}. Você já sabe o básico—vamos praticar a conversa natural juntos.",
+    "intro_advanced": "Ouvido atento, {1}! Eu sou {0}. Vamos levar sua fluência mais longe com rodadas rápidas e duelos 1v1."
   },
   "hint": {
     "already_used_semantic": "Dica já usada",
@@ -1180,7 +1193,7 @@
     "tools_snap_badge": "COMBINAÇÃO DE MEMÓRIA",
     "tools_subtitle": "Seu kit de aprendizado",
     "tools_title": "Explorar & Ferramentas",
-    "tools_translate_tag": "OFFLINE",
+    "tools_translate_tag": "OFF-LINE",
     "tools_translate_tip": "Tradução offline para mais de 50 idiomas",
     "tools_unfold": "Desdobrar +2",
     "total_levels_cleared": "Total de Níveis Concluídos",
@@ -2773,7 +2786,7 @@
     "slide2_f2": "10 palavras\nao dia",
     "slide2_f3": "Funciona\noffline",
     "slide3_headline": "Crie um hábito diário",
-    "slide3_subtitle": "Proteja sua sequência com escudos, vista o Vowly e revise palavras.",
+    "slide3_subtitle": "Salve sua sequência com escudos, vista seu amigo e reveja as palavras anteriores.",
     "slide3_f1": "Escudos\nde série",
     "slide3_f2": "Roupas\ne selos",
     "slide3_f3": "Revisão\nde termos",
@@ -2854,7 +2867,7 @@
     "success_subtitle": "Bem-vindo ao Vowl Pro. Sua jornada de aprendizado de elite começa agora!",
     "success_title": "ATUALIZAÇÃO BEM-SUCEDIDA",
     "terms": "Termos",
-    "title": "Vowl Premium",
+    "title": "Voga Premium",
     "transaction_id_label": "ID da Transação",
     "valid_until": "Válido até:",
     "verified_pro_badge": "PRO VERIFICADO",
@@ -2878,7 +2891,7 @@
     "feature_offline_translator": "Tradutor offline de 50+ idiomas",
     "membership_expired_notice": "Sua assinatura Pro expirou em {0}. Renove abaixo para restaurar os benefícios VIP!",
     "one_day_remaining": "1 dia restante",
-    "payment_app_store": "App Store",
+    "payment_app_store": "Loja de aplicativos",
     "pillar_offline": "Modo offline",
     "pillar_offline_sub": "Aprenda em qualquer lugar",
     "pillar_zero_ads": "Sem anúncios",
@@ -3000,7 +3013,7 @@
   "quest_archive": {
     "completed": "CONCLUÍDO: {}%",
     "global_progress": "PROGRESSO DO ARQUIVO GLOBAL",
-    "level": "Lv.{}",
+    "level": "Nv.{}",
     "levels_cleared": "{}/{} NÍVEIS",
     "mastery": "{}% DOMÍNIO",
     "new_badge": "NOVO",
@@ -3010,7 +3023,7 @@
     "quests": "MISSÕES",
     "quests_progress": "{} Missões · {}%",
     "search_hint": "Pesquisar missões...",
-    "status": "STATUS",
+    "status": "ESTADO",
     "status_adventurer": "AVENTUREIRO",
     "status_champion": "CAMPEÃO",
     "status_conqueror": "CONQUISTADOR",
@@ -3019,7 +3032,7 @@
     "status_initiate": "INICIAR",
     "status_legendary": "LENDÁRIO",
     "title": "ARQUIVO DE MISSÕES",
-    "xp_power": "XP POWER"
+    "xp_power": "PODER XP"
   },
   "quest_sequence": {
     "all_parts_done": "Todas as partes concluídas!",
@@ -3353,7 +3366,7 @@
     "use_key_to_unlock": "USE 1 CHAVE PARA DESTRAVAR",
     "vault_subtitle": "Colete estrelas para desbloquear recompensas enormes!",
     "vault_title": "Cofre Estelar",
-    "vowl_premium_label": "VOWL PREMIUM",
+    "vowl_premium_label": "PRÊMIO DE VOZ",
     "watch_ad_for_key": "Assista ao anúncio para obter a chave",
     "watch_ad_key": "Assista ao anúncio para obter a chave",
     "watch_ad_magic_stars": "Assista ao anúncio para +2 Estrelas Mágicas",
@@ -4379,11 +4392,23 @@
     "sync_ready": "SINCRONIZAÇÃO PRONTA",
     "tab_boutique": "BOUTIQUE",
     "tab_companion": "COMPANHEIRO",
+    "tab_buddies": "AMIGOS",
+    "tab_accessories": "ACESSÓRIOS",
+    "section_buddies": "AMIGOS",
+    "section_accessories": "ACESSÓRIOS",
+    "section_current_look": "VISUAL ATUAL",
+    "active_buddy_label": "AMIGO ATIVO",
+    "owned_label": "SELECIONAR",
+    "equip_btn": "EQUIPAR",
+    "remove_btn": "REMOVER",
+    "no_accessories": "Nenhum acessório equipado",
+    "slot_empty": "Vazio",
+    "preview_mood_label": "Humor de visualização",
     "feedback_insufficient_coins_accessory": "Moedas insuficientes para desbloquear este acessório.",
     "feedback_insufficient_coins_mascot": "Moedas insuficientes para desbloquear este companheiro.",
     "companion_fallback": "Companheiro",
     "study_buddy_fallback": "Parceiro de estudo",
-    "item_fallback": "Item",
+    "item_fallback": "Artigo",
     "price_coins_label": "{0} moedas",
     "trait_vowl_prime": "Coruja de estudo diário",
     "trait_silver_wing": "Leitura e velocidade",
@@ -4574,7 +4599,31 @@
     "voice_test": "Testar",
     "voice_playing": "Tocando",
     "translation_count_tag": "58 idiomas",
-    "translation_prompt": "Toque para escolher"
+    "translation_prompt": "Toque para escolher",
+    "egg_cue_subtitle": "Afine sua voz para que seu ovo acorde com seu sotaque!",
+    "nickname_hint": "Seu apelido (opcional)",
+    "wake_egg_cta": "Acorde seu ovo"
+  },
+  "prologue": {
+    "step_setup": "Configuração",
+    "step_game": "Jogo do ovo",
+    "step_hatch": "Escotilha"
+  },
+  "egg_challenge": {
+    "egg_semantics": "Seu ovo Vowl carregando",
+    "skip_link": "Pular",
+    "crack_orb": "Rachadura {0}",
+    "soft_nudge": "Quase lá! Tente outro.",
+    "glitch_snap_prompt": "Legal! Agora toque na palavra que melhor se encaixa abaixo.",
+    "zap_first_nudge": "Toque na palavra destacada na frase primeiro.",
+    "tap_to_replay": "Toque para reproduzir a voz",
+    "cant_listen": "Não consegue ouvir?",
+    "rune_instruction": "Toque nas pedras para travar a concha!",
+    "skip_sheet_title": "Escolha o seu nível de conforto",
+    "skip_sheet_subtitle": "Jogar o jogo dos anos 30 desbloqueia moedas iniciais extras!",
+    "skip_beginner_desc": "Comece do zero com palavras gentis do dia a dia",
+    "skip_intermediate_desc": "Entenda o básico, aprimore o fluxo da fala",
+    "skip_advanced_desc": "Pronto para nuances, velocidade e duelos 1v1"
   },
   "voice_discovery": {
     "title": "Você sabia?",
@@ -4585,7 +4634,7 @@
   },
   "voice_studio": {
     "title": "Estúdio de Voz Pro",
-    "pro_pill": "PRO",
+    "pro_pill": "PRÓ",
     "unlocked_pill": "LIBERADO",
     "slow_mode_title": "Modo Prática Lenta",
     "slow_mode_subtitle": "Ritmo suave de 0.65x para clareza nas sílabas",
@@ -4593,7 +4642,11 @@
     "speed_title": "Velocidade da fala",
     "slow_active_hint": "Modo Lento ativo — ajuste o controle quando quiser personalizar",
     "pro_info_title": "Estúdio de Voz Pro",
-    "pro_info_body": "Todos os 6 sotaques são grátis! Faça upgrade para o Vowl Premium para Modo Prática Lenta (0.65x) e controle de velocidade (0.5x–1.5x)."
+    "pro_info_body": "Todos os 6 sotaques são grátis! Faça upgrade para o Vowl Premium para Modo Prática Lenta (0.65x) e controle de velocidade (0.5x–1.5x).",
+    "subtitle": "Vozes naturais no dispositivo para aulas e jogos",
+    "no_engine_warning": "Nenhum motor de Texto para Fala detectado neste dispositivo. Pré-visualizações de voz e áudio podem não estar disponíveis até que um motor de fala seja instalado.",
+    "install_speech_services": "Instalar Serviços de Fala",
+    "check_again": "Verificar novamente"
   },
   "antonym_search_ui": {
     "learn_title_empty": "Opostos",
@@ -4687,7 +4740,7 @@
     "show_translation": "Mostrar tradução",
     "short_en": "inglês",
     "translated_badge": "Traduzido",
-    "original_en": "Original (EN)"
+    "original_en": "Original (PT)"
   },
   "idioms_game": {
     "learn_title": "Expressões idiomáticas",
@@ -4810,7 +4863,7 @@
     "best_score_pill": "Melhor: {0} pts",
     "ready_to_play": "Pronto para jogar",
     "game_done_pill": "{0} feito",
-    "round_progress": "ROUND {0} / {1}",
+    "round_progress": "RODADA {0} / {1}",
     "sign_in_required": "Por favor, faça login para começar Mastery Duel.",
     "tier_done": "{0}/10 concluído",
     "times_up": "O tempo acabou! -1 ❤️",
@@ -4838,7 +4891,7 @@
     "hide_translation": "Ocultar tradução",
     "listen": "Ouça",
     "show_translation": "Mostrar tradução",
-    "score_pts": "{0} pts",
+    "score_pts": "{0} pontos",
     "lives_left": "{0} ❤️ deixou",
     "coins_earned": "+{0} Moedas Ganhas",
     "coins_queued": "Vitória salva! +{0} moedas serão sincronizadas online.",
@@ -4882,5 +4935,10 @@
     "keep_exploring": "Continuar explorando palavras escaneadas",
     "done_return_home": "Concluído e voltar ao início",
     "select_correct_answer": "Selecione a resposta correta:"
+  },
+  "tiers": {
+    "beginner": "Iniciante",
+    "intermediate": "Intermediário",
+    "advanced": "Avançado"
   }
 }

@@ -180,7 +180,10 @@
     "brand_logo_label": "Vowl 로고",
     "sign_in_to_vowl": "Vowl에 로그인",
     "create_vowl_account": "Vowl 계정 만들기",
-    "reset_password_title": "비밀번호 재설정"
+    "reset_password_title": "비밀번호 재설정",
+    "save_buddy_title": "_{0} 및 진행 상황을 저장하세요!",
+    "save_buddy_subtitle_coins": "_{0} 경기 · +{1} 스타터 코인",
+    "save_buddy_subtitle": "_{0} 경기 시작 준비 완료"
   },
   "auth_companion": {
     "default_forgot": "다시 제자리로 돌아가자.",
@@ -319,7 +322,8 @@
     "mastery_duel_ad_bonus": "숙련도 대 컴퓨터 광고 보너스",
     "mastery_duel_win": "숙련 vs 컴퓨터 승리",
     "trophy_reward": "트로피 보상 – {0}",
-    "trophy_reward_default": "트로피 보상"
+    "trophy_reward_default": "트로피 보상",
+    "egg_hatch_starter_bonus": "계란 해치 스타터 선물"
   },
   "common": {
     "all": "모두",
@@ -1012,7 +1016,16 @@
     "intro_message": "후-! 나는 너의 학습 버디 오울리야. Vowl에 오신 것을 환영해, {0}! 우리는 단순히 레벨을 깨기 위해 여기에 있는 것이 아니라, 함께 영어를 마스터하기 위해 여기 있어. 여정을 받아들이고 너의 모험을 시작하자!",
     "mascot_semantics": "마스코트가 부화했다",
     "something_happening": "무언가가 일어나고 있어...",
-    "tap_to_begin": "시작하려면 탭하세요"
+    "tap_to_begin": "시작하려면 탭하세요",
+    "tap_to_hatch_ready": "계란이 깨졌어요! 친구를 부화하려면 탭하세요!",
+    "tier_badge": "_{0} 경기",
+    "starter_gift_badge": "+_{0} 스타터 코인",
+    "rename_buddy_title": "친구 이름을 지어주세요",
+    "switch_buddies_note": "4명의 스타터 친구는 모두 Buddy Room에서 언제든지 변경할 수 있습니다.",
+    "save_buddy_cta": "_{0} 저장 및 시작",
+    "intro_beginner": "부엉! 저는 {0}입니다, {1}에 오신 것을 환영합니다. 모든 유창한 말하기 능력자는 어디선가부터 시작합니다—함께 영어를 단계별로 쌓아봅시다.",
+    "intro_intermediate": "멋진 시작이에요, {1}! 저는 {0}입니다. 기초는 이미 알고 계시죠—자, 자연스러운 대화를 함께 연습해봐요.",
+    "intro_advanced": "예리한 귀, {1}! 나는 {0}. 빠른 라운드와 1대1 결투로 너의 유창함을 더 끌어올리자."
   },
   "hint": {
     "already_used_semantic": "힌트 이미 사용됨",
@@ -2773,7 +2786,7 @@
     "slide2_f2": "매일 10\n단어",
     "slide2_f3": "오프라인\n사용",
     "slide3_headline": "매일의 습관 만들기",
-    "slide3_subtitle": "보호막으로 스트릭을 지키고, Vowly를 꾸미며 지난 단어를 복습하세요.",
+    "slide3_subtitle": "방패로 연속 기록을 저장하고, 친구에게 옷을 입히고, 지나간 말을 복습하세요.",
     "slide3_f1": "스트릭\n보호막",
     "slide3_f2": "의상 및\n배지",
     "slide3_f3": "단어\n복습",
@@ -4379,6 +4392,18 @@
     "sync_ready": "동기화 준비 완료",
     "tab_boutique": "부티크",
     "tab_companion": "동반자",
+    "tab_buddies": "친구",
+    "tab_accessories": "액세서리",
+    "section_buddies": "친구",
+    "section_accessories": "액세서리",
+    "section_current_look": "현재 모습",
+    "active_buddy_label": "활동적인 친구",
+    "owned_label": "선택",
+    "equip_btn": "장비",
+    "remove_btn": "제거",
+    "no_accessories": "액세서리가 장착되어 있지 않습니다.",
+    "slot_empty": "비어 있음",
+    "preview_mood_label": "기분 미리보기",
     "feedback_insufficient_coins_accessory": "이 액세서리를 잠금 해제할 코인이 부족합니다.",
     "feedback_insufficient_coins_mascot": "이 버디를 잠금 해제할 코인이 부족합니다.",
     "companion_fallback": "동반자",
@@ -4574,7 +4599,31 @@
     "voice_test": "들어보기",
     "voice_playing": "재생 중",
     "translation_count_tag": "58개 언어",
-    "translation_prompt": "눌러서 선택하기"
+    "translation_prompt": "눌러서 선택하기",
+    "egg_cue_subtitle": "당신의 악센트에 계란이 깨어날 수 있도록 목소리를 조정하십시오!",
+    "nickname_hint": "귀하의 닉네임(선택사항)",
+    "wake_egg_cta": "계란을 깨워라"
+  },
+  "prologue": {
+    "step_setup": "설정",
+    "step_game": "계란 게임",
+    "step_hatch": "해치"
+  },
+  "egg_challenge": {
+    "egg_semantics": "Vowl 계란이 충전 중입니다",
+    "skip_link": "건너뛰기",
+    "crack_orb": "균열 {0}",
+    "soft_nudge": "거의 다 왔어요! 하나 더 해보세요.",
+    "glitch_snap_prompt": "좋아요! 이제 아래에서 가장 잘 맞는 단어를 누르세요.",
+    "zap_first_nudge": "먼저 문장에서 강조 표시된 단어를 탭하세요.",
+    "tap_to_replay": "음성을 재생하려면 탭하세요.",
+    "cant_listen": "들을 수 없나요?",
+    "rune_instruction": "돌을 두드려 껍질을 잠그세요!",
+    "skip_sheet_title": "편안한 수준을 선택하세요",
+    "skip_sheet_subtitle": "30년대 게임을 플레이하면 추가 스타터 코인이 잠금 해제됩니다!",
+    "skip_beginner_desc": "상냥한 일상의 말로 새롭게 시작해 보세요",
+    "skip_intermediate_desc": "기본을 이해하고 말하기 흐름을 다듬습니다.",
+    "skip_advanced_desc": "미묘한 차이, 속도, 1대1 결투 준비 완료"
   },
   "voice_discovery": {
     "title": "알고 계셨나요?",
@@ -4593,7 +4642,11 @@
     "speed_title": "음성 속도",
     "slow_active_hint": "느리게 듣기 모드 사용 중 — 슬라이더로 원하는 속도를 조절하세요",
     "pro_info_title": "프로 보이스 스튜디오",
-    "pro_info_body": "6가지 억양 음성은 모두 무료입니다! Vowl Premium으로 느리게 듣기 모드(0.65x)와 속도 조절(0.5x–1.5x)을 이용해 보세요."
+    "pro_info_body": "6가지 억양 음성은 모두 무료입니다! Vowl Premium으로 느리게 듣기 모드(0.65x)와 속도 조절(0.5x–1.5x)을 이용해 보세요.",
+    "subtitle": "수업과 게임을 위한 자연스러운 기기 내 음성",
+    "no_engine_warning": "이 장치에서 텍스트 음성 변환 엔진이 감지되지 않았습니다. 음성 미리보기와 오디오를 사용하려면 음성 엔진을 설치해야 할 수 있습니다.",
+    "install_speech_services": "음성 서비스 설치",
+    "check_again": "다시 확인"
   },
   "antonym_search_ui": {
     "learn_title_empty": "반의어",
@@ -4882,5 +4935,10 @@
     "keep_exploring": "스캔한 단어 계속 탐색하기",
     "done_return_home": "완료 및 홈으로 돌아가기",
     "select_correct_answer": "정답을 선택하세요:"
+  },
+  "tiers": {
+    "beginner": "초보자",
+    "intermediate": "중급",
+    "advanced": "고급"
   }
 }

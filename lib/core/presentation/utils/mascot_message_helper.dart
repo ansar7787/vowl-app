@@ -128,9 +128,14 @@ class MascotMessageHelper {
     required bool? isCorrect,
     required int lives,
     int maxLives = 3,
+    String? customNickname,
   }) {
     final lowerCat = category.toLowerCase();
-    final mascotName = VowlAssets.getMascotName(mascotId);
+    final mascotName = VowlAssets.resolveBuddyDisplayName(
+      mascotId,
+      customNickname: customNickname,
+      context: context,
+    );
     final mascotEmoji = VowlAssets.getMascotEmoji(mascotId);
 
     // Normalise the category key: handle 'elitemastery' → 'elite_mastery'.

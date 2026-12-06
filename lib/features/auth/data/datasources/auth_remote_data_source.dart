@@ -1,13 +1,17 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:google_sign_in/google_sign_in.dart' as gsignin;
-import 'package:vowl/features/auth/data/models/user_model.dart';
-import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/auth_verification_helper.dart';
+import 'package:vowl/core/utils/coin_ledger_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/core/utils/welcome_setup_service.dart';
+import 'package:vowl/features/auth/data/models/user_model.dart';
+import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 
 /// Data source interface handling direct backend network API integrations for
 /// authentication.
@@ -102,17 +106,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       await currentFirebaseUser.getIdToken(true);
     } catch (_) {}
 
-    final newUser = UserModel(
-      id: currentFirebaseUser.uid,
+    final newUser = await _buildProvisionedNewUser(
+      uid: currentFirebaseUser.uid,
       email: email,
       displayName: name,
       photoUrl: currentFirebaseUser.photoURL,
-      lastLoginDate: DateTime.now(),
-      currentStreak: 0,
-      previousStreak: 0,
-      lastStreakDate: null,
-      dailyXpHistory: const {},
-      recentActivities: const [],
+      isEmailVerified: currentFirebaseUser.emailVerified,
     );
 
     // Resilient provisioning: attempt write with retries so token propagation
@@ -135,6 +134,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
             .collection('users')
             .doc(newUser.id)
             .set(map, SetOptions(merge: true));
+        if (PreAuthOnboardingCache.hasPendingSyncData) {
+          await PreAuthOnboardingCache.clear(markSyncedIfHatched: true);
+        }
         break;
       } catch (e, stack) {
         if (attempt == 3) {
@@ -153,6 +155,78 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     }
 
     return newUser;
+  }
+
+  /// Builds a fresh [UserModel] pre-seeded with any completed pre-auth prologue
+  /// selections (`WelcomeSetup` + `EggChallenge` + `Hatching`), bundling all
+  /// initial state into the single signup/Google provisioning write.
+  Future<UserModel> _buildProvisionedNewUser({
+    required String uid,
+    required String email,
+    required String displayName,
+    required String? photoUrl,
+    required bool isEmailVerified,
+  }) async {
+    String? appLocale;
+    String? translationTargetLang;
+    String? ttsVoicePreset;
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      appLocale = prefs.getString('vowl_app_locale');
+      translationTargetLang = prefs.getString('translation_target_lang');
+      ttsVoicePreset = prefs.getString(TtsVoiceHelper.prefsKeyVoicePreset);
+    } catch (_) {}
+
+    final hasPrologue = PreAuthOnboardingCache.hasPendingSyncData;
+    final tier = PreAuthOnboardingCache.skillTierCached;
+    final starterCoins = hasPrologue
+        ? PreAuthOnboardingCache.starterCoinsCached.clamp(0, 250)
+        : 0;
+    final matchedMascot = hasPrologue
+        ? PreAuthOnboardingCache.matchedMascotIdCached
+        : null;
+    final buddyNick = hasPrologue
+        ? PreAuthOnboardingCache.buddyNicknameCached
+        : null;
+    final coinHistory = starterCoins > 0
+        ? CoinLedgerHelper.recordEntry(
+            const [],
+            titleKey: 'coin_history.egg_hatch_starter_bonus',
+            amount: starterCoins,
+            isEarned: true,
+            params: {if (tier != null) 'tier': tier.id},
+          )
+        : const <Map<String, dynamic>>[];
+
+    return UserModel(
+      id: uid,
+      email: email,
+      displayName: displayName,
+      photoUrl: photoUrl,
+      isEmailVerified: isEmailVerified,
+      isAdmin: false,
+      coins: starterCoins,
+      coinHistory: coinHistory,
+      lastLoginDate: DateTime.now(),
+      currentStreak: 0,
+      previousStreak: 0,
+      lastStreakDate: null,
+      dailyXpHistory: const {},
+      recentActivities: const [],
+      vowlMascot: matchedMascot,
+      buddyNickname: buddyNick,
+      skillTier: tier?.id,
+      placementScore: hasPrologue
+          ? PreAuthOnboardingCache.placementScoreCached
+          : null,
+      appLocale: appLocale,
+      translationTargetLang: translationTargetLang,
+      ttsVoicePreset: ttsVoicePreset,
+      hasCompletedWelcomeSetup:
+          PreAuthOnboardingCache.hasCompletedHatchingCached ||
+          WelcomeSetupService.isCompletedCached,
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -175,6 +249,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         code: 'null-user-after-signin',
         message: 'Firebase returned no user after sign-in.',
       );
+    }
+
+    if (PreAuthOnboardingCache.hasPendingSyncData) {
+      await PreAuthOnboardingCache.clear();
     }
 
     // Fetch the full Firestore profile so the caller receives real user data
@@ -243,27 +321,42 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
     }
 
-    // Firestore document existence is the single source of truth for
-    // "is this a new user" — it's what actually gates provisioning below, so
-    // it's what we report. (Firebase's own userCredential.additionalUserInfo
-    // ?.isNewUser tracks Auth-account newness, which can in rare edge cases
-    // diverge from Firestore-document newness — e.g. a doc that was deleted
-    // out from under an existing Auth account. Using one authoritative
-    // signal instead of two keeps this deterministic.)
+    // Wait until a real provisioned profile exists — NotificationService may
+    // touch `users/{uid}` immediately after `signInWithCredential` fires
+    // `userChanges()` with only `{fcmToken, timeZoneOffsetMinutes, ...}`, so
+    // raw `doc.exists` alone can misclassify a brand-new Google user as returning.
     final userDocRef = _firestore.collection('users').doc(user.uid);
     final userDoc = await userDocRef.get();
-    final isNewUser = !userDoc.exists;
     final existingData = userDoc.data();
+    final hasProvisionedProfile =
+        userDoc.exists &&
+        existingData != null &&
+        (((existingData['email'] as String?)?.trim().isNotEmpty ?? false) ||
+            ((existingData['totalExp'] as num?)?.toInt() ?? 0) > 0 ||
+            ((existingData['coins'] as num?)?.toInt() ?? 0) > 0 ||
+            (existingData['hasCompletedWelcomeSetup'] == true) ||
+            existingData['lastLoginDate'] != null ||
+            ((existingData['coinHistory'] as List?)?.isNotEmpty ?? false));
+    final isNewUser = !hasProvisionedProfile;
     final existingPhoto = (existingData?['photoUrl'] as String?)?.trim();
     final existingName = (existingData?['displayName'] as String?)?.trim();
 
     if (isNewUser) {
-      // 1. Authoritative display name for fresh users: Google -> Firebase -> formatted email
+      // 1. Authoritative display name for fresh users:
+      // Pre-auth Welcome nickname (if chosen) -> Google -> Firebase -> formatted email
+      final preAuthNick = PreAuthOnboardingCache.userNicknameCached?.trim();
       final googleName = googleUser.displayName?.trim();
       final firebaseName = user.displayName?.trim();
       String? resolvedName;
 
-      if (googleName != null &&
+      if (preAuthNick != null &&
+          preAuthNick.length >= 2 &&
+          preAuthNick.toLowerCase() != 'traveler' &&
+          preAuthNick.toLowerCase() != 'learner' &&
+          preAuthNick.toLowerCase() != 'unknown user' &&
+          preAuthNick.toLowerCase() != 'unknown') {
+        resolvedName = preAuthNick;
+      } else if (googleName != null &&
           googleName.isNotEmpty &&
           googleName.toLowerCase() != 'unknown user' &&
           googleName.toLowerCase() != 'unknown') {
@@ -301,7 +394,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       // 2. Initial photo URL for fresh signup only
       final initialPhotoUrl = googleUser.photoUrl ?? user.photoURL;
 
-      // 3. Immediately update and reload Firebase Auth user for new registration
+      // 3. Immediately update, reload, and refresh token before Firestore write
       try {
         await user.updateDisplayName(resolvedName);
         if (initialPhotoUrl != null && initialPhotoUrl.isNotEmpty) {
@@ -309,40 +402,54 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         }
         await user.reload();
       } catch (_) {}
+      final refreshedUser = _firebaseAuth.currentUser ?? user;
+      try {
+        await refreshedUser.getIdToken(true);
+      } catch (_) {}
 
-      final newUser = UserModel(
-        id: user.uid,
-        email: user.email ?? googleUser.email,
+      final newUser = await _buildProvisionedNewUser(
+        uid: refreshedUser.uid,
+        email: refreshedUser.email ?? googleUser.email,
         displayName: resolvedName,
         photoUrl: initialPhotoUrl,
-        isEmailVerified: AuthVerificationHelper.isVerifiedUser(user),
-        isAdmin: false,
-        lastLoginDate: DateTime.now(),
-        currentStreak: 0,
-        previousStreak: 0,
-        lastStreakDate: null,
-        dailyXpHistory: const {},
-        recentActivities: const [],
+        isEmailVerified: AuthVerificationHelper.isVerifiedUser(refreshedUser),
       );
-      try {
-        final map = newUser.toMap();
-        final tzOffsetMinutes = DateTime.now().timeZoneOffset.inMinutes;
-        map['lastRewardTimestamp'] = FieldValue.serverTimestamp();
-        map['timeZoneOffsetMinutes'] = tzOffsetMinutes;
-        map['reminderUtcHour'] = UserGameConstants.computeReminderUtcHour(
-          tzOffsetMinutes,
-        );
-        await userDocRef.set(map, SetOptions(merge: true));
-      } catch (e, stack) {
-        di.sl<AppLogger>().error(
-          'AuthRemoteDataSource: Firestore provisioning write after Google sign-in failed: $e',
-          error: e,
-          stackTrace: stack,
-          tag: 'AuthRemoteDataSource',
-        );
+      final map = newUser.toMap();
+      if (map['fcmToken'] == null) {
+        map.remove('fcmToken');
+      }
+      final tzOffsetMinutes = DateTime.now().timeZoneOffset.inMinutes;
+      map['lastRewardTimestamp'] = FieldValue.serverTimestamp();
+      map['timeZoneOffsetMinutes'] = tzOffsetMinutes;
+      map['reminderUtcHour'] = UserGameConstants.computeReminderUtcHour(
+        tzOffsetMinutes,
+      );
+      for (int attempt = 1; attempt <= 3; attempt++) {
+        try {
+          await userDocRef.set(map, SetOptions(merge: true));
+          if (PreAuthOnboardingCache.hasPendingSyncData) {
+            await PreAuthOnboardingCache.clear(markSyncedIfHatched: true);
+          }
+          break;
+        } catch (e, stack) {
+          if (attempt == 3) {
+            di.sl<AppLogger>().error(
+              'AuthRemoteDataSource: Firestore provisioning write after Google sign-in failed after 3 attempts: $e',
+              error: e,
+              stackTrace: stack,
+              tag: 'AuthRemoteDataSource',
+            );
+          } else {
+            await Future.delayed(Duration(milliseconds: 300 * attempt));
+          }
+        }
       }
     } else {
       // RETURNING USER: In-app customizations are authoritative and sacred.
+      // Never overwrite an existing account with pre-auth guest prologue data.
+      if (PreAuthOnboardingCache.hasPendingSyncData) {
+        await PreAuthOnboardingCache.clear();
+      }
       // Never overwrite the user's custom avatar or custom display name with Google OAuth defaults.
       final hasCustomName =
           existingName != null &&

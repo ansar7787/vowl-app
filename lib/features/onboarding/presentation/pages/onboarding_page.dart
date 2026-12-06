@@ -40,7 +40,7 @@ class OnboardingPage extends StatelessWidget {
       } else if (isAuthenticated) {
         context.go(AppRouter.homeRoute);
       } else {
-        context.go(AppRouter.loginRoute);
+        context.go(AppRouter.welcomeSetupRoute);
       }
     } catch (_) {
       try {

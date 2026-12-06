@@ -180,7 +180,10 @@
     "brand_logo_label": "Vowlロゴ",
     "sign_in_to_vowl": "Vowlにサインイン",
     "create_vowl_account": "Vowlアカウントを作成",
-    "reset_password_title": "パスワードをリセット"
+    "reset_password_title": "パスワードをリセット",
+    "save_buddy_title": "{0} と進捗状況を保存してください!",
+    "save_buddy_subtitle_coins": "{0} マッチ · +{1} スターター コイン",
+    "save_buddy_subtitle": "{0} 試合開始準備完了"
   },
   "auth_companion": {
     "default_forgot": "あなたを軌道に戻しましょう。",
@@ -319,7 +322,8 @@
     "mastery_duel_ad_bonus": "マスタリー vs コンピュータ AD ボーナス",
     "mastery_duel_win": "熟練対コンピュータの勝利",
     "trophy_reward": "トロフィー報酬 – {0}",
-    "trophy_reward_default": "トロフィー報酬"
+    "trophy_reward_default": "トロフィー報酬",
+    "egg_hatch_starter_bonus": "卵孵化スターターギフト"
   },
   "common": {
     "all": "すべて",
@@ -1012,7 +1016,16 @@
     "intro_message": "フーッ！私はオウリー、あなたの学習バディです。Vowlへようこそ、{0}！私たちは単にレベルをクリアするためにここにいるのではなく、一緒に英語をマスターするためにここにいます。さあ、この旅を楽しんで、冒険を始めましょう！",
     "mascot_semantics": "マスコットが孵化した",
     "something_happening": "何かが起こっている…",
-    "tap_to_begin": "タップして開始"
+    "tap_to_begin": "タップして開始",
+    "tap_to_hatch_ready": "卵が割れた！タップして相棒を孵化させましょう！",
+    "tier_badge": "{0} 一致",
+    "starter_gift_badge": "+{0} スターター コイン",
+    "rename_buddy_title": "友達に名前を付けてください",
+    "switch_buddies_note": "4 人のスターター バディはすべて、バディ ルームでいつでも切り替えることができます。",
+    "save_buddy_cta": "{0} を保存して開始",
+    "intro_beginner": "フート！私は{0}です、ようこそ{1}。すべての流暢な話者はどこかから始めます—一歩ずつあなたの英語を築いていきましょう。",
+    "intro_intermediate": "素晴らしいスタートだ、{1}！私は{0}です。基本はもう知っているね—一緒に自然な会話を練習しよう。",
+    "intro_advanced": "鋭い耳、{1}！私は{0}です。速いラウンドや1対1の決闘であなたの流暢さをさらに高めましょう。"
   },
   "hint": {
     "already_used_semantic": "ヒントはすでに使用済みです",
@@ -1209,7 +1222,7 @@
     "mascot_semantics_label": "相棒マスコット：{0}",
     "protect_streak_subtitle_short": "{}d の連続記録を保護する 1 レベル",
     "first_step_in_category_short": "{} の最初のステップ",
-    "levels_to_reach_milestone_short": "___PH_e30=次の目標に到達するための___レベル",
+    "levels_to_reach_milestone_short": "{}次の目標に到達するための___レベル",
     "level_to_reach_milestone_short": "次の目標に到達するには 1 レベル",
     "milestone_completed_short": "目標は完了しました。マスタリングを続けます",
     "arena_unlock_subtitle": "上の最初のレッスンを完了して、9分野ベントーアリーナとAIツールを解放しよう！",
@@ -2773,7 +2786,7 @@
     "slide2_f2": "毎日10\n単語",
     "slide2_f3": "オフライン\n対応",
     "slide3_headline": "毎日の習慣を作ろう",
-    "slide3_subtitle": "シールドで連続記録を守り、Vowlyを着せ替えて覚えた単語を復習しよう。",
+    "slide3_subtitle": "シールドを使って連続記録を保存し、仲間をドレスアップし、過去の言葉を復習しましょう。",
     "slide3_f1": "連続\nシールド",
     "slide3_f2": "衣装と\nバッジ",
     "slide3_f3": "単語の\n復習",
@@ -4379,6 +4392,18 @@
     "sync_ready": "同期準備完了",
     "tab_boutique": "ブティック",
     "tab_companion": "仲間",
+    "tab_buddies": "仲間たち",
+    "tab_accessories": "付属品",
+    "section_buddies": "仲間たち",
+    "section_accessories": "付属品",
+    "section_current_look": "現在の外観",
+    "active_buddy_label": "アクティブな相棒",
+    "owned_label": "選択",
+    "equip_btn": "装備する",
+    "remove_btn": "削除",
+    "no_accessories": "付属品は装備されていません",
+    "slot_empty": "空の",
+    "preview_mood_label": "プレビュームード",
     "feedback_insufficient_coins_accessory": "このアクセサリーを解放するコインが不足しています。",
     "feedback_insufficient_coins_mascot": "この相棒を解放するコインが不足しています。",
     "companion_fallback": "相棒",
@@ -4574,7 +4599,31 @@
     "voice_test": "試聴",
     "voice_playing": "再生中",
     "translation_count_tag": "58言語",
-    "translation_prompt": "タップして選択"
+    "translation_prompt": "タップして選択",
+    "egg_cue_subtitle": "あなたの声を調整して、あなたの卵があなたのアクセントで目を覚ますようにしてください！",
+    "nickname_hint": "あなたのニックネーム (オプション)",
+    "wake_egg_cta": "卵を目覚めさせましょう"
+  },
+  "prologue": {
+    "step_setup": "セットアップ",
+    "step_game": "エッグゲーム",
+    "step_hatch": "ハッチング"
+  },
+  "egg_challenge": {
+    "egg_semantics": "Vowl の卵が充電中です",
+    "skip_link": "スキップ",
+    "crack_orb": "クラック {0}",
+    "soft_nudge": "もう少し！もう一度やってみて。",
+    "glitch_snap_prompt": "いいですね！では、下の中で最も合う単語をタップしてください。",
+    "zap_first_nudge": "まず、文の中でハイライトされた単語をタップしてください。",
+    "tap_to_replay": "タップすると音声が再生されます",
+    "cant_listen": "聞けない？",
+    "rune_instruction": "石をタップして貝殻をロックしましょう！",
+    "skip_sheet_title": "快適さのレベルを選択してください",
+    "skip_sheet_subtitle": "30 秒のゲームをプレイすると、追加のスターター コインのロックが解除されます。",
+    "skip_beginner_desc": "優しい日常の言葉で新たなスタートを切る",
+    "skip_intermediate_desc": "基本を理解し、話し方の流れを整える",
+    "skip_advanced_desc": "ニュアンス、スピード、そして 1 対 1 の決闘に備える"
   },
   "voice_discovery": {
     "title": "ご存知ですか？",
@@ -4593,7 +4642,11 @@
     "speed_title": "再生スピード",
     "slow_active_hint": "スロー練習モード有効中 — スライダーで速度をいつでも変更できます",
     "pro_info_title": "プロ音声スタジオ",
-    "pro_info_body": "6つのアクセント音声はすべて無料！Vowl Premium でスロー練習モード (0.65x) と速度調整 (0.5x–1.5x) が使えます。"
+    "pro_info_body": "6つのアクセント音声はすべて無料！Vowl Premium でスロー練習モード (0.65x) と速度調整 (0.5x–1.5x) が使えます。",
+    "subtitle": "レッスンやゲームのための自然なデバイス内音声",
+    "no_engine_warning": "このデバイスではテキスト読み上げエンジンが検出されませんでした。読み上げプレビューや音声は、音声エンジンがインストールされるまで利用できない場合があります。",
+    "install_speech_services": "音声サービスをインストールする",
+    "check_again": "もう一度確認"
   },
   "antonym_search_ui": {
     "learn_title_empty": "反意語",
@@ -4882,5 +4935,10 @@
     "keep_exploring": "スキャンした単語を引き続き探索",
     "done_return_home": "完了してホームに戻る",
     "select_correct_answer": "正しい答えを選択してください："
+  },
+  "tiers": {
+    "beginner": "初心者",
+    "intermediate": "中級",
+    "advanced": "高度な"
   }
 }

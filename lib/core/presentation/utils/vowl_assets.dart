@@ -252,6 +252,18 @@ class VowlAssets {
     return mascotNames[key] ?? resolvedFallback;
   }
 
+  /// Resolves a user's effective buddy name, preferring [customNickname] when
+  /// non-empty and otherwise falling back to [getMascotName].
+  static String resolveBuddyDisplayName(
+    String? mascotKey, {
+    String? customNickname,
+    BuildContext? context,
+  }) {
+    final custom = customNickname?.trim();
+    if (custom != null && custom.isNotEmpty) return custom;
+    return getMascotName(resolveMascotKey(mascotKey), context: context);
+  }
+
   /// Resolves the lore trait for a mascot [key].
   static String getMascotTrait(
     String key, {

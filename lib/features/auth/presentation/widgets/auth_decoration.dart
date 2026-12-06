@@ -13,6 +13,9 @@ InputDecoration buildAuthDecoration({
   required String hint,
   required IconData prefixIcon,
   Widget? suffixIcon,
+  Widget? label,
+  FloatingLabelBehavior? floatingLabelBehavior,
+  EdgeInsetsGeometry? contentPadding,
 }) {
   final isDark = Theme.of(context).brightness == Brightness.dark;
   final isMidnight =
@@ -28,7 +31,9 @@ InputDecoration buildAuthDecoration({
       : (isDark ? AppColors.slate700 : AppColors.slate200);
 
   return InputDecoration(
-    hintText: hint,
+    hintText: label != null ? null : hint,
+    label: label,
+    floatingLabelBehavior: floatingLabelBehavior,
     hintStyle: TextStyle(
       fontFamily: 'Outfit',
       color: isDark ? Colors.white38 : AppColors.slate400,
@@ -68,6 +73,8 @@ InputDecoration buildAuthDecoration({
       borderRadius: BorderRadius.circular(16.r),
       borderSide: const BorderSide(color: AppColors.red500, width: 2.0),
     ),
-    contentPadding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 18.w),
+    contentPadding:
+        contentPadding ??
+        EdgeInsets.symmetric(vertical: 18.h, horizontal: 18.w),
   );
 }

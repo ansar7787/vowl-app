@@ -7,6 +7,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:haptic_feedback/haptic_feedback.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
+import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/holographic_card.dart';
 import 'package:vowl/core/presentation/widgets/loading_overlay.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
@@ -15,7 +18,7 @@ import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/utils/welcome_setup_service.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/signup_cubit.dart';
 import 'package:vowl/features/auth/presentation/bloc/login_cubit.dart';
@@ -35,7 +38,16 @@ class SignUpPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => sl<SignUpCubit>()),
+        BlocProvider(
+          create: (_) {
+            final cubit = sl<SignUpCubit>();
+            final cachedNick = PreAuthOnboardingCache.userNicknameCached?.trim();
+            if (cachedNick != null && cachedNick.isNotEmpty) {
+              cubit.nameChanged(cachedNick);
+            }
+            return cubit;
+          },
+        ),
         BlocProvider(create: (_) => sl<LoginCubit>()),
       ],
       child: const SignUpView(),
@@ -153,10 +165,9 @@ class _SignUpViewState extends State<SignUpView> {
                 final name = (authName != null && authName.trim().isNotEmpty)
                     ? authName
                     : (user?.displayName ?? 'Learner');
-                final targetRoute = !WelcomeSetupService.isCompletedCached
-                    ? AppRouter.welcomeSetupRoute
-                    : AppRouter.hatchingRoute;
-                context.go('$targetRoute?name=${Uri.encodeComponent(name)}');
+                context.go(
+                  AppRouter.resolvePostOAuthNewUserRoute(userName: name),
+                );
               }
             }
             if (state.errorMessage != null) {
@@ -272,7 +283,12 @@ class _SignUpViewState extends State<SignUpView> {
                                                   'Create your Vowl account',
                                             ),
                                           ),
-                                          SizedBox(height: 24.h),
+                                          if (PreAuthOnboardingCache
+                                              .hasPendingSyncData) ...[
+                                            SizedBox(height: 14.h),
+                                            _SaveHatchedBuddyBanner(),
+                                          ],
+                                          SizedBox(height: 20.h),
                                           HolographicCard(
                                             borderRadius: 28,
                                             child: Column(
@@ -583,31 +599,22 @@ class _SignUpViewState extends State<SignUpView> {
                                             ),
                                           ),
                                           SizedBox(height: 16.h),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
+                                          Wrap(
+                                            alignment: WrapAlignment.center,
+                                            crossAxisAlignment:
+                                                WrapCrossAlignment.center,
                                             children: [
-                                              // FittedBox ensures text scales
-                                              // down on narrow devices instead
-                                              // of overflowing.
-                                              Flexible(
-                                                child: FittedBox(
-                                                  fit: BoxFit.scaleDown,
-                                                  alignment:
-                                                      Alignment.centerLeft,
-                                                  child: Text(
-                                                    context.tr(
-                                                      'auth.have_account_prompt',
-                                                      fallback:
-                                                          'Already have an account?',
-                                                    ),
-                                                    style: TextStyle(
-                                                      fontFamily: 'Outfit',
-                                                      color: secondaryColor,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                    ),
-                                                  ),
+                                              Text(
+                                                context.tr(
+                                                  'auth.have_account_prompt',
+                                                  fallback:
+                                                      'Already have an account?',
+                                                ),
+                                                softWrap: true,
+                                                style: TextStyle(
+                                                  fontFamily: 'Outfit',
+                                                  color: secondaryColor,
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               ),
                                               TextButton(
@@ -685,6 +692,83 @@ class _SignUpViewState extends State<SignUpView> {
       context: context,
       message: context.tr(message),
       type: type,
+    );
+  }
+}
+
+class _SaveHatchedBuddyBanner extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final mascotId = VowlAssets.resolveMascotKey(
+      PreAuthOnboardingCache.matchedMascotIdCached,
+    );
+    final buddyName = VowlAssets.resolveBuddyDisplayName(
+      mascotId,
+      customNickname: PreAuthOnboardingCache.buddyNicknameCached,
+      context: context,
+    );
+    final cachedTier = PreAuthOnboardingCache.skillTierCached;
+    final tierLabel = cachedTier != null
+        ? context.tr(
+            'tiers.${cachedTier.id}',
+            fallback: cachedTier.displayLabel,
+          )
+        : context.tr('tiers.beginner', fallback: 'Beginner');
+    final coins = PreAuthOnboardingCache.starterCoinsCached;
+
+    return GlassTile(
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+      borderRadius: BorderRadius.circular(20.r),
+      child: Row(
+        children: [
+          BuddyAvatar(buddyKey: mascotId, emotion: 'happy', size: 46.r),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  context.tr(
+                    'auth.save_buddy_title',
+                    fallback: 'Save $buddyName & your progress!',
+                    args: [buddyName],
+                  ),
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: isDark ? Colors.white : AppColors.slate900,
+                  ),
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  coins > 0
+                      ? context.tr(
+                          'auth.save_buddy_subtitle_coins',
+                          fallback: '$tierLabel Match · +$coins Starter Coins',
+                          args: [tierLabel, '$coins'],
+                        )
+                      : context.tr(
+                          'auth.save_buddy_subtitle',
+                          fallback: '$tierLabel Match ready to start',
+                          args: [tierLabel],
+                        ),
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

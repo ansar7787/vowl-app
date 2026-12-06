@@ -237,6 +237,7 @@ class TtsServiceImpl implements TtsService {
     _setupDefaultHandlers();
     try {
       if (_engineStatus != TtsEngineStatus.ready) {
+        TtsVoiceHelper.invalidateVoiceCache();
         await _initTts();
       }
       final preset = await TtsVoiceHelper.getSavedPreset(force: true);

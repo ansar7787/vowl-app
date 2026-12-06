@@ -714,7 +714,7 @@ void main() {
           ),
           (
             'Build a Daily Habit',
-            'Save your streak with shields, dress up Vowly, and review past words.',
+            'Save your streak with shields, dress up your buddy, and review past words.',
             ['Streak\nShields', 'Outfits\n& Badges', 'Word\nReview'],
           ),
           (

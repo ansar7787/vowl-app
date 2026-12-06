@@ -5,9 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/onboarding_service.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vowl/features/onboarding/domain/placement_engine.dart';
 
 class _MockFirebaseUser extends Mock implements firebase_auth.User {}
 
@@ -668,6 +671,155 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Ranks Tab'), findsOneWidget);
+      },
+    );
+  });
+
+  group('AppRouter.resolveRedirectForState (pre-auth prologue flow)', () {
+    setUp(() async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      SharedPreferences.setMockInitialValues({});
+      await OnboardingService.resetOnboarding();
+      await WelcomeSetupService.resetSetup();
+      await PreAuthOnboardingCache.clear();
+      AppRouter.pendingDeepLink = null;
+    });
+
+    tearDown(() async {
+      await OnboardingService.resetOnboarding();
+      await WelcomeSetupService.resetSetup();
+      await PreAuthOnboardingCache.clear();
+      AppRouter.pendingDeepLink = null;
+    });
+
+    test(
+      'resumes unauthenticated prologue across WelcomeSetup -> EggChallenge -> Hatching -> SignUp while preserving deep link',
+      () async {
+        await OnboardingService.completeOnboarding();
+
+        // Trying to visit /home before WelcomeSetup redirects to /welcome-setup
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/home'),
+            authState: const AuthState.unauthenticated(),
+          ),
+          AppRouter.welcomeSetupRoute,
+        );
+
+        // WelcomeSetup, EggChallenge, and Hatching are allowed unauthenticated
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.welcomeSetupRoute),
+            authState: const AuthState.unauthenticated(),
+          ),
+          isNull,
+        );
+
+        await WelcomeSetupService.completeSetup();
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/home'),
+            authState: const AuthState.unauthenticated(),
+          ),
+          AppRouter.eggChallengeRoute,
+        );
+
+        await PreAuthOnboardingCache.savePlacementResult(
+          PlacementEngine.fromManualTier(SkillTier.intermediate),
+        );
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/home'),
+            authState: const AuthState.unauthenticated(),
+          ),
+          AppRouter.hatchingRoute,
+        );
+
+        // Invite deep link is preserved during unauth prologue
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/invite/VOWL-7K9A'),
+            authState: const AuthState.unauthenticated(),
+          ),
+          AppRouter.hatchingRoute,
+        );
+        expect(AppRouter.pendingDeepLink, '/invite/VOWL-7K9A');
+
+        await PreAuthOnboardingCache.markHatchingCompleted();
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/home'),
+            authState: const AuthState.unauthenticated(),
+          ),
+          AppRouter.signupRoute,
+        );
+      },
+    );
+
+    test(
+      'routes newly signed-up user straight to /home when prologue hatching already finished',
+      () async {
+        await OnboardingService.completeOnboarding();
+        await WelcomeSetupService.completeSetup();
+        await PreAuthOnboardingCache.savePlacementResult(
+          PlacementEngine.fromManualTier(SkillTier.advanced),
+        );
+        await PreAuthOnboardingCache.markHatchingCompleted();
+
+        final fbUser = _MockFirebaseUser();
+        final metadata = _MockUserMetadata();
+        final googleInfo = _MockUserInfo();
+        final now = DateTime.now();
+
+        when(() => metadata.creationTime).thenReturn(now);
+        when(() => metadata.lastSignInTime).thenReturn(now);
+        when(() => googleInfo.providerId).thenReturn('google.com');
+        when(() => fbUser.emailVerified).thenReturn(true);
+        when(() => fbUser.providerData).thenReturn([googleInfo]);
+        when(() => fbUser.metadata).thenReturn(metadata);
+        when(() => fbUser.displayName).thenReturn('Aria');
+
+        final newUser = AuthState.authenticated(
+          const UserEntity(
+            id: 'g-new',
+            email: 'aria@gmail.com',
+            displayName: 'Aria',
+            isEmailVerified: true,
+          ),
+        );
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse('/signup'),
+            authState: newUser,
+            firebaseUser: fbUser,
+          ),
+          AppRouter.homeRoute,
+        );
+      },
+    );
+
+    test(
+      'resolvePostOAuthNewUserRoute goes to /home when prologue hatching already synced and avoids replay',
+      () async {
+        // Case 1: Fresh Google Sign-In before WelcomeSetup -> starts at WelcomeSetup
+        expect(
+          AppRouter.resolvePostOAuthNewUserRoute(userName: 'Maya'),
+          '${AppRouter.welcomeSetupRoute}?name=Maya',
+        );
+
+        // Case 2: User completed WelcomeSetup -> EggChallenge -> Hatching -> Google Sign-In
+        await WelcomeSetupService.completeSetup();
+        await PreAuthOnboardingCache.savePlacementResult(
+          PlacementEngine.fromManualTier(SkillTier.advanced),
+        );
+        await PreAuthOnboardingCache.markHatchingCompleted();
+        await PreAuthOnboardingCache.clear(markSyncedIfHatched: true);
+
+        expect(
+          AppRouter.resolvePostOAuthNewUserRoute(userName: 'Maya'),
+          AppRouter.homeRoute,
+        );
       },
     );
   });

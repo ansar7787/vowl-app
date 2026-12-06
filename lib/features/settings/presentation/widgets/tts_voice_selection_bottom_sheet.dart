@@ -135,7 +135,9 @@ class _TtsVoiceSelectionBottomSheetState
   }
 
   Future<void> _playPreview(TtsVoicePreset preset) async {
-    di.sl<HapticService>().light();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().light();
+    }
 
     // Toggle stop if already playing the current preset
     if (_currentlyPlayingId == preset.id) {
@@ -189,7 +191,9 @@ class _TtsVoiceSelectionBottomSheetState
   Future<void> _selectPreset(TtsVoicePreset preset) async {
     // If the voice is premium and user is on free tier, handle upsell or info
     if (preset.isPremium && !_isPremium) {
-      di.sl<HapticService>().selection();
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      }
       try {
         if (di.sl.isRegistered<TtsService>()) {
           await di.sl<TtsService>().stop();
@@ -225,7 +229,9 @@ class _TtsVoiceSelectionBottomSheetState
   }
 
   Future<void> _openProUpgradeOrInfo() async {
-    di.sl<HapticService>().selection();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
+    }
     try {
       if (di.sl.isRegistered<TtsService>()) {
         await di.sl<TtsService>().stop();
@@ -254,7 +260,9 @@ class _TtsVoiceSelectionBottomSheetState
       await _openProUpgradeOrInfo();
       return;
     }
-    di.sl<HapticService>().selection();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
+    }
     final wasPlaying = _currentlyPlayingId != null;
     setState(() {
       _slowPracticeMode = enabled;
@@ -283,7 +291,9 @@ class _TtsVoiceSelectionBottomSheetState
     if (!_isPremium) return;
     final snapped = _snapSpeed(multiplier);
     if (snapped == _speedMultiplier && !_slowPracticeMode) return;
-    di.sl<HapticService>().selection();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
+    }
     setState(() {
       _speedMultiplier = snapped;
       _slowPracticeMode = false;
@@ -372,7 +382,7 @@ class _TtsVoiceSelectionBottomSheetState
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
             child: Text(
-              'Got it',
+              context.tr('actions.got_it', fallback: 'Got It'),
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 14.sp,
@@ -389,7 +399,9 @@ class _TtsVoiceSelectionBottomSheetState
   Future<void> _applyPresetSelection(TtsVoicePreset preset) async {
     if (_selectedPreset == preset) return;
 
-    di.sl<HapticService>().selection();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
+    }
     try {
       if (di.sl.isRegistered<TtsService>()) {
         await di.sl<TtsService>().stop();
@@ -412,7 +424,9 @@ class _TtsVoiceSelectionBottomSheetState
   }
 
   void _closeSheet() {
-    di.sl<HapticService>().light();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().light();
+    }
     try {
       if (di.sl.isRegistered<TtsService>()) {
         di.sl<TtsService>().stop();
@@ -425,7 +439,9 @@ class _TtsVoiceSelectionBottomSheetState
   }
 
   Future<void> _openTtsStore() async {
-    di.sl<HapticService>().selection();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
+    }
     final marketUri = Uri.parse('market://details?id=com.google.android.tts');
     final webUri = Uri.parse(
       'https://play.google.com/store/apps/details?id=com.google.android.tts',
@@ -465,7 +481,7 @@ class _TtsVoiceSelectionBottomSheetState
 
     return Container(
       constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.88,
+        maxHeight: MediaQuery.sizeOf(context).height * 0.88,
       ),
       decoration: BoxDecoration(
         color: sheetBg,
@@ -496,13 +512,13 @@ class _TtsVoiceSelectionBottomSheetState
             // Top drag handle
             Center(
               child: Container(
-                width: 40.w,
-                height: 4.h,
+                width: 44.w,
+                height: 4.5.h,
                 decoration: BoxDecoration(
                   color: isDark
                       ? Colors.white.withValues(alpha: 0.2)
                       : Colors.black.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(3.r),
                 ),
               ),
             ),
@@ -547,7 +563,11 @@ class _TtsVoiceSelectionBottomSheetState
                       ),
                       SizedBox(height: 2.h),
                       Text(
-                        'Natural on-device voices for lessons & games',
+                        context.tr(
+                          'voice_studio.subtitle',
+                          fallback:
+                              'Natural on-device voices for lessons & games',
+                        ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 12.sp,
@@ -610,7 +630,11 @@ class _TtsVoiceSelectionBottomSheetState
                         SizedBox(width: 10.w),
                         Expanded(
                           child: Text(
-                            'No Text-to-Speech engine detected on this device. Voice previews and audio may be unavailable until a speech engine is installed.',
+                            context.tr(
+                              'voice_studio.no_engine_warning',
+                              fallback:
+                                  'No Text-to-Speech engine detected on this device. Voice previews and audio may be unavailable until a speech engine is installed.',
+                            ),
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 12.sp,
@@ -647,7 +671,10 @@ class _TtsVoiceSelectionBottomSheetState
                                 ),
                                 SizedBox(width: 6.w),
                                 Text(
-                                  'Install Speech Services',
+                                  context.tr(
+                                    'voice_studio.install_speech_services',
+                                    fallback: 'Install Speech Services',
+                                  ),
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 12.sp,
@@ -661,7 +688,10 @@ class _TtsVoiceSelectionBottomSheetState
                         ),
                         ScaleButton(
                           onTap: () async {
-                            di.sl<HapticService>().selection();
+                            if (di.sl.isRegistered<HapticService>()) {
+                              di.sl<HapticService>().selection();
+                            }
+                            TtsVoiceHelper.invalidateVoiceCache();
                             if (di.sl.isRegistered<TtsService>()) {
                               await di.sl<TtsService>().reloadVoice();
                               if (mounted) setState(() {});
@@ -688,7 +718,10 @@ class _TtsVoiceSelectionBottomSheetState
                                 ),
                                 SizedBox(width: 6.w),
                                 Text(
-                                  'Check Again',
+                                  context.tr(
+                                    'voice_studio.check_again',
+                                    fallback: 'Check Again',
+                                  ),
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 12.sp,

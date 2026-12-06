@@ -180,7 +180,10 @@
     "brand_logo_label": "Logo Vowl",
     "sign_in_to_vowl": "Se connecter à Vowl",
     "create_vowl_account": "Créer votre compte Vowl",
-    "reset_password_title": "Réinitialiser le mot de passe"
+    "reset_password_title": "Réinitialiser le mot de passe",
+    "save_buddy_title": "Enregistrez {0} et votre progression !",
+    "save_buddy_subtitle_coins": "{0} Match · +{1} Pièces de démarrage",
+    "save_buddy_subtitle": "{0} Match prêt à commencer"
   },
   "auth_companion": {
     "default_forgot": "Remettons-vous sur les rails.",
@@ -319,7 +322,8 @@
     "mastery_duel_ad_bonus": "Maîtrise vs Bonus publicitaire informatique",
     "mastery_duel_win": "Maîtrise contre victoire de l'ordinateur",
     "trophy_reward": "Prime de trophée – {0}",
-    "trophy_reward_default": "Prime de trophée"
+    "trophy_reward_default": "Prime de trophée",
+    "egg_hatch_starter_bonus": "Cadeau de démarrage pour l'éclosion des œufs"
   },
   "common": {
     "all": "Tout",
@@ -1012,7 +1016,16 @@
     "intro_message": "Hou ! Je suis Ollie, votre compagnon d'apprentissage. Bienvenue à Vowl, {0} ! Nous ne sommes pas seulement ici pour passer les niveaux — nous sommes ici pour maîtriser l'anglais ensemble. Embrassons le voyage et commençons votre aventure !",
     "mascot_semantics": "Mascotte éclose",
     "something_happening": "Il se passe quelque chose...",
-    "tap_to_begin": "Appuyez pour commencer"
+    "tap_to_begin": "Appuyez pour commencer",
+    "tap_to_hatch_ready": "Oeuf cassé ! Appuyez pour faire éclore votre copain !",
+    "tier_badge": "{0} Correspondance",
+    "starter_gift_badge": "+{0} Pièces de démarrage",
+    "rename_buddy_title": "Nommez votre copain",
+    "switch_buddies_note": "Les 4 amis débutants sont à votre disposition pour changer à tout moment dans la Buddy Room.",
+    "save_buddy_cta": "Enregistrez {0} et commencez",
+    "intro_beginner": "Hou ! Je suis {0}, bienvenue {1}. Chaque locuteur fluent commence quelque part—construisons votre anglais étape par étape.",
+    "intro_intermediate": "Super début, {1} ! Je suis {0}. Tu connais déjà les bases — pratiquons la conversation naturelle ensemble.",
+    "intro_advanced": "Oreille attentive, {1} ! Je suis {0}. Poussont ta fluidité plus loin avec des rounds rapides et des duels en 1 contre 1."
   },
   "hint": {
     "already_used_semantic": "Indice déjà utilisé",
@@ -2773,7 +2786,7 @@
     "slide2_f2": "10 mots\npar jour",
     "slide2_f3": "Marche\nhors ligne",
     "slide3_headline": "Gardez le rythme",
-    "slide3_subtitle": "Protégez votre série, habillez Vowly et révisez vos mots appris.",
+    "slide3_subtitle": "Sauvegardez votre séquence avec des boucliers, habillez votre ami et révisez les mots passés.",
     "slide3_f1": "Boucliers\nde série",
     "slide3_f2": "Tenues\net badges",
     "slide3_f3": "Révision\nde mots",
@@ -2878,7 +2891,7 @@
     "feature_offline_translator": "Traducteur hors ligne 50+ langues",
     "membership_expired_notice": "Votre abonnement Pro a expiré le {0}. Renouvelez ci-dessous pour retrouver les avantages VIP !",
     "one_day_remaining": "1 jour restant",
-    "payment_app_store": "App Store",
+    "payment_app_store": "Magasin d'applications",
     "pillar_offline": "Mode hors ligne",
     "pillar_offline_sub": "Apprenez partout",
     "pillar_zero_ads": "Zéro publicité",
@@ -4379,6 +4392,18 @@
     "sync_ready": "SYNCHRO PRÊT",
     "tab_boutique": "BOUTIQUE",
     "tab_companion": "COMPAGNON",
+    "tab_buddies": "LES COPAINS",
+    "tab_accessories": "ACCESSOIRES",
+    "section_buddies": "LES COPAINS",
+    "section_accessories": "ACCESSOIRES",
+    "section_current_look": "REGARD ACTUEL",
+    "active_buddy_label": "COPAIN ACTIF",
+    "owned_label": "SÉLECTIONNER",
+    "equip_btn": "ÉQUIPER",
+    "remove_btn": "SUPPRIMER",
+    "no_accessories": "Aucun accessoire équipé",
+    "slot_empty": "Vide",
+    "preview_mood_label": "Aperçu de l'ambiance",
     "feedback_insufficient_coins_accessory": "Pas assez de pièces pour débloquer cet accessoire.",
     "feedback_insufficient_coins_mascot": "Pas assez de pièces pour débloquer ce compagnon.",
     "companion_fallback": "Compagnon",
@@ -4574,7 +4599,31 @@
     "voice_test": "Tester",
     "voice_playing": "Lecture",
     "translation_count_tag": "58 langues",
-    "translation_prompt": "Appuyez pour choisir"
+    "translation_prompt": "Appuyez pour choisir",
+    "egg_cue_subtitle": "Ajustez votre voix pour que votre œuf se réveille avec votre accent !",
+    "nickname_hint": "Votre pseudo (facultatif)",
+    "wake_egg_cta": "Réveillez votre œuf"
+  },
+  "prologue": {
+    "step_setup": "Configuration",
+    "step_game": "Jeu d'oeufs",
+    "step_hatch": "Trappe"
+  },
+  "egg_challenge": {
+    "egg_semantics": "Votre œuf de Vowl se charge",
+    "skip_link": "Sauter",
+    "crack_orb": "Craquer {0}",
+    "soft_nudge": "Presque là ! Essaie-en un autre.",
+    "glitch_snap_prompt": "Super ! Maintenant, tapez le mot qui convient le mieux ci-dessous.",
+    "zap_first_nudge": "Appuyez d'abord sur le mot en surbrillance dans la phrase.",
+    "tap_to_replay": "Appuyez pour rejouer la voix",
+    "cant_listen": "Vous ne pouvez pas écouter ?",
+    "rune_instruction": "Tapez sur les pierres pour verrouiller la coque !",
+    "skip_sheet_title": "Choisissez votre niveau de confort",
+    "skip_sheet_subtitle": "Jouer au jeu des années 30 débloque des pièces de démarrage supplémentaires !",
+    "skip_beginner_desc": "Recommencez à neuf avec des mots doux du quotidien",
+    "skip_intermediate_desc": "Comprendre les bases, affiner le débit de parole",
+    "skip_advanced_desc": "Prêt pour les duels nuancés, rapides et 1v1"
   },
   "voice_discovery": {
     "title": "Le saviez-vous ?",
@@ -4593,7 +4642,11 @@
     "speed_title": "Vitesse vocale",
     "slow_active_hint": "Mode Lent actif — déplacez le curseur pour une vitesse sur mesure",
     "pro_info_title": "Studio Vocal Pro",
-    "pro_info_body": "Les 6 accents sont gratuits ! Passez à Vowl Premium pour le Mode Lent (0.65x) et le réglage de vitesse (0.5x–1.5x)."
+    "pro_info_body": "Les 6 accents sont gratuits ! Passez à Vowl Premium pour le Mode Lent (0.65x) et le réglage de vitesse (0.5x–1.5x).",
+    "subtitle": "Voix naturelles sur l'appareil pour les leçons et les jeux",
+    "no_engine_warning": "Aucun moteur de synthèse vocale détecté sur cet appareil. Les aperçus vocaux et l'audio peuvent être indisponibles jusqu'à ce qu'un moteur de synthèse soit installé.",
+    "install_speech_services": "Installer les services vocaux",
+    "check_again": "Vérifier à nouveau"
   },
   "antonym_search_ui": {
     "learn_title_empty": "Contraires",
@@ -4671,7 +4724,7 @@
     "fix_spot": "Réparer {0}",
     "message_polished_hint": "Ça sonne naturel ! Appuyez pour écouter le message complet.",
     "swap_prompt": "Choisissez le mot juste pour \"{0}\"",
-    "combo_streak": "Streak x{0}",
+    "combo_streak": "Série x{0}",
     "pair_rush": "Correspondance de mots",
     "best_streak": "Meilleur x{0}",
     "mastery_tap_hint": "Tapez deux mots qui vont ensemble",
@@ -4687,7 +4740,7 @@
     "show_translation": "Afficher la traduction",
     "short_en": "en",
     "translated_badge": "Traduit",
-    "original_en": "Original (EN)"
+    "original_en": "Original (FR)"
   },
   "idioms_game": {
     "learn_title": "Idiomes",
@@ -4712,7 +4765,7 @@
     "lock_in": "Choisir",
     "stamp_pass": "IGNORER",
     "stamp_lock": "CHOISIR",
-    "usage_note": "Note",
+    "usage_note": "Remarque",
     "cold_recall_tag": "Se souvenir",
     "retry_badge": "Corriger manqué",
     "show_letters": "Premières lettres",
@@ -4760,7 +4813,7 @@
     "drag_or_tap_bucket": "Faites glisser sur une carte ci-dessus, ou touchez-en une",
     "clue_label": "Indice : {0}",
     "coach_nice_fit": "Bonne correspondance — \"{0}\" va avec {1}.",
-    "seam_locked": "Correct ✓",
+    "seam_locked": "Corriger ✓",
     "seam_step2_title": "Partie 2 · Complétez la phrase",
     "mastery_instruction_fallback": "Faites glisser vers le mot qui convient le mieux.",
     "level_complete": "Niveau terminé",
@@ -4882,5 +4935,10 @@
     "keep_exploring": "Continuer à explorer les mots scannés",
     "done_return_home": "Terminé et retour à l'accueil",
     "select_correct_answer": "Sélectionnez la bonne réponse :"
+  },
+  "tiers": {
+    "beginner": "Débutant",
+    "intermediate": "Intermédiaire",
+    "advanced": "Avancé"
   }
 }

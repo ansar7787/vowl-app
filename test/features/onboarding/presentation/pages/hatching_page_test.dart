@@ -6,18 +6,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
-import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vowl/features/onboarding/domain/placement_engine.dart';
 import 'package:vowl/features/onboarding/presentation/pages/hatching_page.dart';
+import 'package:vowl/features/onboarding/presentation/widgets/pre_home_step_header.dart';
+import 'package:vowl/features/onboarding/presentation/widgets/progressive_egg_widget.dart';
 
 class MockHapticService extends Mock implements HapticService {}
 
@@ -45,10 +50,11 @@ void main() {
     registerFallbackValue(const Locale('en'));
   });
 
-  setUp(() {
+  setUp(() async {
     SharedPreferences.setMockInitialValues({});
     TtsVoiceHelper.invalidatePresetCache();
     TtsVoiceHelper.invalidateVoiceStudioCache();
+    await PreAuthOnboardingCache.clear();
     mockHaptic = MockHapticService();
     mockTts = MockTtsService();
     mockLocale = MockLocaleService();
@@ -112,9 +118,10 @@ void main() {
     initLocaleServiceReference(mockLocale);
   });
 
-  tearDown(() {
+  tearDown(() async {
     TtsVoiceHelper.invalidatePresetCache();
     TtsVoiceHelper.invalidateVoiceStudioCache();
+    await PreAuthOnboardingCache.clear();
     if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
     if (di.sl.isRegistered<TtsService>()) di.sl.unregister<TtsService>();
     if (di.sl.isRegistered<LocaleService>()) di.sl.unregister<LocaleService>();
@@ -136,6 +143,11 @@ void main() {
           path: '/home',
           builder: (context, state) =>
               const Scaffold(body: Center(child: Text('HOME_SCREEN_REACHED'))),
+        ),
+        GoRoute(
+          path: AppRouter.signupRoute,
+          builder: (context, state) =>
+              const Scaffold(body: Center(child: Text('SIGNUP_SCREEN_REACHED'))),
         ),
       ],
     );
@@ -172,8 +184,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(find.byType(MeshGradientBackground), findsOneWidget);
-      expect(find.byIcon(Icons.auto_awesome), findsOneWidget);
-      expect(find.text('Tap to begin'), findsOneWidget);
+      expect(find.byType(ProgressiveEggWidget), findsOneWidget);
+      expect(find.text('Egg cracked! Tap to hatch your buddy!'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.byType(PreHomeStepHeader)).dy,
+        lessThan(80.0),
+      );
 
       // Verify Semantics for initial egg state
       final semanticsFinder = find.byWidgetPredicate(
@@ -185,7 +201,7 @@ void main() {
 
       // Start learning button should NOT be present in stage 0
       expect(find.text('Start Learning!'), findsNothing);
-      expect(find.byType(VowlMascot), findsNothing);
+      expect(find.byType(BuddyAvatar), findsNothing);
     });
   });
 
@@ -205,7 +221,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
 
         // Tap on the egg
-        await tester.tap(find.byIcon(Icons.auto_awesome));
+        await tester.tap(find.byType(ProgressiveEggWidget));
         await tester.pump();
 
         // Selection haptic should fire immediately
@@ -222,7 +238,10 @@ void main() {
         expect(hasCrackPainter, findsOneWidget);
 
         // Tapping again during stage 1 does not re-trigger selection haptics
-        await tester.tap(find.byIcon(Icons.auto_awesome), warnIfMissed: false);
+        await tester.tap(
+          find.byType(ProgressiveEggWidget),
+          warnIfMissed: false,
+        );
         await tester.pump();
         verifyNever(() => mockHaptic.selection());
 
@@ -251,18 +270,18 @@ void main() {
           await tester.pump(const Duration(milliseconds: 100));
 
           // Tap egg to start cracking
-          await tester.tap(find.byIcon(Icons.auto_awesome));
+          await tester.tap(find.byType(ProgressiveEggWidget));
           await tester.pump();
 
-          // Advance through 1500ms hatch timer
+          // Advance through 1400ms hatch timer
           await tester.pump(const Duration(milliseconds: 1500));
           await tester.pump();
 
           // Success haptic fires on hatch
           verify(() => mockHaptic.success()).called(1);
 
-          // Mascot is now revealed
-          expect(find.byType(VowlMascot), findsOneWidget);
+          // BuddyAvatar is now revealed
+          expect(find.byType(BuddyAvatar), findsOneWidget);
 
           // Speech synthesis is triggered with both buddy name (Ollie) and userName
           verify(
@@ -288,6 +307,43 @@ void main() {
           await tester.pump(const Duration(seconds: 3));
         },
       );
+
+      testWidgets(
+        'hatches Rio for Intermediate tier and routes unauth users to Save Rio -> /signup',
+        (tester) async {
+          tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+          tester.view.devicePixelRatio = 3.0;
+          addTearDown(() => tester.view.resetPhysicalSize());
+
+          await PreAuthOnboardingCache.savePlacementResult(
+            const PlacementResult(
+              tier: SkillTier.intermediate,
+              score: 62,
+              matchedMascotId: 'neon_parrot',
+              starterCoins: 75,
+            ),
+          );
+          when(() => mockAuthBloc.state)
+              .thenReturn(const AuthState.unauthenticated());
+
+          await tester.pumpWidget(buildHatchingHarness(userName: 'Aria'));
+          await tester.pump();
+          await tester.tap(find.byType(ProgressiveEggWidget));
+          await tester.pump(const Duration(milliseconds: 1500));
+          await tester.pump(const Duration(milliseconds: 800));
+
+          expect(find.text('Rio'), findsOneWidget);
+          expect(find.text('Intermediate Match'), findsOneWidget);
+          expect(find.text('+75 Starter Coins'), findsOneWidget);
+          expect(find.text('Save Rio & Start'), findsOneWidget);
+
+          await tester.tap(find.text('Save Rio & Start'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+          expect(find.text('SIGNUP_SCREEN_REACHED'), findsOneWidget);
+          await tester.pump(const Duration(seconds: 3));
+        },
+      );
     },
   );
 
@@ -302,7 +358,7 @@ void main() {
 
       await tester.pumpWidget(buildHatchingHarness());
       await tester.pump();
-      await tester.tap(find.byIcon(Icons.auto_awesome));
+      await tester.tap(find.byType(ProgressiveEggWidget));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 1600));
 
@@ -317,7 +373,7 @@ void main() {
 
       await tester.pumpWidget(buildHatchingHarness());
       await tester.pump();
-      await tester.tap(find.byIcon(Icons.auto_awesome));
+      await tester.tap(find.byType(ProgressiveEggWidget));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 1600));
 
@@ -332,7 +388,7 @@ void main() {
 
       await tester.pumpWidget(buildHatchingHarness());
       await tester.pump();
-      await tester.tap(find.byIcon(Icons.auto_awesome));
+      await tester.tap(find.byType(ProgressiveEggWidget));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 1600));
 
@@ -347,7 +403,7 @@ void main() {
 
       await tester.pumpWidget(buildHatchingHarness());
       await tester.pump();
-      await tester.tap(find.byIcon(Icons.auto_awesome));
+      await tester.tap(find.byType(ProgressiveEggWidget));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 1600));
 
@@ -363,7 +419,7 @@ void main() {
 
         await tester.pumpWidget(buildHatchingHarness());
         await tester.pump();
-        await tester.tap(find.byIcon(Icons.auto_awesome));
+        await tester.tap(find.byType(ProgressiveEggWidget));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1600));
 
@@ -382,7 +438,7 @@ void main() {
 
         await tester.pumpWidget(buildHatchingHarness());
         await tester.pump();
-        await tester.tap(find.byIcon(Icons.auto_awesome));
+        await tester.tap(find.byType(ProgressiveEggWidget));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1600));
 
@@ -409,7 +465,7 @@ void main() {
       await tester.pump();
 
       // Tap egg and hatch
-      await tester.tap(find.byIcon(Icons.auto_awesome));
+      await tester.tap(find.byType(ProgressiveEggWidget));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 1600));
       await tester.pump(const Duration(milliseconds: 800));
@@ -450,7 +506,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(tester.takeException(), isNull);
-      expect(find.text('Tap to begin'), findsOneWidget);
+      expect(find.text('Egg cracked! Tap to hatch your buddy!'), findsOneWidget);
     });
 
     testWidgets('tablet viewport (800x1280) renders without overflow', (
@@ -467,7 +523,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(tester.takeException(), isNull);
-      expect(find.text('Tap to begin'), findsOneWidget);
+      expect(find.text('Egg cracked! Tap to hatch your buddy!'), findsOneWidget);
     });
 
     testWidgets('dark theme renders with dark background palette', (
@@ -499,7 +555,7 @@ void main() {
       await tester.pump();
 
       // Trigger cracking timer
-      await tester.tap(find.byIcon(Icons.auto_awesome));
+      await tester.tap(find.byType(ProgressiveEggWidget));
       await tester.pump(const Duration(milliseconds: 200));
 
       // Unmount page prior to timer expiration

@@ -180,7 +180,10 @@
     "brand_logo_label": "Vowl-Logo",
     "sign_in_to_vowl": "Bei Vowl anmelden",
     "create_vowl_account": "Vowl-Konto erstellen",
-    "reset_password_title": "Passwort zurücksetzen"
+    "reset_password_title": "Passwort zurücksetzen",
+    "save_buddy_title": "Speichern Sie {0} und Ihren Fortschritt!",
+    "save_buddy_subtitle_coins": "{0} Match · +{1} Startermünzen",
+    "save_buddy_subtitle": "{0} Spiel kann beginnen"
   },
   "auth_companion": {
     "default_forgot": "Lass uns dich wieder auf Kurs bringen.",
@@ -240,7 +243,7 @@
   "category_games": {
     "game_stars": "SPIELSTARS",
     "games": "SPIELE",
-    "levels_count_short": "{}/{} LVLS",
+    "levels_count_short": "{}/{} NIVEAUS",
     "mastery_summary_label": "{}% Meisterschaft, {} von {} Stufen abgeschlossen",
     "mission_progress": "MISSIONSFORTSCHRITT: {}%",
     "overall_mastery": "GESAMTMEISTERSCHAFT",
@@ -319,7 +322,8 @@
     "mastery_duel_ad_bonus": "Mastery vs. Computer-Werbebonus",
     "mastery_duel_win": "Meisterschaft vs. Computersieg",
     "trophy_reward": "Trophäen-Belohnung – {0}",
-    "trophy_reward_default": "Trophäen-Belohnung"
+    "trophy_reward_default": "Trophäen-Belohnung",
+    "egg_hatch_starter_bonus": "Starter-Geschenk zum Eierschlüpfen"
   },
   "common": {
     "all": "Alle",
@@ -1012,7 +1016,16 @@
     "intro_message": "Hoot! Ich bin Ollie, dein Lern-Buddy. Willkommen bei Vowl, {0}! Wir sind nicht nur hier, um Level zu meistern—wir sind hier, um gemeinsam Englisch zu beherrschen. Lass uns die Reise annehmen und dein Abenteuer beginnen!",
     "mascot_semantics": "Maskottchen geschlüpft",
     "something_happening": "Etwas passiert...",
-    "tap_to_begin": "Tippen, um zu beginnen"
+    "tap_to_begin": "Tippen, um zu beginnen",
+    "tap_to_hatch_ready": "Ei geknackt! Tippe, um deinen Kumpel auszubrüten!",
+    "tier_badge": "{0} Übereinstimmung",
+    "starter_gift_badge": "+{0} Startermünzen",
+    "rename_buddy_title": "Nennen Sie Ihren Kumpel",
+    "switch_buddies_note": "Alle 4 Starter-Buddys stehen dir jederzeit im Buddy Room zur Verfügung.",
+    "save_buddy_cta": "Speichern Sie {0} und starten Sie",
+    "intro_beginner": "Huhu! Ich bin {0}, willkommen {1}. Jeder fließend Sprechende fängt irgendwo an – lass uns dein Englisch Schritt für Schritt aufbauen.",
+    "intro_intermediate": "Toller Start, {1}! Ich bin {0}. Du kennst bereits die Grundlagen – lass uns zusammen natürliche Gespräche üben.",
+    "intro_advanced": "Scharfes Ohr, {1}! Ich bin {0}. Lass uns deine Sprachgewandtheit mit schnellen Runden und 1-gegen-1-Duellen weiter vorantreiben."
   },
   "hint": {
     "already_used_semantic": "Hinweis bereits verwendet",
@@ -2443,7 +2456,7 @@
       "rule_1": "Tippen oder ziehen Sie das passende Fahrzeug, um zu antworten",
       "rule_2": "Tippen Sie auf den Lautsprecher einer beliebigen Karte, um das Wort ausgesprochen zu hören",
       "tip": "Tipp: Überlege, wo jedes Fahrzeug fährt – auf der Straße, im Wasser oder in der Luft!",
-      "title": "Zoom Zoom!"
+      "title": "Brumm Brumm!"
     },
     "travelDesk": {
       "actionText": "Offener Schreibtisch",
@@ -2773,7 +2786,7 @@
     "slide2_f2": "10 Wörter\ntäglich",
     "slide2_f3": "Funktioniert\noffline",
     "slide3_headline": "Täglich dranbleiben",
-    "slide3_subtitle": "Schütze deinen Streak, kleide Vowly ein und wiederhole gelernte Wörter.",
+    "slide3_subtitle": "Retten Sie Ihren Streak mit Schilden, kleiden Sie Ihren Kumpel ein und wiederholen Sie frühere Wörter.",
     "slide3_f1": "Streak-\nSchilde",
     "slide3_f2": "Outfits &\nAbzeichen",
     "slide3_f3": "Wort-\nwiederholung",
@@ -3193,7 +3206,7 @@
     "theme_light_sub": "Immer hell",
     "theme_midnight": "Mitternacht",
     "theme_midnight_sub": "Reines OLED-Schwarz",
-    "rate_app": "Rate Vowl",
+    "rate_app": "Vowl bewerten",
     "rate_app_subtitle": "Genießen Sie Vowl? Hinterlassen Sie eine Bewertung im Play Store",
     "rate_app_error": "Konnte die Store-Seite gerade nicht öffnen.",
     "check_updates": "Auf Updates prüfen",
@@ -4379,6 +4392,18 @@
     "sync_ready": "SYNC BEREIT",
     "tab_boutique": "Boutique",
     "tab_companion": "Begleiter",
+    "tab_buddies": "Freunde",
+    "tab_accessories": "ZUBEHÖR",
+    "section_buddies": "Freunde",
+    "section_accessories": "ZUBEHÖR",
+    "section_current_look": "AKTUELLER LOOK",
+    "active_buddy_label": "AKTIVER BUDDY",
+    "owned_label": "AUSWÄHLEN",
+    "equip_btn": "AUSRÜSTEN",
+    "remove_btn": "ENTFERNEN",
+    "no_accessories": "Kein Zubehör vorhanden",
+    "slot_empty": "Leer",
+    "preview_mood_label": "Vorschau der Stimmung",
     "feedback_insufficient_coins_accessory": "Nicht genug Münzen für dieses Accessoire.",
     "feedback_insufficient_coins_mascot": "Nicht genug Münzen für diesen Begleiter.",
     "companion_fallback": "Begleiter",
@@ -4574,7 +4599,31 @@
     "voice_test": "Testen",
     "voice_playing": "Läuft",
     "translation_count_tag": "58 Sprachen",
-    "translation_prompt": "Zum Wählen tippen"
+    "translation_prompt": "Zum Wählen tippen",
+    "egg_cue_subtitle": "Stimmen Sie Ihre Stimme so ab, dass Ihr Ei mit Ihrem Akzent aufwacht!",
+    "nickname_hint": "Ihr Spitzname (optional)",
+    "wake_egg_cta": "Wecken Sie Ihr Ei auf"
+  },
+  "prologue": {
+    "step_setup": "Einrichtung",
+    "step_game": "Eierspiel",
+    "step_hatch": "Luke"
+  },
+  "egg_challenge": {
+    "egg_semantics": "Dein Vowl-Ei lädt sich auf",
+    "skip_link": "Überspringen",
+    "crack_orb": "Knacken {0}",
+    "soft_nudge": "Fast geschafft! Versuch noch einen.",
+    "glitch_snap_prompt": "Schön! Tippe jetzt auf das Wort, das am besten passt.",
+    "zap_first_nudge": "Tippen Sie zuerst auf das hervorgehobene Wort im Satz.",
+    "tap_to_replay": "Tippen Sie, um die Stimme wiederzugeben",
+    "cant_listen": "Kannst du nicht zuhören?",
+    "rune_instruction": "Tippen Sie auf die Steine, um die Muschel zu verriegeln!",
+    "skip_sheet_title": "Wählen Sie Ihr Komfortniveau",
+    "skip_sheet_subtitle": "Durch das Spielen des 30er-Spiels werden zusätzliche Startermünzen freigeschaltet!",
+    "skip_beginner_desc": "Beginnen Sie neu mit sanften Alltagsworten",
+    "skip_intermediate_desc": "Grundlagen verstehen, Sprechfluss schärfen",
+    "skip_advanced_desc": "Bereit für Nuancen, Geschwindigkeit und 1-gegen-1-Duelle"
   },
   "voice_discovery": {
     "title": "Schon gewusst?",
@@ -4593,7 +4642,11 @@
     "speed_title": "Sprechtempo",
     "slow_active_hint": "Langsam-Modus aktiv — Regler jederzeit für eigenes Tempo ziehen",
     "pro_info_title": "Pro-Sprachstudio",
-    "pro_info_body": "Alle 6 Akzente sind kostenlos! Hol dir Vowl Premium für den Langsam-Modus (0.65x) und individuelles Tempo (0.5x–1.5x)."
+    "pro_info_body": "Alle 6 Akzente sind kostenlos! Hol dir Vowl Premium für den Langsam-Modus (0.65x) und individuelles Tempo (0.5x–1.5x).",
+    "subtitle": "Natürliche On-Device-Stimmen für Lektionen und Spiele",
+    "no_engine_warning": "Auf diesem Gerät wurde keine Text-zu-Sprache-Engine erkannt. Sprachvorschauen und Audio sind möglicherweise nicht verfügbar, bis eine Sprach-Engine installiert ist.",
+    "install_speech_services": "Sprachdienste installieren",
+    "check_again": "Noch einmal überprüfen"
   },
   "antonym_search_ui": {
     "learn_title_empty": "Gegensätze",
@@ -4882,5 +4935,10 @@
     "keep_exploring": "Gescannte Wörter weiter erkunden",
     "done_return_home": "Fertig & Zurück",
     "select_correct_answer": "Wähle die richtige Antwort:"
+  },
+  "tiers": {
+    "beginner": "Anfänger",
+    "intermediate": "Mittelstufe",
+    "advanced": "Fortgeschritten"
   }
 }

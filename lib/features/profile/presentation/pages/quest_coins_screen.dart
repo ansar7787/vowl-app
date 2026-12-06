@@ -151,14 +151,12 @@ class VowlCoinsScreen extends StatelessWidget {
                               ),
                               SizedBox(width: 10.w),
                               Expanded(
-                                child: AutoSizeText(
+                                child: Text(
                                   context.tr(
                                     'economy.treasury_title',
                                     fallback: 'Vowl Treasury',
                                   ),
-                                  maxLines: 1,
-                                  minFontSize: 12,
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
                                     fontSize: 16.sp,
@@ -393,8 +391,7 @@ class VowlCoinsScreen extends StatelessWidget {
                 children: [
                   Text(
                     context.tr('economy.buy_coins', fallback: 'Buy More Coins'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 16.sp,
@@ -407,8 +404,7 @@ class VowlCoinsScreen extends StatelessWidget {
                       'economy.buy_coins_subtitle',
                       fallback: 'Get coin packs with real money',
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
@@ -660,8 +656,7 @@ class VowlCoinsScreen extends StatelessWidget {
         Flexible(
           child: Text(
             value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 13.sp,
@@ -729,29 +724,26 @@ class VowlCoinsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  AutoSizeText(
+                  Text(
                     item.title,
+                    softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white : AppColors.slate800,
                     ),
-                    maxLines: 1,
-                    minFontSize: 10,
-                    overflow: TextOverflow.ellipsis,
                   ),
-                  AutoSizeText(
+                  SizedBox(height: 2.h),
+                  Text(
                     item.subtitle,
+                    softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
                       color: isDark ? Colors.white60 : AppColors.slate600,
                     ),
-                    maxLines: 2,
-                    minFontSize: 8,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
@@ -877,14 +869,13 @@ class VowlCoinsScreen extends StatelessWidget {
               Expanded(
                 child: Text(
                   context.tr('economy.hint_store', fallback: 'Hint Store'),
+                  softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
                     color: isDark ? Colors.white : AppColors.slate800,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
@@ -963,69 +954,59 @@ class VowlCoinsScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
+                            Wrap(
+                              spacing: 8.w,
+                              runSpacing: 4.h,
+                              crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
-                                Flexible(
-                                  child: Text(
-                                    pack.name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w700,
-                                      color: canAfford
-                                          ? (isDark
-                                                ? Colors.white
-                                                : AppColors.slate900)
-                                          : (isDark
-                                                ? Colors.white60
-                                                : AppColors.slate600),
-                                    ),
+                                Text(
+                                  pack.name,
+                                  softWrap: true,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: canAfford
+                                        ? (isDark
+                                              ? Colors.white
+                                              : AppColors.slate900)
+                                        : (isDark
+                                              ? Colors.white60
+                                              : AppColors.slate600),
                                   ),
                                 ),
-                                if (pack.isBest) ...[
-                                  SizedBox(width: 8.w),
-                                  Flexible(
-                                    child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 6.w,
-                                        vertical: 2.h,
+                                if (pack.isBest)
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 6.w,
+                                      vertical: 2.h,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: isDark
+                                          ? AppColors.emerald600
+                                          : const Color(0xFF047857),
+                                      borderRadius: BorderRadius.circular(6.r),
+                                    ),
+                                    child: Text(
+                                      context.tr(
+                                        'economy.best_value',
+                                        fallback: 'BEST VALUE',
                                       ),
-                                      decoration: BoxDecoration(
-                                        color: isDark
-                                            ? AppColors.emerald600
-                                            : const Color(0xFF047857),
-                                        borderRadius: BorderRadius.circular(
-                                          6.r,
-                                        ),
-                                      ),
-                                      child: FittedBox(
-                                        fit: BoxFit.scaleDown,
-                                        child: Text(
-                                          context.tr(
-                                            'economy.best_value',
-                                            fallback: 'BEST VALUE',
-                                          ),
-                                          maxLines: 1,
-                                          style: TextStyle(
-                                            fontFamily: 'Outfit',
-                                            fontSize: 9.sp,
-                                            fontWeight: FontWeight.w900,
-                                            color: Colors.white,
-                                          ),
-                                        ),
+                                      softWrap: true,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 9.sp,
+                                        fontWeight: FontWeight.w900,
+                                        color: Colors.white,
                                       ),
                                     ),
                                   ),
-                                ],
                               ],
                             ),
                             SizedBox(height: 2.h),
                             Text(
                               '${_formatCoins(perUnit)} ${context.tr('economy.coins_per_hint', fallback: 'coins/hint')}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
                                 fontSize: 11.sp,
@@ -1071,9 +1052,8 @@ class VowlCoinsScreen extends StatelessWidget {
                                       'Need ${_formatCoins(pack.cost - user.coins)} more',
                                   args: [_formatCoins(pack.cost - user.coins)],
                                 ),
-                                maxLines: 2,
                                 textAlign: TextAlign.end,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 10.sp,
@@ -1112,6 +1092,7 @@ class VowlCoinsScreen extends StatelessWidget {
             Expanded(
               child: Text(
                 context.tr('economy.coin_ledger', fallback: 'COIN LEDGER'),
+                softWrap: true,
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
@@ -1119,8 +1100,6 @@ class VowlCoinsScreen extends StatelessWidget {
                   color: isDark ? AppColors.slate400 : AppColors.slate600,
                   letterSpacing: 1.2,
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
             ),
             SizedBox(width: 8.w),
@@ -1260,18 +1239,17 @@ class VowlCoinsScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AutoSizeText(
+                        Text(
                           title,
+                          softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 15.sp,
                             fontWeight: FontWeight.w800,
+                            height: 1.25,
                             color: isDark ? Colors.white : AppColors.slate800,
                             letterSpacing: 0.2,
                           ),
-                          maxLines: 2,
-                          minFontSize: 10,
-                          overflow: TextOverflow.ellipsis,
                         ),
                         if (formattedDate.isNotEmpty)
                           Text(
@@ -1359,6 +1337,11 @@ class VowlCoinsScreen extends StatelessWidget {
     final trophyName = params?['trophyName'] as String? ?? '';
 
     switch (rawKey) {
+      case 'coin_history.egg_hatch_starter_bonus':
+        return context.tr(
+          'coin_history.egg_hatch_starter_bonus',
+          fallback: 'Egg Hatch Starter Gift',
+        );
       case 'coin_history.beginner_quest_reward':
       case 'coin_history.beginner_quests_reward':
       case 'coin_history.begginer_quest_reward':

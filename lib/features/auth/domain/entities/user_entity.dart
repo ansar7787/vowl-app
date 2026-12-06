@@ -237,6 +237,15 @@ class UserEntity {
   /// Whether this account has completed the one-time WelcomeSetupScreen.
   final bool hasCompletedWelcomeSetup;
 
+  /// Discovered starting English tier (`'beginner'`, `'intermediate'`, `'advanced'`).
+  final String? skillTier;
+
+  /// Silent placement score (`0..100`) from the Egg-Crack prologue.
+  final int? placementScore;
+
+  /// Optional custom nickname given by the user to their hatched buddy.
+  final String? buddyNickname;
+
   // ---------------------------------------------------------------------------
   // Slim Leaderboard Cache Summaries (used when dailyXpHistory / completedLevels
   // are omitted from metadata/leaderboard_cache to stay well under 1 MiB)
@@ -316,6 +325,9 @@ class UserEntity {
     this.translationTargetLang,
     this.ttsVoicePreset,
     this.hasCompletedWelcomeSetup = false,
+    this.skillTier,
+    this.placementScore,
+    this.buddyNickname,
     this.cachedWeeklyExp,
     this.cachedPreviousWeeklyExp,
     this.cachedWeeklyExpWeekKey,
@@ -572,6 +584,7 @@ class UserEntity {
         name.isNotEmpty &&
         name.toLowerCase() != 'unknown user' &&
         name.toLowerCase() != 'unknown' &&
+        name.toLowerCase() != 'traveler' &&
         name.toLowerCase() != 'vowl learner') {
       return name;
     }
@@ -690,6 +703,9 @@ class UserEntity {
     Object? appLocale = _absent,
     Object? translationTargetLang = _absent,
     Object? ttsVoicePreset = _absent,
+    Object? skillTier = _absent,
+    Object? placementScore = _absent,
+    Object? buddyNickname = _absent,
     Object? cachedWeeklyExp = _absent,
     Object? cachedPreviousWeeklyExp = _absent,
     Object? cachedWeeklyExpWeekKey = _absent,
@@ -805,6 +821,15 @@ class UserEntity {
       ttsVoicePreset: identical(ttsVoicePreset, _absent)
           ? this.ttsVoicePreset
           : ttsVoicePreset as String?,
+      skillTier: identical(skillTier, _absent)
+          ? this.skillTier
+          : skillTier as String?,
+      placementScore: identical(placementScore, _absent)
+          ? this.placementScore
+          : placementScore as int?,
+      buddyNickname: identical(buddyNickname, _absent)
+          ? this.buddyNickname
+          : buddyNickname as String?,
       cachedWeeklyExp: identical(cachedWeeklyExp, _absent)
           ? this.cachedWeeklyExp
           : cachedWeeklyExp as int?,
@@ -898,6 +923,9 @@ class UserEntity {
         other.translationTargetLang == translationTargetLang &&
         other.ttsVoicePreset == ttsVoicePreset &&
         other.hasCompletedWelcomeSetup == hasCompletedWelcomeSetup &&
+        other.skillTier == skillTier &&
+        other.placementScore == placementScore &&
+        other.buddyNickname == buddyNickname &&
         other.cachedWeeklyExp == cachedWeeklyExp &&
         other.cachedPreviousWeeklyExp == cachedPreviousWeeklyExp &&
         other.cachedWeeklyExpWeekKey == cachedWeeklyExpWeekKey &&
@@ -975,6 +1003,9 @@ class UserEntity {
       translationTargetLang,
       ttsVoicePreset,
       hasCompletedWelcomeSetup,
+      skillTier,
+      placementScore,
+      buddyNickname,
       cachedWeeklyExp,
       cachedPreviousWeeklyExp,
       cachedWeeklyExpWeekKey,

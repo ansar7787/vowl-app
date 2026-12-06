@@ -13,7 +13,6 @@ import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/login_cubit.dart';
 import 'package:vowl/features/auth/presentation/widgets/auth_brand_header.dart';
@@ -105,10 +104,9 @@ class _LoginViewState extends State<LoginView> {
                 final name = (authName != null && authName.trim().isNotEmpty)
                     ? authName
                     : (user?.displayName ?? 'Learner');
-                final targetRoute = !WelcomeSetupService.isCompletedCached
-                    ? AppRouter.welcomeSetupRoute
-                    : AppRouter.hatchingRoute;
-                context.go('$targetRoute?name=${Uri.encodeComponent(name)}');
+                context.go(
+                  AppRouter.resolvePostOAuthNewUserRoute(userName: name),
+                );
               }
             }
             if (state.errorMessage != null) {
@@ -302,31 +300,30 @@ class _LoginViewState extends State<LoginView> {
                                                           overlayColor: Colors
                                                               .transparent,
                                                         ),
-                                                        child: FittedBox(
-                                                          fit: BoxFit.scaleDown,
-                                                          child: Text(
-                                                            context.tr(
-                                                              'auth.forgot_password_question',
-                                                              fallback:
-                                                                  'Forgot your password?',
-                                                            ),
-                                                            style: TextStyle(
-                                                              fontFamily:
-                                                                  'Outfit',
-                                                              color:
-                                                                  Theme.of(
-                                                                        context,
-                                                                      ).brightness ==
-                                                                      Brightness
-                                                                          .dark
-                                                                  ? AppColors
-                                                                        .indigo400
-                                                                  : AppColors
-                                                                        .indigo500,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700,
-                                                            ),
+                                                        child: Text(
+                                                          context.tr(
+                                                            'auth.forgot_password_question',
+                                                            fallback:
+                                                                'Forgot your password?',
+                                                          ),
+                                                          softWrap: true,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          style: TextStyle(
+                                                            fontFamily:
+                                                                'Outfit',
+                                                            color:
+                                                                Theme.of(
+                                                                      context,
+                                                                    ).brightness ==
+                                                                    Brightness
+                                                                        .dark
+                                                                ? AppColors
+                                                                      .indigo400
+                                                                : AppColors
+                                                                      .indigo500,
+                                                            fontWeight:
+                                                                FontWeight.w700,
                                                           ),
                                                         ),
                                                       ),
@@ -342,31 +339,22 @@ class _LoginViewState extends State<LoginView> {
                                                 ),
                                               ),
                                               SizedBox(height: 16.h),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
+                                              Wrap(
+                                                alignment: WrapAlignment.center,
+                                                crossAxisAlignment:
+                                                    WrapCrossAlignment.center,
                                                 children: [
-                                                  // FittedBox ensures the text
-                                                  // scales down on narrow devices
-                                                  // instead of overflowing.
-                                                  Flexible(
-                                                    child: FittedBox(
-                                                      fit: BoxFit.scaleDown,
-                                                      alignment:
-                                                          Alignment.centerLeft,
-                                                      child: Text(
-                                                        context.tr(
-                                                          'auth.no_account_prompt',
-                                                          fallback:
-                                                              'New to Vowl?',
-                                                        ),
-                                                        style: TextStyle(
-                                                          fontFamily: 'Outfit',
-                                                          color: secondaryColor,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                        ),
-                                                      ),
+                                                  Text(
+                                                    context.tr(
+                                                      'auth.no_account_prompt',
+                                                      fallback: 'New to Vowl?',
+                                                    ),
+                                                    softWrap: true,
+                                                    style: TextStyle(
+                                                      fontFamily: 'Outfit',
+                                                      color: secondaryColor,
+                                                      fontWeight:
+                                                          FontWeight.w600,
                                                     ),
                                                   ),
                                                   TextButton(

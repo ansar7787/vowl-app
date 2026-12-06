@@ -356,12 +356,12 @@ void main() {
       await tester.tap(find.text('Slow Practice Mode'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Got it'), findsOneWidget);
+      expect(find.text('Got It'), findsOneWidget);
       expect(
         await TtsVoiceHelper.isSlowPracticeMode(isPremium: false),
         isFalse,
       );
-      await tester.tap(find.text('Got it'));
+      await tester.tap(find.text('Got It'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     },

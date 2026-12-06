@@ -1,0 +1,201 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
+import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/core/utils/tts_voice_helper.dart';
+import 'package:vowl/features/onboarding/data/egg_challenge_loader.dart';
+import 'package:vowl/features/onboarding/domain/placement_engine.dart';
+import 'package:vowl/features/onboarding/presentation/pages/egg_challenge_page.dart';
+import 'package:vowl/features/onboarding/presentation/widgets/pre_home_step_header.dart';
+
+class MockHapticService extends Mock implements HapticService {}
+
+class MockTtsService extends Mock implements TtsService {}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late MockHapticService mockHaptic;
+  late MockTtsService mockTts;
+
+  setUp(() async {
+    VowlMotion.lowAnimationModeOverride.value = true;
+    SharedPreferences.setMockInitialValues({});
+    TtsVoiceHelper.invalidatePresetCache();
+    await PreAuthOnboardingCache.clear();
+
+    mockHaptic = MockHapticService();
+    mockTts = MockTtsService();
+    when(() => mockHaptic.light()).thenAnswer((_) async {});
+    when(() => mockHaptic.success()).thenAnswer((_) async {});
+    when(() => mockHaptic.selection()).thenAnswer((_) async {});
+    when(
+      () => mockTts.speak(
+        any(),
+        rate: any(named: 'rate'),
+        locale: any(named: 'locale'),
+        pauseMarkers: any(named: 'pauseMarkers'),
+        forcedPreset: any(named: 'forcedPreset'),
+      ),
+    ).thenAnswer((_) async {});
+    when(() => mockTts.stop()).thenAnswer((_) async {});
+
+    if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
+    if (di.sl.isRegistered<TtsService>()) di.sl.unregister<TtsService>();
+    di.sl.registerSingleton<HapticService>(mockHaptic);
+    di.sl.registerSingleton<TtsService>(mockTts);
+  });
+
+  tearDown(() async {
+    VowlMotion.lowAnimationModeOverride.value = false;
+    TtsVoiceHelper.invalidatePresetCache();
+    await PreAuthOnboardingCache.clear();
+    if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
+    if (di.sl.isRegistered<TtsService>()) di.sl.unregister<TtsService>();
+  });
+
+  Widget buildHarness({String userName = 'Aria'}) {
+    final router = GoRouter(
+      initialLocation: AppRouter.eggChallengeRoute,
+      routes: [
+        GoRoute(
+          path: AppRouter.eggChallengeRoute,
+          builder: (context, state) => EggChallengePage(
+            userName: userName,
+            initialBundle: EggChallengeLoader.fallbackBundle,
+          ),
+        ),
+        GoRoute(
+          path: AppRouter.hatchingRoute,
+          builder: (context, state) => Scaffold(
+            body: Center(
+              child: Text('HATCHING_${state.uri.queryParameters['name']}'),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: AppRouter.welcomeSetupRoute,
+          builder: (context, state) =>
+              const Scaffold(body: Center(child: Text('WELCOME_SETUP'))),
+        ),
+      ],
+    );
+
+    return ScreenUtilInit(
+      designSize: const Size(390, 844),
+      builder: (context, child) => MaterialApp.router(routerConfig: router),
+    );
+  }
+
+  group('EggChallengePage Widget Tests', () {
+    testWidgets(
+      'completes all 3 adaptive arcade rounds and saves Advanced tier + Sky',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() => tester.view.resetPhysicalSize());
+
+        await tester.pumpWidget(buildHarness(userName: 'Aria'));
+        await tester.pumpAndSettle();
+
+        // Header remains pinned consistently at the top of the screen
+        expect(
+          tester.getTopLeft(find.byType(PreHomeStepHeader)).dy,
+          lessThan(80.0),
+        );
+
+        // Round 1: Echo Bubbles
+        expect(find.text('Pop the 2 bubbles you hear!'), findsOneWidget);
+        await tester.tap(find.text('Umbrella'));
+        await tester.pump();
+        await tester.tap(find.text('Pouring'));
+        await tester.pump(const Duration(milliseconds: 950));
+        await tester.pump(const Duration(milliseconds: 400));
+
+        // Round 2: Challenge branch of Glitch Zap
+        expect(
+          find.text('Tap the glitching word, then snap the natural phrase!'),
+          findsOneWidget,
+        );
+        await tester.tap(find.text('up!'));
+        await tester.pump();
+        await tester.tap(find.text('off!'));
+        await tester.pump(const Duration(milliseconds: 950));
+        await tester.pump(const Duration(milliseconds: 400));
+
+        // Round 3: Advanced Rune Lock
+        expect(
+          find.text('Tap the stones in order to lock the shell!'),
+          findsOneWidget,
+        );
+        await tester.tap(find.text("I'd love to,"));
+        await tester.pump();
+        await tester.tap(find.text("but I'm"));
+        await tester.pump();
+        await tester.tap(find.text('swamped today!'));
+        await tester.pump(const Duration(milliseconds: 950));
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 60));
+        }
+
+        expect(find.text('HATCHING_Aria'), findsOneWidget);
+        expect(PreAuthOnboardingCache.hasCompletedEggChallengeCached, isTrue);
+        expect(PreAuthOnboardingCache.skillTierCached, SkillTier.advanced);
+        expect(PreAuthOnboardingCache.matchedMascotIdCached, 'silver_wing');
+        expect(PreAuthOnboardingCache.starterCoinsCached, 100);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'shows caption automatically when sound is muted in SharedPreferences',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() => tester.view.resetPhysicalSize());
+
+        SharedPreferences.setMockInitialValues({'sound_enabled': false});
+        await tester.pumpWidget(buildHarness());
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('"Grab an umbrella, it\'s pouring outside!"'),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      'subtle Skip sheet lets user pick level manually and routes to hatching',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() => tester.view.resetPhysicalSize());
+
+        await tester.pumpWidget(buildHarness(userName: 'Aria'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Skip'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Pick your comfort level'), findsOneWidget);
+        await tester.tap(find.text('Intermediate'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('HATCHING_Aria'), findsOneWidget);
+        expect(PreAuthOnboardingCache.skillTierCached, SkillTier.intermediate);
+        expect(PreAuthOnboardingCache.matchedMascotIdCached, 'neon_parrot');
+        expect(PreAuthOnboardingCache.starterCoinsCached, 50);
+        expect(PreAuthOnboardingCache.wasSkippedCached, isTrue);
+      },
+    );
+  });
+}

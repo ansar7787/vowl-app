@@ -1,38 +1,41 @@
-import 'package:vowl/core/theme/app_colors.dart';
 import 'dart:async';
+
+import 'package:confetti/confetti.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
-import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
-import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
+import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
+import 'package:vowl/core/utils/translation_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:confetti/confetti.dart';
-
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color color93c5fd = Color(0xFF93C5FD);
-  static const Color color1d4ed8 = Color(0xFF1D4ED8);
-  static const Color color1e3a8a = Color(0xFF1E3A8A);
-  static const Color color60a5fa = Color(0xFF60A5FA);
-}
+import 'package:vowl/core/utils/user_preferences_sync.dart';
+import 'package:vowl/core/utils/welcome_setup_service.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vowl/features/onboarding/domain/placement_engine.dart';
+import 'package:vowl/features/onboarding/presentation/widgets/pre_home_step_header.dart';
+import 'package:vowl/features/onboarding/presentation/widgets/progressive_egg_widget.dart';
 
 /// Introductory onboarding screen that guides the user through hatching
-/// their Vowl companion using a stylized animated egg.
+/// their level-matched Vowl companion from the cracked egg.
 class HatchingPage extends StatefulWidget {
   /// The display name of the user being onboarded.
   final String userName;
+
   const HatchingPage({super.key, required this.userName});
 
   @override
@@ -40,7 +43,7 @@ class HatchingPage extends StatefulWidget {
 }
 
 class _HatchingPageState extends State<HatchingPage> {
-  /// 0: Egg shown | 1: Cracking | 2: Hatched | 3: Introduction
+  /// 0: Cracked Egg shown | 1: Bursting | 2: Hatched | 3: Introduction
   final ValueNotifier<int> _stage = ValueNotifier(0);
   final ValueNotifier<bool> _typewriterStarted = ValueNotifier(false);
   final ValueNotifier<bool> _showFullText = ValueNotifier(false);
@@ -51,11 +54,60 @@ class _HatchingPageState extends State<HatchingPage> {
   Timer? _ttsStartFallbackTimer;
   void Function()? _ttsSpeakingListener;
 
+  late final SkillTier _skillTier;
+  late final String _matchedMascotId;
+  late final int _starterCoins;
+  String? _buddyNickname;
+
+  String get _effectiveUserName {
+    final cachedNick = PreAuthOnboardingCache.userNicknameCached;
+    if (cachedNick != null && cachedNick.isNotEmpty) {
+      return cachedNick;
+    }
+    final trimmed = widget.userName.trim();
+    if (trimmed.isNotEmpty &&
+        trimmed.toLowerCase() != 'traveler' &&
+        trimmed.toLowerCase() != 'learner') {
+      return trimmed;
+    }
+    return context.tr('routes.default_traveler_name', fallback: 'friend');
+  }
+
+  String get _effectiveBuddyName {
+    final custom = _buddyNickname?.trim();
+    if (custom != null && custom.isNotEmpty) return custom;
+    return VowlAssets.getMascotName(_matchedMascotId, context: context);
+  }
+
+  bool _checkAuthenticated(BuildContext context) {
+    try {
+      return context.read<AuthBloc>().state.status ==
+          AuthStatus.authenticated;
+    } catch (_) {
+      try {
+        return sl.isRegistered<AuthBloc>() &&
+            sl<AuthBloc>().state.status == AuthStatus.authenticated;
+      } catch (_) {
+        return false;
+      }
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _skillTier = PreAuthOnboardingCache.skillTierCached ?? SkillTier.beginner;
+    _matchedMascotId = VowlAssets.resolveMascotKey(
+      PreAuthOnboardingCache.matchedMascotIdCached ??
+          _skillTier.matchedMascotId,
+    );
+    _starterCoins = PreAuthOnboardingCache.starterCoinsCached > 0
+        ? PreAuthOnboardingCache.starterCoinsCached
+        : _skillTier.starterCoins;
+    _buddyNickname = PreAuthOnboardingCache.buddyNicknameCached;
+
     _preWarmTtsEngine();
-    BuddyAvatar.precache('vowl_prime', emotion: 'happy').catchError((_) {});
+    BuddyAvatar.precache(_matchedMascotId, emotion: 'happy').catchError((_) {});
   }
 
   @override
@@ -100,9 +152,6 @@ class _HatchingPageState extends State<HatchingPage> {
     } catch (_) {}
   }
 
-  /// Maps non-English UI locales to their matching TTS language tags.
-  /// Returns `null` for English or unknown codes so the user's selected
-  /// pronunciation preset (e.g. `en-IN`, `en-GB`, `en-AU`, `en-US`) applies.
   String? _mapNonEnglishTtsLanguage(String languageCode) {
     const map = {
       'hi': 'hi-IN',
@@ -128,35 +177,44 @@ class _HatchingPageState extends State<HatchingPage> {
 
   void _onTapEgg() {
     if (_stage.value == 0) {
-      sl<HapticService>().selection();
+      try {
+        sl<HapticService>().selection();
+      } catch (_) {}
       _stage.value = 1;
       _preWarmTtsEngine();
 
-      _hatchTimer = Timer(const Duration(milliseconds: 1500), () {
-        if (mounted) {
+      _hatchTimer = Timer(const Duration(milliseconds: 1400), () {
+        if (!mounted) return;
+        try {
           sl<HapticService>().success();
-          _stage.value = 2;
-          _confettiController.play();
-          _speakIntroduction();
-        }
+        } catch (_) {}
+        _stage.value = 2;
+        _confettiController.play();
+        PreAuthOnboardingCache.markHatchingCompleted();
+        _speakIntroduction();
       });
     } else if (_stage.value == 2) {
       _stage.value = 3;
     }
   }
 
-  /// Localized intro message using the user's name and active starter buddy name.
+  /// Localized level-matched motivational intro using user's name and buddy name.
   String _getIntroMessage(BuildContext context) {
-    final trimmed = widget.userName.trim();
-    final safeUserName = trimmed.isNotEmpty
-        ? trimmed
-        : context.tr('routes.default_traveler_name', fallback: 'friend');
-    final buddyName = VowlAssets.getMascotName('vowl_prime');
+    final safeUserName = _effectiveUserName;
+    final buddyName = _effectiveBuddyName;
+    final fallback = switch (_skillTier) {
+      SkillTier.beginner =>
+        "Hoot! I'm $buddyName, welcome $safeUserName. Every fluent speaker starts somewhere—let's build your English step by step.",
+      SkillTier.intermediate =>
+        "Great start, $safeUserName! I'm $buddyName. You already know the basics—let's practice natural conversation together.",
+      SkillTier.advanced =>
+        "Sharp ear, $safeUserName! I'm $buddyName. Let's push your fluency further with fast rounds and 1v1 duels.",
+    };
+
     return context.tr(
-      'hatching.intro_message',
-      fallback:
-          "Hoot! I'm $buddyName, your learning buddy. Welcome to Vowl, {0}! We're not just here to beat levels, we're here to master English together. Let's start your journey!",
-      args: [safeUserName],
+      _skillTier.motivationL10nKey,
+      fallback: fallback,
+      args: [buddyName, safeUserName],
     );
   }
 
@@ -170,21 +228,16 @@ class _HatchingPageState extends State<HatchingPage> {
   Future<void> _speakIntroduction() async {
     if (!mounted) return;
 
-    // Check if the user has globally muted sound / TTS
     final prefs = sl.isRegistered<SharedPreferences>()
         ? sl<SharedPreferences>()
         : null;
     final bool isMuted = !(prefs?.getBool('sound_enabled') ?? true);
 
     if (isMuted) {
-      // Sound is muted: begin typewriter animation immediately without waiting
       _startTypewriter();
       return;
     }
 
-    // Safety fallback: if hardware audio playback takes longer than 1500ms
-    // or native TTS engine fails to fire start handler, start typewriter automatically
-    // so dialogue text is never stuck.
     _ttsStartFallbackTimer?.cancel();
     _ttsStartFallbackTimer = Timer(
       const Duration(milliseconds: 1500),
@@ -247,13 +300,134 @@ class _HatchingPageState extends State<HatchingPage> {
     }
   }
 
+  Future<void> _openRenameBuddyDialog() async {
+    final controller = TextEditingController(text: _effectiveBuddyName);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final updated = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: isDark ? AppColors.slate900 : Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        title: Text(
+          context.tr('hatching.rename_buddy_title', fallback: 'Name your buddy'),
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontWeight: FontWeight.w800,
+            color: isDark ? Colors.white : AppColors.slate900,
+          ),
+        ),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          maxLength: 24,
+          textCapitalization: TextCapitalization.words,
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(
+              RegExp(r"[\p{L}\p{N}\s\-']", unicode: true),
+            ),
+          ],
+          decoration: InputDecoration(
+            counterText: '',
+            hintText: VowlAssets.getMascotName(_matchedMascotId),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14.r),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(
+              context.tr('common.cancel', fallback: 'Cancel'),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
+            child: Text(
+              context.tr('common.save', fallback: 'Save'),
+            ),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (updated == null || !mounted) return;
+
+    final cleaned = updated.trim();
+    final defaultName = VowlAssets.getMascotName(_matchedMascotId);
+    final customToSave = (cleaned.isEmpty || cleaned == defaultName)
+        ? null
+        : cleaned;
+    await PreAuthOnboardingCache.saveBuddyNickname(customToSave);
+    if (mounted && _checkAuthenticated(context)) {
+      UserPreferencesSync.syncBuddyNickname(customToSave);
+    }
+    if (!mounted) return;
+    setState(() {
+      _buddyNickname = customToSave;
+    });
+  }
+
+  Future<void> _onTapContinue() async {
+    try {
+      if (sl.isRegistered<TtsService>()) {
+        sl<TtsService>().stop();
+      }
+    } catch (_) {}
+
+    final isAuthed = _checkAuthenticated(context);
+
+    await PreAuthOnboardingCache.markHatchingCompleted();
+    await WelcomeSetupService.completeSetup();
+
+    if (!mounted) return;
+
+    if (!isAuthed) {
+      context.go(AppRouter.signupRoute);
+      return;
+    }
+
+    // Authenticated path: sync preferences & matched buddy, then go Home.
+    try {
+      final localeService = sl.isRegistered<LocaleService>()
+          ? sl<LocaleService>()
+          : null;
+      final translationService = sl.isRegistered<TranslationService>()
+          ? sl<TranslationService>()
+          : TranslationService();
+      final configuredLang = await translationService
+          .getConfiguredLanguageName();
+      final targetBcp = TranslationService.bcpCodeForLanguageName(
+        configuredLang,
+      );
+      final preset = await TtsVoiceHelper.getSavedPreset();
+
+      UserPreferencesSync.syncCompletedSetup(
+        appLocale: localeService?.currentLocale.languageCode,
+        translationTargetLang: targetBcp,
+        ttsVoicePreset: preset.id,
+        skillTier: _skillTier.id,
+        placementScore: PreAuthOnboardingCache.placementScoreCached,
+        buddyNickname: _buddyNickname,
+        vowlMascot: _matchedMascotId,
+        starterCoins: _starterCoins,
+      );
+      await PreAuthOnboardingCache.clear();
+    } catch (_) {}
+
+    if (mounted) {
+      context.go(AppRouter.homeRoute);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      // FIX (H1): System UI adapts to theme instead of forcing light.
       value: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
@@ -265,217 +439,260 @@ class _HatchingPageState extends State<HatchingPage> {
             ? Brightness.light
             : Brightness.dark,
       ),
-      child: Scaffold(
-        backgroundColor: isMidnight
-            ? Colors.black
-            : (isDark ? AppColors.slate900 : AppColors.white),
-        body: ValueListenableBuilder<int>(
-          valueListenable: _stage,
-          builder: (context, currentStage, child) {
-            return Stack(
-              children: [
-                const MeshGradientBackground(),
-                SafeArea(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      return SingleChildScrollView(
-                        physics: const BouncingScrollPhysics(),
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minHeight: constraints.maxHeight,
-                            minWidth: constraints.maxWidth,
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 20.w,
-                              vertical: 24.h,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const SizedBox.shrink(),
-                                // Main focus: egg / mascot + status text
-                                Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    _buildMascotStage(context, currentStage),
-                                    SizedBox(height: 48.h),
-                                    _buildStatusText(context, currentStage),
-                                  ],
-                                ),
-                                // Bottom CTA â€” pre-allocated height prevents CLS
-                                Padding(
-                                  padding: EdgeInsets.only(bottom: 16.h),
-                                  child: AnimatedSize(
-                                    duration: const Duration(milliseconds: 300),
-                                    curve: Curves.easeInOut,
-                                    child: currentStage >= 2
-                                        ? _buildGetStartedButton(context)
-                                        : SizedBox(height: 60.h),
-                                  ),
-                                ),
-                              ],
+      child: PopScope(
+        canPop: false,
+        child: Scaffold(
+          backgroundColor: isMidnight
+              ? Colors.black
+              : (isDark ? AppColors.slate900 : AppColors.white),
+          body: ValueListenableBuilder<int>(
+            valueListenable: _stage,
+            builder: (context, currentStage, child) {
+              return Stack(
+                children: [
+                  const MeshGradientBackground(),
+                  SafeArea(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 0),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 440),
+                              child: const PreHomeStepHeader(currentStep: 3),
                             ),
                           ),
                         ),
-                      );
-                    },
+                        Expanded(
+                          child: LayoutBuilder(
+                            builder: (context, constraints) {
+                              return SingleChildScrollView(
+                                physics: const BouncingScrollPhysics(),
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    minHeight: constraints.maxHeight,
+                                    minWidth: constraints.maxWidth,
+                                  ),
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 20.w,
+                                      vertical: 14.h,
+                                    ),
+                                    child: Center(
+                                      child: ConstrainedBox(
+                                        constraints: const BoxConstraints(
+                                          maxWidth: 440,
+                                        ),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            _buildTierAndGiftRow(
+                                              context,
+                                              currentStage,
+                                              isDark,
+                                            ),
+                                            SizedBox(height: 20.h),
+                                            _buildMascotStage(
+                                              context,
+                                              currentStage,
+                                            ),
+                                            SizedBox(height: 26.h),
+                                            _buildStatusText(
+                                              context,
+                                              currentStage,
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.only(
+                                                top: 20.h,
+                                                bottom: 12.h,
+                                              ),
+                                              child: AnimatedSize(
+                                                duration: const Duration(
+                                                  milliseconds: 300,
+                                                ),
+                                                curve: Curves.easeInOut,
+                                                child: currentStage >= 2
+                                                    ? _buildGetStartedButton(
+                                                        context,
+                                                      )
+                                                    : SizedBox(height: 60.h),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                Align(
-                  alignment: Alignment.center,
-                  child: ConfettiWidget(
-                    confettiController: _confettiController,
-                    blastDirectionality: BlastDirectionality.explosive,
-                    shouldLoop: false,
-                    colors: const [
-                      Colors.green,
-                      Colors.blue,
-                      Colors.pink,
-                      Colors.orange,
-                      Colors.purple,
-                    ],
+                  Align(
+                    alignment: Alignment.center,
+                    child: ConfettiWidget(
+                      confettiController: _confettiController,
+                      blastDirectionality: BlastDirectionality.explosive,
+                      shouldLoop: false,
+                      colors: const [
+                        Colors.green,
+                        Colors.blue,
+                        Colors.pink,
+                        Colors.orange,
+                        Colors.purple,
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
   }
 
+  Widget _buildTierAndGiftRow(
+    BuildContext context,
+    int currentStage,
+    bool isDark,
+  ) {
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8.w,
+      runSpacing: 6.h,
+      children: [
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            color: AppColors.indigo500.withValues(alpha: 0.16),
+            border: Border.all(
+              color: AppColors.indigo500.withValues(alpha: 0.35),
+            ),
+          ),
+          child: Text(
+            context.tr(
+              'hatching.tier_badge',
+              fallback: '${context.tr('tiers.${_skillTier.id}', fallback: _skillTier.displayLabel)} Match',
+              args: [
+                context.tr(
+                  'tiers.${_skillTier.id}',
+                  fallback: _skillTier.displayLabel,
+                ),
+              ],
+            ),
+            textAlign: TextAlign.center,
+            softWrap: true,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.5.sp,
+              fontWeight: FontWeight.w800,
+              color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+            ),
+          ),
+        ),
+        if (currentStage >= 2)
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(999),
+              color: AppColors.amber400.withValues(alpha: 0.18),
+              border: Border.all(
+                color: AppColors.amber400.withValues(alpha: 0.45),
+              ),
+            ),
+            child: Text(
+              context.tr(
+                'hatching.starter_gift_badge',
+                fallback: '+$_starterCoins Starter Coins',
+                args: ['$_starterCoins'],
+              ),
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 12.5.sp,
+                fontWeight: FontWeight.w800,
+                color: isDark ? AppColors.amber400 : AppColors.amber600,
+              ),
+            ),
+          ).animate().fadeIn(duration: 350.ms).scale(begin: const Offset(0.85, 0.85)),
+      ],
+    );
+  }
+
   Widget _buildMascotStage(BuildContext context, int currentStage) {
+    if (currentStage < 2) {
+      return ProgressiveEggWidget(
+        crackStage: 3,
+        width: 170.r,
+        isShaking: currentStage == 1,
+        showCuriousEyes: true,
+        onTap: _onTapEgg,
+        semanticsLabel: context.tr(
+          'hatching.egg_semantics',
+          fallback: 'An egg is hatching',
+        ),
+      );
+    }
+
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: _onTapEgg,
       child: Semantics(
-        // FIX (HIGH-2): Semantics label now goes through the l10n system.
-        label: currentStage < 2
-            ? context.tr(
-                'hatching.egg_semantics',
-                fallback: 'An egg is hatching',
-              )
-            : context.tr(
-                'hatching.mascot_semantics',
-                fallback: 'Mascot hatched',
-              ),
-        button: currentStage < 2,
+        label: context.tr(
+          'hatching.mascot_semantics',
+          fallback: 'Mascot hatched',
+        ),
         child: Stack(
           alignment: Alignment.center,
           children: [
-            if (currentStage < 2)
-              _buildEgg(currentStage)
-            else ...[
-              Container(
-                width: 154.r.clamp(112, 196).toDouble(),
-                height: 154.r.clamp(112, 196).toDouble(),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      AppColors.indigo500.withValues(alpha: 0.24),
-                      Colors.transparent,
-                    ],
-                  ),
+            Container(
+              width: 164.r.clamp(116, 204).toDouble(),
+              height: 164.r.clamp(116, 204).toDouble(),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    VowlAssets.getItemColor(
+                      _matchedMascotId,
+                    ).withValues(alpha: 0.28),
+                    Colors.transparent,
+                  ],
                 ),
-              ).animate().fadeIn(duration: 450.ms).scale(
-                begin: const Offset(0.6, 0.6),
-                end: const Offset(1.0, 1.0),
-                duration: 600.ms,
-                curve: Curves.easeOutBack,
               ),
-              VowlMascot(
-                state: VowlMascotState.happy,
-                useFloatingAnimation: true,
-                size: 132.r.clamp(96, 172).toDouble(),
-              )
-                  .animate()
-                  .scale(duration: 600.ms, curve: Curves.elasticOut)
-                  .then()
-                  .shimmer(
-                    duration: 900.ms,
-                    color: Colors.white.withValues(alpha: 0.28),
-                  ),
-            ],
+            )
+                .animate()
+                .fadeIn(duration: 450.ms)
+                .scale(
+                  begin: const Offset(0.6, 0.6),
+                  end: const Offset(1.0, 1.0),
+                  duration: 600.ms,
+                  curve: Curves.easeOutBack,
+                ),
+            BuddyAvatar(
+              buddyKey: _matchedMascotId,
+              emotion: 'happy',
+              size: 138.r.clamp(98, 176).toDouble(),
+            )
+                .animate()
+                .scale(duration: 600.ms, curve: Curves.elasticOut)
+                .then()
+                .shimmer(
+                  duration: 900.ms,
+                  color: Colors.white.withValues(alpha: 0.28),
+                ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildEgg(int currentStage) {
-    // FIX (RESPONSIVENESS): Use LayoutBuilder-aware sizing instead of pure
-    // .r values. On a 320px-wide phone, 180.r is fine, but capping at
-    // 200px wide and 270px tall prevents overflow on unusual aspect ratios.
-    final eggW = (180.r).clamp(0.0, MediaQuery.of(context).size.width * 0.50);
-    final eggH = eggW * (240 / 180);
-
-    return Container(
-          width: eggW,
-          height: eggH,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.elliptical(eggW / 2, eggH * 0.583),
-              topRight: Radius.elliptical(eggW / 2, eggH * 0.583),
-              bottomLeft: Radius.elliptical(eggW / 2, eggH * 0.417),
-              bottomRight: Radius.elliptical(eggW / 2, eggH * 0.417),
-            ),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.4),
-              width: 1.5,
-            ),
-            gradient: RadialGradient(
-              center: const Alignment(-0.35, -0.35),
-              radius: 0.85,
-              colors: [
-                Colors.white.withValues(alpha: 0.7),
-                _LocalPalette.color93c5fd.withValues(alpha: 0.4),
-                _LocalPalette.color1d4ed8.withValues(alpha: 0.5),
-              ],
-              stops: const [0.0, 0.4, 1.0],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: _LocalPalette.color1e3a8a.withValues(alpha: 0.2),
-                blurRadius: 20,
-                offset: const Offset(0, 12),
-              ),
-              BoxShadow(
-                color: _LocalPalette.color60a5fa.withValues(alpha: 0.15),
-                blurRadius: 10,
-                spreadRadius: -2,
-              ),
-            ],
-          ),
-          child: Stack(
-            children: [
-              Center(
-                child: Icon(
-                  Icons.auto_awesome,
-                  color: Colors.white.withValues(alpha: 0.7),
-                  size: 44.r,
-                ),
-              ),
-              if (currentStage == 1)
-                Positioned.fill(child: CustomPaint(painter: EggCrackPainter())),
-            ],
-          ),
-        )
-        .animate(onPlay: (c) => c.repeat(reverse: true))
-        .moveY(begin: -10, end: 10, duration: 2000.ms, curve: Curves.easeInOut)
-        // FIX (H8): Pulsing glow as tap affordance when egg is untapped (stage 0)
-        .shimmer(
-          color: currentStage == 0
-              ? Colors.white.withValues(alpha: 0.25)
-              : Colors.transparent,
-          duration: 2500.ms,
-        )
-        .shake(hz: currentStage == 1 ? 10 : 0, duration: 1500.ms);
-  }
-
   Widget _buildStatusText(BuildContext context, int currentStage) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    // FIX (H4): Text color adapts to theme
     final textColor = isDark
         ? Colors.white.withValues(alpha: 0.85)
         : AppColors.slate700;
@@ -483,113 +700,146 @@ class _HatchingPageState extends State<HatchingPage> {
 
     if (currentStage >= 2) {
       final introMessage = _getIntroMessage(context);
-      return Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        child: GestureDetector(
-          onTap: () {
-            // Tapping dialogue card reveals full text immediately for fast readers
-            _showFullText.value = true;
-          },
-          child: ValueListenableBuilder<bool>(
-            valueListenable: _showFullText,
-            builder: (context, showFull, _) {
-              return ValueListenableBuilder<bool>(
-                valueListenable: _typewriterStarted,
-                builder: (context, started, _) {
-                  final int targetLength = (!started && !showFull)
-                      ? 0
-                      : introMessage.length;
-                  // Paced at 75ms per character to match 0.5 TTS cadence (~12-13 chars/sec)
-                  final int durationMs = showFull
-                      ? 0
-                      : (introMessage.length * 75);
+      return Column(
+        children: [
+          GestureDetector(
+            onTap: () {
+              _showFullText.value = true;
+            },
+            child: ValueListenableBuilder<bool>(
+              valueListenable: _showFullText,
+              builder: (context, showFull, _) {
+                return ValueListenableBuilder<bool>(
+                  valueListenable: _typewriterStarted,
+                  builder: (context, started, _) {
+                    final int targetLength = (!started && !showFull)
+                        ? 0
+                        : introMessage.length;
+                    final int durationMs = showFull
+                        ? 0
+                        : (introMessage.length * 75);
 
-                  return TweenAnimationBuilder<int>(
-                    key: ValueKey(
-                      'hatching_status_${currentStage}_${showFull}_$started',
-                    ),
-                    tween: IntTween(
-                      begin: showFull ? introMessage.length : 0,
-                      end: targetLength,
-                    ),
-                    duration: Duration(milliseconds: durationMs),
-                    builder: (context, value, child) {
-                      return GlassTile(
-                        padding: EdgeInsets.all(20.r),
-                        borderRadius: BorderRadius.circular(24.r),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.format_quote_rounded,
-                                  color: AppColors.indigo500.withValues(
-                                    alpha: 0.5,
+                    return TweenAnimationBuilder<int>(
+                      key: ValueKey(
+                        'hatching_status_${currentStage}_${showFull}_$started',
+                      ),
+                      tween: IntTween(
+                        begin: showFull ? introMessage.length : 0,
+                        end: targetLength,
+                      ),
+                      duration: Duration(milliseconds: durationMs),
+                      builder: (context, value, child) {
+                        return GlassTile(
+                          padding: EdgeInsets.all(20.r),
+                          borderRadius: BorderRadius.circular(24.r),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.format_quote_rounded,
+                                    color: AppColors.indigo500.withValues(
+                                      alpha: 0.5,
+                                    ),
+                                    size: 22.r,
                                   ),
-                                  size: 24.r,
-                                ),
-                                SizedBox(width: 8.w),
-                                Text(
-                                  VowlAssets.getMascotName('vowl_prime'),
+                                  SizedBox(width: 6.w),
+                                  Flexible(
+                                    child: Text(
+                                      _effectiveBuddyName,
+                                      textAlign: TextAlign.center,
+                                      softWrap: true,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 15.sp,
+                                        fontWeight: FontWeight.w800,
+                                        color: AppColors.indigo500,
+                                        letterSpacing: 0.6,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: 6.w),
+                                  InkWell(
+                                    onTap: _openRenameBuddyDialog,
+                                    borderRadius: BorderRadius.circular(999),
+                                    child: Padding(
+                                      padding: EdgeInsets.all(4.r),
+                                      child: Icon(
+                                        Icons.edit_rounded,
+                                        size: 15.r,
+                                        color: subtleColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 10.h),
+                              ConstrainedBox(
+                                constraints: BoxConstraints(minHeight: 50.h),
+                                child: Text(
+                                  introMessage.substring(
+                                    0,
+                                    value.clamp(0, introMessage.length),
+                                  ),
+                                  textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.indigo500,
-                                    letterSpacing: 1.2,
+                                    fontSize: 15.5.sp,
+                                    height: 1.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: textColor,
                                   ),
                                 ),
-                              ],
-                            ),
-                            SizedBox(height: 12.h),
-                            ConstrainedBox(
-                              constraints: BoxConstraints(minHeight: 50.h),
-                              child: Text(
-                                introMessage.substring(
-                                  0,
-                                  value.clamp(0, introMessage.length),
-                                ),
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 16.sp,
-                                  height: 1.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: textColor,
-                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  );
-                },
-              );
-            },
+                            ],
+                          ),
+                        );
+                      },
+                    );
+                  },
+                );
+              },
+            ),
           ),
-        ),
+          SizedBox(height: 10.h),
+          Text(
+            context.tr(
+              'hatching.switch_buddies_note',
+              fallback:
+                  'All 4 starter buddies are yours to switch anytime in Buddy Room.',
+            ),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.sp,
+              color: subtleColor,
+            ),
+          ),
+        ],
       );
     }
 
     final String text = currentStage == 0
-        ? context.tr('hatching.tap_to_begin', fallback: 'Tap to begin')
+        ? context.tr(
+            'hatching.tap_to_hatch_ready',
+            fallback: 'Egg cracked! Tap to hatch your buddy!',
+          )
         : context.tr(
             'hatching.something_happening',
             fallback: 'Something is happening...',
           );
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 40.w),
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
       child: Text(
         text,
         textAlign: TextAlign.center,
         style: TextStyle(
           fontFamily: 'Outfit',
           fontSize: 18.sp,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: subtleColor,
         ),
       ),
@@ -597,87 +847,51 @@ class _HatchingPageState extends State<HatchingPage> {
   }
 
   Widget _buildGetStartedButton(BuildContext context) {
+    final ctaLabel = _checkAuthenticated(context)
+        ? context.tr('hatching.enter_world', fallback: 'Start Learning!')
+        : context.tr(
+            'hatching.save_buddy_cta',
+            fallback: 'Save $_effectiveBuddyName & Start',
+            args: [_effectiveBuddyName],
+          );
+
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 40.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: ScaleButton(
-        onTap: () {
-          try {
-            if (sl.isRegistered<TtsService>()) {
-              sl<TtsService>().stop();
-            }
-          } catch (_) {}
-          context.go('/home');
-        },
-        child: Container(
-          height: 60.h,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.indigo500,
-            borderRadius: BorderRadius.circular(20.r),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.indigo500.withValues(alpha: 0.3),
-                blurRadius: 16,
-                offset: const Offset(0, 8),
+        onTap: _onTapContinue,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: 56.h),
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [AppColors.indigo600, AppColors.indigo500],
               ),
-            ],
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            // FIX (HIGH-2): Localised CTA button text.
-            context.tr('hatching.enter_world', fallback: 'Start Learning!'),
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 18.sp,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
+              borderRadius: BorderRadius.circular(20.r),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.indigo500.withValues(alpha: 0.30),
+                  blurRadius: 16,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              ctaLabel,
+              textAlign: TextAlign.center,
+              softWrap: true,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 17.sp,
+                fontWeight: FontWeight.w800,
+                color: Colors.white,
+              ),
             ),
           ),
         ),
       ),
-      // FIX (H6): Reduced delay from 2s to 600ms â€” less user impatience.
-    ).animate().fadeIn(delay: 600.ms).slideY(begin: 0.2, end: 0);
+    ).animate().fadeIn(delay: 500.ms).slideY(begin: 0.2, end: 0);
   }
-}
-
-/// Draws the glowing crack lines when the egg is in the cracking stage.
-class EggCrackPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.amber400
-      ..strokeWidth = 3.0
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    final glowPaint = Paint()
-      ..color = AppColors.amber400.withValues(alpha: 0.4)
-      ..strokeWidth = 6.0
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    final path = Path()
-      ..moveTo(size.width * 0.5, size.height * 0.3)
-      ..lineTo(size.width * 0.45, size.height * 0.45)
-      ..lineTo(size.width * 0.55, size.height * 0.58)
-      ..lineTo(size.width * 0.48, size.height * 0.72);
-
-    final path2 = Path()
-      ..moveTo(size.width * 0.45, size.height * 0.45)
-      ..lineTo(size.width * 0.3, size.height * 0.48)
-      ..lineTo(size.width * 0.22, size.height * 0.52);
-
-    final path3 = Path()
-      ..moveTo(size.width * 0.55, size.height * 0.58)
-      ..lineTo(size.width * 0.72, size.height * 0.56)
-      ..lineTo(size.width * 0.8, size.height * 0.62);
-
-    for (final p in [path, path2, path3]) {
-      canvas.drawPath(p, glowPaint);
-      canvas.drawPath(p, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

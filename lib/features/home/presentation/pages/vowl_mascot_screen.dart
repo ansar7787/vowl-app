@@ -637,7 +637,11 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     String previewEmotion,
   ) {
     final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
-    final buddyName = VowlAssets.getMascotName(buddyKey, context: context);
+    final buddyName = VowlAssets.resolveBuddyDisplayName(
+      buddyKey,
+      customNickname: user.buddyNickname,
+      context: context,
+    );
     final buddyTrait = VowlAssets.getMascotTrait(buddyKey, context: context);
     final equipped = user.effectiveEquippedAccessories;
 
@@ -1639,8 +1643,9 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     Color textColor,
   ) {
     final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
-    final mascotName = VowlAssets.getMascotName(
+    final mascotName = VowlAssets.resolveBuddyDisplayName(
       buddyKey,
+      customNickname: user.buddyNickname,
       context: context,
     ).toUpperCase();
     final trait = VowlAssets.getMascotTrait(buddyKey, context: context);

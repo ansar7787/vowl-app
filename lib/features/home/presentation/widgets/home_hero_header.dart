@@ -414,10 +414,10 @@ class HomeHeroHeader extends StatelessWidget {
   Widget _buildBuddyPin(BuildContext context, {required bool isDark}) {
     final mascotId = user.vowlMascot ?? 'vowl_prime';
     final equipped = user.effectiveEquippedAccessories;
-    final mascotName = VowlAssets.getMascotName(
+    final mascotName = VowlAssets.resolveBuddyDisplayName(
       mascotId,
+      customNickname: user.buddyNickname,
       context: context,
-      fallback: mascotId,
     );
     final accessoryNames = equipped.values
         .map((id) => VowlAssets.getAccessoryName(id, context: context))

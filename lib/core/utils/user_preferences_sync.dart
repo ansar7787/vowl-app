@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,7 +32,9 @@ class UserPreferencesSync {
     return user.hasCompletedWelcomeSetup ||
         user.appLocale != null ||
         user.translationTargetLang != null ||
-        user.ttsVoicePreset != null;
+        user.ttsVoicePreset != null ||
+        user.skillTier != null ||
+        user.buddyNickname != null;
   }
 
   /// Applies [user]'s remote learning preferences locally without writing back
@@ -86,6 +89,7 @@ class UserPreferencesSync {
           await resolvedTranslation.restorePersistedTargetLanguage(
             remoteTarget,
           );
+          unawaited(resolvedTranslation.preDownloadConfiguredModelIfNeeded());
         } catch (_) {}
       } else {
         if (TranslationService.isSupportedTargetBcpCode(remoteTarget)) {
@@ -147,6 +151,11 @@ class UserPreferencesSync {
     String? appLocale,
     String? translationTargetLang,
     String? ttsVoicePreset,
+    String? skillTier,
+    int? placementScore,
+    String? buddyNickname,
+    String? vowlMascot,
+    int starterCoins = 0,
   }) {
     final authBloc = _activeAuthBlocOrNull();
     if (authBloc == null) return;
@@ -162,6 +171,29 @@ class UserPreferencesSync {
           translationTargetLang: translationTargetLang,
           ttsVoicePreset: ttsVoicePreset,
           hasCompletedWelcomeSetup: true,
+          skillTier: skillTier,
+          placementScore: placementScore,
+          buddyNickname: buddyNickname,
+          vowlMascot: vowlMascot,
+          starterCoins: starterCoins,
+        ),
+      );
+    } catch (_) {}
+  }
+
+  /// Syncs a custom buddy nickname update to Firestore for authenticated users.
+  static void syncBuddyNickname(String? buddyNickname) {
+    final authBloc = _activeAuthBlocOrNull();
+    if (authBloc == null) return;
+    if (authBloc.state.status != AuthStatus.authenticated ||
+        authBloc.state.user == null) {
+      return;
+    }
+    try {
+      authBloc.add(
+        AuthUpdateUserPreferencesRequested(
+          buddyNickname: buddyNickname,
+          clearBuddyNickname: buddyNickname == null,
         ),
       );
     } catch (_) {}

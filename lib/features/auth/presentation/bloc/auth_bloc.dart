@@ -29,6 +29,7 @@ import 'package:firebase_auth/firebase_auth.dart' as fb_auth;
 import 'package:flutter/painting.dart' show imageCache;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/core/utils/user_preferences_sync.dart';
@@ -205,12 +206,24 @@ class AuthUpdateUserPreferencesRequested extends AuthEvent {
   final String? translationTargetLang;
   final String? ttsVoicePreset;
   final bool? hasCompletedWelcomeSetup;
+  final String? skillTier;
+  final int? placementScore;
+  final String? buddyNickname;
+  final bool clearBuddyNickname;
+  final String? vowlMascot;
+  final int starterCoins;
 
   const AuthUpdateUserPreferencesRequested({
     this.appLocale,
     this.translationTargetLang,
     this.ttsVoicePreset,
     this.hasCompletedWelcomeSetup,
+    this.skillTier,
+    this.placementScore,
+    this.buddyNickname,
+    this.clearBuddyNickname = false,
+    this.vowlMascot,
+    this.starterCoins = 0,
   });
 
   @override
@@ -219,6 +232,12 @@ class AuthUpdateUserPreferencesRequested extends AuthEvent {
     translationTargetLang,
     ttsVoicePreset,
     hasCompletedWelcomeSetup,
+    skillTier,
+    placementScore,
+    buddyNickname,
+    clearBuddyNickname,
+    vowlMascot,
+    starterCoins,
   ];
 }
 
@@ -581,6 +600,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       }
 
       await prefs.clear();
+      await PreAuthOnboardingCache.clear();
 
       if (themeMode != null) {
         await prefs.setString('theme_mode', themeMode);
@@ -906,6 +926,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           currentUser.translationTargetLang ??
           remoteUser.translationTargetLang,
       ttsVoicePreset: currentUser.ttsVoicePreset ?? remoteUser.ttsVoicePreset,
+      skillTier: remoteUser.skillTier ?? currentUser.skillTier,
+      placementScore: remoteUser.placementScore ?? currentUser.placementScore,
+      buddyNickname:
+          (remoteUser.buddyNickname != null &&
+              remoteUser.buddyNickname!.trim().isNotEmpty)
+          ? remoteUser.buddyNickname
+          : currentUser.buddyNickname,
+      vowlMascot:
+          (remoteUser.vowlMascot != null &&
+              remoteUser.vowlMascot!.trim().isNotEmpty)
+          ? remoteUser.vowlMascot
+          : currentUser.vowlMascot,
       completedLevels: mergedCompleted,
       unlockedLevels: mergedUnlocked,
       starRatings: mergedStarRatings,
@@ -1317,19 +1349,62 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final nextVoicePreset = event.ttsVoicePreset ?? currentUser.ttsVoicePreset;
     final nextSetupDone =
         event.hasCompletedWelcomeSetup ?? currentUser.hasCompletedWelcomeSetup;
+    final nextSkillTier = event.skillTier ?? currentUser.skillTier;
+    final nextPlacementScore =
+        event.placementScore ?? currentUser.placementScore;
+    final nextBuddyNickname = event.clearBuddyNickname
+        ? null
+        : (event.buddyNickname ?? currentUser.buddyNickname);
+    final nextVowlMascot = event.vowlMascot ?? currentUser.vowlMascot;
+    final hasStarterBonusEntry = currentUser.coinHistory.any(
+      (txn) => txn['titleKey'] == 'coin_history.egg_hatch_starter_bonus',
+    );
+    final canCreditStarterCoins =
+        event.starterCoins > 0 &&
+        !currentUser.hasCompletedWelcomeSetup &&
+        currentUser.totalExp == 0 &&
+        currentUser.totalLevelsCompleted == 0 &&
+        !hasStarterBonusEntry;
+    final safeStarterCoins = canCreditStarterCoins
+        ? event.starterCoins.clamp(0, 250)
+        : 0;
 
     if (nextLocale == currentUser.appLocale &&
         nextTargetLang == currentUser.translationTargetLang &&
         nextVoicePreset == currentUser.ttsVoicePreset &&
-        nextSetupDone == currentUser.hasCompletedWelcomeSetup) {
+        nextSetupDone == currentUser.hasCompletedWelcomeSetup &&
+        nextSkillTier == currentUser.skillTier &&
+        nextPlacementScore == currentUser.placementScore &&
+        nextBuddyNickname == currentUser.buddyNickname &&
+        nextVowlMascot == currentUser.vowlMascot &&
+        safeStarterCoins == 0) {
       return;
     }
+
+    final updatedCoins = safeStarterCoins > 0
+        ? currentUser.coins + safeStarterCoins
+        : currentUser.coins;
+    final updatedCoinHistory = safeStarterCoins > 0
+        ? CoinLedgerHelper.recordEntry(
+            currentUser.coinHistory,
+            titleKey: 'coin_history.egg_hatch_starter_bonus',
+            amount: safeStarterCoins,
+            isEarned: true,
+            params: {'tier': ?nextSkillTier},
+          )
+        : currentUser.coinHistory;
 
     final updatedUser = currentUser.copyWith(
       appLocale: nextLocale,
       translationTargetLang: nextTargetLang,
       ttsVoicePreset: nextVoicePreset,
       hasCompletedWelcomeSetup: nextSetupDone,
+      skillTier: nextSkillTier,
+      placementScore: nextPlacementScore,
+      buddyNickname: nextBuddyNickname,
+      vowlMascot: nextVowlMascot,
+      coins: updatedCoins,
+      coinHistory: updatedCoinHistory,
     );
     _restoredPrefsForUserId = currentUser.id;
     emit(AuthState.authenticated(updatedUser));

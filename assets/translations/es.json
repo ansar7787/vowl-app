@@ -180,7 +180,10 @@
     "brand_logo_label": "Logo de Vowl",
     "sign_in_to_vowl": "Inicia sesión en Vowl",
     "create_vowl_account": "Crea tu cuenta de Vowl",
-    "reset_password_title": "Restablece tu contraseña"
+    "reset_password_title": "Restablece tu contraseña",
+    "save_buddy_title": "¡Guarda {0} y tu progreso!",
+    "save_buddy_subtitle_coins": "{0} Partido · +{1} Monedas iniciales",
+    "save_buddy_subtitle": "{0} Partido listo para comenzar"
   },
   "auth_companion": {
     "default_forgot": "Volvamos a encaminarte.",
@@ -319,7 +322,8 @@
     "mastery_duel_ad_bonus": "Bonificación de maestría versus publicidad por computadora",
     "mastery_duel_win": "Maestría vs victoria por computadora",
     "trophy_reward": "Recompensa de trofeo – {0}",
-    "trophy_reward_default": "Recompensa de trofeo"
+    "trophy_reward_default": "Recompensa de trofeo",
+    "egg_hatch_starter_bonus": "Regalo inicial para incubar huevos"
   },
   "common": {
     "all": "Todos",
@@ -1012,7 +1016,16 @@
     "intro_message": "¡Tuit! Soy Ollie, tu compañero de aprendizaje. Bienvenido a Vowl, {0}! No estamos aquí solo para pasar niveles, estamos aquí para dominar el inglés juntos. ¡Abracemos el viaje y comencemos tu aventura!",
     "mascot_semantics": "Mascota incubada",
     "something_happening": "Algo está pasando...",
-    "tap_to_begin": "Toca para comenzar"
+    "tap_to_begin": "Toca para comenzar",
+    "tap_to_hatch_ready": "¡Huevo roto! ¡Toca para incubar a tu amigo!",
+    "tier_badge": "{0} Coincidencia",
+    "starter_gift_badge": "+{0} Monedas iniciales",
+    "rename_buddy_title": "Nombra a tu amigo",
+    "switch_buddies_note": "Los 4 compañeros iniciales son tuyos para cambiarlos en cualquier momento en Buddy Room.",
+    "save_buddy_cta": "Guardar {0} y comenzar",
+    "intro_beginner": "¡¡Hoot!! Soy {0}, bienvenido {1}. Todo hablante fluido empieza en algún lugar: construyamos tu inglés paso a paso.",
+    "intro_intermediate": "Gran comienzo, {1}! Soy {0}. Ya conoces lo básico: practiquemos conversación natural juntos.",
+    "intro_advanced": "¡Oído agudo, {1}! Estoy {0}. Vamos a impulsar tu fluidez con rondas rápidas y duelos uno a uno."
   },
   "hint": {
     "already_used_semantic": "Pista ya usada",
@@ -2773,7 +2786,7 @@
     "slide2_f2": "10 palabras\nal día",
     "slide2_f3": "Funciona\nsin red",
     "slide3_headline": "Crea un hábito diario",
-    "slide3_subtitle": "Protege tu racha con escudos, viste a Vowly y repasa palabras vistas.",
+    "slide3_subtitle": "Guarda tu racha con escudos, viste a tu amigo y revisa palabras pasadas.",
     "slide3_f1": "Escudos\nde racha",
     "slide3_f2": "Atuendos\ny logros",
     "slide3_f3": "Repaso de\npalabras",
@@ -4379,6 +4392,18 @@
     "sync_ready": "SINCRONIZACIÓN LISTA",
     "tab_boutique": "BOUTIQUE",
     "tab_companion": "compañero",
+    "tab_buddies": "AMIGOS",
+    "tab_accessories": "ACCESORIOS",
+    "section_buddies": "AMIGOS",
+    "section_accessories": "ACCESORIOS",
+    "section_current_look": "MIRADA ACTUAL",
+    "active_buddy_label": "COMPAÑERO ACTIVO",
+    "owned_label": "SELECCIONAR",
+    "equip_btn": "EQUIPAR",
+    "remove_btn": "QUITAR",
+    "no_accessories": "Sin accesorios equipados",
+    "slot_empty": "vacio",
+    "preview_mood_label": "Vista previa del estado de ánimo",
     "feedback_insufficient_coins_accessory": "No tienes suficientes monedas para desbloquear este accesorio.",
     "feedback_insufficient_coins_mascot": "No tienes suficientes monedas para desbloquear este compañero.",
     "companion_fallback": "Compañero",
@@ -4411,7 +4436,7 @@
     "acc_bowtie": "Pajarita",
     "slot_head": "Cabeza",
     "slot_neck": "Cuello",
-    "slot_aura": "Aura",
+    "slot_aura": "aura",
     "slot_charm": "Amuleto"
   },
   "welcome_showcase": {
@@ -4555,7 +4580,7 @@
     "round_chip_type": "R2 Escribir",
     "round_chip_judge": "R3 Juzgar",
     "round_chip_build": "R4 Armar",
-    "round_chip_error": "R5 Error",
+    "round_chip_error": "Error R5",
     "round_chip_mcq": "R6 Opción",
     "round_chip_spell": "R7 Deletrear",
     "seven_rounds_difficulty": "7 rondas · Fácil a Difícil",
@@ -4574,7 +4599,31 @@
     "voice_test": "Probar",
     "voice_playing": "Sonando",
     "translation_count_tag": "58 idiomas",
-    "translation_prompt": "Toca para elegir"
+    "translation_prompt": "Toca para elegir",
+    "egg_cue_subtitle": "¡Afina tu voz para que tu huevo despierte con tu acento!",
+    "nickname_hint": "Tu apodo (opcional)",
+    "wake_egg_cta": "Despierta tu huevo"
+  },
+  "prologue": {
+    "step_setup": "Configuración",
+    "step_game": "Juego de huevos",
+    "step_hatch": "Escotilla"
+  },
+  "egg_challenge": {
+    "egg_semantics": "Tu huevo Vowl cargándose",
+    "skip_link": "Saltar",
+    "crack_orb": "Grieta {0}",
+    "soft_nudge": "¡Casi! Intenta con otra.",
+    "glitch_snap_prompt": "¡Genial! Ahora toca la palabra que mejor encaje abajo.",
+    "zap_first_nudge": "Toca primero la palabra resaltada en la oración.",
+    "tap_to_replay": "Toca para reproducir la voz",
+    "cant_listen": "¿No puedes escuchar?",
+    "rune_instruction": "¡Toca las piedras para bloquear el caparazón!",
+    "skip_sheet_title": "Elige tu nivel de comodidad",
+    "skip_sheet_subtitle": "¡Jugar al juego de los 30 desbloquea monedas iniciales adicionales!",
+    "skip_beginner_desc": "Comience de nuevo con palabras amables todos los días",
+    "skip_intermediate_desc": "Comprender los conceptos básicos y mejorar la fluidez al hablar",
+    "skip_advanced_desc": "Listo para matices, velocidad y duelos 1 contra 1"
   },
   "voice_discovery": {
     "title": "¿Sabías que...?",
@@ -4593,7 +4642,11 @@
     "speed_title": "Velocidad de voz",
     "slow_active_hint": "Modo Lento activo — ajusta el control cuando quieras velocidad personalizada",
     "pro_info_title": "Estudio de Voz Pro",
-    "pro_info_body": "¡Los 6 acentos son gratis! Pásate a Vowl Premium cuando quieras para Modo Lento (0.65x) y velocidad personalizada (0.5x–1.5x)."
+    "pro_info_body": "¡Los 6 acentos son gratis! Pásate a Vowl Premium cuando quieras para Modo Lento (0.65x) y velocidad personalizada (0.5x–1.5x).",
+    "subtitle": "Voces naturales en el dispositivo para lecciones y juegos",
+    "no_engine_warning": "No se detectó ningún motor de texto a voz en este dispositivo. Las vistas previas de voz y el audio pueden no estar disponibles hasta que se instale un motor de voz.",
+    "install_speech_services": "Instalar Servicios de Voz",
+    "check_again": "Verificar de nuevo"
   },
   "antonym_search_ui": {
     "learn_title_empty": "Opuestos",
@@ -4687,7 +4740,7 @@
     "show_translation": "Mostrar traducción",
     "short_en": "en",
     "translated_badge": "Traducido",
-    "original_en": "Original (EN)"
+    "original_en": "Original (ES)"
   },
   "idioms_game": {
     "learn_title": "Modismos",
@@ -4838,7 +4891,7 @@
     "hide_translation": "Ocultar traducción",
     "listen": "Escuchar",
     "show_translation": "Mostrar traducción",
-    "score_pts": "{0} pts",
+    "score_pts": "{0} puntos",
     "lives_left": "{0} ❤️ dejó",
     "coins_earned": "+{0} Monedas Ganadas",
     "coins_queued": "¡Victoria guardada! +{0} monedas se sincronizarán en línea.",
@@ -4882,5 +4935,10 @@
     "keep_exploring": "Seguir explorando palabras escaneadas",
     "done_return_home": "Listo y volver al inicio",
     "select_correct_answer": "Selecciona la respuesta correcta:"
+  },
+  "tiers": {
+    "beginner": "Principiante",
+    "intermediate": "intermedio",
+    "advanced": "avanzado"
   }
 }

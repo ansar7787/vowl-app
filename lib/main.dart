@@ -34,6 +34,7 @@ import 'package:vowl/core/utils/security_service.dart';
 import 'package:vowl/core/utils/production_guard.dart';
 import 'package:vowl/core/utils/offline_play_gate_service.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/voice_discovery_service.dart';
 import 'package:vowl/core/utils/welcome_setup_service.dart';
@@ -124,6 +125,7 @@ void main() async {
   final securityFuture = safeCheckSecurity();
   final onboardingFuture = OnboardingService.loadCached();
   final setupFuture = WelcomeSetupService.loadCached();
+  final preAuthPrologueFuture = PreAuthOnboardingCache.loadCached();
   final voiceDiscoveryFuture = VoiceDiscoveryService.loadCached();
   final featureBadgeFuture = FeatureBadgeService.loadCached();
   final voiceStudioFuture = TtsVoiceHelper.loadVoiceStudioSettings();
@@ -133,6 +135,7 @@ void main() async {
   final bool isSecure = await securityFuture;
   await onboardingFuture;
   await setupFuture;
+  await preAuthPrologueFuture;
   await voiceDiscoveryFuture;
   await featureBadgeFuture;
   await voiceStudioFuture;

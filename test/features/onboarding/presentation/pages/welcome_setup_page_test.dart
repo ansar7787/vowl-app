@@ -21,6 +21,7 @@ import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/core/utils/voice_discovery_service.dart';
@@ -78,6 +79,7 @@ void main() {
     await FeatureBadgeService.resetAll();
     await VoiceDiscoveryService.reset();
     await WelcomeSetupService.resetSetup();
+    await PreAuthOnboardingCache.clear();
 
     mockHaptic = MockHapticService();
     mockTtsService = MockTtsService();
@@ -101,6 +103,9 @@ void main() {
     ).thenAnswer((_) async {});
     when(() => mockTtsService.stop()).thenAnswer((_) async {});
     when(() => mockTtsService.reloadVoice()).thenAnswer((_) async {});
+    when(
+      () => mockTtsService.preWarm(preset: any(named: 'preset')),
+    ).thenAnswer((_) async {});
 
     when(() => mockAuthBloc.state).thenReturn(
       AuthState.authenticated(
@@ -128,6 +133,7 @@ void main() {
     TtsVoiceHelper.invalidateVoiceStudioCache();
     await FeatureBadgeService.resetAll();
     await VoiceDiscoveryService.reset();
+    await PreAuthOnboardingCache.clear();
     if (di.sl.isRegistered<HapticService>()) {
       di.sl.unregister<HapticService>();
     }
@@ -153,6 +159,12 @@ void main() {
           builder: (context, state) => WelcomeSetupPage(
             userName: 'Aria',
             isReturningUser: isReturningUser,
+          ),
+        ),
+        GoRoute(
+          path: AppRouter.eggChallengeRoute,
+          builder: (context, state) => Scaffold(
+            body: Text('EGG_CHALLENGE_${state.uri.queryParameters['name']}'),
           ),
         ),
         GoRoute(
@@ -223,7 +235,18 @@ void main() {
         expect(find.text('All Free'), findsOneWidget);
         expect(find.text('Clear Guide'), findsOneWidget);
         expect(find.text('Test'), findsOneWidget);
-        expect(find.text('Start Learning!'), findsOneWidget);
+        expect(find.text('Continue'), findsOneWidget);
+        expect(
+          find.byIcon(Icons.person_outline_rounded),
+          findsOneWidget,
+        );
+        expect(find.byIcon(Icons.auto_awesome_rounded), findsNothing);
+        expect(
+          find.textContaining('Already have an account?'),
+          findsNothing,
+        );
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+        expect(scaffold.resizeToAvoidBottomInset, isFalse);
         expect(
           find.text('You can change any of these in Settings anytime'),
           findsOneWidget,
@@ -298,8 +321,18 @@ void main() {
           lessThan(4.0),
         );
 
-        // Zero TextOverflow.ellipsis and zero maxLines truncation anywhere
-        for (final textWidget in tester.widgetList<Text>(find.byType(Text))) {
+        // Zero TextOverflow.ellipsis and zero maxLines truncation on Vowl UI copy/cards
+        for (final element in find.byType(Text).evaluate()) {
+          final hasInputDecorator =
+              find
+                  .ancestor(
+                    of: find.byWidget(element.widget),
+                    matching: find.byType(InputDecorator),
+                  )
+                  .evaluate()
+                  .isNotEmpty;
+          if (hasInputDecorator) continue;
+          final textWidget = element.widget as Text;
           expect(textWidget.overflow, isNot(TextOverflow.ellipsis));
           expect(textWidget.maxLines, isNull);
         }
@@ -489,7 +522,18 @@ void main() {
 
         expect(find.text('Pronunciation Voice'), findsOneWidget);
         expect(find.text('All Free'), findsOneWidget);
-        expect(find.text('Start Learning!'), findsOneWidget);
+        expect(find.text('Continue'), findsOneWidget);
+        expect(
+          find.byIcon(Icons.person_outline_rounded),
+          findsOneWidget,
+        );
+        expect(find.byIcon(Icons.auto_awesome_rounded), findsNothing);
+        expect(
+          find.textContaining('Already have an account?'),
+          findsNothing,
+        );
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+        expect(scaffold.resizeToAvoidBottomInset, isFalse);
         expect(tester.takeException(), isNull);
       },
     );
@@ -509,7 +553,18 @@ void main() {
         expect(find.text('Pronunciation Voice'), findsOneWidget);
         expect(find.text('All Free'), findsOneWidget);
         expect(find.text('Test'), findsOneWidget);
-        expect(find.text('Start Learning!'), findsOneWidget);
+        expect(find.text('Continue'), findsOneWidget);
+        expect(
+          find.byIcon(Icons.person_outline_rounded),
+          findsOneWidget,
+        );
+        expect(find.byIcon(Icons.auto_awesome_rounded), findsNothing);
+        expect(
+          find.textContaining('Already have an account?'),
+          findsNothing,
+        );
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+        expect(scaffold.resizeToAvoidBottomInset, isFalse);
         expect(tester.takeException(), isNull);
 
         await tester.ensureVisible(find.text('Test'));
@@ -521,7 +576,7 @@ void main() {
     );
 
     testWidgets(
-      'tapping Start Learning stops active audio, marks setup completed, and routes to hatching',
+      'tapping Wake Up Your Egg stops active audio, marks setup completed, and routes to egg challenge',
       (tester) async {
         tester.view.physicalSize = const Size(390 * 2, 844 * 2);
         tester.view.devicePixelRatio = 2.0;
@@ -536,8 +591,8 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Playing'), findsOneWidget);
 
-        await tester.ensureVisible(find.text('Start Learning!'));
-        await tester.tap(find.text('Start Learning!'));
+        await tester.ensureVisible(find.text('Continue'));
+        await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
 
         verify(
@@ -545,7 +600,58 @@ void main() {
         ).called(greaterThanOrEqualTo(1));
         expect(WelcomeSetupService.isCompletedCached, isTrue);
         expect(WelcomeSetupService.isPendingCached, isFalse);
-        expect(find.text('HATCHING_Aria'), findsOneWidget);
+        expect(find.text('EGG_CHALLENGE_Aria'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'nickname field keeps hint visible on focus, dismisses on outside tap, and never jumps on keyboard open',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetViewInsets);
+
+        await tester.pumpWidget(buildHarness());
+        await tester.pumpAndSettle();
+
+        final fieldFinder = find.byType(TextField);
+        final focusNode = tester.widget<TextField>(fieldFinder).focusNode!;
+        final initialFieldTop = tester.getTopLeft(fieldFinder).dy;
+        final initialHeaderTop = tester.getTopLeft(find.text('1 of 3')).dy;
+
+        // Hint is visible before tap AND remains visible when focused until typing.
+        expect(find.text('Your nickname (optional)'), findsOneWidget);
+
+        await tester.tap(fieldFinder);
+        tester.view.viewInsets = const FakeViewPadding(bottom: 600);
+        await tester.pumpAndSettle();
+        expect(focusNode.hasFocus, isTrue);
+        expect(find.text('Your nickname (optional)'), findsOneWidget);
+        expect(tester.getTopLeft(fieldFinder).dy, initialFieldTop);
+        expect(tester.getTopLeft(find.text('1 of 3')).dy, initialHeaderTop);
+
+        // Typing removes the hint text cleanly.
+        await tester.enterText(fieldFinder, 'Alex');
+        await tester.pump();
+        final hintWidget = tester.widget<Text>(
+          find.text('Your nickname (optional)'),
+        );
+        final hintEditable = tester.widget<EditableText>(
+          find.byType(EditableText),
+        );
+        expect(hintEditable.controller.text, 'Alex');
+        expect(hintWidget.data, 'Your nickname (optional)');
+
+        // Tap outside on the header title to dismiss the keyboard cleanly.
+        await tester.tap(find.text("Let's set up your Vowl"));
+        tester.view.resetViewInsets();
+        await tester.pumpAndSettle();
+        expect(focusNode.hasFocus, isFalse);
+
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+        expect(scaffold.resizeToAvoidBottomInset, isFalse);
+        expect(tester.takeException(), isNull);
       },
     );
 

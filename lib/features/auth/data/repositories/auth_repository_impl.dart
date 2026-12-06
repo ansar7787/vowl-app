@@ -7,6 +7,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/error/failures.dart';
 import 'package:vowl/core/utils/auth_verification_helper.dart';
+import 'package:vowl/core/utils/coin_ledger_helper.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:vowl/features/auth/data/datasources/auth_remote_data_source.dart';
@@ -554,6 +556,30 @@ class AuthRepositoryImpl
           }
         } catch (_) {}
 
+        final hasPrologue =
+            isNewUser && PreAuthOnboardingCache.hasPendingSyncData;
+        final starterCoins = hasPrologue
+            ? PreAuthOnboardingCache.starterCoinsCached.clamp(0, 250)
+            : 0;
+        final fallbackTier = hasPrologue
+            ? PreAuthOnboardingCache.skillTierCached
+            : null;
+        final fallbackMascot = hasPrologue
+            ? PreAuthOnboardingCache.matchedMascotIdCached
+            : null;
+        final fallbackBuddyNick = hasPrologue
+            ? PreAuthOnboardingCache.buddyNicknameCached
+            : null;
+        final fallbackCoinHistory = starterCoins > 0
+            ? CoinLedgerHelper.recordEntry(
+                const [],
+                titleKey: 'coin_history.egg_hatch_starter_bonus',
+                amount: starterCoins,
+                isEarned: true,
+                params: {if (fallbackTier != null) 'tier': fallbackTier.id},
+              )
+            : const <Map<String, dynamic>>[];
+
         model ??= UserModel(
           id: activeUser.uid,
           email: activeUser.email ?? '',
@@ -564,6 +590,17 @@ class AuthRepositoryImpl
               : 'Vowl Learner',
           photoUrl: activeUser.photoURL,
           isEmailVerified: isVerified,
+          coins: starterCoins,
+          coinHistory: fallbackCoinHistory,
+          vowlMascot: fallbackMascot,
+          buddyNickname: fallbackBuddyNick,
+          skillTier: fallbackTier?.id,
+          placementScore: hasPrologue
+              ? PreAuthOnboardingCache.placementScoreCached
+              : null,
+          hasCompletedWelcomeSetup:
+              PreAuthOnboardingCache.hasCompletedHatchingCached ||
+              WelcomeSetupService.isCompletedCached,
           lastLoginDate: DateTime.now(),
           currentStreak: 0,
           previousStreak: 0,

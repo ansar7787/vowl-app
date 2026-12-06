@@ -205,7 +205,9 @@ class _LanguageSelectionBottomSheetState
       }
     }
 
-    di.sl<HapticService>().light();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().light();
+    }
 
     try {
       final success = await _translationService.downloadLanguage(lang);
@@ -270,7 +272,9 @@ class _LanguageSelectionBottomSheetState
     }
 
     // Un-downloaded: start download, show progress, then auto-switch on completion
-    di.sl<HapticService>().light();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().light();
+    }
 
     try {
       final success = await _translationService.downloadLanguage(lang);
@@ -293,7 +297,9 @@ class _LanguageSelectionBottomSheetState
   }
 
   Future<void> _applySelection(String lang) async {
-    di.sl<HapticService>().selection();
+    if (di.sl.isRegistered<HapticService>()) {
+      di.sl<HapticService>().selection();
+    }
 
     if (widget.onSelected != null) {
       widget.onSelected!(lang);
@@ -316,6 +322,7 @@ class _LanguageSelectionBottomSheetState
   }
 
   void _confirmDelete(String lang, bool isDark) {
+    FocusManager.instance.primaryFocus?.unfocus();
     GameDialogHelper.showDeleteConfirmation(
       context,
       title: context.tr(
@@ -399,9 +406,9 @@ class _LanguageSelectionBottomSheetState
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
 
     return Container(
-      height: MediaQuery.of(context).size.height * 0.85,
+      height: MediaQuery.sizeOf(context).height * 0.85,
       padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
+        bottom: MediaQuery.viewInsetsOf(context).bottom,
       ),
       decoration: BoxDecoration(
         color: sheetBg,
@@ -472,7 +479,10 @@ class _LanguageSelectionBottomSheetState
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () {
-                          di.sl<HapticService>().light();
+                          FocusManager.instance.primaryFocus?.unfocus();
+                          if (di.sl.isRegistered<HapticService>()) {
+                            di.sl<HapticService>().light();
+                          }
                           Navigator.pop(context);
                         },
                         borderRadius: BorderRadius.circular(20.r),
@@ -503,6 +513,8 @@ class _LanguageSelectionBottomSheetState
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: TextField(
                 controller: _searchController,
+                onTapOutside: (_) =>
+                    FocusManager.instance.primaryFocus?.unfocus(),
                 cursorColor: AppColors.indigo500,
                 style: TextStyle(
                   fontFamily: 'Outfit',

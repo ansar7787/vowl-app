@@ -742,5 +742,61 @@ void main() {
         verifyNever(() => mockUpdateUser(any()));
       },
     );
+
+    blocTest<AuthBloc, AuthState>(
+      'AuthUpdateUserPreferencesRequested credits egg hatch starterCoins idempotently for brand-new users',
+      build: () => bloc,
+      seed: () => AuthState.authenticated(
+        tUser.copyWith(coins: 0, totalExp: 0, hasCompletedWelcomeSetup: false),
+      ),
+      setUp: () async {
+        await AuthLocalDataSourceImpl().cacheUser(
+          UserModel.fromEntity(
+            tUser.copyWith(coins: 0, totalExp: 0, hasCompletedWelcomeSetup: false),
+          ),
+        );
+      },
+      act: (bloc) async {
+        bloc.add(
+          const AuthUpdateUserPreferencesRequested(
+            hasCompletedWelcomeSetup: true,
+            skillTier: 'advanced',
+            placementScore: 90,
+            vowlMascot: 'silver_wing',
+            starterCoins: 100,
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        // Second dispatch must never double-credit starter coins
+        bloc.add(
+          const AuthUpdateUserPreferencesRequested(
+            hasCompletedWelcomeSetup: true,
+            starterCoins: 100,
+          ),
+        );
+      },
+      expect: () => [
+        isA<AuthState>()
+            .having((s) => s.user?.coins, 'coins', 100)
+            .having(
+              (s) => s.user?.hasCompletedWelcomeSetup,
+              'hasCompletedWelcomeSetup',
+              isTrue,
+            )
+            .having(
+              (s) => s.user?.coinHistory.first['titleKey'],
+              'ledger titleKey',
+              'coin_history.egg_hatch_starter_bonus',
+            )
+            .having(
+              (s) => s.user?.coinHistory.first['amount'],
+              'ledger amount',
+              100,
+            ),
+      ],
+      verify: (_) {
+        verify(() => mockUpdateUser(any())).called(1);
+      },
+    );
   });
 }

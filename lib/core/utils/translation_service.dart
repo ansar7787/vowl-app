@@ -304,6 +304,27 @@ class TranslationService {
     } catch (_) {}
   }
 
+  /// Marks a [TranslateLanguage] pack as ready in the cached notifier and
+  /// SharedPreferences without firing a 58-model platform channel scan.
+  Future<void> _markLanguageDownloadedCached(TranslateLanguage lang) async {
+    String? name;
+    for (final entry in supportedLanguages.entries) {
+      if (entry.value == lang) {
+        name = entry.key;
+        break;
+      }
+    }
+    if (name == null || downloadedLanguagesNotifier.value.contains(name)) {
+      return;
+    }
+    final next = Set<String>.from(downloadedLanguagesNotifier.value)..add(name);
+    downloadedLanguagesNotifier.value = next;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_kCachedDownloadedLangsKey, next.toList());
+    } catch (_) {}
+  }
+
   /// Sets the user's preferred target language. This triggers model download.
   Future<void> setTargetLanguage(
     TranslateLanguage target, {
@@ -330,7 +351,8 @@ class TranslationService {
         target.bcpCode,
       }.map(_ensureModelDownloadedInternal),
     );
-    await refreshDownloadedLanguages();
+    await _markLanguageDownloadedCached(TranslateLanguage.english);
+    await _markLanguageDownloadedCached(target);
   }
 
   /// Sets the user's source language.
@@ -351,7 +373,8 @@ class TranslationService {
         source.bcpCode,
       }.map(_ensureModelDownloadedInternal),
     );
-    await refreshDownloadedLanguages();
+    await _markLanguageDownloadedCached(TranslateLanguage.english);
+    await _markLanguageDownloadedCached(source);
   }
 
   /// Sets both source and target languages simultaneously.
@@ -384,7 +407,9 @@ class TranslationService {
         target.bcpCode,
       }.map(_ensureModelDownloadedInternal),
     );
-    await refreshDownloadedLanguages();
+    await _markLanguageDownloadedCached(TranslateLanguage.english);
+    await _markLanguageDownloadedCached(source);
+    await _markLanguageDownloadedCached(target);
   }
 
   /// Refreshes the cached downloaded languages and notifies all reactive listeners.
@@ -589,6 +614,17 @@ class TranslationService {
     if (targetName != null) {
       await downloadLanguage(targetName);
     }
+  }
+
+  /// Best-effort background pre-download of the configured offline target
+  /// translation pack (never throws if offline or unconfigured).
+  Future<void> preDownloadConfiguredModelIfNeeded() async {
+    try {
+      final targetName = await getConfiguredLanguageName();
+      if (targetName == null) return;
+      if (downloadedLanguagesNotifier.value.contains(targetName)) return;
+      await downloadLanguage(targetName);
+    } catch (_) {}
   }
 
   /// Returns the display name of the currently configured source language.

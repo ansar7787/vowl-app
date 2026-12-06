@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "echoBubbles": {
+    "entry": {
+      "id": "echo_umbrella_rain",
+      "audioText": "Grab an umbrella, it's pouring outside!",
+      "captionHint": "Grab an umbrella, it's pouring outside!",
+      "promptLabel": "Pop the 2 bubbles you hear!",
+      "hintText": "Listen for the weather and what you carry.",
+      "bubbles": [
+        { "id": "umbrella", "emoji": "☂️", "label": "Umbrella", "isCorrect": true },
+        { "id": "pouring", "emoji": "🌧️", "label": "Pouring", "isCorrect": true },
+        { "id": "pizza", "emoji": "🍕", "label": "Pizza", "isCorrect": false },
+        { "id": "guitar", "emoji": "🎸", "label": "Guitar", "isCorrect": false },
+        { "id": "desert", "emoji": "🌵", "label": "Desert", "isCorrect": false }
+      ]
+    }
+  },
+  "glitchZap": {
+    "guided": {
+      "id": "glitch_going_home",
+      "speakerEmoji": "🦉",
+      "promptTag": "Everyday Chat",
+      "instruction": "Tap the glitching word, then snap the smooth fit!",
+      "hintText": "Tap the word that sounds off right after 'am'.",
+      "tokens": ["I", "am", "go", "home", "now."],
+      "glitchIndex": 2,
+      "replacementOrbs": [
+        { "word": "going", "isCorrect": true },
+        { "word": "went", "isCorrect": false },
+        { "word": "goes", "isCorrect": false }
+      ]
+    },
+    "challenge": {
+      "id": "glitch_alarm_off",
+      "speakerEmoji": "⚡",
+      "promptTag": "Real-Life Flow",
+      "instruction": "Tap the glitching word, then snap the natural phrase!",
+      "hintText": "An alarm rings when it goes ___.",
+      "tokens": ["Sorry", "I'm", "late—my", "alarm", "didn't", "go", "up!"],
+      "glitchIndex": 6,
+      "replacementOrbs": [
+        { "word": "off!", "isCorrect": true },
+        { "word": "down!", "isCorrect": false },
+        { "word": "out!", "isCorrect": false }
+      ]
+    }
+  },
+  "runeLock": {
+    "beginner": {
+      "id": "rune_cafe_order",
+      "situationEmoji": "☕",
+      "situationPrompt": "Order nicely at a café",
+      "hintText": "Start politely with 'Can I'!",
+      "orderedChunks": ["Can I", "get a", "coffee, please?"],
+      "audioAfterSnap": "Can I get a coffee, please?"
+    },
+    "intermediate": {
+      "id": "rune_weekend_catchup",
+      "situationEmoji": "🗓️",
+      "situationPrompt": "Friendly weekend plan",
+      "hintText": "Begin with 'Let's' to suggest an idea!",
+      "orderedChunks": ["Let's", "catch up", "this weekend!"],
+      "audioAfterSnap": "Let's catch up this weekend!"
+    },
+    "advanced": {
+      "id": "rune_polite_raincheck",
+      "situationEmoji": "🚀",
+      "situationPrompt": "Polite, fluent raincheck",
+      "hintText": "Open warmly before giving the reason!",
+      "orderedChunks": ["I'd love to,", "but I'm", "swamped today!"],
+      "audioAfterSnap": "I'd love to, but I'm swamped today!"
+    }
+  }
+}

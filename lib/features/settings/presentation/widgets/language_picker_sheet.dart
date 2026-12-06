@@ -65,9 +65,9 @@ class _LanguagePickerSheetState extends State<LanguagePickerSheet> {
         }
 
         return Container(
-          height: MediaQuery.of(context).size.height * 0.82,
+          height: MediaQuery.sizeOf(context).height * 0.82,
           padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
+            bottom: MediaQuery.viewInsetsOf(context).bottom,
           ),
           decoration: BoxDecoration(
             color: sheetBg,
@@ -147,7 +147,10 @@ class _LanguagePickerSheetState extends State<LanguagePickerSheet> {
                           color: Colors.transparent,
                           child: InkWell(
                             onTap: () {
-                              di.sl<HapticService>().light();
+                              FocusManager.instance.primaryFocus?.unfocus();
+                              if (di.sl.isRegistered<HapticService>()) {
+                                di.sl<HapticService>().light();
+                              }
                               Navigator.pop(context);
                             },
                             borderRadius: BorderRadius.circular(20.r),
@@ -180,6 +183,8 @@ class _LanguagePickerSheetState extends State<LanguagePickerSheet> {
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: TextField(
                     controller: _searchController,
+                    onTapOutside: (_) =>
+                        FocusManager.instance.primaryFocus?.unfocus(),
                     cursorColor: AppColors.indigo500,
                     style: TextStyle(
                       fontFamily: 'Outfit',
@@ -296,7 +301,10 @@ class _LanguagePickerSheetState extends State<LanguagePickerSheet> {
                               isActive: isActive,
                               isDark: isDark,
                               onTap: () async {
-                                di.sl<HapticService>().selection();
+                                FocusManager.instance.primaryFocus?.unfocus();
+                                if (di.sl.isRegistered<HapticService>()) {
+                                  di.sl<HapticService>().selection();
+                                }
                                 if (context.mounted) {
                                   Navigator.pop(context);
                                 }

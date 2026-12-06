@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
@@ -16,6 +18,7 @@ import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/core/utils/translation_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
@@ -24,6 +27,8 @@ import 'package:vowl/core/utils/voice_discovery_service.dart';
 import 'package:vowl/core/utils/welcome_setup_service.dart';
 import 'package:vowl/core/utils/widgets/language_selection_bottom_sheet.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vowl/features/auth/presentation/widgets/auth_decoration.dart';
+import 'package:vowl/features/onboarding/presentation/widgets/pre_home_step_header.dart';
 import 'package:vowl/features/settings/presentation/widgets/language_picker_sheet.dart';
 import 'package:vowl/features/settings/presentation/widgets/tts_voice_selection_bottom_sheet.dart';
 
@@ -50,6 +55,8 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
   bool _isPlayingVoice = false;
   int _voiceTestToken = 0;
   bool _isContinuing = false;
+  final TextEditingController _nicknameController = TextEditingController();
+  final FocusNode _nicknameFocus = FocusNode();
 
   LocaleService? get _localeService =>
       di.sl.isRegistered<LocaleService>() ? di.sl<LocaleService>() : null;
@@ -58,11 +65,21 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
   void initState() {
     super.initState();
     WelcomeSetupService.markPending();
+    final existingNick = PreAuthOnboardingCache.userNicknameCached;
+    if (existingNick != null && existingNick.isNotEmpty) {
+      _nicknameController.text = existingNick;
+    } else if (widget.userName.trim().isNotEmpty &&
+        widget.userName.trim().toLowerCase() != 'traveler' &&
+        widget.userName.trim().toLowerCase() != 'learner') {
+      _nicknameController.text = widget.userName.trim();
+    }
     _initPreferences();
   }
 
   @override
   void dispose() {
+    _nicknameController.dispose();
+    _nicknameFocus.dispose();
     _voiceTestToken++;
     _stopActiveVoice();
     super.dispose();
@@ -83,6 +100,9 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
       setState(() {
         _voicePreset = preset;
       });
+      if (di.sl.isRegistered<TtsService>()) {
+        unawaited(di.sl<TtsService>().preWarm(preset: preset));
+      }
     } catch (_) {}
   }
 
@@ -122,6 +142,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
   }
 
   Future<void> _openAppLanguagePicker() async {
+    FocusManager.instance.primaryFocus?.unfocus();
     if (di.sl.isRegistered<HapticService>()) {
       di.sl<HapticService>().light();
     }
@@ -129,6 +150,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
   }
 
   Future<void> _openTranslationLanguagePicker() async {
+    FocusManager.instance.primaryFocus?.unfocus();
     if (di.sl.isRegistered<HapticService>()) {
       di.sl<HapticService>().light();
     }
@@ -146,6 +168,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
   }
 
   Future<void> _openPronunciationVoicePicker() async {
+    FocusManager.instance.primaryFocus?.unfocus();
     if (di.sl.isRegistered<HapticService>()) {
       di.sl<HapticService>().light();
     }
@@ -170,6 +193,9 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
     setState(() {
       _voicePreset = resolved;
     });
+    if (di.sl.isRegistered<TtsService>()) {
+      unawaited(di.sl<TtsService>().preWarm(preset: resolved));
+    }
   }
 
   Future<void> _testPronunciationVoice() async {
@@ -211,9 +237,24 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
     }
   }
 
+  bool _isAuthenticated(BuildContext context) {
+    try {
+      return context.read<AuthBloc>().state.status ==
+          AuthStatus.authenticated;
+    } catch (_) {
+      try {
+        return di.sl.isRegistered<AuthBloc>() &&
+            di.sl<AuthBloc>().state.status == AuthStatus.authenticated;
+      } catch (_) {
+        return false;
+      }
+    }
+  }
+
   Future<void> _finishSetup() async {
     if (_isContinuing) return;
     _isContinuing = true;
+    FocusManager.instance.primaryFocus?.unfocus();
     _voiceTestToken++;
     if (_isPlayingVoice) {
       await _stopActiveVoice();
@@ -224,6 +265,12 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
       HapticFeedback.lightImpact();
     }
     await WelcomeSetupService.completeSetup();
+    final enteredNick = _nicknameController.text
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    await PreAuthOnboardingCache.saveUserNickname(
+      enteredNick.isNotEmpty ? enteredNick : null,
+    );
 
     final targetBcp = TranslationService.bcpCodeForLanguageName(
       _translationLangName,
@@ -234,13 +281,23 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
       ttsVoicePreset: _voicePreset.id,
     );
 
+    if (di.sl.isRegistered<TtsService>()) {
+      unawaited(di.sl<TtsService>().preWarm(preset: _voicePreset));
+    }
+    if (di.sl.isRegistered<TranslationService>()) {
+      unawaited(
+        di.sl<TranslationService>().preDownloadConfiguredModelIfNeeded(),
+      );
+    }
+
     if (!mounted) return;
     if (_shouldSkipHatchingForReturningUser()) {
       context.go(AppRouter.homeRoute);
       return;
     }
-    final encoded = Uri.encodeComponent(widget.userName);
-    context.go('${AppRouter.hatchingRoute}?name=$encoded');
+    final resolvedName = enteredNick.isNotEmpty ? enteredNick : widget.userName;
+    final encoded = Uri.encodeComponent(resolvedName);
+    context.go('${AppRouter.eggChallengeRoute}?name=$encoded');
   }
 
   bool _shouldSkipHatchingForReturningUser() {
@@ -319,81 +376,195 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
       ),
       child: PopScope(
         canPop: false,
-        child: Scaffold(
-          backgroundColor: bg,
-          body: Stack(
-            children: [
-              const Positioned.fill(child: MeshGradientBackground()),
-              SafeArea(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final isCompact = constraints.maxWidth <= 360;
-                    final horizontalPadding = isCompact ? 16.w : 20.w;
-                    return SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: constraints.maxHeight,
-                          minWidth: constraints.maxWidth,
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: horizontalPadding,
-                            vertical: 18.h,
-                          ),
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          if (!_isAuthenticated(context) &&
+              !_shouldSkipHatchingForReturningUser()) {
+            context.go(AppRouter.onboardingRoute);
+          }
+        },
+        child: GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+          child: Scaffold(
+            backgroundColor: bg,
+            resizeToAvoidBottomInset: false,
+            body: Stack(
+              children: [
+                const Positioned.fill(child: MeshGradientBackground()),
+                SafeArea(
+                  child: Column(
+                    children: [
+                      if (!_shouldSkipHatchingForReturningUser())
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 0),
                           child: Center(
                             child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 420),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  const Center(child: VowlBrandBadge()),
-                                  SizedBox(height: 16.h),
-                                  Text.rich(
-                                    buildVowlBrandTitleSpan(
-                                      title: context.tr(
-                                        'welcome_setup.title',
-                                        fallback: "Let's set up your Vowl",
-                                      ),
-                                      titleColor: titleColor,
-                                      brandColor: brandColor,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                    softWrap: true,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 25.sp,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: -0.5,
-                                      height: 1.15,
-                                      color: titleColor,
-                                    ),
+                              constraints: const BoxConstraints(maxWidth: 440),
+                              child: const PreHomeStepHeader(currentStep: 1),
+                            ),
+                          ),
+                        ),
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            final isCompact = constraints.maxWidth <= 360;
+                            final horizontalPadding = isCompact ? 16.w : 20.w;
+                            return SingleChildScrollView(
+                              physics: const BouncingScrollPhysics(),
+                              keyboardDismissBehavior:
+                                  ScrollViewKeyboardDismissBehavior.onDrag,
+                              padding: EdgeInsets.only(
+                                bottom:
+                                    MediaQuery.viewInsetsOf(context).bottom +
+                                    16.h,
+                              ),
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: constraints.maxHeight,
+                                  minWidth: constraints.maxWidth,
+                                ),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: horizontalPadding,
+                                    vertical: 14.h,
                                   ),
-                                  SizedBox(height: 6.h),
-                                  Center(
+                                  child: Center(
                                     child: ConstrainedBox(
-                                      constraints: BoxConstraints(
-                                        maxWidth: 285.w.clamp(235.0, 310.0),
+                                      constraints: const BoxConstraints(
+                                        maxWidth: 420,
                                       ),
-                                      child: Text(
-                                        context.tr(
-                                          'welcome_setup.subtitle',
-                                          fallback:
-                                              'Choose your languages and learning voice.',
-                                        ),
-                                        textAlign: TextAlign.center,
-                                        softWrap: true,
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 13.5.sp,
-                                          height: 1.4,
-                                          color: subtitleColor,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(height: 24.h),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                          const Center(
+                                            child: VowlBrandBadge(),
+                                          ),
+                                          SizedBox(height: 14.h),
+                                          Text.rich(
+                                            buildVowlBrandTitleSpan(
+                                              title: context.tr(
+                                                'welcome_setup.title',
+                                                fallback:
+                                                    "Let's set up your Vowl",
+                                              ),
+                                              titleColor: titleColor,
+                                              brandColor: brandColor,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                            softWrap: true,
+                                            style: TextStyle(
+                                              fontFamily: 'Outfit',
+                                              fontSize: 25.sp,
+                                              fontWeight: FontWeight.w800,
+                                              letterSpacing: -0.5,
+                                              height: 1.15,
+                                              color: titleColor,
+                                            ),
+                                          ),
+                                          SizedBox(height: 6.h),
+                                          Center(
+                                            child: ConstrainedBox(
+                                              constraints: BoxConstraints(
+                                                maxWidth: 285.w.clamp(
+                                                  235.0,
+                                                  310.0,
+                                                ),
+                                              ),
+                                              child: Text(
+                                                context.tr(
+                                                  'welcome_setup.subtitle',
+                                                  fallback:
+                                                      'Choose your languages and learning voice.',
+                                                ),
+                                                textAlign: TextAlign.center,
+                                                softWrap: true,
+                                                style: TextStyle(
+                                                  fontFamily: 'Outfit',
+                                                  fontSize: 13.5.sp,
+                                                  height: 1.4,
+                                                  color: subtitleColor,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          if (!_shouldSkipHatchingForReturningUser()) ...[
+                                            SizedBox(height: 16.h),
+                                            Semantics(
+                                              label: context.tr(
+                                                'welcome_setup.nickname_hint',
+                                                fallback:
+                                                    'Your nickname (optional)',
+                                              ),
+                                              textField: true,
+                                              child: TextField(
+                                                controller:
+                                                    _nicknameController,
+                                                focusNode: _nicknameFocus,
+                                                textInputAction:
+                                                    TextInputAction.done,
+                                                textCapitalization:
+                                                    TextCapitalization.words,
+                                                keyboardType:
+                                                    TextInputType.name,
+                                                autofillHints: const [
+                                                  AutofillHints.givenName,
+                                                ],
+                                                inputFormatters: [
+                                                  FilteringTextInputFormatter
+                                                      .allow(
+                                                    RegExp(
+                                                      r"[\p{L}\s\-']",
+                                                      unicode: true,
+                                                    ),
+                                                  ),
+                                                ],
+                                                maxLength: 30,
+                                                buildCounter: (
+                                                  context, {
+                                                  required currentLength,
+                                                  required isFocused,
+                                                  maxLength,
+                                                }) => null,
+                                                scrollPadding: EdgeInsets.only(
+                                                  bottom: 20.h,
+                                                ),
+                                                onTapOutside: (_) =>
+                                                    FocusManager
+                                                        .instance
+                                                        .primaryFocus
+                                                        ?.unfocus(),
+                                                onSubmitted: (_) =>
+                                                    _nicknameFocus.unfocus(),
+                                                style: TextStyle(
+                                                  fontFamily: 'Outfit',
+                                                  fontSize: 15.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: titleColor,
+                                                ),
+                                                decoration: buildAuthDecoration(
+                                                  context: context,
+                                                  contrastColor: titleColor,
+                                                  hint: context.tr(
+                                                    'welcome_setup.nickname_hint',
+                                                    fallback:
+                                                        'Your nickname (optional)',
+                                                  ),
+                                                  prefixIcon: Icons
+                                                      .person_outline_rounded,
+                                                  contentPadding:
+                                                      EdgeInsets.symmetric(
+                                                    vertical: 15.h,
+                                                    horizontal: 18.w,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                  SizedBox(height: 18.h),
 
                                   // Card 1: App Interface Language (18 languages)
                                   _PreferenceCard(
@@ -506,10 +677,15 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
                                           ],
                                         ),
                                         child: Text(
-                                          context.tr(
-                                            'welcome_setup.start_learning',
-                                            fallback: 'Start Learning!',
-                                          ),
+                                          _shouldSkipHatchingForReturningUser()
+                                              ? context.tr(
+                                                  'welcome_setup.start_learning',
+                                                  fallback: 'Start Learning!',
+                                                )
+                                              : context.tr(
+                                                  'onboarding.continue',
+                                                  fallback: 'Continue',
+                                                ),
                                           textAlign: TextAlign.center,
                                           softWrap: true,
                                           style: TextStyle(
@@ -548,8 +724,12 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
                     );
                   },
                 ),
-              ),
-            ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

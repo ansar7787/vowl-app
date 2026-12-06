@@ -3,6 +3,7 @@ import 'package:vowl/core/utils/navigation_helpers.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
 import 'package:vowl/features/splash/presentation/pages/splash_page.dart';
+import 'package:vowl/features/onboarding/presentation/pages/egg_challenge_page.dart';
 import 'package:vowl/features/onboarding/presentation/pages/hatching_page.dart';
 import 'package:vowl/features/onboarding/presentation/pages/welcome_setup_page.dart';
 import 'package:vowl/features/home/presentation/pages/main_wrapper.dart';
@@ -67,8 +68,11 @@ class HomeRoutes {
   /// Streak calendar and stats route path.
   static const String streakRoute = '/streak';
 
-  /// Post-signup one-time language welcome setup route path.
+  /// Post-onboarding one-time language welcome setup route path.
   static const String welcomeSetupRoute = '/welcome-setup';
+
+  /// Interactive Egg-Crack placement mini-game route path.
+  static const String eggChallengeRoute = '/egg-challenge';
 
   /// Post-onboarding pet hatching route path.
   static const String hatchingRoute = '/hatching';
@@ -112,6 +116,20 @@ class HomeRoutes {
           userName: name,
           isReturningUser: isReturning,
         );
+      },
+    ),
+    GoRoute(
+      path: eggChallengeRoute,
+      builder: (context, state) {
+        final fallback = context.tr(
+          'routes.default_traveler_name',
+          fallback: 'Traveler',
+        );
+        final name = _sanitizeDeepLinkName(
+          state.uri.queryParameters['name'],
+          fallback,
+        );
+        return EggChallengePage(userName: name);
       },
     ),
     GoRoute(

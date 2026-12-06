@@ -180,7 +180,10 @@
     "brand_logo_label": "شعار Vowl",
     "sign_in_to_vowl": "تسجيل الدخول إلى Vowl",
     "create_vowl_account": "أنشئ حسابك في Vowl",
-    "reset_password_title": "إعادة تعيين كلمة المرور"
+    "reset_password_title": "إعادة تعيين كلمة المرور",
+    "save_buddy_title": "احفظ {0}_ وتقدمك!",
+    "save_buddy_subtitle_coins": "{0} المباراة · +_{1} العملات المعدنية للمبتدئين",
+    "save_buddy_subtitle": "{0}_ المباراة جاهزة للبدء"
   },
   "auth_companion": {
     "default_forgot": "دعنا نعيدك إلى المسار الصحيح.",
@@ -319,7 +322,8 @@
     "mastery_duel_ad_bonus": "الإتقان مقابل مكافأة إعلان الكمبيوتر",
     "mastery_duel_win": "الإتقان مقابل فوز الكمبيوتر",
     "trophy_reward": "مكافأة الكأس – {0}",
-    "trophy_reward_default": "مكافأة الكأس"
+    "trophy_reward_default": "مكافأة الكأس",
+    "egg_hatch_starter_bonus": "هدية بداية فقس البيض"
   },
   "common": {
     "all": "الكل",
@@ -1012,7 +1016,16 @@
     "intro_message": "هوت! أنا أويلي، رفيقك في التعلم. مرحبًا بك في فاول، {0}! نحن هنا ليس فقط لنتجاوز المستويات—بل لنتمكن من اللغة الإنجليزية معًا. لنحتضن الرحلة ونبدأ مغامرتك!",
     "mascot_semantics": "فقس التميمة",
     "something_happening": "هناك شيء يحدث...",
-    "tap_to_begin": "اضغط للبدء"
+    "tap_to_begin": "اضغط للبدء",
+    "tap_to_hatch_ready": "البيضة متشققة! انقر ليفقس صديقك!",
+    "tier_badge": "{0} مطابقة",
+    "starter_gift_badge": "+_{0} عملات معدنية للمبتدئين",
+    "rename_buddy_title": "اسم صديقك",
+    "switch_buddies_note": "جميع رفاقك الأربعة المبتدئين متاحون لك للتبديل في أي وقت في Buddy Room.",
+    "save_buddy_cta": "احفظ {0}_ وابدأ",
+    "intro_beginner": "هووت! أنا {0}، مرحبًا {1}. كل متحدث طليق يبدأ من مكان ما—لننمي لغتك الإنجليزية خطوة بخطوة.",
+    "intro_intermediate": "بداية رائعة، {1}! أنا {0}. أنت بالفعل تعرف الأساسيات—لنتدرب على المحادثة الطبيعية معًا.",
+    "intro_advanced": "أذن حادة، {1}! أنا {0}. لنرفع طلاقتك إلى المستوى التالي بجولات سريعة ومعارك فردية 1 ضد 1."
   },
   "hint": {
     "already_used_semantic": "التلميح مستخدم بالفعل",
@@ -1196,7 +1209,7 @@
     "new_journey": "رحلة جديدة",
     "levels_to_reach_milestone": "{}_ المستويات للوصول إلى الحدث الرئيسي {}",
     "level_to_reach_milestone": "مستوى واحد للوصول إلى النقطة المهمة {}_",
-    "milestone_completed": "اكتمل الحدث الرئيسي __PH_e30=____! استمر في الإتقان",
+    "milestone_completed": "اكتمل الحدث الرئيسي {}! استمر في الإتقان",
     "first_step_in_category": "الخطوة الأولى في {} • الحدث الرئيسي: {}",
     "mission_daily_goal": "الهدف اليومي",
     "mission_streak_secured": "خط آمن",
@@ -2773,7 +2786,7 @@
     "slide2_f2": "10 كلمات\nيوميًا",
     "slide2_f3": "يعمل\nبدون نت",
     "slide3_headline": "ابنِ عادة يومية",
-    "slide3_subtitle": "احفظ سلسلتك بالدروع، وألبِس Vowly، وراجع كلماتك السابقة.",
+    "slide3_subtitle": "احفظ خطك بالدروع، وألبس صديقك، وراجع الكلمات السابقة.",
     "slide3_f1": "دروع\nالسلسلة",
     "slide3_f2": "أزياء\nوشارات",
     "slide3_f3": "مراجعة\nالكلمات",
@@ -4379,6 +4392,18 @@
     "sync_ready": "جاهز للمزامنة",
     "tab_boutique": "بوتيك",
     "tab_companion": "رفيق",
+    "tab_buddies": "الأصدقاء",
+    "tab_accessories": "الملحقات",
+    "section_buddies": "الأصدقاء",
+    "section_accessories": "الملحقات",
+    "section_current_look": "المظهر الحالي",
+    "active_buddy_label": "الصديق النشط",
+    "owned_label": "اختر",
+    "equip_btn": "تجهيز",
+    "remove_btn": "إزالة",
+    "no_accessories": "لا توجد ملحقات مجهزة",
+    "slot_empty": "فارغ",
+    "preview_mood_label": "معاينة المزاج",
     "feedback_insufficient_coins_accessory": "لا توجد عملات كافية لفتح هذا الإكسسوار.",
     "feedback_insufficient_coins_mascot": "لا توجد عملات كافية لفتح هذا الرفيق.",
     "companion_fallback": "الرفيق",
@@ -4574,7 +4599,31 @@
     "voice_test": "تجربة",
     "voice_playing": "يعمل الآن",
     "translation_count_tag": "58 لغة",
-    "translation_prompt": "اضغط للاختيار"
+    "translation_prompt": "اضغط للاختيار",
+    "egg_cue_subtitle": "اضبط صوتك حتى تستيقظ بيضتك بلهجتك!",
+    "nickname_hint": "لقبك (اختياري)",
+    "wake_egg_cta": "استيقظ بيضتك"
+  },
+  "prologue": {
+    "step_setup": "الإعداد",
+    "step_game": "لعبة البيض",
+    "step_hatch": "يفقس"
+  },
+  "egg_challenge": {
+    "egg_semantics": "بيضة الطائر الخاصة بك تشحن",
+    "skip_link": "تخطي",
+    "crack_orb": "الكراك {0}",
+    "soft_nudge": "قربت تصل! جرب واحدة أخرى.",
+    "glitch_snap_prompt": "رائع! الآن اضغط على الكلمة التي تناسب أدناه بشكل أفضل.",
+    "zap_first_nudge": "اضغط على الكلمة المميزة في الجملة أولاً.",
+    "tap_to_replay": "انقر لإعادة تشغيل الصوت",
+    "cant_listen": "لا تستطيع الاستماع؟",
+    "rune_instruction": "اضغط على الحجارة من أجل قفل الصدفة!",
+    "skip_sheet_title": "اختر مستوى راحتك",
+    "skip_sheet_subtitle": "يؤدي لعب لعبة الثلاثينيات إلى فتح عملات معدنية إضافية!",
+    "skip_beginner_desc": "ابدأ من جديد بكلمات يومية لطيفة",
+    "skip_intermediate_desc": "فهم الأساسيات، وشحذ تدفق التحدث",
+    "skip_advanced_desc": "جاهز للفروق الدقيقة والسرعة والمبارزات 1v1"
   },
   "voice_discovery": {
     "title": "هل تعلم؟",
@@ -4593,7 +4642,11 @@
     "speed_title": "سرعة النطق",
     "slow_active_hint": "الوضع البطيء مفعّل — حرّك شريط السرعة في أي وقت للضبط اليدوي",
     "pro_info_title": "استوديو الصوت الاحترافي",
-    "pro_info_body": "جميع اللهجات الست مجانية! يمكنك الترقية إلى Vowl Premium لوضع التدريب البطيء (0.65x) والتحكم بالسرعة (0.5x–1.5x)."
+    "pro_info_body": "جميع اللهجات الست مجانية! يمكنك الترقية إلى Vowl Premium لوضع التدريب البطيء (0.65x) والتحكم بالسرعة (0.5x–1.5x).",
+    "subtitle": "أصوات طبيعية على الجهاز للدروس والألعاب",
+    "no_engine_warning": "لم يتم اكتشاف محرك تحويل النص إلى كلام على هذا الجهاز. قد تكون معاينات الصوت والصوت غير متوفرة حتى يتم تثبيت محرك تحويل الكلام.",
+    "install_speech_services": "تثبيت خدمات الصوت",
+    "check_again": "تحقق مرة أخرى"
   },
   "antonym_search_ui": {
     "learn_title_empty": "المتضادات",
@@ -4882,5 +4935,10 @@
     "keep_exploring": "واصل استكشاف الكلمات الممسوحة",
     "done_return_home": "تم والعودة للرئيسية",
     "select_correct_answer": "اختر الإجابة الصحيحة:"
+  },
+  "tiers": {
+    "beginner": "مبتدئ",
+    "intermediate": "متوسط",
+    "advanced": "متقدم"
   }
 }

@@ -180,7 +180,10 @@
     "brand_logo_label": "Vowl 徽标",
     "sign_in_to_vowl": "登录 Vowl",
     "create_vowl_account": "创建您的 Vowl 账户",
-    "reset_password_title": "重置密码"
+    "reset_password_title": "重置密码",
+    "save_buddy_title": "保存 {0} 和您的进度！",
+    "save_buddy_subtitle_coins": "{0} 匹配 · +{1} 入门币",
+    "save_buddy_subtitle": "{0} 比赛准备开始"
   },
   "auth_companion": {
     "default_forgot": "让我们让你重回正轨。",
@@ -319,7 +322,8 @@
     "mastery_duel_ad_bonus": "精通与电脑广告加成",
     "mastery_duel_win": "大师级对电脑胜利",
     "trophy_reward": "奖杯奖励 – {0}",
-    "trophy_reward_default": "奖杯奖励"
+    "trophy_reward_default": "奖杯奖励",
+    "egg_hatch_starter_bonus": "鸡蛋孵化入门礼物"
   },
   "common": {
     "all": "全部",
@@ -1012,7 +1016,16 @@
     "intro_message": "咕咕！我是Ollie，你的学习伙伴。欢迎来到Vowl，{0}！我们不仅仅是来闯关的——我们是来一起精通英语的。让我们一起享受这段旅程，开始你的冒险吧！",
     "mascot_semantics": "吉祥物孵化了",
     "something_happening": "有事情正在发生……",
-    "tap_to_begin": "点击开始"
+    "tap_to_begin": "点击开始",
+    "tap_to_hatch_ready": "鸡蛋裂了！点击孵化你的好友！",
+    "tier_badge": "{0} 匹配",
+    "starter_gift_badge": "+{0} 入门币",
+    "rename_buddy_title": "给你的好友起个名字",
+    "switch_buddies_note": "所有 4 个起始好友都可以在好友室中随时切换。",
+    "save_buddy_cta": "保存 {0} 并开始",
+    "intro_beginner": "咕！我是 {0}，欢迎 {1}。每个流利的说话者都是从某个地方开始的——让我们一步步建立你的英语。",
+    "intro_intermediate": "干得好，{1}！我是{0}。你已经知道基础知识了——让我们一起练习自然对话吧。",
+    "intro_advanced": "耳朵尖，{1}！我是{0}。让我们通过快速轮次和1v1对决进一步提高你的流利度。"
   },
   "hint": {
     "already_used_semantic": "提示已使用",
@@ -2773,7 +2786,7 @@
     "slide2_f2": "每日 10\n个单词",
     "slide2_f3": "支持\n离线",
     "slide3_headline": "养成每日学习习惯",
-    "slide3_subtitle": "用护盾保护连胜，给 Vowly 换装，并复习学过的单词。",
+    "slide3_subtitle": "用盾牌保存你的连胜记录，打扮你的好友，并回顾过去的单词。",
     "slide3_f1": "连胜\n护盾",
     "slide3_f2": "装扮\n与徽章",
     "slide3_f3": "单词\n复习",
@@ -4379,6 +4392,18 @@
     "sync_ready": "同步就绪",
     "tab_boutique": "精品店",
     "tab_companion": "伴侣",
+    "tab_buddies": "好友",
+    "tab_accessories": "配件",
+    "section_buddies": "好友",
+    "section_accessories": "配件",
+    "section_current_look": "现在的样子",
+    "active_buddy_label": "活跃好友",
+    "owned_label": "选择",
+    "equip_btn": "装备",
+    "remove_btn": "删除",
+    "no_accessories": "没有配备配件",
+    "slot_empty": "空",
+    "preview_mood_label": "预览心情",
     "feedback_insufficient_coins_accessory": "金币不足，无法解锁此配饰。",
     "feedback_insufficient_coins_mascot": "金币不足，无法解锁此伙伴。",
     "companion_fallback": "伙伴",
@@ -4574,7 +4599,31 @@
     "voice_test": "试听",
     "voice_playing": "播放中",
     "translation_count_tag": "58 种语言",
-    "translation_prompt": "点击选择"
+    "translation_prompt": "点击选择",
+    "egg_cue_subtitle": "调整你的声音，让你的鸡蛋在你的口音中醒来！",
+    "nickname_hint": "您的昵称（可选）",
+    "wake_egg_cta": "唤醒你的蛋"
+  },
+  "prologue": {
+    "step_setup": "设置",
+    "step_game": "鸡蛋游戏",
+    "step_hatch": "哈奇"
+  },
+  "egg_challenge": {
+    "egg_semantics": "你的沃尔蛋正在充电",
+    "skip_link": "跳过",
+    "crack_orb": "破解 {0}",
+    "soft_nudge": "快到了！再试一个。",
+    "glitch_snap_prompt": "好！现在点击下面最合适的单词。",
+    "zap_first_nudge": "先点击句子中高亮的词。",
+    "tap_to_replay": "点击即可重播语音",
+    "cant_listen": "听不懂？",
+    "rune_instruction": "点击石头以锁定贝壳！",
+    "skip_sheet_title": "选择您的舒适度",
+    "skip_sheet_subtitle": "玩 30 年代的游戏可以解锁额外的入门币！",
+    "skip_beginner_desc": "用温柔的日常话语开始新的生活",
+    "skip_intermediate_desc": "理解基础知识，提高口语流畅度",
+    "skip_advanced_desc": "准备好迎接细微差别、速度和 1v1 决斗"
   },
   "voice_discovery": {
     "title": "你知道吗？",
@@ -4593,7 +4642,11 @@
     "speed_title": "语速调节",
     "slow_active_hint": "慢速练习模式已开启 — 拖动滑块即可切换自定义语速",
     "pro_info_title": "专业语音工作室",
-    "pro_info_body": "全部 6 种口音音色均免费！随时升级 Vowl Premium 解锁慢速练习模式 (0.65x) 和自定义语速 (0.5x–1.5x)。"
+    "pro_info_body": "全部 6 种口音音色均免费！随时升级 Vowl Premium 解锁慢速练习模式 (0.65x) 和自定义语速 (0.5x–1.5x)。",
+    "subtitle": "适用于课程和游戏的自然设备内语音",
+    "no_engine_warning": "未在此设备上检测到文本转语音引擎。在安装语音引擎之前，语音预览和音频可能无法使用。",
+    "install_speech_services": "安装语音服务",
+    "check_again": "再次检查"
   },
   "antonym_search_ui": {
     "learn_title_empty": "反义词",
@@ -4882,5 +4935,10 @@
     "keep_exploring": "继续探索扫描单词",
     "done_return_home": "完成并返回主页",
     "select_correct_answer": "请选择正确答案："
+  },
+  "tiers": {
+    "beginner": "初学者",
+    "intermediate": "中级",
+    "advanced": "高级"
   }
 }
