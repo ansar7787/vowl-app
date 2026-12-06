@@ -116,6 +116,174 @@ void main() {
         TtsVoiceHelper.resolveLocaleForPreset(TtsVoicePreset.britishAccent, 'es-ES'),
         'es-ES',
       );
+      expect(
+        TtsVoiceHelper.resolveLocaleForPreset(TtsVoicePreset.indianEnglish, 'ar'),
+        'ar-SA',
+      );
+      expect(
+        TtsVoiceHelper.resolveLocaleForPreset(TtsVoicePreset.indianEnglish, 'en'),
+        'en-IN',
+      );
+      expect(
+        TtsVoiceHelper.resolveLocaleForPreset(TtsVoicePreset.britishAccent, 'ar_EG'),
+        'ar-EG',
+      );
+    });
+
+    test('canonicalNonEnglishLocale normalizes non-English UI/ML Kit tags', () {
+      expect(TtsVoiceHelper.canonicalNonEnglishLocale('hi'), 'hi-IN');
+      expect(TtsVoiceHelper.canonicalNonEnglishLocale('ar'), 'ar-SA');
+      expect(TtsVoiceHelper.canonicalNonEnglishLocale('pt_BR'), 'pt-BR');
+      expect(TtsVoiceHelper.canonicalNonEnglishLocale('en'), isNull);
+      expect(TtsVoiceHelper.canonicalNonEnglishLocale(''), isNull);
+    });
+  });
+
+  group('TtsVoiceHelper.resolveVoice deterministic resolution', () {
+    const androidVoicePool = [
+      {'name': 'en-us-x-sfg-network', 'locale': 'en-US'},
+      {'name': 'en-us-female-1', 'locale': 'en-US'},
+      {'name': 'en-us-x-iol-local', 'locale': 'en-US'},
+      {'name': 'en-us-x-sfg-local', 'locale': 'en-US'},
+      {'name': 'en-gb-x-rjs-local', 'locale': 'en-GB'},
+      {'name': 'en-au-x-karen-local', 'locale': 'en-AU'},
+      {'name': 'en-in-x-ena-local', 'locale': 'en-IN'},
+      {'name': 'ar-xa-x-arz-network', 'locale': 'ar-XA'},
+      {'name': 'ar-xa-x-ard-local', 'locale': 'ar-XA'},
+      {'name': 'ar-xa-x-arc-local', 'locale': 'ar-XA'},
+      {'name': 'hi-in-x-hie-network', 'locale': 'hi-IN'},
+      {'name': 'hi-in-x-hid-local', 'locale': 'hi-IN'},
+    ];
+
+    test('English presets stay intact, prefer local offline voices, and clearGuide never matches female token', () {
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          androidVoicePool,
+          TtsVoicePreset.friendlyTeacher,
+          'en-US',
+        )?['name'],
+        equals('en-us-x-sfg-local'),
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          androidVoicePool,
+          TtsVoicePreset.clearGuide,
+          'en-US',
+        )?['name'],
+        equals('en-us-x-iol-local'),
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          androidVoicePool,
+          TtsVoicePreset.britishAccent,
+          'en-GB',
+        )?['name'],
+        equals('en-gb-x-rjs-local'),
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          androidVoicePool,
+          TtsVoicePreset.australianAccent,
+          'en-AU',
+        )?['name'],
+        equals('en-au-x-karen-local'),
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          androidVoicePool,
+          TtsVoicePreset.indianEnglish,
+          'en-IN',
+        )?['name'],
+        equals('en-in-x-ena-local'),
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          androidVoicePool,
+          TtsVoicePreset.systemDefault,
+          'en-US',
+        ),
+        isNull,
+      );
+    });
+
+    test('Arabic avoids network voices and locks deterministically across presets', () {
+      for (final preset in [
+        TtsVoicePreset.indianEnglish,
+        TtsVoicePreset.britishAccent,
+        TtsVoicePreset.clearGuide,
+        TtsVoicePreset.friendlyTeacher,
+      ]) {
+        expect(
+          TtsVoiceHelper.resolveVoice(androidVoicePool, preset, 'ar-SA')?['name'],
+          equals('ar-xa-x-arc-local'),
+        );
+      }
+
+      // Shuffled order produces identical deterministic result
+      final reversedPool = androidVoicePool.reversed.toList();
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          reversedPool,
+          TtsVoicePreset.indianEnglish,
+          'ar-SA',
+        )?['name'],
+        equals('ar-xa-x-arc-local'),
+      );
+    });
+
+    test('Hindi skips network voices and picks consistent local voice', () {
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          androidVoicePool,
+          TtsVoicePreset.indianEnglish,
+          'hi-IN',
+        )?['name'],
+        equals('hi-in-x-hid-local'),
+      );
+    });
+
+    test('Named iOS voices support gentle teacher/guide style on Arabic without affecting accents', () {
+      const iosArabicVoices = [
+        {'name': 'Tarik (Compact)', 'locale': 'ar-SA'},
+        {'name': 'Maged', 'locale': 'ar-SA'},
+        {'name': 'Laila', 'locale': 'ar-SA'},
+      ];
+
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          iosArabicVoices,
+          TtsVoicePreset.clearGuide,
+          'ar-SA',
+        )?['name'],
+        equals('Maged'),
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          iosArabicVoices,
+          TtsVoicePreset.friendlyTeacher,
+          'ar-SA',
+        )?['name'],
+        equals('Laila'),
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          iosArabicVoices,
+          TtsVoicePreset.indianEnglish,
+          'ar-SA',
+        )?['name'],
+        equals('Laila'),
+      );
+    });
+
+    test('returns null when no matching locale voice exists', () {
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          androidVoicePool,
+          TtsVoicePreset.indianEnglish,
+          'ja-JP',
+        ),
+        isNull,
+      );
     });
   });
 

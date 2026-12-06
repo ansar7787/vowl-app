@@ -139,7 +139,8 @@ class _HatchingPageState extends State<HatchingPage> {
       final locale = sl.isRegistered<LocaleService>()
           ? sl<LocaleService>().currentLocale
           : const Locale('en');
-      final nonEnglishTag = _mapNonEnglishTtsLanguage(locale.languageCode);
+      final nonEnglishTag =
+          TtsVoiceHelper.canonicalNonEnglishLocale(locale.languageCode);
       if (nonEnglishTag != null) {
         await sl<TtsService>().preWarm(locale: nonEnglishTag);
       } else {
@@ -150,29 +151,6 @@ class _HatchingPageState extends State<HatchingPage> {
         );
       }
     } catch (_) {}
-  }
-
-  String? _mapNonEnglishTtsLanguage(String languageCode) {
-    const map = {
-      'hi': 'hi-IN',
-      'es': 'es-ES',
-      'pt': 'pt-BR',
-      'ar': 'ar-SA',
-      'fr': 'fr-FR',
-      'ru': 'ru-RU',
-      'zh': 'zh-CN',
-      'ko': 'ko-KR',
-      'ja': 'ja-JP',
-      'de': 'de-DE',
-      'ml': 'ml-IN',
-      'kn': 'kn-IN',
-      'ta': 'ta-IN',
-      'te': 'te-IN',
-      'mr': 'mr-IN',
-      'bn': 'bn-IN',
-      'gu': 'gu-IN',
-    };
-    return map[languageCode];
   }
 
   void _onTapEgg() {
@@ -276,7 +254,8 @@ class _HatchingPageState extends State<HatchingPage> {
         final locale = sl.isRegistered<LocaleService>()
             ? sl<LocaleService>().currentLocale
             : const Locale('en');
-        final nonEnglishTag = _mapNonEnglishTtsLanguage(locale.languageCode);
+        final nonEnglishTag =
+            TtsVoiceHelper.canonicalNonEnglishLocale(locale.languageCode);
         final String ttsLang;
         if (nonEnglishTag != null) {
           ttsLang = nonEnglishTag;

@@ -297,13 +297,83 @@ class TtsVoiceHelper {
     } catch (_) {}
   }
 
+  /// Canonical BCP-47 regional dialects for bare language codes (shared by
+  /// localized onboarding intros and on-device translation speech).
+  static const Map<String, String> _canonicalNonEnglishLocales = {
+    'ar': 'ar-SA',
+    'bn': 'bn-IN',
+    'cs': 'cs-CZ',
+    'da': 'da-DK',
+    'de': 'de-DE',
+    'el': 'el-GR',
+    'es': 'es-ES',
+    'fa': 'fa-IR',
+    'fi': 'fi-FI',
+    'fr': 'fr-FR',
+    'gu': 'gu-IN',
+    'he': 'he-IL',
+    'hi': 'hi-IN',
+    'hu': 'hu-HU',
+    'id': 'id-ID',
+    'it': 'it-IT',
+    'iw': 'he-IL',
+    'ja': 'ja-JP',
+    'kn': 'kn-IN',
+    'ko': 'ko-KR',
+    'ml': 'ml-IN',
+    'mr': 'mr-IN',
+    'nb': 'nb-NO',
+    'nl': 'nl-NL',
+    'no': 'nb-NO',
+    'pl': 'pl-PL',
+    'pt': 'pt-BR',
+    'ro': 'ro-RO',
+    'ru': 'ru-RU',
+    'sv': 'sv-SE',
+    'ta': 'ta-IN',
+    'te': 'te-IN',
+    'th': 'th-TH',
+    'tr': 'tr-TR',
+    'uk': 'uk-UA',
+    'ur': 'ur-PK',
+    'vi': 'vi-VN',
+    'zh': 'zh-CN',
+  };
+
+  /// Returns a canonical BCP-47 TTS locale tag for a non-English language code
+  /// (e.g. `'hi'` -> `'hi-IN'`, `'ar'` -> `'ar-SA'`), or `null` for English
+  /// or unknown bare codes.
+  static String? canonicalNonEnglishLocale(String languageCode) {
+    final normalized = languageCode.trim().toLowerCase().replaceAll('_', '-');
+    if (normalized.isEmpty) return null;
+    final base = normalized.split('-').first;
+    if (base == 'en') return null;
+    return _canonicalNonEnglishLocales[base];
+  }
+
   /// Resolves the canonical BCP-47 language locale for a given [preset].
+  ///
+  /// When [explicitLocale] is provided:
+  /// - Bare `'en'` delegates to the active English [preset] (e.g. `en-IN` or `en-GB`).
+  /// - Bare non-English codes (e.g. `'ar'`, `'hi'`) expand to canonical dialects
+  ///   (`'ar-SA'`, `'hi-IN'`) so translation and onboarding TTS avoid inconsistent defaults.
+  /// - Region-qualified tags (e.g. `'es-ES'`, `'ar-EG'`) are preserved in normalized form.
   static String resolveLocaleForPreset(
     TtsVoicePreset preset, [
     String? explicitLocale,
   ]) {
     if (explicitLocale != null && explicitLocale.trim().isNotEmpty) {
-      return explicitLocale.trim();
+      final normalized = explicitLocale.trim().replaceAll('_', '-');
+      final parts = normalized.split('-');
+      if (parts.length == 1) {
+        final base = parts.first.toLowerCase();
+        if (base != 'en') {
+          return _canonicalNonEnglishLocales[base] ?? base;
+        }
+        // Bare 'en' falls through so English translation/learning honors the user's accent preset.
+      } else {
+        return normalized;
+      }
     }
     return switch (preset) {
       TtsVoicePreset.britishAccent => 'en-GB',
@@ -311,6 +381,11 @@ class TtsVoiceHelper {
       TtsVoicePreset.indianEnglish => 'en-IN',
       _ => 'en-US',
     };
+  }
+
+  static bool _isEnglishLocale(String locale) {
+    final base = locale.trim().toLowerCase().replaceAll('_', '-').split('-').first;
+    return base == 'en';
   }
 
   /// Configures a [FlutterTts] instance with optimal high-fidelity on-device voices,
@@ -340,49 +415,41 @@ class TtsVoiceHelper {
         } catch (_) {}
       }
 
-      // 1. Set Language Locale
+      // 1. Resolve canonical target locale
       final targetLocale = resolveLocaleForPreset(preset, explicitLocale);
-      await tts.setLanguage(targetLocale);
+      final isEnglishTarget = _isEnglishLocale(targetLocale);
 
       // 2. Cadence and Pitch Calibration
       await tts.setSpeechRate(resolveEffectiveRate());
       await tts.setPitch(1.0);
-
       await tts.setVolume(1.0);
       await tts.awaitSpeakCompletion(true);
 
-      // 3. Voice Search & Resolution
+      // 3. Deterministic Voice Search & Safe Fallback
+      Map<String, String>? selectedVoice;
       if (preset != TtsVoicePreset.systemDefault) {
-        if (_cachedVoices == null) {
+        if (_cachedVoices == null || _cachedVoices!.isEmpty) {
           try {
             final dynamic raw = await tts.getVoices;
-            if (raw is List) {
+            if (raw is List && raw.isNotEmpty) {
               _cachedVoices = raw;
             }
           } catch (_) {}
         }
         final dynamic rawVoices = _cachedVoices;
         if (rawVoices is List && rawVoices.isNotEmpty) {
-          final selectedVoice = _resolveVoice(rawVoices, preset, targetLocale);
-          if (selectedVoice != null) {
-            await tts.setVoice(selectedVoice);
-          }
+          selectedVoice = resolveVoice(rawVoices, preset, targetLocale);
         }
+      }
+
+      if (selectedVoice != null) {
+        await tts.setLanguage(targetLocale);
+        await tts.setVoice(selectedVoice);
       } else {
-        try {
-          await tts.clearVoice();
-        } catch (_) {
-          try {
-            final dynamic defaultVoice = await tts.getDefaultVoice;
-            if (defaultVoice is Map) {
-              final Map<String, String> mapped = {};
-              defaultVoice.forEach(
-                (k, v) => mapped[k.toString()] = v.toString(),
-              );
-              await tts.setVoice(mapped);
-            }
-          } catch (_) {}
-        }
+        // Clear any prior pinned voice before setting targetLocale so an
+        // English preset never leaks onto non-English speech or OS defaults.
+        await _clearVoiceSafely(tts, allowOsDefaultFallback: isEnglishTarget);
+        await tts.setLanguage(targetLocale);
       }
     } catch (e) {
       di.sl<AppLogger>().warning(
@@ -392,135 +459,288 @@ class TtsVoiceHelper {
     }
   }
 
-  /// Maps available device voices to the selected human-like preset.
-  static Map<String, String>? _resolveVoice(
+  static Future<void> _clearVoiceSafely(
+    FlutterTts tts, {
+    required bool allowOsDefaultFallback,
+  }) async {
+    try {
+      await tts.clearVoice();
+      return;
+    } catch (_) {}
+
+    if (!allowOsDefaultFallback) return;
+
+    try {
+      final dynamic defaultVoice = await tts.getDefaultVoice;
+      if (defaultVoice is Map) {
+        final Map<String, String> mapped = {};
+        defaultVoice.forEach(
+          (k, v) => mapped[k.toString()] = v.toString(),
+        );
+        if (mapped.isNotEmpty) {
+          await tts.setVoice(mapped);
+        }
+      }
+    } catch (_) {}
+  }
+
+  static final RegExp _tokenSplitter = RegExp(r'[^a-z0-9]+');
+  static final RegExp _femaleTokenPattern = RegExp(r'^female\d*$');
+  static final RegExp _maleTokenPattern = RegExp(r'^male\d*$');
+
+  static const Set<String> _femaleVoiceNames = {
+    'sfg',
+    'tpf',
+    'samantha',
+    'karen',
+    'ava',
+    'allison',
+    'kate',
+    'serena',
+    'martha',
+    'isha',
+    'sangeeta',
+    'veena',
+    'laila',
+    'mariam',
+    'lekha',
+    'monica',
+    'paulina',
+    'woman',
+    'girl',
+  };
+
+  static const Set<String> _maleVoiceNames = {
+    'iol',
+    'iom',
+    'rjs',
+    'fis',
+    'daniel',
+    'oliver',
+    'arthur',
+    'aaron',
+    'lee',
+    'russell',
+    'gordon',
+    'rishi',
+    'maged',
+    'tarik',
+    'jorge',
+    'diego',
+    'man',
+    'boy',
+  };
+
+  /// Maps available device voices to the best deterministic voice for [preset]
+  /// and [targetLocale].
+  ///
+  /// Strictly separates English (`en-*`) accent/gender presets from non-English
+  /// locales so English heuristics never misroute translated or localized speech.
+  @visibleForTesting
+  static Map<String, String>? resolveVoice(
     List<dynamic> voices,
     TtsVoicePreset preset,
     String targetLocale,
   ) {
-    final List<Map<String, String>> voiceList = [];
+    if (preset == TtsVoicePreset.systemDefault) {
+      return null;
+    }
+
+    final List<_VoiceCandidate> voiceList = [];
     for (final v in voices) {
       if (v is Map) {
-        final name = (v['name'] ?? '').toString();
-        final locale = (v['locale'] ?? '').toString();
+        final name = (v['name'] ?? '').toString().trim();
+        final locale = (v['locale'] ?? '').toString().trim();
         if (name.isNotEmpty) {
-          voiceList.add({'name': name, 'locale': locale});
+          voiceList.add(_VoiceCandidate(name: name, locale: locale));
         }
       }
     }
 
     if (voiceList.isEmpty) return null;
 
-    final langPrefix = targetLocale.toLowerCase().replaceAll('_', '-');
+    final targetLower = targetLocale.toLowerCase().replaceAll('_', '-');
+    final baseLang = targetLower.split('-').first;
 
-    // Filter to target language voices first
+    // Filter strictly to voices belonging to the target base language.
     final matchingLocaleVoices = voiceList.where((v) {
-      final loc = v['locale']?.toLowerCase().replaceAll('_', '-') ?? '';
-      return loc.startsWith(langPrefix) ||
-          loc.startsWith(langPrefix.split('-').first);
+      return v.localeLower == baseLang ||
+          v.localeLower.startsWith('$baseLang-');
     }).toList();
 
-    // If target language has no matching voice pack in the voice list, do not force
-    // a mismatched language voice (e.g. an English voice reading Spanish text).
-    // Returning null allows the platform TTS engine to resolve its native default.
+    // Never force a mismatched language voice onto an unsupported locale.
     if (matchingLocaleVoices.isEmpty) {
       return null;
     }
 
-    final candidatePool = matchingLocaleVoices;
+    int scoreCandidate(_VoiceCandidate v) {
+      int score = _baseQualityScore(v, targetLower, baseLang);
+
+      if (baseLang == 'en') {
+        score += _englishPresetScore(v, preset);
+      } else {
+        score += _nonEnglishStyleScore(v, preset);
+      }
+      return score;
+    }
+
+    _VoiceCandidate best = matchingLocaleVoices.first;
+    int bestScore = scoreCandidate(best);
+
+    for (int i = 1; i < matchingLocaleVoices.length; i++) {
+      final candidate = matchingLocaleVoices[i];
+      final candidateScore = scoreCandidate(candidate);
+      if (candidateScore > bestScore ||
+          (candidateScore == bestScore &&
+              _compareDeterministic(candidate, best) < 0)) {
+        best = candidate;
+        bestScore = candidateScore;
+      }
+    }
+
+    return {'name': best.name, 'locale': best.locale};
+  }
+
+  static int _baseQualityScore(
+    _VoiceCandidate v,
+    String targetLower,
+    String baseLang,
+  ) {
+    int score = 0;
+
+    // 1. Dialect precision
+    if (v.localeLower == targetLower) {
+      score += 40;
+    } else if (baseLang == 'ar' && v.localeLower == 'ar-xa') {
+      // Google Android Speech Services serves modern standard Arabic as 'ar-xa'.
+      score += 32;
+    } else if (v.localeLower == baseLang) {
+      score += 20;
+    }
+
+    // 2. Local offline voices stay fast and consistent; penalize unstable network voices.
+    if (v.tokens.contains('network')) {
+      score -= 100;
+    } else if (v.tokens.contains('local')) {
+      score += 25;
+    }
+
+    if (v.tokens.contains('enhanced') ||
+        v.tokens.contains('premium') ||
+        v.tokens.contains('neural')) {
+      score += 20;
+    }
+
+    if (v.tokens.contains('compact') || v.tokens.contains('espeak')) {
+      score -= 20;
+    }
+
+    return score;
+  }
+
+  static int _englishPresetScore(_VoiceCandidate v, TtsVoicePreset preset) {
+    final bool isFemale = _isExplicitFemaleVoice(v);
+    final bool isMale = _isExplicitMaleVoice(v);
 
     switch (preset) {
       case TtsVoicePreset.friendlyTeacher:
-        // Priority 1: Google US warm female neural voices (sfg, tpf, iol)
-        // Priority 2: Apple Samantha, Karen, Ava, Siri
-        // Priority 3: Any natural female voice
-        return candidatePool.firstWhere(
-          (v) {
-            final name = v['name']!.toLowerCase();
-            return name.contains('sfg') || name.contains('tpf');
-          },
-          orElse: () => candidatePool.firstWhere((v) {
-            final name = v['name']!.toLowerCase();
-            return name.contains('samantha') ||
-                name.contains('karen') ||
-                name.contains('ava') ||
-                name.contains('female');
-          }, orElse: () => candidatePool.first),
-        );
+        int score = 0;
+        if (v.tokens.contains('sfg') ||
+            v.tokens.contains('tpf') ||
+            v.tokens.contains('samantha') ||
+            v.tokens.contains('ava') ||
+            v.tokens.contains('allison')) {
+          score += 60;
+        } else if (isFemale) {
+          score += 45;
+        }
+        if (isMale) score -= 40;
+        return score;
 
       case TtsVoicePreset.clearGuide:
-        // Priority 1: Google US male neural voices (iol, iom)
-        // Priority 2: Apple Daniel, Oliver, Aaron
-        return candidatePool.firstWhere(
-          (v) {
-            final name = v['name']!.toLowerCase();
-            return name.contains('iol') || name.contains('iom');
-          },
-          orElse: () => candidatePool.firstWhere((v) {
-            final name = v['name']!.toLowerCase();
-            return name.contains('daniel') ||
-                name.contains('oliver') ||
-                name.contains('aaron') ||
-                name.contains('male');
-          }, orElse: () => candidatePool.first),
-        );
+        int score = 0;
+        if (v.tokens.contains('iol') ||
+            v.tokens.contains('iom') ||
+            v.tokens.contains('aaron')) {
+          score += 60;
+        } else if (isMale) {
+          score += 50;
+        }
+        if (isFemale) score -= 40;
+        return score;
 
       case TtsVoicePreset.britishAccent:
-        // Priority 1: Google UK voices (rjs, fis) or Apple British voices (oliver, kate, arthur)
-        return candidatePool.firstWhere(
-          (v) {
-            final name = v['name']!.toLowerCase();
-            final loc = v['locale']!.toLowerCase();
-            return loc.contains('gb') &&
-                (name.contains('rjs') ||
-                    name.contains('fis') ||
-                    name.contains('oliver') ||
-                    name.contains('kate') ||
-                    name.contains('arthur'));
-          },
-          orElse: () => candidatePool.firstWhere(
-            (v) => (v['locale']?.toLowerCase().contains('gb') ?? false),
-            orElse: () => candidatePool.first,
-          ),
-        );
+        int score = v.region == 'gb' ? 30 : 0;
+        if (v.tokens.contains('rjs') ||
+            v.tokens.contains('fis') ||
+            v.tokens.contains('oliver') ||
+            v.tokens.contains('kate') ||
+            v.tokens.contains('arthur') ||
+            v.tokens.contains('serena') ||
+            v.tokens.contains('daniel')) {
+          score += 25;
+        }
+        return score;
 
       case TtsVoicePreset.australianAccent:
-        // Priority 1: Google AU voices or Apple Karen/Lee/Russell
-        return candidatePool.firstWhere(
-          (v) {
-            final name = v['name']!.toLowerCase();
-            final loc = v['locale']!.toLowerCase();
-            return loc.contains('au') ||
-                name.contains('karen') ||
-                name.contains('lee') ||
-                name.contains('russell');
-          },
-          orElse: () => candidatePool.firstWhere(
-            (v) => (v['locale']?.toLowerCase().contains('au') ?? false),
-            orElse: () => candidatePool.first,
-          ),
-        );
+        int score = v.region == 'au' ? 30 : 0;
+        if (v.tokens.contains('karen') ||
+            v.tokens.contains('lee') ||
+            v.tokens.contains('russell') ||
+            v.tokens.contains('catherine') ||
+            v.tokens.contains('gordon')) {
+          score += 25;
+        }
+        return score;
 
       case TtsVoicePreset.indianEnglish:
-        // Priority 1: Google IN voices or Apple Rishi/Isha/Sangeeta
-        return candidatePool.firstWhere(
-          (v) {
-            final name = v['name']!.toLowerCase();
-            final loc = v['locale']!.toLowerCase();
-            return loc.contains('in') ||
-                name.contains('rishi') ||
-                name.contains('isha') ||
-                name.contains('sangeeta');
-          },
-          orElse: () => candidatePool.firstWhere(
-            (v) => (v['locale']?.toLowerCase().contains('in') ?? false),
-            orElse: () => candidatePool.first,
-          ),
-        );
+        int score = v.region == 'in' ? 30 : 0;
+        if (v.tokens.contains('rishi') ||
+            v.tokens.contains('isha') ||
+            v.tokens.contains('sangeeta') ||
+            v.tokens.contains('veena') ||
+            v.tokens.contains('ena') ||
+            v.tokens.contains('ene') ||
+            v.tokens.contains('end') ||
+            v.tokens.contains('enc')) {
+          score += 25;
+        }
+        return score;
 
       case TtsVoicePreset.systemDefault:
-        return null;
+        return 0;
     }
+  }
+
+  static int _nonEnglishStyleScore(_VoiceCandidate v, TtsVoicePreset preset) {
+    final bool isFemale = _isExplicitFemaleVoice(v);
+    final bool isMale = _isExplicitMaleVoice(v);
+
+    // Apply only a gentle gender hint when the OS exposes explicit gender metadata/names;
+    // regional English accent presets remain neutral so non-English always locks to the top local voice.
+    return switch (preset) {
+      TtsVoicePreset.friendlyTeacher => isFemale ? 10 : (isMale ? -5 : 0),
+      TtsVoicePreset.clearGuide => isMale ? 10 : (isFemale ? -5 : 0),
+      _ => 0,
+    };
+  }
+
+  static bool _isExplicitFemaleVoice(_VoiceCandidate v) {
+    return v.tokens.any(
+      (t) => _femaleTokenPattern.hasMatch(t) || _femaleVoiceNames.contains(t),
+    );
+  }
+
+  static bool _isExplicitMaleVoice(_VoiceCandidate v) {
+    return v.tokens.any(
+      (t) => _maleTokenPattern.hasMatch(t) || _maleVoiceNames.contains(t),
+    );
+  }
+
+  static int _compareDeterministic(_VoiceCandidate a, _VoiceCandidate b) {
+    final locCmp = a.localeLower.compareTo(b.localeLower);
+    if (locCmp != 0) return locCmp;
+    return a.nameLower.compareTo(b.nameLower);
   }
 
   static final Map<TtsVoicePreset, int> _sampleSentenceIndex = {};
@@ -567,5 +787,32 @@ class TtsVoiceHelper {
     final sentence = list[index % list.length];
     _sampleSentenceIndex[preset] = index + 1;
     return sentence;
+  }
+}
+
+/// Normalized representation of an OS-reported TTS voice for deterministic ranking.
+class _VoiceCandidate {
+  final String name;
+  final String locale;
+  final String nameLower;
+  final String localeLower;
+  final String region;
+  final Set<String> tokens;
+
+  _VoiceCandidate({
+    required this.name,
+    required this.locale,
+  }) : nameLower = name.toLowerCase(),
+       localeLower = locale.toLowerCase().replaceAll('_', '-'),
+       region = _extractRegion(locale),
+       tokens = name
+           .toLowerCase()
+           .split(TtsVoiceHelper._tokenSplitter)
+           .where((t) => t.isNotEmpty)
+           .toSet();
+
+  static String _extractRegion(String locale) {
+    final parts = locale.toLowerCase().replaceAll('_', '-').split('-');
+    return parts.length > 1 ? parts[1] : '';
   }
 }
