@@ -183,11 +183,26 @@ const {
     color: var(--text-main);
   }
 
+  .legal-content :global(.table-wrap) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0 22px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
   .legal-content :global(table) {
     width: 100%;
+    min-width: 460px;
     border-collapse: collapse;
-    margin: 16px 0 22px;
+    margin: 0;
     font-size: 0.92rem;
+  }
+
+  .legal-content :global(tr:last-child td) {
+    border-bottom: none;
   }
 
   .legal-content :global(th),
