@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
 /// Categorizes the styling, iconography, and semantic severity of a [CustomSnackBar].
@@ -19,15 +20,16 @@ enum CustomSnackBarType {
   warning,
 }
 
-/// Floating premium snackbar / toast rendered at the root overlay level.
+/// Floating snackbar rendered at the root overlay level.
 ///
-/// FIX (OVERLAY-SNACKBAR): Previously delegated to [ScaffoldMessenger], causing
-/// alerts to be hidden behind modal bottom sheets and modal barriers (such as during
-/// rewarded ad watches and in-app store transactions).
-/// Now rendered using [Overlay.of(context, rootOverlay: true)], guaranteeing alerts
-/// float smoothly at the top of the screen above all sheets, dialogs, and scrims.
+/// Uses [Overlay.maybeOf(context, rootOverlay: true)] so alerts float cleanly at
+/// the top above modal bottom sheets, dialogs, and navigation transitions,
+/// with swipe-up dismiss, hold-to-pause reading protection, duplicate
+/// suppression, reduced-motion support, and tablet width constraints.
 class CustomSnackBar {
   CustomSnackBar._(); // Non-instantiable.
+
+  static const Duration _debounceWindow = Duration(milliseconds: 750);
 
   static String? _lastMessage;
   static CustomSnackBarType? _lastType;
@@ -38,14 +40,19 @@ class CustomSnackBar {
   /// Visible for testing to reset debounce state and active overlays.
   @visibleForTesting
   static void resetDebounce() {
+    _clearDebounceState();
+    _cleanupEntry();
+  }
+
+  static void _clearDebounceState() {
     _lastMessage = null;
     _lastType = null;
     _lastShownEpochMs = null;
-    dismissCurrent();
   }
 
   /// Dismisses any currently visible toast overlay.
   static void dismissCurrent() {
+    _clearDebounceState();
     if (_activeWidgetKey?.currentState != null) {
       _activeWidgetKey!.currentState!.dismissAnimated();
     } else {
@@ -68,14 +75,14 @@ class CustomSnackBar {
 
   /// Shows a themed floating alert above all modal sheets and dialogs.
   ///
-  /// [context] must be mounted — this is enforced by an early guard.
-  /// [duration] defaults to 3 seconds but can be shortened for ephemeral
-  /// confirmations (e.g., clipboard copy).
+  /// [context] must be mounted — enforced via early guard.
+  /// [duration] defaults to 3 seconds (or 4 seconds for errors unless overridden)
+  /// and automatically pauses while the user touches/holds the banner.
   static void show({
     required BuildContext context,
     required String message,
     required CustomSnackBarType type,
-    Duration duration = const Duration(seconds: 3),
+    Duration? duration,
   }) {
     if (!context.mounted) return;
 
@@ -86,57 +93,68 @@ class CustomSnackBar {
     if (_lastMessage == trimmed &&
         _lastType == type &&
         _lastShownEpochMs != null &&
-        (now - _lastShownEpochMs!) < 750) {
+        (now - _lastShownEpochMs!) < _debounceWindow.inMilliseconds) {
       return;
     }
     _lastMessage = trimmed;
     _lastType = type;
     _lastShownEpochMs = now;
 
-    // Dismiss existing toast immediately before presenting a new one.
+    // Remove any existing toast before presenting the new one.
     _cleanupEntry();
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final effectiveDuration =
+        duration ??
+        (type == CustomSnackBarType.error
+            ? const Duration(seconds: 4)
+            : const Duration(seconds: 3));
 
-    // ── Type-dependent visual configuration ──────────────────────────────────
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final isMidnight = isDark && theme.scaffoldBackgroundColor == Colors.black;
+    final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
-    final Color baseBgColor;
     final Color accentColor;
     final IconData icon;
     final String titleKey;
+    final String titleFallback;
 
     switch (type) {
       case CustomSnackBarType.success:
-        baseBgColor = isDark ? AppColors.emerald950 : AppColors.emerald50;
-        accentColor = AppColors.emerald500;
+        accentColor = isDark ? AppColors.emerald400 : AppColors.emerald600;
         icon = Icons.check_circle_rounded;
         titleKey = 'snackbar.success';
+        titleFallback = 'Success';
       case CustomSnackBarType.error:
-        baseBgColor = isDark ? AppColors.red900 : AppColors.red50;
-        accentColor = AppColors.red500;
+        accentColor = isDark ? AppColors.rose500 : AppColors.red500;
         icon = Icons.error_rounded;
         titleKey = 'snackbar.error';
+        titleFallback = 'Error';
       case CustomSnackBarType.warning:
-        baseBgColor = isDark ? AppColors.amber900 : AppColors.warningLight;
-        accentColor = AppColors.amber500;
+        accentColor = isDark ? AppColors.amber400 : AppColors.amber600;
         icon = Icons.warning_rounded;
         titleKey = 'snackbar.warning';
+        titleFallback = 'Warning';
       case CustomSnackBarType.info:
-        baseBgColor = isDark ? AppColors.blue900 : AppColors.blue50;
-        accentColor = AppColors.blue500;
+        accentColor = isDark ? AppColors.indigo400 : AppColors.indigo500;
         icon = Icons.info_rounded;
         titleKey = 'snackbar.info';
+        titleFallback = 'Info';
     }
 
-    final cardBgColor = isDark
-        ? baseBgColor.withValues(alpha: 0.92)
-        : baseBgColor.withValues(alpha: 0.98);
-    final textColor = isDark ? Colors.white : AppColors.slate800;
+    final cardBgColor = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? const Color(0xFF131A29) : Colors.white);
+    final borderColor = isDark
+        ? accentColor.withValues(alpha: 0.30)
+        : accentColor.withValues(alpha: 0.24);
+    final textColor = isDark ? Colors.white : AppColors.slate900;
     final subtextColor = isDark
-        ? Colors.white.withValues(alpha: 0.75)
-        : AppColors.slate500;
+        ? Colors.white.withValues(alpha: 0.76)
+        : AppColors.slate600;
 
-    final title = context.tr(titleKey);
+    final title = context.tr(titleKey, fallback: titleFallback);
+    final dismissLabel = context.tr('common.dismiss', fallback: 'Dismiss');
 
     OverlayState? overlay;
     try {
@@ -148,33 +166,42 @@ class CustomSnackBar {
     }
 
     if (overlay == null) {
-      // Fallback to standard ScaffoldMessenger if overlay is unreachable.
+      final messenger = ScaffoldMessenger.maybeOf(context);
+      if (messenger == null) return;
       final fallbackSnackBar = SnackBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
         behavior: SnackBarBehavior.floating,
-        duration: duration,
+        duration: effectiveDuration,
         margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         padding: EdgeInsets.zero,
-        content: _buildCardContent(
-          title: title,
-          message: message,
-          cardBgColor: cardBgColor,
-          accentColor: accentColor,
-          textColor: textColor,
-          subtextColor: subtextColor,
-          icon: icon,
-          isDark: isDark,
-          onDismiss: () {
-            try {
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-            } catch (_) {}
-          },
+        content: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: _buildCardContent(
+              title: title,
+              message: trimmed,
+              dismissLabel: dismissLabel,
+              cardBgColor: cardBgColor,
+              borderColor: borderColor,
+              accentColor: accentColor,
+              textColor: textColor,
+              subtextColor: subtextColor,
+              icon: icon,
+              isDark: isDark,
+              onDismiss: () {
+                _clearDebounceState();
+                try {
+                  ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+                } catch (_) {}
+              },
+            ),
+          ),
         ),
       );
       try {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(fallbackSnackBar);
+        messenger.hideCurrentSnackBar();
+        messenger.showSnackBar(fallbackSnackBar);
       } catch (_) {}
       return;
     }
@@ -186,52 +213,66 @@ class CustomSnackBar {
     entry = OverlayEntry(
       builder: (overlayContext) {
         final topPadding = MediaQuery.viewPaddingOf(overlayContext).top;
-        final safeTop = topPadding > 0 ? topPadding + 8.h : 24.h;
+        final safeTop = topPadding > 0 ? topPadding + 8.h : 20.h;
+        final maxToastHeight =
+            (MediaQuery.sizeOf(overlayContext).height * 0.36).clamp(120.0, 260.0);
 
         return Positioned(
           top: safeTop,
           left: 16.w,
           right: 16.w,
-          child: Material(
-            type: MaterialType.transparency,
-            child: _ToastOverlayWidget(
-              key: widgetKey,
-              duration: duration,
-              onDismissCompleted: () {
-                if (entry?.mounted == true) {
-                  try {
-                    entry!.remove();
-                  } catch (_) {}
-                }
-                if (_currentEntry == entry) {
-                  _currentEntry = null;
-                  _activeWidgetKey = null;
-                }
-              },
-              child: Dismissible(
-                key: UniqueKey(),
-                direction: DismissDirection.up,
-                onDismissed: (_) {
-                  if (entry?.mounted == true) {
-                    try {
-                      entry!.remove();
-                    } catch (_) {}
-                  }
-                  if (_currentEntry == entry) {
-                    _currentEntry = null;
-                    _activeWidgetKey = null;
-                  }
-                },
-                child: _buildCardContent(
-                  title: title,
-                  message: message,
-                  cardBgColor: cardBgColor,
-                  accentColor: accentColor,
-                  textColor: textColor,
-                  subtextColor: subtextColor,
-                  icon: icon,
-                  isDark: isDark,
-                  onDismiss: () => dismissCurrent(),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: 460,
+                maxHeight: maxToastHeight,
+              ),
+              child: Material(
+                type: MaterialType.transparency,
+                child: _ToastOverlayWidget(
+                  key: widgetKey,
+                  duration: effectiveDuration,
+                  reduceMotion: reduceMotion,
+                  onDismissCompleted: () {
+                    if (entry?.mounted == true) {
+                      try {
+                        entry!.remove();
+                      } catch (_) {}
+                    }
+                    if (_currentEntry == entry) {
+                      _currentEntry = null;
+                      _activeWidgetKey = null;
+                    }
+                  },
+                  child: Dismissible(
+                    key: UniqueKey(),
+                    direction: DismissDirection.up,
+                    onDismissed: (_) {
+                      _clearDebounceState();
+                      if (entry?.mounted == true) {
+                        try {
+                          entry!.remove();
+                        } catch (_) {}
+                      }
+                      if (_currentEntry == entry) {
+                        _currentEntry = null;
+                        _activeWidgetKey = null;
+                      }
+                    },
+                    child: _buildCardContent(
+                      title: title,
+                      message: trimmed,
+                      dismissLabel: dismissLabel,
+                      cardBgColor: cardBgColor,
+                      borderColor: borderColor,
+                      accentColor: accentColor,
+                      textColor: textColor,
+                      subtextColor: subtextColor,
+                      icon: icon,
+                      isDark: isDark,
+                      onDismiss: () => dismissCurrent(),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -247,7 +288,9 @@ class CustomSnackBar {
   static Widget _buildCardContent({
     required String title,
     required String message,
+    required String dismissLabel,
     required Color cardBgColor,
+    required Color borderColor,
     required Color accentColor,
     required Color textColor,
     required Color subtextColor,
@@ -261,117 +304,122 @@ class CustomSnackBar {
       child: Container(
         decoration: BoxDecoration(
           color: cardBgColor,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: accentColor.withValues(alpha: isDark ? 0.35 : 0.2),
-            width: 1.5,
-          ),
+          borderRadius: BorderRadius.circular(18.r),
+          border: Border.all(color: borderColor, width: 1.2),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.12),
-              blurRadius: 24,
+              color: Colors.black.withValues(alpha: isDark ? 0.42 : 0.10),
+              blurRadius: 22,
               offset: const Offset(0, 8),
-            ),
-            BoxShadow(
-              color: accentColor.withValues(alpha: isDark ? 0.2 : 0.08),
-              blurRadius: 16,
-              offset: const Offset(0, 4),
             ),
           ],
         ),
         clipBehavior: Clip.antiAlias,
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Accent side bar
-              Container(width: 6.w, color: accentColor),
-
-              // Content
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 14.h,
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ExcludeSemantics(
-                        child: Icon(icon, color: accentColor, size: 22.r),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(14.w, 12.h, 8.w, 12.h),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ExcludeSemantics(
+                      child: Container(
+                        width: 34.r,
+                        height: 34.r,
+                        decoration: BoxDecoration(
+                          color: accentColor.withValues(
+                            alpha: isDark ? 0.16 : 0.11,
+                          ),
+                          borderRadius: BorderRadius.circular(11.r),
+                          border: Border.all(
+                            color: accentColor.withValues(alpha: 0.24),
+                            width: 1,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Icon(icon, color: accentColor, size: 19.r),
                       ),
-                      SizedBox(width: 12.w),
-                      Expanded(
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               title,
+                              softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w700,
+                                height: 1.2,
                                 color: textColor,
-                                letterSpacing: 0.2,
                               ),
                             ),
-                            SizedBox(height: 3.h),
+                            SizedBox(height: 2.h),
                             Text(
                               message,
+                              softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
                                 fontSize: 13.sp,
                                 fontWeight: FontWeight.w500,
                                 color: subtextColor,
-                                height: 1.35,
+                                height: 1.36,
                               ),
-                              maxLines: 6,
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ),
-
-              // Dismiss button
-              Semantics(
-                label: 'Dismiss',
-                button: true,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: onDismiss,
-                  child: Container(
-                    width: 44.w,
-                    alignment: Alignment.center,
-                    child: Icon(
-                      Icons.close_rounded,
-                      color: subtextColor,
-                      size: 18.r,
                     ),
+                  ],
+                ),
+              ),
+            ),
+            Semantics(
+              label: dismissLabel,
+              button: true,
+              child: InkWell(
+                onTap: onDismiss,
+                borderRadius: BorderRadius.circular(12.r),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  child: Icon(
+                    Icons.close_rounded,
+                    color: subtextColor,
+                    size: 18.r,
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// Animates the toast in smoothly from the top, and animates out on dismissal.
+/// Animates the toast in smoothly from the top, pauses on touch hold,
+/// and animates out cleanly on dismissal.
 class _ToastOverlayWidget extends StatefulWidget {
   final Widget child;
   final Duration duration;
+  final bool reduceMotion;
   final VoidCallback onDismissCompleted;
 
   const _ToastOverlayWidget({
     super.key,
     required this.child,
     required this.duration,
+    required this.reduceMotion,
     required this.onDismissCompleted,
   });
 
@@ -386,19 +434,26 @@ class _ToastOverlayWidgetState extends State<_ToastOverlayWidget>
   late final Animation<double> _fadeAnimation;
   Timer? _dismissTimer;
   bool _isDismissing = false;
+  bool _isPointerHeld = false;
 
   @override
   void initState() {
     super.initState();
     _animController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 300),
+      duration: widget.reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 260),
     );
 
-    _slideAnimation =
-        Tween<Offset>(begin: const Offset(0, -0.6), end: Offset.zero).animate(
-          CurvedAnimation(parent: _animController, curve: Curves.easeOutCubic),
-        );
+    _slideAnimation = widget.reduceMotion
+        ? const AlwaysStoppedAnimation<Offset>(Offset.zero)
+        : Tween<Offset>(
+            begin: const Offset(0, -0.5),
+            end: Offset.zero,
+          ).animate(
+            CurvedAnimation(parent: _animController, curve: Curves.easeOutCubic),
+          );
 
     _fadeAnimation = CurvedAnimation(
       parent: _animController,
@@ -406,15 +461,33 @@ class _ToastOverlayWidgetState extends State<_ToastOverlayWidget>
     );
 
     _animController.addStatusListener((status) {
-      if (status == AnimationStatus.completed) {
-        _dismissTimer?.cancel();
-        _dismissTimer = Timer(widget.duration, () {
-          dismissAnimated();
-        });
+      if (status == AnimationStatus.completed && !_isPointerHeld) {
+        _scheduleAutoDismiss();
       }
     });
 
     _animController.forward();
+  }
+
+  void _scheduleAutoDismiss() {
+    _dismissTimer?.cancel();
+    _dismissTimer = Timer(widget.duration, () {
+      dismissAnimated();
+    });
+  }
+
+  void _pauseAutoDismiss() {
+    _isPointerHeld = true;
+    _dismissTimer?.cancel();
+    _dismissTimer = null;
+  }
+
+  void _resumeAutoDismiss() {
+    if (!_isPointerHeld || _isDismissing || !mounted) return;
+    _isPointerHeld = false;
+    if (_animController.status == AnimationStatus.completed) {
+      _scheduleAutoDismiss();
+    }
   }
 
   /// Triggers smooth exit animation before removing the entry.
@@ -423,6 +496,10 @@ class _ToastOverlayWidgetState extends State<_ToastOverlayWidget>
     _dismissTimer = null;
     if (_isDismissing || !mounted) return;
     _isDismissing = true;
+    if (widget.reduceMotion) {
+      widget.onDismissCompleted();
+      return;
+    }
     _animController.reverse().then((_) {
       if (mounted) {
         widget.onDismissCompleted();
@@ -440,9 +517,14 @@ class _ToastOverlayWidgetState extends State<_ToastOverlayWidget>
 
   @override
   Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _fadeAnimation,
-      child: SlideTransition(position: _slideAnimation, child: widget.child),
+    return Listener(
+      onPointerDown: (_) => _pauseAutoDismiss(),
+      onPointerUp: (_) => _resumeAutoDismiss(),
+      onPointerCancel: (_) => _resumeAutoDismiss(),
+      child: FadeTransition(
+        opacity: _fadeAnimation,
+        child: SlideTransition(position: _slideAnimation, child: widget.child),
+      ),
     );
   }
 }

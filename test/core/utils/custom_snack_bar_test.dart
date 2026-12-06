@@ -189,4 +189,56 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
   });
+
+  testWidgets('CustomSnackBar renders fallback localized title and clears debounce on manual dismiss', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(800, 1280),
+        builder: (context, child) => MaterialApp(
+          themeMode: ThemeMode.dark,
+          darkTheme: ThemeData.dark().copyWith(
+            scaffoldBackgroundColor: Colors.black,
+          ),
+          home: Scaffold(
+            body: Builder(
+              builder: (ctx) => Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    CustomSnackBar.show(
+                      context: ctx,
+                      message: 'Retryable error',
+                      type: CustomSnackBarType.error,
+                    );
+                  },
+                  child: const Text('TriggerError'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('TriggerError'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('Error'), findsOneWidget);
+    expect(find.text('Retryable error'), findsOneWidget);
+
+    // Dismiss manually, then immediately re-trigger — debounce must allow re-showing
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Retryable error'), findsNothing);
+
+    await tester.tap(find.text('TriggerError'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Retryable error'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+  });
 }
