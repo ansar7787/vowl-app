@@ -102,6 +102,8 @@ const {
   }
 
   .legal-toc {
+    min-width: 0;
+    max-width: 100%;
     position: sticky;
     top: 96px;
     padding: 22px;
@@ -135,8 +137,11 @@ const {
   }
 
   .legal-content {
+    min-width: 0;
     width: 100%;
+    max-width: 100%;
     padding: 36px 40px;
+    overflow-wrap: break-word;
   }
 
   .legal-content :global(h2) {
@@ -195,7 +200,6 @@ const {
 
   .legal-content :global(table) {
     width: 100%;
-    min-width: 460px;
     border-collapse: collapse;
     margin: 0;
     font-size: 0.92rem;
@@ -234,7 +238,8 @@ const {
 
   @media (max-width: 900px) {
     .legal-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
     }
 
     .legal-toc {
@@ -243,6 +248,22 @@ const {
 
     .legal-content {
       padding: 24px 20px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .legal-toc {
+      padding: 18px 16px;
+    }
+
+    .legal-content {
+      padding: 20px 16px;
+    }
+
+    .legal-content :global(th),
+    .legal-content :global(td) {
+      padding: 8px 9px;
+      font-size: 0.84rem;
     }
   }
 </style>
