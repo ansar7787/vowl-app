@@ -54,18 +54,8 @@ function auditFile(filePath, category) {
   }
 
   let questsList = [];
-  if (category === 'kids') {
-    if (Array.isArray(data)) {
-      data.forEach(levelObj => {
-        if (levelObj.quests && Array.isArray(levelObj.quests)) {
-          questsList.push(...levelObj.quests);
-        }
-      });
-    }
-  } else {
-    if (data.quests && Array.isArray(data.quests)) {
-      questsList = data.quests;
-    }
+  if (data.quests && Array.isArray(data.quests)) {
+    questsList = data.quests;
   }
 
   questsList.forEach((q, idx) => {

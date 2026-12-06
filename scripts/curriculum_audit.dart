@@ -34,13 +34,8 @@ void main() async {
           .last
           .split('/');
 
-      String gameName = '';
-      if (normalizedPath.contains('/kids/')) {
-        gameName = 'KIDS/${pathParts[1]}';
-      } else {
-        gameName =
-            '${pathParts[0].toUpperCase()}/${pathParts.last.split('_').first}';
-      }
+      final String gameName =
+          '${pathParts[0].toUpperCase()}/${pathParts.last.split('_').first}';
 
       try {
         final content = await entity.readAsString();
@@ -75,29 +70,6 @@ void main() async {
                       final levelNum = int.tryParse(part.substring(1));
                       if (levelNum != null) levelsInFile.add(levelNum);
                     }
-                  }
-                }
-              }
-            }
-          }
-        } else if (data is List) {
-          // Kids JSON structure
-          for (var levelObj in data) {
-            if (levelObj is Map && levelObj.containsKey('level')) {
-              final levelNum = levelObj['level'];
-              if (levelNum is int) levelsInFile.add(levelNum);
-              if (levelObj.containsKey('quests')) {
-                final levelQuests = levelObj['quests'] as List;
-                quests.addAll(levelQuests);
-                for (var quest in levelQuests) {
-                  if (quest is Map && quest.containsKey('id')) {
-                    final id = quest['id'];
-                    if (globalIds.contains(id)) {
-                      errorLogs.add(
-                        '[$normalizedPath] Duplicate ID found: $id',
-                      );
-                    }
-                    globalIds.add(id);
                   }
                 }
               }

@@ -97,21 +97,10 @@ function processFile(filePath, category) {
   }
 
   let isModified = false;
-  
-  if (category === 'kids') {
-    if (Array.isArray(data)) {
-      data.forEach(levelObj => {
-        if (levelObj.quests && Array.isArray(levelObj.quests)) {
-          levelObj.quests.forEach(q => repairQuest(q, filePath));
-          isModified = true;
-        }
-      });
-    }
-  } else {
-    if (data.quests && Array.isArray(data.quests)) {
-      data.quests.forEach((q, idx) => repairQuest(q, filePath, idx));
-      isModified = true;
-    }
+
+  if (data.quests && Array.isArray(data.quests)) {
+    data.quests.forEach((q, idx) => repairQuest(q, filePath, idx));
+    isModified = true;
   }
 
   if (isModified) {

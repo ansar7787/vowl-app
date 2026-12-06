@@ -256,7 +256,6 @@ void main() {
         expect(find.byType(LeaderboardShimmerLoading), findsOneWidget);
         expect(find.text('Weekly League'), findsOneWidget);
         expect(find.text('Hall of Fame'), findsOneWidget);
-        expect(find.text('Kids Zone'), findsNothing);
         verify(
           () => mockLeaderboardBloc.add(const LoadLeaderboard()),
         ).called(1);
@@ -484,7 +483,7 @@ void main() {
     },
   );
 
-  group('Group 6: Main Leaderboard Hero Switch & Dedicated Kids Leaderboard', () {
+  group('Group 6: Main Leaderboard Hero Switch & Back Navigation', () {
     testWidgets(
       'toggles between Weekly League and Hall of Fame views on main leaderboard',
       (tester) async {
@@ -493,7 +492,6 @@ void main() {
 
         expect(find.text('Weekly League'), findsOneWidget);
         expect(find.text('Hall of Fame'), findsOneWidget);
-        expect(find.text('Kids Zone'), findsNothing);
 
         // Initially in Weekly League mode
         expect(find.byType(WeeklyLeagueRewardsBanner), findsOneWidget);

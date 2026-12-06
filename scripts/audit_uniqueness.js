@@ -59,10 +59,6 @@ function extractQuestData(q, category) {
     case 'elite_mastery':
       question = q.prompt || q.question || q.textToSpeak || "";
       break;
-    case 'kids':
-      instruction = q.instruction || "";
-      question = q.question || "";
-      break;
     default:
       question = q.question || q.prompt || q.textToSpeak || "";
   }
@@ -82,18 +78,8 @@ function auditFile(filePath, category) {
   }
 
   let questsList = [];
-  if (category === 'kids') {
-    if (Array.isArray(data)) {
-      data.forEach(levelObj => {
-        if (levelObj.quests && Array.isArray(levelObj.quests)) {
-          questsList.push(...levelObj.quests);
-        }
-      });
-    }
-  } else {
-    if (data.quests && Array.isArray(data.quests)) {
-      questsList = data.quests;
-    }
+  if (data.quests && Array.isArray(data.quests)) {
+    questsList = data.quests;
   }
 
   questsList.forEach(q => {

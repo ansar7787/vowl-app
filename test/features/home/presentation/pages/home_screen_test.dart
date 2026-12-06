@@ -264,13 +264,6 @@ void main() {
               },
             ),
             GoRoute(
-              path: '/kids-zone',
-              builder: (context, state) {
-                navigatedRoutes.add('/kids-zone');
-                return const Scaffold(body: Text('Kids Zone'));
-              },
-            ),
-            GoRoute(
               path: '/review-mistakes',
               builder: (context, state) {
                 navigatedRoutes.add('/review-mistakes');

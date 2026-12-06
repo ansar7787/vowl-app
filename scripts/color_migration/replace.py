@@ -1,4 +1,4 @@
-﻿import os
+import os
 import re
 
 files_list = '''
@@ -28,26 +28,6 @@ C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\home\\presentatio
 C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\home\\presentation\\widgets\\tools_strip.dart
 C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\home\\presentation\\widgets\\unified_stats_row.dart
 C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\home\\presentation\\widgets\\vowl_mascot_card.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\pages\\buddy_boutique_screen.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\pages\\sticker_book_screen.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\utils\\kids_assets.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_category_grid.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_feedback_overlay.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_global_progress_card.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_magic_chest.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_map_node.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_room_exit_dialog.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_room_layout.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_room_mood_indicator.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_smart_mix_widget.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\kids_star_vault_bottom_sheet.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\layouts\\kids_home_layout.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\layouts\\kids_numbers_layout.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\layouts\\kids_phonics_layout.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\layouts\\kids_prepositions_layout.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\layouts\\kids_school_layout.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\layouts\\kids_shapes_layout.dart
-C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\kids_zone\\presentation\\widgets\\layouts\\kids_verbs_layout.dart
 C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\leaderboard\\presentation\\widgets\\leaderboard_header.dart
 C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\leaderboard\\presentation\\widgets\\leaderboard_podium.dart
 C:\\Users\\asus\\Documents\\App Projects\\vowl\\lib\\features\\leaderboard\\presentation\\widgets\\leaderboard_rank_tile.dart

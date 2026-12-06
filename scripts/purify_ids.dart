@@ -21,7 +21,6 @@ void main() async {
     'vocabulary': 'VOC',
     'writing': 'WRT',
     'elite_mastery': 'ELT',
-    'kids': 'KID',
     'calendar': 'CAL',
   };
 
@@ -39,17 +38,11 @@ void main() async {
       String category =
           categoryMap[categoryKey] ?? categoryKey.toUpperCase().substring(0, 3);
 
-      String gameName = '';
-      if (category == 'KID') {
-        gameName = pathParts[1].toUpperCase();
-      } else {
-        final filename = pathParts.last;
-        gameName = filename.split('_').first.toUpperCase();
-      }
+      final filename = pathParts.last;
+      final String gameName = filename.split('_').first.toUpperCase();
 
       // Extract base level from filename (e.g., game_111_120.json -> 111)
       int baseLevel = 0;
-      final filename = pathParts.last;
       final rangeMatch = RegExp(r'_(\d+)_(\d+)\.json$').firstMatch(filename);
       if (rangeMatch != null) {
         baseLevel = int.parse(rangeMatch.group(1)!);

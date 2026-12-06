@@ -12,15 +12,9 @@ void main() async {
       final String relativePath = entity.path
           .split('assets\\curriculum\\')
           .last;
-      String gameName = '';
-      if (relativePath.contains('kids')) {
-        final parts = relativePath.split('\\');
-        gameName = 'kids/${parts[1]}';
-      } else {
-        final filename = relativePath.split('\\').last;
-        gameName =
-            relativePath.split('\\').first + '/' + filename.split('_').first;
-      }
+      final filename = relativePath.split('\\').last;
+      final String gameName =
+          relativePath.split('\\').first + '/' + filename.split('_').first;
 
       if (gamePrefixes.containsKey(gameName)) continue;
 

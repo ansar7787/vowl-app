@@ -12,8 +12,7 @@ const scripts = [
   'generate_reading.js',
   'generate_writing.js',
   'generate_roleplay.js',
-  'generate_speaking.js',
-  'generate_kids.js'
+  'generate_speaking.js'
 ];
 
 console.log('--- STARTING GLOBAL CURRICULUM PRODUCTION ---');
