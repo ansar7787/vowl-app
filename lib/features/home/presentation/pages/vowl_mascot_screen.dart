@@ -163,6 +163,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
           if (user == null) {
             return Scaffold(
               backgroundColor: surfaceColor,
+              resizeToAvoidBottomInset: false,
               body: const SafeArea(child: HomeShimmerLoading()),
             );
           }
@@ -172,6 +173,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
 
           return Scaffold(
             backgroundColor: surfaceColor,
+            resizeToAvoidBottomInset: false,
             body: Stack(
               children: [
                 ValueListenableBuilder<int>(

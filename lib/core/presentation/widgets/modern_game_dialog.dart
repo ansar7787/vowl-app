@@ -230,9 +230,11 @@ class ModernGameDialog extends StatelessWidget {
                               boxShadow: [
                                 BoxShadow(
                                   color:
-                                      (isRescueLife
-                                              ? Colors.blue
-                                              : AppColors.orange500)
+                                      (isExitConfirmation
+                                              ? AppColors.slate600
+                                              : (isRescueLife
+                                                    ? Colors.blue
+                                                    : AppColors.amber600))
                                           .withValues(alpha: 0.3),
                                   blurRadius: 12,
                                   offset: const Offset(0, 4),
@@ -253,6 +255,17 @@ class ModernGameDialog extends StatelessWidget {
                                             ? Icons.logout_rounded
                                             : Icons.play_circle_fill_rounded,
                                         color: _adButtonContentColor,
+                                        shadows:
+                                            (isRescueLife ||
+                                                isExitConfirmation)
+                                            ? null
+                                            : const [
+                                                Shadow(
+                                                  color: AppColors.goldShadow,
+                                                  offset: Offset(0, 1),
+                                                  blurRadius: 2,
+                                                ),
+                                              ],
                                         size: 20.r,
                                       ),
                                       SizedBox(width: 8.w),
@@ -268,6 +281,17 @@ class ModernGameDialog extends StatelessWidget {
                                           fontWeight: FontWeight.w900,
                                           letterSpacing: 0.5,
                                           color: _adButtonContentColor,
+                                          shadows:
+                                              (isRescueLife ||
+                                                  isExitConfirmation)
+                                              ? null
+                                              : const [
+                                                  Shadow(
+                                                    color: AppColors.goldShadow,
+                                                    offset: Offset(0, 1),
+                                                    blurRadius: 2,
+                                                  ),
+                                                ],
                                         ),
                                       ),
                                     ],
@@ -384,11 +408,10 @@ class ModernGameDialog extends StatelessWidget {
     if (isRescueLife) {
       return const [AppColors.indigo500, AppColors.blue900];
     }
-    return const [AppColors.gold, AppColors.orange500];
+    return const [AppColors.amber500, AppColors.amber600];
   }
 
-  Color get _adButtonContentColor =>
-      (isRescueLife || isExitConfirmation) ? Colors.white : Colors.black87;
+  Color get _adButtonContentColor => Colors.white;
 }
 
 // ---------------------------------------------------------------------------

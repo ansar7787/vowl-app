@@ -635,5 +635,90 @@ void main() {
         await tester.pump(const Duration(seconds: 3));
       },
     );
+
+    testWidgets(
+      'background layout and hero elements do not jump when keyboard opens and closes for BuddyRenameDialog',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+        tester.view.devicePixelRatio = 3.0;
+        addTearDown(() {
+          tester.view.resetViewInsets();
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(buildHatchingHarness());
+        await tester.pump();
+        await tester.tap(find.byType(ProgressiveEggWidget));
+        await tester.pump();
+        // Fire the 1400ms hatch timer, then pump multiple frames so flutter_animate
+        // entrance animations complete cleanly before snapshotting layout rects.
+        await tester.pump(const Duration(milliseconds: 1500));
+        for (int i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 300));
+        }
+
+        final backgroundFinder = find.descendant(
+          of: find.byType(HatchingPage),
+          matching: find.byType(MeshGradientBackground),
+        );
+        final headerFinder = find.descendant(
+          of: find.byType(HatchingPage),
+          matching: find.byType(PreHomeStepHeader),
+        );
+        final avatarFinder = find.descendant(
+          of: find.byType(HatchingPage),
+          matching: find.byType(BuddyAvatar),
+        );
+        final ctaFinder = find.descendant(
+          of: find.byType(HatchingPage),
+          matching: find.byType(ScaleButton),
+        );
+
+        final Rect initialBgRect = tester.getRect(backgroundFinder);
+        final Rect initialHeaderRect = tester.getRect(headerFinder);
+        final Rect initialAvatarRect = tester.getRect(avatarFinder);
+        final Rect initialCtaRect = tester.getRect(ctaFinder);
+
+        // Tap EDIT to open BuddyRenameDialog
+        await tester.ensureVisible(find.byType(BuddyEditChip));
+        await tester.pump();
+        await tester.tap(find.byType(BuddyEditChip));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.byType(BuddyRenameDialog), findsOneWidget);
+
+        // Simulate soft keyboard opening (~300dp * 3.0 dpr = 900px)
+        tester.view.viewInsets = const FakeViewPadding(bottom: 900);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(tester.takeException(), isNull);
+        expect(tester.getRect(backgroundFinder), equals(initialBgRect));
+        expect(tester.getRect(headerFinder), equals(initialHeaderRect));
+        expect(tester.getRect(avatarFinder), equals(initialAvatarRect));
+        expect(tester.getRect(ctaFinder), equals(initialCtaRect));
+
+        // Enter name and tap Save, then simulate keyboard closing back to 0
+        await tester.enterText(find.byType(TextField), 'Pippin');
+        await tester.pump();
+        await tester.tap(find.text('Save'));
+        await tester.pump();
+
+        tester.view.viewInsets = FakeViewPadding.zero;
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(BuddyRenameDialog), findsNothing);
+        expect(find.text('Pippin'), findsOneWidget);
+        expect(tester.getRect(backgroundFinder), equals(initialBgRect));
+        expect(tester.getRect(headerFinder), equals(initialHeaderRect));
+        expect(tester.getRect(avatarFinder), equals(initialAvatarRect));
+        expect(tester.getRect(ctaFinder), equals(initialCtaRect));
+
+        await tester.pump(const Duration(seconds: 3));
+      },
+    );
   });
 }

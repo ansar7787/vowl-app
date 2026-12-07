@@ -418,12 +418,13 @@ class _HatchingPageState extends State<HatchingPage> {
           backgroundColor: isMidnight
               ? Colors.black
               : (isDark ? AppColors.slate900 : AppColors.white),
+          resizeToAvoidBottomInset: false,
           body: ValueListenableBuilder<int>(
             valueListenable: _stage,
             builder: (context, currentStage, child) {
               return Stack(
                 children: [
-                  const MeshGradientBackground(),
+                  const Positioned.fill(child: MeshGradientBackground()),
                   SafeArea(
                     child: Column(
                       children: [

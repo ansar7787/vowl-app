@@ -721,39 +721,28 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
                     horizontal: AppSpacing.screen,
                     vertical: 12.h,
                   ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 3.w,
-                        height: 14.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.indigo500,
-                          borderRadius: BorderRadius.circular(2.r),
-                        ),
+                  child: _buildSectionDividerRow(
+                    isDark: isDark,
+                    leading: Container(
+                      width: 3.w,
+                      height: 14.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.indigo500,
+                        borderRadius: BorderRadius.circular(2.r),
                       ),
-                      SizedBox(width: 8.w),
-                      Text(
-                        context.tr(
-                          'leaderboard.top_challengers',
-                          fallback: 'Top Challengers',
-                        ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w800,
-                          color: isDark ? Colors.white60 : AppColors.slate600,
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                      SizedBox(width: 8.w),
-                      Expanded(
-                        child: Container(
-                          height: 1,
-                          color: (isDark ? Colors.white : Colors.black)
-                              .withValues(alpha: 0.06),
-                        ),
-                      ),
-                    ],
+                    ),
+                    label: context.tr(
+                      'leaderboard.top_challengers',
+                      fallback: 'Top Challengers',
+                    ),
+                    labelStyle: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w800,
+                      color: isDark ? Colors.white60 : AppColors.slate600,
+                      letterSpacing: 1.2,
+                    ),
+                    lineAlpha: 0.06,
                   ),
                 ),
               ),
@@ -780,52 +769,43 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
                       if (isWeekly && rank == 11) {
                         dividerBeforeTile = Padding(
                           padding: EdgeInsets.only(top: 4.h, bottom: 10.h),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 6.r,
-                                height: 6.r,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: isDark
-                                      ? AppColors.slate500
-                                      : AppColors.slate400,
-                                ),
-                              ),
-                              SizedBox(width: 8.w),
-                              Icon(
-                                Icons.directions_run_rounded,
-                                size: 13.sp,
-                                color: isDark
-                                    ? AppColors.slate400
-                                    : AppColors.slate500,
-                              ),
-                              SizedBox(width: 4.w),
-                              Flexible(
-                                child: Text(
-                                  'Contender Zone · Push for Top 10',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 10.5.sp,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 0.6,
+                          child: _buildSectionDividerRow(
+                            isDark: isDark,
+                            leading: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 6.r,
+                                  height: 6.r,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
                                     color: isDark
-                                        ? AppColors.slate300
-                                        : AppColors.slate600,
+                                        ? AppColors.slate500
+                                        : AppColors.slate400,
                                   ),
                                 ),
-                              ),
-                              SizedBox(width: 8.w),
-                              Expanded(
-                                child: Container(
-                                  height: 1,
-                                  color: (isDark ? Colors.white : Colors.black)
-                                      .withValues(alpha: 0.08),
+                                SizedBox(width: 8.w),
+                                Icon(
+                                  Icons.directions_run_rounded,
+                                  size: 13.sp,
+                                  color: isDark
+                                      ? AppColors.slate400
+                                      : AppColors.slate500,
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
+                            leadingGap: 4.w,
+                            label: 'Contender Zone · Push for Top 10',
+                            labelStyle: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 10.5.sp,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.6,
+                              color: isDark
+                                  ? AppColors.slate300
+                                  : AppColors.slate600,
+                            ),
+                            lineAlpha: 0.08,
                           ),
                         );
                       }
@@ -1039,6 +1019,69 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
             ),
           ),
       ],
+    );
+  }
+
+  /// Renders a section divider row where [label] uses full available width
+  /// (never ellipsizing) and scales down gracefully only when compact viewports
+  /// or accessibility text scales require room for the trailing hairline.
+  Widget _buildSectionDividerRow({
+    required bool isDark,
+    required Widget leading,
+    required String label,
+    required TextStyle labelStyle,
+    required double lineAlpha,
+    double? leadingGap,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double gapBetweenLeadingAndText = leadingGap ?? 8.w;
+        final double lineGap = 8.w;
+        final double minLineWidth = 20.w;
+        final bool showDivider =
+            constraints.maxWidth > (lineGap + minLineWidth + 40.w);
+        final double maxLabelWidth = math.max(
+          0.0,
+          showDivider
+              ? constraints.maxWidth - lineGap - minLineWidth
+              : constraints.maxWidth,
+        );
+        return Row(
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: maxLabelWidth),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    leading,
+                    SizedBox(width: gapBetweenLeadingAndText),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: labelStyle,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (showDivider) ...[
+              SizedBox(width: lineGap),
+              Expanded(
+                child: Container(
+                  height: 1,
+                  color: (isDark ? Colors.white : Colors.black).withValues(
+                    alpha: lineAlpha,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }

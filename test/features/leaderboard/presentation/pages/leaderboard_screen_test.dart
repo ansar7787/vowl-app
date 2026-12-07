@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -949,6 +950,128 @@ void main() {
         final cardDecoration = cardRankCircle.decoration as BoxDecoration;
         final cardGradient = cardDecoration.gradient as LinearGradient;
         expect(cardGradient.colors, equals(AppColors.goldGradient));
+      },
+    );
+
+    testWidgets(
+      'weekly Contender Zone banner after rank 10 never ellipsizes or overflows on normal and compact 1.3x viewports',
+      (tester) async {
+        final rankedUsers = List<UserEntity>.generate(12, (i) {
+          final xp = 2000 - (i * 100);
+          return UserEntity(
+            id: i == 11 ? testCurrentUser.id : 'ranked_$i',
+            email: 'u$i@vowl.app',
+            displayName: 'Learner ${i + 1}',
+            totalExp: xp,
+            dailyXpHistory: {todayKey: xp},
+            currentStreak: 5,
+          );
+        });
+
+        when(() => mockAuthBloc.state).thenReturn(
+          AuthState.authenticated(rankedUsers.last),
+        );
+        when(() => mockLeaderboardBloc.state).thenReturn(
+          LeaderboardLoaded(rankedUsers, now),
+        );
+
+        Future<void> verifyViewport(
+          Size size,
+          double scale, {
+          required bool expectInitialCardVisible,
+        }) async {
+          tester.view.physicalSize = Size(size.width * 2, size.height * 2);
+          tester.view.devicePixelRatio = 2.0;
+
+          await tester.pumpWidget(
+            buildTestWidget(screenSize: size, fontScale: scale),
+          );
+          await tester.pump(const Duration(milliseconds: 500));
+          await tester.pump(const Duration(milliseconds: 500));
+
+          if (expectInitialCardVisible) {
+            final cardZoneFinder = find.text('Contender · Push for Top 10');
+            expect(cardZoneFinder, findsOneWidget);
+            final cardZoneText = tester.widget<Text>(cardZoneFinder);
+            expect(cardZoneText.overflow, isNot(TextOverflow.ellipsis));
+          }
+
+          final zoneFinder = find.text('Contender Zone · Push for Top 10');
+          await tester.scrollUntilVisible(
+            zoneFinder,
+            250,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pump(const Duration(milliseconds: 300));
+
+          expect(zoneFinder, findsOneWidget);
+          final zoneText = tester.widget<Text>(zoneFinder);
+          expect(zoneText.overflow, isNot(TextOverflow.ellipsis));
+
+          final zoneParagraph = tester.renderObject<RenderParagraph>(
+            zoneFinder,
+          );
+          expect(zoneParagraph.didExceedMaxLines, isFalse);
+
+          expect(tester.takeException(), isNull);
+        }
+
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await verifyViewport(
+          const Size(390, 844),
+          1.0,
+          expectInitialCardVisible: true,
+        );
+        await verifyViewport(
+          const Size(320, 568),
+          1.3,
+          expectInitialCardVisible: false,
+        );
+
+        // Also verify LeaderboardRankCard itself never ellipsizes or overflows
+        // on compact 320px width with 1.3x text scaling.
+        tester.view.physicalSize = const Size(320 * 2, 568 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        await tester.pumpWidget(
+          ScreenUtilInit(
+            designSize: const Size(390, 844),
+            minTextAdapt: true,
+            builder: (context, _) => MediaQuery(
+              data: const MediaQueryData(
+                size: Size(320, 568),
+                textScaler: TextScaler.linear(1.3),
+              ),
+              child: MaterialApp(
+                theme: AppTheme.lightTheme,
+                home: BlocProvider<AuthBloc>.value(
+                  value: mockAuthBloc,
+                  child: Scaffold(
+                    body: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: LeaderboardRankCard(
+                        allUsers: rankedUsers,
+                        isWeekly: true,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+
+        final compactCardZoneFinder = find.text('Contender · Push for Top 10');
+        expect(compactCardZoneFinder, findsOneWidget);
+        expect(
+          tester.widget<Text>(compactCardZoneFinder).overflow,
+          isNot(TextOverflow.ellipsis),
+        );
+        expect(tester.takeException(), isNull);
       },
     );
   });

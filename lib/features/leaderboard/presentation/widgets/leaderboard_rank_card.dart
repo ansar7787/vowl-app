@@ -365,28 +365,31 @@ class LeaderboardRankCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Flexible(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    statusZoneIcon,
-                                    size: 12.sp,
-                                    color: statusZoneIconColor,
-                                  ),
-                                  SizedBox(width: 4.w),
-                                  Flexible(
-                                    child: Text(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerStart,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      statusZoneIcon,
+                                      size: 12.sp,
+                                      color: statusZoneIconColor,
+                                    ),
+                                    SizedBox(width: 4.w),
+                                    Text(
                                       statusZoneText,
+                                      maxLines: 1,
+                                      softWrap: false,
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
                                         fontSize: 10.5.sp,
                                         fontWeight: FontWeight.w700,
                                         color: tokens.textPrimary,
                                       ),
-                                      overflow: TextOverflow.ellipsis,
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                             SizedBox(width: 8.w),
