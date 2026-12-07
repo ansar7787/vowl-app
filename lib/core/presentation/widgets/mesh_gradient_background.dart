@@ -8,9 +8,9 @@ import 'package:vowl/core/theme/app_colors.dart';
 class _Palette {
   _Palette._();
 
-  // Seamless top-to-bottom subtle ambient gradient for Dark mode
-  static const Color darkTopWash = Color(0xFF121A2D);
-  static const Color darkBottomBase = Color(0xFF0E1524);
+  // Seamless top-to-bottom subtle neutral charcoal gradient for Dark mode
+  static const Color darkTopWash = Color(0xFF151820);
+  static const Color darkBottomBase = Color(0xFF101217);
 }
 
 /// Theme-adaptive aurora mesh gradient backdrop with organic glowing clouds,

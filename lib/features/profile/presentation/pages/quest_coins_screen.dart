@@ -1192,12 +1192,7 @@ class VowlCoinsScreen extends StatelessWidget {
               blur: 0, // PERFORMANCE FIX: Disabled blur for list items
               padding: EdgeInsets.all(16.r),
               borderRadius: BorderRadius.circular(24.r),
-              borderColor: isDark ? AppColors.slate700 : AppColors.slate300,
-              color: isDark
-                  ? (Theme.of(context).scaffoldBackgroundColor == Colors.black
-                        ? AppColors.midnightSurface
-                        : AppColors.midnightNavy)
-                  : Colors.white,
+              borderColor: isDark ? context.tokens.border : AppColors.slate300,
               borderWidth: 1,
               child: Row(
                 children: [

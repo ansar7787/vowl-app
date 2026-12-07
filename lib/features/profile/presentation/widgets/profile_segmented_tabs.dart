@@ -32,11 +32,7 @@ class ProfileSegmentedTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
+    final borderColor = tokens.border;
     final activeAccent = isDark ? AppColors.blue300 : AppColors.indigo600;
     final inactiveInk = tokens.textSecondary;
 
@@ -60,11 +56,7 @@ class ProfileSegmentedTabs extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(4.r),
         decoration: BoxDecoration(
-          color: isMidnight
-              ? AppColors.midnightSurface
-              : (isDark
-                    ? AppColors.midnightNavy
-                    : Colors.black.withValues(alpha: 0.04)),
+          color: isDark ? tokens.surface : Colors.black.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(color: borderColor, width: 1.0),
         ),
@@ -84,16 +76,10 @@ class ProfileSegmentedTabs extends StatelessWidget {
                   width: tabWidth,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: isMidnight
-                          ? const Color(0xFF1E293B)
-                          : (isDark ? AppColors.slate800 : Colors.white),
+                      color: isDark ? tokens.surfaceVariant : Colors.white,
                       borderRadius: BorderRadius.circular(18.r),
                       border: Border.all(
-                        color: isMidnight
-                            ? Colors.white.withValues(alpha: 0.12)
-                            : (isDark
-                                  ? Colors.white.withValues(alpha: 0.08)
-                                  : AppColors.slate200),
+                        color: borderColor,
                         width: 1.0,
                       ),
                       boxShadow: [

@@ -55,11 +55,11 @@ class ShimmerLoading extends StatelessWidget {
 
     final defaultBaseColor = isMidnight
         ? const Color(0xFF141821)
-        : (isDark ? const Color(0xFF1C2840) : AppColors.slate200);
+        : (isDark ? const Color(0xFF1F232C) : AppColors.slate200);
 
     final defaultHighlightColor = isMidnight
         ? const Color(0xFF222836)
-        : (isDark ? const Color(0xFF2A3958) : Colors.white);
+        : (isDark ? const Color(0xFF2D323E) : Colors.white);
 
     final effectiveBaseColor = baseColor ?? defaultBaseColor;
     final placeholder = Container(
@@ -813,8 +813,8 @@ class ContinueLearningCardSkeleton extends StatelessWidget {
           gradient: isDark
               ? LinearGradient(
                   colors: isMidnight
-                      ? const [Color(0xFF0B0F19), Color(0xFF060910)]
-                      : const [Color(0xFF131A29), Color(0xFF0D1320)],
+                      ? const [Color(0xFF10131A), Color(0xFF0A0C11)]
+                      : const [Color(0xFF1F232C), Color(0xFF181B22)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 )

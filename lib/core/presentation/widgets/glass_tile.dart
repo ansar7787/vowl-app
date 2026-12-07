@@ -218,7 +218,7 @@ class _GlassOverlay extends StatelessWidget {
       if (isDark) {
         final colors = isMidnight
             ? const [Color(0xFF151922), Color(0xFF10131A), Color(0xFF0C0E14)]
-            : const [Color(0xFF1A253C), Color(0xFF172136), Color(0xFF141D30)];
+            : const [Color(0xFF1F232C), Color(0xFF1B1E26), Color(0xFF181B22)];
         return Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -254,14 +254,14 @@ class _GlassOverlay extends StatelessWidget {
                         ]
                       : (isMidnight
                             ? const [
-                                Color(0xFF141926),
-                                Color(0xFF0B0F19),
-                                Color(0xFF070A11),
+                                Color(0xFF151922),
+                                Color(0xFF10131A),
+                                Color(0xFF0C0E14),
                               ]
                             : const [
-                                Color(0xFF1A2337),
-                                Color(0xFF131A29),
-                                Color(0xFF0D1422),
+                                Color(0xFF1F232C),
+                                Color(0xFF1B1E26),
+                                Color(0xFF181B22),
                               ]),
                   stops: const [0.0, 0.5, 1.0],
                 )
@@ -271,8 +271,8 @@ class _GlassOverlay extends StatelessWidget {
                   colors: c != null
                       ? [c.withValues(alpha: 0.25), c.withValues(alpha: 0.12)]
                       : (isMidnight
-                            ? const [Color(0xFF101622), Color(0xFF0B0F19)]
-                            : const [Color(0xFF1A2337), Color(0xFF131A29)]),
+                            ? const [Color(0xFF151922), Color(0xFF10131A)]
+                            : const [Color(0xFF1F232C), Color(0xFF1B1E26)]),
                 ),
         ),
       );

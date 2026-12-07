@@ -112,8 +112,12 @@ class UserAvatar extends StatelessWidget {
 
     if (isNetwork) {
       final cacheSize = (size * 2.5).round().clamp(80, 800);
-      final shimmerBase = isDark ? AppColors.slate800 : AppColors.slate100;
-      final shimmerHighlight = isDark ? AppColors.slate700 : AppColors.white;
+      final shimmerBase = isDark
+          ? const Color(0xFF1F232C)
+          : AppColors.slate100;
+      final shimmerHighlight = isDark
+          ? const Color(0xFF2D323E)
+          : AppColors.white;
 
       return CachedNetworkImage(
         imageUrl: url,

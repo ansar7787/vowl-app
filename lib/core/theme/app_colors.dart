@@ -203,13 +203,13 @@ class AppColors {
   /// real-world apps while crisp borders & soft shadows lift cards cleanly.
   static const Color canvasLight = Color(0xFFFFFFFF);
 
-  /// Harmonized Gen-Z deep slate-navy canvas for Dark mode (#0F1626) — shares
-  /// the exact same hue family as [midnightNavy] (#172136) for seamless sync,
-  /// while staying non-black so AMOLED Midnight detection stays intact.
-  static const Color canvasDark = Color(0xFF0F1626);
+  /// Neutral Gen-Z graphite-charcoal canvas for Dark mode (#111318) — pairs
+  /// cleanly with all 9 vibrant category colors, gold, and flames without any
+  /// blue cast, while staying non-black so Midnight AMOLED detection stays intact.
+  static const Color canvasDark = Color(0xFF111318);
 
-  /// Crisp steel-navy border for Dark mode cards (#283550).
-  static const Color darkBorder = Color(0xFF283550);
+  /// Crisp neutral graphite border for Dark mode cards (#2B303C).
+  static const Color darkBorder = Color(0xFF2B303C);
 
   // ─────────────────────────────────────────────────────────────────────────
   // Deep Dark — Midnight / AMOLED surfaces
@@ -218,9 +218,9 @@ class AppColors {
   /// Pure black canvas base for midnight AMOLED mode.
   static const Color midnightBase = Color(0xFF000000);
 
-  /// Midnight Navy — elevated dark card surface (#172136). Matches [canvasDark]
-  /// (#0F1626) in the same hue family for crisp, synced Dark mode depth.
-  static const Color midnightNavy = Color(0xFF172136);
+  /// Elevated charcoal-graphite dark card surface (#1B1E26). Matches [canvasDark]
+  /// (#111318) in the exact same neutral family for clean, synced Dark mode depth.
+  static const Color midnightNavy = Color(0xFF1B1E26);
 
   /// Sleek neutral obsidian card base for midnight AMOLED mode (#10131A).
   static const Color midnightSurface = Color(0xFF10131A);

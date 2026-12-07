@@ -361,11 +361,11 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
   static const dark = AppColorTokens(
     // Surfaces
     surface: AppColors.midnightNavy,
-    surfaceVariant: Color(0xFF1F2C45),
+    surfaceVariant: Color(0xFF242833),
     surfaceDim: AppColors.canvasDark,
     // Text
     textPrimary: AppColors.slate50,
-    textSecondary: Color(0xC2FFFFFF), // white 76% — crisp readability
+    textSecondary: Color(0xC7FFFFFF), // white 78% — crisp neutral readability
     textTertiary: Color(0x94FFFFFF), // white 58%
     textDisabled: Color(0x61FFFFFF), // white 38%
     // Borders
