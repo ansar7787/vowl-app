@@ -1107,12 +1107,18 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                 itemBuilder: (context, index) {
                   final id = mascots[index];
                   final emoji = VowlAssets.mascotMap[id]!;
-                  final name = VowlAssets.mascotNames[id]!;
-                  final isOwned = user.vowlOwnedMascots.contains(id);
-                  final price = VowlAssets.getMascotPrice(id);
                   final isSelected =
                       user.vowlMascot == id ||
                       (user.vowlMascot == null && id == 'vowl_prime');
+                  final name = isSelected
+                      ? VowlAssets.resolveBuddyDisplayName(
+                          id,
+                          customNickname: user.buddyNickname,
+                          context: context,
+                        )
+                      : VowlAssets.mascotNames[id]!;
+                  final isOwned = user.vowlOwnedMascots.contains(id);
+                  final price = VowlAssets.getMascotPrice(id);
 
                   return _buildMascotTile(
                     context,

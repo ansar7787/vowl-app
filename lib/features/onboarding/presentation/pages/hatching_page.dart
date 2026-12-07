@@ -8,6 +8,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
@@ -551,7 +552,7 @@ class _HatchingPageState extends State<HatchingPage> {
             context.tr(
               'hatching.tier_badge',
               fallback:
-                  '${context.tr('tiers.${_skillTier.id}', fallback: _skillTier.displayLabel)} Match',
+                  '${context.tr('tiers.${_skillTier.id}', fallback: _skillTier.displayLabel)} Level',
               args: [
                 context.tr(
                   'tiers.${_skillTier.id}',
@@ -581,18 +582,32 @@ class _HatchingPageState extends State<HatchingPage> {
               color: AppColors.amber400.withValues(alpha: 0.45),
             ),
           ),
-          child: Text(
-            context.tr(
-              'hatching.starter_gift_badge',
-              fallback: '+$_starterCoins Starter Coins',
-              args: ['$_starterCoins'],
-            ),
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 12.5.sp,
-              fontWeight: FontWeight.w800,
-              color: isDark ? AppColors.amber400 : AppColors.amber600,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                LucideIcons.coins,
+                size: 14.r,
+                color: isDark ? AppColors.gold : AppColors.amber600,
+              ),
+              SizedBox(width: 5.w),
+              Flexible(
+                child: Text(
+                  context.tr(
+                    'hatching.starter_gift_badge',
+                    fallback: '+$_starterCoins Starter Coins',
+                    args: ['$_starterCoins'],
+                  ),
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.5.sp,
+                    fontWeight: FontWeight.w800,
+                    color: isDark ? AppColors.amber400 : AppColors.amber600,
+                  ),
+                ),
+              ),
+            ],
           ),
         )
             .animate()
@@ -608,6 +623,7 @@ class _HatchingPageState extends State<HatchingPage> {
         crackStage: currentStage == 0 ? 2 : 3,
         width: 170.r,
         isShaking: currentStage == 1,
+        dramaticHatch: true,
         showCuriousEyes: true,
         onTap: _onTapEgg,
         semanticsLabel: context.tr(

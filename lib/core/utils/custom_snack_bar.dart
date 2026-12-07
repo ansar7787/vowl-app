@@ -315,7 +315,7 @@ class CustomSnackBar {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(14.w, 12.h, 8.w, 12.h),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     ExcludeSemantics(
                       child: Container(

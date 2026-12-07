@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/theme/theme_cubit.dart';
@@ -12,6 +13,7 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/login_cubit.dart';
 import 'package:vowl/features/auth/presentation/bloc/signup_cubit.dart';
 import 'package:vowl/features/auth/presentation/pages/signup_page.dart';
+import 'package:vowl/features/onboarding/domain/placement_engine.dart';
 
 class MockSignUpCubit extends MockCubit<SignUpState> implements SignUpCubit {}
 
@@ -143,6 +145,39 @@ void main() {
       expect(fields.length, greaterThanOrEqualTo(3));
       expect(fields[0].initialValue, 'Alex');
       expect(fields[1].initialValue, isEmpty);
+    },
+  );
+
+  testWidgets(
+    'SaveHatchedBuddyBanner shows custom buddy nickname, Advanced Level badge, coin icon, and no middot/Match',
+    (tester) async {
+      await PreAuthOnboardingCache.savePlacementResult(
+        const PlacementResult(
+          tier: SkillTier.advanced,
+          score: 95,
+          matchedMascotId: 'silver_wing',
+          starterCoins: 100,
+          wasSkipped: false,
+        ),
+      );
+      await PreAuthOnboardingCache.saveBuddyNickname('Pip');
+      await PreAuthOnboardingCache.markHatchingCompleted();
+
+      tester.view.physicalSize = const Size(800, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(createWidgetUnderTest());
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text('Save Pip & your progress!'), findsOneWidget);
+      expect(find.text('Advanced Level'), findsOneWidget);
+      expect(find.byIcon(LucideIcons.coins), findsOneWidget);
+      expect(find.text('+100 Starter Coins'), findsOneWidget);
+      expect(find.textContaining('Match'), findsNothing);
+      expect(find.textContaining('·'), findsNothing);
     },
   );
 }

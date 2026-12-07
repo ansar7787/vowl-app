@@ -35,6 +35,11 @@ class ProgressiveEggWidget extends StatefulWidget {
   /// Semantics label for screen readers.
   final String? semanticsLabel;
 
+  /// Enables intense dramatic hatching glow, branching fissures, and strain
+  /// wobble (intended for the final hatch reveal screen, while the 3-round
+  /// warm-up game uses lighter, crisp standard cracks).
+  final bool dramaticHatch;
+
   const ProgressiveEggWidget({
     super.key,
     this.crackStage = 0,
@@ -43,6 +48,7 @@ class ProgressiveEggWidget extends StatefulWidget {
     this.showCuriousEyes = true,
     this.onTap,
     this.semanticsLabel,
+    this.dramaticHatch = false,
   });
 
   @override
@@ -79,7 +85,7 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
   }
 
   void _syncShakeAnimation() {
-    if (widget.isShaking && !_reduceMotion) {
+    if (widget.isShaking && widget.dramaticHatch && !_reduceMotion) {
       if (!_shakeController.isAnimating) {
         _shakeController.repeat();
       }
@@ -95,7 +101,7 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
     final nextStage = widget.crackStage.clamp(0, 3);
     if (nextStage > _lastAnimatedStage) {
       _lastAnimatedStage = nextStage;
-      if (_reduceMotion) {
+      if (_reduceMotion || !widget.dramaticHatch) {
         _crackController.value = 1.0;
       } else {
         _crackController.forward(from: 0.0);
@@ -124,9 +130,12 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
     final clampedStage = widget.crackStage.clamp(0, 3);
 
     Widget buildEggShell(double crackProgress, double tremorPhase) {
-      final glowPulse = widget.isShaking
+      final isDramatic = widget.dramaticHatch;
+      final glowPulse = (isDramatic && widget.isShaking)
           ? 0.38 + 0.22 * math.sin(tremorPhase * math.pi * 2)
-          : (clampedStage >= 3 ? 0.40 : 0.16);
+          : (clampedStage >= 3 ? (isDramatic ? 0.40 : 0.36) : 0.16);
+      final isGoldenBorder =
+          clampedStage >= 3 || (isDramatic && widget.isShaking);
 
       return AnimatedContainer(
         duration: reduceMotion
@@ -142,41 +151,47 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
             bottomRight: Radius.elliptical(eggW / 2, eggH * 0.417),
           ),
           border: Border.all(
-            color: (clampedStage >= 3 || widget.isShaking)
-                ? AppColors.amber400.withValues(alpha: 0.88)
-                : Colors.white.withValues(alpha: 0.44),
-            width: (clampedStage >= 3 || widget.isShaking) ? 2.4 : 1.5,
+            color: isGoldenBorder
+                ? AppColors.amber400.withValues(alpha: isDramatic ? 0.88 : 0.75)
+                : Colors.white.withValues(alpha: isDramatic ? 0.44 : 0.42),
+            width: isGoldenBorder ? (isDramatic ? 2.4 : 2.2) : 1.5,
           ),
           gradient: RadialGradient(
             center: const Alignment(-0.35, -0.35),
             radius: 0.85,
             colors: [
-              Colors.white.withValues(alpha: 0.82),
-              _EggPalette.shellLight.withValues(alpha: 0.48),
-              _EggPalette.shellMid.withValues(alpha: 0.62),
+              Colors.white.withValues(alpha: isDramatic ? 0.82 : 0.78),
+              _EggPalette.shellLight.withValues(alpha: isDramatic ? 0.48 : 0.45),
+              _EggPalette.shellMid.withValues(alpha: isDramatic ? 0.62 : 0.58),
             ],
             stops: const [0.0, 0.42, 1.0],
           ),
           boxShadow: [
             BoxShadow(
-              color: _EggPalette.shellShadow.withValues(alpha: 0.24),
+              color: _EggPalette.shellShadow.withValues(
+                alpha: isDramatic ? 0.24 : 0.22,
+              ),
               blurRadius: 20,
               offset: const Offset(0, 12),
             ),
             BoxShadow(
-              color: (clampedStage >= 2 || widget.isShaking
+              color: (clampedStage >= 2 || (isDramatic && widget.isShaking)
                       ? AppColors.amber400
                       : _EggPalette.shellGlow)
                   .withValues(alpha: glowPulse.clamp(0.1, 0.75)),
-              blurRadius: widget.isShaking ? 34 : (clampedStage >= 3 ? 26 : 12),
-              spreadRadius: widget.isShaking ? 6 : (clampedStage >= 3 ? 2 : -2),
+              blurRadius: (isDramatic && widget.isShaking)
+                  ? 34
+                  : (clampedStage >= 3 ? (isDramatic ? 26 : 24) : 12),
+              spreadRadius: (isDramatic && widget.isShaking)
+                  ? 6
+                  : (clampedStage >= 3 ? 2 : -2),
             ),
           ],
         ),
         child: Stack(
           children: [
-            // Warm inner fissure glow bleeding through before hatch
-            if (clampedStage >= 2)
+            // Warm inner fissure glow bleeding through only on final hatch screen
+            if (isDramatic && clampedStage >= 2)
               Positioned.fill(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
@@ -201,7 +216,8 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
               child: widget.showCuriousEyes && clampedStage >= 1
                   ? _CuriousEggEyes(
                       size: eggW * 0.34,
-                      isExcited: clampedStage >= 2 || widget.isShaking,
+                      isExcited:
+                          clampedStage >= 2 || (isDramatic && widget.isShaking),
                     )
                   : Icon(
                       Icons.auto_awesome,
@@ -214,7 +230,9 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
                 child: CustomPaint(
                   painter: EggCrackPainter(
                     stage: clampedStage,
-                    latestStageProgress: reduceMotion ? 1.0 : crackProgress,
+                    dramatic: isDramatic,
+                    latestStageProgress:
+                        (!isDramatic || reduceMotion) ? 1.0 : crackProgress,
                   ),
                 ),
               ),
@@ -231,7 +249,7 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
         final double dx;
         final double angle;
         final double scale;
-        if (widget.isShaking && !reduceMotion) {
+        if (widget.isShaking && widget.dramaticHatch && !reduceMotion) {
           dx = math.sin(shakeT * math.pi * 6) * 6.5;
           angle = math.sin(shakeT * math.pi * 4) * 0.11;
           scale = 1.0 + 0.055 * (0.5 - 0.5 * math.cos(shakeT * math.pi * 4));
@@ -254,7 +272,7 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
       },
     );
 
-    if (!reduceMotion && !widget.isShaking) {
+    if (!reduceMotion && !(widget.dramaticHatch && widget.isShaking)) {
       var animatedEgg = egg
           .animate(onPlay: (c) => c.repeat(reverse: true))
           .moveY(begin: -6, end: 6, duration: 2000.ms, curve: Curves.easeInOut);
@@ -263,6 +281,9 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
           color: Colors.white.withValues(alpha: 0.25),
           duration: 2400.ms,
         );
+      }
+      if (!widget.dramaticHatch && widget.isShaking) {
+        animatedEgg = animatedEgg.shake(hz: 8, duration: 750.ms);
       }
       egg = animatedEgg;
     }
@@ -338,14 +359,19 @@ class _CuriousEggEyes extends StatelessWidget {
   }
 }
 
-/// Draws progressive glowing crack fissures across the egg (`stage` 1, 2, or 3),
-/// smoothly animating the newest stage fissure via [latestStageProgress].
+/// Draws progressive glowing crack lines across the egg (`stage` 1, 2, or 3).
+///
+/// When [dramatic] is `true` (used on `HatchingPage`), draws richer branching
+/// fissures animated along [latestStageProgress]. Otherwise draws lighter,
+/// clean 3-step standard cracks suitable for the challenge rounds.
 class EggCrackPainter extends CustomPainter {
   final int stage;
+  final bool dramatic;
   final double latestStageProgress;
 
   const EggCrackPainter({
     this.stage = 3,
+    this.dramatic = false,
     this.latestStageProgress = 1.0,
   });
 
@@ -353,40 +379,60 @@ class EggCrackPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final isFinal = stage >= 3;
     final paint = Paint()
-      ..color = isFinal ? const Color(0xFFFEF08A) : AppColors.amber400
-      ..strokeWidth = isFinal ? 3.5 : 2.8
+      ..color = isFinal
+          ? (dramatic ? const Color(0xFFFEF08A) : const Color(0xFFFDE047))
+          : AppColors.amber400
+      ..strokeWidth = isFinal ? (dramatic ? 3.5 : 3.4) : 2.8
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
     final glowPaint = Paint()
-      ..color = AppColors.amber400.withValues(alpha: isFinal ? 0.65 : 0.38)
-      ..strokeWidth = isFinal ? 8.5 : 5.5
+      ..color = AppColors.amber400.withValues(
+        alpha: isFinal ? (dramatic ? 0.65 : 0.55) : (dramatic ? 0.38 : 0.35),
+      )
+      ..strokeWidth = isFinal ? (dramatic ? 8.5 : 7.5) : 5.5
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    final crack1 = Path()
-      ..moveTo(size.width * 0.50, size.height * 0.24)
-      ..lineTo(size.width * 0.44, size.height * 0.39)
-      ..lineTo(size.width * 0.56, size.height * 0.53)
-      ..lineTo(size.width * 0.46, size.height * 0.68)
-      ..lineTo(size.width * 0.52, size.height * 0.78);
+    final crack1 = dramatic
+        ? (Path()
+            ..moveTo(size.width * 0.50, size.height * 0.24)
+            ..lineTo(size.width * 0.44, size.height * 0.39)
+            ..lineTo(size.width * 0.56, size.height * 0.53)
+            ..lineTo(size.width * 0.46, size.height * 0.68)
+            ..lineTo(size.width * 0.52, size.height * 0.78))
+        : (Path()
+            ..moveTo(size.width * 0.50, size.height * 0.28)
+            ..lineTo(size.width * 0.45, size.height * 0.43)
+            ..lineTo(size.width * 0.55, size.height * 0.57)
+            ..lineTo(size.width * 0.48, size.height * 0.72));
 
-    final crack2 = Path()
-      ..moveTo(size.width * 0.44, size.height * 0.39)
-      ..lineTo(size.width * 0.31, size.height * 0.45)
-      ..lineTo(size.width * 0.24, size.height * 0.41)
-      ..lineTo(size.width * 0.15, size.height * 0.49);
+    final crack2 = dramatic
+        ? (Path()
+            ..moveTo(size.width * 0.44, size.height * 0.39)
+            ..lineTo(size.width * 0.31, size.height * 0.45)
+            ..lineTo(size.width * 0.24, size.height * 0.41)
+            ..lineTo(size.width * 0.15, size.height * 0.49))
+        : (Path()
+            ..moveTo(size.width * 0.45, size.height * 0.43)
+            ..lineTo(size.width * 0.29, size.height * 0.47)
+            ..lineTo(size.width * 0.20, size.height * 0.52));
 
-    final crack3 = Path()
-      ..moveTo(size.width * 0.56, size.height * 0.53)
-      ..lineTo(size.width * 0.70, size.height * 0.48)
-      ..lineTo(size.width * 0.78, size.height * 0.56)
-      ..lineTo(size.width * 0.87, size.height * 0.51)
-      ..moveTo(size.width * 0.44, size.height * 0.39)
-      ..lineTo(size.width * 0.64, size.height * 0.33)
-      ..lineTo(size.width * 0.74, size.height * 0.25);
+    final crack3 = dramatic
+        ? (Path()
+            ..moveTo(size.width * 0.56, size.height * 0.53)
+            ..lineTo(size.width * 0.70, size.height * 0.48)
+            ..lineTo(size.width * 0.78, size.height * 0.56)
+            ..lineTo(size.width * 0.87, size.height * 0.51)
+            ..moveTo(size.width * 0.44, size.height * 0.39)
+            ..lineTo(size.width * 0.64, size.height * 0.33)
+            ..lineTo(size.width * 0.74, size.height * 0.25))
+        : (Path()
+            ..moveTo(size.width * 0.55, size.height * 0.57)
+            ..lineTo(size.width * 0.73, size.height * 0.55)
+            ..lineTo(size.width * 0.82, size.height * 0.62));
 
     final stagePaths = <(int, Path)>[
       if (stage >= 1) (1, crack1),
@@ -396,10 +442,13 @@ class EggCrackPainter extends CustomPainter {
 
     for (final (crackLevel, path) in stagePaths) {
       final fraction =
-          crackLevel == stage ? latestStageProgress.clamp(0.0, 1.0) : 1.0;
+          dramatic && crackLevel == stage
+              ? latestStageProgress.clamp(0.0, 1.0)
+              : 1.0;
       if (fraction <= 0.0) continue;
 
-      final drawPath = fraction >= 0.999 ? path : _extractPartialPath(path, fraction);
+      final drawPath =
+          fraction >= 0.999 ? path : _extractPartialPath(path, fraction);
       canvas.drawPath(drawPath, glowPaint);
       canvas.drawPath(drawPath, paint);
     }
@@ -419,6 +468,7 @@ class EggCrackPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant EggCrackPainter oldDelegate) =>
       oldDelegate.stage != stage ||
+      oldDelegate.dramatic != dramatic ||
       oldDelegate.latestStageProgress != latestStageProgress;
 }
 

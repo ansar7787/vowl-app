@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:haptic_feedback/haptic_feedback.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
@@ -279,7 +280,8 @@ class _SignUpViewState extends State<SignUpView> {
                                           AuthBrandHeader(
                                             title: context.tr(
                                               'auth.create_account_title',
-                                              fallback: 'Create your account',
+                                              fallback:
+                                                  'Create your free Vowl account',
                                             ),
                                           ),
                                           if (PreAuthOnboardingCache
@@ -714,6 +716,11 @@ class _SaveHatchedBuddyBanner extends StatelessWidget {
             fallback: cachedTier.displayLabel,
           )
         : context.tr('tiers.beginner', fallback: 'Beginner');
+    final levelBadgeText = context.tr(
+      'hatching.tier_badge',
+      fallback: '$tierLabel Level',
+      args: [tierLabel],
+    );
     final coins = PreAuthOnboardingCache.starterCoinsCached;
 
     return GlassTile(
@@ -742,26 +749,82 @@ class _SaveHatchedBuddyBanner extends StatelessWidget {
                     color: isDark ? Colors.white : AppColors.slate900,
                   ),
                 ),
-                SizedBox(height: 2.h),
-                Text(
-                  coins > 0
-                      ? context.tr(
-                          'auth.save_buddy_subtitle_coins',
-                          fallback: '$tierLabel Match · +$coins Starter Coins',
-                          args: [tierLabel, '$coins'],
-                        )
-                      : context.tr(
-                          'auth.save_buddy_subtitle',
-                          fallback: '$tierLabel Match ready to start',
-                          args: [tierLabel],
+                SizedBox(height: 5.h),
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 6.w,
+                  runSpacing: 4.h,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                        vertical: 3.h,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(999),
+                        color: AppColors.indigo500.withValues(alpha: 0.14),
+                        border: Border.all(
+                          color: AppColors.indigo500.withValues(alpha: 0.28),
                         ),
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? AppColors.indigo400 : AppColors.indigo600,
-                  ),
+                      ),
+                      child: Text(
+                        levelBadgeText,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.5.sp,
+                          fontWeight: FontWeight.w700,
+                          color: isDark
+                              ? AppColors.indigo400
+                              : AppColors.indigo600,
+                        ),
+                      ),
+                    ),
+                    if (coins > 0)
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8.w,
+                          vertical: 3.h,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(999),
+                          color: AppColors.amber400.withValues(alpha: 0.16),
+                          border: Border.all(
+                            color: AppColors.amber400.withValues(alpha: 0.36),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              LucideIcons.coins,
+                              size: 12.5.r,
+                              color: isDark
+                                  ? AppColors.gold
+                                  : AppColors.amber600,
+                            ),
+                            SizedBox(width: 4.w),
+                            Flexible(
+                              child: Text(
+                                context.tr(
+                                  'hatching.starter_gift_badge',
+                                  fallback: '+$coins Starter Coins',
+                                  args: ['$coins'],
+                                ),
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 11.5.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: isDark
+                                      ? AppColors.amber400
+                                      : AppColors.amber600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
                 ),
               ],
             ),

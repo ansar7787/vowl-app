@@ -239,6 +239,22 @@ void main() {
     expect(find.text('Error'), findsOneWidget);
     expect(find.text('Retryable error'), findsOneWidget);
 
+    // Leading icon row and outer card row must both vertically center their children.
+    final toastRows = tester.widgetList<Row>(
+      find.descendant(
+        of: find.byWidgetPredicate(
+          (w) =>
+              w is Semantics &&
+              w.properties.label == 'Error: Retryable error',
+        ),
+        matching: find.byType(Row),
+      ),
+    );
+    expect(toastRows, isNotEmpty);
+    for (final row in toastRows) {
+      expect(row.crossAxisAlignment, CrossAxisAlignment.center);
+    }
+
     // Dismiss manually, then immediately re-trigger — debounce must allow re-showing
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pumpAndSettle();

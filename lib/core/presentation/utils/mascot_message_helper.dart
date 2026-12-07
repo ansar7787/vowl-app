@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 /// Centralized utility for determining the mascot's message and emotional state
 /// across all game modes, eliminating switch-statement duplication in features.
@@ -131,9 +133,15 @@ class MascotMessageHelper {
     String? customNickname,
   }) {
     final lowerCat = category.toLowerCase();
+    String? resolvedNickname = customNickname;
+    if (resolvedNickname == null) {
+      try {
+        resolvedNickname = context.read<AuthBloc>().state.user?.buddyNickname;
+      } catch (_) {}
+    }
     final mascotName = VowlAssets.resolveBuddyDisplayName(
       mascotId,
-      customNickname: customNickname,
+      customNickname: resolvedNickname,
       context: context,
     );
     final mascotEmoji = VowlAssets.getMascotEmoji(mascotId);

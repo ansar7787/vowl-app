@@ -11,6 +11,7 @@ import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/login_cubit.dart';
 import 'package:vowl/features/auth/presentation/pages/login_page.dart';
+import 'package:vowl/features/auth/presentation/widgets/auth_brand_header.dart';
 
 class MockLoginCubit extends MockCubit<LoginState> implements LoginCubit {}
 
@@ -76,7 +77,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('Vowl'), findsOneWidget);
-    expect(find.text('Sign in to continue'), findsOneWidget);
+    expect(find.text('Sign in to continue learning'), findsOneWidget);
     expect(find.bySemanticsLabel('Vowl logo'), findsOneWidget);
     expect(find.text('Enter your email address'), findsOneWidget);
     expect(find.text('Enter your password'), findsWidgets);
@@ -95,13 +96,13 @@ void main() {
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pump();
 
-    expect(find.text('Sign in to continue'), findsOneWidget);
+    expect(find.text('Sign in to continue learning'), findsOneWidget);
 
     final fields = find.byType(TextFormField);
     await tester.tap(fields.at(1));
     await tester.pump();
 
-    expect(find.text('Sign in to continue'), findsOneWidget);
+    expect(find.text('Sign in to continue learning'), findsOneWidget);
     expect(FocusManager.instance.primaryFocus is FocusScopeNode, isFalse);
 
     await tester.tap(find.text('Log In').last);
@@ -156,7 +157,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       var brandText = tester.widget<Text>(find.text('Vowl'));
-      var subtitleText = tester.widget<Text>(find.text('Sign in to continue'));
+      var subtitleText = tester.widget<Text>(
+        find.text('Sign in to continue learning'),
+      );
       expect(subtitleText.style?.color, equals(AppColors.slate600));
       expect(brandText.style?.color, equals(AppColors.indigo500));
 
@@ -170,7 +173,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       brandText = tester.widget<Text>(find.text('Vowl'));
-      subtitleText = tester.widget<Text>(find.text('Sign in to continue'));
+      subtitleText = tester.widget<Text>(
+        find.text('Sign in to continue learning'),
+      );
       expect(
         subtitleText.style?.color,
         equals(Colors.white.withValues(alpha: 0.72)),
@@ -189,12 +194,74 @@ void main() {
       final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
       expect(scaffold.backgroundColor, equals(Colors.black));
       brandText = tester.widget<Text>(find.text('Vowl'));
-      subtitleText = tester.widget<Text>(find.text('Sign in to continue'));
+      subtitleText = tester.widget<Text>(
+        find.text('Sign in to continue learning'),
+      );
       expect(
         subtitleText.style?.color,
         equals(Colors.white.withValues(alpha: 0.72)),
       );
       expect(brandText.style?.color, equals(AppColors.indigo400));
+    },
+  );
+
+  testWidgets(
+    'AuthBrandHeader Hero transition between Login and SignUp never overflows on compact screens',
+    (tester) async {
+      tester.view.physicalSize = const Size(320 * 2, 568 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(375, 812),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          builder: (_, _) => MaterialApp(
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const AuthBrandHeader(
+                        title: 'Sign in to continue learning',
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const Scaffold(
+                                body: Center(
+                                  child: AuthBrandHeader(
+                                    title: 'Create your free Vowl account',
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                        child: const Text('Go SignUp'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Go SignUp'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pump(const Duration(milliseconds: 120));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Create your free Vowl account'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     },
   );
 }

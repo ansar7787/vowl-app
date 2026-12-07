@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
@@ -186,6 +187,12 @@ void main() {
 
       expect(find.byType(MeshGradientBackground), findsOneWidget);
       expect(find.byType(ProgressiveEggWidget), findsOneWidget);
+      expect(
+        tester
+            .widget<ProgressiveEggWidget>(find.byType(ProgressiveEggWidget))
+            .dramaticHatch,
+        isTrue,
+      );
       expect(find.text('Egg cracked! Tap to hatch your buddy!'), findsOneWidget);
       expect(
         tester.getTopLeft(find.byType(PreHomeStepHeader)).dy,
@@ -202,6 +209,7 @@ void main() {
 
       // Start learning button and tier spoiler should NOT appear in stage 0
       expect(find.text('Mystery Buddy Inside'), findsOneWidget);
+      expect(find.text('Beginner Level'), findsNothing);
       expect(find.text('Beginner Match'), findsNothing);
       expect(find.text('Start Learning!'), findsNothing);
       expect(find.byType(BuddyAvatar), findsNothing);
@@ -336,8 +344,10 @@ void main() {
           await tester.pump(const Duration(milliseconds: 800));
 
           expect(find.text('Rio'), findsOneWidget);
-          expect(find.text('Intermediate Match'), findsOneWidget);
+          expect(find.text('Intermediate Level'), findsOneWidget);
+          expect(find.byIcon(LucideIcons.coins), findsOneWidget);
           expect(find.text('+75 Starter Coins'), findsOneWidget);
+          expect(find.textContaining('Match'), findsNothing);
           expect(find.text('Save Rio & Start'), findsOneWidget);
 
           await tester.tap(find.text('Save Rio & Start'));

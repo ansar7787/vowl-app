@@ -13,6 +13,25 @@ class AuthBrandHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Hero(
       tag: 'auth_title',
+      flightShuttleBuilder: (
+        flightContext,
+        animation,
+        flightDirection,
+        fromHeroContext,
+        toHeroContext,
+      ) {
+        final destination = flightDirection == HeroFlightDirection.push
+            ? toHeroContext.widget
+            : fromHeroContext.widget;
+        return FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.center,
+          child: SizedBox(
+            width: MediaQuery.sizeOf(flightContext).width.clamp(240.0, 340.0),
+            child: destination,
+          ),
+        );
+      },
       child: Material(
         color: Colors.transparent,
         child: VowlBrandHeader(subtitle: title),

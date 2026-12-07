@@ -904,6 +904,7 @@ void main() {
           ),
         );
         await pumpMascotScreen(tester);
+        expect(find.text('SKYWING'), findsAtLeastNWidgets(2));
 
         await tester.tap(find.byType(BuddyEditChip));
         await tester.pump();

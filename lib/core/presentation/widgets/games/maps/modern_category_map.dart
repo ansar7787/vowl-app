@@ -15,6 +15,7 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/utils/story_service.dart';
 import 'package:vowl/core/presentation/widgets/story_dialogue_box.dart';
@@ -192,23 +193,6 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
     }
   }
 
-  /// Shared formatting for a snake_case mascot id ("vowl_prime") into a
-  /// display name ("Vowl Prime"). Extracted — this exact logic used to be
-  /// duplicated verbatim in both `_checkAndShowStoryBeat` and
-  /// `_buildMascotMarker`.
-  String _formatMascotName(String? mascotId) {
-    if (mascotId == null || mascotId.isEmpty) {
-      return context.tr(
-        'category_map.default_companion_name',
-        fallback: 'Companion',
-      );
-    }
-    return mascotId
-        .split('_')
-        .map((e) => e.isNotEmpty ? e[0].toUpperCase() + e.substring(1) : '')
-        .join(' ');
-  }
-
   void _checkAndShowStoryBeat() {
     final user = context.read<AuthBloc>().state.user;
     if (user != null) {
@@ -235,8 +219,10 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
         // PERF: reduced from 2000ms → 800ms for the same reason.
         Future.delayed(const Duration(milliseconds: 800), () {
           if (mounted && _buddyMessage == null) {
-            final mascotName = _formatMascotName(
-              user.vowlMascot ?? 'vowl_prime',
+            final mascotName = VowlAssets.resolveBuddyDisplayName(
+              user.vowlMascot,
+              customNickname: user.buddyNickname,
+              context: context,
             );
             _buddyMessage = context.tr(
               'category_map.first_level_greeting',

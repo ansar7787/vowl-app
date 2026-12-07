@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
@@ -104,13 +105,18 @@ class SpeakingBaseLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final mascotId = context.select<AuthBloc, String>(
-      (bloc) => bloc.state.user?.vowlMascot ?? 'vowl_prime',
+    final buddyInfo = context.select<AuthBloc, ({String id, String? nickname})>(
+      (bloc) => (
+        id: bloc.state.user?.vowlMascot ?? 'vowl_prime',
+        nickname: bloc.state.user?.buddyNickname,
+      ),
     );
-    final mascotName = mascotId
-        .split('_')
-        .map((e) => e[0].toUpperCase() + e.substring(1))
-        .join(' ');
+    final mascotId = buddyInfo.id;
+    final mascotName = VowlAssets.resolveBuddyDisplayName(
+      mascotId,
+      customNickname: buddyInfo.nickname,
+      context: context,
+    );
 
     final config = GameScaffoldConfig(
       gameType: gameType,

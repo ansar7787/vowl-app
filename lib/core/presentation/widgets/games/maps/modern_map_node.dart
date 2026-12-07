@@ -12,6 +12,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 
 import 'package:vowl/core/data/constants/quest_registry.dart';
 import 'package:vowl/core/presentation/painters/modern_segment_path_painter.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 import 'package:vowl/core/presentation/widgets/vowl_mascot.dart';
@@ -127,18 +128,6 @@ class _ModernMapNodeState extends State<ModernMapNode> {
     );
   }
 
-  String _formatMascotName(String id) {
-    final Map<String, String> nameMap = {
-      'vowl_prime': 'Vowl',
-      'vowl_ninja': 'Sensei Vowl',
-      'vowl_pirate': 'Captain Vowl',
-      'vowl_astronaut': 'Astro Vowl',
-      'vowl_wizard': 'Merlin Vowl',
-      'vowl_king': 'King Vowl',
-    };
-    return nameMap[id] ?? 'Vowl';
-  }
-
   Widget _buildModernSpeechBubble(Color primaryColor, bool isLeft) {
     return CustomPaint(
           painter: _PremiumBubblePainter(
@@ -207,7 +196,11 @@ class _ModernMapNodeState extends State<ModernMapNode> {
       child: GestureDetector(
         onTap: () {
           _buddyMessageTimer?.cancel();
-          final mascotName = _formatMascotName(mascotId);
+          final mascotName = VowlAssets.resolveBuddyDisplayName(
+            mascotId,
+            customNickname: user?.buddyNickname,
+            context: context,
+          );
 
           final messageKeys = [
             'category_map.cheer_ready',

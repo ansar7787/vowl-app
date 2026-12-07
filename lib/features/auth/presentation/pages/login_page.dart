@@ -231,7 +231,7 @@ class _LoginViewState extends State<LoginView> {
                                                 title: context.tr(
                                                   'auth.sign_in_continue',
                                                   fallback:
-                                                      'Sign in to continue',
+                                                      'Sign in to continue learning',
                                                 ),
                                               ),
                                               SizedBox(height: 24.h),

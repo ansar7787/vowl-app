@@ -89,50 +89,54 @@ class VowlBrandHeader extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.72)
         : AppColors.slate600;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Keep the Latin `[ 🦉 ] Vowl` lockup in LTR reading order even in RTL UIs.
-        Directionality(
-          textDirection: TextDirection.ltr,
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 10.w,
-            runSpacing: 6.h,
-            children: [
-              VowlBrandBadge(size: badgeSize.r),
-              Text(
-                'Vowl',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 25.sp,
-                  fontWeight: FontWeight.w900,
-                  color: brandColor,
-                  letterSpacing: -0.5,
-                  height: 1.0,
-                ),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 340),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // Keep the Latin `[ 🦉 ] Vowl` lockup in LTR reading order even in RTL UIs.
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10.w,
+                runSpacing: 6.h,
+                children: [
+                  VowlBrandBadge(size: badgeSize.r),
+                  Text(
+                    'Vowl',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 25.sp,
+                      fontWeight: FontWeight.w900,
+                      color: brandColor,
+                      letterSpacing: -0.5,
+                      height: 1.0,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-        SizedBox(height: 8.h),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 340),
-          child: Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            softWrap: true,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
-              height: 1.35,
-              color: subtitleColor,
             ),
-          ),
+            SizedBox(height: 8.h),
+            Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              softWrap: true,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w600,
+                height: 1.35,
+                color: subtitleColor,
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
