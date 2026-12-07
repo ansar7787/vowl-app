@@ -139,6 +139,21 @@ class NotificationService {
     }
   }
 
+  /// Returns whether exact alarm scheduling is permitted on the current
+  /// platform without triggering `permission_handler` manifest warnings.
+  Future<bool> _canUseExactAlarms() async {
+    if (kIsWeb || !Platform.isAndroid) return true;
+    try {
+      final androidPlugin = _localNotifications
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      return await androidPlugin?.canScheduleExactNotifications() ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> _safeZonedSchedule({
     required int id,
     String? title,
@@ -759,10 +774,7 @@ class NotificationService {
       iOS: iosDetails,
     );
 
-    bool useExact = true;
-    if (!kIsWeb && Platform.isAndroid) {
-      useExact = await Permission.scheduleExactAlarm.isGranted;
-    }
+    final bool useExact = await _canUseExactAlarms();
 
     // Resilient timezone wait mechanism (non-blocking)
     if (!_timezoneInitialized) {
@@ -983,10 +995,7 @@ class NotificationService {
       iOS: iosDetails,
     );
 
-    bool useExact = true;
-    if (!kIsWeb && Platform.isAndroid) {
-      useExact = await Permission.scheduleExactAlarm.isGranted;
-    }
+    final bool useExact = await _canUseExactAlarms();
 
     if (!_timezoneInitialized) {
       int retry = 0;
@@ -1125,10 +1134,7 @@ class NotificationService {
       iOS: iosDetails,
     );
 
-    bool useExact = true;
-    if (!kIsWeb && Platform.isAndroid) {
-      useExact = await Permission.scheduleExactAlarm.isGranted;
-    }
+    final bool useExact = await _canUseExactAlarms();
 
     final location = _currentLocation;
 
@@ -1223,10 +1229,7 @@ class NotificationService {
       iOS: iosDetails,
     );
 
-    bool useExact = true;
-    if (!kIsWeb && Platform.isAndroid) {
-      useExact = await Permission.scheduleExactAlarm.isGranted;
-    }
+    final bool useExact = await _canUseExactAlarms();
 
     final location = _currentLocation;
 
@@ -1313,10 +1316,7 @@ class NotificationService {
       iOS: iosDetails,
     );
 
-    bool useExact = true;
-    if (!kIsWeb && Platform.isAndroid) {
-      useExact = await Permission.scheduleExactAlarm.isGranted;
-    }
+    final bool useExact = await _canUseExactAlarms();
 
     final location = _currentLocation;
     final now = tz.TZDateTime.now(location);

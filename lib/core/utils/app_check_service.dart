@@ -81,6 +81,9 @@ class AppCheckService {
   }) {
     if (kDebugMode) {
       debugPrint('AppCheckService warning ($reason): $error');
+      // Avoid polluting Crashlytics or spamming debug logs with stack traces
+      // when an Android/iOS debug token has not been registered yet.
+      return;
     }
     try {
       FirebaseCrashlytics.instance.recordError(
