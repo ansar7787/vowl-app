@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -245,13 +246,7 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        LucideIcons.coins,
-                        color: isDark
-                            ? AppColors.amber400
-                            : AppColors.amber600,
-                        size: 14.r,
-                      ),
+                      VowlCoinIcon(size: 15.r),
                       SizedBox(width: 6.w),
                       Flexible(
                         child: Text(

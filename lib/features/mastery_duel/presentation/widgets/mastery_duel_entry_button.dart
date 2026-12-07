@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
@@ -67,7 +68,6 @@ class MasteryDuelEntryButton extends StatelessWidget {
       }
     }
 
-    final coinColor = isDark ? AppColors.goldLight : AppColors.goldSolid;
     final isGoldTone =
         LevelThemeHelper.getCategoryTheme(categoryId, isDark: isDark).category ==
         GameCategory.eliteMastery;
@@ -273,11 +273,7 @@ class MasteryDuelEntryButton extends StatelessWidget {
                               ),
                             ),
                           ),
-                          Icon(
-                            LucideIcons.coins,
-                            size: 12.r,
-                            color: coinColor,
-                          ),
+                          VowlCoinIcon(size: 13.r),
                           SizedBox(width: 3.w),
                           Text(
                             '+5',

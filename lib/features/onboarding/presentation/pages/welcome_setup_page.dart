@@ -456,6 +456,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
                                                 controller:
                                                     _nicknameController,
                                                 focusNode: _nicknameFocus,
+                                                autocorrect: false,
                                                 textInputAction:
                                                     TextInputAction.done,
                                                 textCapitalization:
@@ -474,7 +475,7 @@ class _WelcomeSetupPageState extends State<WelcomeSetupPage> {
                                                     ),
                                                   ),
                                                 ],
-                                                maxLength: 30,
+                                                maxLength: 20,
                                                 buildCounter: (
                                                   context, {
                                                   required currentLength,

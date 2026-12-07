@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
@@ -771,6 +772,8 @@ class _UnifiedRewardCard extends StatelessWidget {
     Color color;
     IconData icon;
 
+    bool isCoinReward = false;
+
     if (result.coinsAwarded > 0) {
       text = context.tr(
         'mastery_duel.coins_earned',
@@ -778,7 +781,8 @@ class _UnifiedRewardCard extends StatelessWidget {
         fallback: '+${result.coinsAwarded} Coins Earned',
       );
       color = coinColor;
-      icon = LucideIcons.coins;
+      icon = LucideIcons.sparkles;
+      isCoinReward = true;
     } else if (result.coinsQueued > 0) {
       text = context.tr(
         'mastery_duel.coins_queued',
@@ -786,7 +790,8 @@ class _UnifiedRewardCard extends StatelessWidget {
         fallback: 'Win saved! +${result.coinsQueued} coins will sync online.',
       );
       color = coinColor;
-      icon = LucideIcons.coins;
+      icon = LucideIcons.sparkles;
+      isCoinReward = true;
     } else if (result.dailyCapReached) {
       text = context.tr(
         'mastery_duel.daily_cap_reached',
@@ -828,7 +833,9 @@ class _UnifiedRewardCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 16.r, color: color),
+              isCoinReward
+                  ? VowlCoinIcon.stack(size: 18.r)
+                  : Icon(icon, size: 16.r, color: color),
               SizedBox(width: 6.w),
               Flexible(
                 child: Text(
@@ -967,19 +974,9 @@ class _UnifiedRewardCard extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 5.w),
-                    Icon(
-                      LucideIcons.coins,
-                      size: 14.r,
-                      color: isDoubleWin ? Colors.white : coinColor,
-                      shadows: isDoubleWin
-                          ? const [
-                              Shadow(
-                                color: AppColors.goldShadow,
-                                offset: Offset(0, 1),
-                                blurRadius: 2,
-                              ),
-                            ]
-                          : null,
+                    VowlCoinIcon(
+                      size: 15.r,
+                      color: isDoubleWin ? Colors.white : null,
                     ),
                   ],
                 ),

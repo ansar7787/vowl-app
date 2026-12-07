@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -344,13 +345,7 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(
-                                LucideIcons.coins,
-                                size: 13.r,
-                                color: isDark
-                                    ? AppColors.amber400
-                                    : AppColors.amber600,
-                              ),
+                              VowlCoinIcon(size: 14.r),
                               SizedBox(width: 5.w),
                               Flexible(
                                 child: Text(

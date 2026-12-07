@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/game_confetti.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
@@ -376,7 +377,7 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
 
                       if (widget.coins > 0) ...[
                         _buildRewardRow(
-                          icon: LucideIcons.coins,
+                          iconWidget: VowlCoinIcon.stack(size: 22.r),
                           iconColor: goldInk,
                           title: '+${widget.coins} Quest Coins',
                           subtitle:
@@ -484,12 +485,14 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
   }
 
   Widget _buildRewardRow({
-    required IconData icon,
+    IconData? icon,
+    Widget? iconWidget,
     required Color iconColor,
     required String title,
     required String subtitle,
     required bool isDark,
   }) {
+    assert(icon != null || iconWidget != null);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
       decoration: BoxDecoration(
@@ -507,7 +510,7 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
               color: iconColor.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12.r),
             ),
-            child: Icon(icon, color: iconColor, size: 20.r),
+            child: iconWidget ?? Icon(icon, color: iconColor, size: 20.r),
           ),
           SizedBox(width: 12.w),
           Expanded(

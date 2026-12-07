@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 
@@ -33,7 +34,7 @@ class GlassMapHeader extends StatelessWidget {
       theme.primaryColor,
       isDark: isDark,
     );
-    final coinInk = isDark ? AppColors.emerald400 : AppColors.emerald600;
+    final coinInk = isDark ? AppColors.goldLight : AppColors.goldInk;
     final isAmberGold = theme.category == GameCategory.eliteMastery;
 
     return Padding(
@@ -133,18 +134,14 @@ class GlassMapHeader extends StatelessWidget {
                         vertical: 4.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.emerald500.withValues(alpha: 0.1),
+                        color: AppColors.goldSolid.withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: ExcludeSemantics(
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
-                              Icons.paid_rounded,
-                              color: coinInk,
-                              size: 10.r,
-                            ),
+                            VowlCoinIcon(size: 13.r),
                             SizedBox(width: 4.w),
                             FittedBox(
                               fit: BoxFit.scaleDown,

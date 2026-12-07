@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
@@ -326,11 +327,7 @@ class ArenaRoomActions {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          LucideIcons.coins,
-                          size: 13.r,
-                          color: AppColors.amber500,
-                        ),
+                        VowlCoinIcon(size: 14.r),
                         SizedBox(width: 5.w),
                         Expanded(
                           child: Text(

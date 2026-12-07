@@ -10,6 +10,7 @@ import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/key_shop_bottom_sheet.dart';
 import 'package:vowl/core/presentation/widgets/premium_store_bottom_sheet.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -95,7 +96,6 @@ class _ProfileQuickActionHudState extends State<ProfileQuickActionHud> {
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
     final isVipReady = user.isVipGiftAvailable;
 
-    final emeraldInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
     final amberInk = isDark ? AppColors.goldLight : AppColors.goldInk;
     final amberGraphic = isDark ? AppColors.goldLight : AppColors.goldSolid;
     final flameInk = isDark
@@ -116,8 +116,7 @@ class _ProfileQuickActionHudState extends State<ProfileQuickActionHud> {
                 _triggerSelectionHaptic();
                 context.push(AppRouter.questCoinsRoute);
               },
-              icon: LucideIcons.coins,
-              iconColor: emeraldInk,
+              iconWidget: VowlCoinIcon(size: 17.r),
               label: '${user.coins}',
               labelColor: tokens.textPrimary,
               semanticsLabel: 'Coins: ${user.coins}',
@@ -245,12 +244,14 @@ class _ProfileQuickActionHudState extends State<ProfileQuickActionHud> {
     required BuildContext context,
     required Color borderColor,
     required VoidCallback onTap,
-    required IconData icon,
-    required Color iconColor,
+    IconData? icon,
+    Widget? iconWidget,
+    Color? iconColor,
     required String label,
     required Color labelColor,
     required String semanticsLabel,
   }) {
+    assert(icon != null || iconWidget != null);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
@@ -279,7 +280,7 @@ class _ProfileQuickActionHudState extends State<ProfileQuickActionHud> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, color: iconColor, size: 16.r),
+              iconWidget ?? Icon(icon, color: iconColor, size: 16.r),
               SizedBox(width: 4.5.w),
               Flexible(
                 child: FittedBox(

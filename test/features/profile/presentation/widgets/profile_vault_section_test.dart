@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -89,7 +89,7 @@ void main() {
       // Short 1-line subtitle rich text containing coin icon
       expect(find.textContaining('You both get +100'), findsOneWidget);
       expect(find.textContaining('& 1 Day VIP'), findsOneWidget);
-      expect(find.byIcon(LucideIcons.coins), findsWidgets);
+      expect(find.byType(VowlCoinIcon), findsWidgets);
 
       // Verify old long multi-line copy is NOT present
       expect(find.textContaining('when they join'), findsNothing);

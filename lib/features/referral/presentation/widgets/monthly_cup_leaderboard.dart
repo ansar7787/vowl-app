@@ -6,6 +6,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
 import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/referral/domain/entities/referral_info.dart';
 
@@ -1270,11 +1271,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    LucideIcons.coins,
-                    size: 11.sp,
-                    color: isDark ? AppColors.goldLight : AppColors.goldSolid,
-                  ),
+                  VowlCoinIcon(size: 12.sp),
                   SizedBox(width: 2.w),
                   Text(
                     '+$coinAmount',

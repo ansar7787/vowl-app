@@ -5,6 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/ad_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -423,14 +424,13 @@ class _KeyShopContentState extends State<_KeyShopContent> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        Icon(
-                                          Icons.toll_rounded,
+                                        VowlCoinIcon(
                                           color: Colors.white.withValues(
                                             alpha: userCoins >= cost
                                                 ? 1.0
                                                 : 0.8,
                                           ),
-                                          size: 20.r,
+                                          size: 19.r,
                                         ),
                                         SizedBox(width: 8.w),
                                         Text(

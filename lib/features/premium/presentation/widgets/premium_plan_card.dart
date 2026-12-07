@@ -26,17 +26,34 @@ class PremiumPlanCard extends StatelessWidget {
     this.googlePlayPrice,
   });
 
+  static Color _resolveTagBackground(Color accent) {
+    if (accent.computeLuminance() <= 0.24) return accent;
+    for (var t = 0.14; t <= 0.72; t += 0.08) {
+      final candidate = Color.lerp(accent, Colors.black, t)!;
+      if (candidate.computeLuminance() <= 0.24) return candidate;
+    }
+    return Color.lerp(accent, Colors.black, 0.72)!;
+  }
+
+  static Color _resolveReadableTextAccent(
+    Color accent, {
+    required bool isDark,
+  }) {
+    if (isDark || accent.computeLuminance() <= 0.22) return accent;
+    for (var t = 0.14; t <= 0.60; t += 0.08) {
+      final candidate = Color.lerp(accent, Colors.black, t)!;
+      if (candidate.computeLuminance() <= 0.22) return candidate;
+    }
+    return AppColors.slate900;
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final accentColor = plan.getColorFromHex();
-    final isLightAccent = accentColor.computeLuminance() > 0.18;
-    final textAccent = (!isDark && isLightAccent)
-        ? AppColors.slate900
-        : accentColor;
-    final tagForegroundColor = isLightAccent
-        ? AppColors.slate900
-        : Colors.white;
+    final textAccent = _resolveReadableTextAccent(accentColor, isDark: isDark);
+    final tagBackgroundColor = _resolveTagBackground(accentColor);
+    const tagForegroundColor = Colors.white;
     final isGooglePlay = googlePlayPrice != null;
 
     final currencyFormat = NumberFormat.simpleCurrency(
@@ -170,20 +187,38 @@ class PremiumPlanCard extends StatelessWidget {
                               if (!isGooglePlay) ...[
                                 Builder(
                                   builder: (context) {
-                                    final isYearly =
-                                        plan.days >= 365 ||
-                                        plan.name.toLowerCase().contains(
-                                          'year',
-                                        );
-                                    final chaiSuffix = isYearly
-                                        ? ' • ${context.tr('premium.chai_anchor', fallback: 'Half a cup of chai ☕')}'
-                                        : '';
+                                    final hasMultiMonthBreakdown =
+                                        plan.days >= 90;
+                                    String breakdownSuffix = '';
+                                    if (hasMultiMonthBreakdown) {
+                                      final monthsCount = plan.days >= 360
+                                          ? (plan.days / 30.4375).round().clamp(
+                                              1,
+                                              120,
+                                            )
+                                          : (plan.days / 30.0).round().clamp(
+                                              1,
+                                              120,
+                                            );
+                                      final perMonthFormatted = currencyFormat
+                                          .format(plan.price / monthsCount);
+                                      final rawPerMonth = context.tr(
+                                        'premium.per_month',
+                                        fallback: '/month',
+                                      );
+                                      final perMonthUnit =
+                                          rawPerMonth.startsWith('/')
+                                          ? rawPerMonth
+                                          : '/$rawPerMonth';
+                                      breakdownSuffix =
+                                          ' • $perMonthFormatted$perMonthUnit';
+                                    }
                                     return FittedBox(
                                       fit: BoxFit.scaleDown,
                                       alignment:
                                           AlignmentDirectional.centerStart,
                                       child: Text(
-                                        '$pricePerDayFormatted/${context.tr('premium.per_day', fallback: 'day')}$chaiSuffix',
+                                        '$pricePerDayFormatted/${context.tr('premium.per_day', fallback: 'day')}$breakdownSuffix',
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
                                           color: textAccent,
@@ -289,11 +324,13 @@ class PremiumPlanCard extends StatelessWidget {
                               vertical: 6.h,
                             ),
                             decoration: BoxDecoration(
-                              color: accentColor,
+                              color: tagBackgroundColor,
                               borderRadius: BorderRadius.circular(20.r),
                               boxShadow: [
                                 BoxShadow(
-                                  color: accentColor.withValues(alpha: 0.4),
+                                  color: tagBackgroundColor.withValues(
+                                    alpha: 0.35,
+                                  ),
                                   blurRadius: 8,
                                   offset: const Offset(0, 4),
                                 ),
@@ -307,8 +344,8 @@ class PremiumPlanCard extends StatelessWidget {
                                   fontFamily: 'Outfit',
                                   color: tagForegroundColor,
                                   fontSize: 10.sp,
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 1,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 0.9,
                                 ),
                               ),
                             ),

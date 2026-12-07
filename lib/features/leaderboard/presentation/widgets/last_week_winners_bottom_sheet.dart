@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
 import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -540,8 +541,6 @@ class _LastWeekWinnersBottomSheetState
     final Color accentColor;
     final IconData icon;
     final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
-    final goldGraphic =
-        isDark ? AppColors.goldLight : AppColors.goldSolid;
     final silverInk = isDark ? AppColors.slate200 : AppColors.slate600;
     final bronzeInk = isDark
         ? const Color(0xFFFDBA74)
@@ -673,11 +672,7 @@ class _LastWeekWinnersBottomSheetState
                               ),
                             ),
                           ],
-                          Icon(
-                            LucideIcons.coins,
-                            size: 11.5.sp,
-                            color: goldGraphic,
-                          ),
+                          VowlCoinIcon(size: 12.5.sp),
                           SizedBox(width: 2.w),
                           Text(
                             '+$coins',
@@ -747,11 +742,7 @@ class _LastWeekWinnersBottomSheetState
                                 letterSpacing: 0.3,
                               ),
                             ),
-                            Icon(
-                              LucideIcons.coins,
-                              size: 12.5.sp,
-                              color: const Color(0xFFFDE68A),
-                            ),
+                            VowlCoinIcon(size: 14.sp),
                             SizedBox(width: 2.w),
                             Text(
                               '+$coins)',
@@ -806,11 +797,7 @@ class _LastWeekWinnersBottomSheetState
                         ),
                       ),
                     ],
-                    Icon(
-                      LucideIcons.coins,
-                      size: 12.sp,
-                      color: liveInk,
-                    ),
+                    VowlCoinIcon(size: 13.sp),
                     SizedBox(width: 2.w),
                     Text(
                       '+$coins',
@@ -849,8 +836,6 @@ class _LastWeekWinnersBottomSheetState
     final IconData rankIcon;
     final bool isPodium = rank <= 3;
     final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
-    final goldGraphic =
-        isDark ? AppColors.goldLight : AppColors.goldSolid;
     final flameInk = isDark
         ? const Color(0xFFFB923C)
         : const Color(0xFFEA580C);
@@ -1079,11 +1064,7 @@ class _LastWeekWinnersBottomSheetState
                       ),
                     ),
                   ],
-                  Icon(
-                    LucideIcons.coins,
-                    size: 11.5.sp,
-                    color: goldGraphic,
-                  ),
+                  VowlCoinIcon(size: 12.5.sp),
                   SizedBox(width: 2.w),
                   Text(
                     '+${WeeklyLeagueRewardHelper.getCoins(rank)}',
@@ -1299,13 +1280,7 @@ class _LastWeekWinnersBottomSheetState
                       ),
                     ),
                   ],
-                  Icon(
-                    LucideIcons.coins,
-                    size: 11.5.sp,
-                    color: isDark
-                        ? AppColors.goldLight
-                        : AppColors.goldSolid,
-                  ),
+                  VowlCoinIcon(size: 12.5.sp),
                   SizedBox(width: 2.w),
                   Text(
                     '+$coins',

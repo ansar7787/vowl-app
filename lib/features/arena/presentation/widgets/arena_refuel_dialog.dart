@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
 
@@ -110,11 +111,7 @@ class ArenaRefuelDialog extends StatelessWidget {
                     ),
                   ),
                   child: Center(
-                    child: Icon(
-                      LucideIcons.coins,
-                      size: 24.r,
-                      color: isDark ? AppColors.goldLight : AppColors.goldSolid,
-                    ),
+                    child: VowlCoinIcon.stack(size: 26.r),
                   ),
                 ),
               ),

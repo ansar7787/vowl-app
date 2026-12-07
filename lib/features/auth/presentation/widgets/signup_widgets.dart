@@ -45,7 +45,10 @@ class SignUpNameInput extends StatelessWidget {
             key: fieldKey,
             initialValue: PreAuthOnboardingCache.userNicknameCached?.trim(),
             focusNode: focusNode,
-            maxLength: 30,
+            autocorrect: false,
+            maxLength: 20,
+            onTapOutside: (_) =>
+                FocusManager.instance.primaryFocus?.unfocus(),
             buildCounter:
                 (
                   context, {

@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -609,21 +609,21 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
     }
   }
 
-  IconData _getIconFromName(String iconName) {
+  Widget _buildPackIcon(String iconName, Color iconTint) {
     switch (iconName) {
       case 'monetization_on_rounded':
       case 'coins':
-        return LucideIcons.coins;
+        return VowlCoinIcon.stack(size: 34.r, showShadow: true);
       case 'explore_rounded':
-        return Icons.explore_rounded;
+        return Icon(Icons.explore_rounded, color: iconTint, size: 32.r);
       case 'diamond_rounded':
-        return Icons.diamond_rounded;
+        return Icon(Icons.diamond_rounded, color: iconTint, size: 32.r);
       case 'shopping_bag_rounded':
-        return Icons.shopping_bag_rounded;
+        return Icon(Icons.shopping_bag_rounded, color: iconTint, size: 32.r);
       case 'card_giftcard_rounded':
-        return Icons.card_giftcard_rounded;
+        return Icon(Icons.card_giftcard_rounded, color: iconTint, size: 32.r);
       default:
-        return LucideIcons.coins;
+        return VowlCoinIcon.stack(size: 34.r, showShadow: true);
     }
   }
 
@@ -1395,11 +1395,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                           borderRadius: BorderRadius.circular(16.r),
                         ),
                         child: Center(
-                          child: Icon(
-                            _getIconFromName(pack.iconName),
-                            color: iconTint,
-                            size: 32.r,
-                          ),
+                          child: _buildPackIcon(pack.iconName, iconTint),
                         ),
                       ),
                       SizedBox(width: 16.w),
@@ -1423,13 +1419,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                             SizedBox(height: 6.h),
                             Row(
                               children: [
-                                Icon(
-                                  LucideIcons.coins,
-                                  color: isDark
-                                      ? AppColors.goldLight
-                                      : AppColors.goldSolid,
-                                  size: 14.r,
-                                ),
+                                VowlCoinIcon(size: 15.r),
                                 SizedBox(width: 4.w),
                                 Text(
                                   NumberFormat('#,###').format(pack.coins),

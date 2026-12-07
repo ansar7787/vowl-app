@@ -9,6 +9,7 @@ import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/ad_service.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
@@ -274,15 +275,15 @@ class _ArenaDeepLinkResolverScreenState
                       shape: BoxShape.circle,
                     ),
                     child: Center(
-                      child: Icon(
-                        _isCoinRefuelNeeded
-                            ? LucideIcons.coins
-                            : (_errorMessage != null
+                      child: _isCoinRefuelNeeded
+                          ? VowlCoinIcon.stack(size: 32.sp, showShadow: true)
+                          : Icon(
+                              _errorMessage != null
                                   ? LucideIcons.alertCircle
-                                  : LucideIcons.swords),
-                        size: 30.sp,
-                        color: Colors.white,
-                      ),
+                                  : LucideIcons.swords,
+                              size: 30.sp,
+                              color: Colors.white,
+                            ),
                     ),
                   ),
                   SizedBox(height: 20.h),

@@ -3,7 +3,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/constants/badge_constants.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
@@ -11,6 +10,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/ad_reward_card.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
@@ -192,21 +192,15 @@ class AdventureLevelScreen extends StatelessWidget {
                                   vertical: 4.h,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(
-                                    0xFF10B981,
-                                  ).withValues(alpha: 0.15),
+                                  color: AppColors.goldSolid.withValues(
+                                    alpha: 0.14,
+                                  ),
                                   borderRadius: BorderRadius.circular(12.r),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(
-                                      LucideIcons.coins,
-                                      color: isDark
-                                          ? AppColors.emerald400
-                                          : AppColors.emerald600,
-                                      size: 14.r,
-                                    ),
+                                    VowlCoinIcon(size: 15.r),
                                     SizedBox(width: 4.w),
                                     Text(
                                       '${user.coins}',
@@ -215,8 +209,8 @@ class AdventureLevelScreen extends StatelessWidget {
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w800,
                                         color: isDark
-                                            ? AppColors.emerald400
-                                            : const Color(0xFF047857),
+                                            ? AppColors.goldLight
+                                            : AppColors.goldInk,
                                       ),
                                     ),
                                   ],

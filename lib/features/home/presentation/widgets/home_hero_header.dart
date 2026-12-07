@@ -2,14 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
-import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
@@ -113,7 +112,7 @@ class HomeHeroHeader extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // ── 1. AVATAR WITH XP HALO RING & BUDDY PIN ───────────────
+          // ── 1. AVATAR WITH XP HALO RING ──────────────────────────
           _buildAvatarWithHalo(
             context,
             isDark: isDark,
@@ -347,13 +346,6 @@ class HomeHeroHeader extends StatelessWidget {
             ),
           ),
 
-          // Docked Companion / Buddy Pin (Top-Left) -> opens Mascot
-          PositionedDirectional(
-            start: -5.w,
-            top: -5.h,
-            child: _buildBuddyPin(context, isDark: isDark),
-          ),
-
           // Docked Level Badge (Bottom-Right) -> opens Profile
           PositionedDirectional(
             end: -2.w,
@@ -410,57 +402,6 @@ class HomeHeroHeader extends StatelessWidget {
     );
   }
 
-  /// Docked companion mascot pin displaying the user's active buddy and equipped accessory.
-  Widget _buildBuddyPin(BuildContext context, {required bool isDark}) {
-    final mascotId = user.vowlMascot ?? 'vowl_prime';
-    final equipped = user.effectiveEquippedAccessories;
-    final mascotName = VowlAssets.resolveBuddyDisplayName(
-      mascotId,
-      customNickname: user.getBuddyNickname(mascotId),
-      context: context,
-    );
-    final accessoryNames = equipped.values
-        .map((id) => VowlAssets.getAccessoryName(id, context: context))
-        .join(', ');
-    final displayLabel = accessoryNames.isNotEmpty
-        ? '$mascotName ($accessoryNames)'
-        : mascotName;
-
-    return Semantics(
-      button: true,
-      label: context.tr(
-        'home.mascot_semantics_label',
-        fallback: 'Companion mascot: {0}',
-        args: [displayLabel],
-      ),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          _triggerHaptic();
-          context.push(AppRouter.vowlMascotRoute);
-        },
-        child: Container(
-          // Generous hit target padding for ergonomics
-          padding: EdgeInsets.all(4.r),
-          color: Colors.transparent,
-          child: VowlBuddyBadge(
-            size: 27.r,
-            mascotSize: 18.5.r,
-            mascotId: mascotId,
-            equippedAccessories: equipped,
-            animate: false,
-            border: Border.all(
-              color: context.isMidnight
-                  ? Colors.black
-                  : (isDark ? AppColors.slate950 : Colors.white),
-              width: 1.8.r,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   /// Unified Linear-style Trio-HUD glass capsule displaying Streak, Coins, and 1-tap Translate.
   Widget _buildTrioMetricHud(
     BuildContext context, {
@@ -474,8 +415,6 @@ class HomeHeroHeader extends StatelessWidget {
         ? const Color(0xFFFB923C)
         : const Color(0xFFEA580C);
     final streakTextColor = tokens.textPrimary;
-    final goldIconColor =
-        isDark ? AppColors.gold : AppColors.goldSolid;
     final goldTextColor = isDark ? AppColors.gold : tokens.textPrimary;
     final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
     final capsuleBg = isMidnight
@@ -584,11 +523,7 @@ class HomeHeroHeader extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        LucideIcons.coins,
-                        size: 15.r,
-                        color: goldIconColor,
-                      ),
+                      VowlCoinIcon(size: 16.r),
                       SizedBox(width: 4.w),
                       AnimatedSwitcher(
                         duration: reduceMotion

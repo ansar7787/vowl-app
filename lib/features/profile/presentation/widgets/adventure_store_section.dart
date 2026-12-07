@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
@@ -135,13 +135,7 @@ class AdventureStoreSection extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          LucideIcons.coins,
-                          size: 14.r,
-                          color: isDark
-                              ? AppColors.goldLight
-                              : AppColors.goldSolid,
-                        ),
+                        VowlCoinIcon(size: 15.r),
                         SizedBox(width: 4.r),
                         Text(
                           NumberFormat('#,###').format(user.coins),
@@ -426,11 +420,7 @@ class AdventureStoreSection extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    LucideIcons.coins,
-                    size: 20.r,
-                    color: isDark ? AppColors.goldLight : AppColors.goldSolid,
-                  ),
+                  VowlCoinIcon.stack(size: 22.r),
                   SizedBox(width: 6.r),
                   Text(
                     NumberFormat('#,###').format(cost),

@@ -13,6 +13,7 @@ import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
@@ -451,13 +452,7 @@ class _MasteryDuelHubPageState extends State<MasteryDuelHubPage> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(
-                                  LucideIcons.coins,
-                                  size: 13.r,
-                                  color: isDark
-                                      ? AppColors.goldLight
-                                      : AppColors.goldSolid,
-                                ),
+                                VowlCoinIcon(size: 14.r),
                                 SizedBox(width: 5.w),
                                 Text(
                                   context.tr(
@@ -550,11 +545,7 @@ class _MasteryDuelHubPageState extends State<MasteryDuelHubPage> {
             ),
             child: Row(
               children: [
-                Icon(
-                  LucideIcons.coins,
-                  size: 16.r,
-                  color: isDark ? AppColors.goldLight : AppColors.goldSolid,
-                ),
+                VowlCoinIcon.stack(size: 18.r),
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/ad_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -166,16 +166,12 @@ class _AdRewardCardState extends State<AdRewardCard> {
                           Container(
                             padding: EdgeInsets.all(6.r),
                             decoration: BoxDecoration(
-                              color: const Color(
-                                0xFF10B981,
-                              ).withValues(alpha: 0.1),
+                              color: AppColors.goldSolid.withValues(
+                                alpha: 0.14,
+                              ),
                               shape: BoxShape.circle,
                             ),
-                            child: Icon(
-                              LucideIcons.coins,
-                              color: AppColors.emerald500,
-                              size: 16.r,
-                            ),
+                            child: VowlCoinIcon.stack(size: 18.r),
                           ),
                           SizedBox(width: 8.w),
                           Flexible(

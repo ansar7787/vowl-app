@@ -8,12 +8,12 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/buddy_rename_dialog.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -648,11 +648,7 @@ class _HatchingPageState extends State<HatchingPage> {
                   ),
                 ),
                 SizedBox(width: 4.w),
-                Icon(
-                  LucideIcons.coins,
-                  size: 14.r,
-                  color: isDark ? AppColors.gold : AppColors.amber600,
-                ),
+                VowlCoinIcon(size: 15.r),
               ],
             ),
           ),

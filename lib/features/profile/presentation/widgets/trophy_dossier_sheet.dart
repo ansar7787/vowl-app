@@ -6,6 +6,7 @@ import 'package:haptic_feedback/haptic_feedback.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/game_confetti.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
@@ -541,7 +542,7 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
                                 child: _buildBountyPill(
                                   label: 'COIN REWARD',
                                   value: '+${widget.metadata.coinReward} Coins',
-                                  icon: LucideIcons.coins,
+                                  iconWidget: VowlCoinIcon(size: 15.r),
                                   color: isDark
                                       ? AppColors.goldLight
                                       : AppColors.goldInk,
@@ -880,11 +881,13 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
   Widget _buildBountyPill({
     required String label,
     required String value,
-    required IconData icon,
+    IconData? icon,
+    Widget? iconWidget,
     required Color color,
     required bool isDark,
     required Color borderColor,
   }) {
+    assert(icon != null || iconWidget != null);
     return Container(
       padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 10.w),
       decoration: BoxDecoration(
@@ -897,7 +900,7 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 14.r, color: color),
+          iconWidget ?? Icon(icon, size: 14.r, color: color),
           SizedBox(width: 6.w),
           Expanded(
             child: Column(

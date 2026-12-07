@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/theme_cubit.dart';
 import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
@@ -174,7 +174,7 @@ void main() {
 
       expect(find.text('Save Pip & your progress!'), findsOneWidget);
       expect(find.text('Advanced Level'), findsOneWidget);
-      expect(find.byIcon(LucideIcons.coins), findsOneWidget);
+      expect(find.byType(VowlCoinIcon), findsOneWidget);
       expect(find.text('Starter 100'), findsOneWidget);
       expect(find.textContaining('Match'), findsNothing);
       expect(find.textContaining('·'), findsNothing);

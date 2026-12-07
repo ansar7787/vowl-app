@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
@@ -88,7 +89,6 @@ class _WeeklyLeagueRewardHomeCardState
         : '$placeLabel · ';
 
     final accentColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
-    final coinColor = isDark ? AppColors.amber400 : AppColors.amber500;
     final IconData icon = switch (rank) {
       1 => LucideIcons.trophy,
       2 => LucideIcons.medal,
@@ -169,11 +169,7 @@ class _WeeklyLeagueRewardHomeCardState
                               color: tokens.textSecondary,
                             ),
                           ),
-                          Icon(
-                            LucideIcons.coins,
-                            size: 12.sp,
-                            color: coinColor,
-                          ),
+                          VowlCoinIcon(size: 13.sp),
                           SizedBox(width: 3.w),
                           Text(
                             '$coins',

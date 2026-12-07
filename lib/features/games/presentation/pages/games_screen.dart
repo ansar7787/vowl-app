@@ -18,6 +18,7 @@ import 'package:vowl/features/arena/presentation/widgets/arena_rank_badge.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
 import 'package:vowl/core/utils/game_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -226,8 +227,6 @@ class _GamesAppBar extends StatelessWidget {
     final hubIconColor = isDark
         ? const Color(0xFF60A5FA)
         : const Color(0xFF1D4ED8);
-    final coinIconColor =
-        isDark ? AppColors.goldLight : AppColors.goldSolid;
     final streakIconColor = isDark
         ? const Color(0xFFFB923C)
         : const Color(0xFFEA580C);
@@ -332,11 +331,7 @@ class _GamesAppBar extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            LucideIcons.coins,
-                            color: coinIconColor,
-                            size: 14.r,
-                          ),
+                          VowlCoinIcon(size: 15.r),
                           SizedBox(width: 5.w),
                           Text(
                             '${user.coins}',
@@ -1086,13 +1081,7 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                                             ),
                                           ),
                                           SizedBox(width: 3.w),
-                                          Icon(
-                                            LucideIcons.coins,
-                                            size: 11.sp,
-                                            color: widget.isDark
-                                                ? AppColors.goldLight
-                                                : AppColors.goldSolid,
-                                          ),
+                                          VowlCoinIcon(size: 12.sp),
                                           Text(
                                             ' +5 XP',
                                             style: TextStyle(
@@ -1182,11 +1171,7 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                                                 ),
                                               ),
                                               SizedBox(width: 4.w),
-                                              Icon(
-                                                LucideIcons.coins,
-                                                size: 12.r,
-                                                color: AppColors.gold,
-                                              ),
+                                              VowlCoinIcon(size: 13.r),
                                             ],
                                           ),
                                         ),

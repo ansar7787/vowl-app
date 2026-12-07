@@ -10,6 +10,7 @@ import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 
 /// A single streak milestone: the day count it unlocks at, and its reward.
@@ -366,13 +367,10 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(
-                                      LucideIcons.coins,
-                                      size: 12.sp,
+                                    VowlCoinIcon(
+                                      size: 13.sp,
                                       color: isReached
-                                          ? (isDark
-                                                ? AppColors.goldLight
-                                                : AppColors.goldSolid)
+                                          ? null
                                           : (isDark
                                                 ? AppColors.slate400
                                                 : AppColors.slate600),

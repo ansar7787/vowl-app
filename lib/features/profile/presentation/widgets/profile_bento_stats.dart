@@ -4,12 +4,12 @@ import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
@@ -49,7 +49,6 @@ class ProfileBentoStats extends StatelessWidget {
     final violetInk = isDark
         ? const Color(0xFF9366FF)
         : const Color(0xFF6D28D9);
-    final emeraldInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
     final crimsonInk = isDark
         ? const Color(0xFFFA6464)
         : const Color(0xFFDC2626);
@@ -88,8 +87,8 @@ class ProfileBentoStats extends StatelessWidget {
                   fallback: 'Vowl Treasury',
                 ),
                 value: '${user.coins}',
-                icon: LucideIcons.coins,
-                color: emeraldInk,
+                iconWidget: VowlCoinIcon.stack(size: 26.r),
+                color: isDark ? AppColors.goldLight : AppColors.goldInk,
                 onTap: () {
                   _triggerSelectionHaptic();
                   context.push(AppRouter.questCoinsRoute);
@@ -343,14 +342,16 @@ class _BentoWideCard extends StatelessWidget {
 class _StatPod extends StatelessWidget {
   final String title;
   final String value;
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
   final Color color;
   final VoidCallback onTap;
 
   const _StatPod({
     required this.title,
     required this.value,
-    required this.icon,
+    this.icon,
+    this.iconWidget,
     required this.color,
     required this.onTap,
   });
@@ -390,7 +391,7 @@ class _StatPod extends StatelessWidget {
                     color: color.withValues(alpha: 0.15),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(icon, color: color, size: 24.r),
+                  child: iconWidget ?? Icon(icon, color: color, size: 24.r),
                 ),
                 SizedBox(height: 12.h),
                 AutoSizeText(

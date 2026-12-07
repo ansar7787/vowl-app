@@ -770,8 +770,12 @@ class _EditNameSheetContent extends StatefulWidget {
 }
 
 class _EditNameSheetContentState extends State<_EditNameSheetContent> {
+  static const int _minNameLength = 2;
+  static const int _maxNameLength = 20;
+
   late final TextEditingController _nameController;
   late final FocusNode _focusNode;
+  String? _errorText;
 
   @override
   void initState() {
@@ -793,13 +797,43 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
     super.dispose();
   }
 
+  void _submitName() {
+    final normalized = _nameController.text
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    final newName = normalized.characters.length > _maxNameLength
+        ? normalized.characters.take(_maxNameLength).toString().trimRight()
+        : normalized;
+
+    if (newName.characters.length < _minNameLength) {
+      setState(() {
+        _errorText = context.tr(
+          'auth.validation_name_too_short',
+          fallback: 'Name is too short',
+        );
+      });
+      return;
+    }
+
+    if (newName != widget.currentName.trim()) {
+      context.read<ProfileBloc>().add(
+        ProfileUpdateDisplayNameRequested(newName),
+      );
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+    Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight = AppTheme.isMidnight(context);
 
-    return Container(
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+      child: Container(
       padding: EdgeInsets.only(
         bottom: math.max(
           MediaQuery.viewInsetsOf(context).bottom,
@@ -862,49 +896,136 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
                     ),
                   ),
                   SizedBox(height: 24.h),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.05)
-                          : Colors.black.withValues(alpha: 0.04),
-                      borderRadius: BorderRadius.circular(20.r),
-                      border: Border.all(color: tokens.border),
-                    ),
-                    child: TextField(
-                      controller: _nameController,
-                      focusNode: _focusNode,
-                      maxLength: 30,
-                      textCapitalization: TextCapitalization.words,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(
-                          RegExp(r"[\p{L}\s\-']", unicode: true),
-                        ),
-                      ],
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 17.sp,
-                        fontWeight: FontWeight.w600,
-                        color: tokens.textPrimary,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: context.tr(
-                          'profile.enter_new_name_hint',
-                          fallback: 'Enter new name',
-                        ),
-                        hintStyle: TextStyle(
-                          fontFamily: 'Outfit',
-                          color: tokens.textSecondary,
-                        ),
-                        border: InputBorder.none,
-                        counterText: '',
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: 20.w,
-                          vertical: 18.h,
-                        ),
-                      ),
-                    ),
+                  ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _nameController,
+                    builder: (context, value, _) {
+                      final charCount = value.text.characters.length;
+                      final isAtLimit = charCount >= _maxNameLength;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? Colors.white.withValues(alpha: 0.05)
+                                  : Colors.black.withValues(alpha: 0.04),
+                              borderRadius: BorderRadius.circular(20.r),
+                              border: Border.all(
+                                color: _errorText != null
+                                    ? AppColors.rose500
+                                    : tokens.border,
+                              ),
+                            ),
+                            child: TextField(
+                              controller: _nameController,
+                              focusNode: _focusNode,
+                              autocorrect: false,
+                              enableSuggestions: true,
+                              keyboardType: TextInputType.name,
+                              autofillHints: const [AutofillHints.name],
+                              textInputAction: TextInputAction.done,
+                              maxLength: _maxNameLength,
+                              maxLengthEnforcement:
+                                  MaxLengthEnforcement.enforced,
+                              textCapitalization: TextCapitalization.words,
+                              onTapOutside: (_) =>
+                                  FocusManager.instance.primaryFocus?.unfocus(),
+                              onChanged: (_) {
+                                if (_errorText != null) {
+                                  setState(() => _errorText = null);
+                                }
+                              },
+                              onSubmitted: (_) => _submitName(),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.allow(
+                                  RegExp(r"[\p{L}\s\-']", unicode: true),
+                                ),
+                              ],
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.w600,
+                                color: tokens.textPrimary,
+                              ),
+                              decoration: InputDecoration(
+                                hintText: context.tr(
+                                  'profile.enter_new_name_hint',
+                                  fallback: 'Enter new name',
+                                ),
+                                hintStyle: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  color: tokens.textSecondary,
+                                ),
+                                suffixIcon: value.text.isNotEmpty
+                                    ? IconButton(
+                                        tooltip: context.tr(
+                                          'common.clear',
+                                          fallback: 'Clear',
+                                        ),
+                                        icon: Icon(
+                                          Icons.close_rounded,
+                                          size: 18.r,
+                                          color: tokens.textSecondary,
+                                        ),
+                                        onPressed: () {
+                                          _nameController.clear();
+                                          if (_errorText != null) {
+                                            setState(() => _errorText = null);
+                                          }
+                                        },
+                                      )
+                                    : null,
+                                border: InputBorder.none,
+                                counterText: '',
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 20.w,
+                                  vertical: 18.h,
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 8.h),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 6.w),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: _errorText != null
+                                      ? Text(
+                                          _errorText!,
+                                          style: TextStyle(
+                                            fontFamily: 'Outfit',
+                                            fontSize: 12.sp,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.rose500,
+                                          ),
+                                        )
+                                      : const SizedBox.shrink(),
+                                ),
+                                Text(
+                                  '$charCount/$_maxNameLength',
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w700,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                    color: (_errorText != null || isAtLimit)
+                                        ? (isDark
+                                              ? AppColors.amber400
+                                              : AppColors.amber600)
+                                        : tokens.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
-                  SizedBox(height: 24.h),
+                  SizedBox(height: 20.h),
                   Semantics(
                     button: true,
                     label: context.tr(
@@ -912,18 +1033,7 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
                       fallback: 'Save Changes',
                     ),
                     child: ScaleButton(
-                      onTap: () {
-                        final newName = _nameController.text
-                            .replaceAll(RegExp(r'\s+'), ' ')
-                            .trim();
-                        if (newName.length >= 2 &&
-                            newName != widget.currentName.trim()) {
-                          context.read<ProfileBloc>().add(
-                            ProfileUpdateDisplayNameRequested(newName),
-                          );
-                        }
-                        Navigator.pop(context);
-                      },
+                      onTap: _submitName,
                       child: Container(
                         width: double.infinity,
                         padding: EdgeInsets.symmetric(vertical: 16.h),
@@ -966,6 +1076,7 @@ class _EditNameSheetContentState extends State<_EditNameSheetContent> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

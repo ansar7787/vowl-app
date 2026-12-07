@@ -4,13 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/buddy_rename_dialog.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -367,7 +367,7 @@ void main() {
 
           expect(find.text('Luna'), findsOneWidget);
           expect(find.text('Intermediate Level'), findsOneWidget);
-          expect(find.byIcon(LucideIcons.coins), findsOneWidget);
+          expect(find.byType(VowlCoinIcon), findsOneWidget);
           expect(find.text('Starter 75'), findsOneWidget);
           expect(find.textContaining('Match'), findsNothing);
           expect(find.text('Save Luna & Start'), findsOneWidget);

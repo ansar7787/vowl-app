@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/coin_ledger_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_match_record.dart';
@@ -387,11 +388,7 @@ class _ArenaLedgerMatchCardState extends State<ArenaLedgerMatchCard> {
                     children: [
                       Row(
                         children: [
-                          Icon(
-                            LucideIcons.coins,
-                            size: 12.r,
-                            color: AppColors.indigo500,
-                          ),
+                          VowlCoinIcon(size: 13.r),
                           SizedBox(width: 6.w),
                           Expanded(
                             child: Text(

@@ -10,6 +10,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/features/leaderboard/domain/utils/weekly_league_reward_helper.dart';
 import 'package:vowl/features/leaderboard/presentation/widgets/last_week_winners_bottom_sheet.dart';
 
@@ -548,11 +549,7 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                                       color: textSecondary,
                                     ),
                                   ),
-                                  Icon(
-                                    LucideIcons.coins,
-                                    size: 12.sp,
-                                    color: goldGraphic,
-                                  ),
+                                  VowlCoinIcon(size: 13.sp),
                                   SizedBox(width: 3.w),
                                   Text(
                                     '$coins',
@@ -714,13 +711,7 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  LucideIcons.coins,
-                  size: 11.5.sp,
-                  color: isDark
-                      ? AppColors.goldLight
-                      : AppColors.goldSolid,
-                ),
+                VowlCoinIcon(size: 12.5.sp),
                 SizedBox(width: 2.w),
                 Text(
                   '+$coinAmount',

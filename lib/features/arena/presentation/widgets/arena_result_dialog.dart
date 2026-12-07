@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/game_confetti.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
@@ -491,11 +492,7 @@ class ArenaResultDialog extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(
-                          LucideIcons.coins,
-                          size: 14.sp,
-                          color: AppColors.amber500,
-                        ),
+                        VowlCoinIcon(size: 15.sp),
                         SizedBox(width: 6.w),
                         Expanded(
                           child: Text(

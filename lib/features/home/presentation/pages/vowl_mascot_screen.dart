@@ -7,7 +7,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
@@ -15,6 +14,7 @@ import 'package:vowl/core/presentation/widgets/buddy_rename_dialog.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -498,8 +498,8 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(LucideIcons.coins, color: primaryColor, size: 12.r),
-              SizedBox(width: 2.w),
+              VowlCoinIcon(size: 13.r),
+              SizedBox(width: 4.w),
               Text(
                 NumberFormat.decimalPattern().format(user.coins),
                 style: TextStyle(
@@ -847,17 +847,20 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                             child: Row(
                               children: [
                                 Flexible(
-                                  child: Text(
-                                    buddyName.toUpperCase(),
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 18.sp,
-                                      fontWeight: FontWeight.w900,
-                                      color: textColor,
-                                      letterSpacing: 0.8,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: Text(
+                                      buddyName.toUpperCase(),
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 18.sp,
+                                        fontWeight: FontWeight.w900,
+                                        color: textColor,
+                                        letterSpacing: 0.8,
+                                      ),
+                                      maxLines: 1,
                                     ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                                 SizedBox(width: 8.w),
@@ -1496,23 +1499,25 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                 children: [
                   Expanded(child: Center(child: avatar)),
                   SizedBox(height: 6.h),
-                  AutoSizeText(
-                    name.toUpperCase(),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w900,
-                      color: isSelected
-                          ? (isDark ? Colors.white : primaryColor)
-                          : (!isOwned && !canAfford)
-                          ? (isDark ? AppColors.slate400 : AppColors.slate500)
-                          : textColor,
-                      letterSpacing: 0.5,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.center,
+                    child: Text(
+                      name.toUpperCase(),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w900,
+                        color: isSelected
+                            ? (isDark ? Colors.white : primaryColor)
+                            : (!isOwned && !canAfford)
+                            ? (isDark ? AppColors.slate400 : AppColors.slate500)
+                            : textColor,
+                        letterSpacing: 0.5,
+                      ),
+                      maxLines: 1,
                     ),
-                    maxLines: 1,
-                    minFontSize: 8,
-                    overflow: TextOverflow.ellipsis,
                   ),
                   SizedBox(height: 2.h),
                   AutoSizeText(
@@ -1636,19 +1641,15 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(
-                                    canAfford
-                                        ? LucideIcons.coins
-                                        : Icons.lock_rounded,
-                                    color: canAfford
-                                        ? (isDark
-                                              ? AppColors.indigo400
-                                              : primaryColor)
-                                        : (isDark
+                                  canAfford
+                                      ? VowlCoinIcon(size: 12.r)
+                                      : Icon(
+                                          Icons.lock_rounded,
+                                          color: isDark
                                               ? AppColors.slate400
-                                              : Colors.grey),
-                                    size: 11.r,
-                                  ),
+                                              : Colors.grey,
+                                          size: 11.r,
+                                        ),
                                   SizedBox(width: 4.w),
                                   Flexible(
                                     child: AutoSizeText(
@@ -1810,16 +1811,19 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                             overflow: TextOverflow.ellipsis,
                           ),
                           SizedBox(height: 2.h),
-                          Text(
-                            mascotName,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.w900,
-                              color: textColor,
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              mascotName,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.w900,
+                                color: textColor,
+                              ),
+                              maxLines: 1,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                           ),
                           SizedBox(height: 2.h),
                           Text(
@@ -2111,7 +2115,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                                   );
                                 }
                               },
-                        icon: LucideIcons.coins,
+                        iconWidget: VowlCoinIcon(size: 15.r),
                         primaryColor: primaryColor,
                       ),
               ),
@@ -2137,6 +2141,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     required Color textColor,
     required VoidCallback? onTap,
     IconData? icon,
+    Widget? iconWidget,
     required Color primaryColor,
     bool isLoading = false,
   }) {
@@ -2160,7 +2165,10 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (icon != null) ...[
+                  if (iconWidget != null) ...[
+                    iconWidget,
+                    SizedBox(width: 4.w),
+                  ] else if (icon != null) ...[
                     Icon(icon, size: 14.r, color: textColor),
                     SizedBox(width: 2.w),
                   ],

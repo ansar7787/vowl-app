@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -292,11 +293,7 @@ class _SnapQuizDialogState extends State<SnapQuizDialog> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                LucideIcons.coins,
-                size: 20.r,
-                color: isDark ? AppColors.goldLight : AppColors.goldSolid,
-              ),
+              VowlCoinIcon.stack(size: 22.r),
               SizedBox(width: 8.w),
               Text(
                 context.tr(

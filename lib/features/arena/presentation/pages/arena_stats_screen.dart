@@ -7,6 +7,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
@@ -394,11 +395,7 @@ class _ArenaAppBar extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  LucideIcons.coins,
-                  size: 14.sp,
-                  color: isDark ? AppColors.goldLight : AppColors.goldSolid,
-                ),
+                VowlCoinIcon(size: 15.sp),
                 SizedBox(width: 5.w),
                 Text(
                   '$coins',
@@ -1497,11 +1494,7 @@ class _PlayArenaDockState extends State<_PlayArenaDock> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
-                              LucideIcons.coins,
-                              size: 10.5.r,
-                              color: AppColors.amber400,
-                            ),
+                            VowlCoinIcon(size: 12.r),
                             SizedBox(width: 3.w),
                             Text(
                               '30',

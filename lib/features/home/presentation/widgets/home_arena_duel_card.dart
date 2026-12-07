@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -32,8 +33,6 @@ class HomeArenaDuelCard extends StatelessWidget {
     final isDark = context.isDark;
     final isMidnight = context.isMidnight;
     final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
-    final coinIconColor =
-        isDark ? AppColors.goldLight : AppColors.goldSolid;
     final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
 
     final borderColor = isMidnight
@@ -188,8 +187,7 @@ class HomeArenaDuelCard extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         _MetaPill(
-                          icon: LucideIcons.coins,
-                          iconColor: coinIconColor,
+                          iconWidget: VowlCoinIcon(size: 13.r),
                           text: stakesText,
                           textColor: isDark
                               ? AppColors.slate200
@@ -278,16 +276,14 @@ class HomeArenaDuelCard extends StatelessWidget {
 }
 
 class _MetaPill extends StatelessWidget {
-  final IconData? icon;
-  final Color? iconColor;
+  final Widget? iconWidget;
   final String text;
   final Color textColor;
   final Color backgroundColor;
   final Color borderColor;
 
   const _MetaPill({
-    this.icon,
-    this.iconColor,
+    this.iconWidget,
     required this.text,
     required this.textColor,
     required this.backgroundColor,
@@ -306,8 +302,8 @@ class _MetaPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[
-            Icon(icon, size: 12.5.r, color: iconColor ?? textColor),
+          if (iconWidget != null) ...[
+            iconWidget!,
             SizedBox(width: 4.w),
           ],
           Flexible(

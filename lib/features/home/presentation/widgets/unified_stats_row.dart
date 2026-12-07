@@ -2,12 +2,12 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
@@ -116,9 +116,8 @@ class UnifiedStatsRow extends StatelessWidget {
                 context,
                 label: context.tr('home.coins', fallback: 'COINS'),
                 value: _formatNumber(currentUser.coins),
-                icon: LucideIcons.coins,
-                color: isDark ? AppColors.emerald400 : AppColors.emerald600,
-                haloColor: AppColors.emerald500,
+                iconWidget: VowlCoinIcon(size: 17.r),
+                haloColor: AppColors.goldSolid,
                 route: AppRouter.questCoinsRoute,
               ),
             ),

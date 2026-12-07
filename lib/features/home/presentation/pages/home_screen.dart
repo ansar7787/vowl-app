@@ -12,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:haptic_feedback/haptic_feedback.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
@@ -27,6 +26,7 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
 import 'package:vowl/features/home/presentation/widgets/bento_arena.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/features/home/presentation/widgets/home_hero_header.dart';
 import 'package:vowl/features/home/presentation/widgets/continue_learning_card.dart';
 import 'package:vowl/features/home/presentation/widgets/inline_notification_card.dart';
@@ -738,35 +738,7 @@ class _HomeFloatingCoinState extends State<_HomeFloatingCoin>
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _controller,
-      child: Container(
-        width: 26.r,
-        height: 26.r,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            colors: [Color(0xFFFFDF00), Color(0xFFF59E0B)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.amber500.withValues(alpha: 0.45),
-              blurRadius: 8.r,
-            ),
-          ],
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.9),
-            width: 1.5.r,
-          ),
-        ),
-        child: Center(
-          child: Icon(
-            LucideIcons.coins,
-            color: Colors.white,
-            size: 14.r,
-          ),
-        ),
-      ),
+      child: VowlCoinIcon(size: 26.r, showShadow: true),
       builder: (context, child) {
         return Positioned(
           left: _animX.value - 13.r,

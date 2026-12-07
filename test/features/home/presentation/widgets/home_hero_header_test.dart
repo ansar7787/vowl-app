@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -218,22 +216,7 @@ void main() {
   });
 
   testWidgets(
-    'tapping companion mascot pin navigates to /mascot and triggers haptics',
-    (tester) async {
-      await tester.pumpWidget(createSubject(user: testUserCommander));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
-
-      await tester.tap(find.byType(VowlBuddyBadge));
-      await tester.pumpAndSettle();
-
-      verify(() => mockHapticService.selection()).called(1);
-      expect(navigatedRoutes, contains(AppRouter.vowlMascotRoute));
-    },
-  );
-
-  testWidgets(
-    'renders equipped accessory badge on companion mascot pin when accessory is equipped',
+    'does not overlay a redundant buddy pin on the profile avatar even when accessories are equipped',
     (tester) async {
       final userWithCrown = testUserCommander.copyWith(
         vowlEquippedAccessory: 'golden_crown',
@@ -242,8 +225,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(find.byType(BuddyAvatar), findsOneWidget);
-      expect(find.byType(SvgPicture), findsNWidgets(2));
+      expect(find.byType(VowlBuddyBadge), findsNothing);
     },
   );
 

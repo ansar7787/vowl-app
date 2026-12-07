@@ -13,6 +13,7 @@ import 'package:vowl/core/presentation/widgets/game_dialog_helper.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
@@ -374,7 +375,6 @@ class _MasteryDuelPageState extends State<MasteryDuelPage> {
     required bool isDark,
   }) {
     final tokens = context.tokens;
-    final coinColor = isDark ? AppColors.goldLight : AppColors.goldSolid;
 
     final onAccent = CategoryColors.onColor(state.categoryId);
 
@@ -504,7 +504,7 @@ class _MasteryDuelPageState extends State<MasteryDuelPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(LucideIcons.coins, size: 15.r, color: coinColor),
+                  const VowlCoinIcon(size: 16),
                   SizedBox(width: 6.w),
                   Flexible(
                     child: Text(

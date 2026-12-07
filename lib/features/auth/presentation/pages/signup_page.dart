@@ -7,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:haptic_feedback/haptic_feedback.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
@@ -15,6 +14,7 @@ import 'package:vowl/core/presentation/widgets/holographic_card.dart';
 import 'package:vowl/core/presentation/widgets/loading_overlay.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart';
@@ -817,13 +817,7 @@ class _SaveHatchedBuddyBanner extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(width: 4.w),
-                              Icon(
-                                LucideIcons.coins,
-                                size: 12.5.r,
-                                color: isDark
-                                    ? AppColors.gold
-                                    : AppColors.amber600,
-                              ),
+                              VowlCoinIcon(size: 13.r),
                             ],
                           ),
                         ),

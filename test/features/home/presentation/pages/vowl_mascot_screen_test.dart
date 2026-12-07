@@ -951,5 +951,30 @@ void main() {
         ).called(1);
       },
     );
+
+    testWidgets(
+      'displays 9-character buddy names cleanly without ellipsis on compact width',
+      (tester) async {
+        tester.view.physicalSize = const Size(320 * 2.0, 640 * 2.0);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        when(() => mockAuthBloc.state).thenReturn(
+          AuthState.authenticated(
+            testUser.copyWith(buddyNicknames: const {'vowl_prime': 'Professor'}),
+          ),
+        );
+        await pumpMascotScreen(tester);
+
+        final nameFinders = find.text('PROFESSOR');
+        expect(nameFinders, findsAtLeastNWidgets(2));
+        for (final element in nameFinders.evaluate()) {
+          final textWidget = element.widget as Text;
+          expect(textWidget.overflow, isNot(TextOverflow.ellipsis));
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -98,7 +98,7 @@ void main() {
 
       // Pod 1: Coins
       expect(find.text('520'), findsOneWidget);
-      expect(find.byIcon(LucideIcons.coins), findsOneWidget);
+      expect(find.byType(VowlCoinIcon), findsOneWidget);
 
       // Pod 2: Keys visible, Store NOT visible for free users
       expect(find.text('4'), findsOneWidget);
@@ -126,7 +126,7 @@ void main() {
 
         // Pod 1: Coins
         expect(find.text('15400'), findsOneWidget);
-        expect(find.byIcon(LucideIcons.coins), findsOneWidget);
+        expect(find.byType(VowlCoinIcon), findsOneWidget);
 
         // Pod 2: Keys NEVER shown, Store pod is shown instead!
         expect(find.byIcon(Icons.key_rounded), findsNothing);

@@ -9,6 +9,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/ad_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -186,7 +187,7 @@ void main() {
     expect(find.text('Best: 95 pts'), findsOneWidget);
     expect(find.text('Completed levels only'), findsOneWidget);
     expect(find.text('2/5 today'), findsOneWidget);
-    expect(find.byIcon(LucideIcons.coins), findsOneWidget);
+    expect(find.byType(VowlCoinIcon), findsOneWidget);
     expect(find.text('Complete Level 1 to unlock'), findsOneWidget);
     expect(find.text('Play'), findsNWidgets(2));
     expect(tester.takeException(), isNull);

@@ -5,11 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/ad_reward_card.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
@@ -170,21 +170,15 @@ class VowlCoinsScreen extends StatelessWidget {
                                   vertical: 4.h,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(
-                                    0xFF10B981,
-                                  ).withValues(alpha: 0.15),
+                                  color: AppColors.goldSolid.withValues(
+                                    alpha: 0.14,
+                                  ),
                                   borderRadius: BorderRadius.circular(12.r),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(
-                                      LucideIcons.coins,
-                                      color: isDark
-                                          ? AppColors.emerald400
-                                          : AppColors.emerald600,
-                                      size: 14.r,
-                                    ),
+                                    VowlCoinIcon.stack(size: 16.r),
                                     SizedBox(width: 4.w),
                                     Text(
                                       _formatCoins(user.coins),
@@ -193,8 +187,8 @@ class VowlCoinsScreen extends StatelessWidget {
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w800,
                                         color: isDark
-                                            ? AppColors.emerald400
-                                            : const Color(0xFF047857),
+                                            ? AppColors.goldLight
+                                            : AppColors.goldInk,
                                       ),
                                     ),
                                   ],
@@ -505,11 +499,7 @@ class VowlCoinsScreen extends StatelessWidget {
                       width: 2,
                     ),
                   ),
-                  child: Icon(
-                    LucideIcons.coins,
-                    color: color,
-                    size: 56.r,
-                  ),
+                  child: VowlCoinIcon.stack(size: 58.r, showShadow: true),
                 ),
               ],
             ),
@@ -1265,11 +1255,7 @@ class VowlCoinsScreen extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          LucideIcons.coins,
-                          color: color,
-                          size: 14.r,
-                        ),
+                        VowlCoinIcon(size: 15.r),
                         SizedBox(width: 6.w),
                         Text(
                           _formatCoins(amount.abs()),

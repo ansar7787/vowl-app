@@ -81,6 +81,13 @@ class BuddyEditChip extends StatelessWidget {
 /// inside [State.dispose] so route exit animations never access a disposed
 /// controller.
 class BuddyRenameDialog extends StatefulWidget {
+  /// Minimum allowed custom buddy nickname length.
+  static const int minNameLength = 2;
+
+  /// Maximum allowed custom buddy nickname length so names fit cleanly across
+  /// buddy badges, roster cards, and celebration banners without truncation.
+  static const int maxNameLength = 9;
+
   final String mascotId;
   final String? currentNickname;
 
@@ -112,7 +119,9 @@ class BuddyRenameDialog extends StatefulWidget {
 
 class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
   late final TextEditingController _controller;
+  late final FocusNode _focusNode;
   late final String _defaultName;
+  String? _errorText;
 
   @override
   void initState() {
@@ -127,6 +136,7 @@ class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
       baseOffset: 0,
       extentOffset: _controller.text.length,
     );
+    _focusNode = FocusNode();
   }
 
   @override
@@ -134,14 +144,39 @@ class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
     // Disposing inside State.dispose guarantees the dialog exit transition
     // has finished before the controller is torn down.
     _controller.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
+  String _normalize(String input) =>
+      input.replaceAll(RegExp(r'\s+'), ' ').trim();
+
   void _submit([String? overrideValue]) {
-    final raw = (overrideValue ?? _controller.text).trim();
-    final normalized =
-        (raw.isEmpty || raw == _defaultName) ? null : raw;
-    Navigator.of(context).pop(BuddyRenameResult(normalized));
+    final normalizedRaw = _normalize(overrideValue ?? _controller.text);
+    final clamped =
+        normalizedRaw.characters.length > BuddyRenameDialog.maxNameLength
+        ? normalizedRaw.characters
+              .take(BuddyRenameDialog.maxNameLength)
+              .toString()
+              .trimRight()
+        : normalizedRaw;
+
+    if (clamped.isNotEmpty &&
+        clamped != _defaultName &&
+        clamped.characters.length < BuddyRenameDialog.minNameLength) {
+      setState(() {
+        _errorText = context.tr(
+          'auth.validation_name_too_short',
+          fallback: 'Name is too short',
+        );
+      });
+      return;
+    }
+
+    final resultName =
+        (clamped.isEmpty || clamped == _defaultName) ? null : clamped;
+    FocusManager.instance.primaryFocus?.unfocus();
+    Navigator.of(context).pop(BuddyRenameResult(resultName));
   }
 
   @override
@@ -156,8 +191,11 @@ class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
     final mutedColor = isDark ? Colors.white60 : AppColors.slate500;
     final brandColor = isDark ? AppColors.indigo400 : AppColors.indigo500;
 
-    return AlertDialog(
-      scrollable: true,
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+      child: AlertDialog(
+        scrollable: true,
       backgroundColor: surfaceColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24.r),
@@ -212,10 +250,22 @@ class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
             builder: (context, value, _) {
               return TextField(
                 controller: _controller,
+                focusNode: _focusNode,
                 autofocus: true,
-                maxLength: 24,
+                autocorrect: false,
+                enableSuggestions: true,
+                keyboardType: TextInputType.name,
+                maxLength: BuddyRenameDialog.maxNameLength,
+                maxLengthEnforcement: MaxLengthEnforcement.enforced,
                 textCapitalization: TextCapitalization.words,
                 textInputAction: TextInputAction.done,
+                onTapOutside: (_) =>
+                    FocusManager.instance.primaryFocus?.unfocus(),
+                onChanged: (_) {
+                  if (_errorText != null) {
+                    setState(() => _errorText = null);
+                  }
+                },
                 onSubmitted: (_) => _submit(),
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(
@@ -251,69 +301,112 @@ class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
                             size: 18.r,
                             color: mutedColor,
                           ),
-                          onPressed: _controller.clear,
+                          onPressed: () {
+                            _controller.clear();
+                            if (_errorText != null) {
+                              setState(() => _errorText = null);
+                            }
+                          },
                         )
                       : null,
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14.r),
                     borderSide: BorderSide(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.14)
-                          : AppColors.slate200,
+                      color: _errorText != null
+                          ? AppColors.rose500
+                          : (isDark
+                                ? Colors.white.withValues(alpha: 0.14)
+                                : AppColors.slate200),
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14.r),
-                    borderSide: BorderSide(color: brandColor, width: 1.8),
+                    borderSide: BorderSide(
+                      color: _errorText != null ? AppColors.rose500 : brandColor,
+                      width: 1.8,
+                    ),
                   ),
                 ),
               );
             },
           ),
+          SizedBox(height: 6.h),
           ValueListenableBuilder<TextEditingValue>(
             valueListenable: _controller,
             builder: (context, value, _) {
-              final currentTrimmed = value.text.trim();
+              final currentTrimmed = _normalize(value.text);
               final hasSavedCustomName =
                   widget.currentNickname != null &&
                   widget.currentNickname!.trim().isNotEmpty &&
                   widget.currentNickname!.trim() != _defaultName;
               final hasEditedDifferentName =
                   currentTrimmed.isNotEmpty && currentTrimmed != _defaultName;
-              if (!hasSavedCustomName && !hasEditedDifferentName) {
-                return const SizedBox.shrink();
-              }
-              return Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  style: TextButton.styleFrom(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 4.w,
-                      vertical: 4.h,
-                    ),
-                    minimumSize: Size.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              final charCount = value.text.characters.length;
+              final isAtLimit = charCount >= BuddyRenameDialog.maxNameLength;
+
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: _errorText != null
+                        ? Text(
+                            _errorText!,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.5.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.rose500,
+                            ),
+                          )
+                        : (hasSavedCustomName || hasEditedDifferentName)
+                        ? Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: TextButton.icon(
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 4.w,
+                                  vertical: 4.h,
+                                ),
+                                minimumSize: Size.zero,
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              onPressed: () => _submit(''),
+                              icon: Icon(
+                                Icons.restart_alt_rounded,
+                                size: 15.r,
+                                color: brandColor,
+                              ),
+                              label: Text(
+                                context.tr(
+                                  'vowl_mascot.reset_buddy_name',
+                                  fallback: 'Reset to $_defaultName',
+                                  args: [_defaultName],
+                                ),
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: brandColor,
+                                ),
+                              ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                   ),
-                  onPressed: () => _submit(''),
-                  icon: Icon(
-                    Icons.restart_alt_rounded,
-                    size: 15.r,
-                    color: brandColor,
-                  ),
-                  label: Text(
-                    context.tr(
-                      'vowl_mascot.reset_buddy_name',
-                      fallback: 'Reset to $_defaultName',
-                      args: [_defaultName],
-                    ),
+                  SizedBox(width: 8.w),
+                  Text(
+                    '$charCount/${BuddyRenameDialog.maxNameLength}',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 12.sp,
+                      fontSize: 11.5.sp,
                       fontWeight: FontWeight.w700,
-                      color: brandColor,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                      color: (_errorText != null || isAtLimit)
+                          ? (isDark ? AppColors.amber400 : AppColors.amber600)
+                          : mutedColor,
                     ),
                   ),
-                ),
+                ],
               );
             },
           ),
@@ -321,7 +414,10 @@ class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            Navigator.of(context).pop();
+          },
           child: Text(
             context.tr('common.cancel', fallback: 'Cancel'),
             style: TextStyle(
@@ -351,6 +447,7 @@ class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
           ),
         ),
       ],
+      ),
     );
   }
 }

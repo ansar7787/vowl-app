@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:vowl/core/constants/app_urls.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -12,6 +11,7 @@ import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/premium_store_bottom_sheet.dart';
 import 'package:vowl/core/presentation/widgets/key_shop_bottom_sheet.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -237,11 +237,7 @@ class ProfileVaultSection extends StatelessWidget {
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 2.w,
                                     ),
-                                    child: Icon(
-                                      LucideIcons.coins,
-                                      size: 13.r,
-                                      color: goldInk,
-                                    ),
+                                    child: VowlCoinIcon(size: 14.r),
                                   ),
                                 ),
                                 const TextSpan(text: ' & 1 Day VIP'),
@@ -543,17 +539,9 @@ class ProfileVaultSection extends StatelessWidget {
           // 2. Coin Store / Golden Keys Banner
           if (user.isPremium)
             ProfileFeatureCard(
-              iconContent: Icon(
-                LucideIcons.coins,
+              iconContent: VowlCoinIcon.stack(
+                size: 26.r,
                 color: Colors.white,
-                size: 24.r,
-                shadows: const [
-                  Shadow(
-                    color: AppColors.goldShadow,
-                    offset: Offset(0, 1),
-                    blurRadius: 2,
-                  ),
-                ],
               ),
               color: AppColors.goldSolid,
               shadowColor: AppColors.amber500,

@@ -11,6 +11,7 @@ import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 
 class _LocalPalette {
@@ -148,13 +149,7 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          LucideIcons.coins,
-                          color: Theme.of(context).brightness == Brightness.dark
-                              ? AppColors.emerald400
-                              : AppColors.emerald600,
-                          size: 16.r,
-                        ),
+                        VowlCoinIcon.stack(size: 18.r),
                         SizedBox(width: 8.w),
                         Text(
                           '${user.coins}',
@@ -938,9 +933,8 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(
-                                  LucideIcons.coins,
-                                  color: canAfford ? iconAccent : Colors.red,
+                                VowlCoinIcon(
+                                  color: canAfford ? null : Colors.red,
                                   size: 14.r,
                                 ),
                                 SizedBox(width: 4.w),

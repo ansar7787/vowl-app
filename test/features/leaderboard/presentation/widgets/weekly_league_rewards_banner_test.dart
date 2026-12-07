@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -123,7 +123,7 @@ void main() {
       expect(find.text('4-10th'), findsOneWidget);
       expect(find.text('Top 10'), findsOneWidget);
       expect(find.text('+100'), findsOneWidget);
-      expect(find.byIcon(LucideIcons.coins), findsWidgets);
+      expect(find.byType(VowlCoinIcon), findsWidgets);
 
       // Unclaimed banner shows rank + compact placement/prizes with clear gap before Claim
       expect(find.text('Rank #1 Last Week!'), findsOneWidget);

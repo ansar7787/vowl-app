@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/home/presentation/widgets/weekly_league_reward_home_card.dart';
@@ -59,7 +60,7 @@ void main() {
         expect(find.text('Weekly League Champion'), findsOneWidget);
         expect(find.text('1st Place · 7d VIP · '), findsOneWidget);
         expect(find.text('500'), findsOneWidget);
-        expect(find.byIcon(LucideIcons.coins), findsOneWidget);
+        expect(find.byType(VowlCoinIcon), findsOneWidget);
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
 
@@ -100,7 +101,7 @@ void main() {
         expect(find.text('Weekly Silver Runner-Up'), findsOneWidget);
         expect(find.text('2nd Place · 3d VIP · '), findsOneWidget);
         expect(find.text('300'), findsOneWidget);
-        expect(find.byIcon(LucideIcons.coins), findsOneWidget);
+        expect(find.byType(VowlCoinIcon), findsOneWidget);
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.medal), findsOneWidget);
         expect(
@@ -128,7 +129,7 @@ void main() {
         expect(find.text('Weekly Bronze Podium'), findsOneWidget);
         expect(find.text('3rd Place · 1d VIP · '), findsOneWidget);
         expect(find.text('200'), findsOneWidget);
-        expect(find.byIcon(LucideIcons.coins), findsOneWidget);
+        expect(find.byType(VowlCoinIcon), findsOneWidget);
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.award), findsOneWidget);
       },
