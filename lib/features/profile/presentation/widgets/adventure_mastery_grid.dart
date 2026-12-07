@@ -6,16 +6,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
-
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color color06b6d4 = Color(0xFF06B6D4);
-}
 
 @immutable
 class _MasteryCategory {
@@ -63,37 +59,30 @@ class AdventureMasteryGrid extends StatelessWidget {
       final rawProg = maxLevels > 0 ? (levelsCompleted / maxLevels) : 0.0;
       final actualProg = (sqrt(rawProg) * 100).toInt().clamp(0, 100);
 
-      IconData icon;
-      Color color;
+      final IconData icon;
       switch (type) {
         case QuestType.speaking:
           icon = Icons.mic_rounded;
-          color = AppColors.red500;
         case QuestType.listening:
           icon = Icons.headphones_rounded;
-          color = _LocalPalette.color06b6d4;
         case QuestType.reading:
           icon = Icons.menu_book_rounded;
-          color = AppColors.blue500;
         case QuestType.writing:
           icon = Icons.edit_rounded;
-          color = AppColors.emerald500;
         case QuestType.grammar:
           icon = Icons.book_rounded;
-          color = AppColors.violet500;
         case QuestType.vocabulary:
           icon = Icons.psychology_rounded;
-          color = AppColors.amber500;
         case QuestType.accent:
           icon = Icons.graphic_eq_rounded;
-          color = AppColors.rose500;
         case QuestType.roleplay:
           icon = Icons.groups_rounded;
-          color = AppColors.indigo500;
         case QuestType.eliteMastery:
           icon = Icons.workspace_premium_rounded;
-          color = AppColors.gold;
       }
+
+      final baseColor = CategoryColors.forCategory(type.serializedName);
+      final color = CategoryColors.accessibleAccent(baseColor, isDark: isDark);
 
       return _MasteryCategory(
         id: type.serializedName,
@@ -163,20 +152,9 @@ class AdventureMasteryGrid extends StatelessWidget {
               );
             }
 
-            final bool isLightAccent = cat.color.computeLuminance() > 0.18;
-            final catGraphic = (!isDark && cat.color.computeLuminance() > 0.28)
-                ? AppColors.goldSolid
-                : ((!isDark && cat.color == _LocalPalette.color06b6d4)
-                      ? const Color(0xFF0E7490)
-                      : ((!isDark && cat.color == AppColors.emerald500)
-                            ? AppColors.emerald600
-                            : cat.color));
-            final catInk = (!isDark && isLightAccent)
-                ? AppColors.goldInk
-                : cat.color;
-            final catProgressBar = (!isDark && cat.color == AppColors.gold)
-                ? AppColors.goldSolid
-                : cat.color;
+            final catGraphic = cat.color;
+            final catInk = cat.color;
+            final catProgressBar = cat.color;
 
             return Semantics(
               label:
@@ -254,9 +232,7 @@ class AdventureMasteryGrid extends StatelessWidget {
                                 fontFamily: 'Outfit',
                                 fontSize: 9.sp,
                                 fontWeight: FontWeight.w800,
-                                color: !isDark && isLightAccent
-                                    ? AppColors.slate700
-                                    : cat.color,
+                                color: cat.color,
                               ),
                             ),
                           ],

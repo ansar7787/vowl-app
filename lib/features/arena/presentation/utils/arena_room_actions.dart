@@ -195,7 +195,7 @@ class ArenaRoomActions {
               isDark && Theme.of(ctx).scaffoldBackgroundColor == Colors.black;
           final cardBg = isMidnight
               ? AppColors.midnightSurface
-              : (isDark ? const Color(0xFF131A29) : Colors.white);
+              : (isDark ? AppColors.midnightNavy : Colors.white);
           final textPrimary = isDark ? Colors.white : AppColors.slate900;
           final textSecondary = isDark
               ? AppColors.slate400

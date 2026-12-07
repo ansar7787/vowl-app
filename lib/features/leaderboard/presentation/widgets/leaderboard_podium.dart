@@ -33,17 +33,38 @@ class LeaderboardPodium extends StatelessWidget {
     }
   }
 
-  /// Returns high-contrast foreground text color paired with [medalGradientForRank].
-  static Color medalForegroundForRank(int rank) {
+  /// Returns high-contrast white foreground ink paired with [medalGradientForRank].
+  static Color medalForegroundForRank(int rank) => Colors.white;
+
+  /// Returns a crisp metallic contrast shadow behind white text on [medalGradientForRank].
+  static List<Shadow> medalTextShadowForRank(int rank) {
     switch (rank) {
       case 1:
-        return const Color(0xFF451A03);
+        return const [
+          Shadow(
+            color: AppColors.goldShadow,
+            offset: Offset(0, 1),
+            blurRadius: 3,
+          ),
+        ];
       case 2:
-        return AppColors.slate900;
+        return const [
+          Shadow(
+            color: Color(0xCC0F172A),
+            offset: Offset(0, 1),
+            blurRadius: 3.5,
+          ),
+        ];
       case 3:
-        return const Color(0xFF451A03);
+        return const [
+          Shadow(
+            color: Color(0xB3451A03),
+            offset: Offset(0, 1),
+            blurRadius: 3,
+          ),
+        ];
       default:
-        return Colors.white;
+        return const [];
     }
   }
 
@@ -239,6 +260,7 @@ class _PodiumSlot extends StatelessWidget {
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w900,
                       color: badgeFgColor,
+                      shadows: LeaderboardPodium.medalTextShadowForRank(rank),
                     ),
                   ),
                 ),
@@ -273,6 +295,7 @@ class _PodiumSlot extends StatelessWidget {
                         fontSize: 10.5.sp,
                         fontWeight: FontWeight.w900,
                         color: badgeFgColor,
+                        shadows: LeaderboardPodium.medalTextShadowForRank(rank),
                         letterSpacing: 0.4,
                       ),
                     ),
@@ -454,7 +477,7 @@ class _PodiumSlot extends StatelessWidget {
         ],
       );
     } else if (diff < 0) {
-      final redInk = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
+      final redInk = isDark ? const Color(0xFFFA6464) : const Color(0xFFDC2626);
       return Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,

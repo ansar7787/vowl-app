@@ -130,7 +130,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Smart Focus'), findsOneWidget);
-      expect(find.text('ADAPTIVE AI'), findsOneWidget);
+      expect(find.text('Adaptive AI'), findsOneWidget);
       expect(
         find.text('Targeted practice for your weakest skills'),
         findsOneWidget,
@@ -273,8 +273,8 @@ void main() {
         await tester.pumpWidget(createTestWidget());
         await tester.pumpAndSettle();
 
-        expect(find.text('COMPLETED TODAY ✓'), findsOneWidget);
-        expect(find.text('COMPLETED ✓'), findsOneWidget);
+        expect(find.text('Completed Today ✓'), findsOneWidget);
+        expect(find.text('Completed ✓'), findsOneWidget);
         // Other uncompleted cells remain in default state
         expect(find.text('Speed Drill'), findsOneWidget);
         expect(find.text('Syntax'), findsOneWidget);
@@ -293,9 +293,9 @@ void main() {
       await tester.pumpWidget(createTestWidget());
       await tester.pumpAndSettle();
 
-      expect(find.text('ADAPTIVE AI'), findsOneWidget);
+      expect(find.text('Adaptive AI'), findsOneWidget);
       expect(find.text('2 Steps'), findsOneWidget);
-      expect(find.text('COMPLETED TODAY ✓'), findsNothing);
+      expect(find.text('Completed Today ✓'), findsNothing);
     });
 
     testWidgets(
@@ -309,7 +309,7 @@ void main() {
         await tester.pumpWidget(createTestWidget());
         await tester.pumpAndSettle();
 
-        expect(find.text('ADAPTIVE AI'), findsOneWidget);
+        expect(find.text('Adaptive AI'), findsOneWidget);
 
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString(
@@ -319,7 +319,7 @@ void main() {
         DiscoveryDeck.notifySequenceCompleted();
         await tester.pumpAndSettle();
 
-        expect(find.text('COMPLETED TODAY ✓'), findsOneWidget);
+        expect(find.text('Completed Today ✓'), findsOneWidget);
       },
     );
   });

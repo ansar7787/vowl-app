@@ -317,7 +317,7 @@ class HomeHeroHeader extends StatelessWidget {
                       height: 46.r,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: isDark ? AppColors.slate900 : Colors.white,
+                        color: isDark ? AppColors.canvasDark : Colors.white,
                         border: isPremium
                             ? Border.all(color: AppColors.amber500, width: 2.r)
                             : null,

@@ -58,13 +58,11 @@ class BeginnerMilestoneCard extends StatelessWidget {
               height: 40.r,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.indigo500.withValues(
-                  alpha: isDark ? 0.16 : 0.10,
-                ),
+                color: (isDark ? AppColors.indigo400 : AppColors.indigo600)
+                    .withValues(alpha: isDark ? 0.16 : 0.10),
                 border: Border.all(
-                  color: AppColors.indigo500.withValues(
-                    alpha: isDark ? 0.36 : 0.24,
-                  ),
+                  color: (isDark ? AppColors.indigo400 : AppColors.indigo600)
+                      .withValues(alpha: isDark ? 0.36 : 0.24),
                   width: 1.2,
                 ),
               ),
@@ -72,7 +70,7 @@ class BeginnerMilestoneCard extends StatelessWidget {
                 child: Icon(
                   Icons.emoji_events_rounded,
                   size: 20.r,
-                  color: AppColors.indigo500,
+                  color: isDark ? AppColors.indigo400 : AppColors.indigo600,
                 ),
               ),
             ),
@@ -134,7 +132,9 @@ class BeginnerMilestoneCard extends StatelessWidget {
                         child: Container(
                           height: 6.h,
                           decoration: BoxDecoration(
-                            color: AppColors.indigo500,
+                            color: isDark
+                                ? AppColors.indigo400
+                                : AppColors.indigo600,
                             borderRadius: BorderRadius.circular(100.r),
                           ),
                         ),
@@ -149,7 +149,7 @@ class BeginnerMilestoneCard extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 11.5.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.indigo500,
+                    color: isDark ? AppColors.indigo400 : AppColors.indigo600,
                   ),
                 ),
               ],
@@ -184,7 +184,9 @@ class BeginnerMilestoneCard extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.indigo500,
+                      color: isDark
+                          ? AppColors.indigo400
+                          : AppColors.indigo600,
                     ),
                   ),
                 ),

@@ -1,4 +1,6 @@
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -24,43 +26,65 @@ class GlassMapHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final gameTheme = LevelThemeHelper.of(context, gameType);
     final coins = user?.coins ?? 0;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final accentColor = CategoryColors.accessibleAccent(
+      theme.primaryColor,
+      isDark: isDark,
+    );
+    final coinInk = isDark ? AppColors.emerald400 : AppColors.emerald600;
+    final isAmberGold = theme.category == GameCategory.eliteMastery;
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       child: Container(
         padding: EdgeInsets.all(20.r),
         decoration: BoxDecoration(
-          color: isMidnight
-              ? AppColors.midnightSurface
-              : (isDark
-                    ? Colors.white.withValues(alpha: 0.08)
-                    : Colors.white.withValues(alpha: 0.92)),
+          color: tokens.surface,
           borderRadius: BorderRadius.circular(32.r),
-          border: Border.all(color: theme.primaryColor.withValues(alpha: 0.2)),
+          border: Border.all(
+            color: accentColor.withValues(alpha: isDark ? 0.55 : 0.45),
+            width: 1.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.28 : 0.05),
+              blurRadius: 12.r,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Row(
           children: [
-            // Floating Game Icon
+            // Floating Game Icon (always crisp white icon matching all categories)
             ExcludeSemantics(
               child: Container(
                 width: 64.r,
                 height: 64.r,
                 decoration: BoxDecoration(
-                  color: theme.primaryColor,
+                  color: accentColor,
                   borderRadius: BorderRadius.circular(20.r),
                   boxShadow: [
                     BoxShadow(
-                      color: theme.primaryColor.withValues(alpha: 0.3),
+                      color: accentColor.withValues(alpha: 0.32),
                       blurRadius: 10,
                       offset: const Offset(0, 5),
                     ),
                   ],
                 ),
-                child: Icon(gameTheme.icon, color: Colors.white, size: 32.r),
+                child: Icon(
+                  gameTheme.icon,
+                  color: Colors.white,
+                  shadows: [
+                    Shadow(
+                      color: isAmberGold ? AppColors.goldShadow : Colors.black26,
+                      offset: const Offset(0, 1),
+                      blurRadius: 3,
+                    ),
+                  ],
+                  size: 32.r,
+                ),
               ).animate().scale(delay: 200.ms, curve: Curves.elasticOut),
             ),
             SizedBox(width: 20.w),
@@ -77,7 +101,7 @@ class GlassMapHeader extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 10.sp,
                       fontWeight: FontWeight.w800,
-                      color: theme.primaryColor,
+                      color: accentColor,
                       letterSpacing: 2,
                     ),
                   ),
@@ -118,7 +142,7 @@ class GlassMapHeader extends StatelessWidget {
                           children: [
                             Icon(
                               Icons.paid_rounded,
-                              color: AppColors.emerald500,
+                              color: coinInk,
                               size: 10.r,
                             ),
                             SizedBox(width: 4.w),
@@ -135,7 +159,7 @@ class GlassMapHeader extends StatelessWidget {
                                   fontFamily: 'Outfit',
                                   fontSize: 9.sp,
                                   fontWeight: FontWeight.w900,
-                                  color: AppColors.emerald500,
+                                  color: coinInk,
                                 ),
                               ),
                             ),

@@ -208,7 +208,7 @@ void main() {
     await tester.pump();
 
     expect(find.byType(DailyMysteryChestCard), findsOneWidget);
-    expect(find.text('DAILY MYSTERY'), findsNothing);
+    expect(find.text('Daily Mystery'), findsNothing);
   });
 
   testWidgets(
@@ -219,9 +219,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       expect(find.byType(DailyMysteryChestCard), findsOneWidget);
-      expect(find.text('DAILY MYSTERY'), findsOneWidget);
-      expect(find.text('TAP TO UNVEIL'), findsOneWidget);
-      expect(find.text('CLAIM'), findsOneWidget);
+      expect(find.text('Daily Mystery'), findsOneWidget);
+      expect(find.text('Tap to unveil'), findsOneWidget);
+      expect(find.text('Claim'), findsOneWidget);
       expect(find.byIcon(LucideIcons.gift), findsOneWidget);
       expect(find.byIcon(LucideIcons.sparkles), findsOneWidget);
     },
@@ -241,19 +241,19 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('DAILY MYSTERY'), findsNothing);
+    expect(find.text('Daily Mystery'), findsNothing);
   });
 
   testWidgets(
-    'tapping CLAIM triggers audio, haptic, bloc dispatch, and collapse animation',
+    'tapping Claim triggers audio, haptic, bloc dispatch, and collapse animation',
     (tester) async {
       await pumpCard(tester);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(find.text('CLAIM'), findsOneWidget);
+      expect(find.text('Claim'), findsOneWidget);
 
-      await tester.tap(find.text('CLAIM'));
+      await tester.tap(find.text('Claim'));
       await tester.pump();
 
       // Verify immediate celebration effects
@@ -268,7 +268,7 @@ void main() {
       ).called(1);
 
       // Verify victory text displays
-      expect(find.text('COINS COLLECTED'), findsOneWidget);
+      expect(find.text('Coins Collected'), findsOneWidget);
 
       // Advance through victory delay (650ms) and collapse animation (380ms)
       await tester.pump(const Duration(milliseconds: 700));
@@ -276,7 +276,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Card is smoothly collapsed to 0dp / SizedBox.shrink()
-      expect(find.text('DAILY MYSTERY'), findsNothing);
+      expect(find.text('Daily Mystery'), findsNothing);
     },
   );
 

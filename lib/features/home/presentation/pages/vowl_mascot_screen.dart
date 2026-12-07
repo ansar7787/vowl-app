@@ -107,7 +107,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     final primaryColor = Theme.of(context).primaryColor;
     final surfaceColor = isMidnight
         ? Colors.black
-        : (isDark ? AppColors.slate900 : Colors.white);
+        : (isDark ? AppColors.canvasDark : Colors.white);
     final textColor = isDark ? Colors.white : AppColors.slate900;
 
     return BlocListener<ProfileBloc, ProfileState>(

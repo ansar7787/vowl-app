@@ -1329,7 +1329,7 @@ class _ArenaPostMatchAdButtonState extends State<_ArenaPostMatchAdButton> {
 
     final isRecovery = widget.isRecovery;
     final bgColor = isRecovery
-        ? (widget.isDark ? AppColors.slate800 : const Color(0xFFFFFBEB))
+        ? (widget.isDark ? AppColors.midnightNavy : const Color(0xFFFFFBEB))
         : AppColors.emerald600;
     final borderColor = isRecovery
         ? AppColors.amber500.withValues(alpha: widget.isDark ? 0.65 : 0.75)
@@ -1346,7 +1346,7 @@ class _ArenaPostMatchAdButtonState extends State<_ArenaPostMatchAdButton> {
     final badgeBg = isRecovery
         ? AppColors.amber500
         : Colors.white.withValues(alpha: 0.18);
-    final badgeInk = isRecovery ? AppColors.slate900 : Colors.white;
+    const badgeInk = Colors.white;
     final title = isRecovery ? 'Get $amount Coins Back' : 'Double Coins';
 
     return ScaleButton(
@@ -1421,6 +1421,15 @@ class _ArenaPostMatchAdButtonState extends State<_ArenaPostMatchAdButton> {
                   fontSize: 11.5.sp,
                   fontWeight: FontWeight.w800,
                   color: badgeInk,
+                  shadows: isRecovery
+                      ? const [
+                          Shadow(
+                            color: AppColors.goldShadow,
+                            offset: Offset(0, 1),
+                            blurRadius: 2,
+                          ),
+                        ]
+                      : null,
                 ),
               ),
             ),

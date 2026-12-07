@@ -469,9 +469,9 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
                 };
 
                 final cardBg = isMidnight
-                    ? const Color(0xFF0F1523)
+                    ? AppColors.midnightSurface
                     : (isDark
-                        ? const Color(0xFF1E293B)
+                        ? AppColors.midnightNavy
                         : const Color(0xFFF8FAFC));
 
                 return Container(
@@ -662,8 +662,8 @@ class _WeeklyLeagueRewardsBannerState extends State<WeeklyLeagueRewardsBanner> {
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final columnBg = isMidnight
-        ? const Color(0xFF0F1523)
-        : (isDark ? const Color(0xFF1A2338) : const Color(0xFFF8FAFC));
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : const Color(0xFFF8FAFC));
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 8.h),

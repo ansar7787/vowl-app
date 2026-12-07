@@ -1,4 +1,5 @@
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
 import 'dart:async';
 import 'dart:math' as math;
@@ -26,6 +27,7 @@ import 'package:vowl/core/presentation/widgets/games/maps/components/star_vault_
 import 'package:vowl/core/utils/tts_service.dart';
 
 import 'package:vowl/core/presentation/widgets/games/maps/modern_map_node.dart';
+import 'package:vowl/core/presentation/widgets/games/maps/components/category_background_pieces.dart';
 import 'package:vowl/core/presentation/widgets/games/maps/components/glass_map_header.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
@@ -71,13 +73,6 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
   void _updateState() {
     if (mounted) _stateHash.value++;
   }
-
-  // PERF: Cache the static ambient background icons so they aren't recreated
-  // on every build. The positions are deterministic (seeded Random), so the
-  // list is stable for the widget's entire lifetime.
-  List<Widget>? _cachedBackgroundIcons;
-  GameCategory? _cachedBackgroundIconsCategory;
-  bool? _cachedBackgroundIconsDark;
 
   // PERF: point geometry only actually depends on `_totalLevels` and the
   // (constant for this widget's lifetime) category — not on every build
@@ -488,12 +483,23 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
             return AbsorbPointer(
               absorbing: _isSequenceAnimating,
               child: Scaffold(
-                backgroundColor: theme.backgroundColors[1],
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                 extendBody: true,
                 body: Stack(
                   children: [
-                    // 1. Clean Minimal Static Background
-                    _buildBackground(theme, isDark),
+                    // 1. Clean Neutral Canvas (matches Home / Games / Leaderboard / Profile)
+                    const MeshGradientBackground(showLetters: false),
+
+                    // 2. Thematic Category Background Pieces (no tinted wash)
+                    CategoryBackgroundPieces(
+                      category: theme.category,
+                      accentColor: CategoryColors.accessibleAccent(
+                        theme.primaryColor,
+                        isDark: isDark,
+                      ),
+                      isDark: isDark,
+                      includeSparkles: false,
+                    ),
 
                     // 2. Scrollable Map Core
                     CustomScrollView(
@@ -592,9 +598,10 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
                                     child: CircularProgressIndicator(
                                       strokeWidth: 3.r,
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                        theme.primaryColor.withValues(
-                                          alpha: 0.6,
-                                        ),
+                                        CategoryColors.accessibleAccent(
+                                          theme.primaryColor,
+                                          isDark: isDark,
+                                        ).withValues(alpha: 0.6),
                                       ),
                                     ),
                                   ),
@@ -790,6 +797,19 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
           }
         });
         final totalStars = gameplayStars + magicStars;
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final starPillColor = CategoryColors.accessibleAccent(
+          theme.primaryColor,
+          isDark: isDark,
+        );
+        final isGoldTone = theme.category == GameCategory.eliteMastery;
+        final iconTextShadows = [
+          Shadow(
+            color: isGoldTone || isDark ? AppColors.goldShadow : Colors.black26,
+            offset: const Offset(0, 1),
+            blurRadius: 2.5,
+          ),
+        ];
 
         return Semantics(
           button: true,
@@ -806,18 +826,18 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
               StarVaultBottomSheet.show(
                 context,
                 widget.gameType,
-                theme.primaryColor,
+                starPillColor,
               );
             },
             child: ExcludeSemantics(
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 decoration: BoxDecoration(
-                  color: theme.primaryColor,
+                  color: starPillColor,
                   borderRadius: BorderRadius.circular(30.r),
                   boxShadow: [
                     BoxShadow(
-                      color: theme.primaryColor.withValues(alpha: 0.4),
+                      color: starPillColor.withValues(alpha: 0.4),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
@@ -829,6 +849,7 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
                     Icon(
                       Icons.lock_outline_rounded,
                       color: Colors.white,
+                      shadows: iconTextShadows,
                       size: 20.sp,
                     ),
                     SizedBox(width: 8.w),
@@ -838,6 +859,7 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
                         fontFamily: 'Outfit',
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
+                        shadows: iconTextShadows,
                         fontSize: 16.sp,
                       ),
                     ),
@@ -889,11 +911,11 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 decoration: BoxDecoration(
-                  color: Colors.amber,
+                  color: AppColors.goldSolid,
                   borderRadius: BorderRadius.circular(30.r),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.amber.withValues(alpha: 0.4),
+                      color: AppColors.goldSolid.withValues(alpha: 0.4),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
@@ -902,7 +924,18 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.key_rounded, color: Colors.white, size: 20.sp),
+                    Icon(
+                      Icons.key_rounded,
+                      color: Colors.white,
+                      shadows: const [
+                        Shadow(
+                          color: AppColors.goldShadow,
+                          offset: Offset(0, 1),
+                          blurRadius: 2,
+                        ),
+                      ],
+                      size: 20.sp,
+                    ),
                     SizedBox(width: 8.w),
                     Text(
                       "$keys",
@@ -910,6 +943,13 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
                         fontFamily: 'Outfit',
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
+                        shadows: const [
+                          Shadow(
+                            color: AppColors.goldShadow,
+                            offset: Offset(0, 1),
+                            blurRadius: 2,
+                          ),
+                        ],
                         fontSize: 16.sp,
                       ),
                     ),
@@ -920,143 +960,6 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
           ),
         );
       },
-    );
-  }
-
-  /// PERF: Cached builder for background icons. Only regenerates when
-  /// category or dark mode actually changes.
-  List<Widget> _buildBackgroundIconsCached(ThemeResult theme, bool isDark) {
-    if (_cachedBackgroundIcons != null &&
-        _cachedBackgroundIconsCategory == theme.category &&
-        _cachedBackgroundIconsDark == isDark) {
-      return _cachedBackgroundIcons!;
-    }
-
-    final icons = List<Widget>.generate(5, (index) {
-      final random = math.Random(index + 700);
-      IconData icon;
-      switch (theme.category) {
-        case GameCategory.reading:
-          icon = [
-            Icons.menu_book_rounded,
-            Icons.auto_stories_rounded,
-            Icons.chrome_reader_mode_rounded,
-            Icons.library_books_rounded,
-            Icons.book_rounded,
-          ][index];
-          break;
-        case GameCategory.writing:
-          icon = [
-            Icons.edit_note_rounded,
-            Icons.history_edu_rounded,
-            Icons.draw_rounded,
-            Icons.create_rounded,
-            Icons.article_rounded,
-          ][index];
-          break;
-        case GameCategory.speaking:
-          icon = [
-            Icons.mic_external_on_rounded,
-            Icons.record_voice_over_rounded,
-            Icons.mic_rounded,
-            Icons.campaign_rounded,
-            Icons.interpreter_mode_rounded,
-          ][index];
-          break;
-        case GameCategory.listening:
-          icon = [
-            Icons.headset_rounded,
-            Icons.graphic_eq_rounded,
-            Icons.hearing_rounded,
-            Icons.music_note_rounded,
-            Icons.volume_up_rounded,
-          ][index];
-          break;
-        case GameCategory.grammar:
-          icon = [
-            Icons.architecture_rounded,
-            Icons.account_tree_rounded,
-            Icons.hub_rounded,
-            Icons.schema_rounded,
-            Icons.lan_rounded,
-          ][index];
-          break;
-        case GameCategory.vocabulary:
-          icon = [
-            Icons.bubble_chart_rounded,
-            Icons.category_rounded,
-            Icons.extension_rounded,
-            Icons.widgets_rounded,
-            Icons.apps_rounded,
-          ][index];
-          break;
-        case GameCategory.accent:
-          icon = [
-            Icons.waves_rounded,
-            Icons.record_voice_over_rounded,
-            Icons.graphic_eq_rounded,
-            Icons.vibration_rounded,
-            Icons.tune_rounded,
-          ][index];
-          break;
-        case GameCategory.roleplay:
-          icon = [
-            Icons.theater_comedy_rounded,
-            Icons.forum_rounded,
-            Icons.alt_route_rounded,
-            Icons.groups_rounded,
-            Icons.chat_bubble_outline_rounded,
-          ][index];
-          break;
-        case GameCategory.eliteMastery:
-          icon = [
-            Icons.workspace_premium_rounded,
-            Icons.military_tech_rounded,
-            Icons.diamond_rounded,
-            Icons.emoji_events_rounded,
-            Icons.star_rounded,
-          ][index];
-          break;
-      }
-      return Positioned(
-        left: (0.1 + random.nextDouble() * 0.8) * 1.sw,
-        top: (0.05 + index * 0.2) * 1.sh,
-        child: Icon(
-          icon,
-          size: (14 + random.nextInt(12)).r,
-          color: theme.primaryColor.withValues(alpha: isDark ? 0.12 : 0.08),
-        ),
-      );
-    });
-
-    _cachedBackgroundIcons = icons;
-    _cachedBackgroundIconsCategory = theme.category;
-    _cachedBackgroundIconsDark = isDark;
-    return icons;
-  }
-
-  Widget _buildBackground(ThemeResult theme, bool isDark) {
-    return RepaintBoundary(
-      child: Stack(
-        children: [
-          // 1. Core Background
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [theme.backgroundColors[0], theme.backgroundColors[1]],
-              ),
-            ),
-          ),
-
-          // 2. Ambient Mesh Gradient
-          const MeshGradientBackground(),
-
-          // 3. Static ambient category icons — cached to avoid per-build allocation
-          ..._buildBackgroundIconsCached(theme, isDark),
-        ],
-      ),
     );
   }
 }

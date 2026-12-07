@@ -54,7 +54,7 @@ class PrestigeTrophySheet extends StatelessWidget {
     final surfaceColor = isMidnight
         ? AppColors.midnightSurface
         : (isDark
-              ? const Color(0xFF131A29)
+              ? AppColors.canvasDark
               : (tokens?.surface ?? Colors.white));
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
@@ -201,7 +201,7 @@ class PrestigeTrophySheet extends StatelessWidget {
                       isWeekly ? 'Weekly XP' : 'Lifetime XP',
                       '${isWeekly ? user.currentWeeklyExp : user.totalExp}',
                       LucideIcons.zap,
-                      isDark ? AppColors.blue300 : AppColors.indigo600,
+                      isDark ? AppColors.indigo400 : AppColors.indigo600,
                       isDark,
                       borderColor,
                       textPrimary,

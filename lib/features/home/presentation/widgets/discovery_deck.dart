@@ -144,7 +144,7 @@ class _DiscoveryDeckState extends State<DiscoveryDeck> {
             badge: isSmartFocusDone
                 ? context.tr(
                     'home.discovery_completed_badge',
-                    fallback: 'COMPLETED TODAY ✓',
+                    fallback: 'Completed Today ✓',
                   )
                 : context.tr(
                     'home.discovery_smartfocus_badge',
@@ -179,7 +179,7 @@ class _DiscoveryDeckState extends State<DiscoveryDeck> {
                   tag: isDailyWorkoutDone
                       ? context.tr(
                           'home.discovery_completed_today',
-                          fallback: 'COMPLETED ✓',
+                          fallback: 'Completed ✓',
                         )
                       : context.tr(
                           'home.discovery_dailyworkout_tag',
@@ -207,7 +207,7 @@ class _DiscoveryDeckState extends State<DiscoveryDeck> {
                   tag: isRapidRecallDone
                       ? context.tr(
                           'home.discovery_completed_today',
-                          fallback: 'COMPLETED ✓',
+                          fallback: 'Completed ✓',
                         )
                       : context.tr(
                           'home.discovery_rapidrecall_tag',
@@ -235,7 +235,7 @@ class _DiscoveryDeckState extends State<DiscoveryDeck> {
                   tag: isSentenceLabDone
                       ? context.tr(
                           'home.discovery_completed_today',
-                          fallback: 'COMPLETED ✓',
+                          fallback: 'Completed ✓',
                         )
                       : context.tr(
                           'home.discovery_sentencelab_tag',
@@ -417,13 +417,13 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(6.r),
                           ),
                           child: Text(
-                            badge.toUpperCase(),
+                            badge,
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 10.5.sp,
                               fontWeight: FontWeight.w800,
                               color: isCompleted ? emeraldAccent : indigoAccent,
-                              letterSpacing: 0.4,
+                              letterSpacing: 0.2,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

@@ -137,7 +137,7 @@ class _LeaderboardHeaderState extends State<LeaderboardHeader>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final countdown = LeaderboardCountdownHelper.getRemainingFormatted();
     final subtitle = _getSubtitle(context);
-    final syncAccent = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final syncAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
 
     final header = Semantics(
       // Announce title, subtitle, and next update countdown.

@@ -296,17 +296,7 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
         width: double.infinity,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color.alphaBlend(
-                AppColors.indigo500.withValues(alpha: isDark ? 0.14 : 0.055),
-                tokens.surface,
-              ),
-              tokens.surface,
-            ],
-          ),
+          color: tokens.surface,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
             color: AppColors.indigo500.withValues(
@@ -363,18 +353,18 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                               _awardedCoins != null
                                   ? context.tr(
                                       'home.chest_coins_collected',
-                                      fallback: 'COINS COLLECTED',
+                                      fallback: 'Coins Collected',
                                     )
                                   : context.tr(
                                       'home.chest_daily_mystery',
-                                      fallback: 'DAILY MYSTERY',
+                                      fallback: 'Daily Mystery',
                                     ),
                               style: TextStyle(
                                 fontFamily: 'Outfit',
                                 fontSize: 13.sp,
                                 fontWeight: FontWeight.w800,
                                 color: tokens.textPrimary,
-                                letterSpacing: 0.4,
+                                letterSpacing: -0.1,
                               ),
                               maxLines: 1,
                               minFontSize: 10,
@@ -392,10 +382,10 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                       SizedBox(height: 2.h),
                       AutoSizeText(
                         _awardedCoins != null
-                            ? '+$_awardedCoins ${context.tr('home.coins', fallback: 'COINS')}!'
+                            ? '+$_awardedCoins ${context.tr('home.coins_unit', fallback: 'coins')}!'
                             : context.tr(
                                 'home.chest_tap_unveil',
-                                fallback: 'TAP TO UNVEIL',
+                                fallback: 'Tap to unveil',
                               ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
@@ -436,15 +426,15 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                           )
                         : Text(
                             context.tr(
-                              'streak.milestone_claim_cta',
-                              fallback: 'CLAIM',
+                              'home.chest_claim_cta',
+                              fallback: 'Claim',
                             ),
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 11.5.sp,
                               fontWeight: FontWeight.w800,
                               color: Colors.white,
-                              letterSpacing: 0.5,
+                              letterSpacing: 0.2,
                             ),
                           ),
                   ),

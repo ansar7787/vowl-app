@@ -399,7 +399,9 @@ class StreakCalendar extends StatelessWidget {
             fontSize: 9.sp,
             fontWeight: isToday ? FontWeight.w900 : FontWeight.w600,
             color: isToday
-                ? (isDark ? AppColors.blue300 : const Color(0xFF1D4ED8))
+                ? (isDark
+                      ? const Color(0xFF60A5FA)
+                      : const Color(0xFF1D4ED8))
                 : (isFuture
                       ? (isDark ? AppColors.slate400 : AppColors.slate500)
                       : (isDark ? AppColors.slate200 : AppColors.slate800)),

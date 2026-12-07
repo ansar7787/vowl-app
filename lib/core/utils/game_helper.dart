@@ -34,6 +34,48 @@ class GameHelper {
     return LevelThemeHelper.getCategoryTheme(type.name).icon;
   }
 
+  static const Set<String> _lowercaseTitleWords = {
+    'a',
+    'an',
+    'and',
+    'at',
+    'by',
+    'for',
+    'in',
+    'of',
+    'on',
+    'or',
+    'the',
+    'to',
+  };
+
+  /// Converts an uppercase/mixed theme label to clean Title Case while preserving
+  /// delimiters (`/`, `-`, `&`) and standard initialisms (`ID`, `AI`, `VIP`).
+  static String toDisplayTitleCase(String value) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) return '';
+    final tokens = trimmed.split(RegExp(r'(?<=[\s/\-&])|(?=[\s/\-&])'));
+    bool isFirstWord = true;
+    return tokens
+        .map((token) {
+          if (token.isEmpty || RegExp(r'^[\s/\-&]+$').hasMatch(token)) {
+            return token;
+          }
+          final upper = token.toUpperCase();
+          final lower = token.toLowerCase();
+          final first = isFirstWord;
+          isFirstWord = false;
+          if (upper == 'ID' || upper == 'AI' || upper == 'VIP') {
+            return upper;
+          }
+          if (!first && _lowercaseTitleWords.contains(lower)) {
+            return lower;
+          }
+          return token[0].toUpperCase() + token.substring(1).toLowerCase();
+        })
+        .join();
+  }
+
   /// Returns structured visual metadata for [subtype] at [level].
   ///
   /// FIX (MEDIUM-2): [isDark] was previously optional with `isDark = true`
@@ -53,9 +95,9 @@ class GameHelper {
       isDark: isDark,
     );
     return GameMetadata(
-      title: theme.title,
+      title: toDisplayTitleCase(theme.title),
       color: theme.primaryColor,
-      categoryName: getCategoryForSubtype(subtype).toUpperCase(),
+      categoryName: toDisplayTitleCase(getCategoryForSubtype(subtype)),
       icon: theme.icon,
     );
   }

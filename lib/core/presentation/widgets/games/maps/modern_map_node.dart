@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -289,11 +290,21 @@ class _ModernMapNodeState extends State<ModernMapNode> {
     bool isTollGate,
     bool isNextZone,
     Color tierColor,
+    Color tierInkColor,
   ) {
     final isMidnight =
         widget.isDark &&
         Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final darkNodeBase = isMidnight ? Colors.black : AppColors.slate900;
+    final darkNodeTop = isMidnight
+        ? const Color(0xFF1A1E28)
+        : const Color(0xFF262B38);
+    final darkNodeBottom = isMidnight
+        ? const Color(0xFF12151D)
+        : const Color(0xFF1D212B);
+    final accentColor = CategoryColors.accessibleAccent(
+      widget.theme.primaryColor,
+      isDark: widget.isDark,
+    );
 
     Widget circleWidget = Container(
       width: isCurrent ? 96.r : 88.r,
@@ -313,24 +324,24 @@ class _ModernMapNodeState extends State<ModernMapNode> {
               : [
                   widget.isDark
                       ? Color.lerp(
-                          darkNodeBase,
-                          widget.theme.primaryColor,
-                          0.08,
+                          darkNodeTop,
+                          accentColor,
+                          0.18,
                         )!
                       : Color.lerp(
                           AppColors.slate100,
-                          widget.theme.primaryColor,
+                          accentColor,
                           0.08,
                         )!,
                   widget.isDark
                       ? Color.lerp(
-                          darkNodeBase,
-                          widget.theme.primaryColor,
-                          0.03,
+                          darkNodeBottom,
+                          accentColor,
+                          0.08,
                         )!
                       : Color.lerp(
                           AppColors.slate100,
-                          widget.theme.primaryColor,
+                          accentColor,
                           0.03,
                         )!,
                 ],
@@ -345,7 +356,7 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                         : isTollGate
                         ? Colors.amber
                         : Colors.black)
-                    .withValues(alpha: widget.isDark ? 0.4 : 0.2),
+                    .withValues(alpha: widget.isDark ? 0.45 : 0.2),
             offset: Offset(0, 8.h),
             blurRadius: 15.r,
           ),
@@ -357,8 +368,8 @@ class _ModernMapNodeState extends State<ModernMapNode> {
               ? Colors.amber.shade600
               : isNextZone
               ? Colors.amber.withValues(alpha: 0.4)
-              : widget.theme.primaryColor.withValues(
-                  alpha: widget.isDark ? 0.3 : 0.2,
+              : accentColor.withValues(
+                  alpha: widget.isDark ? 0.72 : 0.45,
                 ),
           width: 3.r,
         ),
@@ -371,7 +382,12 @@ class _ModernMapNodeState extends State<ModernMapNode> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.white.withValues(alpha: 0.4),
+              Colors.white.withValues(
+                alpha: widget.isDark &&
+                        !(isCompleted || isPlayable || isHalfUnlocked)
+                    ? 0.08
+                    : 0.35,
+              ),
               Colors.transparent,
               Colors.black.withValues(alpha: 0.1),
             ],
@@ -405,7 +421,7 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                             fontFamily: 'Outfit',
                             fontSize: 8.sp,
                             fontWeight: FontWeight.w900,
-                            color: tierColor,
+                            color: tierInkColor,
                             letterSpacing: 2,
                           ),
                           maxLines: 1,
@@ -416,7 +432,7 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                             fontFamily: 'Outfit',
                             fontSize: (isPlayable || isCompleted ? 32 : 26).sp,
                             fontWeight: FontWeight.w900,
-                            color: tierColor,
+                            color: tierInkColor,
                             height: 0.9,
                             shadows: [
                               Shadow(
@@ -479,9 +495,9 @@ class _ModernMapNodeState extends State<ModernMapNode> {
               : Icon(
                   Icons.lock_rounded,
                   size: 32.r,
-                  color: widget.theme.primaryColor.withValues(
-                    alpha: widget.isDark ? 0.3 : 0.2,
-                  ),
+                  color: widget.isDark
+                      ? accentColor.withValues(alpha: 0.85)
+                      : accentColor.withValues(alpha: 0.48),
                 ),
         ),
       ),
@@ -565,10 +581,23 @@ class _ModernMapNodeState extends State<ModernMapNode> {
         !widget.isPremium &&
         widget.completedLevels >= widget.unlockedLevels;
     final bool isUnlockedForClick = isNodeCompleted || isPlayable;
+    final Color accentColor = CategoryColors.accessibleAccent(
+      widget.theme.primaryColor,
+      isDark: widget.isDark,
+    );
+    final Color circleInkBase = CategoryColors.accessibleAccent(
+      widget.theme.primaryColor,
+      isDark: false,
+    );
     final Color tierColor = _getTierColor(
       widget.levelNumber,
       isTollGateSegment,
-      widget.theme.primaryColor,
+      accentColor,
+    );
+    final Color tierInkColor = _getTierColor(
+      widget.levelNumber,
+      isTollGateSegment,
+      circleInkBase,
     );
 
     final Animation<double> nodeAnimation;
@@ -638,7 +667,7 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                   ? widget.points[widget.index + 2].dx
                   : null,
               activeColor: tierColor,
-              baseColor: widget.theme.primaryColor,
+              baseColor: accentColor,
               isCompleted: isNodeCompleted,
               isPrevCompleted: isPrevNodeCompleted,
               isFirst: widget.index == 0,
@@ -780,6 +809,7 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                                 isTollGateSegment,
                                 isNextZone,
                                 tierColor,
+                                tierInkColor,
                               ),
                               PositionedDirectional(
                                 top: isCurrent ? 12.r : 10.r,
@@ -793,8 +823,22 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                       colors: [
-                                        Colors.white.withValues(alpha: 0.5),
-                                        Colors.white.withValues(alpha: 0.05),
+                                        Colors.white.withValues(
+                                          alpha: widget.isDark &&
+                                                  !(isNodeCompleted ||
+                                                      isPlayable ||
+                                                      isHalfUnlocked)
+                                              ? 0.10
+                                              : 0.50,
+                                        ),
+                                        Colors.white.withValues(
+                                          alpha: widget.isDark &&
+                                                  !(isNodeCompleted ||
+                                                      isPlayable ||
+                                                      isHalfUnlocked)
+                                              ? 0.0
+                                              : 0.05,
+                                        ),
                                       ],
                                     ),
                                   ),

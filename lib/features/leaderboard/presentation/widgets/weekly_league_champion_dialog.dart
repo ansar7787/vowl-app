@@ -120,7 +120,7 @@ class _WeeklyLeagueChampionDialogState extends State<WeeklyLeagueChampionDialog>
       case 3:
         return isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C);
       default:
-        return isDark ? AppColors.blue300 : AppColors.indigo600;
+        return isDark ? AppColors.indigo400 : AppColors.indigo600;
     }
   }
 

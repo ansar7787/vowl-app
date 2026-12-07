@@ -33,7 +33,7 @@ class ProfileSegmentedTabs extends StatelessWidget {
     final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final borderColor = tokens.border;
-    final activeAccent = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final activeAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final inactiveInk = tokens.textSecondary;
 
     final tabs = [

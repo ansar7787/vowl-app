@@ -61,7 +61,7 @@ class ProfileVaultSection extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.12)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
 
-    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
     final rawCode = user.referralCode?.trim() ?? '';
     final hasReferralCode = rawCode.isNotEmpty;

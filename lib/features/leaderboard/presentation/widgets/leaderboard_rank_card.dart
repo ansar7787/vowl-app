@@ -45,7 +45,7 @@ class LeaderboardRankCard extends StatelessWidget {
         (rankIndex != -1 ? allUsers[rankIndex].previousRank : null);
 
     final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
-    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final warmOrangeInk = isDark
         ? const Color(0xFFFB923C)
         : const Color(0xFFEA580C);
@@ -151,6 +151,9 @@ class LeaderboardRankCard extends StatelessWidget {
                             color: isRanked && rank <= 3
                                 ? LeaderboardPodium.medalForegroundForRank(rank)
                                 : Colors.white,
+                            shadows: isRanked && rank <= 3
+                                ? LeaderboardPodium.medalTextShadowForRank(rank)
+                                : null,
                           ),
                         ),
                       ),
@@ -432,7 +435,7 @@ class LeaderboardRankCard extends StatelessWidget {
       color = isDark ? AppColors.emerald400 : const Color(0xFF047857);
       bgColor = color.withValues(alpha: 0.14);
     } else if (dropped) {
-      color = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
+      color = isDark ? const Color(0xFFFA6464) : const Color(0xFFDC2626);
       bgColor = color.withValues(alpha: 0.14);
     } else {
       color = isDark ? AppColors.slate300 : AppColors.slate600;

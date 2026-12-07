@@ -10,6 +10,7 @@ import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/category_games_logic.dart';
+import 'package:vowl/core/utils/game_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 
@@ -129,8 +130,8 @@ class OverworldRealmCard extends StatelessWidget {
 
     final cardBg = tokens.surface;
     final borderColor = isMastered
-        ? goldAccent.withValues(alpha: isDark ? 0.55 : 0.70)
-        : accentColor.withValues(alpha: isDark ? 0.25 : 0.20);
+        ? goldAccent.withValues(alpha: isDark ? 0.60 : 0.70)
+        : accentColor.withValues(alpha: isDark ? 0.45 : 0.38);
 
     final titleText = context.tr(
       'games.${category.serializedName}.title',
@@ -151,58 +152,20 @@ class OverworldRealmCard extends StatelessWidget {
         },
         child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color.alphaBlend(
-                  baseColor.withValues(alpha: isDark ? 0.10 : 0.04),
-                  cardBg,
-                ),
-                cardBg,
-              ],
-            ),
+            color: cardBg,
             borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
               color: borderColor,
               width: isMastered ? 1.5 : 1.0,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(22.r),
-            child: Stack(
-              children: [
-                // 1. Subtle Thematic Corner Radial Glow
-                PositionedDirectional(
-                  end: -16.w,
-                  top: -16.h,
-                  child: ExcludeSemantics(
-                    child: Container(
-                      width: 90.r,
-                      height: 90.r,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: baseColor.withValues(
-                          alpha: isDark ? 0.14 : 0.08,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-
-                // 2. Main Card Content
-                Padding(
-                  padding: EdgeInsets.all(14.r),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+            child: Padding(
+              padding: EdgeInsets.all(14.r),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                       // Header Row: Emblem + Titles + Rank Badge
                       Row(
                         children: [
@@ -236,14 +199,16 @@ class OverworldRealmCard extends StatelessWidget {
                                   children: [
                                     Flexible(
                                       child: Text(
-                                        titleText.toUpperCase(),
+                                        GameHelper.toDisplayTitleCase(
+                                          titleText,
+                                        ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
                                           fontSize: 13.5.sp,
                                           fontWeight: FontWeight.w900,
-                                          letterSpacing: 0.6,
+                                          letterSpacing: -0.1,
                                           color: tokens.textPrimary,
                                         ),
                                       ),
@@ -275,11 +240,11 @@ class OverworldRealmCard extends StatelessWidget {
                                         ),
                                       ),
                                       child: Text(
-                                        isMastered ? 'MASTERED' : rankTitle,
+                                        isMastered ? 'Mastered' : rankTitle,
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
                                           fontSize: 10.5.sp,
-                                          fontWeight: FontWeight.w900,
+                                          fontWeight: FontWeight.w800,
                                           color: isMastered
                                               ? goldInk
                                               : accentColor,
@@ -407,11 +372,9 @@ class OverworldRealmCard extends StatelessWidget {
                     ],
                   ),
                 ),
-              ],
             ),
           ),
         ),
-      ),
-    );
+      );
   }
 }

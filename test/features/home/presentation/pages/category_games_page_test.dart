@@ -286,7 +286,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Parts of Speech is in grammar
-        final partsOfSpeechCard = find.text('PARTS OF SPEECH');
+        final partsOfSpeechCard = find.text('Parts of Speech');
         expect(partsOfSpeechCard, findsOneWidget);
 
         // Find the tap target for the card
@@ -429,7 +429,7 @@ void main() {
     );
 
     testWidgets(
-      'displays 100% PERFECT badge when all 200 levels have 3 stars (600 stars)',
+      'displays 100% Perfect badge when all 200 levels have 3 stars (600 stars)',
       (tester) async {
         final perfectUser = testUser.copyWith(
           completedLevels: {'partsOfSpeech': List.generate(200, (i) => i + 1)},
@@ -453,12 +453,12 @@ void main() {
 
         expect(find.byIcon(Icons.stars_rounded), findsWidgets);
         expect(find.text('★ 600 / 600'), findsOneWidget);
-        expect(find.text('100% PERFECT'), findsOneWidget);
+        expect(find.text('100% Perfect'), findsOneWidget);
       },
     );
 
     testWidgets(
-      'displays NEW badge on unplayed games and Lv.X pill on in-progress games',
+      'displays New badge on unplayed games and Lv.X pill on in-progress games',
       (tester) async {
         // partsOfSpeech has 3 completed levels (in progress), other games are unplayed
         await pumpCategoryGamesPage(tester, categoryId: 'grammar');
@@ -470,8 +470,8 @@ void main() {
         // In-progress game shows Lv.4
         expect(find.text('Lv.4'), findsOneWidget);
 
-        // Fresh games show NEW
-        expect(find.text('NEW'), findsWidgets);
+        // Fresh games show New
+        expect(find.text('New'), findsWidgets);
 
         // Realm islands are rendered
         expect(find.byType(CategoryRealmIsland), findsWidgets);

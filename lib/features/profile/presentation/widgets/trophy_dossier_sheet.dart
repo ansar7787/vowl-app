@@ -271,7 +271,7 @@ class _TrophyDossierSheetState extends State<TrophyDossierSheet>
 
     final surfaceColor = isMidnight
         ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : Colors.white);
+        : (isDark ? AppColors.canvasDark : Colors.white);
 
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)

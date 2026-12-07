@@ -92,9 +92,9 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
     final tagText = isDone
         ? context.tr(
             'home.discovery_completed_today',
-            fallback: 'COMPLETED ✓',
+            fallback: 'Completed ✓',
           )
-        : context.tr('home.tools_daily_tag', fallback: 'TODAY');
+        : context.tr('home.tools_daily_tag', fallback: 'Today');
 
     final titleText = context.tr(
       'home.tools_daily_words',
@@ -216,13 +216,13 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
                         borderRadius: BorderRadius.circular(6.r),
                       ),
                       child: Text(
-                        tagText.toUpperCase(),
+                        tagText,
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 10.5.sp,
                           fontWeight: FontWeight.w800,
                           color: isDone ? emeraldAccent : orangeInk,
-                          letterSpacing: 0.5,
+                          letterSpacing: 0.2,
                           height: 1.1,
                         ),
                         maxLines: 1,

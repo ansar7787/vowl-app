@@ -86,13 +86,13 @@ class HomeSectionHeader extends StatelessWidget {
                 children: [
                   Flexible(
                     child: Text(
-                      resolvedTitle.toUpperCase(),
+                      resolvedTitle,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w900,
                         color: contrastColor,
-                        letterSpacing: 1.2,
+                        letterSpacing: -0.2,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -119,7 +119,7 @@ class HomeSectionHeader extends StatelessWidget {
           Semantics(
             button: true,
             label:
-                '${context.tr('common.see_all', fallback: 'SEE ALL')} $resolvedTitle',
+                '${context.tr('home.see_all', fallback: 'See All')} $resolvedTitle',
             child: ScaleButton(
               onTap: onSeeAll,
               child: Container(
@@ -142,13 +142,13 @@ class HomeSectionHeader extends StatelessWidget {
                   ),
                   child: ExcludeSemantics(
                     child: Text(
-                      context.tr('common.see_all', fallback: 'SEE ALL'),
+                      context.tr('home.see_all', fallback: 'See All'),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.5.sp,
-                        fontWeight: FontWeight.w900,
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w800,
                         color: pillAccent,
-                        letterSpacing: 0.8,
+                        letterSpacing: 0.2,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

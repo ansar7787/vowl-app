@@ -37,13 +37,13 @@ class ArenaRankBadge extends StatelessWidget {
       case ArenaRank.recruit:
         return isDark ? AppColors.slate300 : AppColors.slate600;
       case ArenaRank.contender:
-        return isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
+        return isDark ? const Color(0xFF60A5FA) : const Color(0xFF1D4ED8);
       case ArenaRank.gladiator:
-        return isDark ? const Color(0xFFC4B5FD) : const Color(0xFF6D28D9);
+        return isDark ? const Color(0xFF9366FF) : const Color(0xFF6D28D9);
       case ArenaRank.champion:
         return isDark ? AppColors.goldLight : AppColors.goldInk;
       case ArenaRank.legend:
-        return isDark ? const Color(0xFFFDA4AF) : const Color(0xFFBE123C);
+        return isDark ? const Color(0xFFFB7185) : const Color(0xFFBE123C);
     }
   }
 

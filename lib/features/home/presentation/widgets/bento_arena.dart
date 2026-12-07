@@ -231,17 +231,7 @@ class _BentoHeroCard extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color.alphaBlend(
-                  color.withValues(alpha: isDark ? 0.12 : 0.045),
-                  tokens.surface,
-                ),
-                tokens.surface,
-              ],
-            ),
+            color: tokens.surface,
             borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
               color: isMidnight
@@ -297,12 +287,6 @@ class _BentoHeroCard extends StatelessWidget {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: accent,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: accent.withValues(alpha: 0.6),
-                                    blurRadius: 4.r,
-                                  ),
-                                ],
                               ),
                             ),
                             SizedBox(width: 5.w),
@@ -310,16 +294,16 @@ class _BentoHeroCard extends StatelessWidget {
                           Flexible(
                             child: Text(
                               isCompleted
-                                  ? 'COMPLETED'
+                                  ? 'Completed'
                                   : isCurrentFocus
-                                  ? 'CURRENT FOCUS'
-                                  : 'STEP $step',
+                                  ? 'Current Focus'
+                                  : 'Step $step',
                               style: TextStyle(
                                 fontFamily: 'Outfit',
                                 fontSize: 10.5.sp,
                                 fontWeight: FontWeight.w800,
                                 color: isCompleted ? emeraldAccent : accent,
-                                letterSpacing: 0.6,
+                                letterSpacing: 0.2,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -626,16 +610,16 @@ class _BentoGridCell extends StatelessWidget {
                       ),
                       child: Text(
                         isCompleted
-                            ? '✓ DONE'
+                            ? '✓ Done'
                             : isCurrentFocus
-                            ? 'FOCUS'
-                            : 'STEP $step',
+                            ? 'Focus'
+                            : 'Step $step',
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 10.5.sp,
                           fontWeight: FontWeight.w800,
                           color: isCompleted ? emeraldAccent : accent,
-                          letterSpacing: 0.5,
+                          letterSpacing: 0.2,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -875,15 +859,6 @@ class _DisciplineBubbleDock extends StatelessWidget {
                               ),
                               width: 1.2.r,
                             ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: color.withValues(
-                                  alpha: isDark ? 0.15 : 0.08,
-                                ),
-                                blurRadius: 6.r,
-                                offset: Offset(0, 2.r),
-                              ),
-                            ],
                           ),
                           child: Center(
                             child: Icon(

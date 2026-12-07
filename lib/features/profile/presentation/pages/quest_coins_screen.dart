@@ -237,7 +237,9 @@ class VowlCoinsScreen extends StatelessWidget {
                                       fallback: 'Earn up to 5,000+ coins',
                                     ),
                                     icon: Icons.local_fire_department_rounded,
-                                    color: AppColors.red500,
+                                    color: isDark
+                                        ? const Color(0xFFFB923C)
+                                        : const Color(0xFFEA580C),
                                     onTap: () =>
                                         context.push(AppRouter.streakRoute),
                                   ),
@@ -1047,7 +1049,7 @@ class VowlCoinsScreen extends StatelessWidget {
                                   fontSize: 10.sp,
                                   fontWeight: FontWeight.w600,
                                   color: isDark
-                                      ? const Color(0xFFFCA5A5)
+                                      ? const Color(0xFFFA6464)
                                       : const Color(0xFFDC2626),
                                 ),
                               ),
@@ -1183,7 +1185,7 @@ class VowlCoinsScreen extends StatelessWidget {
             final parsedDate = CoinLedgerHelper.parseTransactionDate(txn);
             final color = isEarned
                 ? (isDark ? AppColors.emerald400 : const Color(0xFF047857))
-                : (isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626));
+                : (isDark ? const Color(0xFFFA6464) : const Color(0xFFDC2626));
             final formattedDate = parsedDate != null
                 ? _relativeTime(context, parsedDate)
                 : '';

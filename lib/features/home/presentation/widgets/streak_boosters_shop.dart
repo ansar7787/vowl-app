@@ -363,7 +363,7 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
           padding: EdgeInsets.fromLTRB(24.w, 24.h, 24.w, safeBottom),
           decoration: BoxDecoration(
             color: isDark
-                ? AppColors.slate900.withValues(alpha: 0.96)
+                ? AppColors.midnightNavy.withValues(alpha: 0.96)
                 : Colors.white.withValues(alpha: 0.97),
             borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
             border: Border(

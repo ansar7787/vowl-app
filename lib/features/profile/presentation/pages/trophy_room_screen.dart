@@ -58,15 +58,7 @@ class _TrophyRoomView extends StatelessWidget {
         body: Stack(
           children: [
             if (!isMidnight)
-              MeshGradientBackground(
-                colors: isDark
-                    ? [
-                        const Color(0xFF0B101D),
-                        const Color(0xFF0F172A),
-                        const Color(0xFF0B101D),
-                      ]
-                    : [Colors.white, const Color(0xFFF8FAFC), Colors.white],
-              ),
+              const MeshGradientBackground(showLetters: false),
 
             SafeArea(
               child: CustomScrollView(

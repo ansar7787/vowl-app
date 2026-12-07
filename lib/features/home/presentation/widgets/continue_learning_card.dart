@@ -270,23 +270,7 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
 
   String _formatGameTitle(GameSubtype subtype, bool isDark) {
     final raw = LevelThemeHelper.getTheme(subtype.name, isDark: isDark).title;
-    // `LevelThemeHelper.getTheme` returns all-caps titles; convert to Title Case
-    // while keeping delimiters like '/', '-', and '&' intact.
-    final tokens = raw.split(RegExp(r'(?<=[\s/\-&])|(?=[\s/\-&])'));
-    return tokens
-        .map((token) {
-          if (token.isEmpty || RegExp(r'^[\s/\-&]+$').hasMatch(token)) {
-            return token;
-          }
-          return token[0].toUpperCase() + token.substring(1).toLowerCase();
-        })
-        .join();
-  }
-
-  String _localizedCategoryUppercase(BuildContext context, QuestType type) {
-    final key = type == QuestType.eliteMastery ? 'elite' : type.name;
-    final fallback = BentoArena.formatCategoryTitle(type).toUpperCase();
-    return context.tr('categories.$key', fallback: fallback).toUpperCase();
+    return GameHelper.toDisplayTitleCase(raw);
   }
 
   String _localizedCategoryDisplay(BuildContext context, QuestType type) {
@@ -294,11 +278,7 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
     final fallback = BentoArena.formatCategoryTitle(type);
     final raw = context.tr('categories.$key', fallback: fallback).trim();
     if (raw.isEmpty) return fallback;
-    return raw
-        .split(' ')
-        .where((w) => w.isNotEmpty)
-        .map((w) => w[0].toUpperCase() + w.substring(1).toLowerCase())
-        .join(' ');
+    return GameHelper.toDisplayTitleCase(raw);
   }
 
   void _handleTap({
@@ -348,14 +328,11 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
     final currentStreak = user.currentStreak;
     final isStreakUrgent = !isTodayActive && currentStreak > 0;
 
-    final categoryLabel = _localizedCategoryUppercase(
-      context,
-      _target.category,
-    );
     final categoryDisplayName = _localizedCategoryDisplay(
       context,
       _target.category,
     );
+    final categoryLabel = categoryDisplayName;
 
     final String title = isNewUser
         ? context.tr('home.start_your_journey', fallback: 'Start Your Journey')
@@ -394,9 +371,10 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
     if (isNewUser) {
       missionBadgeColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
       missionBadgeIcon = Icons.explore_rounded;
-      missionBadgeText = context
-          .tr('home.new_journey', fallback: 'New Journey')
-          .toUpperCase();
+      missionBadgeText = context.tr(
+        'home.new_journey',
+        fallback: 'New Journey',
+      );
     } else if (isStreakUrgent) {
       missionBadgeColor = isDark
           ? const Color(0xFFFB923C)
@@ -404,21 +382,21 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
       missionBadgeIcon = Icons.local_fire_department_rounded;
       missionBadgeText = context.tr(
         'home.mission_daily_goal',
-        fallback: 'DAILY GOAL',
+        fallback: 'Daily Goal',
       );
     } else if (!isTodayActive) {
       missionBadgeColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
       missionBadgeIcon = Icons.bolt_rounded;
       missionBadgeText = context.tr(
         'home.daily_challenge',
-        fallback: 'DAILY CHALLENGE',
+        fallback: 'Daily Challenge',
       );
     } else {
       missionBadgeColor = isDark ? AppColors.emerald400 : AppColors.emerald600;
       missionBadgeIcon = Icons.check_circle_rounded;
       missionBadgeText = context.tr(
         'home.mission_streak_secured',
-        fallback: 'STREAK SECURED',
+        fallback: 'Streak Secured',
       );
     }
 
@@ -492,28 +470,9 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
               width: double.infinity,
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color.alphaBlend(
-                      baseColor.withValues(alpha: isDark ? 0.16 : 0.065),
-                      tokens.surface,
-                    ),
-                    tokens.surface,
-                  ],
-                ),
+                color: tokens.surface,
                 borderRadius: BorderRadius.circular(22.r),
                 border: Border.all(color: cardBorderColor, width: 1.0),
-                boxShadow: isDark
-                    ? null
-                    : [
-                        BoxShadow(
-                          color: baseColor.withValues(alpha: 0.08),
-                          blurRadius: 16,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
               ),
               child: Stack(
                 children: [
@@ -591,7 +550,7 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
                                           fontSize: 11.sp,
                                           fontWeight: FontWeight.w800,
                                           color: accentColor,
-                                          letterSpacing: 0.5,
+                                          letterSpacing: 0.2,
                                         ),
                                         maxLines: 1,
                                         minFontSize: 9,
@@ -638,7 +597,7 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
                                           fontSize: 10.5.sp,
                                           fontWeight: FontWeight.w800,
                                           color: missionBadgeColor,
-                                          letterSpacing: 0.4,
+                                          letterSpacing: 0.2,
                                         ),
                                         maxLines: 1,
                                         minFontSize: 9,

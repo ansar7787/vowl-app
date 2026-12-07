@@ -440,13 +440,13 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
                               ),
                             ),
                             child: AutoSizeText(
-                              title.toUpperCase(),
+                              title,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
                                 fontSize: 10.5.sp,
                                 fontWeight: FontWeight.w800,
                                 color: accentColor,
-                                letterSpacing: 0.5,
+                                letterSpacing: 0.1,
                               ),
                               maxLines: 1,
                               minFontSize: 9,

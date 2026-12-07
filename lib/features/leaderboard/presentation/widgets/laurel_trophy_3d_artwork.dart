@@ -372,6 +372,13 @@ class LaurelTrophy3DArtwork extends StatelessWidget {
                 LucideIcons.award,
                 size: (size * 0.18).r,
                 color: Colors.white,
+                shadows: [
+                  Shadow(
+                    color: colors.shadow.withValues(alpha: 0.75),
+                    offset: const Offset(0, 1),
+                    blurRadius: 3,
+                  ),
+                ],
               ),
               SizedBox(height: 2.h),
               Text(
@@ -381,6 +388,13 @@ class LaurelTrophy3DArtwork extends StatelessWidget {
                   fontSize: (size * 0.15).sp,
                   fontWeight: FontWeight.w900,
                   color: Colors.white,
+                  shadows: [
+                    Shadow(
+                      color: colors.shadow.withValues(alpha: 0.75),
+                      offset: const Offset(0, 1),
+                      blurRadius: 3,
+                    ),
+                  ],
                   height: 1.0,
                 ),
               ),
@@ -409,21 +423,21 @@ class LaurelTrophy3DArtwork extends StatelessWidget {
           highlight: AppColors.gold,
           primary: AppColors.goldLight,
           shadow: AppColors.amber500,
-          textColor: Color(0xFF78350F),
+          textColor: Colors.white,
         );
       case 2:
         return const _TierPalette(
           highlight: Color(0xFFFFFFFF),
           primary: Color(0xFFCBD5E1),
           shadow: Color(0xFF64748B),
-          textColor: Color(0xFF1E293B),
+          textColor: Colors.white,
         );
       case 3:
         return const _TierPalette(
           highlight: Color(0xFFFDBA74),
           primary: Color(0xFFCD7F32),
           shadow: Color(0xFF8C4A19),
-          textColor: Color(0xFF451A03),
+          textColor: Colors.white,
         );
       default:
         return const _TierPalette(

@@ -383,7 +383,7 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final violetInk = isDark
-        ? const Color(0xFFC4B5FD)
+        ? const Color(0xFF9366FF)
         : const Color(0xFF6D28D9);
     final label = context.tr(
       'profile.explore_trophy_room',
@@ -458,7 +458,7 @@ class _ProfileBadgesListState extends State<ProfileBadgesList> {
   Widget _buildProgressCounter(BuildContext context, int earned, int total) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final violetInk = isDark
-        ? const Color(0xFFC4B5FD)
+        ? const Color(0xFF9366FF)
         : const Color(0xFF6D28D9);
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;

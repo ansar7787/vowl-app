@@ -320,7 +320,7 @@ class _ProfileQuickActionHudState extends State<ProfileQuickActionHud> {
               : Colors.black.withValues(alpha: 0.035));
     final amberInk = isDark ? AppColors.goldLight : AppColors.goldInk;
     final amberGraphic = isDark ? AppColors.goldLight : AppColors.goldSolid;
-    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
 
     if (isVipReady) {
       final isBusy = _awaitingVipClaim || (economyBloc?.state.isLoading ?? false);

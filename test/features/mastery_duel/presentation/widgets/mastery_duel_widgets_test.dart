@@ -162,8 +162,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('1V1 MASTERY MATCH'), findsOneWidget);
-    expect(find.text('TestUser vs Computer'), findsOneWidget);
+    expect(find.text('1v1 Arena'), findsOneWidget);
+    expect(find.text('Mastery Duel vs AI'), findsOneWidget);
   });
 
   testWidgets('MasteryDuelHubPage renders Mix card, game cards, and daily cap', (
@@ -282,7 +282,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('1v1 vs Computer'), findsOneWidget);
+    expect(find.text('1v1 Duel'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -156,8 +156,11 @@ class _GamesScreenState extends State<GamesScreen> {
                         ),
                         user: user,
                         categoryId: _selectedCategory!.name,
-                        themeColor: GameHelper.getCategoryColor(
-                          _selectedCategory!.name,
+                        themeColor: CategoryColors.accessibleAccent(
+                          GameHelper.getCategoryColor(
+                            _selectedCategory!.name,
+                          ),
+                          isDark: isDark,
                         ),
                         isDark: isDark,
                         isMidnight: isMidnight,
@@ -220,12 +223,14 @@ class _GamesAppBar extends StatelessWidget {
         ? tokens.surface
         : tokens.surface.withValues(alpha: 0.94);
     final pillBorder = tokens.border;
-    final hubIconColor = isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
+    final hubIconColor = isDark
+        ? const Color(0xFF60A5FA)
+        : const Color(0xFF1D4ED8);
     final coinIconColor =
         isDark ? AppColors.goldLight : AppColors.goldSolid;
     final streakIconColor = isDark
-        ? const Color(0xFFF87171)
-        : const Color(0xFFDC2626);
+        ? const Color(0xFFFB923C)
+        : const Color(0xFFEA580C);
 
     return SliverAppBar(
       backgroundColor: Colors.transparent,
@@ -556,10 +561,8 @@ class _QuickResumeHeroCard extends StatelessWidget {
     );
 
     final ctaLabel = isTollGate
-        ? context.tr('toll_gate.unlock_short', fallback: 'UNLOCK')
-        : (info.progress > 0
-              ? context.tr('game.continue_button', fallback: 'PLAY')
-              : context.tr('games.start_play', fallback: 'PLAY'));
+        ? context.tr('games.unlock_short', fallback: 'Unlock')
+        : context.tr('games.start_play', fallback: 'Play');
 
     final cardBg = tokens.surface;
 
@@ -585,173 +588,128 @@ class _QuickResumeHeroCard extends StatelessWidget {
           },
           child: Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color.alphaBlend(
-                    baseColor.withValues(alpha: isDark ? 0.16 : 0.06),
-                    cardBg,
-                  ),
-                  cardBg,
-                ],
-              ),
+              color: cardBg,
               borderRadius: BorderRadius.circular(22.r),
               border: Border.all(
                 color: accentColor.withValues(alpha: isDark ? 0.34 : 0.24),
                 width: 1.0,
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: baseColor.withValues(alpha: isDark ? 0.14 : 0.07),
-                  blurRadius: 18,
-                  offset: const Offset(0, 6),
-                ),
-              ],
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(22.r),
-              child: Stack(
-                children: [
-                  // Subtle ambient glow behind the top-end circle
-                  PositionedDirectional(
-                    end: -15.w,
-                    top: -15.h,
-                    child: ExcludeSemantics(
-                      child: Container(
-                        width: 110.r,
-                        height: 110.r,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: baseColor.withValues(
-                            alpha: isDark ? 0.14 : 0.08,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.all(AppSpacing.cardSpacious),
-                    child: Column(
+              child: Padding(
+                padding: EdgeInsets.all(AppSpacing.cardSpacious),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Top Row: Info on Start, Resumed Game Icon in Top-End Circle
+                    Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Top Row: Info on Start, Resumed Game Icon in Top-End Circle
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  // QUICK RESUME Tag
-                                  Container(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 8.w,
-                                      vertical: 3.5.h,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: baseColor.withValues(
-                                        alpha: isDark ? 0.22 : 0.12,
-                                      ),
-                                      borderRadius: BorderRadius.circular(8.r),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          LucideIcons.playCircle,
-                                          size: 12.r,
-                                          color: accentColor,
-                                        ),
-                                        SizedBox(width: 4.w),
-                                        Flexible(
-                                          child: Text(
-                                            context.tr(
-                                              'games.quick_resume',
-                                              fallback: 'QUICK RESUME',
-                                            ),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                              fontFamily: 'Outfit',
-                                              fontSize: 10.5.sp,
-                                              fontWeight: FontWeight.w900,
-                                              color: accentColor,
-                                              letterSpacing: 0.9,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Quick Resume Tag
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w,
+                                  vertical: 3.5.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: baseColor.withValues(
+                                    alpha: isDark ? 0.22 : 0.12,
                                   ),
-                                  SizedBox(height: 8.h),
-                                  // Game Title
-                                  Text(
-                                    metadata.title,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    softWrap: true,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 18.sp,
-                                      fontWeight: FontWeight.w900,
-                                      color: tokens.textPrimary,
-                                      letterSpacing: -0.2,
-                                    ),
-                                  ),
-                                  SizedBox(height: 2.h),
-                                  // Category Name
-                                  Text(
-                                    metadata.categoryName,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    softWrap: true,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w700,
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      LucideIcons.playCircle,
+                                      size: 12.r,
                                       color: accentColor,
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(width: 12.w),
-                            // Top-end circular design displaying the resumed game icon
-                            Container(
-                              width: 48.r,
-                              height: 48.r,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: baseColor.withValues(
-                                  alpha: isDark ? 0.22 : 0.12,
-                                ),
-                                border: Border.all(
-                                  color: accentColor.withValues(
-                                    alpha: isDark ? 0.40 : 0.25,
-                                  ),
-                                  width: 1.5,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: baseColor.withValues(
-                                      alpha: isDark ? 0.20 : 0.10,
+                                    SizedBox(width: 4.w),
+                                    Flexible(
+                                      child: Text(
+                                        context.tr(
+                                          'games.quick_resume',
+                                          fallback: 'Quick Resume',
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: 10.5.sp,
+                                          fontWeight: FontWeight.w800,
+                                          color: accentColor,
+                                          letterSpacing: 0.2,
+                                        ),
+                                      ),
                                     ),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 3),
-                                  ),
-                                ],
-                              ),
-                              child: Center(
-                                child: Icon(
-                                  metadata.icon,
-                                  color: accentColor,
-                                  size: 24.r,
+                                  ],
                                 ),
                               ),
-                            ),
-                          ],
+                              SizedBox(height: 8.h),
+                              // Game Title
+                              Text(
+                                metadata.title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 18.sp,
+                                  fontWeight: FontWeight.w900,
+                                  color: tokens.textPrimary,
+                                  letterSpacing: -0.2,
+                                ),
+                              ),
+                              SizedBox(height: 2.h),
+                              // Category Name
+                              Text(
+                                metadata.categoryName,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: accentColor,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
+                        SizedBox(width: 12.w),
+                        // Top-end circular design displaying the resumed game icon
+                        Container(
+                          width: 48.r,
+                          height: 48.r,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: baseColor.withValues(
+                              alpha: isDark ? 0.22 : 0.12,
+                            ),
+                            border: Border.all(
+                              color: accentColor.withValues(
+                                alpha: isDark ? 0.40 : 0.25,
+                              ),
+                              width: 1.5,
+                            ),
+                          ),
+                          child: Center(
+                            child: Icon(
+                              metadata.icon,
+                              color: accentColor,
+                              size: 24.r,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
 
                         SizedBox(height: 16.h),
 
@@ -824,36 +782,19 @@ class _QuickResumeHeroCard extends StatelessWidget {
                                     vertical: 9.h,
                                   ),
                                   decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: isTollGate
-                                          ? const [
-                                              Color(0xFFFBBF24),
-                                              Color(0xFFF59E0B),
-                                            ]
-                                          : info.category == 'eliteMastery'
-                                          ? const [
-                                              Color(0xFFFBBF24),
-                                              Color(0xFFF59E0B),
-                                            ]
-                                          : [
-                                              baseColor,
-                                              CategoryColors.darkVariant(
-                                                info.category,
-                                              ),
-                                            ],
-                                    ),
+                                    color: (isTollGate ||
+                                            info.category == 'eliteMastery')
+                                        ? AppColors.goldSolid
+                                        : baseColor,
                                     borderRadius: BorderRadius.circular(14.r),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color:
-                                            (isTollGate
-                                                    ? AppColors.amber500
-                                                    : baseColor)
-                                                .withValues(alpha: 0.35),
-                                        blurRadius: 10,
-                                        offset: const Offset(0, 3),
-                                      ),
-                                    ],
+                                    border: isDark
+                                        ? Border.all(
+                                            color: accentColor.withValues(
+                                              alpha: 0.35,
+                                            ),
+                                            width: 1,
+                                          )
+                                        : null,
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -861,7 +802,14 @@ class _QuickResumeHeroCard extends StatelessWidget {
                                       if (isTollGate)
                                         Icon(
                                           Icons.lock_rounded,
-                                          color: AppColors.slate900,
+                                          color: Colors.white,
+                                          shadows: const [
+                                            Shadow(
+                                              color: AppColors.goldShadow,
+                                              offset: Offset(0, 1),
+                                              blurRadius: 2,
+                                            ),
+                                          ],
                                           size: 16.r,
                                         )
                                       else
@@ -871,8 +819,19 @@ class _QuickResumeHeroCard extends StatelessWidget {
                                             Icons.play_arrow_rounded,
                                             color:
                                                 info.category == 'eliteMastery'
-                                                ? AppColors.slate900
+                                                ? Colors.white
                                                 : ctaTextColor,
+                                            shadows:
+                                                info.category == 'eliteMastery'
+                                                ? const [
+                                                    Shadow(
+                                                      color:
+                                                          AppColors.goldShadow,
+                                                      offset: Offset(0, 1),
+                                                      blurRadius: 2,
+                                                    ),
+                                                  ]
+                                                : null,
                                             size: 16.r,
                                           ),
                                         ),
@@ -887,16 +846,35 @@ class _QuickResumeHeroCard extends StatelessWidget {
                                               (isTollGate ||
                                                   info.category ==
                                                       'eliteMastery')
-                                              ? AppColors.slate900
+                                              ? Colors.white
                                               : ctaTextColor,
-                                          letterSpacing: 0.8,
+                                          shadows:
+                                              (isTollGate ||
+                                                  info.category ==
+                                                      'eliteMastery')
+                                              ? const [
+                                                  Shadow(
+                                                    color: AppColors.goldShadow,
+                                                    offset: Offset(0, 1),
+                                                    blurRadius: 2,
+                                                  ),
+                                                ]
+                                              : null,
+                                          letterSpacing: 0.2,
                                         ),
                                       ),
                                       if (isTollGate) ...[
                                         SizedBox(width: 4.w),
                                         Icon(
                                           Icons.vpn_key_rounded,
-                                          color: AppColors.slate900,
+                                          color: Colors.white,
+                                          shadows: const [
+                                            Shadow(
+                                              color: AppColors.goldShadow,
+                                              offset: Offset(0, 1),
+                                              blurRadius: 2,
+                                            ),
+                                          ],
                                           size: 14.r,
                                         ),
                                       ],
@@ -907,10 +885,8 @@ class _QuickResumeHeroCard extends StatelessWidget {
                             ),
                           ],
                         ),
-                      ],
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -1000,57 +976,18 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
       ),
       child: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color.alphaBlend(
-                AppColors.indigo500.withValues(
-                  alpha: widget.isDark ? 0.16 : 0.065,
-                ),
-                cardBg,
-              ),
-              cardBg,
-            ],
-          ),
+          color: cardBg,
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(color: cardBorder, width: 1.0),
-          boxShadow: widget.isDark
-              ? null
-              : [
-                  BoxShadow(
-                    color: AppColors.indigo500.withValues(alpha: 0.07),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(22.r),
-          child: Stack(
-            children: [
-              PositionedDirectional(
-                end: -10.w,
-                top: -10.h,
-                child: ExcludeSemantics(
-                  child: Container(
-                    width: 80.r,
-                    height: 80.r,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.indigo500.withValues(
-                        alpha: widget.isDark ? 0.10 : 0.05,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(14.r),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Top Row: Swords Icon + Title & Badges + Subtitle
+          child: Padding(
+            padding: EdgeInsets.all(14.r),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Top Row: Swords Icon + Title & Badges + Subtitle
                     Row(
                       children: [
                         Container(
@@ -1140,11 +1077,11 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Text(
-                                            'WIN 50',
+                                            'Win 50',
                                             style: TextStyle(
                                               fontFamily: 'Outfit',
                                               fontSize: 10.5.sp,
-                                              fontWeight: FontWeight.w900,
+                                              fontWeight: FontWeight.w800,
                                               color: winColor,
                                             ),
                                           ),
@@ -1210,22 +1147,8 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                                 constraints: BoxConstraints(minHeight: 40.h),
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [
-                                      AppColors.indigo600,
-                                      Color(0xFF4338CA),
-                                    ],
-                                  ),
+                                  color: AppColors.indigo600,
                                   borderRadius: BorderRadius.circular(10.r),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: AppColors.indigo600.withValues(
-                                        alpha: 0.35,
-                                      ),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
                                 ),
                                 child: _isLoading
                                     ? const VowlMicroLoader(
@@ -1377,8 +1300,6 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
                   ],
                 ),
               ),
-            ],
-          ),
         ),
       ),
     );
@@ -1645,7 +1566,9 @@ class _CategoryFilterDock extends StatelessWidget {
     final tokens = context.tokens;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final categories = QuestType.values;
-    final blueAccent = isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
+    final blueAccent = isDark
+        ? const Color(0xFF60A5FA)
+        : const Color(0xFF1D4ED8);
     final selectedAccent = selectedCategory != null
         ? CategoryColors.accessibleAccent(
             CategoryColors.forCategory(selectedCategory!.name),
@@ -1667,23 +1590,23 @@ class _CategoryFilterDock extends StatelessWidget {
                 Flexible(
                   child: Text(
                     selectedCategory != null
-                        ? context
-                              .tr(
-                                'games.${selectedCategory!.serializedName}.title',
-                                fallback: selectedCategory!.name.toUpperCase(),
-                              )
-                              .toUpperCase()
+                        ? GameHelper.toDisplayTitleCase(
+                            context.tr(
+                              'games.${selectedCategory!.serializedName}.title',
+                              fallback: selectedCategory!.name,
+                            ),
+                          )
                         : context.tr(
-                            'quest_archive.title',
-                            fallback: 'QUEST ARCHIVE',
+                            'games.quest_archive_title',
+                            fallback: 'Quest Archive',
                           ),
                     maxLines: 2,
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.2,
+                      fontSize: 13.5.sp,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.1,
                       color: tokens.textSecondary,
                     ),
                   ),
@@ -1692,7 +1615,7 @@ class _CategoryFilterDock extends StatelessWidget {
                 if (selectedCategory != null)
                   Semantics(
                     button: true,
-                    label: context.tr('common.see_all', fallback: 'VIEW ALL'),
+                    label: context.tr('games.view_all', fallback: 'View All'),
                     child: ScaleButton(
                       onTap: () {
                         try {
@@ -1721,15 +1644,15 @@ class _CategoryFilterDock extends StatelessWidget {
                           children: [
                             Text(
                               context.tr(
-                                'common.see_all',
-                                fallback: 'VIEW ALL',
+                                'games.view_all',
+                                fallback: 'View All',
                               ),
                               style: TextStyle(
                                 fontFamily: 'Outfit',
                                 fontSize: 10.5.sp,
                                 fontWeight: FontWeight.w800,
                                 color: selectedAccent,
-                                letterSpacing: 0.6,
+                                letterSpacing: 0.2,
                               ),
                             ),
                             SizedBox(width: 3.w),
@@ -1903,8 +1826,9 @@ class _CategoryFilterDock extends StatelessWidget {
                   final icon = GameHelper.getIconForCategory(type);
                   final title = context.tr(
                     'games.${type.serializedName}.title',
-                    fallback:
-                        type.name[0].toUpperCase() + type.name.substring(1),
+                    fallback: type == QuestType.eliteMastery
+                        ? 'Elite Mastery'
+                        : type.name[0].toUpperCase() + type.name.substring(1),
                   );
 
                   return Padding(
@@ -2064,16 +1988,9 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
           color: cardBg,
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(
-            color: accentColor.withValues(alpha: isDark ? 0.28 : 0.22),
-            width: 1.0,
+            color: accentColor.withValues(alpha: isDark ? 0.50 : 0.40),
+            width: 1.4,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.05),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
         ),
         child: Row(
           children: [
@@ -2096,14 +2013,14 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
-                        titleText.toUpperCase(),
+                        GameHelper.toDisplayTitleCase(titleText),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 13.sp,
+                          fontSize: 13.5.sp,
                           fontWeight: FontWeight.w900,
-                          letterSpacing: 0.6,
+                          letterSpacing: -0.1,
                           color: tokens.textPrimary,
                         ),
                       ),
@@ -2333,13 +2250,6 @@ class _QuestGridCard extends StatelessWidget {
             color: tokens.surface,
             borderRadius: BorderRadius.circular(22.r),
             border: Border.all(color: tokens.border, width: 1.0),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
-                blurRadius: 8,
-                offset: const Offset(0, 3),
-              ),
-            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2411,8 +2321,8 @@ class _QuestGridCard extends StatelessWidget {
               Semantics(
                 button: true,
                 label: isTollGate
-                    ? '${context.tr('toll_gate.unlock_short', fallback: 'UNLOCK')} ${metadata.title}'
-                    : 'PLAY ${metadata.title}',
+                    ? '${context.tr('games.unlock_short', fallback: 'Unlock')} ${metadata.title}'
+                    : '${context.tr('games.start_play', fallback: 'Play')} ${metadata.title}',
                 child: ScaleButton(
                   onTap: () {
                     try {
@@ -2478,16 +2388,19 @@ class _QuestGridCard extends StatelessWidget {
                           Text(
                             isTollGate
                                 ? context.tr(
-                                    'toll_gate.unlock_short',
-                                    fallback: 'UNLOCK',
+                                    'games.unlock_short',
+                                    fallback: 'Unlock',
                                   )
-                                : 'PLAY',
+                                : context.tr(
+                                    'games.start_play',
+                                    fallback: 'Play',
+                                  ),
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 10.5.sp,
-                              fontWeight: FontWeight.w900,
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w800,
                               color: isTollGate ? tollGateInk : accentColor,
-                              letterSpacing: 0.8,
+                              letterSpacing: 0.2,
                             ),
                           ),
                           if (isTollGate) ...[
@@ -2529,11 +2442,11 @@ class _QuestGridCard extends StatelessWidget {
           border: Border.all(color: accentColor.withValues(alpha: 0.35)),
         ),
         child: Text(
-          context.tr('quest_archive.new_badge', fallback: 'NEW'),
+          context.tr('quest_archive.new_badge', fallback: 'New'),
           style: TextStyle(
             fontFamily: 'Outfit',
             fontSize: 10.5.sp,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w800,
             color: accentColor,
           ),
         ),
@@ -2549,7 +2462,18 @@ class _QuestGridCard extends StatelessWidget {
           ),
           shape: BoxShape.circle,
         ),
-        child: Icon(Icons.check_rounded, color: AppColors.slate900, size: 12.r),
+        child: Icon(
+          Icons.check_rounded,
+          color: Colors.white,
+          shadows: const [
+            Shadow(
+              color: AppColors.goldShadow,
+              offset: Offset(0, 1),
+              blurRadius: 2,
+            ),
+          ],
+          size: 12.r,
+        ),
       );
     }
 

@@ -703,11 +703,11 @@ class _QuestLibraryPageState extends State<QuestLibraryPage> {
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final fieldFill = isMidnight
-        ? const Color(0xFF070B14)
-        : (isDark ? AppColors.slate800 : Colors.white);
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
     final fieldBorder = isMidnight
         ? Colors.white.withValues(alpha: 0.14)
-        : (isDark ? AppColors.slate700 : AppColors.slate200);
+        : (isDark ? AppColors.darkBorder : AppColors.slate200);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),

@@ -261,7 +261,14 @@ class _HintAdCardState extends State<HintAdCard> {
                                           isPremium
                                               ? Icons.redeem_rounded
                                               : Icons.play_arrow_rounded,
-                                          color: AppColors.slate900,
+                                          color: Colors.white,
+                                          shadows: const [
+                                            Shadow(
+                                              color: AppColors.goldShadow,
+                                              offset: Offset(0, 1),
+                                              blurRadius: 2,
+                                            ),
+                                          ],
                                           size: 20.r,
                                         ),
                                       if (!isLimitReached) SizedBox(width: 4.w),
@@ -288,7 +295,16 @@ class _HintAdCardState extends State<HintAdCard> {
                                               ? (isDark
                                                     ? AppColors.slate400
                                                     : AppColors.slate600)
-                                              : AppColors.slate900,
+                                              : Colors.white,
+                                          shadows: isDisabled
+                                              ? null
+                                              : const [
+                                                  Shadow(
+                                                    color: AppColors.goldShadow,
+                                                    offset: Offset(0, 1),
+                                                    blurRadius: 2,
+                                                  ),
+                                                ],
                                         ),
                                       ),
                                     ],

@@ -597,7 +597,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         decoration: BoxDecoration(
           color: isMidnight
               ? AppColors.midnightSurface
-              : (isDark ? AppColors.slate900 : Colors.white),
+              : (isDark ? AppColors.midnightNavy : Colors.white),
           borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
           border: Border.all(color: tokens.border),
         ),
@@ -701,7 +701,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }) {
     final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accentInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final accentInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
     return Semantics(
       button: true,
       label: '$label, $subtitle',

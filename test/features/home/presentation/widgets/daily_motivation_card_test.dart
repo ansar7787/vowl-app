@@ -45,6 +45,9 @@ class TestAssetBundle extends CachingAssetBundle {
         },
       });
     }
+    if (key.endsWith('.svg')) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg>';
+    }
     return '';
   }
 
@@ -61,8 +64,14 @@ class DelayedAssetBundle extends CachingAssetBundle {
   DelayedAssetBundle(this.completer);
 
   @override
-  Future<String> loadString(String key, {bool cache = true}) =>
-      completer.future;
+  Future<String> loadString(String key, {bool cache = true}) {
+    if (key.endsWith('.svg')) {
+      return Future.value(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg>',
+      );
+    }
+    return completer.future;
+  }
 
   @override
   Future<ByteData> load(String key) async {
@@ -212,7 +221,7 @@ void main() {
 
       expect(find.byType(DailyMotivationCard), findsOneWidget);
       expect(find.byIcon(Icons.calendar_today_rounded), findsOneWidget);
-      expect(find.text('DATE FORMATS'), findsOneWidget);
+      expect(find.text('Date Formats'), findsOneWidget);
       expect(find.text('Practice Grammar'), findsOneWidget);
       expect(find.text('Hoot of Wisdom'), findsOneWidget);
     });
@@ -359,7 +368,7 @@ void main() {
         await tester.pump();
 
         expect(find.byType(ShimmerLoading), findsWidgets);
-        expect(find.text('CALENDAR TIP'), findsNothing);
+        expect(find.text('Calendar Tip'), findsNothing);
         expect(find.text('Practice Reading'), findsNothing);
         expect(find.text('Hoot of Wisdom'), findsNothing);
 
@@ -379,7 +388,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(ShimmerLoading), findsNothing);
-        expect(find.text('DATE FORMATS'), findsOneWidget);
+        expect(find.text('Date Formats'), findsOneWidget);
         expect(find.text('Practice Grammar'), findsOneWidget);
       },
     );

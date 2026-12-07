@@ -612,16 +612,16 @@ void main() {
       (tester) async {
         await pumpHomeScreen(tester);
 
-        expect(find.text('QUEST ARENA'), findsOneWidget);
+        expect(find.text('Quest Arena'), findsOneWidget);
         expect(find.text('Pick up where you left off'), findsOneWidget);
 
         final questArenaHeader = find.ancestor(
-          of: find.text('QUEST ARENA'),
+          of: find.text('Quest Arena'),
           matching: find.byType(HomeSectionHeader),
         );
         final seeAllButton = find.descendant(
           of: questArenaHeader,
-          matching: find.text('SEE ALL'),
+          matching: find.text('See All'),
         );
         expect(seeAllButton, findsOneWidget);
 
@@ -754,7 +754,7 @@ void main() {
         homeScrollController.jumpTo(150);
         await tester.pumpAndSettle();
 
-        expect(find.text('DAILY PRACTICE'), findsOneWidget);
+        expect(find.text('Daily Practice'), findsOneWidget);
         expect(find.byType(DiscoveryDeck), findsOneWidget);
       },
     );
@@ -876,7 +876,7 @@ void main() {
 
         await pumpHomeScreen(tester);
 
-        expect(find.text('DAILY MYSTERY'), findsNothing);
+        expect(find.text('Daily Mystery'), findsNothing);
 
         // Emit reward available
         economyStreamController.add(
@@ -886,7 +886,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(find.byType(DailyMysteryChestCard), findsOneWidget);
-        expect(find.text('DAILY MYSTERY'), findsOneWidget);
+        expect(find.text('Daily Mystery'), findsOneWidget);
 
         await economyStreamController.close();
       },

@@ -111,7 +111,7 @@ class ProfileHeader extends StatelessWidget {
         : AppColors.indigo500;
     final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
     final goldGraphic = isDark ? AppColors.goldLight : AppColors.goldSolid;
-    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final accentInk = (isPremium || isHighLevel) ? goldInk : indigoInk;
     final shieldIconColor = (isPremium || isHighLevel) ? goldGraphic : indigoInk;
 

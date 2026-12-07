@@ -50,10 +50,11 @@ class ModernSegmentPathPainter extends CustomPainter {
     final double centerY = size.height / 2;
     const double strokeW = 18.0;
 
-    // We use the exact same 8% tint as the locked node so they match perfectly,
-    // while remaining fully opaque (visible) and dark (locked).
+    // Light mode uses crisp slate100 tint on white; Dark mode uses elevated
+    // graphite tinted with the category jewel so locked paths stay clearly
+    // visible against Charcoal (#111318) and Midnight (#000000).
     final Color lockedColor = isDark
-        ? Color.lerp(AppColors.slate900, baseColor, 0.08)!
+        ? Color.lerp(const Color(0xFF1A1E27), baseColor, 0.28)!
         : Color.lerp(AppColors.slate100, baseColor, 0.08)!;
 
     // ── Header connection (level 1 top connection) ──
@@ -97,7 +98,9 @@ class ModernSegmentPathPainter extends CustomPainter {
           canvas.drawPath(
             headerPath,
             Paint()
-              ..color = Colors.white.withValues(alpha: 0.4 * glowValue)
+              ..color = Colors.white.withValues(
+                alpha: (isDark ? 0.14 : 0.28) * glowValue,
+              )
               ..style = PaintingStyle.stroke
               ..strokeWidth = strokeW - 8.0
               ..strokeCap = StrokeCap.round,
@@ -174,7 +177,9 @@ class ModernSegmentPathPainter extends CustomPainter {
             canvas.drawPath(
               extracted,
               Paint()
-                ..color = Colors.white.withValues(alpha: 0.4 * glowValue)
+                ..color = Colors.white.withValues(
+                  alpha: (isDark ? 0.14 : 0.28) * glowValue,
+                )
                 ..style = PaintingStyle.stroke
                 ..strokeWidth = strokeW - 8.0
                 ..strokeCap = StrokeCap.round,

@@ -117,7 +117,7 @@ void main() {
   }
 
   group('DailyWordsSprintCard Core Rendering', () {
-    testWidgets('renders pending state with TODAY badge and Start action', (
+    testWidgets('renders pending state with Today badge and Start action', (
       tester,
     ) async {
       when(() => mockDailyWordsService.isTodayCompleted).thenReturn(false);
@@ -125,7 +125,7 @@ void main() {
       await tester.pumpWidget(createSubject());
       await tester.pumpAndSettle();
 
-      expect(find.text('TODAY'), findsOneWidget);
+      expect(find.text('Today'), findsOneWidget);
       expect(find.text('Daily Words'), findsOneWidget);
       expect(find.text('10 new words today'), findsOneWidget);
       expect(find.text('Start'), findsOneWidget);
@@ -133,7 +133,7 @@ void main() {
       expect(find.byIcon(CupertinoIcons.chevron_forward), findsOneWidget);
     });
 
-    testWidgets('renders completed state with COMPLETED ✓ badge and checkmark', (
+    testWidgets('renders completed state with Completed ✓ badge and checkmark', (
       tester,
     ) async {
       when(() => mockDailyWordsService.isTodayCompleted).thenReturn(true);
@@ -141,7 +141,7 @@ void main() {
       await tester.pumpWidget(createSubject());
       await tester.pumpAndSettle();
 
-      expect(find.text('COMPLETED ✓'), findsOneWidget);
+      expect(find.text('Completed ✓'), findsOneWidget);
       expect(find.text('Daily Words'), findsOneWidget);
       expect(find.text('All 10 words mastered today!'), findsOneWidget);
       expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
@@ -172,7 +172,7 @@ void main() {
         await tester.pumpWidget(createSubject());
         await tester.pumpAndSettle();
 
-        expect(find.text('TODAY'), findsOneWidget);
+        expect(find.text('Today'), findsOneWidget);
 
         // Simulate daily words completion
         when(() => mockDailyWordsService.isTodayCompleted).thenReturn(true);
@@ -180,7 +180,7 @@ void main() {
 
         await tester.pumpAndSettle();
 
-        expect(find.text('COMPLETED ✓'), findsOneWidget);
+        expect(find.text('Completed ✓'), findsOneWidget);
         expect(find.text('All 10 words mastered today!'), findsOneWidget);
       },
     );

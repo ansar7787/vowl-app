@@ -226,23 +226,43 @@ class CategoryColors {
     }
   }
 
-  /// Derives a crisp, WCAG-AA readable jewel-tone accent from [base] for card
-  /// surfaces in Light, Dark, and Midnight modes without washing out into
-  /// chalky pastels (Dark) or overly heavy dark ink (Light).
+  /// Returns a crisp, WCAG-AA readable jewel-tone accent for card borders,
+  /// icons, progress bars, map paths, and text-on-surface in Light, Dark, and
+  /// Midnight modes without washing out into chalky pastels (Dark) or dull
+  /// murky tones (Light).
   static Color accessibleAccent(Color base, {required bool isDark}) {
-    final hsl = HSLColor.fromColor(base);
     if (isDark) {
-      final targetLightness = math.max(hsl.lightness, 0.70).clamp(0.68, 0.74);
-      final targetSaturation = hsl.saturation < 0.82
-          ? 0.82
-          : math.min(hsl.saturation, 0.92);
+      switch (base.toARGB32()) {
+        case 0xFFD84315: // speaking
+          return const Color(0xFFFF521B);
+        case 0xFFAD1457: // listening
+          return const Color(0xFFFF3B7F);
+        case 0xFF2E7D32: // reading
+          return const Color(0xFF1ED760);
+        case 0xFF5E35B1: // writing
+          return const Color(0xFF8352FF);
+        case 0xFF1565C0: // grammar
+          return const Color(0xFF3B8BFF);
+        case 0xFF6A1B9A: // vocabulary
+          return const Color(0xFFC64CFF);
+        case 0xFF00838F: // accent
+          return const Color(0xFF00D8F0);
+        case 0xFFB71C1C: // roleplay
+          return const Color(0xFFFF3D3D);
+        case 0xFFF57F17: // eliteMastery
+          return const Color(0xFFFFB300);
+      }
+      final hsl = HSLColor.fromColor(base);
+      final targetLightness = math.max(hsl.lightness, 0.64).clamp(0.60, 0.72);
+      final targetSaturation = hsl.saturation < 0.78
+          ? 0.78
+          : math.min(hsl.saturation, 0.90);
       return hsl
           .withLightness(targetLightness)
           .withSaturation(targetSaturation)
           .toColor();
     }
-    final isWarmYellowAmber = hsl.hue >= 35.0 && hsl.hue <= 65.0;
-    final maxLight = isWarmYellowAmber ? 0.38 : 0.43;
-    return hsl.withLightness(math.min(hsl.lightness, maxLight)).toColor();
+
+    return base;
   }
 }

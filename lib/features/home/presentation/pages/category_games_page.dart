@@ -1,5 +1,6 @@
-import 'dart:math' as math;
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
+import 'package:vowl/core/presentation/widgets/games/maps/components/category_background_pieces.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -39,10 +40,6 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
   late List<GameSubtype> _games;
   final ScrollController _scrollController = ScrollController();
   final ValueNotifier<double> _scrollOffset = ValueNotifier(0.0);
-
-  List<Widget>? _cachedBackgroundIcons;
-  GameCategory? _cachedBackgroundCategory;
-  bool? _cachedBackgroundDark;
 
 
   @override
@@ -110,15 +107,25 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
     final contentColor = Theme.of(context).colorScheme.onSurface;
 
     return Scaffold(
-      backgroundColor: theme.backgroundColors[1],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       // 10/10 UI Polish: Ensure the system status bar icons (battery, wifi) have correct
       // contrast over our custom MeshBackground and Glass Appbar regardless of app theme.
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
         child: Stack(
           children: [
-            // 1. 120 FPS Cached Thematic Background Layer
-            _buildBackground(theme, isDark),
+            // 1. Clean Neutral Canvas (matches Home / Games / Leaderboard / Profile)
+            const MeshGradientBackground(showLetters: false),
+
+            // 2. Thematic Category Background Pieces (icons + sparkles, no tinted wash)
+            CategoryBackgroundPieces(
+              category: theme.category,
+              accentColor: CategoryColors.accessibleAccent(
+                theme.primaryColor,
+                isDark: isDark,
+              ),
+              isDark: isDark,
+            ),
 
             // 2. Scrollable Content
             CustomScrollView(
@@ -149,7 +156,10 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
                   games: _games,
                   user: user,
                   categoryId: widget.categoryId,
-                  themeColor: theme.primaryColor,
+                  themeColor: CategoryColors.accessibleAccent(
+                    theme.primaryColor,
+                    isDark: isDark,
+                  ),
                   isDark: isDark,
                   isMidnight: isMidnight,
                 ),
@@ -175,7 +185,10 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
     Color contentColor,
   ) {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final displayColor = theme.primaryColor;
+    final displayColor = CategoryColors.accessibleAccent(
+      theme.primaryColor,
+      isDark: isDark,
+    );
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
 
@@ -204,7 +217,7 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
           decoration: BoxDecoration(
             color: isMidnight
                 ? AppColors.midnightSurface.withValues(alpha: bgAlpha)
-                : (isDark ? const Color(0xFF0B101D) : Colors.white).withValues(
+                : (isDark ? AppColors.canvasDark : Colors.white).withValues(
                     alpha: bgAlpha,
                   ),
             border: Border(
@@ -278,10 +291,10 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
               decoration: BoxDecoration(
-                color: theme.primaryColor.withValues(alpha: 0.15),
+                color: displayColor.withValues(alpha: isDark ? 0.18 : 0.12),
                 borderRadius: BorderRadius.circular(24.r),
                 border: Border.all(
-                  color: theme.primaryColor.withValues(alpha: 0.2),
+                  color: displayColor.withValues(alpha: isDark ? 0.50 : 0.40),
                 ),
               ),
               child: Row(
@@ -294,7 +307,12 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        widget.categoryId.toUpperCase(),
+                        widget.categoryId
+                            .replaceAllMapped(
+                              RegExp('(?<=[a-z])(?=[A-Z])'),
+                              (_) => ' ',
+                            )
+                            .toUpperCase(),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 14.sp,
@@ -324,7 +342,10 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
     bool isDark,
   ) {
     final contentColor = Theme.of(context).colorScheme.onSurface;
-    final displayColor = theme.primaryColor;
+    final displayColor = CategoryColors.accessibleAccent(
+      theme.primaryColor,
+      isDark: isDark,
+    );
 
     // Calculate Progress dynamically using real per-game level counts
     int clearedLevels = 0;
@@ -343,7 +364,7 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
 
     final tokens = context.tokens;
     final cardBg = tokens.surface;
-    final cardBorder = tokens.border;
+    final cardBorder = displayColor.withValues(alpha: isDark ? 0.50 : 0.40);
 
     return Semantics(
           label: context.tr(
@@ -362,7 +383,7 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
               decoration: BoxDecoration(
                 color: cardBg,
                 borderRadius: BorderRadius.circular(24.r),
-                border: Border.all(color: cardBorder, width: 1.0),
+                border: Border.all(color: cardBorder, width: 1.4),
               ),
               child: ExcludeSemantics(
                 child: Column(
@@ -619,176 +640,6 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
             ),
             borderRadius: BorderRadius.circular(10.r),
           ),
-        ),
-      ),
-    );
-  }
-
-  List<Widget> _buildBackgroundIconsCached(ThemeResult theme, bool isDark) {
-    if (_cachedBackgroundIcons != null &&
-        _cachedBackgroundCategory == theme.category &&
-        _cachedBackgroundDark == isDark) {
-      return _cachedBackgroundIcons!;
-    }
-
-    final rng = math.Random(theme.category.index * 1337 + 42);
-    final icons = <Widget>[];
-
-    // 1. Thematic category runes & glyphs
-    final List<IconData> categoryIcons;
-    switch (theme.category) {
-      case GameCategory.reading:
-        categoryIcons = const [
-          Icons.menu_book_rounded,
-          Icons.auto_stories_rounded,
-          Icons.chrome_reader_mode_rounded,
-          Icons.library_books_rounded,
-          Icons.book_rounded,
-        ];
-        break;
-      case GameCategory.writing:
-        categoryIcons = const [
-          Icons.edit_note_rounded,
-          Icons.history_edu_rounded,
-          Icons.draw_rounded,
-          Icons.create_rounded,
-          Icons.article_rounded,
-        ];
-        break;
-      case GameCategory.speaking:
-        categoryIcons = const [
-          Icons.mic_external_on_rounded,
-          Icons.record_voice_over_rounded,
-          Icons.mic_rounded,
-          Icons.campaign_rounded,
-          Icons.interpreter_mode_rounded,
-        ];
-        break;
-      case GameCategory.listening:
-        categoryIcons = const [
-          Icons.headset_rounded,
-          Icons.graphic_eq_rounded,
-          Icons.hearing_rounded,
-          Icons.music_note_rounded,
-          Icons.volume_up_rounded,
-        ];
-        break;
-      case GameCategory.grammar:
-        categoryIcons = const [
-          Icons.architecture_rounded,
-          Icons.account_tree_rounded,
-          Icons.hub_rounded,
-          Icons.schema_rounded,
-          Icons.lan_rounded,
-        ];
-        break;
-      case GameCategory.vocabulary:
-        categoryIcons = const [
-          Icons.bubble_chart_rounded,
-          Icons.category_rounded,
-          Icons.extension_rounded,
-          Icons.widgets_rounded,
-          Icons.apps_rounded,
-        ];
-        break;
-      case GameCategory.accent:
-        categoryIcons = const [
-          Icons.waves_rounded,
-          Icons.record_voice_over_rounded,
-          Icons.graphic_eq_rounded,
-          Icons.vibration_rounded,
-          Icons.tune_rounded,
-        ];
-        break;
-      case GameCategory.roleplay:
-        categoryIcons = const [
-          Icons.theater_comedy_rounded,
-          Icons.forum_rounded,
-          Icons.alt_route_rounded,
-          Icons.groups_rounded,
-          Icons.chat_bubble_outline_rounded,
-        ];
-        break;
-      case GameCategory.eliteMastery:
-        categoryIcons = const [
-          Icons.workspace_premium_rounded,
-          Icons.military_tech_rounded,
-          Icons.diamond_rounded,
-          Icons.emoji_events_rounded,
-          Icons.star_rounded,
-        ];
-        break;
-    }
-
-    // 2. Scattered thematic glyphs across the screen
-    for (int i = 0; i < categoryIcons.length; i++) {
-      final double leftFraction = (0.08 + rng.nextDouble() * 0.84);
-      final double topFraction =
-          (0.08 + (i * 0.17) + rng.nextDouble() * 0.08).clamp(0.05, 0.92);
-      final double iconSize = (16.0 + rng.nextInt(12)).r;
-      final double alpha = isDark ? 0.11 : 0.07;
-
-      icons.add(
-        Positioned(
-          left: leftFraction * 1.sw,
-          top: topFraction * 1.sh,
-          child: Icon(
-            categoryIcons[i],
-            size: iconSize,
-            color: theme.primaryColor.withValues(alpha: alpha),
-          ),
-        ),
-      );
-    }
-
-    // 3. Subtle ambient stardust sparkles
-    for (int j = 0; j < 4; j++) {
-      final double leftFraction = (0.05 + rng.nextDouble() * 0.9);
-      final double topFraction =
-          (0.12 + j * 0.22 + rng.nextDouble() * 0.06).clamp(0.05, 0.92);
-      final double starSize = (10.0 + rng.nextInt(6)).r;
-
-      icons.add(
-        Positioned(
-          left: leftFraction * 1.sw,
-          top: topFraction * 1.sh,
-          child: Icon(
-            Icons.auto_awesome,
-            size: starSize,
-            color: theme.primaryColor.withValues(alpha: isDark ? 0.08 : 0.05),
-          ),
-        ),
-      );
-    }
-
-    _cachedBackgroundIcons = icons;
-    _cachedBackgroundCategory = theme.category;
-    _cachedBackgroundDark = isDark;
-    return icons;
-  }
-
-  Widget _buildBackground(ThemeResult theme, bool isDark) {
-    return RepaintBoundary(
-      child: IgnorePointer(
-        child: Stack(
-          children: [
-            // 1. Dynamic category gradient
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [theme.backgroundColors[0], theme.backgroundColors[1]],
-                ),
-              ),
-            ),
-
-            // 2. Ambient Mesh Gradient
-            const MeshGradientBackground(showLetters: false),
-
-            // 3. Static cached thematic category glyphs & stardust (zero per-frame alloc)
-            ..._buildBackgroundIconsCached(theme, isDark),
-          ],
         ),
       ),
     );

@@ -175,7 +175,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
 
       expect(find.byType(ContinueLearningCard), findsOneWidget);
-      expect(find.text('VOCABULARY'), findsOneWidget);
+      expect(find.text('Vocabulary'), findsOneWidget);
       expect(find.text('Flashcards'), findsOneWidget);
       expect(find.text('Lv.15'), findsOneWidget);
       expect(find.text('14 / 20'), findsOneWidget);
@@ -195,7 +195,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(find.text('Start Your Journey'), findsOneWidget);
-    expect(find.text('NEW JOURNEY'), findsOneWidget);
+    expect(find.text('New Journey'), findsOneWidget);
     expect(find.text('Start'), findsOneWidget);
     expect(find.text('First step in Vocabulary'), findsOneWidget);
 
@@ -247,7 +247,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
 
-      expect(find.text('LISTENING'), findsOneWidget);
+      expect(find.text('Listening'), findsOneWidget);
       expect(find.text('Audio Fill Blanks'), findsOneWidget);
       expect(find.text('Lv.3'), findsOneWidget);
       expect(find.text('2 / 10'), findsOneWidget);
@@ -342,7 +342,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
 
-      expect(find.text('DAILY GOAL'), findsOneWidget);
+      expect(find.text('Daily Goal'), findsOneWidget);
       expect(find.text('Secure'), findsOneWidget);
       expect(find.byIcon(Icons.local_fire_department_rounded), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
@@ -375,7 +375,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
 
-      expect(find.text('STREAK SECURED'), findsOneWidget);
+      expect(find.text('Streak Secured'), findsOneWidget);
       expect(find.text('Resume'), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
 

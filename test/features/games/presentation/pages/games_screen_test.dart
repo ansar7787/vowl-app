@@ -242,8 +242,8 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        expect(find.text('QUICK RESUME'), findsOneWidget);
-        expect(find.text('PLAY'), findsWidgets);
+        expect(find.text('Quick Resume'), findsOneWidget);
+        expect(find.text('Play'), findsWidgets);
         // Ensure no raw translation placeholder "{}" is rendered
         expect(find.textContaining('{}'), findsNothing);
         // Verify progress level text under progress bar
@@ -286,13 +286,13 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        expect(find.text('QUICK RESUME'), findsOneWidget);
-        expect(find.text('UNLOCK'), findsWidgets);
+        expect(find.text('Quick Resume'), findsOneWidget);
+        expect(find.text('Unlock'), findsWidgets);
         expect(find.byIcon(Icons.lock_rounded), findsWidgets);
         expect(find.byIcon(Icons.vpn_key_rounded), findsWidgets);
 
         // Tapping the unlock button opens TollGateBottomSheet instead of pushing /game
-        await tester.tap(find.text('UNLOCK').first);
+        await tester.tap(find.text('Unlock').first);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
@@ -316,10 +316,10 @@ void main() {
         expect(find.text('1v1 Duel'), findsOneWidget);
         expect(
           tester.getTopLeft(find.text('1v1 Duel')).dy,
-          lessThan(tester.getTopLeft(find.text('QUICK RESUME')).dy),
+          lessThan(tester.getTopLeft(find.text('Quick Resume')).dy),
         );
         // Exact production rewards verified from repository implementations
-        expect(find.textContaining('WIN 50'), findsOneWidget); // 1v1 duel winner
+        expect(find.textContaining('Win 50'), findsOneWidget); // 1v1 duel winner
         expect(find.textContaining('+5 XP'), findsOneWidget);
         expect(find.textContaining('30 coins entry'), findsOneWidget);
         expect(
@@ -360,7 +360,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.text('QUEST ARCHIVE'), findsOneWidget);
+      expect(find.text('Quest Archive'), findsOneWidget);
       expect(find.text('100+ Games'), findsOneWidget);
       expect(find.text('All (100)'), findsOneWidget);
       expect(find.byType(TextField), findsOneWidget);
@@ -380,7 +380,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.textContaining('SPEAKING'), findsWidgets);
+      expect(find.textContaining('Speaking'), findsWidgets);
       expect(find.text('Play'), findsWidgets);
     });
 
@@ -397,7 +397,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       // Tap Speaking filter pill (visible in the initial dock scroll position)
-      await tester.tap(find.text('Speaking'));
+      await tester.tap(find.text('Speaking').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
@@ -410,7 +410,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.textContaining('SPEAKING'), findsWidgets);
+      expect(find.textContaining('Speaking'), findsWidgets);
     });
   });
 
@@ -475,7 +475,7 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        expect(find.text('READ & ANSWER'), findsOneWidget);
+        expect(find.text('Read & Answer'), findsOneWidget);
         expect(find.textContaining('Level 2 /'), findsOneWidget);
       },
     );
@@ -502,7 +502,7 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        expect(find.text('SENTENCE BUILDER'), findsOneWidget);
+        expect(find.text('Sentence Builder'), findsOneWidget);
         expect(find.textContaining('Level 1 /'), findsOneWidget);
         expect(find.text('(0 lvls)'), findsOneWidget);
 
@@ -598,7 +598,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(tester.takeException(), isNull);
-        expect(find.text('GRAMMAR QUEST'), findsWidgets);
+        expect(find.text('Grammar Quest'), findsWidgets);
 
         // Search empty state
         await tester.enterText(find.byType(TextField), 'zzzz_nonexistent_quest');

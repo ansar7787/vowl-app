@@ -915,7 +915,16 @@ class _UnifiedRewardCard extends StatelessWidget {
                     Icon(
                       Icons.play_circle_filled_rounded,
                       size: 16.r,
-                      color: isDoubleWin ? AppColors.slate900 : coinColor,
+                      color: isDoubleWin ? Colors.white : coinColor,
+                      shadows: isDoubleWin
+                          ? const [
+                              Shadow(
+                                color: AppColors.goldShadow,
+                                offset: Offset(0, 1),
+                                blurRadius: 2,
+                              ),
+                            ]
+                          : null,
                     ),
                     SizedBox(width: 6.w),
                     Flexible(
@@ -944,7 +953,16 @@ class _UnifiedRewardCard extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 12.5.sp,
                           fontWeight: FontWeight.w900,
-                          color: isDoubleWin ? AppColors.slate900 : coinColor,
+                          color: isDoubleWin ? Colors.white : coinColor,
+                          shadows: isDoubleWin
+                              ? const [
+                                  Shadow(
+                                    color: AppColors.goldShadow,
+                                    offset: Offset(0, 1),
+                                    blurRadius: 2,
+                                  ),
+                                ]
+                              : null,
                         ),
                       ),
                     ),
@@ -952,7 +970,16 @@ class _UnifiedRewardCard extends StatelessWidget {
                     Icon(
                       LucideIcons.coins,
                       size: 14.r,
-                      color: isDoubleWin ? AppColors.slate900 : coinColor,
+                      color: isDoubleWin ? Colors.white : coinColor,
+                      shadows: isDoubleWin
+                          ? const [
+                              Shadow(
+                                color: AppColors.goldShadow,
+                                offset: Offset(0, 1),
+                                blurRadius: 2,
+                              ),
+                            ]
+                          : null,
                     ),
                   ],
                 ),

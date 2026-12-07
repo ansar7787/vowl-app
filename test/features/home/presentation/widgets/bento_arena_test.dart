@@ -173,7 +173,7 @@ void main() {
       expect(find.text('Vocabulary Arena'), findsOneWidget);
       expect(find.text('Step 1 of 9'), findsOneWidget);
       expect(find.text('Curriculum Progress'), findsOneWidget);
-      expect(find.text('CURRENT FOCUS'), findsOneWidget);
+      expect(find.text('Current Focus'), findsOneWidget);
     });
 
     testWidgets(
@@ -399,9 +399,10 @@ void main() {
       (tester) async {
         await pumpSubject(tester, user: baseUser, themeMode: ThemeMode.dark);
 
-        final focusText = tester.widget<Text>(find.text('CURRENT FOCUS'));
+        final focusText = tester.widget<Text>(find.text('Current Focus'));
         final focusColor = focusText.style!.color!;
-        expect(focusColor.computeLuminance(), greaterThan(0.30));
+        // WCAG AA >= 4.5:1 on Charcoal cardDark (#1B1E26, L=0.013) requires L >= 0.234
+        expect(focusColor.computeLuminance(), greaterThan(0.24));
 
         final seeAllText = tester.widget<Text>(
           find.text('See All 9 Categories'),

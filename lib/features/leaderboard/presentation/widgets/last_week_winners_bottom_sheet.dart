@@ -246,7 +246,7 @@ class _LastWeekWinnersBottomSheetState
     final surfaceColor = isMidnight
         ? AppColors.midnightSurface
         : (isDark
-            ? const Color(0xFF131A29)
+            ? AppColors.canvasDark
             : (tokens?.surface ?? Colors.white));
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
@@ -546,7 +546,7 @@ class _LastWeekWinnersBottomSheetState
     final bronzeInk = isDark
         ? const Color(0xFFFDBA74)
         : const Color(0xFFC2410C);
-    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final liveInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
 
     switch (rank) {
@@ -575,8 +575,8 @@ class _LastWeekWinnersBottomSheetState
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final cardBg = isMidnight
-        ? const Color(0xFF0F1523)
-        : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC));
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : const Color(0xFFF8FAFC));
 
     return Container(
       padding: EdgeInsets.all(12.w),
@@ -858,7 +858,7 @@ class _LastWeekWinnersBottomSheetState
     final bronzeInk = isDark
         ? const Color(0xFFFDBA74)
         : const Color(0xFFC2410C);
-    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final liveInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
 
     switch (rank) {
@@ -888,8 +888,8 @@ class _LastWeekWinnersBottomSheetState
             ? rankColor.withValues(alpha: 0.15)
             : rankColor.withValues(alpha: 0.1))
         : (isMidnight
-            ? const Color(0xFF0F1523)
-            : (isDark ? const Color(0xFF1A2338) : const Color(0xFFF8FAFC)));
+            ? AppColors.midnightSurface
+            : (isDark ? AppColors.midnightNavy : const Color(0xFFF8FAFC)));
 
     final double borderWidth = isMe
         ? (rank == 1 ? 1.8.w : (isPodium ? 1.5.w : 1.3.w))
@@ -1205,7 +1205,7 @@ class _LastWeekWinnersBottomSheetState
           _buildTierRow(
             title: 'Ranks 4-10',
             rank: 4,
-            color: isDark ? AppColors.blue300 : AppColors.indigo600,
+            color: isDark ? AppColors.indigo400 : AppColors.indigo600,
             icon: LucideIcons.zap,
             isDark: isDark,
             auraBadge: 'Finisher Ribbon',

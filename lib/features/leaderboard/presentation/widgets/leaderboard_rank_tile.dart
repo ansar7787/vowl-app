@@ -38,14 +38,14 @@ class LeaderboardRankTile extends StatelessWidget {
     final tierColor = rank <= 5
         ? (isDark ? AppColors.indigo400 : AppColors.indigo600)
         : rank <= 10
-        ? (isDark ? AppColors.blue300 : const Color(0xFF1D4ED8))
+        ? (isDark ? const Color(0xFF60A5FA) : const Color(0xFF1D4ED8))
         : rank <= 25
         ? (isDark ? const Color(0xFF22D3EE) : const Color(0xFF0E7490))
         : (isDark ? AppColors.slate300 : AppColors.slate700);
     final displayName = user.getSafeDisplayName(
       fallback: context.tr('leaderboard.player', fallback: 'Player'),
     );
-    final badgeAccent = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final badgeAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final flameInk = isDark ? const Color(0xFFFB923C) : const Color(0xFFEA580C);
     final verifiedInk =
         isDark ? AppColors.goldLight : AppColors.goldSolid;
@@ -71,7 +71,7 @@ class LeaderboardRankTile extends StatelessWidget {
         showShadow: false,
         borderColor: isMe
             ? (isDark
-                  ? AppColors.blue300.withValues(alpha: 0.6)
+                  ? AppColors.indigo400.withValues(alpha: 0.6)
                   : AppColors.indigo600.withValues(alpha: 0.5))
             : tokens.border,
         color: tokens.surface,
@@ -293,7 +293,7 @@ class LeaderboardRankTile extends StatelessWidget {
       color = isDark ? AppColors.emerald400 : const Color(0xFF047857);
       bgColor = color.withValues(alpha: 0.14);
     } else if (dropped) {
-      color = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
+      color = isDark ? const Color(0xFFFA6464) : const Color(0xFFDC2626);
       bgColor = color.withValues(alpha: 0.14);
     } else {
       color = isDark ? AppColors.slate300 : AppColors.slate600;

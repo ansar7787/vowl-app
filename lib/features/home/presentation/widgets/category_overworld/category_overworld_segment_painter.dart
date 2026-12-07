@@ -37,16 +37,17 @@ class CategoryOverworldSegmentPainter extends CustomPainter {
     const double innerStrokeW = 6.0;
 
     // ── Dual-Tone Luminous Highway Color System ──────────────────────────────
-    // 1. Outer Track Bed: Soft, translucent framing defining the roadbed.
+    // Light mode: crisp 22% halo bed + 100% pure category stream (zero muddiness).
+    // Dark / Midnight mode: opaque dark-tinted bed + 100% jewel core.
     final Color bedColor = isDark
-        ? themeColor.withValues(alpha: isMidnight ? 0.22 : 0.20)
-        : themeColor.withValues(alpha: 0.18);
+        ? Color.lerp(
+            isMidnight ? const Color(0xFF11131A) : const Color(0xFF161922),
+            themeColor,
+            isMidnight ? 0.36 : 0.38,
+          )!
+        : themeColor.withValues(alpha: 0.22);
 
-    // 2. Inner Luminous Core: Vibrant, punchy category stream.
-    // Confident, awake, and 100% active — completely eliminates the "dull / unplayed" ghost feel.
-    final Color coreColor = isDark
-        ? themeColor.withValues(alpha: 0.85)
-        : themeColor.withValues(alpha: 0.80);
+    final Color coreColor = themeColor;
 
     final bedPaint = Paint()
       ..color = bedColor

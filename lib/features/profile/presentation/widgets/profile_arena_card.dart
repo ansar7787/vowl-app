@@ -68,10 +68,10 @@ class _ProfileArenaCardState extends State<ProfileArenaCard> {
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppTheme.borderLight);
 
     final emeraldInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
-    final roseInk = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
-    final blueInk = isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
+    final roseInk = isDark ? const Color(0xFFFA6464) : const Color(0xFFDC2626);
+    final blueInk = isDark ? const Color(0xFF60A5FA) : const Color(0xFF1D4ED8);
     final amberInk = isDark ? AppColors.amber400 : tokens.textPrimary;
-    final indigoInk = isDark ? AppColors.blue300 : AppColors.indigo600;
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
 
     final liveUser =
         context.select<AuthBloc, UserEntity?>((bloc) => bloc.state.user) ??

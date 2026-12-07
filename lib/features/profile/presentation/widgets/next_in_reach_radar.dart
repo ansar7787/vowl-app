@@ -58,6 +58,10 @@ class NextInReachRadar extends StatelessWidget {
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final catColor = CategoryColors.forCategory(metadata.category);
+    final accentColor = CategoryColors.accessibleAccent(
+      catColor,
+      isDark: isDark,
+    );
     final darkVariant = CategoryColors.darkVariant(metadata.category);
     final percentage = (progress.clamp(0.0, 1.0) * 100).toInt();
 
@@ -68,8 +72,8 @@ class NextInReachRadar extends StatelessWidget {
               : Colors.white);
 
     final borderColor = isDark
-        ? catColor.withValues(alpha: 0.35)
-        : catColor.withValues(alpha: 0.20);
+        ? accentColor.withValues(alpha: 0.35)
+        : accentColor.withValues(alpha: 0.20);
 
     return ScaleButton(
       onTap: () => _handleNavigate(context, metadata),
@@ -80,7 +84,7 @@ class NextInReachRadar extends StatelessWidget {
           border: Border.all(color: borderColor, width: 1.0),
           boxShadow: [
             BoxShadow(
-              color: catColor.withValues(alpha: isDark ? 0.15 : 0.08),
+              color: accentColor.withValues(alpha: isDark ? 0.15 : 0.08),
               blurRadius: 16,
               offset: const Offset(0, 4),
             ),
@@ -202,7 +206,7 @@ class NextInReachRadar extends StatelessWidget {
                       backgroundColor: isDark
                           ? Colors.white.withValues(alpha: 0.08)
                           : AppColors.slate100,
-                      valueColor: AlwaysStoppedAnimation<Color>(catColor),
+                      valueColor: AlwaysStoppedAnimation<Color>(accentColor),
                     ),
                   ),
                 ],

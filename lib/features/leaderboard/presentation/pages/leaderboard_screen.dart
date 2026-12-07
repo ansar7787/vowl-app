@@ -1090,7 +1090,7 @@ class _StickyRankCardDelegate extends SliverPersistentHeaderDelegate {
     final backdropColor =
         (isMidnight
                 ? Colors.black
-                : (isDark ? AppColors.slate900 : Colors.white))
+                : (isDark ? AppColors.canvasDark : Colors.white))
             .withValues(alpha: isPinned ? 0.96 : 0.7);
 
     // CRITICAL: The persistent header widget MUST expand to fill the full layout
@@ -1179,7 +1179,7 @@ class _LeaderboardErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final errorInk = isDark
-        ? const Color(0xFFFCA5A5)
+        ? const Color(0xFFFA6464)
         : const Color(0xFFDC2626);
     return Center(
       child: Padding(
