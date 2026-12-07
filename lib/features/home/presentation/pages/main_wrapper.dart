@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/app_update_dialog.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_lifecycle_handler.dart';
 import 'package:vowl/core/utils/app_update_service.dart';
@@ -123,19 +124,20 @@ class _MainWrapperState extends State<MainWrapper> {
     const navBarHeight = 62.0;
     const cornerRadius = 31.0;
 
+    final tokens = context.tokens;
     final navDecoration = BoxDecoration(
       color: isMidnight
-          ? Colors.black.withValues(alpha: 0.92)
+          ? Colors.black.withValues(alpha: 0.94)
           : (isDark
-              ? AppColors.slate900.withValues(alpha: 0.88)
-              : Colors.white.withValues(alpha: 0.92)),
+                ? tokens.surface.withValues(alpha: 0.94)
+                : Colors.white.withValues(alpha: 0.95)),
       borderRadius: BorderRadius.circular(cornerRadius.r),
       border: Border.all(
         color: isMidnight
-            ? Colors.white.withValues(alpha: 0.14)
+            ? Colors.white.withValues(alpha: 0.16)
             : (isDark
-                ? Colors.white.withValues(alpha: 0.10)
-                : AppColors.slate200.withValues(alpha: 0.80)),
+                  ? tokens.border
+                  : AppColors.slate200.withValues(alpha: 0.90)),
         width: 1.0,
       ),
       boxShadow: [
@@ -251,8 +253,6 @@ class _MainWrapperState extends State<MainWrapper> {
     String label,
   ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final isSelected = widget.navigationShell.currentIndex == index;
 
     // Vowl Brand Palette
@@ -288,9 +288,7 @@ class _MainWrapperState extends State<MainWrapper> {
                 color: AppColors.indigo500,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isMidnight
-                      ? Colors.black
-                      : (isDark ? AppColors.slate900 : Colors.white),
+                  color: Theme.of(context).scaffoldBackgroundColor,
                   width: 1.2,
                 ),
               ),

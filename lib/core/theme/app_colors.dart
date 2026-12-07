@@ -196,21 +196,37 @@ class AppColors {
   static const Color slate50 = Color(0xFFF8FAFC);
 
   // ─────────────────────────────────────────────────────────────────────────
+  // Canvas & Elevated Surfaces (13+ Crisp Depth Hierarchy)
+  // ─────────────────────────────────────────────────────────────────────────
+
+  /// Pure crisp white canvas for Light mode (#FFFFFF), matching standard
+  /// real-world apps while crisp borders & soft shadows lift cards cleanly.
+  static const Color canvasLight = Color(0xFFFFFFFF);
+
+  /// Harmonized Gen-Z deep slate-navy canvas for Dark mode (#0F1626) — shares
+  /// the exact same hue family as [midnightNavy] (#172136) for seamless sync,
+  /// while staying non-black so AMOLED Midnight detection stays intact.
+  static const Color canvasDark = Color(0xFF0F1626);
+
+  /// Crisp steel-navy border for Dark mode cards (#283550).
+  static const Color darkBorder = Color(0xFF283550);
+
+  // ─────────────────────────────────────────────────────────────────────────
   // Deep Dark — Midnight / AMOLED surfaces
   // ─────────────────────────────────────────────────────────────────────────
 
   /// Pure black canvas base for midnight AMOLED mode.
   static const Color midnightBase = Color(0xFF000000);
 
-  /// Midnight Navy — dark card surface (#131A29). Rich deep navy that unifies
-  /// Home, Games, Profile, Leaderboard, and all app cards.
-  static const Color midnightNavy = Color(0xFF131A29);
+  /// Midnight Navy — elevated dark card surface (#172136). Matches [canvasDark]
+  /// (#0F1626) in the same hue family for crisp, synced Dark mode depth.
+  static const Color midnightNavy = Color(0xFF172136);
 
-  /// Near-black card base for midnight mode.
-  static const Color midnightSurface = Color(0xFF0B0F19);
+  /// Sleek neutral obsidian card base for midnight AMOLED mode (#10131A).
+  static const Color midnightSurface = Color(0xFF10131A);
 
-  /// Card surface fill for midnight mode.
-  static const Color midnightCard = Color(0xFF0B0F19);
+  /// Card surface fill for midnight mode (#10131A).
+  static const Color midnightCard = Color(0xFF10131A);
 
   /// Deep dark background for immersive game UIs.
   static const Color deepDark = Color(0xFF0F0F1B);

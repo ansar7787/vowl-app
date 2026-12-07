@@ -296,16 +296,22 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
         width: double.infinity,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: isMidnight
-              ? AppColors.midnightSurface
-              : (isDark ? const Color(0xFF131A29) : tokens.surface),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.alphaBlend(
+                AppColors.indigo500.withValues(alpha: isDark ? 0.14 : 0.055),
+                tokens.surface,
+              ),
+              tokens.surface,
+            ],
+          ),
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: isMidnight
-                ? Colors.white.withValues(alpha: 0.14)
-                : (isDark
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : tokens.border),
+            color: AppColors.indigo500.withValues(
+              alpha: isMidnight ? 0.30 : (isDark ? 0.24 : 0.18),
+            ),
             width: 1.0,
           ),
         ),

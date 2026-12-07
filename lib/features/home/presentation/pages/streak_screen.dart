@@ -46,12 +46,7 @@ class _StreakScreenState extends State<StreakScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        (Theme.of(context).brightness == Brightness.dark &&
-        Theme.of(context).scaffoldBackgroundColor == Colors.black);
-    final bgColor = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.slate900 : AppColors.white);
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
     final contentColor = Theme.of(context).colorScheme.onSurface;
 
     return PopScope(
@@ -188,13 +183,7 @@ class _StreakScreenState extends State<StreakScreen> {
         right: AppSpacing.screen,
       ),
       decoration: BoxDecoration(
-        color:
-            (isDark &&
-                Theme.of(context).scaffoldBackgroundColor == Colors.black)
-            ? Colors.black.withValues(alpha: 0.94)
-            : (isDark
-                  ? AppColors.slate900.withValues(alpha: 0.92)
-                  : Colors.white.withValues(alpha: 0.92)),
+        color: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.94),
         border: Border(
           bottom: BorderSide(
             color: (isDark ? Colors.white : Colors.black).withValues(

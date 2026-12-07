@@ -91,6 +91,9 @@ class StreakHero extends StatelessWidget {
         fallback: '$streak day streak. $statusText',
       ),
       child: GlassTile(
+        blur: 0,
+        color: color,
+        borderColor: color.withValues(alpha: isDark ? 0.35 : 0.28),
         padding: EdgeInsets.all(AppSpacing.cardSpacious),
         borderRadius: BorderRadius.circular(32.r),
         child: ExcludeSemantics(

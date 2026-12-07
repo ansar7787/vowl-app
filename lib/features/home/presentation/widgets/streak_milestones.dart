@@ -153,12 +153,15 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
                   color: isDark
-                      ? Colors.amber.withValues(alpha: 0.1)
+                      ? AppColors.amber500.withValues(alpha: 0.14)
                       : AppColors.amber100,
                   borderRadius: BorderRadius.circular(12.r),
                   border: !isDark
                       ? Border.all(color: AppColors.amber400, width: 0.8)
-                      : null,
+                      : Border.all(
+                          color: AppColors.amber400.withValues(alpha: 0.25),
+                          width: 0.8,
+                        ),
                 ),
                 child: Text(
                   '${widget.user.claimedStreakMilestones.length}/${milestones.length}',
@@ -166,7 +169,7 @@ class _StreakMilestonesState extends State<StreakMilestones> {
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.amber : AppColors.slate900,
+                    color: isDark ? AppColors.amber400 : AppColors.slate900,
                   ),
                 ),
               ),

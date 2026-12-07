@@ -86,7 +86,6 @@ class GlobalProgressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isDark = context.isDark;
-    final isMidnight = context.isMidnight;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final completed = user.totalLevelsCompleted;
@@ -127,16 +126,10 @@ class GlobalProgressCard extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
           decoration: BoxDecoration(
-            color: isMidnight
-                ? AppColors.midnightSurface
-                : (isDark ? const Color(0xFF131A29) : tokens.surface),
+            color: tokens.surface,
             borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
-              color: isMidnight
-                  ? Colors.white.withValues(alpha: 0.14)
-                  : (isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : tokens.border),
+              color: tokens.border,
               width: 1.r,
             ),
           ),

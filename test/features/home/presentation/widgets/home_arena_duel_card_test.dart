@@ -59,14 +59,6 @@ void main() {
         );
         expect(find.text('Entry 30 · Win 50'), findsOneWidget);
         expect(find.text('Play 1v1'), findsOneWidget);
-        for (final container in tester.widgetList<Container>(
-          find.byType(Container),
-        )) {
-          final dec = container.decoration;
-          if (dec is BoxDecoration) {
-            expect(dec.gradient, isNull);
-          }
-        }
         expect(tester.takeException(), isNull);
       },
     );
@@ -91,14 +83,6 @@ void main() {
         expect(find.text('7W · 2L'), findsOneWidget);
         expect(find.text('Entry 30 · Win 50'), findsOneWidget);
         expect(find.text('Play 1v1'), findsOneWidget);
-        for (final container in tester.widgetList<Container>(
-          find.byType(Container),
-        )) {
-          final dec = container.decoration;
-          if (dec is BoxDecoration) {
-            expect(dec.gradient, isNull);
-          }
-        }
         expect(tester.takeException(), isNull);
       },
     );

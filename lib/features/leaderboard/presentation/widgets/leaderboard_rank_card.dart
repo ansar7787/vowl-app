@@ -111,8 +111,10 @@ class LeaderboardRankCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(22.r),
         blur: 0,
-        borderColor: tokens.border,
-        color: tokens.surface,
+        borderColor: isRanked && rank <= 3
+            ? goldInk.withValues(alpha: isDark ? 0.45 : 0.50)
+            : AppColors.indigo500.withValues(alpha: isDark ? 0.35 : 0.24),
+        color: isRanked && rank <= 3 ? goldInk : AppColors.indigo500,
         borderWidth: 1.0,
         child: Column(
           mainAxisSize: MainAxisSize.min,

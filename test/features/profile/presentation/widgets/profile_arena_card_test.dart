@@ -97,14 +97,7 @@ void main() {
         expect(find.text('70%'), findsOneWidget);
         expect(find.text('3'), findsOneWidget);
 
-        for (final container in tester.widgetList<Container>(
-          find.byType(Container),
-        )) {
-          final dec = container.decoration;
-          if (dec is BoxDecoration) {
-            expect(dec.gradient, isNull);
-          }
-        }
+        expect(find.byType(BackdropFilter), findsNothing);
       },
     );
 

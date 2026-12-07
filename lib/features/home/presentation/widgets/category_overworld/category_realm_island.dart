@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -45,23 +43,15 @@ class CategoryRealmIsland extends StatelessWidget {
     required this.onTap,
   });
 
-  Color _accessibleAccent(Color base) {
-    final hsl = HSLColor.fromColor(base);
-    if (isDark) {
-      return hsl
-          .withLightness(math.max(hsl.lightness, 0.72))
-          .withSaturation(math.min(hsl.saturation, 0.85))
-          .toColor();
-    }
-    return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
-  }
-
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = LevelThemeHelper.getTheme(subtype.name, isDark: isDark);
     final baseColor = CategoryColors.forCategory(subtype.category.name);
-    final accentColor = _accessibleAccent(baseColor);
+    final accentColor = CategoryColors.accessibleAccent(
+      baseColor,
+      isDark: isDark,
+    );
     final goldInk = isDark ? const Color(0xFFFBBF24) : AppColors.slate900;
     final goldGraphic = isDark
         ? const Color(0xFFFBBF24)

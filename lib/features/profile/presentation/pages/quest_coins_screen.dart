@@ -23,6 +23,7 @@ import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/presentation/widgets/premium_store_bottom_sheet.dart';
 
@@ -81,12 +82,7 @@ class VowlCoinsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        (Theme.of(context).brightness == Brightness.dark &&
-        Theme.of(context).scaffoldBackgroundColor == Colors.black);
-    final bgColor = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.slate900 : AppColors.white);
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -104,7 +100,7 @@ class VowlCoinsScreen extends StatelessWidget {
                     context.read<AuthBloc>().add(const AuthReloadUser());
                     await Future.delayed(const Duration(milliseconds: 800));
                   },
-                  backgroundColor: isDark ? AppColors.midnightNavy : Colors.white,
+                  backgroundColor: context.tokens.surface,
                   color: isDark ? Colors.white : AppColors.emerald500,
                   child: CustomScrollView(
                     physics: const AlwaysScrollableScrollPhysics(
@@ -442,16 +438,8 @@ class VowlCoinsScreen extends StatelessWidget {
       blur: 0,
       padding: EdgeInsets.all(AppSpacing.cardSpacious),
       borderRadius: BorderRadius.circular(28.r),
-      borderColor: isDark
-          ? (Theme.of(context).scaffoldBackgroundColor == Colors.black
-                ? Colors.white.withValues(alpha: 0.12)
-                : Colors.white.withValues(alpha: 0.08))
-          : AppColors.slate200,
-      color: isDark
-          ? (Theme.of(context).scaffoldBackgroundColor == Colors.black
-                ? AppColors.midnightSurface
-                : AppColors.midnightNavy)
-          : Colors.white,
+      borderColor: color.withValues(alpha: isDark ? 0.35 : 0.28),
+      color: color,
       borderWidth: 1.0,
       child: SizedBox(
         width: double.infinity,

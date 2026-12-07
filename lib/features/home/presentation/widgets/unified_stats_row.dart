@@ -69,8 +69,6 @@ class UnifiedStatsRow extends StatelessWidget {
 
     final currentUser = user!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final activeMascotId = VowlAssets.resolveMascotKey(currentUser.vowlMascot);
     final activeBuddyName = VowlAssets.resolveBuddyDisplayName(
       activeMascotId,
@@ -84,21 +82,16 @@ class UnifiedStatsRow extends StatelessWidget {
     final totalBuddiesCount = VowlAssets.mascotMap.length;
     final buddyCollectionText = '$ownedBuddiesCount/$totalBuddiesCount';
 
+    final tokens = context.tokens;
     final shelfWidget = RepaintBoundary(
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
         decoration: BoxDecoration(
-          color: isMidnight
-              ? AppColors.midnightSurface
-              : (isDark ? const Color(0xFF131A29) : Colors.white),
+          color: tokens.surface,
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(
-            color: isMidnight
-                ? Colors.white.withValues(alpha: 0.12)
-                : (isDark
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : AppColors.slate200),
+            color: tokens.border,
             width: 1,
           ),
         ),
@@ -319,24 +312,14 @@ class UnifiedStatsRow extends StatelessWidget {
 
   Widget _buildShimmerShelf(BuildContext context) {
     final tokens = context.tokens;
-    final isDark = context.isDark;
-    final isMidnight = context.isMidnight;
 
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: isMidnight
-            ? AppColors.midnightSurface
-            : (isDark ? const Color(0xFF131A29) : tokens.surface),
+        color: tokens.surface,
         borderRadius: BorderRadius.circular(22.r),
-        border: Border.all(
-          color: isMidnight
-              ? Colors.white.withValues(alpha: 0.14)
-              : (isDark
-                    ? Colors.white.withValues(alpha: 0.08)
-                    : tokens.border),
-        ),
+        border: Border.all(color: tokens.border),
       ),
       child: Row(
         children: [

@@ -70,7 +70,6 @@ class _WeeklyLeagueRewardHomeCardState
 
     final tokens = context.tokens;
     final isDark = context.isDark;
-    final isMidnight = context.isMidnight;
 
     final rank = widget.user.previousRank ?? 10;
     final vipDays = WeeklyLeagueRewardHelper.getVipDays(rank);
@@ -97,12 +96,8 @@ class _WeeklyLeagueRewardHomeCardState
       _ => LucideIcons.zap,
     };
 
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : tokens.surface);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.14)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : tokens.border);
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
 
     return RepaintBoundary(
       child: Semantics(

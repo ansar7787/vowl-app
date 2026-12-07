@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 class _LocalPalette {
@@ -223,5 +224,25 @@ class CategoryColors {
       default:
         return _LocalPalette.colorffffff;
     }
+  }
+
+  /// Derives a crisp, WCAG-AA readable jewel-tone accent from [base] for card
+  /// surfaces in Light, Dark, and Midnight modes without washing out into
+  /// chalky pastels (Dark) or overly heavy dark ink (Light).
+  static Color accessibleAccent(Color base, {required bool isDark}) {
+    final hsl = HSLColor.fromColor(base);
+    if (isDark) {
+      final targetLightness = math.max(hsl.lightness, 0.70).clamp(0.68, 0.74);
+      final targetSaturation = hsl.saturation < 0.82
+          ? 0.82
+          : math.min(hsl.saturation, 0.92);
+      return hsl
+          .withLightness(targetLightness)
+          .withSaturation(targetSaturation)
+          .toColor();
+    }
+    final isWarmYellowAmber = hsl.hue >= 35.0 && hsl.hue <= 65.0;
+    final maxLight = isWarmYellowAmber ? 0.38 : 0.43;
+    return hsl.withLightness(math.min(hsl.lightness, maxLight)).toColor();
   }
 }

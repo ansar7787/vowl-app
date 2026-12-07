@@ -1,5 +1,6 @@
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -155,13 +156,7 @@ class _QuestLibraryPageState extends State<QuestLibraryPage> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        (Theme.of(context).brightness == Brightness.dark &&
-        Theme.of(context).scaffoldBackgroundColor == Colors.black);
-
-    final bgColor = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.slate900 : AppColors.white);
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
     final contentColor = Theme.of(context).colorScheme.onSurface;
 
     final authState = context.watch<AuthBloc>().state;
@@ -448,14 +443,9 @@ class _QuestLibraryPageState extends State<QuestLibraryPage> {
     final totalLevels = _allSubtypes.length * 200;
     final progress = totalLevels > 0 ? (clearedLevels / totalLevels) : 0.0;
 
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate100);
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
 
     return Semantics(
       label: context.tr(
@@ -1024,14 +1014,9 @@ class _QuestLibraryPageState extends State<QuestLibraryPage> {
     final isNew =
         !user.categoryStats.containsKey(subtype.name) && completedCount == 0;
     final contentColor = Theme.of(context).colorScheme.onSurface;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : Colors.white);
-    final cardBorder = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate100);
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final cardBorder = tokens.border;
 
     return Semantics(
       button: true,
@@ -1228,14 +1213,9 @@ class _QuestLibraryPageState extends State<QuestLibraryPage> {
     final completedPercent = totalLevels > 0
         ? (completedCount / totalLevels * 100).toInt()
         : 0;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : Colors.white);
-    final cardBorder = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate100);
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final cardBorder = tokens.border;
 
     return Semantics(
       button: true,

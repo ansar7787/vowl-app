@@ -286,7 +286,6 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isDark = context.isDark;
-    final isMidnight = context.isMidnight;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
     _animationController.duration = reduceMotion
         ? Duration.zero
@@ -317,16 +316,10 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                 child: Container(
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
-                    color: isMidnight
-                        ? AppColors.midnightSurface
-                        : (isDark ? const Color(0xFF131A29) : tokens.surface),
+                    color: tokens.surface,
                     borderRadius: BorderRadius.circular(20.r),
                     border: Border.all(
-                      color: isMidnight
-                          ? Colors.white.withValues(alpha: 0.14)
-                          : (isDark
-                                ? Colors.white.withValues(alpha: 0.08)
-                                : tokens.border),
+                      color: tokens.border,
                       width: 1.0,
                     ),
                   ),

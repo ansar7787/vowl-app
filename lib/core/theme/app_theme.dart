@@ -42,27 +42,27 @@ class AppTheme {
   // Palette — Light mode surfaces (delegating to AppColors)
   // ---------------------------------------------------------------------------
 
-  /// Light scaffold background (Option 2: Pure White canvas).
-  static const Color scaffoldLight = AppColors.white;
+  /// Light scaffold background (Pure crisp #FFFFFF canvas).
+  static const Color scaffoldLight = AppColors.canvasLight;
 
   /// Light card surface (pure white).
   static const Color cardLight = AppColors.white;
 
-  /// Light border colour (Option 2: Slate 200 — crisp hairline boundary for white-on-white).
+  /// Light border colour (Slate 200 — crisp hairline boundary).
   static const Color borderLight = AppColors.slate200;
 
   // ---------------------------------------------------------------------------
   // Palette — Dark mode surfaces (delegating to AppColors)
   // ---------------------------------------------------------------------------
 
-  /// Dark scaffold background (Slate 900).
-  static const Color scaffoldDark = AppColors.slate900;
+  /// Dark scaffold background (Harmonized Deep Slate-Navy #0B101B).
+  static const Color scaffoldDark = AppColors.canvasDark;
 
-  /// Dark card surface (Midnight Navy #131A29).
+  /// Dark card surface (Lifted Midnight Navy #151F35).
   static const Color cardDark = AppColors.midnightNavy;
 
-  /// Dark border colour (Slate 700).
-  static const Color borderDark = AppColors.slate700;
+  /// Dark border colour (Steel Navy #25324B).
+  static const Color borderDark = AppColors.darkBorder;
 
   /// Primary font family used across the application.
   static const String primaryFont = 'Outfit';

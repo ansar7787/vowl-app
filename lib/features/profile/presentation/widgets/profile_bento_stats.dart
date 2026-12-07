@@ -47,11 +47,11 @@ class ProfileBentoStats extends StatelessWidget {
             .clamp(0.0, 1.0);
 
     final violetInk = isDark
-        ? const Color(0xFFC4B5FD)
+        ? const Color(0xFFA78BFA)
         : const Color(0xFF6D28D9);
     final emeraldInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
     final crimsonInk = isDark
-        ? const Color(0xFFFCA5A5)
+        ? const Color(0xFFF87171)
         : const Color(0xFFDC2626);
     final blueInk = isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
 

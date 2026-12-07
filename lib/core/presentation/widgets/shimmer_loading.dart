@@ -54,12 +54,12 @@ class ShimmerLoading extends StatelessWidget {
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
 
     final defaultBaseColor = isMidnight
-        ? const Color(0xFF141A26)
-        : (isDark ? AppColors.slate800 : AppColors.slate200);
+        ? const Color(0xFF141821)
+        : (isDark ? const Color(0xFF1C2840) : AppColors.slate200);
 
     final defaultHighlightColor = isMidnight
-        ? const Color(0xFF242E42)
-        : (isDark ? AppColors.slate700 : const Color(0xFFF8FAFC));
+        ? const Color(0xFF222836)
+        : (isDark ? const Color(0xFF2A3958) : Colors.white);
 
     final effectiveBaseColor = baseColor ?? defaultBaseColor;
     final placeholder = Container(
@@ -105,17 +105,9 @@ class GameShimmerLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark
-              ? Colors.white.withValues(alpha: 0.08)
-              : AppTheme.borderLight);
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
 
     Widget buildBodyColumn(bool stretchFooter) {
       return Padding(
@@ -496,14 +488,9 @@ class HomeShimmerLoading extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark
-              ? Colors.white.withValues(alpha: 0.08)
-              : AppTheme.borderLight);
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
 
     return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),
@@ -701,17 +688,9 @@ class ProfileShimmerLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark
-              ? Colors.white.withValues(alpha: 0.08)
-              : AppTheme.borderLight);
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final borderColor = tokens.border;
 
     return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),

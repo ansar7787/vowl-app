@@ -83,12 +83,7 @@ class AdventureXPScreen extends StatelessWidget {
       },
       child: Builder(
         builder: (context) {
-          final isMidnight =
-              (Theme.of(context).brightness == Brightness.dark &&
-              Theme.of(context).scaffoldBackgroundColor == Colors.black);
-          final bgColor = isMidnight
-              ? Colors.black
-              : (isDark ? AppColors.slate900 : AppColors.white);
+          final bgColor = Theme.of(context).scaffoldBackgroundColor;
           return Scaffold(
             backgroundColor: bgColor,
             body: BlocBuilder<AuthBloc, AuthState>(

@@ -74,9 +74,7 @@ class _GamesScreenState extends State<GamesScreen> {
         (Theme.of(context).brightness == Brightness.dark &&
         Theme.of(context).scaffoldBackgroundColor == Colors.black);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.slate900 : Colors.white);
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -96,9 +94,7 @@ class _GamesScreenState extends State<GamesScreen> {
                   context.read<AuthBloc>().add(const AuthRefreshUser());
                 },
                 color: AppColors.blue500,
-                backgroundColor: isMidnight
-                    ? AppColors.midnightSurface
-                    : (isDark ? AppColors.midnightNavy : Colors.white),
+                backgroundColor: context.tokens.surface,
                 child: CustomScrollView(
                   controller: di.sl<ScrollController>(instanceName: 'games'),
                   physics: const AlwaysScrollableScrollPhysics(
@@ -415,17 +411,6 @@ class _GamesAppBar extends StatelessWidget {
 // 2. Quick Resume Hero Card (Kills 5-Tap Friction with 1-Tap Play)
 // ---------------------------------------------------------------------------
 
-Color _accessibleCategoryAccent(Color base, bool isDark) {
-  final hsl = HSLColor.fromColor(base);
-  if (isDark) {
-    return hsl
-        .withLightness(math.max(hsl.lightness, 0.72))
-        .withSaturation(math.min(hsl.saturation, 0.85))
-        .toColor();
-  }
-  return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
-}
-
 int _countValidCleared(List<int> completed, int maxLevels) {
   if (maxLevels <= 0 || completed.isEmpty) return 0;
   return completed.where((l) => l >= 1 && l <= maxLevels).toSet().length;
@@ -559,7 +544,10 @@ class _QuickResumeHeroCard extends StatelessWidget {
     final info = _QuickResumeInfo.resolve(user);
     final metadata = GameHelper.getGameMetadata(info.subtype, isDark: isDark);
     final baseColor = CategoryColors.forCategory(info.category);
-    final accentColor = _accessibleCategoryAccent(baseColor, isDark);
+    final accentColor = CategoryColors.accessibleAccent(
+      baseColor,
+      isDark: isDark,
+    );
     final ctaTextColor = CategoryColors.onColor(info.category);
     final isTollGate = TollGateHelper.isTollGate(
       user: user,
@@ -574,7 +562,6 @@ class _QuickResumeHeroCard extends StatelessWidget {
               : context.tr('games.start_play', fallback: 'PLAY'));
 
     final cardBg = tokens.surface;
-    final borderColor = tokens.border;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -598,12 +585,25 @@ class _QuickResumeHeroCard extends StatelessWidget {
           },
           child: Container(
             decoration: BoxDecoration(
-              color: cardBg,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.alphaBlend(
+                    baseColor.withValues(alpha: isDark ? 0.16 : 0.06),
+                    cardBg,
+                  ),
+                  cardBg,
+                ],
+              ),
               borderRadius: BorderRadius.circular(22.r),
-              border: Border.all(color: borderColor, width: 1.0),
+              border: Border.all(
+                color: accentColor.withValues(alpha: isDark ? 0.34 : 0.24),
+                width: 1.0,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: baseColor.withValues(alpha: isDark ? 0.14 : 0.06),
+                  color: baseColor.withValues(alpha: isDark ? 0.14 : 0.07),
                   blurRadius: 18,
                   offset: const Offset(0, 6),
                 ),
@@ -1000,9 +1000,30 @@ class _PvPArenaCardState extends State<_PvPArenaCard> {
       ),
       child: Container(
         decoration: BoxDecoration(
-          color: cardBg,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.alphaBlend(
+                AppColors.indigo500.withValues(
+                  alpha: widget.isDark ? 0.16 : 0.065,
+                ),
+                cardBg,
+              ),
+              cardBg,
+            ],
+          ),
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(color: cardBorder, width: 1.0),
+          boxShadow: widget.isDark
+              ? null
+              : [
+                  BoxShadow(
+                    color: AppColors.indigo500.withValues(alpha: 0.07),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(22.r),
@@ -1626,9 +1647,9 @@ class _CategoryFilterDock extends StatelessWidget {
     final categories = QuestType.values;
     final blueAccent = isDark ? AppColors.blue300 : const Color(0xFF1D4ED8);
     final selectedAccent = selectedCategory != null
-        ? _accessibleCategoryAccent(
+        ? CategoryColors.accessibleAccent(
             CategoryColors.forCategory(selectedCategory!.name),
-            isDark,
+            isDark: isDark,
           )
         : blueAccent;
 
@@ -2019,7 +2040,10 @@ class _ActiveRealmHeaderBanner extends StatelessWidget {
     );
     final stats = CategoryGamesLogic.getCategoryStats(user, category.name);
     final baseColor = CategoryColors.forCategory(category.name);
-    final accentColor = _accessibleCategoryAccent(baseColor, isDark);
+    final accentColor = CategoryColors.accessibleAccent(
+      baseColor,
+      isDark: isDark,
+    );
     final cardBg = tokens.surface;
 
     final titleText = context.tr(
@@ -2268,7 +2292,10 @@ class _QuestGridCard extends StatelessWidget {
     final metadata = GameHelper.getGameMetadata(subtype, isDark: isDark);
     final category = GameHelper.getCategoryForSubtype(subtype);
     final baseColor = CategoryColors.forCategory(category);
-    final accentColor = _accessibleCategoryAccent(baseColor, isDark);
+    final accentColor = CategoryColors.accessibleAccent(
+      baseColor,
+      isDark: isDark,
+    );
 
     final rawMax = CurriculumManifest.getLevels(subtype.name);
     final maxLevels = rawMax > 0 ? rawMax : 20;

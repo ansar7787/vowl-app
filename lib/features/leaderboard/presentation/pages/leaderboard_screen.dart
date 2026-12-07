@@ -77,12 +77,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     // Scoped rebuilds to only the isMidnight boolean, not the entire ThemeCubit state.
-    final isMidnight =
-        (Theme.of(context).brightness == Brightness.dark &&
-        Theme.of(context).scaffoldBackgroundColor == Colors.black);
-    final bgColor = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.slate900 : AppColors.white);
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
 
     final hasStandaloneBackButton = widget.showBackButton ?? false;
     return BlocProvider(
@@ -518,8 +513,6 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
 
     if (widget.state.users.isEmpty) {
       return RefreshIndicator(
@@ -532,9 +525,7 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
           await completer.future;
         },
         color: AppColors.indigo500,
-        backgroundColor: isMidnight
-            ? AppColors.midnightSurface
-            : (isDark ? AppColors.midnightNavy : Colors.white),
+        backgroundColor: tokens.surface,
         displacement: 36.h,
         child: CustomScrollView(
           controller: _scrollController,
@@ -613,9 +604,7 @@ class _LeaderboardContentState extends State<_LeaderboardContent> {
             await completer.future;
           },
           color: AppColors.indigo500,
-          backgroundColor: isMidnight
-              ? AppColors.midnightSurface
-              : (isDark ? AppColors.midnightNavy : Colors.white),
+          backgroundColor: tokens.surface,
           displacement: 36.h,
           child: CustomScrollView(
             controller: _scrollController,

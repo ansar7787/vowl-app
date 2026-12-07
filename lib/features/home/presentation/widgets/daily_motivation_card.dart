@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/foundation.dart';
@@ -13,7 +12,6 @@ import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
@@ -296,17 +294,6 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
     }
   }
 
-  Color _accessibleAccent(Color base, bool isDark) {
-    final hsl = HSLColor.fromColor(base);
-    if (isDark) {
-      return hsl
-          .withLightness(math.max(hsl.lightness, 0.72))
-          .withSaturation(math.min(hsl.saturation, 0.85))
-          .toColor();
-    }
-    return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
-  }
-
   String _localizedCategoryDisplay(BuildContext context, QuestType type) {
     final key = type == QuestType.eliteMastery ? 'elite' : type.name;
     final fallback = BentoArena.formatCategoryTitle(type);
@@ -341,17 +328,11 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
       builder: (context, _) {
         final tokens = context.tokens;
         final isDark = context.isDark;
-        final isMidnight = context.isMidnight;
-        final cardBorderColor = isMidnight
-            ? Colors.white.withValues(alpha: 0.12)
-            : (isDark ? Colors.white.withValues(alpha: 0.08) : tokens.border);
 
         final cardDecoration = BoxDecoration(
-          color: isMidnight
-              ? AppColors.midnightSurface
-              : (isDark ? const Color(0xFF131A29) : tokens.surface),
+          color: tokens.surface,
           borderRadius: BorderRadius.circular(22.r),
-          border: Border.all(color: cardBorderColor, width: 1.0),
+          border: Border.all(color: tokens.border, width: 1.0),
         );
 
         if (_status.value == _HootStatus.loading) {
@@ -374,7 +355,10 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
         final baseCategoryColor = CategoryColors.forCategory(
           targetCategory.name,
         );
-        final accentColor = _accessibleAccent(baseCategoryColor, isDark);
+        final accentColor = CategoryColors.accessibleAccent(
+          baseCategoryColor,
+          isDark: isDark,
+        );
 
         final practiceWord = context.tr(
           'antonym_search_ui.practice_title',

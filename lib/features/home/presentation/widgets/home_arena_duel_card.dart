@@ -80,9 +80,19 @@ class HomeArenaDuelCard extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             decoration: BoxDecoration(
-              color: isMidnight
-                  ? AppColors.midnightSurface
-                  : (isDark ? const Color(0xFF131A29) : tokens.surface),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.alphaBlend(
+                    AppColors.indigo500.withValues(
+                      alpha: isDark ? 0.14 : 0.05,
+                    ),
+                    tokens.surface,
+                  ),
+                  tokens.surface,
+                ],
+              ),
               borderRadius: BorderRadius.circular(22.r),
               border: Border.all(color: borderColor, width: 1.0),
             ),

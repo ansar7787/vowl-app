@@ -8,12 +8,9 @@ import 'package:vowl/core/theme/app_colors.dart';
 class _Palette {
   _Palette._();
 
-  // Dark blob alphas
-  static const Color indigo900_30 = Color(0x4D312E81); // 0.3 alpha
-
-  // Overlay gradients (Dark mode)
-  static const Color blackOverlayTop = Color(0x1A000000); // 0.1
-  static const Color blackOverlayBottom = Color(0x0D000000); // 0.05
+  // Seamless top-to-bottom subtle ambient gradient for Dark mode
+  static const Color darkTopWash = Color(0xFF121A2D);
+  static const Color darkBottomBase = Color(0xFF0E1524);
 }
 
 /// Theme-adaptive aurora mesh gradient backdrop with organic glowing clouds,
@@ -113,39 +110,32 @@ class MeshGradientBackground extends StatelessWidget {
                 size: 1.sw,
               ),
             ] else ...[
-              // Default palette path
-              if (isDark) ...[
-                // Dark mode default: Calm, cohesive ambient indigo wash at the top-center
-                // instead of competing rainbow blobs (emerald, amber, indigo) across the screen.
-                _StaticBlob(
-                  alignment: const Alignment(0.0, -1.2),
-                  color: _Palette.indigo900_30,
-                  size: 800.w,
-                ),
-              ],
-              // Light mode default is kept pure, crisp #FFFFFF with zero rainbow blobs or haze.
-            ],
-          ],
-
-          // 4. Final contrast overlay (dark mode only; skipped in midnight for pure AMOLED black)
-          if (!isMidnight && isDark)
-            Positioned.fill(
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        _Palette.blackOverlayTop,
-                        Colors.transparent,
-                        _Palette.blackOverlayBottom,
-                      ],
+              // Default palette path:
+              // - Light mode stays pure, crisp #FFFFFF with zero haze or colored clouds.
+              // - Dark mode uses a clean full-height vertical micro-gradient in the
+              //   exact same slate-navy family (no uneven top spot) so cards at every
+              //   scroll position stay 100% synced with the background.
+              if (isDark)
+                const Positioned.fill(
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            _Palette.darkTopWash,
+                            AppColors.canvasDark,
+                            _Palette.darkBottomBase,
+                          ],
+                          stops: [0.0, 0.45, 1.0],
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
+            ],
+          ],
         ],
       ),
     );

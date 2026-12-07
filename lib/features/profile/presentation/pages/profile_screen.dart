@@ -126,12 +126,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        (Theme.of(context).brightness == Brightness.dark &&
-        Theme.of(context).scaffoldBackgroundColor == Colors.black);
-    final bgColor = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.slate900 : AppColors.white);
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -359,14 +354,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     bool isDark,
     UserEntity user,
   ) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final barBg = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.slate900 : AppColors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
+    final tokens = context.tokens;
+    final barBg = Theme.of(context).scaffoldBackgroundColor;
+    final borderColor = tokens.border;
 
     return SliverAppBar(
       backgroundColor: Colors.transparent,

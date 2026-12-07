@@ -4,20 +4,8 @@ import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
-
-Color _accessibleHeaderAccent(Color color, bool isDark) {
-  final hsl = HSLColor.fromColor(color);
-  if (isDark) {
-    return hsl
-        .withLightness(hsl.lightness < 0.72 ? 0.72 : hsl.lightness)
-        .withSaturation(hsl.saturation > 0.85 ? 0.85 : hsl.saturation)
-        .toColor();
-  }
-  return hsl
-      .withLightness(hsl.lightness > 0.36 ? 0.36 : hsl.lightness)
-      .toColor();
-}
 
 /// Visual section header displaying a title, subtitle, indicator bar, and action CTA.
 class HomeSectionHeader extends StatelessWidget {
@@ -57,7 +45,10 @@ class HomeSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = context.isDark;
-    final pillAccent = _accessibleHeaderAccent(categoryColor, isDark);
+    final pillAccent = CategoryColors.accessibleAccent(
+      categoryColor,
+      isDark: isDark,
+    );
     final contrastColor = MeshGradientBackground.getContrastColor(context);
     final secondaryColor = contrastColor.withValues(alpha: 0.65);
     final resolvedTitle = localizedTitleKey != null

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -99,7 +100,7 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
 
     if (user == null) {
       return Scaffold(
-        backgroundColor: isDark ? AppColors.slate900 : AppColors.white,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
           child: GameShimmerLoading(primaryColor: theme.primaryColor),
         ),
@@ -340,14 +341,9 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
         : 0.0;
     final rankText = CategoryGamesLogic.getRank(context, targetProgress);
 
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : Colors.white);
-    final cardBorder = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate100);
+    final tokens = context.tokens;
+    final cardBg = tokens.surface;
+    final cardBorder = tokens.border;
 
     return Semantics(
           label: context.tr(

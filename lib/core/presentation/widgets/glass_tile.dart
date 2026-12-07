@@ -64,9 +64,11 @@ class GlassTile extends StatelessWidget {
 
     final r = borderRadius ?? BorderRadius.circular(32.r);
 
-    // PERF: Force disable expensive blur on low-end devices / low animation mode
+    // PERF: Zero BackdropFilter by default for 60/120fps scrolling.
+    // Callers only incur blur cost if they explicitly pass a positive blur > 0
+    // (and even then, reduceMotion disables it).
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
-    final sigma = reduceMotion ? 0.0 : (blur ?? 14.0);
+    final sigma = reduceMotion ? 0.0 : (blur ?? 0.0);
     final hasBlur = sigma > 0;
 
     // In light mode with Option 2, legacy slate100 borders are too faint against pure white (#FFFFFF).
@@ -178,7 +180,7 @@ class _GlassOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final defaultDarkSurface = isMidnight
-        ? const Color(0xFF0B0F19)
+        ? AppColors.midnightSurface
         : AppTheme.cardDark;
 
     final isWhiteBased =
@@ -187,16 +189,51 @@ class _GlassOverlay extends StatelessWidget {
             (color!.r > 0.85 && color!.g > 0.85 && color!.b > 0.85));
 
     if (!hasBlur) {
-      final baseColor = isDark
-          ? ((color == null || isWhiteBased)
-                ? defaultDarkSurface
-                : color!)
-          : (color ?? Colors.white);
+      final opacity = glassOpacity ?? 1.0;
 
-      final opacity =
-          glassOpacity ?? (isDark ? (isMidnight ? 0.98 : 0.94) : 1.0);
+      // Custom non-white color surface: subtle directional sheen tinted by `color`.
+      if (color != null && !isWhiteBased) {
+        final c = color!;
+        return Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.alphaBlend(
+                  c.withValues(alpha: isDark ? 0.16 : 0.08),
+                  isDark ? defaultDarkSurface : Colors.white,
+                ).withValues(alpha: opacity),
+                Color.alphaBlend(
+                  c.withValues(alpha: isDark ? 0.06 : 0.02),
+                  isDark ? defaultDarkSurface : Colors.white,
+                ).withValues(alpha: opacity),
+              ],
+            ),
+          ),
+        );
+      }
 
-      return Container(color: baseColor.withValues(alpha: opacity));
+      // Default neutral surface: zero-blur GPU LinearGradient sheen for depth.
+      if (isDark) {
+        final colors = isMidnight
+            ? const [Color(0xFF151922), Color(0xFF10131A), Color(0xFF0C0E14)]
+            : const [Color(0xFF1A253C), Color(0xFF172136), Color(0xFF141D30)];
+        return Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: opacity < 1.0
+                  ? colors.map((c) => c.withValues(alpha: opacity)).toList()
+                  : colors,
+              stops: const [0.0, 0.55, 1.0],
+            ),
+          ),
+        );
+      }
+
+      return Container(color: Colors.white.withValues(alpha: opacity));
     }
 
     if (isDark) {

@@ -314,13 +314,13 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     // Surfaces
     surface: AppColors.white,
     surfaceVariant: AppColors.slate100,
-    surfaceDim: AppColors.white,
+    surfaceDim: AppColors.canvasLight,
     // Text
     textPrimary: AppColors.slate900,
     textSecondary: AppColors.slate600,
-    textTertiary: AppColors.slate400,
+    textTertiary: AppColors.slate500,
     textDisabled: AppColors.slate300,
-    // Borders (Option 2: Slate 200 for visible white-on-white card definition)
+    // Borders (Slate 200 for crisp hairline card definition on #F4F7FB canvas)
     border: AppColors.slate200,
     borderSubtle: AppColors.slate100,
     divider: AppColors.slate200,
@@ -361,19 +361,19 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
   static const dark = AppColorTokens(
     // Surfaces
     surface: AppColors.midnightNavy,
-    surfaceVariant: AppColors.slate800,
-    surfaceDim: AppColors.slate900,
+    surfaceVariant: Color(0xFF1F2C45),
+    surfaceDim: AppColors.canvasDark,
     // Text
     textPrimary: AppColors.slate50,
-    textSecondary: Color(0xB3FFFFFF), // white 70%
-    textTertiary: Color(0x8AFFFFFF), // white 54%
+    textSecondary: Color(0xC2FFFFFF), // white 76% — crisp readability
+    textTertiary: Color(0x94FFFFFF), // white 58%
     textDisabled: Color(0x61FFFFFF), // white 38%
     // Borders
-    border: AppColors.slate700,
-    borderSubtle: Color(0x1AFFFFFF), // white 10%
-    divider: AppColors.slate700,
+    border: AppColors.darkBorder,
+    borderSubtle: Color(0x1FFFFFFF), // white 12%
+    divider: AppColors.darkBorder,
     // Success
-    success: AppColors.emerald500,
+    success: AppColors.emerald400,
     successContainer: AppColors.emerald950,
     onSuccess: AppColors.white,
     // Error
@@ -381,20 +381,20 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     errorContainer: AppColors.red900,
     onError: AppColors.white,
     // Warning
-    warning: AppColors.amber500,
+    warning: AppColors.amber400,
     warningContainer: AppColors.amber900,
     onWarning: AppColors.white,
     // Info
-    info: AppColors.blue500,
+    info: AppColors.blue300,
     infoContainer: AppColors.blue900,
     onInfo: AppColors.white,
     // Game
     gameCorrect: AppColors.gameCorrect,
     gameIncorrect: AppColors.gameIncorrect,
-    gameSelected: AppColors.indigo500,
+    gameSelected: AppColors.indigo400,
     gameLocked: AppColors.slate600,
     // Rewards
-    reward: AppColors.amber500,
+    reward: AppColors.amber400,
     rewardContainer: AppColors.amber900,
     gold: AppColors.gold,
     premium: AppColors.violet500,
@@ -409,17 +409,17 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
   static const midnight = AppColorTokens(
     // Surfaces
     surface: AppColors.midnightSurface,
-    surfaceVariant: AppColors.slate800,
+    surfaceVariant: Color(0xFF181D27),
     surfaceDim: AppColors.black,
     // Text
     textPrimary: AppColors.white,
-    textSecondary: Color(0xB3FFFFFF), // white 70%
-    textTertiary: Color(0x8AFFFFFF), // white 54%
+    textSecondary: Color(0xCCFFFFFF), // white 80%
+    textTertiary: Color(0x94FFFFFF), // white 58%
     textDisabled: Color(0x61FFFFFF), // white 38%
     // Borders
-    border: AppColors.slate800,
-    borderSubtle: Color(0x1AFFFFFF), // white 10%
-    divider: AppColors.slate800,
+    border: Color(0x21FFFFFF), // white 13% — clean obsidian edge
+    borderSubtle: Color(0x17FFFFFF), // white 9%
+    divider: Color(0xFF1E2430),
     // Success
     success: AppColors.emerald500,
     successContainer: AppColors.emerald950,

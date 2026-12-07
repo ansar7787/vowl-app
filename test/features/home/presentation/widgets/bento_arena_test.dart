@@ -357,7 +357,7 @@ void main() {
         );
         expect(
           (darkDock.decoration! as BoxDecoration).color,
-          const Color(0xFF131A29),
+          AppColors.midnightNavy,
         );
 
         await pumpSubject(

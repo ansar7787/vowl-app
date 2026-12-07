@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -114,23 +112,15 @@ class OverworldRealmCard extends StatelessWidget {
     required this.onTap,
   });
 
-  Color _accessibleAccent(Color base) {
-    final hsl = HSLColor.fromColor(base);
-    if (isDark) {
-      return hsl
-          .withLightness(math.max(hsl.lightness, 0.72))
-          .withSaturation(math.min(hsl.saturation, 0.85))
-          .toColor();
-    }
-    return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
-  }
-
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final baseColor = CategoryColors.forCategory(category.name);
-    final accentColor = _accessibleAccent(baseColor);
+    final accentColor = CategoryColors.accessibleAccent(
+      baseColor,
+      isDark: isDark,
+    );
     final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
     final goldAccent = isDark ? AppColors.goldLight : AppColors.goldSolid;
     final isMastered =
@@ -161,7 +151,17 @@ class OverworldRealmCard extends StatelessWidget {
         },
         child: Container(
           decoration: BoxDecoration(
-            color: cardBg,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.alphaBlend(
+                  baseColor.withValues(alpha: isDark ? 0.10 : 0.04),
+                  cardBg,
+                ),
+                cardBg,
+              ],
+            ),
             borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
               color: borderColor,
@@ -169,7 +169,7 @@ class OverworldRealmCard extends StatelessWidget {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.06),
+                color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.05),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),

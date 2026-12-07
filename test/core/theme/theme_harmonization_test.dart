@@ -23,10 +23,10 @@ void main() {
     );
 
     test(
-      'Dark theme has Slate-900 scaffold background and MidnightNavy surface',
+      'Dark theme has canvasDark scaffold background and lifted MidnightNavy surface',
       () {
         final dark = AppTheme.darkTheme;
-        expect(dark.scaffoldBackgroundColor, AppColors.slate900);
+        expect(dark.scaffoldBackgroundColor, AppTheme.scaffoldDark);
         expect(dark.brightness, Brightness.dark);
         final tokens = dark.extension<AppColorTokens>();
         expect(tokens, isNotNull);

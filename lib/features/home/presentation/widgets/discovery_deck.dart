@@ -5,27 +5,13 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/utils/discovery_helper.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
-
-/// Derives a contrast-safe foreground tint for category/activity icons and tags
-/// against dark (`#131A29` / `#0B0F19`) and light (`#FFFFFF`) card surfaces.
-Color _accessibleAccent(Color color, bool isDark) {
-  final hsl = HSLColor.fromColor(color);
-  if (isDark) {
-    return hsl
-        .withLightness(hsl.lightness < 0.72 ? 0.72 : hsl.lightness)
-        .withSaturation(hsl.saturation > 0.85 ? 0.85 : hsl.saturation)
-        .toColor();
-  }
-  return hsl
-      .withLightness(hsl.lightness > 0.36 ? 0.36 : hsl.lightness)
-      .toColor();
-}
 
 /// Discovery Hub / Daily Practice widget presenting curated quest sequences in an Apex Cockpit layout:
 /// - Flagship Hero Card: Adaptive "Smart Focus" recommendation.
@@ -292,9 +278,7 @@ class _HeroFlagshipQuestCard extends StatelessWidget {
     final tokens = context.tokens;
     final isMidnight = context.isMidnight;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : tokens.surface);
+    final cardBg = tokens.surface;
     final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
     final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
     final cardBorder = isCompleted
@@ -532,11 +516,9 @@ class _DiscoverySubCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isMidnight = context.isMidnight;
-    final accent = _accessibleAccent(color, isDark);
+    final accent = CategoryColors.accessibleAccent(color, isDark: isDark);
     final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : tokens.surface);
+    final cardBg = tokens.surface;
     final cardBorder = isCompleted
         ? AppColors.emerald500.withValues(alpha: isDark ? 0.30 : 0.24)
         : (isMidnight

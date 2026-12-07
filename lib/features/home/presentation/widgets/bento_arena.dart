@@ -5,27 +5,13 @@ import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/game_helper.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
-
-/// Derives a contrast-safe category tint against dark (`#131A29` / `#0B0F19`)
-/// and light (`#FFFFFF`) card surfaces while preserving the hue identity.
-Color _accessibleCategoryColor(Color color, bool isDark) {
-  final hsl = HSLColor.fromColor(color);
-  if (isDark) {
-    return hsl
-        .withLightness(hsl.lightness < 0.72 ? 0.72 : hsl.lightness)
-        .withSaturation(hsl.saturation > 0.85 ? 0.85 : hsl.saturation)
-        .toColor();
-  }
-  return hsl
-      .withLightness(hsl.lightness > 0.36 ? 0.36 : hsl.lightness)
-      .toColor();
-}
 
 /// Bento arena curriculum hub showcasing the 9 sequential language disciplines.
 ///
@@ -215,7 +201,7 @@ class _BentoHeroCard extends StatelessWidget {
     final isDark = context.isDark;
     final isMidnight = context.isMidnight;
     final color = GameHelper.getCategoryColor(type.name);
-    final accent = _accessibleCategoryColor(color, isDark);
+    final accent = CategoryColors.accessibleAccent(color, isDark: isDark);
     final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
     final icon = GameHelper.getIconForCategory(type);
     final totalCleared = user.getTotalCategoryLevelsCleared(type);
@@ -245,16 +231,22 @@ class _BentoHeroCard extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: isMidnight
-                ? AppColors.midnightSurface
-                : (isDark ? const Color(0xFF131A29) : tokens.surface),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.alphaBlend(
+                  color.withValues(alpha: isDark ? 0.12 : 0.045),
+                  tokens.surface,
+                ),
+                tokens.surface,
+              ],
+            ),
             borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
               color: isMidnight
-                  ? Colors.white.withValues(alpha: 0.14)
-                  : (isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : tokens.border),
+                  ? Colors.white.withValues(alpha: 0.16)
+                  : tokens.border,
               width: 1.r,
             ),
           ),
@@ -554,7 +546,7 @@ class _BentoGridCell extends StatelessWidget {
     final isDark = context.isDark;
     final isMidnight = context.isMidnight;
     final color = GameHelper.getCategoryColor(type.name);
-    final accent = _accessibleCategoryColor(color, isDark);
+    final accent = CategoryColors.accessibleAccent(color, isDark: isDark);
     final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
     final icon = GameHelper.getIconForCategory(type);
     final totalCleared = user.getTotalCategoryLevelsCleared(type);
@@ -585,16 +577,12 @@ class _BentoGridCell extends StatelessWidget {
           constraints: BoxConstraints(minHeight: 104.h),
           padding: EdgeInsets.all(12.r),
           decoration: BoxDecoration(
-            color: isMidnight
-                ? AppColors.midnightSurface
-                : (isDark ? const Color(0xFF131A29) : tokens.surface),
+            color: tokens.surface,
             borderRadius: BorderRadius.circular(18.r),
             border: Border.all(
               color: isMidnight
-                  ? Colors.white.withValues(alpha: 0.14)
-                  : (isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : tokens.border),
+                  ? Colors.white.withValues(alpha: 0.16)
+                  : tokens.border,
               width: 1.r,
             ),
           ),
@@ -739,21 +727,14 @@ class _DisciplineBubbleDock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isMidnight = context.isMidnight;
     final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: isMidnight
-            ? AppColors.midnightSurface
-            : (isDark ? const Color(0xFF131A29) : tokens.surface),
+        color: tokens.surface,
         borderRadius: BorderRadius.circular(18.r),
         border: Border.all(
-          color: isMidnight
-              ? Colors.white.withValues(alpha: 0.14)
-              : (isDark
-                    ? Colors.white.withValues(alpha: 0.08)
-                    : tokens.border),
+          color: tokens.border,
           width: 1.r,
         ),
       ),
@@ -869,7 +850,7 @@ class _DisciplineBubbleDock extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: advancedSteps.map((type) {
                   final color = GameHelper.getCategoryColor(type.name);
-                  final accent = _accessibleCategoryColor(color, isDark);
+                  final accent = CategoryColors.accessibleAccent(color, isDark: isDark);
                   final icon = GameHelper.getIconForCategory(type);
                   final categoryName = BentoArena.formatCategoryTitle(type);
 

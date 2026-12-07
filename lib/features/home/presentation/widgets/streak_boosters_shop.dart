@@ -132,14 +132,14 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                     vertical: 8.h,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.green.withValues(alpha: 0.1),
+                    color: AppColors.emerald500.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(16.r),
                     border: Border.all(
-                      color: Colors.green.withValues(alpha: 0.3),
+                      color: AppColors.emerald500.withValues(alpha: 0.32),
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.green.withValues(alpha: 0.05),
+                        color: AppColors.emerald500.withValues(alpha: 0.06),
                         blurRadius: 10,
                       ),
                     ],
@@ -150,7 +150,9 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                       children: [
                         Icon(
                           LucideIcons.coins,
-                          color: Colors.green,
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? AppColors.emerald400
+                              : AppColors.emerald600,
                           size: 16.r,
                         ),
                         SizedBox(width: 8.w),
@@ -160,7 +162,10 @@ class _StreakBoostersShopState extends State<StreakBoostersShop> {
                             fontFamily: 'Outfit',
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w900,
-                            color: Colors.green,
+                            color:
+                                Theme.of(context).brightness == Brightness.dark
+                                ? AppColors.emerald400
+                                : AppColors.emerald600,
                           ),
                           maxLines: 1,
                         ),

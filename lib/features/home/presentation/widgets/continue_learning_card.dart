@@ -244,19 +244,6 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
     );
   }
 
-  /// Derives a WCAG-AA readable accent shade from [base] for card-surface
-  /// text, icons, and thin progress bars in Light, Dark, and Midnight modes.
-  Color _accessibleAccent(Color base, bool isDark) {
-    final hsl = HSLColor.fromColor(base);
-    if (isDark) {
-      return hsl
-          .withLightness(math.max(hsl.lightness, 0.72))
-          .withSaturation(math.min(hsl.saturation, 0.85))
-          .toColor();
-    }
-    return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
-  }
-
   /// Returns achievable milestone chunk targets (10, 25, 50, 100) for [cleared].
   ({int baseTarget, int target}) _getNextMilestone(int cleared, int max) {
     final int baseTarget;
@@ -349,7 +336,10 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
     final user = widget.user!;
 
     final baseColor = CategoryColors.forCategory(_target.category.name);
-    final accentColor = _accessibleAccent(baseColor, isDark);
+    final accentColor = CategoryColors.accessibleAccent(
+      baseColor,
+      isDark: isDark,
+    );
     final ctaOnColor = CategoryColors.onColor(_target.category.name);
     final icon = GameHelper.getIconForCategory(_target.category);
 
@@ -480,15 +470,15 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
         ? '$missionBadgeText. $title. $categoryDisplayName.'
         : '$missionBadgeText. $title${levelChipLabel != null ? ' $levelChipLabel' : ''}. $categoryDisplayName. $cleared out of ${milestone.target} levels cleared.';
 
-    final cardBorderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : tokens.border);
+    final cardBorderColor = accentColor.withValues(
+      alpha: isMidnight ? 0.34 : (isDark ? 0.30 : 0.22),
+    );
 
     final trayBgColor = isDark
-        ? Colors.white.withValues(alpha: 0.04)
+        ? Colors.white.withValues(alpha: 0.05)
         : tokens.surfaceVariant;
     final trayBorderColor = isDark
-        ? Colors.white.withValues(alpha: 0.07)
+        ? Colors.white.withValues(alpha: 0.09)
         : tokens.borderSubtle;
 
     final card = Semantics(
@@ -502,11 +492,28 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
               width: double.infinity,
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                color: isMidnight
-                    ? AppColors.midnightSurface
-                    : (isDark ? const Color(0xFF131A29) : tokens.surface),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color.alphaBlend(
+                      baseColor.withValues(alpha: isDark ? 0.16 : 0.065),
+                      tokens.surface,
+                    ),
+                    tokens.surface,
+                  ],
+                ),
                 borderRadius: BorderRadius.circular(22.r),
                 border: Border.all(color: cardBorderColor, width: 1.0),
+                boxShadow: isDark
+                    ? null
+                    : [
+                        BoxShadow(
+                          color: baseColor.withValues(alpha: 0.08),
+                          blurRadius: 16,
+                          offset: const Offset(0, 6),
+                        ),
+                      ],
               ),
               child: Stack(
                 children: [
@@ -525,8 +532,8 @@ class _ContinueLearningCardState extends State<ContinueLearningCard> {
                           icon,
                           size: 92.r,
                           color: isDark
-                              ? Colors.white.withValues(alpha: 0.05)
-                              : baseColor.withValues(alpha: 0.065),
+                              ? accentColor.withValues(alpha: 0.09)
+                              : baseColor.withValues(alpha: 0.075),
                         ),
                       ),
                     ),

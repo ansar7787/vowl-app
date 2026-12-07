@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -30,9 +31,8 @@ class BeginnerMilestoneCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final cleared = user.totalLevelsCompleted.clamp(0, 2);
     final progress = (cleared / 2.0).clamp(0.05, 1.0);
 
@@ -41,16 +41,10 @@ class BeginnerMilestoneCard extends StatelessWidget {
         width: double.infinity,
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: isMidnight
-              ? AppColors.midnightSurface
-              : (isDark ? const Color(0xFF131A29) : Colors.white),
+          color: tokens.surface,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: isMidnight
-                ? Colors.white.withValues(alpha: 0.12)
-                : (isDark
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : AppColors.slate100),
+            color: tokens.border,
             width: 1.0,
           ),
         ),

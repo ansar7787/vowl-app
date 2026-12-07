@@ -402,7 +402,7 @@ void main() {
               .first,
         );
         final heroDecoration = heroContainer.decoration! as BoxDecoration;
-        expect(heroDecoration.color, const Color(0xFF131A29));
+        expect(heroDecoration.color, AppColors.midnightNavy);
         expect(heroDecoration.borderRadius, BorderRadius.circular(22));
 
         final subCellContainer = tester.widget<Container>(
@@ -419,7 +419,7 @@ void main() {
               .first,
         );
         final subDecoration = subCellContainer.decoration! as BoxDecoration;
-        expect(subDecoration.color, const Color(0xFF131A29));
+        expect(subDecoration.color, AppColors.midnightNavy);
         expect(subDecoration.borderRadius, BorderRadius.circular(16));
 
         // Midnight surface check

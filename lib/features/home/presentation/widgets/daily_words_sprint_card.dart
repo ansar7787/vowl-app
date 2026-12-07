@@ -106,9 +106,7 @@ class _DailyWordsSprintCardState extends State<DailyWordsSprintCard> {
             fallback: 'All 10 words mastered today!',
           )
         : context.tr('home.tools_daily_desc', fallback: '10 new words today');
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : tokens.surface);
+    final cardBg = tokens.surface;
 
     return Semantics(
       button: true,
