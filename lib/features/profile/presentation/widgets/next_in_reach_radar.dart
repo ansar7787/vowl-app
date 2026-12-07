@@ -67,13 +67,11 @@ class NextInReachRadar extends StatelessWidget {
 
     final cardBg = isMidnight
         ? AppColors.midnightSurface
-        : (isDark
-              ? AppColors.midnightNavy.withValues(alpha: 0.85)
-              : Colors.white);
+        : (isDark ? AppColors.midnightNavy : Colors.white);
 
     final borderColor = isDark
         ? accentColor.withValues(alpha: 0.35)
-        : accentColor.withValues(alpha: 0.20);
+        : accentColor.withValues(alpha: 0.25);
 
     return ScaleButton(
       onTap: () => _handleNavigate(context, metadata),
@@ -81,20 +79,7 @@ class NextInReachRadar extends StatelessWidget {
         decoration: BoxDecoration(
           color: cardBg,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: borderColor, width: 1.0),
-          boxShadow: [
-            BoxShadow(
-              color: accentColor.withValues(alpha: isDark ? 0.15 : 0.08),
-              blurRadius: 16,
-              offset: const Offset(0, 4),
-            ),
-            if (!isDark)
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-          ],
+          border: Border.all(color: borderColor, width: 1.2),
         ),
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         child: Row(

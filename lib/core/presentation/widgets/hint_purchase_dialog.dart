@@ -139,7 +139,7 @@ class HintPurchaseDialog {
                     Expanded(
                       child: FilledButton(
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.amber500,
+                          backgroundColor: AppColors.goldSolid,
                           padding: EdgeInsets.symmetric(vertical: 16.h),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16.r),
@@ -153,10 +153,10 @@ class HintPurchaseDialog {
                           context
                               .tr('common.confirm', fallback: 'Confirm')
                               .toUpperCase(),
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontFamily: 'Outfit',
                             fontWeight: FontWeight.w900,
-                            color: AppColors.slate900,
+                            color: Colors.white,
                             letterSpacing: 1,
                           ),
                         ),

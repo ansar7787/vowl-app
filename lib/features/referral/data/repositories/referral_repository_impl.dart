@@ -395,9 +395,10 @@ class ReferralRepositoryImpl implements ReferralRepository {
       }
 
       final items = <AmbassadorLeaderboardItem>[];
-      for (var i = 0; i < querySnapshot.docs.length; i++) {
-        final doc = querySnapshot.docs[i];
+      for (final doc in querySnapshot.docs) {
         final data = doc.data();
+        final count = (data['monthlyCount'] as num?)?.toInt() ?? 0;
+        if (count <= 0) continue;
         items.add(
           AmbassadorLeaderboardItem(
             userId: data['ownerId'] as String? ?? doc.id,
@@ -405,8 +406,8 @@ class ReferralRepositoryImpl implements ReferralRepository {
                 ? data['ownerName'] as String
                 : 'Vowl Ambassador',
             photoUrl: data['ownerPhotoUrl'] as String?,
-            referralCount: (data['monthlyCount'] as num?)?.toInt() ?? 0,
-            rank: i + 1,
+            referralCount: count,
+            rank: items.length + 1,
           ),
         );
       }

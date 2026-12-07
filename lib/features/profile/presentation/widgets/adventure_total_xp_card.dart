@@ -1,10 +1,9 @@
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
@@ -19,7 +18,18 @@ class AdventureTotalXpCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final cardSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+    final trackBg = isMidnight
+        ? Colors.black
+        : (isDark ? AppColors.slate900 : AppColors.slate100);
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
+
     final totalXP = user.totalExp;
     final currentLevel = user.level;
     final xpPerLevel = UserGameConstants.kXpPerLevel;
@@ -30,10 +40,17 @@ class AdventureTotalXpCard extends StatelessWidget {
         ? (xpInCurrentLevel / xpPerLevel).clamp(0.0, 1.0)
         : 0.0;
 
-    return GlassTile(
-      blur: 0,
+    return Container(
       padding: EdgeInsets.all(AppSpacing.cardSpacious),
-      borderRadius: BorderRadius.circular(32.r),
+      decoration: BoxDecoration(
+        color: cardSurface,
+        borderRadius: BorderRadius.circular(28.r),
+        border: Border.all(
+          color: isMidnight
+              ? Colors.white.withValues(alpha: 0.12)
+              : tokens.borderSubtle,
+        ),
+      ),
       child: Column(
         children: [
           Row(
@@ -154,12 +171,8 @@ class AdventureTotalXpCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(6.r),
                   child: LinearProgressIndicator(
                     value: progressToNext,
-                    backgroundColor: Theme.of(
-                      context,
-                    ).colorScheme.primary.withValues(alpha: 0.1),
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      AppColors.indigo500,
-                    ),
+                    backgroundColor: trackBg,
+                    valueColor: AlwaysStoppedAnimation<Color>(indigoInk),
                     minHeight: 8.r,
                   ),
                 ),

@@ -40,9 +40,7 @@ class TrophyHeroShowcase extends StatelessWidget {
 
     final cardBgColor = isMidnight
         ? AppColors.midnightSurface
-        : (isDark
-              ? AppColors.midnightNavy.withValues(alpha: 0.85)
-              : Colors.white);
+        : (isDark ? AppColors.midnightNavy : Colors.white);
 
     // Arrange slots: [Left (Index 1), Center (Index 0 - Main), Right (Index 2)]
     final mainBadgeId = pinnedBadgeIds.isNotEmpty ? pinnedBadgeIds[0] : null;
@@ -54,7 +52,7 @@ class TrophyHeroShowcase extends StatelessWidget {
       color: cardBgColor,
       borderRadius: BorderRadius.circular(18.r),
       borderColor: borderColor,
-      showShadow: !isDark,
+      showShadow: false,
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -63,19 +61,11 @@ class TrophyHeroShowcase extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 5.r,
-                height: 5.r,
+                width: 6.r,
+                height: 6.r,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: isDark ? AppColors.gold : AppColors.amber500,
-                  boxShadow: [
-                    BoxShadow(
-                      color: (isDark ? AppColors.gold : AppColors.amber500)
-                          .withValues(alpha: 0.5),
-                      blurRadius: 4,
-                      spreadRadius: 1,
-                    ),
-                  ],
+                  color: isDark ? AppColors.gold : AppColors.amber600,
                 ),
               ),
               SizedBox(width: 6.w),
@@ -250,17 +240,8 @@ class TrophyHeroShowcase extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(6.r),
               color: isMain
-                  ? (isDark ? AppColors.gold : AppColors.amber400)
+                  ? (isDark ? AppColors.amber500 : AppColors.amber600)
                   : (isDark ? const Color(0xFF1E293B) : AppColors.slate300),
-              boxShadow: [
-                if (isMain)
-                  BoxShadow(
-                    color: (isDark ? AppColors.gold : AppColors.amber400)
-                        .withValues(alpha: 0.35),
-                    blurRadius: 10,
-                    offset: const Offset(0, 2),
-                  ),
-              ],
             ),
           ),
         ],

@@ -122,9 +122,7 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
       decoration: BoxDecoration(
         color: isMidnight
             ? AppColors.midnightSurface
-            : (isDark
-                  ? const Color(0xFF131A29)
-                  : Colors.black.withValues(alpha: 0.04)),
+            : (isDark ? AppColors.midnightNavy : AppColors.slate100),
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(color: borderColor, width: 1.0),
       ),
@@ -175,17 +173,11 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
         padding: EdgeInsets.symmetric(vertical: 9.h),
         decoration: BoxDecoration(
           color: isSelected
-              ? (isDark ? AppColors.indigo500 : Colors.white)
+              ? (isDark ? AppColors.indigo600 : Colors.white)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(16.r),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.08),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
+          border: isSelected && !isDark
+              ? Border.all(color: AppColors.slate200, width: 1.0)
               : null,
         ),
         child: FittedBox(
@@ -295,6 +287,14 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
           ),
           Expanded(
             child: BlocConsumer<ReferralCubit, ReferralState>(
+              listenWhen: (previous, current) =>
+                  previous.claimSuccess != current.claimSuccess ||
+                  previous.cupRewardClaimResult !=
+                      current.cupRewardClaimResult ||
+                  (current.syncedAmbassadorRewardCount != null &&
+                      current.syncedAmbassadorRewardCount! > 0 &&
+                      previous.syncedAmbassadorRewardCount !=
+                          current.syncedAmbassadorRewardCount),
               listener: (context, state) {
                 if (state.claimSuccess != null) {
                   context.read<AuthBloc>().add(const AuthReloadUser());
@@ -473,7 +473,7 @@ class _ReferralHubViewState extends State<_ReferralHubView> {
       decoration: BoxDecoration(
         color: isMidnight
             ? AppColors.midnightSurface
-            : (isDark ? AppColors.slate900 : Colors.white),
+            : (isDark ? AppColors.midnightNavy : Colors.white),
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(color: borderColor, width: 1.0),
       ),

@@ -1,15 +1,9 @@
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/locale_service.dart';
-
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color color818cf8 = Color(0xFF818CF8);
-}
 
 /// Bar chart widget visualizing daily experience point gains over the active week.
 class AdventureDailyXpChart extends StatelessWidget {
@@ -21,7 +15,18 @@ class AdventureDailyXpChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final cardSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+    final trackSurface = isMidnight
+        ? Colors.black
+        : (isDark ? AppColors.slate900 : AppColors.slate100);
+    final todayColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
+
     final now = DateTime.now();
     final startOfWeek = DateTime(
       now.year,
@@ -62,7 +67,7 @@ class AdventureDailyXpChart extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w900,
-                  color: isDark ? AppColors.slate400 : AppColors.slate600,
+                  color: tokens.textSecondary,
                   letterSpacing: 1.5,
                 ),
               ),
@@ -73,21 +78,28 @@ class AdventureDailyXpChart extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w800,
-                    color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+                    color: todayColor,
                   ),
                 ),
             ],
           ),
         ),
-        SizedBox(height: 16.h),
+        SizedBox(height: 14.h),
 
         // ── Chart or empty state ──
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: GlassTile(
-            blur: 0,
+          child: Container(
             padding: EdgeInsets.all(20.r),
-            borderRadius: BorderRadius.circular(32.r),
+            decoration: BoxDecoration(
+              color: cardSurface,
+              borderRadius: BorderRadius.circular(24.r),
+              border: Border.all(
+                color: isMidnight
+                    ? Colors.white.withValues(alpha: 0.12)
+                    : tokens.borderSubtle,
+              ),
+            ),
             child: weeklyTotal == 0
                 ? Center(
                     child: Padding(
@@ -102,9 +114,7 @@ class AdventureDailyXpChart extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w600,
-                          color: isDark
-                              ? AppColors.slate400
-                              : AppColors.slate600,
+                          color: tokens.textSecondary,
                         ),
                       ),
                     ),
@@ -113,7 +123,7 @@ class AdventureDailyXpChart extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: List.generate(7, (index) {
                       final xp = last7DaysXP[index];
-                      final heightFactor = (xp / maxXP).clamp(0.05, 1.0);
+                      final heightFactor = (xp / maxXP).clamp(0.08, 1.0);
                       final barDate = DateTime(
                         startOfWeek.year,
                         startOfWeek.month,
@@ -129,13 +139,12 @@ class AdventureDailyXpChart extends StatelessWidget {
 
                       return Expanded(
                         child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 2.w),
+                          padding: EdgeInsets.symmetric(horizontal: 3.w),
                           child: Semantics(
                             label:
                                 '$dayLabel: $xp XP${isToday ? ', ${context.tr('adventure.today', fallback: 'today')}' : ''}',
                             child: Column(
                               children: [
-                                // ── XP value label ──
                                 SizedBox(
                                   height: 16.r,
                                   child: xp > 0
@@ -144,94 +153,49 @@ class AdventureDailyXpChart extends StatelessWidget {
                                             '$xp',
                                             style: TextStyle(
                                               fontFamily: 'Outfit',
-                                              fontSize: 9.sp,
+                                              fontSize: 9.5.sp,
                                               fontWeight: FontWeight.w800,
                                               color: isToday
-                                                  ? (isDark
-                                                        ? AppColors.indigo400
-                                                        : AppColors.indigo600)
-                                                  : (isDark
-                                                        ? Colors.white60
-                                                        : AppColors.slate600),
+                                                  ? todayColor
+                                                  : tokens.textSecondary,
                                             ),
                                           ),
                                         )
                                       : const SizedBox.shrink(),
                                 ),
-                                SizedBox(height: 2.r),
-                                // ── Bar ──
+                                SizedBox(height: 4.r),
                                 Container(
-                                  height: 80.r,
+                                  height: 82.r,
                                   width: double.infinity,
-                                  constraints: BoxConstraints(maxWidth: 36.r),
+                                  constraints: BoxConstraints(maxWidth: 34.r),
                                   decoration: BoxDecoration(
-                                    color: isDark
-                                        ? Colors.white.withValues(alpha: 0.05)
-                                        : Colors.black.withValues(alpha: 0.03),
-                                    borderRadius: BorderRadius.circular(12.r),
+                                    color: trackSurface,
+                                    borderRadius: BorderRadius.circular(10.r),
                                   ),
                                   alignment: Alignment.bottomCenter,
-                                  child: FractionallySizedBox(
-                                    heightFactor: heightFactor,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: xp > 0
-                                              ? isToday
-                                                    ? [
-                                                        Theme.of(
-                                                          context,
-                                                        ).colorScheme.primary,
-                                                        _LocalPalette
-                                                            .color818cf8,
-                                                      ]
-                                                    : [
-                                                        Theme.of(
-                                                          context,
-                                                        ).colorScheme.primary,
-                                                        Theme.of(context)
-                                                            .colorScheme
-                                                            .primary
-                                                            .withValues(
-                                                              alpha: 0.6,
-                                                            ),
-                                                      ]
-                                              : [
-                                                  Colors.grey.withValues(
-                                                    alpha: 0.1,
-                                                  ),
-                                                  Colors.grey.withValues(
-                                                    alpha: 0.2,
-                                                  ),
-                                                ],
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                        ),
-                                        borderRadius: BorderRadius.circular(
-                                          12.r,
-                                        ),
-                                        boxShadow: xp > 0
-                                            ? [
-                                                BoxShadow(
-                                                  color: Theme.of(context)
-                                                      .colorScheme
-                                                      .primary
-                                                      .withValues(
-                                                        alpha: isToday
-                                                            ? 0.5
-                                                            : 0.3,
-                                                      ),
-                                                  blurRadius: isToday ? 12 : 8,
-                                                  offset: const Offset(0, 4),
-                                                ),
-                                              ]
-                                            : null,
-                                      ),
-                                    ),
-                                  ),
+                                  child: xp > 0
+                                      ? FractionallySizedBox(
+                                          heightFactor: heightFactor,
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: isToday
+                                                  ? (isDark
+                                                        ? AppColors.indigo500
+                                                        : AppColors.indigo600)
+                                                  : AppColors.indigo500
+                                                        .withValues(
+                                                          alpha: isDark
+                                                              ? 0.55
+                                                              : 0.45,
+                                                        ),
+                                              borderRadius:
+                                                  BorderRadius.circular(10.r),
+                                            ),
+                                          ),
+                                        )
+                                      : null,
                                 ),
                                 SizedBox(height: 8.r),
-                                // ── Day label ──
                                 FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Text(
@@ -243,30 +207,13 @@ class AdventureDailyXpChart extends StatelessWidget {
                                       fontSize: 10.sp,
                                       fontWeight: isToday
                                           ? FontWeight.w900
-                                          : FontWeight.w800,
+                                          : FontWeight.w700,
                                       color: isToday
-                                          ? (isDark
-                                                ? AppColors.indigo400
-                                                : AppColors.indigo600)
-                                          : (isDark
-                                                ? AppColors.slate400
-                                                : AppColors.slate600),
+                                          ? todayColor
+                                          : tokens.textSecondary,
                                     ),
                                   ),
                                 ),
-                                // ── Today dot ──
-                                if (isToday)
-                                  Container(
-                                    margin: EdgeInsets.only(top: 4.r),
-                                    width: 4.r,
-                                    height: 4.r,
-                                    decoration: BoxDecoration(
-                                      color: isDark
-                                          ? AppColors.indigo400
-                                          : AppColors.indigo500,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
                               ],
                             ),
                           ),

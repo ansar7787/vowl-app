@@ -440,7 +440,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                       ? null
                       : widget.onClaimPastMonth,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.goldSolid,
+                    backgroundColor: const Color(0xFFB45309),
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: EdgeInsets.symmetric(
@@ -461,13 +461,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w900,
-                            shadows: const [
-                              Shadow(
-                                color: AppColors.goldShadow,
-                                offset: Offset(0, 1),
-                                blurRadius: 2,
-                              ),
-                            ],
+                            color: Colors.white,
                           ),
                         ),
                 ),
@@ -843,20 +837,11 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
             ScaleButton(
               onTap: widget.onInviteTap,
               child: Container(
-                height: 34.h,
+                height: 36.h,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [AppColors.indigo500, AppColors.violet500],
-                  ),
+                  color: AppColors.indigo600,
                   borderRadius: BorderRadius.circular(10.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.indigo500.withValues(alpha: 0.25),
-                      blurRadius: 4,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -885,7 +870,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
   static List<Color> _badgeColors(int rank) {
     switch (rank) {
       case 1:
-        return AppColors.goldGradient;
+        return const [Color(0xFFB45309), Color(0xFFD97706)];
       case 2:
         return const [Color(0xFF475569), Color(0xFF334155)];
       case 3:
@@ -996,20 +981,14 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
         ? (widget.currentUserPhotoUrl ?? item.photoUrl)
         : item.photoUrl;
     const badgeFg = Colors.white;
-    final badgeShadows = rank == 1
-        ? const [
-            Shadow(
-              color: AppColors.goldShadow,
-              offset: Offset(0, 1),
-              blurRadius: 2,
-            ),
-          ]
-        : null;
     final refPillInk = rank == 1
         ? (isDark ? AppColors.goldLight : AppColors.goldInk)
         : rank == 2
         ? (isDark ? AppColors.slate200 : AppColors.slate700)
         : (isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C));
+    final firstName = item.displayName.trim().isNotEmpty
+        ? item.displayName.trim().split(RegExp(r'\s+')).first
+        : 'Ambassador';
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
@@ -1051,16 +1030,9 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                   gradient: LinearGradient(colors: badgeColors),
                   borderRadius: BorderRadius.circular(10.r),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.35),
+                    color: Colors.white.withValues(alpha: 0.30),
                     width: 1,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: badgeColors[0].withValues(alpha: 0.35),
-                      blurRadius: 4,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
                 ),
                 child: Text(
                   '#$rank',
@@ -1069,7 +1041,6 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                     fontSize: 10.5.sp,
                     fontWeight: FontWeight.w900,
                     color: badgeFg,
-                    shadows: badgeShadows,
                   ),
                 ),
               ),
@@ -1086,7 +1057,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                     gradient: LinearGradient(colors: badgeColors),
                     borderRadius: BorderRadius.circular(8.r),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.3),
+                      color: Colors.white.withValues(alpha: 0.30),
                       width: 1,
                     ),
                   ),
@@ -1097,7 +1068,6 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                       fontSize: 8.sp,
                       fontWeight: FontWeight.w900,
                       color: badgeFg,
-                      shadows: badgeShadows,
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -1138,7 +1108,7 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
                 children: [
                   // Player name
                   Text(
-                    item.displayName.split(' ').first,
+                    firstName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
@@ -1216,8 +1186,8 @@ class _MonthlyCupLeaderboardState extends State<MonthlyCupLeaderboard> {
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final columnBg = isMidnight
-        ? const Color(0xFF0F1523)
-        : (isDark ? const Color(0xFF1A2338) : const Color(0xFFF8FAFC));
+        ? Colors.black
+        : (isDark ? AppColors.slate900 : const Color(0xFFF8FAFC));
     final iconTint = accentColor;
     final rankTextInk = rankTextColor ?? accentColor;
 

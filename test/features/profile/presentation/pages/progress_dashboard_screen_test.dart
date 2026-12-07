@@ -301,6 +301,12 @@ void main() {
         find.text('Start playing to see your progress here!'),
         findsOneWidget,
       );
+
+      // Total Mastery bar has exact 0.0 value when 0 levels completed (no fake fill)
+      final indicator = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator).first,
+      );
+      expect(indicator.value, 0.0);
     });
 
     testWidgets(

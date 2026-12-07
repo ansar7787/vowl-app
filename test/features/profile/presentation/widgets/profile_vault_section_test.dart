@@ -138,5 +138,28 @@ void main() {
         expect(find.text('Get Code'), findsOneWidget);
       },
     );
+
+    testWidgets(
+      'golden keys card renders white key icon and count on rich amber gradient',
+      (tester) async {
+        final keysUser = UserEntity(
+          id: 'user_keys_7',
+          email: 'keys@vowl.app',
+          displayName: 'Key Holder',
+          isPremium: false,
+          keys: 7,
+          coins: 500,
+        );
+
+        await tester.pumpWidget(buildSubject(user: keysUser));
+        await tester.pumpAndSettle();
+
+        final keyIcon = tester.widget<Icon>(find.byIcon(Icons.key_rounded));
+        expect(keyIcon.color, equals(Colors.white));
+
+        final countText = tester.widget<Text>(find.text('7'));
+        expect(countText.style?.color, equals(Colors.white));
+      },
+    );
   });
 }

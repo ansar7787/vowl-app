@@ -543,8 +543,8 @@ class ProfileVaultSection extends StatelessWidget {
                 size: 26.r,
                 color: Colors.white,
               ),
-              color: AppColors.goldSolid,
-              shadowColor: AppColors.amber500,
+              color: const Color(0xFFD97706),
+              shadowColor: const Color(0xFFB45309),
               title: context.tr('store.title', fallback: 'Coin Store'),
               subtitle: context.tr(
                 'store.subtitle',
@@ -562,7 +562,7 @@ class ProfileVaultSection extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.key_rounded,
-                    color: AppColors.slate900,
+                    color: Colors.white,
                     size: 20.r,
                   ),
                   SizedBox(width: 8.w),
@@ -572,13 +572,13 @@ class ProfileVaultSection extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w900,
-                      color: AppColors.slate900,
+                      color: Colors.white,
                     ),
                   ),
                 ],
               ),
-              color: AppColors.amber400,
-              shadowColor: AppColors.amber500,
+              color: const Color(0xFFD97706),
+              shadowColor: const Color(0xFFB45309),
               title: context.tr(
                 'profile.golden_keys_title',
                 fallback: 'Golden Keys',

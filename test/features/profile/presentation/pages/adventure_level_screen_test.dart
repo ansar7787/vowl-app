@@ -58,6 +58,7 @@ void main() {
   late MockAppLogger mockLogger;
   late MockRewardLimitService mockRewardLimitService;
   late StreamController<ProgressionState> progressionStateController;
+  late StreamController<EconomyState> economyStateController;
   final mockLocaleService = MockLocaleService();
 
   const testUser = UserEntity(
@@ -67,17 +68,18 @@ void main() {
     totalExp: 6695, // Level 27: (26 * 250) + 195 = 6695 (55 XP to Level 28)
     coins: 750,
     claimedLevelMilestones: [
-      10,
-    ], // Level 10 claimed, Level 25 reached & unclaimed
+      3,
+      8,
+    ], // Level 3 & 8 claimed, Level 15 reached & unclaimed
   );
 
   setUpAll(() {
     registerFallbackValue(const ProgressionClearMessageRequested());
     registerFallbackValue(
-      const ProgressionClaimLevelMilestoneRequested(25, 625),
+      const ProgressionClaimLevelMilestoneRequested(15, 375),
     );
     registerFallbackValue(
-      const EconomyPurchaseHintRequested(5000, hintAmount: 5),
+      const EconomyPurchaseHintRequested(750, hintAmount: 5),
     );
   });
 
@@ -97,6 +99,7 @@ void main() {
     mockLogger = MockAppLogger();
     mockRewardLimitService = MockRewardLimitService();
     progressionStateController = StreamController<ProgressionState>.broadcast();
+    economyStateController = StreamController<EconomyState>.broadcast();
 
     when(
       () => mockAuthBloc.state,
@@ -106,6 +109,9 @@ void main() {
       () => mockProgressionBloc.stream,
     ).thenAnswer((_) => progressionStateController.stream);
     when(() => mockEconomyBloc.state).thenReturn(const EconomyState());
+    when(
+      () => mockEconomyBloc.stream,
+    ).thenAnswer((_) => economyStateController.stream);
 
     when(() => mockHapticService.selection()).thenAnswer((_) async {});
     when(() => mockHapticService.light()).thenAnswer((_) async {});
@@ -166,6 +172,7 @@ void main() {
 
   tearDown(() {
     progressionStateController.close();
+    economyStateController.close();
     if (di.sl.isRegistered<HapticService>()) {
       di.sl.unregister<HapticService>();
     }
@@ -347,10 +354,10 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('UPCOMING MILESTONES'), findsOneWidget);
-        // Claimed milestone (Level 10) shows Reward Claimed
-        expect(find.text('Reward Claimed'), findsOneWidget);
+        // Claimed milestone (Level 3 / 8) shows Reward Claimed
+        expect(find.text('Reward Claimed'), findsWidgets);
 
-        // Reached but unclaimed milestone (Level 25) shows CLAIM
+        // Reached but unclaimed milestone (Level 15) shows CLAIM
         final claimButton = find.text('CLAIM');
         expect(claimButton, findsOneWidget);
 
@@ -359,7 +366,7 @@ void main() {
 
         verify(
           () => mockProgressionBloc.add(
-            const ProgressionClaimLevelMilestoneRequested(25, 625),
+            const ProgressionClaimLevelMilestoneRequested(15, 375),
           ),
         ).called(1);
       },
@@ -424,7 +431,7 @@ void main() {
 
   group('Group 8: Hint Shop & Hint Purchases', () {
     testWidgets(
-      'renders Hint Shop, HintAdCard, and purchasing hint dispatches event',
+      'renders Hint Shop, full-width HintAdCard, synced 5/10 hint packs, and dispatches purchase event',
       (tester) async {
         await tester.pumpWidget(buildTestWidget());
         await tester.pumpAndSettle();
@@ -439,26 +446,68 @@ void main() {
 
         expect(find.text('HINT SHOP'), findsOneWidget);
         expect(find.byType(HintAdCard), findsOneWidget);
-        expect(find.text('Strategic Pack'), findsOneWidget);
-        expect(find.text('Grand Master Pack'), findsOneWidget);
+        expect(find.text('5 Hints'), findsOneWidget);
+        expect(find.text('10 Hints'), findsOneWidget);
+        expect(find.text('BEST VALUE'), findsOneWidget);
 
-        // Tap Strategic Pack
-        await tester.tap(find.text('Strategic Pack'));
+        // Tap 5 Hints pack (750 coins, affordable by testUser)
+        await tester.scrollUntilVisible(
+          find.text('5 Hints'),
+          120.0,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('5 Hints'));
         await tester.pumpAndSettle();
 
-        // Confirm in HintPurchaseDialog
-        final unlockButton = find.text('CONFIRM');
-        if (unlockButton.evaluate().isNotEmpty) {
-          await tester.tap(unlockButton);
-          await tester.pumpAndSettle();
+        // Confirm in HintPurchaseDialog (does NOT show false success before EconomyBloc completes)
+        final confirmButton = find.text('CONFIRM');
+        expect(confirmButton, findsOneWidget);
+        await tester.tap(confirmButton);
+        await tester.pumpAndSettle();
 
-          verify(
-            () => mockEconomyBloc.add(
-              const EconomyPurchaseHintRequested(5000, hintAmount: 5),
-            ),
-          ).called(1);
-          verify(() => mockHapticService.heavy()).called(1);
-        }
+        verify(
+          () => mockEconomyBloc.add(
+            const EconomyPurchaseHintRequested(750, hintAmount: 5),
+          ),
+        ).called(1);
+        verify(() => mockHapticService.heavy()).called(1);
+        expect(find.text('Hints added to your inventory!'), findsNothing);
+
+        // Success emission triggers confirmation snackbar
+        economyStateController.add(
+          const EconomyState(
+            isLoading: false,
+            lastPurchaseType: 'hint',
+            lastPurchaseSuccess: true,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Hints added to your inventory!'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'shows error snackbar when EconomyBloc fails hint purchase',
+      (tester) async {
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pumpAndSettle();
+
+        economyStateController.add(
+          const EconomyState(
+            isLoading: false,
+            lastPurchaseType: 'hint',
+            lastPurchaseSuccess: false,
+            message: 'Purchase failed',
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('Could not complete hint purchase.'),
+          findsOneWidget,
+        );
+        expect(find.text('Hints added to your inventory!'), findsNothing);
       },
     );
   });

@@ -118,14 +118,21 @@ void main() {
     }
   });
 
-  Widget buildSubject({required UserEntity user, int initialTab = 0}) {
+  Widget buildSubject({
+    required UserEntity user,
+    int initialTab = 0,
+    ThemeData? theme,
+  }) {
     when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(user));
 
     return ScreenUtilInit(
       designSize: const Size(393, 852),
       builder: (context, _) => BlocProvider<AuthBloc>.value(
         value: mockAuthBloc,
-        child: MaterialApp(home: ReferralHubScreen(initialTab: initialTab)),
+        child: MaterialApp(
+          theme: theme,
+          home: ReferralHubScreen(initialTab: initialTab),
+        ),
       ),
     );
   }
@@ -236,6 +243,96 @@ void main() {
 
         // Verifies pinned standing card text
         expect(find.text('Your Monthly Standing'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'shows inline validation error when submitting empty invite code',
+      (tester) async {
+        await tester.pumpWidget(buildSubject(user: testUser));
+        await tester.pumpAndSettle();
+
+        final enterCodePrompt = find.text(
+          'Were you invited by a friend? Tap to enter code',
+        );
+        await tester.ensureVisible(enterCodePrompt);
+        await tester.tap(enterCodePrompt);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Claim Reward'), findsOneWidget);
+        await tester.tap(find.text('Claim Reward'));
+        await tester.pump();
+
+        expect(find.text('Please enter an invite code.'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'uses pure shadowless white text on Claim button and #1 podium badge',
+      (tester) async {
+        final prevYear = nowUtc.month == 1 ? nowUtc.year - 1 : nowUtc.year;
+        final prevMonth = nowUtc.month == 1 ? 12 : nowUtc.month - 1;
+        final prevMonthKey =
+            '$prevYear-${prevMonth.toString().padLeft(2, '0')}';
+
+        final unclaimedPastMonthUser = UserEntity(
+          id: 'user_past_winner',
+          email: 'winner@vowl.app',
+          displayName: 'Winner Lex',
+          coins: 500,
+          totalReferralsCount: 3,
+          monthlyReferralsCount: 3,
+          currentReferralMonthKey: prevMonthKey,
+          referralCode: 'VOWL-WIN',
+        );
+
+        await tester.pumpWidget(
+          buildSubject(user: unclaimedPastMonthUser, initialTab: 1),
+        );
+        await tester.pumpAndSettle();
+
+        final claimText = tester.widget<Text>(find.text('Claim'));
+        expect(claimText.style?.color, Colors.white);
+        expect(claimText.style?.shadows ?? const <Shadow>[], isEmpty);
+
+        final rankOneText = tester.widget<Text>(find.text('#1'));
+        expect(rankOneText.style?.color, Colors.white);
+        expect(rankOneText.style?.shadows ?? const <Shadow>[], isEmpty);
+      },
+    );
+
+    testWidgets(
+      'renders both tabs without overflow on 320dp Dark and Midnight themes',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final midnightTheme = ThemeData(
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: Colors.black,
+        );
+        final darkTheme = ThemeData(
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: const Color(0xFF0F172A),
+        );
+
+        await tester.pumpWidget(
+          buildSubject(user: testUser, initialTab: 0, theme: darkTheme),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          buildSubject(
+            user: testUserQualified,
+            initialTab: 1,
+            theme: midnightTheme,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
       },
     );
   });

@@ -1,13 +1,14 @@
-import 'package:vowl/core/theme/app_colors.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:vowl/core/data/constants/curriculum_manifest.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/locale_service.dart';
@@ -42,18 +43,25 @@ class AdventureMasteryGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final cardSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
     final categories = QuestType.values.map((type) {
       final name = type.name;
       final displayTitle = name[0].toUpperCase() + name.substring(1);
 
       int levelsCompleted = 0;
+      int maxLevels = 0;
       for (final subtype in type.subtypes) {
         final completed = user.completedLevels[subtype.name] ?? [];
         levelsCompleted += completed.length;
+        maxLevels += CurriculumManifest.getLevels(subtype.name);
       }
 
-      final maxLevels = type.subtypes.length * 200;
       // Sqrt-based progress for meaningful early feedback.
       // Raw 1% (20/2000) → displayed 10%. Raw 25% → 50%.
       final rawProg = maxLevels > 0 ? (levelsCompleted / maxLevels) : 0.0;
@@ -165,10 +173,17 @@ class AdventureMasteryGrid extends StatelessWidget {
                     '${AppRouter.categoryGamesRoute}?category=${cat.id}',
                   );
                 },
-                child: GlassTile(
-                  blur: 0, // Performance: skip BackdropFilter in grid
+                child: Container(
                   padding: EdgeInsets.all(16.r),
-                  borderRadius: BorderRadius.circular(24.r),
+                  decoration: BoxDecoration(
+                    color: cardSurface,
+                    borderRadius: BorderRadius.circular(24.r),
+                    border: Border.all(
+                      color: isMidnight
+                          ? Colors.white.withValues(alpha: 0.12)
+                          : tokens.borderSubtle,
+                    ),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

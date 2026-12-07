@@ -1,30 +1,41 @@
-import 'package:vowl/core/theme/app_colors.dart';
 import 'dart:math' as math;
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:auto_size_text/auto_size_text.dart';
+import 'package:vowl/core/data/constants/curriculum_manifest.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
+import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
-import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/category_colors.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/data/constants/curriculum_manifest.dart';
-import 'package:vowl/core/theme/vowl_motion.dart';
-import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color color818cf8 = Color(0xFF818CF8);
-  static const Color color34d399 = Color(0xFF34D399);
+/// Resolves a WCAG AA button/tile fill (`>= 4.5:1` with `Colors.white`).
+Color _accessibleBadgeFill(Color base) {
+  final hsl = HSLColor.fromColor(base);
+  var current = base;
+  var lightness = hsl.lightness;
+  while ((1.05 / (current.computeLuminance() + 0.05)) < 4.5 &&
+      lightness > 0.14) {
+    lightness = (lightness - 0.05).clamp(0.14, 1.0);
+    current = hsl
+        .withSaturation((hsl.saturation + 0.06).clamp(0.0, 1.0))
+        .withLightness(lightness)
+        .toColor();
+  }
+  return current;
 }
 
 /// Comprehensive curriculum progress dashboard screen showing skill mastery and stats.
@@ -35,6 +46,9 @@ class ProgressDashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: BlocBuilder<AuthBloc, AuthState>(
@@ -50,33 +64,48 @@ class ProgressDashboardScreen extends StatelessWidget {
               SafeArea(
                 child: Column(
                   children: [
-                    _buildHeader(context, isDark),
+                    _buildHeader(context, isDark, isMidnight),
                     Expanded(
-                      child: SingleChildScrollView(
-                        padding: EdgeInsets.symmetric(horizontal: 20.w),
-                        physics: const AlwaysScrollableScrollPhysics(
-                          parent: BouncingScrollPhysics(),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            SizedBox(height: 16.h),
-                            // Section 1: Weekly XP Trend
-                            _WeeklyXpChart(user: user, isDark: isDark),
-                            SizedBox(height: 24.h),
-                            // Section 2: Cross-Category Mastery
-                            _CategoryMasteryOverview(
-                              user: user,
-                              isDark: isDark,
-                            ),
-                            SizedBox(height: 24.h),
-                            // Section 3: Continue Learning
-                            _ContinueLearningSection(
-                              user: user,
-                              isDark: isDark,
-                            ),
-                            SizedBox(height: 48.h),
-                          ],
+                      child: RefreshIndicator(
+                        color: AppColors.indigo500,
+                        onRefresh: () async {
+                          context.read<AuthBloc>().add(const AuthRefreshUser());
+                          await Future<void>.delayed(
+                            const Duration(milliseconds: 350),
+                          );
+                        },
+                        child: SingleChildScrollView(
+                          padding: EdgeInsets.symmetric(horizontal: 20.w),
+                          physics: const AlwaysScrollableScrollPhysics(
+                            parent: BouncingScrollPhysics(),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              SizedBox(height: 12.h),
+                              // Section 1: Weekly XP Trend
+                              _WeeklyXpChart(
+                                user: user,
+                                isDark: isDark,
+                                isMidnight: isMidnight,
+                              ),
+                              SizedBox(height: 20.h),
+                              // Section 2: Cross-Category Mastery
+                              _CategoryMasteryOverview(
+                                user: user,
+                                isDark: isDark,
+                                isMidnight: isMidnight,
+                              ),
+                              SizedBox(height: 20.h),
+                              // Section 3: Continue Learning
+                              _ContinueLearningSection(
+                                user: user,
+                                isDark: isDark,
+                                isMidnight: isMidnight,
+                              ),
+                              SizedBox(height: 40.h),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -90,20 +119,39 @@ class ProgressDashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context, bool isDark) {
+  Widget _buildHeader(BuildContext context, bool isDark, bool isMidnight) {
+    final tokens = context.tokens;
+    final buttonSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+
     return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
       child: Row(
         children: [
-          IconButton(
-            onPressed: () =>
-                context.canPop() ? context.pop() : context.go('/home'),
-            icon: Icon(
-              Icons.arrow_back_rounded,
-              color: Theme.of(context).colorScheme.onSurface,
+          Semantics(
+            button: true,
+            label: context.tr('common.back', fallback: 'Back'),
+            child: ScaleButton(
+              onTap: () =>
+                  context.canPop() ? context.pop() : context.go('/home'),
+              child: Container(
+                width: 40.r,
+                height: 40.r,
+                decoration: BoxDecoration(
+                  color: buttonSurface,
+                  borderRadius: BorderRadius.circular(14.r),
+                  border: Border.all(color: tokens.borderSubtle),
+                ),
+                child: Icon(
+                  Icons.arrow_back_rounded,
+                  size: 20.r,
+                  color: tokens.textPrimary,
+                ),
+              ),
             ),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 12.w),
           Expanded(
             child: Text(
               context.tr(
@@ -112,11 +160,12 @@ class ProgressDashboardScreen extends StatelessWidget {
               ),
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 24.sp,
+                fontSize: 22.sp,
                 fontWeight: FontWeight.w900,
-                color: Theme.of(context).colorScheme.onSurface,
+                color: tokens.textPrimary,
               ),
               maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],
@@ -132,11 +181,17 @@ class ProgressDashboardScreen extends StatelessWidget {
 class _WeeklyXpChart extends StatelessWidget {
   final UserEntity user;
   final bool isDark;
+  final bool isMidnight;
 
-  const _WeeklyXpChart({required this.user, required this.isDark});
+  const _WeeklyXpChart({
+    required this.user,
+    required this.isDark,
+    required this.isMidnight,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final locale = Localizations.localeOf(context).toString();
     final now = DateTime.now();
     final history = user.dailyXpHistory;
@@ -157,10 +212,25 @@ class _WeeklyXpChart extends StatelessWidget {
     final totalXp = days.fold<int>(0, (sum, d) => sum + d.xp);
     final activeDays = days.where((d) => d.xp > 0).length;
 
-    final card = GlassTile(
-      blur: 0,
+    final cardSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+    final trackColor = isMidnight
+        ? Colors.black
+        : (isDark ? AppColors.slate900 : AppColors.slate100);
+    final todayColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
+
+    final card = Container(
       padding: EdgeInsets.all(20.r),
-      borderRadius: BorderRadius.circular(24.r),
+      decoration: BoxDecoration(
+        color: cardSurface,
+        borderRadius: BorderRadius.circular(24.r),
+        border: Border.all(
+          color: isMidnight
+              ? Colors.white.withValues(alpha: 0.12)
+              : tokens.borderSubtle,
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -168,15 +238,15 @@ class _WeeklyXpChart extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: EdgeInsets.all(6.r),
+                padding: EdgeInsets.all(7.r),
                 decoration: BoxDecoration(
-                  color: AppColors.indigo500.withValues(alpha: 0.1),
+                  color: AppColors.indigo500.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.insights_rounded,
-                  size: 14.r,
-                  color: AppColors.indigo500,
+                  size: 15.r,
+                  color: todayColor,
                 ),
               ),
               SizedBox(width: 10.w),
@@ -188,27 +258,27 @@ class _WeeklyXpChart extends StatelessWidget {
                   ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
+                    fontSize: 11.5.sp,
                     fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white70 : AppColors.slate600,
-                    letterSpacing: 1.5,
+                    color: tokens.textSecondary,
+                    letterSpacing: 1.4,
                   ),
                   maxLines: 1,
-                  minFontSize: 6,
+                  minFontSize: 8,
                 ),
               ),
               SizedBox(width: 8.w),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: AppColors.emerald500.withValues(alpha: 0.1),
+                  color: AppColors.emerald500.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: AutoSizeText(
                   '$totalXp XP',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
+                    fontSize: 11.5.sp,
                     fontWeight: FontWeight.w900,
                     color: isDark
                         ? AppColors.emerald400
@@ -229,25 +299,24 @@ class _WeeklyXpChart extends StatelessWidget {
             ),
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 12.sp,
+              fontSize: 12.5.sp,
               fontWeight: FontWeight.w500,
-              color: isDark ? Colors.white60 : AppColors.slate600,
+              color: tokens.textSecondary,
             ),
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 18.h),
           // Bar Chart
           SizedBox(
-            height: 135.h,
+            height: 128.h,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: days.map((day) {
                 final fraction = maxXp > 0
                     ? (day.xp / maxXp).clamp(0.0, 1.0)
                     : 0.0;
-                final barHeight = (fraction * 36.h).clamp(
-                  day.xp > 0 ? 6.h : 4.h,
-                  36.h,
-                );
+                final heightFactor = day.xp > 0
+                    ? fraction.clamp(0.14, 1.0)
+                    : 0.08;
 
                 return Expanded(
                   child: Padding(
@@ -255,78 +324,63 @@ class _WeeklyXpChart extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        if (day.xp > 0)
-                          Padding(
-                            padding: EdgeInsets.only(bottom: 4.h),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                '${day.xp}',
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 9.sp,
-                                  fontWeight: FontWeight.w800,
-                                  color: day.isToday
-                                      ? (isDark
-                                            ? AppColors.indigo400
-                                            : AppColors.indigo600)
-                                      : (isDark
-                                            ? AppColors.slate400
-                                            : AppColors.slate600),
+                        SizedBox(
+                          height: 16.h,
+                          child: day.xp > 0
+                              ? FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    '${day.xp}',
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 10.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: day.isToday
+                                          ? todayColor
+                                          : tokens.textSecondary,
+                                    ),
+                                  ),
+                                )
+                              : null,
+                        ),
+                        SizedBox(height: 4.h),
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: FractionallySizedBox(
+                              heightFactor: heightFactor,
+                              widthFactor: 1.0,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: day.xp > 0
+                                      ? (day.isToday
+                                            ? (isDark
+                                                  ? AppColors.indigo500
+                                                  : AppColors.indigo600)
+                                            : AppColors.indigo500.withValues(
+                                                alpha: isDark ? 0.55 : 0.45,
+                                              ))
+                                      : trackColor,
+                                  borderRadius: BorderRadius.circular(7.r),
                                 ),
                               ),
                             ),
                           ),
-                        AnimatedContainer(
-                          duration: 600.ms,
-                          height: barHeight,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            gradient: day.xp > 0
-                                ? LinearGradient(
-                                    begin: Alignment.bottomCenter,
-                                    end: Alignment.topCenter,
-                                    colors: day.isToday
-                                        ? [
-                                            AppColors.indigo500,
-                                            _LocalPalette.color818cf8,
-                                          ]
-                                        : [
-                                            const Color(
-                                              0xFF6366F1,
-                                            ).withValues(alpha: 0.6),
-                                            const Color(
-                                              0xFF818CF8,
-                                            ).withValues(alpha: 0.4),
-                                          ],
-                                  )
-                                : null,
-                            color: day.xp == 0
-                                ? (isDark
-                                      ? Colors.white.withValues(alpha: 0.08)
-                                      : Colors.black.withValues(alpha: 0.05))
-                                : null,
-                            borderRadius: BorderRadius.circular(6.r),
-                          ),
                         ),
-                        SizedBox(height: 4.h),
+                        SizedBox(height: 6.h),
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
                             day.label,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 10.sp,
+                              fontSize: 10.5.sp,
                               fontWeight: day.isToday
                                   ? FontWeight.w900
                                   : FontWeight.w600,
                               color: day.isToday
-                                  ? (isDark
-                                        ? AppColors.indigo400
-                                        : AppColors.indigo600)
-                                  : (isDark
-                                        ? AppColors.slate400
-                                        : AppColors.slate600),
+                                  ? todayColor
+                                  : tokens.textSecondary,
                             ),
                             maxLines: 1,
                           ),
@@ -366,11 +420,17 @@ class _DayXp {
 class _CategoryMasteryOverview extends StatelessWidget {
   final UserEntity user;
   final bool isDark;
+  final bool isMidnight;
 
-  const _CategoryMasteryOverview({required this.user, required this.isDark});
+  const _CategoryMasteryOverview({
+    required this.user,
+    required this.isDark,
+    required this.isMidnight,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final categories = QuestType.values.toList();
 
     int totalCleared = 0;
@@ -386,13 +446,14 @@ class _CategoryMasteryOverview extends StatelessWidget {
       totalCleared += cleared;
       totalMax += max;
       final progress = max > 0 ? (cleared / max).clamp(0.0, 1.0) : 0.0;
+      final baseColor = LevelThemeHelper.getCategoryBaseColor(cat.name);
       categoryData.add(
         _CategoryProgress(
           type: cat,
           cleared: cleared,
           max: max,
           progress: progress,
-          color: LevelThemeHelper.getCategoryBaseColor(cat.name),
+          color: CategoryColors.accessibleAccent(baseColor, isDark: isDark),
           icon: LevelThemeHelper.getCategoryTheme(cat.name).icon,
         ),
       );
@@ -403,10 +464,27 @@ class _CategoryMasteryOverview extends StatelessWidget {
         : 0.0;
     final overallPercent = (overallProgress * 100).toStringAsFixed(1);
 
-    final card = GlassTile(
-      blur: 0,
+    final cardSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+    final trackBg = isMidnight
+        ? Colors.black
+        : (isDark ? AppColors.slate900 : AppColors.slate100);
+    final emeraldInk = isDark
+        ? AppColors.emerald400
+        : const Color(0xFF047857);
+
+    final card = Container(
       padding: EdgeInsets.all(20.r),
-      borderRadius: BorderRadius.circular(24.r),
+      decoration: BoxDecoration(
+        color: cardSurface,
+        borderRadius: BorderRadius.circular(24.r),
+        border: Border.all(
+          color: isMidnight
+              ? Colors.white.withValues(alpha: 0.12)
+              : tokens.borderSubtle,
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -414,15 +492,15 @@ class _CategoryMasteryOverview extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: EdgeInsets.all(6.r),
+                padding: EdgeInsets.all(7.r),
                 decoration: BoxDecoration(
-                  color: AppColors.emerald500.withValues(alpha: 0.1),
+                  color: AppColors.emerald500.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.donut_large_rounded,
-                  size: 14.r,
-                  color: isDark ? AppColors.emerald400 : AppColors.emerald600,
+                  size: 15.r,
+                  color: emeraldInk,
                 ),
               ),
               SizedBox(width: 10.w),
@@ -431,13 +509,13 @@ class _CategoryMasteryOverview extends StatelessWidget {
                   context.tr('report.total_mastery', fallback: 'TOTAL MASTERY'),
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
+                    fontSize: 11.5.sp,
                     fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white70 : AppColors.slate600,
-                    letterSpacing: 1.5,
+                    color: tokens.textSecondary,
+                    letterSpacing: 1.4,
                   ),
                   maxLines: 1,
-                  minFontSize: 6,
+                  minFontSize: 8,
                 ),
               ),
               SizedBox(width: 8.w),
@@ -447,9 +525,7 @@ class _CategoryMasteryOverview extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w900,
-                  color: isDark
-                      ? AppColors.emerald400
-                      : const Color(0xFF047857),
+                  color: emeraldInk,
                 ),
                 maxLines: 1,
                 minFontSize: 12,
@@ -465,42 +541,28 @@ class _CategoryMasteryOverview extends StatelessWidget {
             ),
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 12.sp,
+              fontSize: 12.5.sp,
               fontWeight: FontWeight.w500,
-              color: isDark ? Colors.white60 : AppColors.slate600,
+              color: tokens.textSecondary,
             ),
           ),
           SizedBox(height: 16.h),
-          // Overall progress bar
-          Container(
-            height: 10.h,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.08)
-                  : Colors.black.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(10.r),
-            ),
-            child: FractionallySizedBox(
-              alignment: AlignmentDirectional.centerStart,
-              widthFactor: overallProgress.clamp(0.02, 1.0),
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [AppColors.emerald500, _LocalPalette.color34d399],
-                  ),
-                  borderRadius: BorderRadius.circular(10.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.emerald500.withValues(alpha: 0.3),
-                      blurRadius: 6,
-                    ),
-                  ],
-                ),
+          // Overall progress bar (zero fake fill when 0 cleared)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10.r),
+            child: SizedBox(
+              height: 10.h,
+              width: double.infinity,
+              child: LinearProgressIndicator(
+                value: totalCleared == 0
+                    ? 0.0
+                    : overallProgress.clamp(0.02, 1.0),
+                backgroundColor: trackBg,
+                valueColor: AlwaysStoppedAnimation<Color>(emeraldInk),
               ),
             ),
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 18.h),
           // Category chips grid
           Wrap(
             spacing: 8.w,
@@ -517,14 +579,12 @@ class _CategoryMasteryOverview extends StatelessWidget {
   }
 
   Widget _buildCategoryChip(BuildContext context, _CategoryProgress cat) {
+    final tokens = context.tokens;
     final percent = (cat.progress * 100).toInt();
-    final isLightColor = cat.color.computeLuminance() > 0.18;
-    final chipIconColor = (!isDark && cat.color.computeLuminance() > 0.25)
-        ? AppColors.goldSolid
-        : cat.color;
-    final chipPercentColor = (!isDark && isLightColor)
-        ? AppColors.goldInk
-        : cat.color;
+    final chipBg = isMidnight
+        ? Colors.black
+        : (isDark ? AppColors.slate900 : cat.color.withValues(alpha: 0.08));
+
     return ScaleButton(
       onTap: () {
         if (di.sl.isRegistered<HapticService>()) {
@@ -537,14 +597,16 @@ class _CategoryMasteryOverview extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
         decoration: BoxDecoration(
-          color: cat.color.withValues(alpha: isDark ? 0.12 : 0.08),
+          color: chipBg,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: cat.color.withValues(alpha: 0.2)),
+          border: Border.all(
+            color: cat.color.withValues(alpha: isDark ? 0.35 : 0.25),
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(cat.icon, color: chipIconColor, size: 14.r),
+            Icon(cat.icon, color: cat.color, size: 15.r),
             SizedBox(width: 6.w),
             Text(
               _formatTitle(
@@ -552,9 +614,9 @@ class _CategoryMasteryOverview extends StatelessWidget {
               ),
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 11.sp,
+                fontSize: 11.5.sp,
                 fontWeight: FontWeight.w800,
-                color: isDark ? Colors.white70 : Colors.black87,
+                color: tokens.textPrimary,
               ),
             ),
             SizedBox(width: 6.w),
@@ -562,9 +624,9 @@ class _CategoryMasteryOverview extends StatelessWidget {
               '$percent%',
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 10.sp,
+                fontSize: 10.5.sp,
                 fontWeight: FontWeight.w900,
-                color: chipPercentColor,
+                color: cat.color,
               ),
             ),
           ],
@@ -609,12 +671,22 @@ class _CategoryProgress {
 class _ContinueLearningSection extends StatelessWidget {
   final UserEntity user;
   final bool isDark;
+  final bool isMidnight;
 
-  const _ContinueLearningSection({required this.user, required this.isDark});
+  const _ContinueLearningSection({
+    required this.user,
+    required this.isDark,
+    required this.isMidnight,
+  });
 
   @override
   Widget build(BuildContext context) {
-    // Find recently played games (games with progress > 0, sorted by level desc)
+    final tokens = context.tokens;
+    final cardSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+
+    // Find recently played games (games with progress > 0)
     final recentGames = <_RecentGame>[];
 
     for (final subtype in GameSubtype.values) {
@@ -622,10 +694,14 @@ class _ContinueLearningSection extends StatelessWidget {
       final completedCount = (user.completedLevels[subtype.name]?.length ?? 0)
           .clamp(0, totalLevels);
       if (completedCount > 0) {
-        final isMastered = completedCount >= totalLevels;
+        final isMastered = totalLevels > 0 && completedCount >= totalLevels;
         final currentLevel = isMastered ? totalLevels : completedCount + 1;
-        final color = LevelThemeHelper.getCategoryBaseColor(
+        final baseColor = LevelThemeHelper.getCategoryBaseColor(
           subtype.category.name,
+        );
+        final accent = CategoryColors.accessibleAccent(
+          baseColor,
+          isDark: isDark,
         );
         final theme = LevelThemeHelper.getTheme(subtype.name, isDark: isDark);
         recentGames.add(
@@ -633,8 +709,9 @@ class _ContinueLearningSection extends StatelessWidget {
             subtype: subtype,
             currentLevel: currentLevel,
             completedCount: completedCount,
+            totalLevels: totalLevels,
             isMastered: isMastered,
-            color: color,
+            color: accent,
             icon: theme.icon,
             title: theme.title,
             categoryName: subtype.category.name,
@@ -673,16 +750,19 @@ class _ContinueLearningSection extends StatelessWidget {
     final topGames = recentGames.take(4).toList();
 
     if (topGames.isEmpty) {
-      return GlassTile(
-        blur: 0,
-        padding: EdgeInsets.all(20.r),
-        borderRadius: BorderRadius.circular(24.r),
+      return Container(
+        padding: EdgeInsets.all(24.r),
+        decoration: BoxDecoration(
+          color: cardSurface,
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(color: tokens.borderSubtle),
+        ),
         child: Column(
           children: [
             Icon(
               Icons.play_circle_outline_rounded,
-              size: 48.r,
-              color: isDark ? AppColors.slate400 : AppColors.slate500,
+              size: 46.r,
+              color: tokens.textSecondary,
             ),
             SizedBox(height: 12.h),
             Text(
@@ -694,7 +774,8 @@ class _ContinueLearningSection extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 14.sp,
-                color: isDark ? AppColors.slate400 : AppColors.slate600,
+                color: tokens.textSecondary,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
@@ -710,7 +791,7 @@ class _ContinueLearningSection extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(6.r),
               decoration: BoxDecoration(
-                color: AppColors.goldSolid.withValues(alpha: 0.12),
+                color: AppColors.goldSolid.withValues(alpha: 0.14),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -728,13 +809,13 @@ class _ContinueLearningSection extends StatelessWidget {
                 ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.sp,
+                  fontSize: 11.5.sp,
                   fontWeight: FontWeight.w900,
-                  color: isDark ? Colors.white70 : AppColors.slate600,
-                  letterSpacing: 1.5,
+                  color: tokens.textSecondary,
+                  letterSpacing: 1.4,
                 ),
                 maxLines: 1,
-                minFontSize: 6,
+                minFontSize: 8,
               ),
             ),
           ],
@@ -760,16 +841,18 @@ class _ContinueLearningSection extends StatelessWidget {
   }
 
   Widget _buildGameResumeCard(BuildContext context, _RecentGame game) {
-    final missionPercent = ((game.completedCount.clamp(0, 200)) / 200 * 100)
-        .toInt();
-    final displayColor = game.color;
-    final isLightDisplayColor = displayColor.computeLuminance() > 0.25;
-    final playButtonColor = (!isDark && isLightDisplayColor)
-        ? AppColors.goldSolid
-        : displayColor;
-    final statusTextColor = (!isDark && displayColor.computeLuminance() > 0.18)
-        ? AppColors.goldInk
-        : displayColor;
+    final tokens = context.tokens;
+    final denominator = game.totalLevels > 0 ? game.totalLevels : 200;
+    final fraction = (game.completedCount / denominator).clamp(0.0, 1.0);
+    final missionPercent = (fraction * 100).toInt();
+
+    final cardSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+    final trackBg = isMidnight
+        ? Colors.black
+        : (isDark ? AppColors.slate900 : AppColors.slate100);
+    final iconTileBg = _accessibleBadgeFill(game.color);
 
     return ScaleButton(
       onTap: () {
@@ -780,36 +863,28 @@ class _ContinueLearningSection extends StatelessWidget {
           '${AppRouter.levelsRoute}?category=${Uri.encodeQueryComponent(game.categoryName)}&gameType=${Uri.encodeQueryComponent(game.subtype.name)}',
         );
       },
-      child: GlassTile(
-        blur: 0,
-        borderRadius: BorderRadius.circular(24.r),
+      child: Container(
         padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: cardSurface,
+          borderRadius: BorderRadius.circular(22.r),
+          border: Border.all(
+            color: isMidnight
+                ? Colors.white.withValues(alpha: 0.12)
+                : tokens.borderSubtle,
+          ),
+        ),
         child: Row(
           children: [
-            // Game icon
+            // Accessible Game Icon Tile (no blurry shadow or broken light flip)
             Container(
               width: 48.r,
               height: 48.r,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [displayColor, displayColor.withValues(alpha: 0.7)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(16.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: displayColor.withValues(alpha: 0.3),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+                color: iconTileBg,
+                borderRadius: BorderRadius.circular(14.r),
               ),
-              child: Icon(
-                game.icon,
-                color: isLightDisplayColor ? AppColors.slate900 : Colors.white,
-                size: 24.r,
-              ),
+              child: Icon(game.icon, color: Colors.white, size: 24.r),
             ),
             SizedBox(width: 14.w),
             // Info
@@ -826,36 +901,27 @@ class _ContinueLearningSection extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w900,
-                      color: Theme.of(context).colorScheme.onSurface,
-                      letterSpacing: 0.5,
+                      color: tokens.textPrimary,
+                      letterSpacing: 0.4,
                     ),
                   ),
-                  SizedBox(height: 4.h),
+                  SizedBox(height: 6.h),
                   // Mini progress bar
-                  Container(
-                    height: 6.h,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: displayColor.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(10.r),
-                    ),
-                    child: FractionallySizedBox(
-                      alignment: AlignmentDirectional.centerStart,
-                      widthFactor: (game.completedCount / 200).clamp(0.02, 1.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              displayColor,
-                              displayColor.withValues(alpha: 0.6),
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8.r),
+                    child: SizedBox(
+                      height: 6.h,
+                      width: double.infinity,
+                      child: LinearProgressIndicator(
+                        value: game.completedCount == 0
+                            ? 0.0
+                            : fraction.clamp(0.02, 1.0),
+                        backgroundColor: trackBg,
+                        valueColor: AlwaysStoppedAnimation<Color>(game.color),
                       ),
                     ),
                   ),
-                  SizedBox(height: 4.h),
+                  SizedBox(height: 5.h),
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
@@ -873,26 +939,26 @@ class _ContinueLearningSection extends StatelessWidget {
                             ),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.sp,
+                        fontSize: 10.5.sp,
                         fontWeight: FontWeight.w700,
-                        color: statusTextColor,
+                        color: game.color,
                       ),
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(width: 8.w),
+            SizedBox(width: 10.w),
             // Play arrow
             Container(
               padding: EdgeInsets.all(8.r),
               decoration: BoxDecoration(
-                color: displayColor.withValues(alpha: 0.1),
+                color: game.color.withValues(alpha: isDark ? 0.16 : 0.10),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.play_arrow_rounded,
-                color: playButtonColor,
+                color: game.color,
                 size: 18.r,
               ),
             ),
@@ -907,6 +973,7 @@ class _RecentGame {
   final GameSubtype subtype;
   final int currentLevel;
   final int completedCount;
+  final int totalLevels;
   final bool isMastered;
   final Color color;
   final IconData icon;
@@ -916,6 +983,7 @@ class _RecentGame {
     required this.subtype,
     required this.currentLevel,
     required this.completedCount,
+    required this.totalLevels,
     this.isMastered = false,
     required this.color,
     required this.icon,

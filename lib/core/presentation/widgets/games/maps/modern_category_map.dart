@@ -764,32 +764,33 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
       builder: (context, categoryStars) {
         int gameplayStars = 0;
         final magicStars = (categoryStars['magic_stars'] as num?)?.toInt() ?? 0;
+        final claimedTier =
+            (categoryStars['claimed_chests'] as num?)?.toInt() ?? 0;
         categoryStars.forEach((key, value) {
           if (key != 'magic_stars' && key != 'claimed_chests') {
             gameplayStars += (value as num?)?.toInt() ?? 0;
           }
         });
         final totalStars = gameplayStars + magicStars;
+        final hasReadyChest =
+            claimedTier < StarVaultBottomSheet.chestCount &&
+            totalStars >= StarVaultBottomSheet.chestRequirementAt(claimedTier);
+
         final isDark = Theme.of(context).brightness == Brightness.dark;
-        final starPillColor = CategoryColors.accessibleAccent(
+        final accent = CategoryColors.accessibleAccent(
           theme.primaryColor,
           isDark: isDark,
         );
-        final isGoldTone = theme.category == GameCategory.eliteMastery;
-        final iconTextShadows = [
-          Shadow(
-            color: isGoldTone || isDark ? AppColors.goldShadow : Colors.black26,
-            offset: const Offset(0, 1),
-            blurRadius: 2.5,
-          ),
-        ];
+        final pillFill = StarVaultBottomSheet.resolveButtonFill(accent);
 
         return Semantics(
           button: true,
           label: context.tr(
             'category_map.star_vault_label',
             args: [totalStars.toString()],
-            fallback: 'Star Vault, $totalStars stars',
+            fallback: hasReadyChest
+                ? 'Star Vault, $totalStars stars, reward chest ready'
+                : 'Star Vault, $totalStars stars',
           ),
           child: ScaleButton(
             onTap: () {
@@ -799,51 +800,70 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
               StarVaultBottomSheet.show(
                 context,
                 widget.gameType,
-                starPillColor,
+                theme.primaryColor,
               );
             },
             child: ExcludeSemantics(
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                decoration: BoxDecoration(
-                  color: starPillColor,
-                  borderRadius: BorderRadius.circular(30.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: starPillColor.withValues(alpha: 0.4),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 12.h,
                     ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.lock_outline_rounded,
-                      color: Colors.white,
-                      shadows: iconTextShadows,
-                      size: 20.sp,
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      "$totalStars",
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
-                        shadows: iconTextShadows,
-                        fontSize: 16.sp,
+                    decoration: BoxDecoration(
+                      color: pillFill,
+                      borderRadius: BorderRadius.circular(30.r),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.22),
+                        width: 1.0,
                       ),
                     ),
-                    SizedBox(width: 4.w),
-                    Icon(
-                      Icons.star_rounded,
-                      color: IllustrationColors.premiumGold,
-                      size: 18.sp,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          hasReadyChest
+                              ? Icons.lock_open_rounded
+                              : Icons.lock_outline_rounded,
+                          color: Colors.white,
+                          size: 20.sp,
+                        ),
+                        SizedBox(width: 8.w),
+                        Text(
+                          "$totalStars",
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                            fontSize: 16.sp,
+                          ),
+                        ),
+                        SizedBox(width: 4.w),
+                        Icon(
+                          Icons.star_rounded,
+                          color: IllustrationColors.premiumGold,
+                          size: 18.sp,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  if (hasReadyChest)
+                    PositionedDirectional(
+                      top: -2.h,
+                      end: -2.w,
+                      child: Container(
+                        width: 11.r,
+                        height: 11.r,
+                        decoration: BoxDecoration(
+                          color: AppColors.amber400,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: pillFill, width: 2.0),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
           ),

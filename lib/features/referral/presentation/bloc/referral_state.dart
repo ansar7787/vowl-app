@@ -31,19 +31,21 @@ class ReferralState {
     this.syncedAmbassadorRewardCount,
   });
 
+  static const Object _unset = Object();
+
   ReferralState copyWith({
     bool? isLoading,
     String? referralCode,
     List<AmbassadorLeaderboardItem>? ambassadorLeaderboard,
     bool? isClaiming,
-    String? claimError,
-    ReferralClaimResult? claimSuccess,
-    AmbassadorRewardClaimResult? cupRewardClaimResult,
+    Object? claimError = _unset,
+    Object? claimSuccess = _unset,
+    Object? cupRewardClaimResult = _unset,
     bool? isClaimingCupReward,
     int? lifetimeReferrals,
     int? monthlyReferrals,
     bool? copiedToClipboard,
-    int? syncedAmbassadorRewardCount,
+    Object? syncedAmbassadorRewardCount = _unset,
   }) {
     return ReferralState(
       isLoading: isLoading ?? this.isLoading,
@@ -51,14 +53,22 @@ class ReferralState {
       ambassadorLeaderboard:
           ambassadorLeaderboard ?? this.ambassadorLeaderboard,
       isClaiming: isClaiming ?? this.isClaiming,
-      claimError: claimError,
-      claimSuccess: claimSuccess,
-      cupRewardClaimResult: cupRewardClaimResult,
+      claimError: claimError == _unset
+          ? this.claimError
+          : claimError as String?,
+      claimSuccess: claimSuccess == _unset
+          ? this.claimSuccess
+          : claimSuccess as ReferralClaimResult?,
+      cupRewardClaimResult: cupRewardClaimResult == _unset
+          ? this.cupRewardClaimResult
+          : cupRewardClaimResult as AmbassadorRewardClaimResult?,
       isClaimingCupReward: isClaimingCupReward ?? this.isClaimingCupReward,
       lifetimeReferrals: lifetimeReferrals ?? this.lifetimeReferrals,
       monthlyReferrals: monthlyReferrals ?? this.monthlyReferrals,
       copiedToClipboard: copiedToClipboard ?? this.copiedToClipboard,
-      syncedAmbassadorRewardCount: syncedAmbassadorRewardCount,
+      syncedAmbassadorRewardCount: syncedAmbassadorRewardCount == _unset
+          ? this.syncedAmbassadorRewardCount
+          : syncedAmbassadorRewardCount as int?,
     );
   }
 }

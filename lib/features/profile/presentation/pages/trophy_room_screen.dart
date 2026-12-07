@@ -138,8 +138,18 @@ class _TrophyRoomView extends StatelessWidget {
   }
 
   Widget _buildSliverAppBar(BuildContext context, bool isDark) {
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final appBarBg = isMidnight
+        ? Colors.black
+        : (isDark
+              ? AppColors.slate900.withValues(alpha: 0.94)
+              : Colors.white.withValues(alpha: 0.94));
+
     return SliverAppBar(
-      backgroundColor: Colors.transparent,
+      backgroundColor: appBarBg,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
       elevation: 0,
       centerTitle: true,
       pinned: true,
@@ -227,13 +237,6 @@ class _TrophyRoomView extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: isDark ? AppColors.slate800 : AppColors.slate200,
                       borderRadius: BorderRadius.circular(10.r),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.1),
-                          blurRadius: 4,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
                     ),
                     child: Stack(
                       children: [
@@ -244,15 +247,6 @@ class _TrophyRoomView extends StatelessWidget {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10.r),
                             color: AppColors.indigo500,
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.indigo500.withValues(
-                                  alpha: 0.4,
-                                ),
-                                blurRadius: 8,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
                           ),
                         ),
                       ],
@@ -268,16 +262,9 @@ class _TrophyRoomView extends StatelessWidget {
           builder: (context) {
             final trophyIcon = Container(
               padding: EdgeInsets.all(12.r),
-              decoration: BoxDecoration(
-                color: AppColors.indigo500,
+              decoration: const BoxDecoration(
+                color: AppColors.indigo600,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.indigo500.withValues(alpha: 0.35),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
               ),
               child: Icon(
                 Icons.emoji_events_rounded,
@@ -308,9 +295,7 @@ class _TrophyRoomView extends StatelessWidget {
 
     final trackBg = isMidnight
         ? AppColors.midnightSurface
-        : (isDark
-              ? AppColors.midnightNavy.withValues(alpha: 0.75)
-              : Colors.black.withValues(alpha: 0.04));
+        : (isDark ? AppColors.midnightNavy : AppColors.slate100);
 
     final trackBorder = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
@@ -343,18 +328,9 @@ class _TrophyRoomView extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: isLegendary
-                        ? (isDark ? AppColors.gold : AppColors.amber400)
-                        : AppColors.indigo500,
+                        ? const Color(0xFFB45309)
+                        : AppColors.indigo600,
                     borderRadius: BorderRadius.circular(24.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: isLegendary
-                            ? AppColors.gold.withValues(alpha: 0.35)
-                            : AppColors.indigo500.withValues(alpha: 0.35),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
                   ),
                 ),
               ),
@@ -379,7 +355,7 @@ class _TrophyRoomView extends StatelessWidget {
                     ),
                     isSelected: isLegendary,
                     isDark: isDark,
-                    activeColor: AppColors.slate950,
+                    activeColor: Colors.white,
                     onTap: () => context.read<TrophyRoomCubit>().updateFilter(
                       TrophyFilter.legendary,
                     ),
@@ -448,13 +424,11 @@ class _TrophyRoomView extends StatelessWidget {
 
     final containerBg = isMidnight
         ? AppColors.midnightSurface
-        : (isDark
-              ? Colors.white.withValues(alpha: 0.04)
-              : Colors.black.withValues(alpha: 0.03));
+        : (isDark ? AppColors.midnightNavy : AppColors.slate100);
 
     final containerBorder = isMidnight
         ? Colors.white.withValues(alpha: 0.10)
-        : (isDark ? Colors.white.withValues(alpha: 0.06) : AppColors.slate200);
+        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
 
     return Container(
       padding: EdgeInsets.all(3.r),
@@ -481,19 +455,8 @@ class _TrophyRoomView extends StatelessWidget {
                 padding: EdgeInsets.symmetric(vertical: 7.h),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: isSelected
-                      ? (isDark ? AppColors.indigo500 : AppColors.indigo500)
-                      : Colors.transparent,
+                  color: isSelected ? AppColors.indigo600 : Colors.transparent,
                   borderRadius: BorderRadius.circular(12.r),
-                  boxShadow: isSelected
-                      ? [
-                          BoxShadow(
-                            color: AppColors.indigo500.withValues(alpha: 0.3),
-                            blurRadius: 6,
-                            offset: const Offset(0, 2),
-                          ),
-                        ]
-                      : null,
                 ),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -646,9 +609,7 @@ class _TrophyRoomView extends StatelessWidget {
         ? (isDark ? const Color(0xFF1E1408) : const Color(0xFFFFFBEB))
         : (isMidnight
               ? AppColors.midnightSurface
-              : (isDark
-                    ? AppColors.midnightNavy.withValues(alpha: 0.90)
-                    : Colors.white));
+              : (isDark ? AppColors.midnightNavy : Colors.white));
 
     return ScaleButton(
       key: ValueKey('${state.currentFilter.name}_${badgeId}_$index'),
@@ -673,22 +634,6 @@ class _TrophyRoomView extends StatelessWidget {
             color: borderColor,
             width: isLegendary ? 1.5 : 1.0,
           ),
-          boxShadow: isLegendary
-              ? [
-                  BoxShadow(
-                    color: AppColors.gold.withValues(alpha: 0.2),
-                    blurRadius: 15,
-                    spreadRadius: 2,
-                  ),
-                ]
-              : [
-                  if (!isDark)
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.04),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                ],
         ),
         child: Stack(
           children: [
@@ -743,9 +688,7 @@ class _TrophyRoomView extends StatelessWidget {
         ? (isDark ? const Color(0xFF161005) : const Color(0xFFFFFDF5))
         : (isMidnight
               ? AppColors.midnightSurface
-              : (isDark
-                    ? AppColors.midnightNavy.withValues(alpha: 0.60)
-                    : Colors.white));
+              : (isDark ? const Color(0xFF101726) : Colors.white));
 
     return ScaleButton(
       key: ValueKey('${state.currentFilter.name}_locked_$badgeId'),
@@ -770,16 +713,6 @@ class _TrophyRoomView extends StatelessWidget {
             color: borderColor,
             width: isLegendary ? 1.2 : 1.0,
           ),
-          boxShadow: [
-            if (!isDark)
-              BoxShadow(
-                color: isLegendary
-                    ? AppColors.gold.withValues(alpha: 0.1)
-                    : Colors.black.withValues(alpha: 0.03),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
-              ),
-          ],
         ),
         child: Stack(
           children: [
@@ -833,7 +766,7 @@ class _TrophyRoomView extends StatelessWidget {
         tierColor = isDark ? AppColors.slate400 : AppColors.slate600;
         categoryColor = isDark ? Colors.white70 : AppColors.slate700;
       } else if (isLegendary) {
-        tierColor = isDark ? AppColors.gold : AppColors.slate900;
+        tierColor = isDark ? AppColors.gold : const Color(0xFF92400E);
         categoryColor = isDark ? Colors.white : AppColors.slate900;
       } else {
         tierColor = visuals.tierBadgeColor;
@@ -864,15 +797,6 @@ class _TrophyRoomView extends StatelessWidget {
                 fontWeight: FontWeight.w900,
                 color: categoryColor,
                 height: 1.1,
-                shadows: (isDark && !isLocked)
-                    ? const [
-                        Shadow(
-                          color: Colors.black54,
-                          blurRadius: 4,
-                          offset: Offset(0, 1),
-                        ),
-                      ]
-                    : null,
               ),
               textAlign: TextAlign.center,
               maxLines: 2,
@@ -895,15 +819,6 @@ class _TrophyRoomView extends StatelessWidget {
                 ? (isDark ? Colors.white70 : AppColors.slate700)
                 : (isDark ? Colors.white : AppColors.slate900),
             height: 1.1,
-            shadows: (isDark && !isLocked)
-                ? const [
-                    Shadow(
-                      color: Colors.black54,
-                      blurRadius: 4,
-                      offset: Offset(0, 1),
-                    ),
-                  ]
-                : null,
           ),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,

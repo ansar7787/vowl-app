@@ -1,11 +1,10 @@
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 
@@ -19,10 +18,17 @@ class AdventureRecentActivities extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    // Filter to XP-earning activities only
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final cardSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+
+    // Filter to XP-earning activities only (num-safe parsing)
     final activities = user.recentActivities.where((activity) {
-      final xpEarned = activity['xpEarned'] as int?;
+      final xpEarned = (activity['xpEarned'] as num?)?.toInt();
       if (xpEarned != null) return xpEarned > 0;
 
       final subtitle = activity['subtitle'] as String? ?? '';
@@ -88,8 +94,8 @@ class AdventureRecentActivities extends StatelessWidget {
                                     ? AppColors.goldLight
                                     : meta.color)));
 
-              final xpEarned = activity['xpEarned'] as int? ?? 0;
-              final coinsEarned = activity['coinsEarned'] as int? ?? 0;
+              final xpEarned = (activity['xpEarned'] as num?)?.toInt() ?? 0;
+              final coinsEarned = (activity['coinsEarned'] as num?)?.toInt() ?? 0;
               final String subtitle;
               if (xpEarned > 0 && coinsEarned > 0) {
                 subtitle = '+$xpEarned XP · +$coinsEarned Coins';
@@ -104,10 +110,17 @@ class AdventureRecentActivities extends StatelessWidget {
                 );
               }
 
-              return GlassTile(
-                blur: 0, // Performance: skip BackdropFilter in list
-                padding: EdgeInsets.all(12.r),
-                borderRadius: BorderRadius.circular(16.r),
+              return Container(
+                padding: EdgeInsets.all(14.r),
+                decoration: BoxDecoration(
+                  color: cardSurface,
+                  borderRadius: BorderRadius.circular(18.r),
+                  border: Border.all(
+                    color: isMidnight
+                        ? Colors.white.withValues(alpha: 0.12)
+                        : tokens.borderSubtle,
+                  ),
+                ),
                 child: Row(
                   children: [
                     Container(
@@ -290,6 +303,9 @@ class AdventureRecentActivities extends StatelessWidget {
     }
 
     final diff = DateTime.now().difference(dt);
+    if (diff.isNegative) {
+      return context.tr('adventure.time_now', fallback: 'Now');
+    }
     if (diff.inDays > 0) {
       return context.tr(
         'adventure.time_days_ago',

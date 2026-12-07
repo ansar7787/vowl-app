@@ -18,6 +18,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/reward_limit_service.dart';
+import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
@@ -85,7 +86,11 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(const ProgressionClearMessageRequested());
-    registerFallbackValue(const ProgressionPurchaseStreakFreezeRequested(150));
+    registerFallbackValue(
+      const ProgressionPurchaseStreakFreezeRequested(
+        UserGameConstants.kStreakShieldCost,
+      ),
+    );
     registerFallbackValue(const ProgressionActivateDoubleXPRequested(1000));
   });
 
@@ -367,9 +372,47 @@ void main() {
 
         verify(
           () => mockProgressionBloc.add(
-            const ProgressionPurchaseStreakFreezeRequested(150),
+            const ProgressionPurchaseStreakFreezeRequested(
+              UserGameConstants.kStreakShieldCost,
+            ),
           ),
         ).called(1);
+      },
+    );
+
+    testWidgets(
+      'allows purchasing 2nd streak shield when holding 1 and shows MAX at 2',
+      (tester) async {
+        // testUser holds 1 shield (< kMaxStreakShields = 2) and 1500 coins
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pumpAndSettle();
+
+        await tester.scrollUntilVisible(
+          find.text('Streak Shield'),
+          100.0,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('1/2 held · Add +1 Shield'), findsOneWidget);
+
+        // User holding 2 shields sees MAX cap and tapping triggers info snackbar
+        final maxShieldUser = testUser.copyWith(streakFreezes: 2);
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(maxShieldUser));
+
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pumpAndSettle();
+
+        await tester.scrollUntilVisible(
+          find.text('Streak Shield'),
+          100.0,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('MAX (2/2) ACTIVE'), findsOneWidget);
       },
     );
 
@@ -529,6 +572,28 @@ void main() {
         () => mockProgressionBloc.add(const ProgressionClearMessageRequested()),
       ).called(1);
     });
+
+    testWidgets(
+      'max-streak-shields error does not falsely report Insufficient Vowl Coins',
+      (tester) async {
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pumpAndSettle();
+
+        progressionStateController.add(
+          const ProgressionState(
+            message: 'max-streak-shields-reached',
+            lastPurchaseSuccess: false,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('You already hold the maximum Streak Shields!'),
+          findsOneWidget,
+        );
+        expect(find.text('Insufficient Vowl Coins!'), findsNothing);
+      },
+    );
   });
 
   group('Group 10: Responsiveness & Themes', () {

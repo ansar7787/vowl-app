@@ -71,7 +71,7 @@ class ReferralStatsCard extends StatelessWidget {
 
     final surfaceColor = isMidnight
         ? AppColors.midnightSurface
-        : (isDark ? AppColors.slate900 : Colors.white);
+        : (isDark ? AppColors.midnightNavy : Colors.white);
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
@@ -101,18 +101,11 @@ class ReferralStatsCard extends StatelessWidget {
                 padding: EdgeInsets.all(10.r),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [AppColors.indigo500, AppColors.violet500],
+                    colors: [AppColors.indigo600, AppColors.violet500],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(14.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.indigo500.withValues(alpha: 0.25),
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
                 ),
                 child: Icon(
                   Icons.card_giftcard_rounded,
@@ -164,6 +157,7 @@ class ReferralStatsCard extends StatelessWidget {
                   icon: Icons.people_alt_rounded,
                   accentColor: AppColors.indigo500,
                   isDark: isDark,
+                  isMidnight: isMidnight,
                   borderColor: borderColor,
                 ),
               ),
@@ -176,6 +170,7 @@ class ReferralStatsCard extends StatelessWidget {
                   icon: Icons.emoji_events_rounded,
                   accentColor: AppColors.amber500,
                   isDark: isDark,
+                  isMidnight: isMidnight,
                   borderColor: borderColor,
                 ),
               ),
@@ -188,9 +183,9 @@ class ReferralStatsCard extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
             decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.04)
-                  : AppColors.slate50,
+              color: isMidnight
+                  ? Colors.black
+                  : (isDark ? AppColors.slate900 : AppColors.slate50),
               borderRadius: BorderRadius.circular(16.r),
               border: Border.all(color: borderColor, width: 1.0),
             ),
@@ -355,7 +350,7 @@ class ReferralStatsCard extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.symmetric(vertical: 13.h),
               decoration: BoxDecoration(
-                color: AppColors.indigo500,
+                color: AppColors.indigo600,
                 borderRadius: BorderRadius.circular(14.r),
               ),
               alignment: Alignment.center,
@@ -541,6 +536,7 @@ class ReferralStatsCard extends StatelessWidget {
     required IconData icon,
     required Color accentColor,
     required bool isDark,
+    required bool isMidnight,
     required Color borderColor,
   }) {
     final isAmberAccent = accentColor == AppColors.amber500;
@@ -557,9 +553,9 @@ class ReferralStatsCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: isDark
-            ? Colors.white.withValues(alpha: 0.04)
-            : AppColors.slate50,
+        color: isMidnight
+            ? Colors.black
+            : (isDark ? AppColors.slate900 : AppColors.slate50),
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: borderColor, width: 1.0),
       ),

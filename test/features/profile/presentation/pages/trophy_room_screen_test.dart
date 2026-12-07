@@ -195,6 +195,16 @@ void main() {
       expect(find.text('SPEAKING'), findsWidgets);
       expect(find.text('👑'), findsWidgets);
 
+      final legendaryTabStyle = tester.widget<AnimatedDefaultTextStyle>(
+        find
+            .ancestor(
+              of: find.text('Legendary'),
+              matching: find.byType(AnimatedDefaultTextStyle),
+            )
+            .first,
+      );
+      expect(legendaryTabStyle.style.color, equals(Colors.white));
+
       // Tap Standard tab to switch back
       await tester.tap(find.text('Standard'));
       await tester.pumpAndSettle();

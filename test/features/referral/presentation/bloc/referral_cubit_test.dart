@@ -3,6 +3,7 @@ import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/referral/domain/entities/referral_info.dart';
 import 'package:vowl/features/referral/domain/repositories/referral_repository.dart';
 import 'package:vowl/features/referral/presentation/bloc/referral_cubit.dart';
+import 'package:vowl/features/referral/presentation/bloc/referral_state.dart';
 
 class FakeReferralRepository implements ReferralRepository {
   String returnedCode = 'VOWL-TEST';
@@ -114,6 +115,51 @@ void main() {
       expect(cubit.state.cupRewardClaimResult, isNotNull);
       expect(cubit.state.cupRewardClaimResult!.success, true);
       expect(cubit.state.cupRewardClaimResult!.rank, 1);
+    });
+
+    test(
+      'ReferralState.copyWith preserves nullable results unless explicitly cleared',
+      () {
+        final initial = ReferralState(
+          claimError: 'Invalid code',
+          claimSuccess: fakeRepo.claimResult,
+          cupRewardClaimResult: fakeRepo.cupResult,
+          syncedAmbassadorRewardCount: 2,
+        );
+
+        final updated = initial.copyWith(copiedToClipboard: true);
+        expect(updated.copiedToClipboard, isTrue);
+        expect(updated.claimError, 'Invalid code');
+        expect(updated.claimSuccess, fakeRepo.claimResult);
+        expect(updated.cupRewardClaimResult, fakeRepo.cupResult);
+        expect(updated.syncedAmbassadorRewardCount, 2);
+
+        final cleared = updated.copyWith(
+          claimError: null,
+          claimSuccess: null,
+          cupRewardClaimResult: null,
+          syncedAmbassadorRewardCount: null,
+        );
+        expect(cleared.copiedToClipboard, isTrue);
+        expect(cleared.claimError, isNull);
+        expect(cleared.claimSuccess, isNull);
+        expect(cleared.cupRewardClaimResult, isNull);
+        expect(cleared.syncedAmbassadorRewardCount, isNull);
+      },
+    );
+
+    test('copyCode preserves existing claimSuccess state', () async {
+      await cubit.claimCode('VOWL-ALICE', testUser);
+      final copyFuture = cubit.copyCode('VOWL-TEST');
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      expect(cubit.state.copiedToClipboard, isTrue);
+      expect(cubit.state.claimSuccess, isNotNull);
+      expect(cubit.state.claimSuccess!.referrerName, 'Alice');
+
+      await copyFuture;
+      expect(cubit.state.copiedToClipboard, isFalse);
+      expect(cubit.state.claimSuccess, isNotNull);
     });
   });
 }

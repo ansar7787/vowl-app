@@ -28,16 +28,23 @@ import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/presentation/widgets/premium_store_bottom_sheet.dart';
 
 /// Screen displaying user's coin wallet balance, transactions, and store purchases.
-class VowlCoinsScreen extends StatelessWidget {
+class VowlCoinsScreen extends StatefulWidget {
   /// Creates a [VowlCoinsScreen].
   const VowlCoinsScreen({super.key});
 
+  @override
+  State<VowlCoinsScreen> createState() => _VowlCoinsScreenState();
+}
+
+class _VowlCoinsScreenState extends State<VowlCoinsScreen> {
   static const int _hintPackCost = 750;
   static const int _hintsPerPack = 5;
   static const int _bulkHintCost = 1000;
   static const int _bulkHintAmount = 10;
   static const int _singleHintCost = 200;
   static const int _singleHintAmount = 1;
+
+  int _pendingHintAmount = 0;
 
   /// Formats a coin value with locale-aware grouping (e.g. 15000 → "15,000").
   static String _formatCoins(int value) =>
@@ -86,7 +93,32 @@ class VowlCoinsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: bgColor,
-      body: BlocBuilder<AuthBloc, AuthState>(
+      body: BlocListener<EconomyBloc, EconomyState>(
+        listenWhen: (previous, current) =>
+            current.lastPurchaseType == 'hint' &&
+            !current.isLoading &&
+            (previous.isLoading ||
+                previous.lastPurchaseSuccess != current.lastPurchaseSuccess ||
+                previous.message != current.message),
+        listener: (context, state) {
+          if (state.lastPurchaseSuccess == true && _pendingHintAmount > 0) {
+            final bought = _pendingHintAmount;
+            _pendingHintAmount = 0;
+            HintPurchaseDialog.showSuccessSnackbar(context, bought);
+          } else if (state.lastPurchaseSuccess == false &&
+              state.message != null) {
+            _pendingHintAmount = 0;
+            CustomSnackBar.show(
+              context: context,
+              message: context.tr(
+                state.message!,
+                fallback: 'Could not complete hint purchase.',
+              ),
+              type: CustomSnackBarType.error,
+            );
+          }
+        },
+        child: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
           final user = state.user;
           if (user == null) return const SizedBox.shrink();
@@ -306,6 +338,7 @@ class VowlCoinsScreen extends StatelessWidget {
           );
         },
       ),
+      ),
     );
   }
 
@@ -335,13 +368,13 @@ class VowlCoinsScreen extends StatelessWidget {
         args: [_formatCoins(cost)],
       ),
       onConfirm: () {
+        _pendingHintAmount = amount;
         context.read<EconomyBloc>().add(
           EconomyPurchaseHintRequested(cost, hintAmount: amount),
         );
         if (di.sl.isRegistered<HapticService>()) {
           di.sl<HapticService>().heavy(); // Premium haptic
         }
-        HintPurchaseDialog.showSuccessSnackbar(context, amount);
       },
     );
   }

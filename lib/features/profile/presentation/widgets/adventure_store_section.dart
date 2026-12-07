@@ -1,19 +1,21 @@
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
-import 'package:vowl/core/utils/custom_snack_bar.dart';
-import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/features/auth/domain/entities/user_entity.dart';
-import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
-import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/illustration_colors.dart';
+import 'package:vowl/core/utils/custom_snack_bar.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
+import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
 
 /// Adventure store carousel presenting streak freezes, XP boosts, and item purchases.
 class AdventureStoreSection extends StatelessWidget {
@@ -23,26 +25,53 @@ class AdventureStoreSection extends StatelessWidget {
   /// Creates an [AdventureStoreSection] for [user].
   const AdventureStoreSection({super.key, required this.user});
 
+  static Color _resolveButtonFill(Color accent) {
+    final hsl = HSLColor.fromColor(accent);
+    var current = accent;
+    var lightness = hsl.lightness;
+    while ((1.05 / (current.computeLuminance() + 0.05)) < 4.5 &&
+        lightness > 0.14) {
+      lightness = (lightness - 0.05).clamp(0.14, 1.0);
+      current = hsl
+          .withSaturation((hsl.saturation + 0.06).clamp(0.0, 1.0))
+          .withLightness(lightness)
+          .toColor();
+    }
+    return current;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final cardSurface = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.midnightNavy : Colors.white);
+
+    final maxShields = UserGameConstants.kMaxStreakShields;
+    final hasMaxShields = user.streakFreezes >= maxShields;
+
     final offers = [
       {
         'title': context.tr(
           'adventure.streak_shield',
           fallback: 'Streak Shield',
         ),
-        'desc': context.tr(
-          'adventure.streak_shield_desc',
-          fallback: 'Protects progress (+1 Freeze)',
-        ),
-        'cost': 150,
+        'desc': user.streakFreezes > 0 && !hasMaxShields
+            ? '${user.streakFreezes}/$maxShields held · Add +1 Shield'
+            : context.tr(
+                'adventure.streak_shield_desc',
+                fallback: 'Protects progress (+1 Freeze)',
+              ),
+        'cost': UserGameConstants.kStreakShieldCost,
         'icon': Icons.shield_rounded,
         'color': AppColors.emerald500,
         'type': 'shield',
-        'active': user.streakFreezes > 0,
+        'active': hasMaxShields,
         'activeText':
-            '${user.streakFreezes} ${context.tr('adventure.active', fallback: 'ACTIVE')}',
+            'MAX (${user.streakFreezes}/$maxShields) ${context.tr('adventure.active', fallback: 'ACTIVE')}',
       },
       {
         'title': context.tr('adventure.double_xp', fallback: 'Double XP'),
@@ -101,9 +130,7 @@ class AdventureStoreSection extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w900,
-                            color: isDark
-                                ? AppColors.slate400
-                                : AppColors.slate600,
+                            color: tokens.textSecondary,
                             letterSpacing: 1.5,
                           ),
                         ),
@@ -115,33 +142,38 @@ class AdventureStoreSection extends StatelessWidget {
                           ),
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 10.sp,
+                            fontSize: 11.sp,
                             fontWeight: FontWeight.w500,
-                            color: isDark
-                                ? AppColors.slate400
-                                : AppColors.slate600,
+                            color: tokens.textSecondary,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  GlassTile(
-                    blur: 0,
+                  Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: 12.r,
                       vertical: 6.r,
                     ),
-                    borderRadius: BorderRadius.circular(16.r),
+                    decoration: BoxDecoration(
+                      color: cardSurface,
+                      borderRadius: BorderRadius.circular(16.r),
+                      border: Border.all(
+                        color: isMidnight
+                            ? Colors.white.withValues(alpha: 0.12)
+                            : tokens.borderSubtle,
+                      ),
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         VowlCoinIcon(size: 15.r),
-                        SizedBox(width: 4.r),
+                        SizedBox(width: 5.r),
                         Text(
                           NumberFormat('#,###').format(user.coins),
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 12.sp,
+                            fontSize: 12.5.sp,
                             fontWeight: FontWeight.w900,
                             color: isDark
                                 ? AppColors.goldLight
@@ -158,7 +190,7 @@ class AdventureStoreSection extends StatelessWidget {
 
             // ── Store items ──
             SizedBox(
-              height: 108.h,
+              height: 112.h,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -171,6 +203,11 @@ class AdventureStoreSection extends StatelessWidget {
                   final isCurrentlyActive = item['active'] == true;
                   final isProcessing =
                       state.isLoading && state.lastPurchaseType == item['type'];
+                  final accentColor = item['color'] as Color;
+                  final readableAccent = (!isDark &&
+                          accentColor == AppColors.emerald500)
+                      ? AppColors.emerald600
+                      : accentColor;
 
                   return Semantics(
                     label:
@@ -180,104 +217,111 @@ class AdventureStoreSection extends StatelessWidget {
                             ? item['activeText']
                             : '${item['cost']} ${context.tr('adventure.coins_label', fallback: 'Coins')}'}',
                     child: Opacity(
-                      opacity: isLocked ? 0.6 : 1.0,
+                      opacity: isLocked ? 0.65 : 1.0,
                       child: ScaleButton(
-                        onTap: () async {
-                          if (isLocked) {
-                            CustomSnackBar.show(
-                              context: context,
-                              message: context.tr(
-                                'adventure.locked_requirement',
-                                fallback: 'Requires Premium + Level 200',
-                              ),
-                              type: CustomSnackBarType.info,
-                            );
-                            return;
-                          }
-
-                          if (isCurrentlyActive) {
-                            CustomSnackBar.show(
-                              context: context,
-                              message: item['type'] == 'shield'
-                                  ? context.tr(
-                                      'adventure.shield_already_active',
-                                      fallback:
-                                          'Streak Shield is already active!',
-                                    )
-                                  : context.tr(
-                                      'adventure.boost_already_active',
-                                      fallback: 'You already have this boost!',
+                        onTap: state.isLoading
+                            ? null
+                            : () async {
+                                if (di.sl.isRegistered<HapticService>()) {
+                                  di.sl<HapticService>().selection();
+                                }
+                                if (isLocked) {
+                                  CustomSnackBar.show(
+                                    context: context,
+                                    message: context.tr(
+                                      'adventure.locked_requirement',
+                                      fallback: 'Requires Premium + Level 200',
                                     ),
-                              type: CustomSnackBarType.info,
-                            );
-                            return;
-                          }
+                                    type: CustomSnackBarType.info,
+                                  );
+                                  return;
+                                }
 
-                          final confirmed = await _showPurchaseConfirmation(
-                            context,
-                            title: item['title'] as String,
-                            description: item['desc'] as String,
-                            cost: item['cost'] as int,
-                            currentBalance: user.coins,
-                            icon: item['icon'] as IconData,
-                            color: item['color'] as Color,
-                          );
+                                if (isCurrentlyActive) {
+                                  CustomSnackBar.show(
+                                    context: context,
+                                    message: item['type'] == 'shield'
+                                        ? context.tr(
+                                            'adventure.shield_already_active',
+                                            fallback:
+                                                'Maximum Streak Shields already active!',
+                                          )
+                                        : context.tr(
+                                            'adventure.boost_already_active',
+                                            fallback:
+                                                'You already have this boost!',
+                                          ),
+                                    type: CustomSnackBarType.info,
+                                  );
+                                  return;
+                                }
 
-                          if (!confirmed || !context.mounted) return;
+                                final confirmed =
+                                    await _showPurchaseConfirmation(
+                                  context,
+                                  title: item['title'] as String,
+                                  description: item['desc'] as String,
+                                  cost: item['cost'] as int,
+                                  currentBalance: user.coins,
+                                  icon: item['icon'] as IconData,
+                                  color: readableAccent,
+                                );
 
-                          if (item['type'] == 'shield') {
-                            context.read<ProgressionBloc>().add(
-                              ProgressionPurchaseStreakFreezeRequested(
-                                item['cost'] as int,
-                              ),
-                            );
-                          } else if (item['type'] == 'warp') {
-                            context.read<ProgressionBloc>().add(
-                              ProgressionActivateDoubleXPRequested(
-                                item['cost'] as int,
-                              ),
-                            );
-                          } else if (item['type'] == 'scroll') {
-                            context.read<ProgressionBloc>().add(
-                              ProgressionPurchasePermanentXPBoostRequested(
-                                item['cost'] as int,
-                              ),
-                            );
-                          }
-                        },
-                        child: GlassTile(
-                          blur: 0, // Performance: skip BackdropFilter in list
-                          width: 200.r,
-                          padding: EdgeInsets.all(12.r),
-                          borderRadius: BorderRadius.circular(24.r),
+                                if (!confirmed || !context.mounted) return;
+
+                                if (item['type'] == 'shield') {
+                                  context.read<ProgressionBloc>().add(
+                                    ProgressionPurchaseStreakFreezeRequested(
+                                      item['cost'] as int,
+                                    ),
+                                  );
+                                } else if (item['type'] == 'warp') {
+                                  context.read<ProgressionBloc>().add(
+                                    ProgressionActivateDoubleXPRequested(
+                                      item['cost'] as int,
+                                    ),
+                                  );
+                                } else if (item['type'] == 'scroll') {
+                                  context.read<ProgressionBloc>().add(
+                                    ProgressionPurchasePermanentXPBoostRequested(
+                                      item['cost'] as int,
+                                    ),
+                                  );
+                                }
+                              },
+                        child: Container(
+                          width: 212.r,
+                          padding: EdgeInsets.all(14.r),
+                          decoration: BoxDecoration(
+                            color: cardSurface,
+                            borderRadius: BorderRadius.circular(22.r),
+                            border: Border.all(
+                              color: isMidnight
+                                  ? Colors.white.withValues(alpha: 0.12)
+                                  : tokens.borderSubtle,
+                            ),
+                          ),
                           child: Row(
                             children: [
                               Container(
                                 padding: EdgeInsets.all(10.r),
                                 decoration: BoxDecoration(
-                                  color: (item['color'] as Color).withValues(
-                                    alpha: 0.1,
-                                  ),
+                                  color: readableAccent.withValues(alpha: 0.12),
                                   shape: BoxShape.circle,
                                 ),
                                 child: isProcessing
                                     ? SizedBox(
                                         width: 20.r,
                                         height: 20.r,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          color: item['color'] as Color,
+                                        child: VowlButtonSpinner(
+                                          size: 18.r,
+                                          color: readableAccent,
                                         ),
                                       )
                                     : Icon(
                                         item['icon'] as IconData,
                                         size: 20.r,
-                                        color:
-                                            (!isDark &&
-                                                item['color'] ==
-                                                    AppColors.emerald500)
-                                            ? AppColors.emerald600
-                                            : item['color'] as Color,
+                                        color: readableAccent,
                                       ),
                               ),
                               SizedBox(width: 12.r),
@@ -291,15 +335,16 @@ class AdventureStoreSection extends StatelessWidget {
                                     children: [
                                       Text(
                                         item['title'] as String,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
-                                          fontSize: 13.sp,
+                                          fontSize: 13.5.sp,
                                           fontWeight: FontWeight.w900,
-                                          color: isDark
-                                              ? Colors.white
-                                              : AppColors.slate900,
+                                          color: tokens.textPrimary,
                                         ),
                                       ),
+                                      SizedBox(height: 2.h),
                                       Text(
                                         isLocked
                                             ? context.tr(
@@ -313,10 +358,12 @@ class AdventureStoreSection extends StatelessWidget {
                                                     fallback: 'ITEM ACTIVE',
                                                   ))
                                             : '${item['cost']} ${context.tr('adventure.coins_label', fallback: 'Coins')}',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
-                                          fontSize: 10.sp,
-                                          fontWeight: FontWeight.w700,
+                                          fontSize: 11.sp,
+                                          fontWeight: FontWeight.w800,
                                           color: isLocked
                                               ? (isDark
                                                     ? const Color(0xFFFB7185)
@@ -324,24 +371,22 @@ class AdventureStoreSection extends StatelessWidget {
                                               : isCurrentlyActive
                                               ? (isDark
                                                     ? AppColors.amber400
-                                                    : AppColors.slate900)
+                                                    : AppColors.goldInk)
                                               : (isDark
                                                     ? AppColors.emerald400
                                                     : const Color(0xFF047857)),
                                         ),
                                       ),
-                                      SizedBox(height: 2.r),
+                                      SizedBox(height: 2.h),
                                       Text(
                                         item['desc'] as String,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           fontFamily: 'Outfit',
-                                          fontSize: 8.sp,
+                                          fontSize: 10.sp,
                                           fontWeight: FontWeight.w500,
-                                          color: isDark
-                                              ? AppColors.slate400
-                                              : AppColors.slate600,
+                                          color: tokens.textSecondary,
                                         ),
                                       ),
                                     ],
@@ -372,185 +417,191 @@ class AdventureStoreSection extends StatelessWidget {
     required IconData icon,
     required Color color,
   }) async {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final canAfford = currentBalance >= cost;
-
     final result = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => Dialog(
-        backgroundColor: Colors.transparent,
-        child: GlassTile(
-          blur: 0,
-          padding: EdgeInsets.all(AppSpacing.cardSpacious),
-          borderRadius: BorderRadius.circular(28.r),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding: EdgeInsets.all(16.r),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, size: 32.r, color: color),
+      builder: (dialogContext) {
+        final tokens = dialogContext.tokens;
+        final isDark = Theme.of(dialogContext).brightness == Brightness.dark;
+        final isMidnight =
+            isDark &&
+            Theme.of(dialogContext).scaffoldBackgroundColor == Colors.black;
+        final dialogSurface = isMidnight
+            ? AppColors.midnightSurface
+            : (isDark ? AppColors.midnightNavy : Colors.white);
+        final canAfford = currentBalance >= cost;
+        final buttonFill = _resolveButtonFill(color);
+
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            padding: EdgeInsets.all(AppSpacing.cardSpacious),
+            decoration: BoxDecoration(
+              color: dialogSurface,
+              borderRadius: BorderRadius.circular(28.r),
+              border: Border.all(
+                color: isMidnight
+                    ? Colors.white.withValues(alpha: 0.14)
+                    : tokens.borderSubtle,
               ),
-              SizedBox(height: 16.r),
-              Text(
-                title,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w900,
-                  color: isDark ? Colors.white : AppColors.slate900,
-                ),
-              ),
-              SizedBox(height: 8.r),
-              Text(
-                description,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white54 : Colors.black54,
-                ),
-              ),
-              SizedBox(height: 24.r),
-              // ── Cost ──
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  VowlCoinIcon.stack(size: 22.r),
-                  SizedBox(width: 6.r),
-                  Text(
-                    NumberFormat('#,###').format(cost),
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 22.sp,
-                      fontWeight: FontWeight.w900,
-                      color: canAfford
-                          ? (isDark ? AppColors.goldLight : AppColors.goldInk)
-                          : (isDark
-                                ? const Color(0xFFFB7185)
-                                : const Color(0xFFDC2626)),
-                    ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: EdgeInsets.all(16.r),
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: isDark ? 0.16 : 0.10),
+                    shape: BoxShape.circle,
                   ),
-                ],
-              ),
-              SizedBox(height: 4.r),
-              Text(
-                context.tr(
-                  'adventure.your_balance',
-                  args: [NumberFormat('#,###').format(currentBalance)],
-                  fallback:
-                      'Balance: ${NumberFormat('#,###').format(currentBalance)}',
+                  child: Icon(icon, size: 32.r, color: color),
                 ),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? AppColors.slate400 : AppColors.slate600,
+                SizedBox(height: 16.r),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w900,
+                    color: tokens.textPrimary,
+                  ),
                 ),
-              ),
-              if (!canAfford) ...[
                 SizedBox(height: 8.r),
                 Text(
-                  context.tr(
-                    'adventure.insufficient_coins',
-                    fallback: 'Insufficient Vowl Coins!',
+                  description,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w500,
+                    color: tokens.textSecondary,
+                  ),
+                ),
+                SizedBox(height: 22.r),
+                // ── Cost ──
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    VowlCoinIcon.stack(size: 22.r),
+                    SizedBox(width: 6.r),
+                    Text(
+                      NumberFormat('#,###').format(cost),
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 22.sp,
+                        fontWeight: FontWeight.w900,
+                        color: canAfford
+                            ? (isDark ? AppColors.goldLight : AppColors.goldInk)
+                            : (isDark
+                                  ? const Color(0xFFFB7185)
+                                  : const Color(0xFFDC2626)),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 4.r),
+                Text(
+                  dialogContext.tr(
+                    'adventure.your_balance',
+                    args: [NumberFormat('#,###').format(currentBalance)],
+                    fallback:
+                        'Balance: ${NumberFormat('#,###').format(currentBalance)}',
                   ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w700,
-                    color: isDark
-                        ? const Color(0xFFFB7185)
-                        : const Color(0xFFDC2626),
+                    fontSize: 11.5.sp,
+                    fontWeight: FontWeight.w600,
+                    color: tokens.textSecondary,
                   ),
                 ),
-              ],
-              SizedBox(height: 24.r),
-              // ── Action buttons ──
-              Row(
-                children: [
-                  Expanded(
-                    child: ScaleButton(
-                      onTap: () => Navigator.of(dialogContext).pop(false),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 12.r),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? Colors.white.withValues(alpha: 0.1)
-                              : Colors.black.withValues(alpha: 0.05),
-                          borderRadius: BorderRadius.circular(16.r),
-                        ),
-                        child: Center(
-                          child: Text(
-                            context.tr('adventure.cancel', fallback: 'Cancel'),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w800,
-                              color: isDark
-                                  ? Colors.white70
-                                  : AppColors.slate700,
-                            ),
-                          ),
-                        ),
-                      ),
+                if (!canAfford) ...[
+                  SizedBox(height: 8.r),
+                  Text(
+                    dialogContext.tr(
+                      'adventure.insufficient_coins',
+                      fallback: 'Insufficient Vowl Coins!',
                     ),
-                  ),
-                  SizedBox(width: 12.r),
-                  Expanded(
-                    child: ScaleButton(
-                      onTap: canAfford
-                          ? () => Navigator.of(dialogContext).pop(true)
-                          : null,
-                      child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 12.r),
-                        decoration: BoxDecoration(
-                          gradient: canAfford
-                              ? LinearGradient(
-                                  colors: color == AppColors.emerald500
-                                      ? const [
-                                          Color(0xFF059669),
-                                          Color(0xFF047857),
-                                        ]
-                                      : [color, color],
-                                )
-                              : null,
-                          color: canAfford
-                              ? null
-                              : (isDark ? Colors.white12 : AppColors.slate200),
-                          borderRadius: BorderRadius.circular(16.r),
-                        ),
-                        child: Center(
-                          child: Text(
-                            context.tr(
-                              'adventure.purchase',
-                              fallback: 'Purchase',
-                            ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w800,
-                              color: canAfford
-                                  ? Colors.white
-                                  : (isDark
-                                        ? AppColors.slate400
-                                        : AppColors.slate600),
-                            ),
-                          ),
-                        ),
-                      ),
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 11.5.sp,
+                      fontWeight: FontWeight.w700,
+                      color: isDark
+                          ? const Color(0xFFFB7185)
+                          : const Color(0xFFDC2626),
                     ),
                   ),
                 ],
-              ),
-            ],
+                SizedBox(height: 22.r),
+                // ── Action buttons ──
+                Row(
+                  children: [
+                    Expanded(
+                      child: ScaleButton(
+                        onTap: () => Navigator.of(dialogContext).pop(false),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(vertical: 12.r),
+                          decoration: BoxDecoration(
+                            color: isMidnight
+                                ? Colors.black
+                                : tokens.surfaceVariant,
+                            borderRadius: BorderRadius.circular(16.r),
+                            border: Border.all(color: tokens.borderSubtle),
+                          ),
+                          child: Center(
+                            child: Text(
+                              dialogContext.tr(
+                                'adventure.cancel',
+                                fallback: 'Cancel',
+                              ),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w800,
+                                color: tokens.textPrimary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 12.r),
+                    Expanded(
+                      child: ScaleButton(
+                        onTap: canAfford
+                            ? () => Navigator.of(dialogContext).pop(true)
+                            : null,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(vertical: 12.r),
+                          decoration: BoxDecoration(
+                            color: canAfford ? buttonFill : tokens.disabled,
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                          child: Center(
+                            child: Text(
+                              dialogContext.tr(
+                                'adventure.purchase',
+                                fallback: 'Purchase',
+                              ),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w800,
+                                color: canAfford
+                                    ? Colors.white
+                                    : tokens.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
     return result ?? false;
   }
