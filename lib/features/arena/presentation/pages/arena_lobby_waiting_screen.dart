@@ -69,6 +69,12 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
       curve: Curves.easeInOut,
     );
 
+    if (di.sl.isRegistered<SoundService>()) {
+      try {
+        di.sl<SoundService>().precacheArenaSounds();
+      } catch (_) {}
+    }
+
     _listenToRoom();
   }
 
@@ -103,10 +109,12 @@ class _ArenaLobbyWaitingScreenState extends State<ArenaLobbyWaitingScreen>
       duration: const Duration(seconds: 2),
     );
 
-    Navigator.of(
-      context,
-      rootNavigator: true,
-    ).pushReplacement(ArenaDuelScreen.route(session: activeSession));
+    Navigator.of(context, rootNavigator: true).pushReplacement(
+      ArenaDuelScreen.route(
+        session: activeSession,
+        hasPlayedPreMatchAudio: true,
+      ),
+    );
   }
 
   @override

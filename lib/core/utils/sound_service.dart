@@ -72,6 +72,21 @@ abstract class SoundService {
   /// Plays tense 3-2-1 tick-tick-ding countdown for duel starts.
   Future<void> playArenaCountdown();
 
+  /// Plays energetic duel-open Go chime when Question 1 goes live.
+  Future<void> playArenaStartGo();
+
+  /// Plays triumphant spark chime when securing First Blood in a duel.
+  Future<void> playArenaFirstBlood();
+
+  /// Plays subtle urgent chrono tick for final duel countdown seconds.
+  Future<void> playArenaTick();
+
+  /// Plays crisp modern crystal coin sparkle sound for single coin awards.
+  Future<void> playCoinSparkle();
+
+  /// Pre-extracts and warms all 1v1 Arena SFX assets for zero-lag low-end playback.
+  Future<void> precacheArenaSounds();
+
   /// Plays heroic brass victory fanfare for Arena 1v1 wins.
   Future<void> playArenaVictory();
 
@@ -80,6 +95,25 @@ abstract class SoundService {
 
   /// Plays comforting, non-punitive defeat audio when user runs out of lives in a game.
   Future<void> playGameOver();
+
+  /// Plays soft tactile pop when selecting an egg challenge bubble or rune.
+  Future<void> playEggTapPop();
+
+  /// Plays crisp glass-spark zap when spotting a glitch word in Round 2.
+  Future<void> playEggGlitchZap();
+
+  /// Plays progressive eggshell crack audio for crack stage `1`, `2`, or `3`.
+  Future<void> playEggCrack(int stage);
+
+  /// Plays 1.4s anticipatory shell wobble swell before egg bursts open.
+  Future<void> playEggHatchBuildup();
+
+  /// Plays celebratory shell pop + major-9th bell reveal when egg hatches.
+  Future<void> playEggHatchBurst();
+
+  /// Pre-extracts and warms all egg challenge & hatch SFX assets for zero-lag
+  /// playback on low-end devices. Safe to call multiple times (idempotent).
+  Future<void> precacheEggSounds();
 
   /// Downloads and streams sound assets from internet endpoints.
   Future<void> playUrl(String url);
@@ -123,6 +157,8 @@ class SoundServiceImpl implements SoundService {
   bool _isGameSoundsEnabled = true;
 
   late final Future<void> _initFuture;
+  Future<void>? _eggPrecacheFuture;
+  Future<void>? _arenaPrecacheFuture;
 
   // Compile-time static const paths to prevent magic string typo configurations
   static const String assetCorrect = 'sounds/correct.mp3';
@@ -136,11 +172,22 @@ class SoundServiceImpl implements SoundService {
   static const String assetFlame = 'sounds/flame.mp3';
   static const String assetCoin = 'sounds/coin.mp3';
   static const String assetCoinCascade = 'sounds/coin_cascade.mp3';
+  static const String assetCoinSparkle = 'sounds/coin_sparkle.wav';
   static const String assetArenaClash = 'sounds/arena_clash.mp3';
   static const String assetArenaCountdown = 'sounds/arena_countdown.mp3';
+  static const String assetArenaStartGo = 'sounds/arena_start_go.wav';
+  static const String assetArenaFirstBlood = 'sounds/arena_first_blood.wav';
+  static const String assetArenaTick = 'sounds/arena_tick.wav';
   static const String assetArenaVictory = 'sounds/arena_victory.mp3';
   static const String assetArenaDefeat = 'sounds/arena_defeat.mp3';
   static const String assetGameOver = 'sounds/game_over.mp3';
+  static const String assetEggTapPop = 'sounds/egg_tap_pop.wav';
+  static const String assetEggGlitchZap = 'sounds/egg_glitch_zap.wav';
+  static const String assetEggCrack1 = 'sounds/egg_crack_1.wav';
+  static const String assetEggCrack2 = 'sounds/egg_crack_2.wav';
+  static const String assetEggCrack3 = 'sounds/egg_crack_3.wav';
+  static const String assetEggHatchBuildup = 'sounds/egg_hatch_buildup.wav';
+  static const String assetEggHatchBurst = 'sounds/egg_hatch_burst.wav';
 
   static const String _prefsKeySoundEnabled = 'sound_enabled';
   static const String _prefsKeyGameSoundsEnabled = 'game_sounds_enabled';
@@ -168,6 +215,60 @@ class SoundServiceImpl implements SoundService {
     } catch (e) {
       _logError('SoundService: SharedPreferences loading error', error: e);
     }
+    await _configureLowEndAudioContext(_player);
+    await _configureLowEndAudioContext(_overlayPlayer);
+  }
+
+  Future<void> _configureLowEndAudioContext(AudioPlayer player) async {
+    try {
+      await player.setReleaseMode(ReleaseMode.stop);
+      await player.setAudioContext(
+        AudioContext(
+          android: const AudioContextAndroid(
+            isSpeakerphoneOn: false,
+            stayAwake: false,
+            contentType: AndroidContentType.sonification,
+            usageType: AndroidUsageType.game,
+            audioFocus: AndroidAudioFocus.none,
+          ),
+          iOS: AudioContextIOS(
+            category: AVAudioSessionCategory.ambient,
+            options: const {AVAudioSessionOptions.mixWithOthers},
+          ),
+        ),
+      );
+    } catch (_) {}
+  }
+
+  @override
+  Future<void> precacheEggSounds() =>
+      _eggPrecacheFuture ??= _loadAssetsSafe(const [
+        assetEggTapPop,
+        assetEggGlitchZap,
+        assetEggCrack1,
+        assetEggCrack2,
+        assetEggCrack3,
+        assetEggHatchBuildup,
+        assetEggHatchBurst,
+      ]);
+
+  @override
+  Future<void> precacheArenaSounds() =>
+      _arenaPrecacheFuture ??= _loadAssetsSafe(const [
+        assetArenaClash,
+        assetArenaCountdown,
+        assetArenaStartGo,
+        assetArenaFirstBlood,
+        assetArenaTick,
+        assetArenaVictory,
+        assetArenaDefeat,
+        assetCoinSparkle,
+      ]);
+
+  Future<void> _loadAssetsSafe(List<String> assets) async {
+    try {
+      await AudioCache.instance.loadAll(assets);
+    } catch (_) {}
   }
 
   @override
@@ -471,6 +572,113 @@ class SoundServiceImpl implements SoundService {
       } catch (_) {}
     }
   }
+
+  Future<void> _playBundledSfx(
+    AudioPlayer player,
+    String assetPath, {
+    bool requireGameSounds = false,
+    double volume = 0.85,
+    bool duckForTts = false,
+  }) async {
+    await _initFuture;
+    if (_isMuted || (requireGameSounds && !_isGameSoundsEnabled)) return;
+    try {
+      if (player.state == PlayerState.playing) {
+        await player.stop();
+      }
+      final double effectiveVolume =
+          (duckForTts && _ttsService.isSpeaking) ? volume * 0.45 : volume;
+      await player.play(AssetSource(assetPath), volume: effectiveVolume);
+    } catch (e) {
+      _logError('SoundService: Error playing sound ($assetPath)', error: e);
+    }
+  }
+
+  @override
+  Future<void> playEggTapPop() =>
+      _playBundledSfx(_player, assetEggTapPop, volume: 0.85, duckForTts: true);
+
+  @override
+  Future<void> playEggGlitchZap() => _playBundledSfx(
+    _player,
+    assetEggGlitchZap,
+    volume: 0.85,
+    duckForTts: true,
+  );
+
+  @override
+  Future<void> playEggCrack(int stage) {
+    final String asset = switch (stage) {
+      <= 1 => assetEggCrack1,
+      2 => assetEggCrack2,
+      _ => assetEggCrack3,
+    };
+    return _playBundledSfx(
+      _overlayPlayer,
+      asset,
+      requireGameSounds: true,
+      volume: 0.90,
+      duckForTts: true,
+    );
+  }
+
+  @override
+  Future<void> playEggHatchBuildup() => _playBundledSfx(
+    _overlayPlayer,
+    assetEggHatchBuildup,
+    requireGameSounds: true,
+    volume: 0.90,
+  );
+
+  @override
+  Future<void> playEggHatchBurst() => _playBundledSfx(
+    _overlayPlayer,
+    assetEggHatchBurst,
+    requireGameSounds: true,
+    volume: 0.92,
+  );
+
+  @override
+  Future<void> playArenaStartGo() async {
+    await _initFuture;
+    if (_isMuted || !_isGameSoundsEnabled) return;
+    // Silence any trailing countdown tick before Question 1 Go chime plays.
+    try {
+      if (_player.state == PlayerState.playing) {
+        await _player.stop();
+      }
+    } catch (_) {}
+    await _playBundledSfx(
+      _overlayPlayer,
+      assetArenaStartGo,
+      requireGameSounds: true,
+      volume: 0.90,
+    );
+  }
+
+  @override
+  Future<void> playArenaFirstBlood() => _playBundledSfx(
+    _overlayPlayer,
+    assetArenaFirstBlood,
+    requireGameSounds: true,
+    volume: 0.88,
+  );
+
+  @override
+  Future<void> playArenaTick() => _playBundledSfx(
+    _player,
+    assetArenaTick,
+    requireGameSounds: true,
+    volume: 0.72,
+  );
+
+  @override
+  Future<void> playCoinSparkle() => _playBundledSfx(
+    _overlayPlayer,
+    assetCoinSparkle,
+    requireGameSounds: true,
+    volume: 0.85,
+  );
 
   @override
   Future<void> playUrl(String url) async {

@@ -22,6 +22,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
+import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/translation_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
@@ -53,6 +54,8 @@ class _HatchingPageState extends State<HatchingPage> {
     duration: const Duration(seconds: 3),
   );
   Timer? _hatchTimer;
+  Timer? _hatchPulseMidTimer;
+  Timer? _hatchPulsePeakTimer;
   Timer? _ttsStartFallbackTimer;
   void Function()? _ttsSpeakingListener;
 
@@ -109,14 +112,20 @@ class _HatchingPageState extends State<HatchingPage> {
     _buddyNickname = PreAuthOnboardingCache.buddyNicknameCached;
 
     _preWarmTtsEngine();
+    _triggerSound((s) => s.precacheEggSounds());
     BuddyAvatar.precache(_matchedMascotId, emotion: 'happy').catchError((_) {});
   }
 
   @override
   void dispose() {
     _hatchTimer?.cancel();
+    _hatchPulseMidTimer?.cancel();
+    _hatchPulsePeakTimer?.cancel();
     _ttsStartFallbackTimer?.cancel();
     try {
+      if (_stage.value == 1 && sl.isRegistered<SoundService>()) {
+        unawaited(sl<SoundService>().stopAudio());
+      }
       if (sl.isRegistered<TtsService>() && _ttsSpeakingListener != null) {
         sl<TtsService>().isSpeakingNotifier.removeListener(
           _ttsSpeakingListener!,
@@ -155,19 +164,50 @@ class _HatchingPageState extends State<HatchingPage> {
     } catch (_) {}
   }
 
+  void _triggerSound(Future<void> Function(SoundService sound) action) {
+    try {
+      final prefs = sl.isRegistered<SharedPreferences>()
+          ? sl<SharedPreferences>()
+          : null;
+      final isMuted = !(prefs?.getBool('sound_enabled') ?? true);
+      if (isMuted) return;
+      if (sl.isRegistered<SoundService>()) {
+        unawaited(action(sl<SoundService>()));
+      }
+    } catch (_) {}
+  }
+
   void _onTapEgg() {
     if (_stage.value == 0) {
       try {
         sl<HapticService>().selection();
       } catch (_) {}
+      _triggerSound((s) => s.playEggHatchBuildup());
       _stage.value = 1;
       _preWarmTtsEngine();
+
+      // Progressive haptic ticks synced to the shell fracture snaps at 520ms and 960ms.
+      _hatchPulseMidTimer?.cancel();
+      _hatchPulseMidTimer = Timer(const Duration(milliseconds: 520), () {
+        if (!mounted || _stage.value != 1) return;
+        try {
+          sl<HapticService>().rhythmicTick();
+        } catch (_) {}
+      });
+      _hatchPulsePeakTimer?.cancel();
+      _hatchPulsePeakTimer = Timer(const Duration(milliseconds: 960), () {
+        if (!mounted || _stage.value != 1) return;
+        try {
+          sl<HapticService>().heavy();
+        } catch (_) {}
+      });
 
       _hatchTimer = Timer(const Duration(milliseconds: 1400), () {
         if (!mounted) return;
         try {
           sl<HapticService>().success();
         } catch (_) {}
+        _triggerSound((s) => s.playEggHatchBurst());
         _stage.value = 2;
         _confettiController.play();
         PreAuthOnboardingCache.markHatchingCompleted();

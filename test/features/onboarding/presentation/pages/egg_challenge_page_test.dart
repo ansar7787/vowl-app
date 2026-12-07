@@ -9,6 +9,7 @@ import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
+import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/features/onboarding/data/egg_challenge_loader.dart';
@@ -21,11 +22,14 @@ class MockHapticService extends Mock implements HapticService {}
 
 class MockTtsService extends Mock implements TtsService {}
 
+class MockSoundService extends Mock implements SoundService {}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late MockHapticService mockHaptic;
   late MockTtsService mockTts;
+  late MockSoundService mockSound;
 
   setUp(() async {
     VowlMotion.lowAnimationModeOverride.value = true;
@@ -35,9 +39,18 @@ void main() {
 
     mockHaptic = MockHapticService();
     mockTts = MockTtsService();
+    mockSound = MockSoundService();
     when(() => mockHaptic.light()).thenAnswer((_) async {});
     when(() => mockHaptic.success()).thenAnswer((_) async {});
     when(() => mockHaptic.selection()).thenAnswer((_) async {});
+    when(() => mockHaptic.heavy()).thenAnswer((_) async {});
+    when(() => mockHaptic.rhythmicTick()).thenAnswer((_) async {});
+    when(() => mockSound.playEggTapPop()).thenAnswer((_) async {});
+    when(() => mockSound.playEggGlitchZap()).thenAnswer((_) async {});
+    when(() => mockSound.playEggCrack(any())).thenAnswer((_) async {});
+    when(() => mockSound.playSoftWrong()).thenAnswer((_) async {});
+    when(() => mockSound.precacheEggSounds()).thenAnswer((_) async {});
+    when(() => mockSound.stopAudio()).thenAnswer((_) async {});
     when(
       () => mockTts.speak(
         any(),
@@ -51,8 +64,10 @@ void main() {
 
     if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
     if (di.sl.isRegistered<TtsService>()) di.sl.unregister<TtsService>();
+    if (di.sl.isRegistered<SoundService>()) di.sl.unregister<SoundService>();
     di.sl.registerSingleton<HapticService>(mockHaptic);
     di.sl.registerSingleton<TtsService>(mockTts);
+    di.sl.registerSingleton<SoundService>(mockSound);
   });
 
   tearDown(() async {
@@ -61,6 +76,7 @@ void main() {
     await PreAuthOnboardingCache.clear();
     if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
     if (di.sl.isRegistered<TtsService>()) di.sl.unregister<TtsService>();
+    if (di.sl.isRegistered<SoundService>()) di.sl.unregister<SoundService>();
   });
 
   Widget buildHarness({String userName = 'Aria'}) {
@@ -152,6 +168,14 @@ void main() {
         expect(PreAuthOnboardingCache.skillTierCached, SkillTier.advanced);
         expect(PreAuthOnboardingCache.matchedMascotIdCached, 'neon_parrot');
         expect(PreAuthOnboardingCache.starterCoinsCached, 100);
+        verify(() => mockSound.precacheEggSounds()).called(1);
+        verify(() => mockSound.playEggTapPop()).called(3);
+        verify(() => mockSound.playEggGlitchZap()).called(1);
+        verify(() => mockSound.playEggCrack(1)).called(1);
+        verify(() => mockSound.playEggCrack(2)).called(1);
+        verify(() => mockSound.playEggCrack(3)).called(1);
+        verify(() => mockHaptic.rhythmicTick()).called(1);
+        verify(() => mockHaptic.heavy()).called(1);
         expect(tester.takeException(), isNull);
       },
     );

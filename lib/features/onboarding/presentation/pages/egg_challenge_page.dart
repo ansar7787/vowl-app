@@ -18,6 +18,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
+import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/features/onboarding/data/egg_challenge_loader.dart';
@@ -106,6 +107,10 @@ class _EggChallengePageState extends State<EggChallengePage> {
       _isMutedMode = !(prefs.getBool('sound_enabled') ?? true);
     } catch (_) {}
 
+    if (!_isMutedMode) {
+      _triggerSound((s) => s.precacheEggSounds());
+    }
+
     if (widget.initialBundle == null) {
       _bundle = await EggChallengeLoader.load();
     }
@@ -124,6 +129,9 @@ class _EggChallengePageState extends State<EggChallengePage> {
     _roundWatch.stop();
     _confettiController.dispose();
     try {
+      if (!_isTransitioning && di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().stopAudio();
+      }
       if (di.sl.isRegistered<TtsService>()) {
         di.sl<TtsService>().stop();
       }
@@ -173,8 +181,35 @@ class _EggChallengePageState extends State<EggChallengePage> {
     } catch (_) {}
   }
 
+  void _triggerCrackHaptic(int stage) {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        final h = di.sl<HapticService>();
+        if (stage <= 1) {
+          h.rhythmicTick();
+        } else if (stage == 2) {
+          h.success();
+        } else {
+          h.heavy();
+        }
+      } else {
+        HapticFeedback.heavyImpact();
+      }
+    } catch (_) {}
+  }
+
+  void _triggerSound(Future<void> Function(SoundService sound) action) {
+    if (_isMutedMode) return;
+    try {
+      if (di.sl.isRegistered<SoundService>()) {
+        unawaited(action(di.sl<SoundService>()));
+      }
+    } catch (_) {}
+  }
+
   void _recordSoftMistake(String hintText, {String? wrongBubbleId}) {
     _triggerLightHaptic();
+    _triggerSound((s) => s.playSoftWrong());
     setState(() {
       _roundMistakes++;
       _wrongBubbleId = wrongBubbleId;
@@ -208,11 +243,18 @@ class _EggChallengePageState extends State<EggChallengePage> {
     );
     _performances.add(perf);
 
-    _triggerSuccessHaptic();
+    final crackStage = _roundIndex + 1;
+    try {
+      if (di.sl.isRegistered<TtsService>()) {
+        di.sl<TtsService>().stop();
+      }
+    } catch (_) {}
+    _triggerCrackHaptic(crackStage);
+    _triggerSound((s) => s.playEggCrack(crackStage));
     _confettiController.play();
 
     setState(() {
-      _crackStage = _roundIndex + 1;
+      _crackStage = crackStage;
       _eggReactionShake = true;
       _nudgeMessage = null;
     });
@@ -276,12 +318,17 @@ class _EggChallengePageState extends State<EggChallengePage> {
   void _onTapBubble(BubbleChoice choice) {
     if (_isTransitioning || _poppedBubbleIds.contains(choice.id)) return;
     if (choice.isCorrect) {
-      _triggerLightHaptic();
+      final completesRound =
+          _poppedBubbleIds.length + 1 >= _bundle.entryEcho.requiredCount;
+      if (!completesRound) {
+        _triggerLightHaptic();
+        _triggerSound((s) => s.playEggTapPop());
+      }
       setState(() {
         _poppedBubbleIds.add(choice.id);
         _nudgeMessage = null;
       });
-      if (_poppedBubbleIds.length >= _bundle.entryEcho.requiredCount) {
+      if (completesRound) {
         _completeCurrentRound();
       }
     } else {
@@ -296,6 +343,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
     if (_isTransitioning || _glitchZapped) return;
     if (index == round.glitchIndex) {
       _triggerSuccessHaptic();
+      _triggerSound((s) => s.playEggGlitchZap());
       setState(() {
         _glitchZapped = true;
         _nudgeMessage = context.tr(
@@ -332,12 +380,17 @@ class _EggChallengePageState extends State<EggChallengePage> {
     if (_isTransitioning || _lockedRunes.contains(chunk)) return;
     final expected = round.orderedChunks[_lockedRunes.length];
     if (chunk == expected) {
-      _triggerLightHaptic();
+      final completesRound =
+          _lockedRunes.length + 1 >= round.orderedChunks.length;
+      if (!completesRound) {
+        _triggerLightHaptic();
+        _triggerSound((s) => s.playEggTapPop());
+      }
       setState(() {
         _lockedRunes.add(chunk);
         _nudgeMessage = null;
       });
-      if (_lockedRunes.length >= round.orderedChunks.length) {
+      if (completesRound) {
         _completeCurrentRound();
       }
     } else {
@@ -419,6 +472,9 @@ class _EggChallengePageState extends State<EggChallengePage> {
     _transitionTimer?.cancel();
     _isTransitioning = true;
     try {
+      if (!_isTransitioning && di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().stopAudio();
+      }
       if (di.sl.isRegistered<TtsService>()) {
         di.sl<TtsService>().stop();
       }

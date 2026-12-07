@@ -42,13 +42,24 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 class ArenaDuelScreen extends StatelessWidget {
   final ArenaDuelSession initialSession;
+  final bool hasPlayedPreMatchAudio;
 
-  const ArenaDuelScreen({super.key, required this.initialSession});
+  const ArenaDuelScreen({
+    super.key,
+    required this.initialSession,
+    this.hasPlayedPreMatchAudio = false,
+  });
 
-  static Route<void> route({required ArenaDuelSession session}) {
+  static Route<void> route({
+    required ArenaDuelSession session,
+    bool hasPlayedPreMatchAudio = false,
+  }) {
     return MaterialPageRoute<void>(
       fullscreenDialog: true,
-      builder: (_) => ArenaDuelScreen(initialSession: session),
+      builder: (_) => ArenaDuelScreen(
+        initialSession: session,
+        hasPlayedPreMatchAudio: hasPlayedPreMatchAudio,
+      ),
     );
   }
 
@@ -64,14 +75,21 @@ class ArenaDuelScreen extends StatelessWidget {
         }
         return cubit;
       },
-      child: _ArenaDuelView(initialSession: initialSession),
+      child: _ArenaDuelView(
+        initialSession: initialSession,
+        hasPlayedPreMatchAudio: hasPlayedPreMatchAudio,
+      ),
     );
   }
 }
 
 class _ArenaDuelView extends StatefulWidget {
   final ArenaDuelSession initialSession;
-  const _ArenaDuelView({required this.initialSession});
+  final bool hasPlayedPreMatchAudio;
+  const _ArenaDuelView({
+    required this.initialSession,
+    this.hasPlayedPreMatchAudio = false,
+  });
 
   @override
   State<_ArenaDuelView> createState() => _ArenaDuelViewState();
@@ -81,11 +99,13 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
     with WidgetsBindingObserver {
   StreamSubscription<AppNetworkStatus>? _networkSubscription;
   StreamSubscription<Map<String, dynamic>>? _rematchSubscription;
-  Timer? _countdownTimer;
+  Timer? _firstBloodTimer;
   Timer? _backgroundForfeitTimer;
   bool _isOffline = false;
   bool _hasTriggeredMatchFound = false;
   bool _hasTriggeredFirstBlood = false;
+  bool _wasWaitingForGuest = false;
+  (int, int)? _lastUrgencyTickKey;
 
   // Live PvP rematch handshake state
   bool _waitingForRematchAccept = false;
@@ -99,7 +119,15 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
   @override
   void initState() {
     super.initState();
+    _wasWaitingForGuest = widget.initialSession.isWaiting;
     WidgetsBinding.instance.addObserver(this);
+    _triggerSound((s) => s.precacheArenaSounds());
+    if (!widget.initialSession.isWaiting) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _hasTriggeredMatchFound) return;
+        _triggerDuelStartAudio(playClash: !widget.hasPlayedPreMatchAudio);
+      });
+    }
     if (di.sl.isRegistered<NetworkInfo>()) {
       final networkInfo = di.sl<NetworkInfo>();
       _isOffline = networkInfo.isCurrentlyOffline;
@@ -115,6 +143,38 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
     if (!widget.initialSession.isGhostRival &&
         di.sl.isRegistered<ArenaRepository>()) {
       _attachRematchListener(widget.initialSession.roomCode);
+    }
+  }
+
+  void _triggerSound(Future<void> Function(SoundService sound) action) {
+    try {
+      if (di.sl.isRegistered<SoundService>()) {
+        unawaited(action(di.sl<SoundService>()));
+      }
+    } catch (_) {}
+  }
+
+  void _triggerDuelStartAudio({required bool playClash}) {
+    if (_hasTriggeredMatchFound) return;
+    _hasTriggeredMatchFound = true;
+    if (playClash) {
+      // Direct entry / wait-to-join transition: let the full arena clash play
+      // uninterrupted rather than cutting it short mid-clang.
+      _triggerSound((s) => s.playArenaMatchFound());
+      if (di.sl.isRegistered<HapticService>()) {
+        try {
+          di.sl<HapticService>().heavy();
+        } catch (_) {}
+      }
+    } else {
+      // Matchmaking/lobby already played match clash (+ countdown), so go straight
+      // into the crisp duel-start chime without replaying clash or countdown.
+      _triggerSound((s) => s.playArenaStartGo());
+      if (di.sl.isRegistered<HapticService>()) {
+        try {
+          di.sl<HapticService>().selection();
+        } catch (_) {}
+      }
     }
   }
 
@@ -317,7 +377,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _backgroundForfeitTimer?.cancel();
-    _countdownTimer?.cancel();
+    _firstBloodTimer?.cancel();
     _networkSubscription?.cancel();
     _rematchSubscription?.cancel();
     super.dispose();
@@ -469,36 +529,29 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                         prev.session?.guestId != curr.session?.guestId ||
                         prev.isCompleted != curr.isCompleted,
                     listener: (context, state) {
-                      if (!state.isWaitingForGuest &&
+                      if (_wasWaitingForGuest &&
+                          !state.isWaitingForGuest &&
                           !state.isCompleted &&
                           state.currentChallenge != null) {
-                        if (!_hasTriggeredMatchFound) {
-                          _hasTriggeredMatchFound = true;
-                          if (di.sl.isRegistered<SoundService>()) {
-                            di.sl<SoundService>().playArenaMatchFound();
-                            _countdownTimer?.cancel();
-                            _countdownTimer = Timer(
-                              const Duration(milliseconds: 380),
-                              () {
-                                if (mounted &&
-                                    di.sl.isRegistered<SoundService>()) {
-                                  try {
-                                    di.sl<SoundService>().playArenaCountdown();
-                                  } catch (_) {}
-                                }
-                              },
-                            );
-                          }
-                          if (di.sl.isRegistered<HapticService>()) {
-                            di.sl<HapticService>().heavy();
-                          }
-                        }
+                        _wasWaitingForGuest = false;
+                        _triggerDuelStartAudio(playClash: true);
                       }
 
                       if (state.hasFirstBlood && !_hasTriggeredFirstBlood) {
                         _hasTriggeredFirstBlood = true;
+                        // Stagger slightly after Round 1's correct chime to avoid harmonic clash.
+                        _firstBloodTimer?.cancel();
+                        _firstBloodTimer = Timer(
+                          const Duration(milliseconds: 280),
+                          () {
+                            if (!mounted) return;
+                            _triggerSound((s) => s.playArenaFirstBlood());
+                          },
+                        );
                         if (di.sl.isRegistered<HapticService>()) {
-                          di.sl<HapticService>().success();
+                          try {
+                            di.sl<HapticService>().success();
+                          } catch (_) {}
                         }
                         CustomSnackBar.show(
                           context: context,
@@ -507,11 +560,29 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                         );
                       }
 
-                      if (state.timeRemaining == 3 &&
-                          !state.isCompleted &&
-                          !state.isWaitingForGuest) {
-                        if (di.sl.isRegistered<HapticService>()) {
-                          di.sl<HapticService>().warning();
+                      if (!state.isCompleted &&
+                          !state.isAnswered &&
+                          !state.isWaitingForGuest &&
+                          !state.isWaitingForOpponentFinish &&
+                          state.currentChallenge != null &&
+                          state.timeRemaining >= 1 &&
+                          state.timeRemaining <= 3) {
+                        final tickKey = (
+                          state.currentQuestionIndex,
+                          state.timeRemaining,
+                        );
+                        if (_lastUrgencyTickKey != tickKey) {
+                          _lastUrgencyTickKey = tickKey;
+                          _triggerSound((s) => s.playArenaTick());
+                          if (di.sl.isRegistered<HapticService>()) {
+                            try {
+                              if (state.timeRemaining == 3) {
+                                di.sl<HapticService>().warning();
+                              } else {
+                                di.sl<HapticService>().light();
+                              }
+                            } catch (_) {}
+                          }
                         }
                       }
 
@@ -950,6 +1021,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
                 );
                 authBloc.add(AuthRefreshUser());
               } catch (_) {}
+              _triggerSound((s) => s.playCoinSparkle());
               CustomSnackBar.show(
                 context: context,
                 message: '+$bonusAmount bonus coins added!',
@@ -988,6 +1060,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
       isWaitingLobby: isWaiting,
       onForfeit: () async {
         _isExitingDuel = true;
+        _triggerSound((s) => s.stopAudio());
         final session = cubit.state.session;
         final authState = context.read<AuthBloc>().state;
         if (session != null && authState.user != null) {

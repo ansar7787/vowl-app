@@ -66,6 +66,7 @@ void main() {
     when(() => mockHapticService.heavy()).thenAnswer((_) async {});
     when(() => mockSoundService.playArenaMatchFound()).thenAnswer((_) async {});
     when(() => mockSoundService.playArenaCountdown()).thenAnswer((_) async {});
+    when(() => mockSoundService.precacheArenaSounds()).thenAnswer((_) async {});
 
     when(
       () => mockAuthBloc.state,

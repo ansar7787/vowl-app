@@ -90,6 +90,11 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
   void initState() {
     super.initState();
     _preWarmDuel();
+    if (di.sl.isRegistered<SoundService>()) {
+      try {
+        di.sl<SoundService>().precacheArenaSounds();
+      } catch (_) {}
+    }
 
     _startSearchTimer();
     _executeMatchmaking();
@@ -211,10 +216,12 @@ class _ArenaMatchmakingScreenState extends State<ArenaMatchmakingScreen> {
 
   void _launchDuel() {
     if (_session == null || !mounted) return;
-    Navigator.of(
-      context,
-      rootNavigator: true,
-    ).pushReplacement(ArenaDuelScreen.route(session: _session!));
+    Navigator.of(context, rootNavigator: true).pushReplacement(
+      ArenaDuelScreen.route(
+        session: _session!,
+        hasPlayedPreMatchAudio: true,
+      ),
+    );
   }
 
   Future<void> _handleCancel() async {

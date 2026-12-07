@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -176,6 +177,70 @@ void main() {
       await Future.delayed(const Duration(milliseconds: 50));
 
       await soundService.playGameOver();
+      expect(soundService.isMuted, isFalse);
+    });
+
+    test('egg & hatch synthesized WAV assets exist and SoundService triggers them cleanly', () async {
+      when(() => mockTtsService.isSpeaking).thenReturn(false);
+      const wavAssets = [
+        SoundServiceImpl.assetEggTapPop,
+        SoundServiceImpl.assetEggGlitchZap,
+        SoundServiceImpl.assetEggCrack1,
+        SoundServiceImpl.assetEggCrack2,
+        SoundServiceImpl.assetEggCrack3,
+        SoundServiceImpl.assetEggHatchBuildup,
+        SoundServiceImpl.assetEggHatchBurst,
+      ];
+      for (final asset in wavAssets) {
+        final file = File('assets/$asset');
+        expect(file.existsSync(), isTrue, reason: 'Missing $asset');
+        final bytes = file.readAsBytesSync();
+        expect(bytes.length, greaterThan(44));
+        expect(String.fromCharCodes(bytes.sublist(0, 4)), 'RIFF');
+        expect(String.fromCharCodes(bytes.sublist(8, 12)), 'WAVE');
+      }
+
+      final soundService = SoundService(mockTtsService);
+      await Future.delayed(const Duration(milliseconds: 50));
+
+      await soundService.precacheEggSounds();
+      await soundService.precacheEggSounds();
+      await soundService.playEggTapPop();
+      await soundService.playEggGlitchZap();
+      await soundService.playEggCrack(1);
+      await soundService.playEggCrack(2);
+      await soundService.playEggCrack(3);
+      await soundService.playEggHatchBuildup();
+      await soundService.playEggHatchBurst();
+      expect(soundService.isMuted, isFalse);
+    });
+
+    test('arena & coin synthesized WAV assets exist and SoundService triggers them cleanly', () async {
+      when(() => mockTtsService.isSpeaking).thenReturn(false);
+      const wavAssets = [
+        SoundServiceImpl.assetArenaStartGo,
+        SoundServiceImpl.assetArenaFirstBlood,
+        SoundServiceImpl.assetArenaTick,
+        SoundServiceImpl.assetCoinSparkle,
+      ];
+      for (final asset in wavAssets) {
+        final file = File('assets/$asset');
+        expect(file.existsSync(), isTrue, reason: 'Missing $asset');
+        final bytes = file.readAsBytesSync();
+        expect(bytes.length, greaterThan(44));
+        expect(String.fromCharCodes(bytes.sublist(0, 4)), 'RIFF');
+        expect(String.fromCharCodes(bytes.sublist(8, 12)), 'WAVE');
+      }
+
+      final soundService = SoundService(mockTtsService);
+      await Future.delayed(const Duration(milliseconds: 50));
+
+      await soundService.precacheArenaSounds();
+      await soundService.precacheArenaSounds();
+      await soundService.playArenaStartGo();
+      await soundService.playArenaFirstBlood();
+      await soundService.playArenaTick();
+      await soundService.playCoinSparkle();
       expect(soundService.isMuted, isFalse);
     });
   });

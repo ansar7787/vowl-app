@@ -17,6 +17,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
+import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
@@ -34,6 +35,8 @@ class MockLocaleService extends Mock implements LocaleService {}
 
 class MockAuthBloc extends Mock implements AuthBloc {}
 
+class MockSoundService extends Mock implements SoundService {}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -41,6 +44,7 @@ void main() {
   late MockTtsService mockTts;
   late MockLocaleService mockLocale;
   late MockAuthBloc mockAuthBloc;
+  late MockSoundService mockSound;
 
   const testUser = UserEntity(
     id: 'user_aria',
@@ -61,10 +65,17 @@ void main() {
     mockTts = MockTtsService();
     mockLocale = MockLocaleService();
     mockAuthBloc = MockAuthBloc();
+    mockSound = MockSoundService();
 
     // Default mock behaviors
     when(() => mockHaptic.selection()).thenAnswer((_) async {});
     when(() => mockHaptic.success()).thenAnswer((_) async {});
+    when(() => mockHaptic.rhythmicTick()).thenAnswer((_) async {});
+    when(() => mockHaptic.heavy()).thenAnswer((_) async {});
+    when(() => mockSound.playEggHatchBuildup()).thenAnswer((_) async {});
+    when(() => mockSound.playEggHatchBurst()).thenAnswer((_) async {});
+    when(() => mockSound.precacheEggSounds()).thenAnswer((_) async {});
+    when(() => mockSound.stopAudio()).thenAnswer((_) async {});
     when(
       () => mockTts.speak(
         any(),
@@ -117,6 +128,11 @@ void main() {
     }
     di.sl.registerLazySingleton<LocaleService>(() => mockLocale);
 
+    if (di.sl.isRegistered<SoundService>()) {
+      di.sl.unregister<SoundService>();
+    }
+    di.sl.registerLazySingleton<SoundService>(() => mockSound);
+
     initLocaleServiceReference(mockLocale);
   });
 
@@ -127,6 +143,7 @@ void main() {
     if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
     if (di.sl.isRegistered<TtsService>()) di.sl.unregister<TtsService>();
     if (di.sl.isRegistered<LocaleService>()) di.sl.unregister<LocaleService>();
+    if (di.sl.isRegistered<SoundService>()) di.sl.unregister<SoundService>();
   });
 
   Widget buildHatchingHarness({
@@ -288,7 +305,12 @@ void main() {
           await tester.pump(const Duration(milliseconds: 1500));
           await tester.pump();
 
-          // Success haptic fires on hatch
+          // Synced hatch audio & multi-beat haptic sequence fire across the buildup and burst
+          verify(() => mockSound.precacheEggSounds()).called(1);
+          verify(() => mockSound.playEggHatchBuildup()).called(1);
+          verify(() => mockHaptic.rhythmicTick()).called(1);
+          verify(() => mockHaptic.heavy()).called(1);
+          verify(() => mockSound.playEggHatchBurst()).called(1);
           verify(() => mockHaptic.success()).called(1);
 
           // BuddyAvatar is now revealed

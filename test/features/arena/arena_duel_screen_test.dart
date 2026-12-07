@@ -15,7 +15,9 @@ import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/ad_service.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/domain/entities/arena_duel_session.dart';
 import 'package:vowl/features/arena/domain/entities/arena_match_record.dart';
@@ -38,6 +40,10 @@ class _MockNetworkInfo extends Mock implements NetworkInfo {}
 class _MockAdService extends Mock implements AdService {}
 
 class _MockUpdateUserCoins extends Mock implements UpdateUserCoins {}
+
+class _MockSoundService extends Mock implements SoundService {}
+
+class _MockHapticService extends Mock implements HapticService {}
 
 class _ScreenFakeArenaRepository implements ArenaRepository {
   final StreamController<ArenaDuelSession> roomController =
@@ -1236,6 +1242,73 @@ void main() {
           ),
         ),
       ).called(1);
+    },
+  );
+
+  testWidgets(
+    'ArenaDuelScreen avoids duplicate clash/countdown when pre-matched and plays duel Go chime cleanly',
+    (tester) async {
+      final mockSound = _MockSoundService();
+      final mockHaptic = _MockHapticService();
+      when(() => mockSound.precacheArenaSounds()).thenAnswer((_) async {});
+      when(() => mockSound.playArenaMatchFound()).thenAnswer((_) async {});
+      when(() => mockSound.playArenaCountdown()).thenAnswer((_) async {});
+      when(() => mockSound.playArenaStartGo()).thenAnswer((_) async {});
+      when(() => mockSound.playArenaFirstBlood()).thenAnswer((_) async {});
+      when(() => mockSound.playArenaTick()).thenAnswer((_) async {});
+      when(() => mockSound.playCorrect(comboStep: any(named: 'comboStep')))
+          .thenAnswer((_) async {});
+      when(() => mockSound.playWrong()).thenAnswer((_) async {});
+      when(() => mockSound.playArenaVictory()).thenAnswer((_) async {});
+      when(() => mockHaptic.heavy()).thenAnswer((_) async {});
+      when(() => mockHaptic.selection()).thenAnswer((_) async {});
+      when(() => mockHaptic.light()).thenAnswer((_) async {});
+      when(() => mockHaptic.success()).thenAnswer((_) async {});
+      when(() => mockHaptic.warning()).thenAnswer((_) async {});
+
+      di.sl.registerSingleton<SoundService>(mockSound);
+      di.sl.registerSingleton<HapticService>(mockHaptic);
+
+      final preMatchedSession = ArenaDuelSession(
+        roomCode: 'VOWL-PREMATCH',
+        hostId: testUser.id,
+        hostName: testUser.safeDisplayName,
+        guestId: 'computer_easy',
+        guestName: 'Computer',
+        stake: 30,
+        pot: 60,
+        status: 'in_progress',
+        isGhostRival: true,
+        ghostAccuracy: 0.6,
+        challenges: [_build7Challenges().first],
+        createdAt: DateTime.now(),
+      );
+
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(393, 852),
+          builder: (_, _) => BlocProvider<AuthBloc>.value(
+            value: mockAuthBloc,
+            child: MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: ArenaDuelScreen(
+                initialSession: preMatchedSession,
+                hasPlayedPreMatchAudio: true,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      verify(() => mockSound.precacheArenaSounds()).called(1);
+      verify(() => mockSound.playArenaStartGo()).called(1);
+      verifyNever(() => mockSound.playArenaMatchFound());
+      verifyNever(() => mockSound.playArenaCountdown());
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 2));
     },
   );
 }
