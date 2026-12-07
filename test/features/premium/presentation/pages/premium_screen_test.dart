@@ -1580,5 +1580,41 @@ void main() {
 
       await tester.pumpWidget(const SizedBox());
     });
+
+    testWidgets(
+      'shows PAYMENT VERIFYING without RETRY button when Razorpay paid but server sync stays delayed',
+      (tester) async {
+        InAppPurchaseService.setCachedCountryCodeForTesting('IN');
+        fakePaymentService.shouldThrowOnUpgrade = true;
+
+        await tester.pumpWidget(
+          buildTestableWidget(
+            child: const PremiumScreen(),
+            authBloc: mockAuthBloc,
+            tester: tester,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final ctaBtn = find.text('Continue');
+        await scrollAndTap(tester, ctaBtn);
+
+        fakePaymentService.onSuccess?.call(
+          PaymentSuccessResponse('pay_delay_777', 'order_delay_777', 'sig', {}),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 1300));
+        await tester.pump(const Duration(milliseconds: 900));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PremiumFailureOverlay), findsOneWidget);
+        expect(find.text('PAYMENT VERIFYING'), findsOneWidget);
+        expect(find.text('TRANSACTION FAILED'), findsNothing);
+        expect(find.text('RETRY'), findsNothing);
+        expect(find.text('CLOSE'), findsOneWidget);
+
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
   });
 }

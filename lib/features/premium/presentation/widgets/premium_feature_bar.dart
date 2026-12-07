@@ -29,6 +29,8 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,22 +116,16 @@ class _ModernFeatureBarState extends State<ModernFeatureBar> {
           width: double.infinity,
           padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 6.w),
           decoration: BoxDecoration(
-            color: isDark
-                ? AppColors.slate900.withValues(alpha: 0.7)
-                : Colors.white,
+            color: isMidnight
+                ? AppColors.midnightSurface
+                : (isDark ? AppColors.midnightNavy : Colors.white),
             borderRadius: BorderRadius.circular(20.r),
             border: Border.all(
-              color: isDark ? Colors.white12 : AppColors.slate200,
-              width: 1.2,
+              color: isDark
+                  ? Colors.white.withValues(alpha: 0.10)
+                  : AppColors.slate200,
+              width: 1.0,
             ),
-            boxShadow: [
-              if (!isDark)
-                BoxShadow(
-                  color: AppColors.slate200.withValues(alpha: 0.4),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-            ],
           ),
           child: Row(
             children: [

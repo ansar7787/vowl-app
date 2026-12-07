@@ -43,8 +43,8 @@ class PremiumSuccessOverlay extends StatelessWidget {
         : AppColors.slate200;
 
     Widget iconWidget = Container(
-      width: 86.r,
-      height: 86.r,
+      width: 82.r,
+      height: 82.r,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: const LinearGradient(
@@ -52,21 +52,14 @@ class PremiumSuccessOverlay extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.emerald500.withValues(alpha: isDark ? 0.45 : 0.25),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-        ],
         border: Border.all(
           color: isDark
-              ? Colors.white.withValues(alpha: 0.4)
+              ? Colors.white.withValues(alpha: 0.35)
               : AppColors.emerald500.withValues(alpha: 0.35),
           width: 2,
         ),
       ),
-      child: Icon(LucideIcons.checkCircle2, color: Colors.white, size: 40.r),
+      child: Icon(LucideIcons.checkCircle2, color: Colors.white, size: 38.r),
     );
 
     if (!reduceMotion) {
@@ -253,16 +246,6 @@ class PremiumSuccessOverlay extends StatelessWidget {
         color: cardBg,
         borderRadius: BorderRadius.circular(28.r),
         border: Border.all(color: borderColor, width: 1.2),
-        boxShadow: [
-          BoxShadow(
-            color: isDark
-                ? AppColors.emerald500.withValues(alpha: 0.15)
-                : AppColors.emerald500.withValues(alpha: 0.08),
-            blurRadius: isDark ? 50 : 32,
-            spreadRadius: isDark ? 10 : 2,
-            offset: isDark ? Offset.zero : const Offset(0, 10),
-          ),
-        ],
       ),
       child: SingleChildScrollView(
         child: Column(

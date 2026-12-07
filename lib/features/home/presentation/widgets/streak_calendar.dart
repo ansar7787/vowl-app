@@ -313,6 +313,9 @@ class StreakCalendar extends StatelessWidget {
     int dayNumber,
   ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final pendingColor = isDark
+        ? AppColors.amber400
+        : const Color(0xFFD97706);
 
     Gradient? dayGradient;
     if (!isFuture && isPlayed) {
@@ -340,26 +343,24 @@ class StreakCalendar extends StatelessWidget {
                       ? Colors.white.withValues(alpha: 0.03)
                       : AppColors.slate100)
                 : (!isPlayed
-                      ? (isDark
-                            ? Colors.white.withValues(alpha: 0.08)
-                            : AppColors.slate200)
+                      ? (isToday
+                            ? AppColors.amber500.withValues(
+                                alpha: isDark ? 0.14 : 0.10,
+                              )
+                            : (isDark
+                                  ? Colors.white.withValues(alpha: 0.08)
+                                  : AppColors.slate200))
                       : null),
             shape: BoxShape.circle,
             border: (isToday && !isFuture)
-                ? Border.all(color: Colors.blueAccent, width: 2)
-                : null,
-            boxShadow: (!isFuture && isPlayed)
-                ? [
-                    BoxShadow(
-                      color: isFrozen
-                          ? _LocalPalette.color38bdf8.withValues(alpha: 0.25)
-                          : IllustrationColors.warmOrange.withValues(
-                              alpha: 0.35,
-                            ),
-                      blurRadius: 8,
-                      spreadRadius: 2,
-                    ),
-                  ]
+                ? Border.all(
+                    color: isPlayed
+                        ? (isFrozen
+                              ? _LocalPalette.color38bdf8
+                              : const Color(0xFFEA580C))
+                        : pendingColor,
+                    width: 1.8,
+                  )
                 : null,
           ),
           child: Center(
@@ -367,27 +368,18 @@ class StreakCalendar extends StatelessWidget {
                 ? null
                 : (isPlayed
                       ? Icon(
-                          isFrozen ? LucideIcons.snowflake : LucideIcons.flame,
+                          isFrozen
+                              ? Icons.ac_unit_rounded
+                              : Icons.local_fire_department_rounded,
                           color: Colors.white,
-                          size: isFrozen ? 14.r : 16.r,
+                          size: isFrozen ? 15.r : 17.r,
                         )
                       : (isToday
-                            ? (VowlMotion.shouldReduceMotion(context)
-                                  ? Icon(
-                                      LucideIcons.circle,
-                                      color: Colors.blueAccent,
-                                      size: 8.r,
-                                    )
-                                  : Icon(
-                                      LucideIcons.circle,
-                                      color: Colors.blueAccent,
-                                      size: 8.r,
-                                    ).animate().scale(
-                                      begin: const Offset(0.5, 0.5),
-                                      end: const Offset(1, 1),
-                                      duration: 800.ms,
-                                      curve: Curves.easeOutCubic,
-                                    ))
+                            ? Icon(
+                                Icons.schedule_rounded,
+                                color: pendingColor,
+                                size: 16.r,
+                              )
                             : null)),
           ),
         ),
@@ -399,9 +391,7 @@ class StreakCalendar extends StatelessWidget {
             fontSize: 9.sp,
             fontWeight: isToday ? FontWeight.w900 : FontWeight.w600,
             color: isToday
-                ? (isDark
-                      ? const Color(0xFF60A5FA)
-                      : const Color(0xFF1D4ED8))
+                ? (isDark ? AppColors.amber400 : const Color(0xFFB45309))
                 : (isFuture
                       ? (isDark ? AppColors.slate400 : AppColors.slate500)
                       : (isDark ? AppColors.slate200 : AppColors.slate800)),

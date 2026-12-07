@@ -370,8 +370,12 @@ class InAppPurchaseService {
     }
   }
 
+  @visibleForTesting
+  static bool? testIsUserInIndiaOverride;
+
   /// Whether the user is located in India based on GeoIP (or locale fallback).
   static bool get isUserInIndia {
+    if (testIsUserInIndiaOverride != null) return testIsUserInIndiaOverride!;
     if (_cachedCountryCode != null) {
       return _cachedCountryCode == 'IN';
     }

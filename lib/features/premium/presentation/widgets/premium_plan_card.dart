@@ -50,6 +50,8 @@ class PremiumPlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final accentColor = plan.getColorFromHex();
     final textAccent = _resolveReadableTextAccent(accentColor, isDark: isDark);
     final tagBackgroundColor = _resolveTagBackground(accentColor);
@@ -95,35 +97,31 @@ class PremiumPlanCard extends StatelessWidget {
                     padding: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 20.h),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? (isDark
-                                ? accentColor.withValues(alpha: 0.1)
-                                : accentColor.withValues(alpha: 0.05))
-                          : (isDark ? const Color(0x08FFFFFF) : Colors.white),
+                          ? (isMidnight
+                                ? Color.alphaBlend(
+                                    accentColor.withValues(alpha: 0.12),
+                                    AppColors.midnightSurface,
+                                  )
+                                : isDark
+                                ? Color.alphaBlend(
+                                    accentColor.withValues(alpha: 0.12),
+                                    AppColors.midnightNavy,
+                                  )
+                                : accentColor.withValues(alpha: 0.06))
+                          : (isMidnight
+                                ? AppColors.midnightSurface
+                                : (isDark
+                                      ? AppColors.midnightNavy
+                                      : Colors.white)),
                       borderRadius: BorderRadius.circular(24.r),
                       border: Border.all(
                         color: isSelected
                             ? accentColor
                             : (isDark
-                                  ? const Color(0x1AFFFFFF)
-                                  : const Color(0x0A000000)),
+                                  ? Colors.white.withValues(alpha: 0.10)
+                                  : AppColors.slate200),
                         width: isSelected ? 2 : 1,
                       ),
-                      boxShadow: isSelected
-                          ? [
-                              BoxShadow(
-                                color: accentColor.withValues(alpha: 0.25),
-                                blurRadius: 20,
-                                offset: const Offset(0, 8),
-                              ),
-                            ]
-                          : [
-                              if (!isDark)
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.03),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                ),
-                            ],
                     ),
                     child: Row(
                       children: [
@@ -326,15 +324,6 @@ class PremiumPlanCard extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: tagBackgroundColor,
                               borderRadius: BorderRadius.circular(20.r),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: tagBackgroundColor.withValues(
-                                    alpha: 0.35,
-                                  ),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
                             ),
                             child: FittedBox(
                               fit: BoxFit.scaleDown,

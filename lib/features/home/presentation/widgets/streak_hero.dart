@@ -1,10 +1,10 @@
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
@@ -42,6 +42,7 @@ class StreakHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.tokens;
     final streak = user.currentStreak;
     const color = IllustrationColors.warmOrange;
     final flameInk = isDark
@@ -92,78 +93,44 @@ class StreakHero extends StatelessWidget {
       ),
       child: GlassTile(
         blur: 0,
-        color: color,
-        borderColor: color.withValues(alpha: isDark ? 0.35 : 0.28),
+        borderColor: tokens.border,
         padding: EdgeInsets.all(AppSpacing.cardSpacious),
-        borderRadius: BorderRadius.circular(32.r),
+        borderRadius: BorderRadius.circular(28.r),
         child: ExcludeSemantics(
           child: SizedBox(
             width: double.infinity,
             child: Column(
               children: [
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    () {
-                      final glow = Container(
-                        width: 100.r,
-                        height: 100.r,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: color.withValues(alpha: 0.3),
-                              blurRadius: 40,
-                              spreadRadius: 8,
-                            ),
-                          ],
-                        ),
-                      );
-                      return reduceMotion
-                          ? glow
-                          : glow
-                                .animate()
-                                .scale(
-                                  begin: const Offset(0.5, 0.5),
-                                  end: const Offset(1, 1),
-                                  duration: 800.ms,
-                                  curve: Curves.easeOutCubic,
-                                )
-                                .fadeIn(duration: 800.ms);
-                    }(),
-                    () {
-                      final flame = Container(
-                        padding: EdgeInsets.all(20.r),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [color, AppColors.red500],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.3),
-                            width: 4,
-                          ),
-                        ),
-                        child: Icon(
-                          LucideIcons.flame,
-                          color: Colors.white,
-                          size: 40.r,
-                        ),
-                      );
-                      return reduceMotion
-                          ? flame
-                          : flame.animate().scale(
-                              begin: const Offset(0.5, 0.5),
-                              end: const Offset(1, 1),
-                              duration: 800.ms,
-                              curve: Curves.easeOutCubic,
-                            );
-                    }(),
-                  ],
-                ),
-                SizedBox(height: 24.h),
+                () {
+                  final flame = Container(
+                    width: 84.r,
+                    height: 84.r,
+                    decoration: BoxDecoration(
+                      color: flameInk.withValues(alpha: isDark ? 0.15 : 0.10),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: flameInk.withValues(alpha: isDark ? 0.30 : 0.22),
+                        width: 1.5,
+                      ),
+                    ),
+                    child: Center(
+                      child: Icon(
+                        Icons.local_fire_department_rounded,
+                        color: flameInk,
+                        size: 42.r,
+                      ),
+                    ),
+                  );
+                  return reduceMotion
+                      ? flame
+                      : flame.animate().scale(
+                          begin: const Offset(0.82, 0.82),
+                          end: const Offset(1, 1),
+                          duration: 450.ms,
+                          curve: Curves.easeOutCubic,
+                        );
+                }(),
+                SizedBox(height: 20.h),
                 Column(
                   children: [
                     () {
@@ -237,29 +204,29 @@ class StreakHero extends StatelessWidget {
                     builder: (context) {
                       Widget container = Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 6.h,
+                          horizontal: 12.w,
+                          vertical: 7.h,
                         ),
                         decoration: BoxDecoration(
                           color: isDark
-                              ? Colors.amber.withValues(alpha: 0.1)
+                              ? Colors.amber.withValues(alpha: 0.12)
                               : AppColors.amber100,
-                          borderRadius: BorderRadius.circular(16.r),
+                          borderRadius: BorderRadius.circular(14.r),
                           border: Border.all(
                             color: isDark
-                                ? Colors.amber.withValues(alpha: 0.3)
-                                : AppColors.amber500,
+                                ? Colors.amber.withValues(alpha: 0.32)
+                                : AppColors.amber400,
                           ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              LucideIcons.alertTriangle,
+                              Icons.schedule_rounded,
                               color: isDark ? Colors.amber : flameInk,
                               size: 14.r,
                             ),
-                            SizedBox(width: 10.w),
+                            SizedBox(width: 8.w),
                             Flexible(
                               child: StreamBuilder(
                                 stream: Stream.periodic(
@@ -286,14 +253,6 @@ class StreakHero extends StatelessWidget {
                           ],
                         ),
                       );
-
-                      if (!reduceMotion) {
-                        container = container
-                            .animate(onPlay: (c) => c.repeat(reverse: true))
-                            .fadeIn()
-                            .then()
-                            .fade(begin: 1.0, end: 0.6, duration: 1500.ms);
-                      }
 
                       return container;
                     },

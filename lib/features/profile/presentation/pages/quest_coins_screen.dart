@@ -423,10 +423,9 @@ class VowlCoinsScreen extends StatelessWidget {
   Widget _buildCoinBalanceCard(BuildContext context, UserEntity user) {
     final int coins = user.coins;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final color = isDark ? AppColors.emerald400 : AppColors.emerald600;
-    final balanceTextColor = isDark
-        ? AppColors.emerald400
-        : const Color(0xFF047857);
+    final tokens = context.tokens;
+    final goldInk = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final growthInk = isDark ? AppColors.emerald400 : const Color(0xFF047857);
 
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
@@ -434,76 +433,29 @@ class VowlCoinsScreen extends StatelessWidget {
       blur: 0,
       padding: EdgeInsets.all(AppSpacing.cardSpacious),
       borderRadius: BorderRadius.circular(28.r),
-      borderColor: color.withValues(alpha: isDark ? 0.35 : 0.28),
-      color: color,
+      borderColor: tokens.border,
       borderWidth: 1.0,
       child: SizedBox(
         width: double.infinity,
         child: Column(
           children: [
-            // Animated Pulse Glow
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                reduceMotion
-                    ? Container(
-                        width: 100.r,
-                        height: 100.r,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: color.withValues(alpha: 0.25),
-                              blurRadius: 30,
-                              spreadRadius: 5,
-                            ),
-                          ],
-                        ),
-                      )
-                    : Container(
-                            width: 100.r,
-                            height: 100.r,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: color.withValues(alpha: 0.25),
-                                  blurRadius: 30,
-                                  spreadRadius: 5,
-                                ),
-                              ],
-                            ),
-                          )
-                          .animate(onPlay: (c) => c.repeat(reverse: true))
-                          .scale(
-                            begin: const Offset(0.92, 0.92),
-                            end: const Offset(1.08, 1.08),
-                            duration: 3.seconds,
-                            curve: Curves.easeInOut,
-                          ),
-
-                Container(
-                  padding: EdgeInsets.all(28.r),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      colors: [
-                        color.withValues(alpha: 0.2),
-                        color.withValues(alpha: 0.05),
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    border: Border.all(
-                      color: color.withValues(alpha: 0.5),
-                      width: 2,
-                    ),
+            // Clean warm gold coin medallion badge (zero neon blur halo)
+            Container(
+              width: 88.r,
+              height: 88.r,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.amber500.withValues(alpha: isDark ? 0.14 : 0.10),
+                border: Border.all(
+                  color: AppColors.amber500.withValues(
+                    alpha: isDark ? 0.30 : 0.24,
                   ),
-                  child: VowlCoinIcon.stack(size: 58.r, showShadow: true),
+                  width: 1.5,
                 ),
-              ],
+              ),
+              child: Center(child: VowlCoinIcon.stack(size: 52.r)),
             ),
-            SizedBox(height: 24.h),
+            SizedBox(height: 20.h),
             reduceMotion
                 ? Text(
                     context.tr(
@@ -513,9 +465,9 @@ class VowlCoinsScreen extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 11.sp,
-                      fontWeight: FontWeight.w700,
-                      color: balanceTextColor,
-                      letterSpacing: 2,
+                      fontWeight: FontWeight.w800,
+                      color: goldInk,
+                      letterSpacing: 1.8,
                     ),
                   )
                 : Text(
@@ -526,11 +478,11 @@ class VowlCoinsScreen extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 11.sp,
-                      fontWeight: FontWeight.w700,
-                      color: balanceTextColor,
-                      letterSpacing: 2,
+                      fontWeight: FontWeight.w800,
+                      color: goldInk,
+                      letterSpacing: 1.8,
                     ),
-                  ).animate().fadeIn(delay: 400.ms),
+                  ).animate().fadeIn(delay: 250.ms),
             SizedBox(height: 4.h),
             reduceMotion
                 ? AutoSizeText(
@@ -562,7 +514,7 @@ class VowlCoinsScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ).animate().scale(begin: const Offset(0.9, 0.9)),
             SizedBox(height: 8.h),
-            _buildWeeklyEarnings(context, user, balanceTextColor),
+            _buildWeeklyEarnings(context, user, growthInk),
             SizedBox(height: 20.h),
             _buildInventoryGlance(
               context,
@@ -583,18 +535,15 @@ class VowlCoinsScreen extends StatelessWidget {
     bool isPremium = false,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.tokens;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: BoxDecoration(
         color: isDark
-            ? Colors.black.withValues(alpha: 0.15)
-            : AppColors.slate900.withValues(alpha: 0.06),
+            ? Colors.white.withValues(alpha: 0.04)
+            : AppColors.slate50,
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.05)
-              : AppColors.slate300.withValues(alpha: 0.5),
-        ),
+        border: Border.all(color: tokens.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

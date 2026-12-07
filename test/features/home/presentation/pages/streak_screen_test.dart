@@ -432,14 +432,22 @@ void main() {
   });
 
   group('Group 4: Streak Calendar & Week View', () {
-    testWidgets('renders StreakCalendar with THIS WEEK title and day nodes', (
-      tester,
-    ) async {
-      await pumpStreakScreen(tester);
+    testWidgets(
+      'renders StreakCalendar with THIS WEEK title, day nodes, and pending schedule icon for uncompleted today',
+      (tester) async {
+        await pumpStreakScreen(tester);
 
-      expect(find.byType(StreakCalendar), findsOneWidget);
-      expect(find.text('THIS WEEK'), findsOneWidget);
-    });
+        expect(find.byType(StreakCalendar), findsOneWidget);
+        expect(find.text('THIS WEEK'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(StreakCalendar),
+            matching: find.byIcon(Icons.schedule_rounded),
+          ),
+          findsOneWidget,
+        );
+      },
+    );
   });
 
   group('Group 5: Streak Milestones & Milestone Rewards', () {

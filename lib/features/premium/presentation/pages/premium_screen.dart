@@ -3,6 +3,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/illustration_colors.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter/services.dart';
@@ -55,6 +56,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
   PaymentMethod _selectedPaymentMethod = PaymentMethod.razorpay;
   bool _showExtendPlans = false;
   bool? _paymentSuccessVal;
+  bool _isVerifyingNoticeVal = false;
+  bool _isCancelledVal = false;
   String? _errorMessageVal;
   String? _transactionIdVal;
   Timer? _paymentTimeout;
@@ -173,6 +176,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       _isProcessingVal = false;
       _paymentCompletedVal = true;
       _paymentSuccessVal = false;
+      _isVerifyingNoticeVal = false;
       _errorMessageVal = context.tr(
         'premium.error_timeout',
         fallback: 'Payment request timed out. Please try again.',
@@ -184,7 +188,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   void _handlePaymentSuccess(PaymentSuccessResponse response) async {
     _cancelPaymentTimeout();
     final paymentService = _paymentService;
-    if (!mounted || paymentService == null) return;
+    if (!mounted || paymentService == null || _isCancelledVal) return;
 
     final user = context.read<AuthBloc>().state.user;
     if (user == null) {
@@ -192,6 +196,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
         _isProcessingVal = false;
         _paymentCompletedVal = true;
         _paymentSuccessVal = false;
+        _isVerifyingNoticeVal = false;
         _errorMessageVal = context.tr(
           'premium.error_session_expired',
           fallback: 'Session expired. Please restart the app.',
@@ -202,15 +207,18 @@ class _PremiumScreenState extends State<PremiumScreen> {
     }
 
     void triggerCelebration() {
-      if (!mounted) return;
+      if (!mounted || _isCancelledVal) return;
       context.read<AuthBloc>().add(const AuthReloadUser());
       _haptic?.success();
-      _confettiController.play();
+      if (!VowlMotion.shouldReduceMotion(context)) {
+        _confettiController.play();
+      }
 
       _showExtendPlans = false;
       _isProcessingVal = false;
       _paymentCompletedVal = true;
       _paymentSuccessVal = true;
+      _isVerifyingNoticeVal = false;
       _transactionIdVal = response.paymentId;
       _errorMessageVal = null;
       _updateState();
@@ -299,6 +307,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       _isProcessingVal = false;
       _paymentCompletedVal = true;
       _paymentSuccessVal = false;
+      _isVerifyingNoticeVal = true;
       _transactionIdVal = response.paymentId;
       _errorMessageVal = context.tr(
         'premium.payment_verifying_notice',
@@ -313,7 +322,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   void _handlePaymentFailure(PaymentFailureResponse response) {
     _cancelPaymentTimeout();
     final paymentService = _paymentService;
-    if (!mounted || paymentService == null) return;
+    if (!mounted || paymentService == null || _isCancelledVal) return;
 
     if (response.code == Razorpay.PAYMENT_CANCELLED) {
       // User cancelled checkout / swiped back -- not a failure!
@@ -321,6 +330,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       _isProcessingVal = false;
       _paymentCompletedVal = false;
       _paymentSuccessVal = null;
+      _isVerifyingNoticeVal = false;
       _errorMessageVal = null;
       _updateState();
       CustomSnackBar.show(
@@ -338,6 +348,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
     _isProcessingVal = false;
     _paymentCompletedVal = true;
     _paymentSuccessVal = false;
+    _isVerifyingNoticeVal = false;
     // Razorpay's `response.message` is already a user-safe,
     // gateway-provided description (not a raw exception), so it is
     // fine to surface directly, with a localized fallback.
@@ -352,10 +363,11 @@ class _PremiumScreenState extends State<PremiumScreen> {
 
   void _handleExternalWallet(ExternalWalletResponse response) {
     _cancelPaymentTimeout();
-    if (mounted) {
+    if (mounted && !_isCancelledVal) {
       _isProcessingVal = false;
       _paymentCompletedVal = true;
       _paymentSuccessVal = false;
+      _isVerifyingNoticeVal = true;
       _errorMessageVal = context.tr(
         'premium.external_wallet_info',
         fallback:
@@ -406,6 +418,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
           if (didPop) return;
           if (_isProcessingVal) {
             _cancelPaymentTimeout();
+            _isCancelledVal = true;
             _isProcessingVal = false;
             _updateState();
             return;
@@ -420,6 +433,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
             } else {
               _paymentCompletedVal = false;
               _paymentSuccessVal = null;
+              _isVerifyingNoticeVal = false;
               _errorMessageVal = null;
               _transactionIdVal = null;
               _updateState();
@@ -473,7 +487,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       ),
                       slivers: [
                         SliverAppBar(
-                          backgroundColor: Colors.transparent,
+                          backgroundColor: backgroundColor,
+                          surfaceTintColor: Colors.transparent,
+                          scrolledUnderElevation: 0,
                           elevation: 0,
                           pinned: true,
                           centerTitle: false,
@@ -638,24 +654,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 end: Alignment.bottomRight,
               ),
         border: Border.all(
-          color: AppColors.indigo500.withValues(alpha: 0.35),
-          width: 1.5,
+          color: AppColors.indigo500.withValues(alpha: isDark ? 0.35 : 0.25),
+          width: 1.2,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.indigo500.withValues(alpha: 0.18),
-            blurRadius: 28,
-            spreadRadius: 2,
-            offset: const Offset(0, 10),
-          ),
-          BoxShadow(
-            color: isDark
-                ? Colors.black45
-                : AppColors.slate200.withValues(alpha: 0.6),
-            blurRadius: 15,
-            offset: const Offset(0, 4),
-          ),
-        ],
       ),
       padding: EdgeInsets.all(AppSpacing.cardSpacious),
       child: Column(
@@ -923,13 +924,6 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(20.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.indigo500.withValues(alpha: 0.35),
-                      blurRadius: 18,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
                 ),
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -1137,65 +1131,94 @@ class _PremiumScreenState extends State<PremiumScreen> {
   }
 
   Widget _buildProcessingOverlay() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMidnight =
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final cardBg = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? const Color(0xFF131A29) : Colors.white);
+
     return Positioned.fill(
       child: Container(
-        color: Colors.black.withValues(alpha: 0.75),
+        color: Colors.black.withValues(alpha: isDark ? 0.78 : 0.65),
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(
-                width: 60.r,
-                height: 60.r,
-                child: const VowlButtonSpinner(color: AppColors.amber500),
-              ),
-              SizedBox(height: 20.h),
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  context.tr(
-                    'premium.processing_title',
-                    fallback: 'Processing Payment...',
-                  ),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    color: Colors.white,
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w600,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(24.w),
+            child: Container(
+              width: double.infinity,
+              constraints: BoxConstraints(maxWidth: 340.w),
+              padding: EdgeInsets.all(24.r),
+              decoration: BoxDecoration(
+                color: cardBg,
+                borderRadius: BorderRadius.circular(24.r),
+                border: Border.all(
+                  color: AppColors.indigo500.withValues(
+                    alpha: isDark ? 0.35 : 0.22,
                   ),
                 ),
               ),
-              SizedBox(height: 8.h),
-              Text(
-                context.tr(
-                  'premium.processing_subtitle',
-                  fallback: 'Setting up your payment session. Please wait...',
-                ),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  color: Colors.white70,
-                  fontSize: 12.sp,
-                ),
-              ),
-              SizedBox(height: 24.h),
-              TextButton(
-                onPressed: () {
-                  _cancelPaymentTimeout();
-                  _isProcessingVal = false;
-                  _updateState();
-                },
-                child: Text(
-                  context.tr('common.cancel', fallback: 'CANCEL'),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    color: Colors.white60,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    width: 48.r,
+                    height: 48.r,
+                    child: VowlButtonSpinner(
+                      color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+                      size: 36.r,
+                    ),
                   ),
-                ),
+                  SizedBox(height: 18.h),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      context.tr(
+                        'premium.processing_title',
+                        fallback: 'Processing Payment...',
+                      ),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        color: isDark ? Colors.white : AppColors.slate900,
+                        fontSize: 17.sp,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 6.h),
+                  Text(
+                    context.tr(
+                      'premium.processing_subtitle',
+                      fallback: 'Setting up your payment session. Please wait...',
+                    ),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      color: isDark ? AppColors.slate300 : AppColors.slate600,
+                      fontSize: 12.5.sp,
+                    ),
+                  ),
+                  SizedBox(height: 18.h),
+                  TextButton(
+                    onPressed: () {
+                      _cancelPaymentTimeout();
+                      _isCancelledVal = true;
+                      _isProcessingVal = false;
+                      _updateState();
+                    },
+                    child: Text(
+                      context.tr('common.cancel', fallback: 'CANCEL'),
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        color: isDark ? AppColors.slate300 : AppColors.slate600,
+                        fontSize: 13.5.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -1221,17 +1244,21 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 )
               : PremiumFailureOverlay(
                   errorMessage: _errorMessageVal,
+                  isPendingVerification: _isVerifyingNoticeVal,
+                  transactionId: _transactionIdVal,
                   onRetry: () {
                     context.read<AuthBloc>().add(const AuthReloadUser());
                     final user = context.read<AuthBloc>().state.user;
                     if (user?.hasActivePremium == true) {
                       _paymentSuccessVal = true;
+                      _isVerifyingNoticeVal = false;
                       _errorMessageVal = null;
                       _updateState();
                       return;
                     }
                     _paymentCompletedVal = false;
                     _paymentSuccessVal = null;
+                    _isVerifyingNoticeVal = false;
                     _errorMessageVal = null;
                     _transactionIdVal = null;
                     _updateState();
@@ -1313,25 +1340,16 @@ class _PremiumScreenState extends State<PremiumScreen> {
           SizedBox(height: 12.h),
           Container(
             decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.05)
-                  : Colors.white,
+              color: context.isMidnight
+                  ? AppColors.midnightSurface
+                  : (isDark ? AppColors.midnightNavy : Colors.white),
               borderRadius: BorderRadius.circular(20.r),
               border: Border.all(
                 color: isDark
-                    ? Colors.white.withValues(alpha: 0.1)
+                    ? Colors.white.withValues(alpha: 0.10)
                     : AppColors.slate200,
                 width: 1,
               ),
-              boxShadow: isDark
-                  ? []
-                  : [
-                      BoxShadow(
-                        color: AppColors.slate200.withValues(alpha: 0.5),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
             ),
             child: Column(
               children: [
@@ -1549,17 +1567,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
             ),
             borderRadius: BorderRadius.circular(24.r),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.3),
-              width: 1.5,
+              color: Colors.white.withValues(alpha: 0.2),
+              width: 1.2,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.indigo500.withValues(alpha: 0.4),
-                blurRadius: 25,
-                spreadRadius: 2,
-                offset: const Offset(0, 10),
-              ),
-            ],
           ),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -1646,6 +1656,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
     final user = context.read<AuthBloc>().state.user;
     if (user == null) return;
 
+    _isCancelledVal = false;
+    _isVerifyingNoticeVal = false;
     _isProcessingVal = true;
     _updateState();
 
@@ -1658,11 +1670,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
           : InternetConnection();
       final hasConnection = await internetConnection.hasInternetAccess;
       if (!hasConnection) {
-        if (!mounted) return;
+        if (!mounted || _isCancelledVal) return;
         _haptic?.error();
         _isProcessingVal = false;
         _paymentCompletedVal = true;
         _paymentSuccessVal = false;
+        _isVerifyingNoticeVal = false;
         _errorMessageVal = context.tr(
           'premium.no_network',
           fallback:
@@ -1671,6 +1684,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
         _updateState();
         return;
       }
+      if (!mounted || _isCancelledVal) return;
 
       if (_selectedPaymentMethod == PaymentMethod.googlePlay) {
         final productId = InAppPurchaseService.getPremiumProductId(
@@ -1709,14 +1723,16 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 // called the validateIAPReceipt Cloud Function which validates
                 // the receipt AND grants premium on the server. Now refresh
                 // the local user state to reflect the new premium status.
-                if (mounted) {
-                  context.read<AuthBloc>().add(const AuthRefreshUser());
+                if (mounted && !_isCancelledVal) {
                   context.read<AuthBloc>().add(const AuthReloadUser());
                   _haptic?.success();
-                  _confettiController.play();
+                  if (!VowlMotion.shouldReduceMotion(context)) {
+                    _confettiController.play();
+                  }
                   _isProcessingVal = false;
                   _paymentCompletedVal = true;
                   _paymentSuccessVal = true;
+                  _isVerifyingNoticeVal = false;
                   _transactionIdVal = purchase.purchaseID;
                   _errorMessageVal = null;
                   _updateState();
@@ -1809,11 +1825,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
             await prefs.setString('user_payment_contact', contact);
           }
 
-          if (!mounted) return;
+          if (!mounted || _isCancelledVal) return;
           _isProcessingVal = true;
           _updateState();
         }
 
+        if (!mounted || _isCancelledVal) return;
         final paymentService = _paymentService;
         final checkoutOpened = paymentService != null
             ? await paymentService.purchaseSubscription(
@@ -1826,6 +1843,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
               )
             : false;
 
+        if (!mounted || _isCancelledVal) return;
         if (checkoutOpened) {
           _startPaymentTimeout();
         } else {
