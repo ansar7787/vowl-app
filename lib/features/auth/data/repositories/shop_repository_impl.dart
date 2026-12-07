@@ -347,6 +347,16 @@ class ShopRepositoryImpl
         }
 
         final updates = <String, dynamic>{'vowlMascot': mascotId};
+        if (data['buddyNicknames'] == null && data['buddyNickname'] is String) {
+          final legacyNick = (data['buddyNickname'] as String).trim();
+          if (legacyNick.isNotEmpty) {
+            final prevKey = VowlAssets.resolveMascotKey(
+              data['vowlMascot'] as String?,
+            );
+            updates['buddyNicknames'] = {prevKey: legacyNick};
+            updates['buddyNickname'] = null;
+          }
+        }
         if (!alreadyOwned) {
           updates['coins'] = currentCoins - canonicalCost;
           updates['vowlOwnedMascots'] = FieldValue.arrayUnion([mascotId]);

@@ -274,12 +274,18 @@ class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
             valueListenable: _controller,
             builder: (context, value, _) {
               final currentTrimmed = value.text.trim();
-              if (currentTrimmed.isEmpty || currentTrimmed == _defaultName) {
+              final hasSavedCustomName =
+                  widget.currentNickname != null &&
+                  widget.currentNickname!.trim().isNotEmpty &&
+                  widget.currentNickname!.trim() != _defaultName;
+              final hasEditedDifferentName =
+                  currentTrimmed.isNotEmpty && currentTrimmed != _defaultName;
+              if (!hasSavedCustomName && !hasEditedDifferentName) {
                 return const SizedBox.shrink();
               }
               return Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: TextButton(
+                child: TextButton.icon(
                   style: TextButton.styleFrom(
                     padding: EdgeInsets.symmetric(
                       horizontal: 4.w,
@@ -289,7 +295,12 @@ class _BuddyRenameDialogState extends State<BuddyRenameDialog> {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: () => _submit(''),
-                  child: Text(
+                  icon: Icon(
+                    Icons.restart_alt_rounded,
+                    size: 15.r,
+                    color: brandColor,
+                  ),
+                  label: Text(
                     context.tr(
                       'vowl_mascot.reset_buddy_name',
                       fallback: 'Reset to $_defaultName',

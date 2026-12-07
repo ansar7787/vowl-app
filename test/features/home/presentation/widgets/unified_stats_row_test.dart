@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -66,6 +68,7 @@ void main() {
     UserEntity? user,
     int? globalRank,
     bool isLoading = false,
+    bool isBuddyLoading = false,
     bool isRankLoading = false,
     ThemeMode themeMode = ThemeMode.dark,
     double width = 393,
@@ -83,6 +86,7 @@ void main() {
                     user: user,
                     globalRank: globalRank,
                     isLoading: isLoading,
+                    isBuddyLoading: isBuddyLoading,
                     isRankLoading: isRankLoading,
                   ),
           ),
@@ -102,10 +106,10 @@ void main() {
           },
         ),
         GoRoute(
-          path: AppRouter.trophyRoomRoute,
+          path: AppRouter.vowlMascotRoute,
           builder: (context, _) {
-            navigatedRoutes.add(AppRouter.trophyRoomRoute);
-            return const Scaffold(body: Text('Trophy Room Screen'));
+            navigatedRoutes.add(AppRouter.vowlMascotRoute);
+            return const Scaffold(body: Text('Vowl Nest Screen'));
           },
         ),
         GoRoute(
@@ -144,7 +148,7 @@ void main() {
     },
   );
 
-  testWidgets('renders UnifiedStatsRow with active user metrics and rank', (
+  testWidgets('renders UnifiedStatsRow with active user metrics, buddy, and rank', (
     tester,
   ) async {
     await tester.pumpWidget(createSubject(user: testUser, globalRank: 4));
@@ -152,15 +156,45 @@ void main() {
 
     // Check values
     expect(find.text('18'), findsOneWidget); // Streak
-    expect(find.text('1.5k'), findsOneWidget); // Coins formatted (1450 >= 1000)
-    expect(find.text('2'), findsOneWidget); // Badges count
+    expect(find.text('1.5k'), findsOneWidget); // Coins formatted (1500 >= 1000)
+    expect(find.text('Ollie'), findsOneWidget); // Default buddy when vowlMascot is null
+    expect(find.byType(BuddyAvatar), findsOneWidget);
     expect(find.text('#4'), findsOneWidget); // Global Rank
 
     // Check labels
     expect(find.text('STREAK'), findsOneWidget);
     expect(find.text('COINS'), findsOneWidget);
-    expect(find.text('BADGES'), findsOneWidget);
+    expect(find.text('BUDDY'), findsOneWidget);
     expect(find.text('Rank'), findsOneWidget);
+  });
+
+  testWidgets('renders selected buddy custom nickname in buddy bento', (
+    tester,
+  ) async {
+    final customUser = testUser.copyWith(
+      vowlMascot: 'crystal_swan',
+      buddyNicknames: const {'vowl_prime': 'Bro', 'crystal_swan': 'Nila'},
+    );
+    await tester.pumpWidget(createSubject(user: customUser, globalRank: 4));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nila'), findsOneWidget);
+    expect(find.text('Bro'), findsNothing);
+    expect(find.text('BUDDY'), findsOneWidget);
+  });
+
+  testWidgets('renders loading shimmer on buddy bento when isBuddyLoading is true', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      createSubject(user: testUser, globalRank: 4, isBuddyLoading: true),
+    );
+    await tester.pump();
+
+    expect(find.text('BUDDY'), findsOneWidget);
+    expect(find.text('Ollie'), findsNothing);
+    expect(find.byType(BuddyAvatar), findsNothing);
+    expect(find.byType(ShimmerLoading), findsWidgets);
   });
 
   testWidgets('renders dash when globalRank is null', (tester) async {
@@ -191,14 +225,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(navigatedRoutes.contains(AppRouter.questCoinsRoute), isTrue);
 
-      // 3. Badges navigation
+      // 3. Buddy navigation -> Vowl Nest
       navigatedRoutes.clear();
       await tester.pumpWidget(createSubject(user: testUser, globalRank: 4));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('BADGES'));
+      await tester.tap(find.text('BUDDY'));
       await tester.pumpAndSettle();
-      expect(navigatedRoutes.contains(AppRouter.trophyRoomRoute), isTrue);
+      expect(navigatedRoutes.contains(AppRouter.vowlMascotRoute), isTrue);
 
       // 4. Rank navigation
       navigatedRoutes.clear();

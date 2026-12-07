@@ -117,22 +117,10 @@ class UserRepositoryImpl
       }
 
       // SetOptions(merge: true) deep-merges nested maps in Firestore, so removed
-      // slots in vowlEquippedAccessories must be explicitly marked for deletion.
-      if (oldMap != null &&
-          updatePayload.containsKey('vowlEquippedAccessories')) {
-        final prevAcc = oldMap['vowlEquippedAccessories'];
-        final nextAcc = Map<String, dynamic>.from(
-          updatePayload['vowlEquippedAccessories'] as Map,
-        );
-        if (prevAcc is Map) {
-          for (final oldKey in prevAcc.keys) {
-            final k = oldKey.toString();
-            if (!nextAcc.containsKey(k)) {
-              nextAcc[k] = FieldValue.delete();
-            }
-          }
-        }
-        updatePayload['vowlEquippedAccessories'] = nextAcc;
+      // keys in map fields must be explicitly marked for deletion.
+      if (oldMap != null) {
+        _markDeletedMapKeys(updatePayload, oldMap, 'vowlEquippedAccessories');
+        _markDeletedMapKeys(updatePayload, oldMap, 'buddyNicknames');
       }
 
       await docRef.set(updatePayload, SetOptions(merge: true));
@@ -142,6 +130,27 @@ class UserRepositoryImpl
       _log('UserRepository: updateUser failed for ${user.id}: $e');
       return Left(handleFirebaseException(e));
     }
+  }
+
+  static void _markDeletedMapKeys(
+    Map<String, dynamic> updatePayload,
+    Map<String, dynamic> oldMap,
+    String fieldName,
+  ) {
+    if (!updatePayload.containsKey(fieldName)) return;
+    final prevRaw = oldMap[fieldName];
+    final nextMap = Map<String, dynamic>.from(
+      updatePayload[fieldName] as Map,
+    );
+    if (prevRaw is Map) {
+      for (final oldKey in prevRaw.keys) {
+        final k = oldKey.toString();
+        if (!nextMap.containsKey(k)) {
+          nextMap[k] = FieldValue.delete();
+        }
+      }
+    }
+    updatePayload[fieldName] = nextMap;
   }
 
   static bool _areValuesEqual(dynamic a, dynamic b) {

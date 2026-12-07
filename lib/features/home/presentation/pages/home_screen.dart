@@ -55,6 +55,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final ValueNotifier<int?> _globalRank = ValueNotifier(null);
   final ValueNotifier<bool> _isRankLoading = ValueNotifier(true);
+  final ValueNotifier<bool> _isBuddyLoading = ValueNotifier(false);
 
   final math.Random _random = math.Random();
   late final ConfettiController _confettiController;
@@ -172,6 +173,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _activeCoins.dispose();
     _globalRank.dispose();
     _isRankLoading.dispose();
+    _isBuddyLoading.dispose();
     super.dispose();
   }
 
@@ -275,6 +277,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
                 _globalRank.value = null;
                 _isRankLoading.value = false;
+                _isBuddyLoading.value = false;
               }
             },
           ),
@@ -348,15 +351,22 @@ class _HomeScreenState extends State<HomeScreen> {
                 const MeshGradientBackground(showLetters: false),
                 RefreshIndicator(
                   onRefresh: () async {
-                    context.read<AuthBloc>().add(const AuthReloadUser());
-                    // Re-check daily reward availability on pull-to-refresh
-                    context.read<EconomyBloc>().add(
-                      const EconomyCheckDailyRewardRequested(),
-                    );
-                    await Future.wait([
-                      _fetchGlobalRank(),
-                      Future<void>.delayed(const Duration(milliseconds: 500)),
-                    ]);
+                    _isBuddyLoading.value = true;
+                    try {
+                      context.read<AuthBloc>().add(const AuthReloadUser());
+                      // Re-check daily reward availability on pull-to-refresh
+                      context.read<EconomyBloc>().add(
+                        const EconomyCheckDailyRewardRequested(),
+                      );
+                      await Future.wait([
+                        _fetchGlobalRank(),
+                        Future<void>.delayed(
+                          const Duration(milliseconds: 500),
+                        ),
+                      ]);
+                    } finally {
+                      if (mounted) _isBuddyLoading.value = false;
+                    }
                   },
                   color: AppColors.indigo500,
                   displacement: 40.h,
@@ -432,7 +442,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
 
                       // --------------------------------------------------
-                      // 3. UNIFIED STATS ROW (Streak | Coins | Badges | Level)
+                      // 3. UNIFIED STATS ROW (Streak | Coins | Buddy | Rank)
                       // --------------------------------------------------
                       SliverPadding(
                         padding: EdgeInsets.symmetric(
@@ -443,15 +453,21 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               SizedBox(height: 14.h),
                               ValueListenableBuilder<bool>(
-                                valueListenable: _isRankLoading,
-                                builder: (context, isRankLoading, _) {
-                                  return ValueListenableBuilder<int?>(
-                                    valueListenable: _globalRank,
-                                    builder: (context, rank, child) {
-                                      return UnifiedStatsRow(
-                                        user: user,
-                                        globalRank: rank,
-                                        isRankLoading: isRankLoading,
+                                valueListenable: _isBuddyLoading,
+                                builder: (context, isBuddyLoading, _) {
+                                  return ValueListenableBuilder<bool>(
+                                    valueListenable: _isRankLoading,
+                                    builder: (context, isRankLoading, _) {
+                                      return ValueListenableBuilder<int?>(
+                                        valueListenable: _globalRank,
+                                        builder: (context, rank, child) {
+                                          return UnifiedStatsRow(
+                                            user: user,
+                                            globalRank: rank,
+                                            isBuddyLoading: isBuddyLoading,
+                                            isRankLoading: isRankLoading,
+                                          );
+                                        },
                                       );
                                     },
                                   );

@@ -243,8 +243,12 @@ class UserEntity {
   /// Silent placement score (`0..100`) from the Egg-Crack prologue.
   final int? placementScore;
 
-  /// Optional custom nickname given by the user to their hatched buddy.
+  /// Optional custom nickname given by the user to their hatched buddy
+  /// (legacy single-string field retained for backward compatibility).
   final String? buddyNickname;
+
+  /// Per-buddy custom nicknames keyed by mascot ID (e.g. `{'vowl_prime': 'Bro'}`).
+  final Map<String, String> buddyNicknames;
 
   // ---------------------------------------------------------------------------
   // Slim Leaderboard Cache Summaries (used when dailyXpHistory / completedLevels
@@ -328,6 +332,7 @@ class UserEntity {
     this.skillTier,
     this.placementScore,
     this.buddyNickname,
+    this.buddyNicknames = const {},
     this.cachedWeeklyExp,
     this.cachedPreviousWeeklyExp,
     this.cachedWeeklyExpWeekKey,
@@ -352,6 +357,48 @@ class UserEntity {
       };
     }
     return const {};
+  }
+
+  /// Returns the custom nickname saved for [mascotId] (or active [vowlMascot]
+  /// when omitted), falling back to legacy [buddyNickname] only for the active
+  /// mascot when per-buddy [buddyNicknames] has not yet been populated.
+  String? getBuddyNickname([String? mascotId]) {
+    final targetKey = VowlAssets.resolveMascotKey(mascotId ?? vowlMascot);
+    final perBuddy = buddyNicknames[targetKey]?.trim();
+    if (perBuddy != null && perBuddy.isNotEmpty) return perBuddy;
+    final activeKey = VowlAssets.resolveMascotKey(vowlMascot);
+    if (buddyNicknames.isEmpty && targetKey == activeKey) {
+      final legacy = buddyNickname?.trim();
+      if (legacy != null && legacy.isNotEmpty) return legacy;
+    }
+    return null;
+  }
+
+  /// Returns a new unmodifiable [buddyNicknames] map updated for [mascotId]
+  /// (or active [vowlMascot]). Preserves legacy [buddyNickname] under the active
+  /// buddy before modifying another buddy. When [nickname] is null/empty or
+  /// equals the species default, removes that buddy's entry to restore default.
+  Map<String, String> updatedBuddyNicknames({
+    String? mascotId,
+    required String? nickname,
+  }) {
+    final targetKey = VowlAssets.resolveMascotKey(mascotId ?? vowlMascot);
+    final activeKey = VowlAssets.resolveMascotKey(vowlMascot);
+    final next = Map<String, String>.from(buddyNicknames);
+    if (next.isEmpty) {
+      final legacy = buddyNickname?.trim();
+      if (legacy != null && legacy.isNotEmpty && targetKey != activeKey) {
+        next[activeKey] = legacy;
+      }
+    }
+    final cleaned = nickname?.trim();
+    final defaultName = VowlAssets.getMascotName(targetKey);
+    if (cleaned == null || cleaned.isEmpty || cleaned == defaultName) {
+      next.remove(targetKey);
+    } else {
+      next[targetKey] = cleaned;
+    }
+    return Map<String, String>.unmodifiable(next);
   }
 
   /// Total number of individual game levels completed.
@@ -681,6 +728,7 @@ class UserEntity {
     int? duelWins,
     int? duelLosses,
     bool? hasCompletedWelcomeSetup,
+    Map<String, String>? buddyNicknames,
 
     // Nullable fields use Object? + _absent sentinel so callers can pass null
     // explicitly to clear the value, or omit entirely to preserve existing.
@@ -763,6 +811,7 @@ class UserEntity {
       duelLosses: duelLosses ?? this.duelLosses,
       hasCompletedWelcomeSetup:
           hasCompletedWelcomeSetup ?? this.hasCompletedWelcomeSetup,
+      buddyNicknames: buddyNicknames ?? this.buddyNicknames,
       // Nullable: sentinel pattern — explicit null clears; absent preserves.
       displayName: identical(displayName, _absent)
           ? this.displayName
@@ -926,6 +975,7 @@ class UserEntity {
         other.skillTier == skillTier &&
         other.placementScore == placementScore &&
         other.buddyNickname == buddyNickname &&
+        _mapEq.equals(other.buddyNicknames, buddyNicknames) &&
         other.cachedWeeklyExp == cachedWeeklyExp &&
         other.cachedPreviousWeeklyExp == cachedPreviousWeeklyExp &&
         other.cachedWeeklyExpWeekKey == cachedWeeklyExpWeekKey &&
@@ -1006,6 +1056,7 @@ class UserEntity {
       skillTier,
       placementScore,
       buddyNickname,
+      _mapEq.hash(buddyNicknames),
       cachedWeeklyExp,
       cachedPreviousWeeklyExp,
       cachedWeeklyExpWeekKey,

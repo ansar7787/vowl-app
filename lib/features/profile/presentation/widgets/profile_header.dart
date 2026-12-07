@@ -134,7 +134,7 @@ class ProfileHeader extends StatelessWidget {
         .toUpperCase();
     final mascotName = VowlAssets.resolveBuddyDisplayName(
       user.vowlMascot,
-      customNickname: user.buddyNickname,
+      customNickname: user.getBuddyNickname(user.vowlMascot),
       context: context,
     ).toUpperCase();
     final buddyLabel = context.tr(

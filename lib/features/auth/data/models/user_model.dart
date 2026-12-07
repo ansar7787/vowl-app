@@ -95,6 +95,7 @@ class UserModel extends UserEntity {
     super.skillTier,
     super.placementScore,
     super.buddyNickname,
+    super.buddyNicknames = const {},
     super.cachedWeeklyExp,
     super.cachedPreviousWeeklyExp,
     super.cachedWeeklyExpWeekKey,
@@ -200,6 +201,7 @@ class UserModel extends UserEntity {
       skillTier: _parseOptionalString(map['skillTier']),
       placementScore: (map['placementScore'] as num?)?.toInt(),
       buddyNickname: _parseOptionalString(map['buddyNickname']),
+      buddyNicknames: _parseBuddyNicknames(map),
       cachedWeeklyExp: (map['weeklyXp'] as num?)?.toInt(),
       cachedPreviousWeeklyExp: (map['previousWeeklyExp'] as num?)?.toInt(),
       cachedWeeklyExpWeekKey: _parseOptionalString(map['weeklyExpWeekKey']),
@@ -287,6 +289,7 @@ class UserModel extends UserEntity {
       skillTier: entity.skillTier,
       placementScore: entity.placementScore,
       buddyNickname: entity.buddyNickname,
+      buddyNicknames: entity.buddyNicknames,
       cachedWeeklyExp: entity.cachedWeeklyExp,
       cachedPreviousWeeklyExp: entity.cachedPreviousWeeklyExp,
       cachedWeeklyExpWeekKey: entity.cachedWeeklyExpWeekKey,
@@ -387,6 +390,7 @@ class UserModel extends UserEntity {
       'skillTier': skillTier,
       'placementScore': placementScore,
       'buddyNickname': buddyNickname,
+      'buddyNicknames': buddyNicknames,
     };
   }
 
@@ -453,6 +457,7 @@ class UserModel extends UserEntity {
     int? duelWins,
     int? duelLosses,
     bool? hasCompletedWelcomeSetup,
+    Map<String, String>? buddyNicknames,
     // Nullable sentinel fields
     Object? displayName = _absent,
     Object? photoUrl = _absent,
@@ -599,6 +604,7 @@ class UserModel extends UserEntity {
       buddyNickname: identical(buddyNickname, _absent)
           ? this.buddyNickname
           : buddyNickname as String?,
+      buddyNicknames: buddyNicknames ?? this.buddyNicknames,
       cachedWeeklyExp: identical(cachedWeeklyExp, _absent)
           ? this.cachedWeeklyExp
           : cachedWeeklyExp as int?,
@@ -618,6 +624,37 @@ class UserModel extends UserEntity {
     if (value is! String) return null;
     final trimmed = value.trim();
     return trimmed.isEmpty ? null : trimmed;
+  }
+
+  static Map<String, String> _parseBuddyNicknames(Map<String, dynamic> map) {
+    final parsed = <String, String>{};
+    final rawMap = map['buddyNicknames'];
+    if (rawMap is Map) {
+      for (final entry in rawMap.entries) {
+        final key = entry.key?.toString().trim();
+        final value = entry.value is String
+            ? (entry.value as String).trim()
+            : null;
+        if (key != null &&
+            VowlAssets.mascotMap.containsKey(key) &&
+            value != null &&
+            value.isNotEmpty) {
+          parsed[key] = value;
+        }
+      }
+    }
+    // Migrate legacy scalar buddyNickname to its active mascot when the map
+    // field does not yet exist on the document.
+    if (!map.containsKey('buddyNicknames')) {
+      final legacy = _parseOptionalString(map['buddyNickname']);
+      if (legacy != null) {
+        final activeKey = VowlAssets.resolveMascotKey(
+          map['vowlMascot'] as String?,
+        );
+        parsed.putIfAbsent(activeKey, () => legacy);
+      }
+    }
+    return Map<String, String>.unmodifiable(parsed);
   }
 
   // ---------------------------------------------------------------------------

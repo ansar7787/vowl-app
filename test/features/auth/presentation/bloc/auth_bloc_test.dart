@@ -803,5 +803,52 @@ void main() {
         verify(() => mockUpdateUser(any())).called(1);
       },
     );
+
+    blocTest<AuthBloc, AuthState>(
+      'AuthUpdateUserPreferencesRequested manages per-buddy custom nicknames and reset independently',
+      build: () => bloc,
+      seed: () => AuthState.authenticated(
+        tUser.copyWith(vowlMascot: 'vowl_prime'),
+      ),
+      act: (bloc) async {
+        bloc.add(
+          const AuthUpdateUserPreferencesRequested(
+            buddyNickname: 'Bro',
+            buddyNicknameTargetMascotId: 'vowl_prime',
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        bloc.add(
+          const AuthUpdateUserPreferencesRequested(
+            buddyNickname: 'Nila',
+            buddyNicknameTargetMascotId: 'crystal_swan',
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        bloc.add(
+          const AuthUpdateUserPreferencesRequested(
+            clearBuddyNickname: true,
+            buddyNicknameTargetMascotId: 'vowl_prime',
+          ),
+        );
+      },
+      expect: () => [
+        isA<AuthState>().having(
+          (s) => s.user?.buddyNicknames,
+          'renamed Ollie',
+          const {'vowl_prime': 'Bro'},
+        ),
+        isA<AuthState>().having(
+          (s) => s.user?.buddyNicknames,
+          'renamed Luna too',
+          const {'vowl_prime': 'Bro', 'crystal_swan': 'Nila'},
+        ),
+        isA<AuthState>().having(
+          (s) => s.user?.buddyNicknames,
+          'reset Ollie only',
+          const {'crystal_swan': 'Nila'},
+        ),
+      ],
+    );
   });
 }

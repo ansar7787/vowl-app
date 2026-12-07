@@ -562,7 +562,7 @@ class HomeShimmerLoading extends StatelessWidget {
             ShimmerLoading.rounded(height: 70.h, borderRadius: 22),
             SizedBox(height: 14.h),
 
-            // 3. 4-Card Unified Stats Row Shimmer (Streak | Coins | Badges | Rank)
+            // 3. 4-Card Unified Stats Row Shimmer (Streak | Coins | Buddy | Rank)
             Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
@@ -595,8 +595,8 @@ class HomeShimmerLoading extends StatelessWidget {
                   SizedBox(width: 4.w),
                   Expanded(
                     child: _buildStatTileSkeleton(
-                      valueWidth: 22.w,
-                      labelWidth: 38.w,
+                      valueWidth: 38.w,
+                      labelWidth: 32.w,
                       isDark: isDark,
                       isMidnight: isMidnight,
                     ),

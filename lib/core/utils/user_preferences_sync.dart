@@ -34,7 +34,8 @@ class UserPreferencesSync {
         user.translationTargetLang != null ||
         user.ttsVoicePreset != null ||
         user.skillTier != null ||
-        user.buddyNickname != null;
+        user.buddyNickname != null ||
+        user.buddyNicknames.isNotEmpty;
   }
 
   /// Applies [user]'s remote learning preferences locally without writing back
@@ -182,7 +183,7 @@ class UserPreferencesSync {
   }
 
   /// Syncs a custom buddy nickname update to Firestore for authenticated users.
-  static void syncBuddyNickname(String? buddyNickname) {
+  static void syncBuddyNickname(String? buddyNickname, {String? mascotId}) {
     final authBloc = _activeAuthBlocOrNull();
     if (authBloc == null) return;
     if (authBloc.state.status != AuthStatus.authenticated ||
@@ -194,6 +195,7 @@ class UserPreferencesSync {
         AuthUpdateUserPreferencesRequested(
           buddyNickname: buddyNickname,
           clearBuddyNickname: buddyNickname == null,
+          buddyNicknameTargetMascotId: mascotId,
         ),
       );
     } catch (_) {}

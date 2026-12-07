@@ -136,7 +136,8 @@ class MascotMessageHelper {
     String? resolvedNickname = customNickname;
     if (resolvedNickname == null) {
       try {
-        resolvedNickname = context.read<AuthBloc>().state.user?.buddyNickname;
+        resolvedNickname =
+            context.read<AuthBloc>().state.user?.getBuddyNickname(mascotId);
       } catch (_) {}
     }
     final mascotName = VowlAssets.resolveBuddyDisplayName(

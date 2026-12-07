@@ -4,6 +4,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -23,7 +25,7 @@ import 'package:vowl/features/leaderboard/presentation/pages/leaderboard_screen.
 /// cockpit cluster with accessible typography (>= 10.5sp):
 /// - 🔥 Streak: Current consecutive days of practice. Routes to [AppRouter.streakRoute].
 /// - 💰 Coins: Current wallet economy balance. Routes to [AppRouter.questCoinsRoute].
-/// - 🏆 Badges: Total unlocked achievements count. Routes to [AppRouter.trophyRoomRoute].
+/// - 🦉 Buddy: Active companion mascot avatar and name. Routes to [AppRouter.vowlMascotRoute].
 /// - 🌐 Rank: Global leaderboard standing position. Routes to [AppRouter.leaderboardRoute].
 class UnifiedStatsRow extends StatelessWidget {
   /// Current authenticated [user] entity. May be null in shimmer mode.
@@ -35,6 +37,9 @@ class UnifiedStatsRow extends StatelessWidget {
   /// Whether the entire 4-card stats row is in a loading/shimmer state.
   final bool isLoading;
 
+  /// Whether the active buddy tile is currently fetching/refreshing.
+  final bool isBuddyLoading;
+
   /// Whether leaderboard rank calculation is currently in flight.
   final bool isRankLoading;
 
@@ -44,6 +49,7 @@ class UnifiedStatsRow extends StatelessWidget {
     required UserEntity this.user,
     this.globalRank,
     this.isLoading = false,
+    this.isBuddyLoading = false,
     this.isRankLoading = false,
   });
 
@@ -52,6 +58,7 @@ class UnifiedStatsRow extends StatelessWidget {
     : user = null,
       globalRank = null,
       isLoading = true,
+      isBuddyLoading = true,
       isRankLoading = true;
 
   @override
@@ -64,6 +71,12 @@ class UnifiedStatsRow extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final activeMascotId = VowlAssets.resolveMascotKey(currentUser.vowlMascot);
+    final activeBuddyName = VowlAssets.resolveBuddyDisplayName(
+      activeMascotId,
+      customNickname: currentUser.getBuddyNickname(activeMascotId),
+      context: context,
+    );
 
     final shelfWidget = RepaintBoundary(
       child: Container(
@@ -114,14 +127,21 @@ class UnifiedStatsRow extends StatelessWidget {
             Expanded(
               child: _buildTelemetryTile(
                 context,
-                label: context.tr('home.badges', fallback: 'BADGES'),
-                value: '${currentUser.badges.length}',
-                icon: Icons.emoji_events_rounded,
-                color: isDark
-                    ? AppColors.goldLight
-                    : AppColors.goldSolid,
-                haloColor: AppColors.goldSolid,
-                route: AppRouter.trophyRoomRoute,
+                label: context.tr(
+                  'profile.mascot_buddy',
+                  fallback: 'BUDDY',
+                ),
+                value: activeBuddyName,
+                iconWidget: BuddyAvatar(
+                  buddyKey: activeMascotId,
+                  emotion: 'happy',
+                  equipped: currentUser.effectiveEquippedAccessories,
+                  size: 23.r,
+                ),
+                haloColor: AppColors.violet500,
+                route: AppRouter.vowlMascotRoute,
+                isLoadingValue: isBuddyLoading,
+                shimmerValueWidth: 38.w,
               ),
             ),
             SizedBox(width: 4.w),
@@ -162,23 +182,40 @@ class UnifiedStatsRow extends StatelessWidget {
     BuildContext context, {
     required String label,
     required String value,
-    required IconData icon,
-    required Color color,
+    IconData? icon,
+    Widget? iconWidget,
+    Color? color,
     required Color haloColor,
     required String route,
     Object? extra,
     bool isLoadingValue = false,
+    double? shimmerValueWidth,
   }) {
+    assert(icon != null || iconWidget != null);
     final tokens = context.tokens;
     final isDark = context.isDark;
     final isMidnight = context.isMidnight;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
+    final Widget badgeIcon = (isLoadingValue && iconWidget != null)
+        ? ShimmerLoading.circular(width: 30.r, height: 30.r)
+        : Container(
+            width: 30.r,
+            height: 30.r,
+            decoration: BoxDecoration(
+              color: haloColor.withValues(alpha: isDark ? 0.16 : 0.10),
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: iconWidget ?? Icon(icon, color: color, size: 15.r),
+            ),
+          );
+
     final valueWidget = isLoadingValue
         ? Padding(
             padding: EdgeInsets.symmetric(vertical: 2.h),
             child: ShimmerLoading.rounded(
-              width: 28.w,
+              width: shimmerValueWidth ?? 28.w,
               height: 14.h,
               borderRadius: 4.r,
             ),
@@ -195,13 +232,13 @@ class UnifiedStatsRow extends StatelessWidget {
               height: 1.1,
             ),
             maxLines: 1,
-            minFontSize: 11,
+            minFontSize: 9,
             overflow: TextOverflow.ellipsis,
           );
 
     return Semantics(
       button: true,
-      label: '$label: $value',
+      label: isLoadingValue ? label : '$label: $value',
       child: ScaleButton(
         onTap: () {
           try {
@@ -232,26 +269,21 @@ class UnifiedStatsRow extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Inset circular halo with solid authentic brand tint
-                Container(
-                  width: 30.r,
-                  height: 30.r,
-                  decoration: BoxDecoration(
-                    color: haloColor.withValues(alpha: isDark ? 0.16 : 0.10),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: Icon(icon, color: color, size: 15.r),
-                  ),
-                ),
+                // Inset circular halo (shimmers when custom avatar data is loading)
+                badgeIcon,
                 SizedBox(height: 6.h),
 
-                // Metric numeric value
-                AnimatedSwitcher(
-                  duration: reduceMotion
-                      ? Duration.zero
-                      : const Duration(milliseconds: 250),
-                  child: valueWidget,
+                // Metric numeric or companion name value (fixed box keeps all 4 tiles level)
+                SizedBox(
+                  height: 20.h,
+                  child: Center(
+                    child: AnimatedSwitcher(
+                      duration: reduceMotion
+                          ? Duration.zero
+                          : const Duration(milliseconds: 250),
+                      child: valueWidget,
+                    ),
+                  ),
                 ),
                 SizedBox(height: 2.h),
 

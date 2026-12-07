@@ -236,5 +236,35 @@ void main() {
         expect(model.previousWeeklyExp, 275);
       },
     );
+
+    test(
+      'migrates legacy scalar buddyNickname to active mascot and round-trips buddyNicknames',
+      () {
+        final migrated = UserModel.fromMap({
+          'email': 'buddy@vowl.app',
+          'vowlMascot': 'crystal_swan',
+          'buddyNickname': 'Nila',
+        }, 'u1');
+
+        expect(migrated.buddyNicknames, equals({'crystal_swan': 'Nila'}));
+        expect(migrated.getBuddyNickname('crystal_swan'), 'Nila');
+        expect(migrated.getBuddyNickname('vowl_prime'), isNull);
+
+        final roundTripped = UserModel.fromMap({
+          'email': 'buddy@vowl.app',
+          'vowlMascot': 'vowl_prime',
+          'buddyNickname': 'Stale',
+          'buddyNicknames': {'vowl_prime': 'Bro', 'crystal_swan': 'Nila'},
+        }, 'u2');
+        expect(
+          roundTripped.buddyNicknames,
+          equals({'vowl_prime': 'Bro', 'crystal_swan': 'Nila'}),
+        );
+        expect(
+          roundTripped.toMap()['buddyNicknames'],
+          equals({'vowl_prime': 'Bro', 'crystal_swan': 'Nila'}),
+        );
+      },
+    );
   });
 }

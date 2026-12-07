@@ -416,7 +416,7 @@ class HomeHeroHeader extends StatelessWidget {
     final equipped = user.effectiveEquippedAccessories;
     final mascotName = VowlAssets.resolveBuddyDisplayName(
       mascotId,
-      customNickname: user.buddyNickname,
+      customNickname: user.getBuddyNickname(mascotId),
       context: context,
     );
     final accessoryNames = equipped.values

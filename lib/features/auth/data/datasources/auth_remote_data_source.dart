@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:google_sign_in/google_sign_in.dart' as gsignin;
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/core/utils/coin_ledger_helper.dart';
@@ -190,6 +191,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final buddyNick = hasPrologue
         ? PreAuthOnboardingCache.buddyNicknameCached
         : null;
+    final buddyNicknames = (buddyNick != null && buddyNick.trim().isNotEmpty)
+        ? <String, String>{
+            VowlAssets.resolveMascotKey(matchedMascot): buddyNick.trim(),
+          }
+        : const <String, String>{};
     final coinHistory = starterCoins > 0
         ? CoinLedgerHelper.recordEntry(
             const [],
@@ -216,7 +222,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       dailyXpHistory: const {},
       recentActivities: const [],
       vowlMascot: matchedMascot,
-      buddyNickname: buddyNick,
+      buddyNickname: null,
+      buddyNicknames: buddyNicknames,
       skillTier: tier?.id,
       placementScore: hasPrologue
           ? PreAuthOnboardingCache.placementScoreCached

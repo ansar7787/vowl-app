@@ -630,20 +630,22 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     UserEntity user,
   ) async {
     final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
+    final currentCustom = user.getBuddyNickname(buddyKey);
     final result = await BuddyRenameDialog.show(
       context,
       mascotId: buddyKey,
-      currentNickname: user.buddyNickname,
+      currentNickname: currentCustom,
     );
     if (result == null || !context.mounted) return;
 
     final nextNickname = result.customNickname;
-    if (nextNickname == user.buddyNickname) return;
+    if (nextNickname == currentCustom) return;
 
     context.read<AuthBloc>().add(
       AuthUpdateUserPreferencesRequested(
         buddyNickname: nextNickname,
         clearBuddyNickname: nextNickname == null,
+        buddyNicknameTargetMascotId: buddyKey,
       ),
     );
     try {
@@ -675,7 +677,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
     final buddyName = VowlAssets.resolveBuddyDisplayName(
       buddyKey,
-      customNickname: user.buddyNickname,
+      customNickname: user.getBuddyNickname(buddyKey),
       context: context,
     );
     final buddyTrait = VowlAssets.getMascotTrait(buddyKey, context: context);
@@ -1110,13 +1112,11 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                   final isSelected =
                       user.vowlMascot == id ||
                       (user.vowlMascot == null && id == 'vowl_prime');
-                  final name = isSelected
-                      ? VowlAssets.resolveBuddyDisplayName(
-                          id,
-                          customNickname: user.buddyNickname,
-                          context: context,
-                        )
-                      : VowlAssets.mascotNames[id]!;
+                  final name = VowlAssets.resolveBuddyDisplayName(
+                    id,
+                    customNickname: user.getBuddyNickname(id),
+                    context: context,
+                  );
                   final isOwned = user.vowlOwnedMascots.contains(id);
                   final price = VowlAssets.getMascotPrice(id);
 
@@ -1699,7 +1699,7 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
     final mascotName = VowlAssets.resolveBuddyDisplayName(
       buddyKey,
-      customNickname: user.buddyNickname,
+      customNickname: user.getBuddyNickname(buddyKey),
       context: context,
     ).toUpperCase();
     final trait = VowlAssets.getMascotTrait(buddyKey, context: context);

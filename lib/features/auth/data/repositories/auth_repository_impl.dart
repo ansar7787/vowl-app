@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/error/failures.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/utils/auth_verification_helper.dart';
 import 'package:vowl/core/utils/coin_ledger_helper.dart';
 import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
@@ -637,11 +638,24 @@ class AuthRepositoryImpl
               isEarned: true,
               params: {if (capturedTier != null) 'tier': capturedTier.id},
             );
+            final nextMascot = model.vowlMascot ?? capturedMascot;
+            final healedBuddyNicknames = Map<String, String>.from(
+              model.buddyNicknames,
+            );
+            if (healedBuddyNicknames.isEmpty &&
+                capturedBuddyNick != null &&
+                capturedBuddyNick.trim().isNotEmpty) {
+              healedBuddyNicknames[VowlAssets.resolveMascotKey(nextMascot)] =
+                  capturedBuddyNick.trim();
+            }
             model = model.copyWith(
               coins: eligibleStarterCoins,
               coinHistory: healedHistory,
-              vowlMascot: model.vowlMascot ?? capturedMascot,
+              vowlMascot: nextMascot,
               buddyNickname: model.buddyNickname ?? capturedBuddyNick,
+              buddyNicknames: Map<String, String>.unmodifiable(
+                healedBuddyNicknames,
+              ),
               skillTier: model.skillTier ?? capturedTier?.id,
               placementScore: model.placementScore ?? capturedScore,
               hasCompletedWelcomeSetup:
@@ -654,6 +668,8 @@ class AuthRepositoryImpl
                 if (model.vowlMascot != null) 'vowlMascot': model.vowlMascot,
                 if (model.buddyNickname != null)
                   'buddyNickname': model.buddyNickname,
+                if (model.buddyNicknames.isNotEmpty)
+                  'buddyNicknames': model.buddyNicknames,
                 if (model.skillTier != null) 'skillTier': model.skillTier,
                 if (model.placementScore != null)
                   'placementScore': model.placementScore,
@@ -667,6 +683,15 @@ class AuthRepositoryImpl
           }
 
           final hasPrologue = isNewUser && capturedHasPrologue;
+          final fallbackBuddyNicknames =
+              (hasPrologue &&
+                  capturedBuddyNick != null &&
+                  capturedBuddyNick.trim().isNotEmpty)
+              ? <String, String>{
+                  VowlAssets.resolveMascotKey(capturedMascot):
+                      capturedBuddyNick.trim(),
+                }
+              : const <String, String>{};
           model ??= UserModel(
             id: activeUser.uid,
             email: activeUser.email ?? '',
@@ -680,7 +705,8 @@ class AuthRepositoryImpl
             coins: eligibleStarterCoins,
             coinHistory: fallbackCoinHistory,
             vowlMascot: hasPrologue ? capturedMascot : null,
-            buddyNickname: hasPrologue ? capturedBuddyNick : null,
+            buddyNickname: null,
+            buddyNicknames: fallbackBuddyNicknames,
             skillTier: hasPrologue ? capturedTier?.id : null,
             placementScore: hasPrologue ? capturedScore : null,
             hasCompletedWelcomeSetup: capturedSetupDone,

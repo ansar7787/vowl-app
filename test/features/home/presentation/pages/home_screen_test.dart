@@ -218,6 +218,13 @@ void main() {
               },
             ),
             GoRoute(
+              path: AppRouter.vowlMascotRoute,
+              builder: (context, state) {
+                navigatedRoutes.add(AppRouter.vowlMascotRoute);
+                return const Scaffold(body: Text('Vowl Nest'));
+              },
+            ),
+            GoRoute(
               path: '/trophy-room',
               builder: (context, state) {
                 navigatedRoutes.add('/trophy-room');
@@ -480,7 +487,7 @@ void main() {
 
   group('Group 4: Unified Stats Row', () {
     testWidgets(
-      'renders all 4 stat tiles with streak, coins, badges, and rank',
+      'renders all 4 stat tiles with streak, coins, buddy, and rank',
       (tester) async {
         await pumpHomeScreen(tester);
 
@@ -493,7 +500,13 @@ void main() {
           ),
           findsOneWidget,
         ); // Coins in UnifiedStatsRow
-        expect(find.text('2'), findsWidgets); // Badges count
+        expect(
+          find.descendant(
+            of: find.byType(UnifiedStatsRow),
+            matching: find.text('BUDDY'),
+          ),
+          findsOneWidget,
+        );
         expect(find.text('#1'), findsWidgets); // Global rank from mock repo
       },
     );
@@ -520,15 +533,15 @@ void main() {
       expect(navigatedRoutes, contains(AppRouter.questCoinsRoute));
     });
 
-    testWidgets('tapping badges stat tile navigates to /trophy-room', (
+    testWidgets('tapping buddy stat tile navigates to /vowl-mascot', (
       tester,
     ) async {
       await pumpHomeScreen(tester);
 
-      await tester.tap(find.text('BADGES'));
+      await tester.tap(find.text('BUDDY'));
       await tester.pumpAndSettle();
 
-      expect(navigatedRoutes, contains('/trophy-room'));
+      expect(navigatedRoutes, contains(AppRouter.vowlMascotRoute));
     });
 
     testWidgets('tapping global rank stat tile navigates to /leaderboard', (

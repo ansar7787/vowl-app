@@ -108,7 +108,7 @@ class SpeakingBaseLayout extends StatelessWidget {
     final buddyInfo = context.select<AuthBloc, ({String id, String? nickname})>(
       (bloc) => (
         id: bloc.state.user?.vowlMascot ?? 'vowl_prime',
-        nickname: bloc.state.user?.buddyNickname,
+        nickname: bloc.state.user?.getBuddyNickname(),
       ),
     );
     final mascotId = buddyInfo.id;

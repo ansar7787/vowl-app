@@ -221,7 +221,7 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
           if (mounted && _buddyMessage == null) {
             final mascotName = VowlAssets.resolveBuddyDisplayName(
               user.vowlMascot,
-              customNickname: user.buddyNickname,
+              customNickname: user.getBuddyNickname(user.vowlMascot),
               context: context,
             );
             _buddyMessage = context.tr(

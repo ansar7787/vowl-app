@@ -76,7 +76,7 @@ class BuddyAvatar extends StatelessWidget {
       width: size,
       height: size,
       fit: BoxFit.contain,
-      placeholderBuilder: (_) => size >= 28
+      placeholderBuilder: (_) => size >= 18
           ? ShimmerLoading.circular(width: size, height: size)
           : SizedBox(
               width: size,

@@ -889,9 +889,33 @@ void main() {
             const AuthUpdateUserPreferencesRequested(
               buddyNickname: 'Skywing',
               clearBuddyNickname: false,
+              buddyNicknameTargetMascotId: 'vowl_prime',
             ),
           ),
         ).called(1);
+      },
+    );
+
+    testWidgets(
+      'per-buddy custom names remain isolated per buddy in Vowl Nest grid',
+      (tester) async {
+        when(() => mockAuthBloc.state).thenReturn(
+          AuthState.authenticated(
+            testUser.copyWith(
+              vowlMascot: 'crystal_swan',
+              vowlOwnedMascots: const ['vowl_prime', 'crystal_swan', 'neon_parrot'],
+              buddyNicknames: const {
+                'vowl_prime': 'Bro',
+                'crystal_swan': 'Nila',
+              },
+            ),
+          ),
+        );
+        await pumpMascotScreen(tester);
+
+        expect(find.text('NILA'), findsAtLeastNWidgets(2));
+        expect(find.text('BRO'), findsOneWidget);
+        expect(find.text('RIO'), findsOneWidget);
       },
     );
 
@@ -900,7 +924,7 @@ void main() {
       (tester) async {
         when(() => mockAuthBloc.state).thenReturn(
           AuthState.authenticated(
-            testUser.copyWith(buddyNickname: 'Skywing'),
+            testUser.copyWith(buddyNicknames: const {'vowl_prime': 'Skywing'}),
           ),
         );
         await pumpMascotScreen(tester);
@@ -921,6 +945,7 @@ void main() {
             const AuthUpdateUserPreferencesRequested(
               buddyNickname: null,
               clearBuddyNickname: true,
+              buddyNicknameTargetMascotId: 'vowl_prime',
             ),
           ),
         ).called(1);

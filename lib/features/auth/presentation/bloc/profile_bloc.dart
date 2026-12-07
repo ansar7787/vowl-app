@@ -402,7 +402,22 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       return;
     }
 
-    final updatedUser = user.copyWith(vowlMascot: event.mascotId);
+    final legacyNick = user.buddyNickname?.trim();
+    final hasLegacyNick = legacyNick != null && legacyNick.isNotEmpty;
+    final nextNicknames = Map<String, String>.from(user.buddyNicknames);
+    if (hasLegacyNick) {
+      nextNicknames.putIfAbsent(
+        VowlAssets.resolveMascotKey(user.vowlMascot),
+        () => legacyNick,
+      );
+    }
+    final updatedUser = hasLegacyNick
+        ? user.copyWith(
+            vowlMascot: event.mascotId,
+            buddyNickname: null,
+            buddyNicknames: Map<String, String>.unmodifiable(nextNicknames),
+          )
+        : user.copyWith(vowlMascot: event.mascotId);
     final result = await updateUser(UpdateUserParams(user: updatedUser));
     result.fold(
       (failure) => emit(

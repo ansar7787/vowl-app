@@ -198,7 +198,7 @@ class _ModernMapNodeState extends State<ModernMapNode> {
           _buddyMessageTimer?.cancel();
           final mascotName = VowlAssets.resolveBuddyDisplayName(
             mascotId,
-            customNickname: user?.buddyNickname,
+            customNickname: user?.getBuddyNickname(mascotId),
             context: context,
           );
 

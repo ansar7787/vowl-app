@@ -292,7 +292,10 @@ class _HatchingPageState extends State<HatchingPage> {
     final customToSave = result.customNickname;
     await PreAuthOnboardingCache.saveBuddyNickname(customToSave);
     if (mounted && _checkAuthenticated(context)) {
-      UserPreferencesSync.syncBuddyNickname(customToSave);
+      UserPreferencesSync.syncBuddyNickname(
+        customToSave,
+        mascotId: _matchedMascotId,
+      );
     }
     if (!mounted) return;
     setState(() {

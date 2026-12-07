@@ -219,5 +219,37 @@ void main() {
       );
       expect(updated.isPhaseCompleted('flashcards', 1, 'test'), isTrue);
     });
+
+    test('resolves and updates per-buddy nicknames without bleeding across buddies', () {
+      const legacyUser = UserEntity(
+        id: 'legacy',
+        email: 'legacy@vowl.app',
+        vowlMascot: 'vowl_prime',
+        buddyNickname: 'Bro',
+      );
+      expect(legacyUser.getBuddyNickname('vowl_prime'), 'Bro');
+      expect(legacyUser.getBuddyNickname('crystal_swan'), isNull);
+
+      final renamedSwan = legacyUser.updatedBuddyNicknames(
+        mascotId: 'crystal_swan',
+        nickname: 'Nila',
+      );
+      expect(renamedSwan, equals({'vowl_prime': 'Bro', 'crystal_swan': 'Nila'}));
+
+      final multiUser = legacyUser.copyWith(
+        vowlMascot: 'crystal_swan',
+        buddyNickname: null,
+        buddyNicknames: renamedSwan,
+      );
+      expect(multiUser.getBuddyNickname('vowl_prime'), 'Bro');
+      expect(multiUser.getBuddyNickname('crystal_swan'), 'Nila');
+      expect(multiUser.getBuddyNickname('neon_parrot'), isNull);
+
+      final resetOllie = multiUser.updatedBuddyNicknames(
+        mascotId: 'vowl_prime',
+        nickname: null,
+      );
+      expect(resetOllie, equals({'crystal_swan': 'Nila'}));
+    });
   });
 }

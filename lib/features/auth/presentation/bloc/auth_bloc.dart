@@ -210,6 +210,7 @@ class AuthUpdateUserPreferencesRequested extends AuthEvent {
   final int? placementScore;
   final String? buddyNickname;
   final bool clearBuddyNickname;
+  final String? buddyNicknameTargetMascotId;
   final String? vowlMascot;
   final int starterCoins;
 
@@ -222,6 +223,7 @@ class AuthUpdateUserPreferencesRequested extends AuthEvent {
     this.placementScore,
     this.buddyNickname,
     this.clearBuddyNickname = false,
+    this.buddyNicknameTargetMascotId,
     this.vowlMascot,
     this.starterCoins = 0,
   });
@@ -236,6 +238,7 @@ class AuthUpdateUserPreferencesRequested extends AuthEvent {
     placementScore,
     buddyNickname,
     clearBuddyNickname,
+    buddyNicknameTargetMascotId,
     vowlMascot,
     starterCoins,
   ];
@@ -938,6 +941,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
               remoteUser.buddyNickname!.trim().isNotEmpty)
           ? remoteUser.buddyNickname
           : currentUser.buddyNickname,
+      buddyNicknames: remoteUser.buddyNicknames.isNotEmpty
+          ? remoteUser.buddyNicknames
+          : (!remoteUser.hasCompletedWelcomeSetup
+                ? currentUser.buddyNicknames
+                : remoteUser.buddyNicknames),
       vowlMascot:
           (remoteUser.vowlMascot != null &&
               remoteUser.vowlMascot!.trim().isNotEmpty)
@@ -1357,10 +1365,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final nextSkillTier = event.skillTier ?? currentUser.skillTier;
     final nextPlacementScore =
         event.placementScore ?? currentUser.placementScore;
-    final nextBuddyNickname = event.clearBuddyNickname
-        ? null
-        : (event.buddyNickname ?? currentUser.buddyNickname);
     final nextVowlMascot = event.vowlMascot ?? currentUser.vowlMascot;
+    final hasNicknameUpdate =
+        event.clearBuddyNickname || event.buddyNickname != null;
+    final nextBuddyNicknames = hasNicknameUpdate
+        ? currentUser.updatedBuddyNicknames(
+            mascotId: event.buddyNicknameTargetMascotId ?? nextVowlMascot,
+            nickname: event.clearBuddyNickname ? null : event.buddyNickname,
+          )
+        : currentUser.buddyNicknames;
+    final nextBuddyNickname = hasNicknameUpdate
+        ? null
+        : currentUser.buddyNickname;
     final hasStarterBonusEntry = currentUser.coinHistory.any(
       (txn) => txn['titleKey'] == 'coin_history.egg_hatch_starter_bonus',
     );
@@ -1381,6 +1397,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         nextSkillTier == currentUser.skillTier &&
         nextPlacementScore == currentUser.placementScore &&
         nextBuddyNickname == currentUser.buddyNickname &&
+        mapEquals(nextBuddyNicknames, currentUser.buddyNicknames) &&
         nextVowlMascot == currentUser.vowlMascot &&
         safeStarterCoins == 0) {
       return;
@@ -1407,6 +1424,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       skillTier: nextSkillTier,
       placementScore: nextPlacementScore,
       buddyNickname: nextBuddyNickname,
+      buddyNicknames: nextBuddyNicknames,
       vowlMascot: nextVowlMascot,
       coins: updatedCoins,
       coinHistory: updatedCoinHistory,
