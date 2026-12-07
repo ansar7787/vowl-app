@@ -503,6 +503,13 @@ void main() {
         expect(
           find.descendant(
             of: find.byType(UnifiedStatsRow),
+            matching: find.text('4/10'),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: find.byType(UnifiedStatsRow),
             matching: find.text('BUDDY'),
           ),
           findsOneWidget,

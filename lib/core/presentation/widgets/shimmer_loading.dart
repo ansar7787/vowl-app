@@ -595,7 +595,7 @@ class HomeShimmerLoading extends StatelessWidget {
                   SizedBox(width: 4.w),
                   Expanded(
                     child: _buildStatTileSkeleton(
-                      valueWidth: 38.w,
+                      valueWidth: 30.w,
                       labelWidth: 32.w,
                       isDark: isDark,
                       isMidnight: isMidnight,

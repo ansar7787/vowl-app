@@ -77,6 +77,12 @@ class UnifiedStatsRow extends StatelessWidget {
       customNickname: currentUser.getBuddyNickname(activeMascotId),
       context: context,
     );
+    final ownedBuddiesCount = currentUser.vowlOwnedMascots
+        .where(VowlAssets.mascotMap.containsKey)
+        .toSet()
+        .length;
+    final totalBuddiesCount = VowlAssets.mascotMap.length;
+    final buddyCollectionText = '$ownedBuddiesCount/$totalBuddiesCount';
 
     final shelfWidget = RepaintBoundary(
       child: Container(
@@ -131,7 +137,8 @@ class UnifiedStatsRow extends StatelessWidget {
                   'profile.mascot_buddy',
                   fallback: 'BUDDY',
                 ),
-                value: activeBuddyName,
+                value: buddyCollectionText,
+                semanticsValue: '$activeBuddyName, $buddyCollectionText',
                 iconWidget: BuddyAvatar(
                   buddyKey: activeMascotId,
                   emotion: 'happy',
@@ -141,7 +148,7 @@ class UnifiedStatsRow extends StatelessWidget {
                 haloColor: AppColors.violet500,
                 route: AppRouter.vowlMascotRoute,
                 isLoadingValue: isBuddyLoading,
-                shimmerValueWidth: 38.w,
+                shimmerValueWidth: 30.w,
               ),
             ),
             SizedBox(width: 4.w),
@@ -182,6 +189,7 @@ class UnifiedStatsRow extends StatelessWidget {
     BuildContext context, {
     required String label,
     required String value,
+    String? semanticsValue,
     IconData? icon,
     Widget? iconWidget,
     Color? color,
@@ -232,13 +240,13 @@ class UnifiedStatsRow extends StatelessWidget {
               height: 1.1,
             ),
             maxLines: 1,
-            minFontSize: 9,
+            minFontSize: 11,
             overflow: TextOverflow.ellipsis,
           );
 
     return Semantics(
       button: true,
-      label: isLoadingValue ? label : '$label: $value',
+      label: isLoadingValue ? label : '$label: ${semanticsValue ?? value}',
       child: ScaleButton(
         onTap: () {
           try {

@@ -157,7 +157,7 @@ void main() {
     // Check values
     expect(find.text('18'), findsOneWidget); // Streak
     expect(find.text('1.5k'), findsOneWidget); // Coins formatted (1500 >= 1000)
-    expect(find.text('Ollie'), findsOneWidget); // Default buddy when vowlMascot is null
+    expect(find.text('4/10'), findsOneWidget); // Default unlocked buddies count
     expect(find.byType(BuddyAvatar), findsOneWidget);
     expect(find.text('#4'), findsOneWidget); // Global Rank
 
@@ -168,19 +168,29 @@ void main() {
     expect(find.text('Rank'), findsOneWidget);
   });
 
-  testWidgets('renders selected buddy custom nickname in buddy bento', (
+  testWidgets('renders deduplicated unlocked buddies count with selected mascot', (
     tester,
   ) async {
     final customUser = testUser.copyWith(
       vowlMascot: 'crystal_swan',
-      buddyNicknames: const {'vowl_prime': 'Bro', 'crystal_swan': 'Nila'},
+      buddyNicknames: const {'crystal_swan': 'Nila'},
+      vowlOwnedMascots: const [
+        'vowl_prime',
+        'silver_wing',
+        'crystal_swan',
+        'neon_parrot',
+        'night_bat',
+        'night_bat',
+        'retired_legacy_pet',
+      ],
     );
     await tester.pumpWidget(createSubject(user: customUser, globalRank: 4));
     await tester.pumpAndSettle();
 
-    expect(find.text('Nila'), findsOneWidget);
-    expect(find.text('Bro'), findsNothing);
+    expect(find.text('5/10'), findsOneWidget);
     expect(find.text('BUDDY'), findsOneWidget);
+    final buddyWidget = tester.widget<BuddyAvatar>(find.byType(BuddyAvatar));
+    expect(buddyWidget.buddyKey, 'crystal_swan');
   });
 
   testWidgets('renders loading shimmer on buddy bento when isBuddyLoading is true', (
@@ -192,7 +202,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('BUDDY'), findsOneWidget);
-    expect(find.text('Ollie'), findsNothing);
+    expect(find.text('4/10'), findsNothing);
     expect(find.byType(BuddyAvatar), findsNothing);
     expect(find.byType(ShimmerLoading), findsWidgets);
   });
