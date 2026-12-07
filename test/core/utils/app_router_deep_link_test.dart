@@ -808,7 +808,8 @@ void main() {
           '${AppRouter.welcomeSetupRoute}?name=Maya',
         );
 
-        // Case 2: User completed WelcomeSetup -> EggChallenge -> Hatching -> Google Sign-In
+        // Case 2: User completed Onboarding -> WelcomeSetup -> EggChallenge -> Hatching -> Google Sign-In
+        await OnboardingService.completeOnboarding();
         await WelcomeSetupService.completeSetup();
         await PreAuthOnboardingCache.savePlacementResult(
           PlacementEngine.fromManualTier(SkillTier.advanced),
@@ -819,6 +820,155 @@ void main() {
         expect(
           AppRouter.resolvePostOAuthNewUserRoute(userName: 'Maya'),
           AppRouter.homeRoute,
+        );
+
+        // Regression: while AuthBloc finishes emitting authenticated on the frame
+        // after clear(markSyncedIfHatched: true), navigating to /home must NEVER
+        // bounce backwards to /egg-challenge or /hatching.
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.homeRoute),
+            authState: const AuthState.unauthenticated(),
+          ),
+          AppRouter.signupRoute,
+        );
+
+        // If an already-authenticated user signed in BEFORE hatching and just
+        // finished WelcomeSetupPage (so hasCompletedWelcomeSetup is true, but
+        // hasCompletedOrSyncedHatching is false and vowlMascot/progress is
+        // still empty), /egg-challenge MUST remain allowed so they can hatch!
+        await PreAuthOnboardingCache.clear();
+        final postWelcomeUnhatchedUser = AuthState.authenticated(
+          const UserEntity(
+            id: 'g-pre-hatch',
+            email: 'newbie@gmail.com',
+            displayName: 'Newbie',
+            isEmailVerified: true,
+            hasCompletedWelcomeSetup: true,
+            coins: 0,
+          ),
+        );
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.eggChallengeRoute),
+            authState: postWelcomeUnhatchedUser,
+          ),
+          isNull,
+        );
+
+        // Once they DO have a hatched mascot (or synced/completed hatching),
+        // prologue routes redirect straight to /home so EggChallenge never
+        // replays twice.
+        final hatchedUserState = AuthState.authenticated(
+          const UserEntity(
+            id: 'g-hatched',
+            email: 'maya@gmail.com',
+            displayName: 'Maya',
+            isEmailVerified: true,
+            hasCompletedWelcomeSetup: true,
+            vowlMascot: 'vowl_prime',
+            coins: 75,
+          ),
+        );
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.eggChallengeRoute),
+            authState: hatchedUserState,
+          ),
+          AppRouter.homeRoute,
+        );
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.hatchingRoute),
+            authState: hatchedUserState,
+          ),
+          AppRouter.homeRoute,
+        );
+
+        // And even before vowlMascot is populated in memory, having local
+        // synced-hatching flag true also prevents prologue replay on /egg-challenge.
+        await PreAuthOnboardingCache.savePlacementResult(
+          PlacementEngine.fromManualTier(SkillTier.intermediate),
+        );
+        await PreAuthOnboardingCache.markHatchingCompleted();
+        await PreAuthOnboardingCache.clear(markSyncedIfHatched: true);
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.eggChallengeRoute),
+            authState: postWelcomeUnhatchedUser,
+          ),
+          AppRouter.homeRoute,
+        );
+      },
+    );
+
+    test(
+      'routes signed-out and deleted-account sessions directly to /login and clears deep links during logout',
+      () async {
+        // Clear pendingDeepLink cleanly during loggingOut transition.
+        AppRouter.pendingDeepLink = '/duel/ROOM555';
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.settingsRoute),
+            authState: const AuthState.unknown().copyWith(
+              status: AuthStatus.loggingOut,
+            ),
+          ),
+          isNull,
+        );
+        expect(AppRouter.pendingDeepLink, isNull);
+
+        // After Sign Out or Account Deletion, onboarding and auth-session flags
+        // are both set while WelcomeSetup/PreAuth caches are reset.
+        await OnboardingService.completeOnboarding();
+        await OnboardingService.markAuthSessionCompleted();
+        await WelcomeSetupService.resetSetup();
+        await PreAuthOnboardingCache.clear();
+
+        for (final path in [
+          AppRouter.settingsRoute,
+          AppRouter.verifyEmailRoute,
+          AppRouter.homeRoute,
+        ]) {
+          expect(
+            AppRouter.resolveRedirectForState(
+              uri: Uri.parse(path),
+              authState: const AuthState.unauthenticated(),
+            ),
+            AppRouter.loginRoute,
+            reason: 'Unauthenticated signed-out/deleted path $path must go to /login',
+          );
+        }
+
+        // Brand-new Google / email signup initiated from /login still enters
+        // WelcomeSetup -> EggChallenge -> Hatching cleanly.
+        final fbUser = _MockFirebaseUser();
+        final metadata = _MockUserMetadata();
+        final googleInfo = _MockUserInfo();
+        final now = DateTime.now();
+
+        when(() => metadata.creationTime).thenReturn(now);
+        when(() => metadata.lastSignInTime).thenReturn(now);
+        when(() => googleInfo.providerId).thenReturn('google.com');
+        when(() => fbUser.emailVerified).thenReturn(true);
+        when(() => fbUser.providerData).thenReturn([googleInfo]);
+        when(() => fbUser.metadata).thenReturn(metadata);
+        when(() => fbUser.displayName).thenReturn('FreshStart');
+
+        expect(
+          AppRouter.resolveRedirectForState(
+            uri: Uri.parse(AppRouter.loginRoute),
+            authState: AuthState.authenticated(
+              const UserEntity(
+                id: 'fresh-1',
+                email: 'fresh@gmail.com',
+                displayName: 'FreshStart',
+                isEmailVerified: true,
+              ),
+            ),
+            firebaseUser: fbUser,
+          ),
+          '${AppRouter.welcomeSetupRoute}?name=FreshStart',
         );
       },
     );

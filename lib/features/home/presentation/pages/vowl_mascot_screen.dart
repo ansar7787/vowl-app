@@ -11,6 +11,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
+import 'package:vowl/core/presentation/widgets/buddy_rename_dialog.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
@@ -624,6 +625,41 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
     );
   }
 
+  Future<void> _openRenameBuddyDialog(
+    BuildContext context,
+    UserEntity user,
+  ) async {
+    final buddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
+    final result = await BuddyRenameDialog.show(
+      context,
+      mascotId: buddyKey,
+      currentNickname: user.buddyNickname,
+    );
+    if (result == null || !context.mounted) return;
+
+    final nextNickname = result.customNickname;
+    if (nextNickname == user.buddyNickname) return;
+
+    context.read<AuthBloc>().add(
+      AuthUpdateUserPreferencesRequested(
+        buddyNickname: nextNickname,
+        clearBuddyNickname: nextNickname == null,
+      ),
+    );
+    try {
+      await _hapticService.success();
+    } catch (_) {}
+    if (!context.mounted) return;
+    CustomSnackBar.show(
+      context: context,
+      message: context.tr(
+        'vowl_mascot.buddy_renamed_toast',
+        fallback: 'Buddy name updated!',
+      ),
+      type: CustomSnackBarType.success,
+    );
+  }
+
   // ===========================================================================
   // Wardrobe Preview Stage — Large BuddyAvatar, Mood Preview & 2x2 Slot Grid
   // ===========================================================================
@@ -806,19 +842,31 @@ class _VowlMascotScreenState extends State<VowlMascotScreen> {
                       Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              buddyName.toUpperCase(),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.w900,
-                                color: textColor,
-                                letterSpacing: 0.8,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                            child: Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    buddyName.toUpperCase(),
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 18.sp,
+                                      fontWeight: FontWeight.w900,
+                                      color: textColor,
+                                      letterSpacing: 0.8,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                SizedBox(width: 8.w),
+                                BuddyEditChip(
+                                  onTap: () =>
+                                      _openRenameBuddyDialog(context, user),
+                                ),
+                              ],
                             ),
                           ),
+                          SizedBox(width: 8.w),
                           Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: 7.w,

@@ -451,6 +451,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         await UserPreferencesSync.restoreFromUser(user);
         _restoredPrefsForUserId = user.id;
       }
+      if (!OnboardingService.hasCompletedAuthSessionCached) {
+        unawaited(OnboardingService.markAuthSessionCompleted());
+      }
       _localDataSource.cacheUser(UserModel.fromEntity(user));
       emit(AuthState.authenticated(user));
 
@@ -546,10 +549,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         'notification_card_dismissed_time',
       );
       // Onboarding is device-scoped — users should never re-see the intro
-      // carousel after sign-out; only after app uninstall/data wipe.
-      final onboardingComplete = prefs.getBool(
-        OnboardingService.prefsKeyHasSeenOnboarding,
-      );
+      // carousel after sign-out or account deletion; only after data wipe.
+      final onboardingComplete =
+          (prefs.getBool(OnboardingService.prefsKeyHasSeenOnboarding) ??
+              false) ||
+          OnboardingService.isCompletedCached;
       final voiceDiscoverySeen = isAccountDeletion
           ? null
           : prefs.getBool(VoiceDiscoveryService.prefsKeyHasSeenVoiceDiscovery);
@@ -632,15 +636,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           notificationCardDismissedTime,
         );
       }
-      if (onboardingComplete != null) {
-        await prefs.setBool(
-          OnboardingService.prefsKeyHasSeenOnboarding,
-          onboardingComplete,
-        );
+      if (onboardingComplete) {
+        await prefs.setBool(OnboardingService.prefsKeyHasSeenOnboarding, true);
         // Keep the in-memory cache in sync so the router redirect never
         // flickers to the onboarding page during this session either.
-        OnboardingService.refreshCacheFromValue(onboardingComplete);
+        OnboardingService.refreshCacheFromValue(true);
       }
+      // Preserve auth-session flag on both Sign Out and Account Deletion so
+      // AppRouter lands cleanly on /login instead of replaying WelcomeSetup.
+      await prefs.setBool(OnboardingService.prefsKeyHasCompletedAuthSession, true);
+      OnboardingService.refreshAuthSessionCacheFromValue(true);
       WelcomeSetupService.refreshCacheFromValue(false);
       if (voiceDiscoverySeen != null) {
         await prefs.setBool(

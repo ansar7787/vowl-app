@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -195,6 +197,64 @@ void main() {
         expect(PreAuthOnboardingCache.matchedMascotIdCached, 'neon_parrot');
         expect(PreAuthOnboardingCache.starterCoinsCached, 50);
         expect(PreAuthOnboardingCache.wasSkippedCached, isTrue);
+      },
+    );
+
+    testWidgets(
+      'waits for Round 3 TTS playback to finish before navigating to HatchingPage',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() => tester.view.resetPhysicalSize());
+
+        final round3SpeechCompleter = Completer<void>();
+        when(
+          () => mockTts.speak(
+            any(that: contains("I'd love to")),
+            rate: any(named: 'rate'),
+            locale: any(named: 'locale'),
+            pauseMarkers: any(named: 'pauseMarkers'),
+            forcedPreset: any(named: 'forcedPreset'),
+          ),
+        ).thenAnswer((_) => round3SpeechCompleter.future);
+
+        await tester.pumpWidget(buildHarness(userName: 'Aria'));
+        await tester.pumpAndSettle();
+
+        // Round 1
+        await tester.tap(find.text('Umbrella'));
+        await tester.pump();
+        await tester.tap(find.text('Pouring'));
+        await tester.pump(const Duration(milliseconds: 950));
+        await tester.pump(const Duration(milliseconds: 400));
+
+        // Round 2
+        await tester.tap(find.text('up!'));
+        await tester.pump();
+        await tester.tap(find.text('off!'));
+        await tester.pump(const Duration(milliseconds: 950));
+        await tester.pump(const Duration(milliseconds: 400));
+
+        // Round 3
+        await tester.tap(find.text("I'd love to,"));
+        await tester.pump();
+        await tester.tap(find.text("but I'm"));
+        await tester.pump();
+        await tester.tap(find.text('swamped today!'));
+
+        // Even past the 850ms animation delay, navigation waits for Round 3 TTS
+        await tester.pump(const Duration(milliseconds: 1100));
+        expect(find.text('HATCHING_Aria'), findsNothing);
+
+        // Once TTS finishes speaking the full phrase, route glides to HatchingPage
+        round3SpeechCompleter.complete();
+        await tester.pump();
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 60));
+        }
+
+        expect(find.text('HATCHING_Aria'), findsOneWidget);
+        expect(tester.takeException(), isNull);
       },
     );
   });

@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/buddy_rename_dialog.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -62,9 +63,8 @@ void main() {
       const ProfileBuyVowlMascotRequested('night_bat', 800),
     );
     registerFallbackValue(const ProfileEquipVowlAccessoryRequested(null));
-    registerFallbackValue(
-      const ProfileBuyVowlAccessoryRequested('scholar_cap', 250),
-    );
+    registerFallbackValue(const ProfileBuyVowlAccessoryRequested('scholar_cap', 250));
+    registerFallbackValue(const AuthUpdateUserPreferencesRequested());
 
     mockLocaleService = MockLocaleService();
     try {
@@ -865,5 +865,65 @@ void main() {
       expect(find.text('VOWL NEST'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets(
+      'BuddyEditChip in Vowl Nest renames buddy cleanly and dispatches AuthUpdateUserPreferencesRequested',
+      (tester) async {
+        await pumpMascotScreen(tester);
+
+        expect(find.byType(BuddyEditChip), findsOneWidget);
+        await tester.tap(find.byType(BuddyEditChip));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.byType(BuddyRenameDialog), findsOneWidget);
+
+        await tester.enterText(find.byType(TextField), 'Skywing');
+        await tester.pump();
+        await tester.tap(find.text('Save'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(tester.takeException(), isNull);
+        verify(
+          () => mockAuthBloc.add(
+            const AuthUpdateUserPreferencesRequested(
+              buddyNickname: 'Skywing',
+              clearBuddyNickname: false,
+            ),
+          ),
+        ).called(1);
+      },
+    );
+
+    testWidgets(
+      'BuddyRenameDialog reset button clears nickname back to species default cleanly',
+      (tester) async {
+        when(() => mockAuthBloc.state).thenReturn(
+          AuthState.authenticated(
+            testUser.copyWith(buddyNickname: 'Skywing'),
+          ),
+        );
+        await pumpMascotScreen(tester);
+
+        await tester.tap(find.byType(BuddyEditChip));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.text('Reset to Ollie'), findsOneWidget);
+
+        await tester.tap(find.text('Reset to Ollie'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(tester.takeException(), isNull);
+        verify(
+          () => mockAuthBloc.add(
+            const AuthUpdateUserPreferencesRequested(
+              buddyNickname: null,
+              clearBuddyNickname: true,
+            ),
+          ),
+        ).called(1);
+      },
+    );
   });
 }

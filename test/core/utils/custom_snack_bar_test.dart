@@ -76,6 +76,17 @@ void main() {
       final closeButtonFinder = find.byIcon(Icons.close_rounded);
       expect(closeButtonFinder, findsOneWidget);
 
+      // Verify toast card renders flat bordered chrome with zero outer shadow.
+      final cardContainer = tester
+          .widgetList<Container>(find.byType(Container))
+          .where((c) {
+            final dec = c.decoration;
+            return dec is BoxDecoration &&
+                dec.borderRadius == BorderRadius.circular(18.r);
+          })
+          .first;
+      expect((cardContainer.decoration! as BoxDecoration).boxShadow, isNull);
+
       // Tap dismiss button
       await tester.tap(closeButtonFinder);
       await tester.pump();

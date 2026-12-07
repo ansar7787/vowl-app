@@ -133,10 +133,36 @@ class _LoginViewState extends State<LoginView> {
           listenWhen: (previous, current) =>
               previous.message != current.message && current.message != null,
           listener: (context, state) {
+            final msg = state.message!;
+            final isWarning =
+                msg.contains('security') || msg.contains('cancelled');
+            final isSuccessMsg =
+                msg == 'auth.email_verification_sent' ||
+                msg == 'settings_dialogs.account_deleted_success' ||
+                msg.contains('success');
+            final isErrorMsg =
+                msg.contains('error') ||
+                msg.contains('failed') ||
+                msg.contains('unreachable') ||
+                msg.contains('invalid');
+            final snackType = isSuccessMsg
+                ? CustomSnackBarType.success
+                : (isErrorMsg ||
+                      (state.status == AuthStatus.unauthenticated &&
+                          !isWarning))
+                ? CustomSnackBarType.error
+                : isWarning
+                ? CustomSnackBarType.warning
+                : CustomSnackBarType.info;
             try {
-              Haptics.vibrate(HapticsType.success);
+              Haptics.vibrate(
+                snackType == CustomSnackBarType.success
+                    ? HapticsType.success
+                    : HapticsType.warning,
+              );
             } catch (_) {}
-            _showSnackBar(context, state.message!, CustomSnackBarType.success);
+            _showSnackBar(context, msg, snackType);
+            context.read<AuthBloc>().add(const AuthClearMessage());
           },
         ),
       ],

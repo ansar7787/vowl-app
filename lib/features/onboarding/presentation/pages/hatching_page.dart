@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
+import 'package:vowl/core/presentation/widgets/buddy_rename_dialog.dart';
 import 'package:vowl/core/presentation/widgets/glass_tile.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
@@ -280,65 +281,14 @@ class _HatchingPageState extends State<HatchingPage> {
   }
 
   Future<void> _openRenameBuddyDialog() async {
-    final controller = TextEditingController(text: _effectiveBuddyName);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final updated = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: isDark ? AppColors.slate900 : Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.r),
-        ),
-        title: Text(
-          context.tr('hatching.rename_buddy_title', fallback: 'Name your buddy'),
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontWeight: FontWeight.w800,
-            color: isDark ? Colors.white : AppColors.slate900,
-          ),
-        ),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: 24,
-          textCapitalization: TextCapitalization.words,
-          inputFormatters: [
-            FilteringTextInputFormatter.allow(
-              RegExp(r"[\p{L}\p{N}\s\-']", unicode: true),
-            ),
-          ],
-          decoration: InputDecoration(
-            counterText: '',
-            hintText: VowlAssets.getMascotName(_matchedMascotId),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14.r),
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(
-              context.tr('common.cancel', fallback: 'Cancel'),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
-            child: Text(
-              context.tr('common.save', fallback: 'Save'),
-            ),
-          ),
-        ],
-      ),
+    final result = await BuddyRenameDialog.show(
+      context,
+      mascotId: _matchedMascotId,
+      currentNickname: _buddyNickname,
     );
-    controller.dispose();
-    if (updated == null || !mounted) return;
+    if (result == null || !mounted) return;
 
-    final cleaned = updated.trim();
-    final defaultName = VowlAssets.getMascotName(_matchedMascotId);
-    final customToSave = (cleaned.isEmpty || cleaned == defaultName)
-        ? null
-        : cleaned;
+    final customToSave = result.customNickname;
     await PreAuthOnboardingCache.saveBuddyNickname(customToSave);
     if (mounted && _checkAuthenticated(context)) {
       UserPreferencesSync.syncBuddyNickname(customToSave);
@@ -393,7 +343,7 @@ class _HatchingPageState extends State<HatchingPage> {
         vowlMascot: _matchedMascotId,
         starterCoins: _starterCoins,
       );
-      await PreAuthOnboardingCache.clear();
+      await PreAuthOnboardingCache.clear(markSyncedIfHatched: true);
     } catch (_) {}
 
     if (mounted) {
@@ -540,6 +490,49 @@ class _HatchingPageState extends State<HatchingPage> {
     int currentStage,
     bool isDark,
   ) {
+    if (currentStage < 2) {
+      return Container(
+        key: const ValueKey('mystery_egg_badge'),
+        padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 6.h),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(999),
+          color: AppColors.indigo500.withValues(alpha: 0.14),
+          border: Border.all(
+            color: AppColors.indigo500.withValues(alpha: 0.32),
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.auto_awesome_rounded,
+              size: 14.r,
+              color: currentStage == 1
+                  ? AppColors.amber400
+                  : (isDark ? AppColors.indigo400 : AppColors.indigo600),
+            ),
+            SizedBox(width: 6.w),
+            Flexible(
+              child: Text(
+                context.tr(
+                  'hatching.mystery_egg_badge',
+                  fallback: 'Mystery Buddy Inside',
+                ),
+                textAlign: TextAlign.center,
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.5.sp,
+                  fontWeight: FontWeight.w800,
+                  color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Wrap(
       alignment: WrapAlignment.center,
       spacing: 8.w,
@@ -557,7 +550,8 @@ class _HatchingPageState extends State<HatchingPage> {
           child: Text(
             context.tr(
               'hatching.tier_badge',
-              fallback: '${context.tr('tiers.${_skillTier.id}', fallback: _skillTier.displayLabel)} Match',
+              fallback:
+                  '${context.tr('tiers.${_skillTier.id}', fallback: _skillTier.displayLabel)} Match',
               args: [
                 context.tr(
                   'tiers.${_skillTier.id}',
@@ -574,31 +568,36 @@ class _HatchingPageState extends State<HatchingPage> {
               color: isDark ? AppColors.indigo400 : AppColors.indigo600,
             ),
           ),
-        ),
-        if (currentStage >= 2)
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(999),
-              color: AppColors.amber400.withValues(alpha: 0.18),
-              border: Border.all(
-                color: AppColors.amber400.withValues(alpha: 0.45),
-              ),
+        )
+            .animate()
+            .fadeIn(duration: 320.ms)
+            .scale(begin: const Offset(0.85, 0.85)),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            color: AppColors.amber400.withValues(alpha: 0.18),
+            border: Border.all(
+              color: AppColors.amber400.withValues(alpha: 0.45),
             ),
-            child: Text(
-              context.tr(
-                'hatching.starter_gift_badge',
-                fallback: '+$_starterCoins Starter Coins',
-                args: ['$_starterCoins'],
-              ),
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 12.5.sp,
-                fontWeight: FontWeight.w800,
-                color: isDark ? AppColors.amber400 : AppColors.amber600,
-              ),
+          ),
+          child: Text(
+            context.tr(
+              'hatching.starter_gift_badge',
+              fallback: '+$_starterCoins Starter Coins',
+              args: ['$_starterCoins'],
             ),
-          ).animate().fadeIn(duration: 350.ms).scale(begin: const Offset(0.85, 0.85)),
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.5.sp,
+              fontWeight: FontWeight.w800,
+              color: isDark ? AppColors.amber400 : AppColors.amber600,
+            ),
+          ),
+        )
+            .animate()
+            .fadeIn(delay: 90.ms, duration: 350.ms)
+            .scale(begin: const Offset(0.85, 0.85)),
       ],
     );
   }
@@ -606,7 +605,7 @@ class _HatchingPageState extends State<HatchingPage> {
   Widget _buildMascotStage(BuildContext context, int currentStage) {
     if (currentStage < 2) {
       return ProgressiveEggWidget(
-        crackStage: 3,
+        crackStage: currentStage == 0 ? 2 : 3,
         width: 170.r,
         isShaking: currentStage == 1,
         showCuriousEyes: true,
@@ -652,6 +651,9 @@ class _HatchingPageState extends State<HatchingPage> {
                   duration: 600.ms,
                   curve: Curves.easeOutBack,
                 ),
+            EggShellBurstOverlay(
+              size: 196.r.clamp(140, 240).toDouble(),
+            ),
             BuddyAvatar(
               buddyKey: _matchedMascotId,
               emotion: 'happy',
@@ -739,19 +741,8 @@ class _HatchingPageState extends State<HatchingPage> {
                                       ),
                                     ),
                                   ),
-                                  SizedBox(width: 6.w),
-                                  InkWell(
-                                    onTap: _openRenameBuddyDialog,
-                                    borderRadius: BorderRadius.circular(999),
-                                    child: Padding(
-                                      padding: EdgeInsets.all(4.r),
-                                      child: Icon(
-                                        Icons.edit_rounded,
-                                        size: 15.r,
-                                        color: subtleColor,
-                                      ),
-                                    ),
-                                  ),
+                                  SizedBox(width: 8.w),
+                                  BuddyEditChip(onTap: _openRenameBuddyDialog),
                                 ],
                               ),
                               SizedBox(height: 10.h),

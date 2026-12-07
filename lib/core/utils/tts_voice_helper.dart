@@ -560,7 +560,9 @@ class TtsVoiceHelper {
     if (voiceList.isEmpty) return null;
 
     final targetLower = targetLocale.toLowerCase().replaceAll('_', '-');
-    final baseLang = targetLower.split('-').first;
+    final targetParts = targetLower.split('-');
+    final baseLang = targetParts.first;
+    final targetRegion = _extractBcpRegion(targetParts);
 
     // Filter strictly to voices belonging to the target base language.
     final matchingLocaleVoices = voiceList.where((v) {
@@ -573,15 +575,163 @@ class TtsVoiceHelper {
       return null;
     }
 
-    int scoreCandidate(_VoiceCandidate v) {
-      int score = _baseQualityScore(v, targetLower, baseLang);
+    if (baseLang == 'en') {
+      return _resolveEnglishVoice(
+        matchingLocaleVoices,
+        preset,
+        targetRegion: targetRegion,
+      );
+    }
 
-      if (baseLang == 'en') {
-        score += _englishPresetScore(v, preset);
-      } else {
-        score += _nonEnglishStyleScore(v, preset);
+    return _resolveNonEnglishVoice(
+      matchingLocaleVoices,
+      preset,
+      targetLower,
+      baseLang,
+    );
+  }
+
+  static String _extractBcpRegion(List<String> lowerParts) {
+    for (int i = 1; i < lowerParts.length; i++) {
+      final part = lowerParts[i];
+      if (part.length == 2 && _regionPattern.hasMatch(part)) {
+        return part;
       }
-      return score;
+    }
+    return '';
+  }
+
+  static final RegExp _regionPattern = RegExp(r'^[a-z]{2}$');
+
+  static const Set<String> _ukCuratedTokens = {
+    'rjs',
+    'fis',
+    'oliver',
+    'kate',
+    'arthur',
+  };
+  static const Set<String> _auCuratedTokens = {'karen', 'lee', 'russell'};
+  static const Set<String> _inCuratedTokens = {'rishi', 'isha', 'sangeeta'};
+
+  static Map<String, String>? _resolveEnglishVoice(
+    List<_VoiceCandidate> englishVoices,
+    TtsVoicePreset preset, {
+    required String targetRegion,
+  }) {
+    // Isolate each accent strictly to its target region so US local voices
+    // never hijack Indian, Australian, or British pronunciation — and honor an
+    // explicit regional locale override (e.g. 'en-IN') even under US presets.
+    final presetRegion = switch (preset) {
+      TtsVoicePreset.britishAccent => 'gb',
+      TtsVoicePreset.australianAccent => 'au',
+      TtsVoicePreset.indianEnglish => 'in',
+      _ => 'us',
+    };
+    final effectiveRegion =
+        targetRegion.isNotEmpty ? targetRegion : presetRegion;
+
+    _VoiceCandidate? selected;
+    if (effectiveRegion == 'gb') {
+      selected = _pickRegionalAccentVoice(
+        englishVoices,
+        region: 'gb',
+        priorityTokens: _ukCuratedTokens,
+        fallbackTokens: _ukCuratedTokens,
+      );
+    } else if (effectiveRegion == 'au') {
+      selected = _pickRegionalAccentVoice(
+        englishVoices,
+        region: 'au',
+        fallbackTokens: _auCuratedTokens,
+      );
+    } else if (effectiveRegion == 'in') {
+      selected = _pickRegionalAccentVoice(
+        englishVoices,
+        region: 'in',
+        fallbackTokens: _inCuratedTokens,
+      );
+    } else if (preset == TtsVoicePreset.friendlyTeacher) {
+      final pool = _preferEnglishRegion(englishVoices, effectiveRegion);
+      selected =
+          _firstMatchingPreferLocal(
+            pool,
+            (v) => v.tokens.contains('sfg') || v.tokens.contains('tpf'),
+          ) ??
+          _firstMatchingPreferLocal(pool, _isExplicitFemaleVoice) ??
+          _firstMatchingPreferLocal(pool, (v) => !_isExplicitMaleVoice(v)) ??
+          pool.first;
+    } else if (preset == TtsVoicePreset.clearGuide) {
+      final pool = _preferEnglishRegion(englishVoices, effectiveRegion);
+      selected =
+          _firstMatchingPreferLocal(
+            pool,
+            (v) => v.tokens.contains('iol') || v.tokens.contains('iom'),
+          ) ??
+          _firstMatchingPreferLocal(pool, _isExplicitMaleVoice) ??
+          _firstMatchingPreferLocal(pool, (v) => !_isExplicitFemaleVoice(v)) ??
+          pool.first;
+    } else {
+      final pool = _preferEnglishRegion(englishVoices, effectiveRegion);
+      selected = pool.isNotEmpty ? pool.first : null;
+    }
+
+    if (selected == null) return null;
+    return {'name': selected.name, 'locale': selected.locale};
+  }
+
+  static _VoiceCandidate? _pickRegionalAccentVoice(
+    List<_VoiceCandidate> englishVoices, {
+    required String region,
+    required Set<String> fallbackTokens,
+    Set<String>? priorityTokens,
+  }) {
+    final regionPool = englishVoices
+        .where(
+          (v) =>
+              v.region == region || v.tokens.any(fallbackTokens.contains),
+        )
+        .toList();
+    if (regionPool.isEmpty) return null;
+
+    if (priorityTokens != null && priorityTokens.isNotEmpty) {
+      for (final v in regionPool) {
+        if (v.region == region && v.tokens.any(priorityTokens.contains)) {
+          return v;
+        }
+      }
+    }
+    return regionPool.first;
+  }
+
+  static List<_VoiceCandidate> _preferEnglishRegion(
+    List<_VoiceCandidate> voices,
+    String region,
+  ) {
+    final regional = voices.where((v) => v.region == region).toList();
+    return regional.isNotEmpty ? regional : voices;
+  }
+
+  static _VoiceCandidate? _firstMatchingPreferLocal(
+    List<_VoiceCandidate> pool,
+    bool Function(_VoiceCandidate) predicate,
+  ) {
+    final matches = pool.where(predicate).toList();
+    if (matches.isEmpty) return null;
+    for (final v in matches) {
+      if (!v.tokens.contains('network')) return v;
+    }
+    return matches.first;
+  }
+
+  static Map<String, String>? _resolveNonEnglishVoice(
+    List<_VoiceCandidate> matchingLocaleVoices,
+    TtsVoicePreset preset,
+    String targetLower,
+    String baseLang,
+  ) {
+    int scoreCandidate(_VoiceCandidate v) {
+      return _nonEnglishQualityScore(v, targetLower, baseLang) +
+          _nonEnglishStyleScore(v, preset);
     }
 
     _VoiceCandidate best = matchingLocaleVoices.first;
@@ -601,7 +751,7 @@ class TtsVoiceHelper {
     return {'name': best.name, 'locale': best.locale};
   }
 
-  static int _baseQualityScore(
+  static int _nonEnglishQualityScore(
     _VoiceCandidate v,
     String targetLower,
     String baseLang,
@@ -636,80 +786,6 @@ class TtsVoiceHelper {
     }
 
     return score;
-  }
-
-  static int _englishPresetScore(_VoiceCandidate v, TtsVoicePreset preset) {
-    final bool isFemale = _isExplicitFemaleVoice(v);
-    final bool isMale = _isExplicitMaleVoice(v);
-
-    switch (preset) {
-      case TtsVoicePreset.friendlyTeacher:
-        int score = 0;
-        if (v.tokens.contains('sfg') ||
-            v.tokens.contains('tpf') ||
-            v.tokens.contains('samantha') ||
-            v.tokens.contains('ava') ||
-            v.tokens.contains('allison')) {
-          score += 60;
-        } else if (isFemale) {
-          score += 45;
-        }
-        if (isMale) score -= 40;
-        return score;
-
-      case TtsVoicePreset.clearGuide:
-        int score = 0;
-        if (v.tokens.contains('iol') ||
-            v.tokens.contains('iom') ||
-            v.tokens.contains('aaron')) {
-          score += 60;
-        } else if (isMale) {
-          score += 50;
-        }
-        if (isFemale) score -= 40;
-        return score;
-
-      case TtsVoicePreset.britishAccent:
-        int score = v.region == 'gb' ? 30 : 0;
-        if (v.tokens.contains('rjs') ||
-            v.tokens.contains('fis') ||
-            v.tokens.contains('oliver') ||
-            v.tokens.contains('kate') ||
-            v.tokens.contains('arthur') ||
-            v.tokens.contains('serena') ||
-            v.tokens.contains('daniel')) {
-          score += 25;
-        }
-        return score;
-
-      case TtsVoicePreset.australianAccent:
-        int score = v.region == 'au' ? 30 : 0;
-        if (v.tokens.contains('karen') ||
-            v.tokens.contains('lee') ||
-            v.tokens.contains('russell') ||
-            v.tokens.contains('catherine') ||
-            v.tokens.contains('gordon')) {
-          score += 25;
-        }
-        return score;
-
-      case TtsVoicePreset.indianEnglish:
-        int score = v.region == 'in' ? 30 : 0;
-        if (v.tokens.contains('rishi') ||
-            v.tokens.contains('isha') ||
-            v.tokens.contains('sangeeta') ||
-            v.tokens.contains('veena') ||
-            v.tokens.contains('ena') ||
-            v.tokens.contains('ene') ||
-            v.tokens.contains('end') ||
-            v.tokens.contains('enc')) {
-          score += 25;
-        }
-        return score;
-
-      case TtsVoicePreset.systemDefault:
-        return 0;
-    }
   }
 
   static int _nonEnglishStyleScore(_VoiceCandidate v, TtsVoicePreset preset) {
@@ -813,6 +889,6 @@ class _VoiceCandidate {
 
   static String _extractRegion(String locale) {
     final parts = locale.toLowerCase().replaceAll('_', '-').split('-');
-    return parts.length > 1 ? parts[1] : '';
+    return TtsVoiceHelper._extractBcpRegion(parts);
   }
 }

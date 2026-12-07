@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:google_sign_in/google_sign_in.dart' as gsignin;
@@ -321,23 +322,28 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
     }
 
-    // Wait until a real provisioned profile exists — NotificationService may
-    // touch `users/{uid}` immediately after `signInWithCredential` fires
-    // `userChanges()` with only `{fcmToken, timeZoneOffsetMinutes, ...}`, so
-    // raw `doc.exists` alone can misclassify a brand-new Google user as returning.
+    // Refresh the auth ID token before any Firestore read/write so security
+    // rules immediately evaluate the newly signed-in Google user cleanly.
+    try {
+      await user.getIdToken(true);
+    } catch (_) {}
+
+    // Query Firestore from the server first (falling back to default cache only
+    // if offline) so stale local cache or notification/FCM stub writes never
+    // misclassify a brand-new Google user as returning.
     final userDocRef = _firestore.collection('users').doc(user.uid);
-    final userDoc = await userDocRef.get();
+    DocumentSnapshot<Map<String, dynamic>> userDoc;
+    try {
+      userDoc = await userDocRef.get(const GetOptions(source: Source.server));
+    } catch (_) {
+      userDoc = await userDocRef.get();
+    }
     final existingData = userDoc.data();
-    final hasProvisionedProfile =
-        userDoc.exists &&
-        existingData != null &&
-        (((existingData['email'] as String?)?.trim().isNotEmpty ?? false) ||
-            ((existingData['totalExp'] as num?)?.toInt() ?? 0) > 0 ||
-            ((existingData['coins'] as num?)?.toInt() ?? 0) > 0 ||
-            (existingData['hasCompletedWelcomeSetup'] == true) ||
-            existingData['lastLoginDate'] != null ||
-            ((existingData['coinHistory'] as List?)?.isNotEmpty ?? false));
-    final isNewUser = !hasProvisionedProfile;
+    final isNewUser = classifyGoogleSignInNewUser(
+      additionalUserInfoIsNew: userCredential.additionalUserInfo?.isNewUser,
+      docExists: userDoc.exists,
+      existingData: existingData,
+    );
     final existingPhoto = (existingData?['photoUrl'] as String?)?.trim();
     final existingName = (existingData?['displayName'] as String?)?.trim();
 
@@ -508,6 +514,55 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     }
 
     return isNewUser;
+  }
+
+  /// Determines whether a Google Sign-In user is brand new (eligible for
+  /// pre-auth egg-hatch starter provisioning) vs. an existing returning account.
+  ///
+  /// Existing accounts NEVER receive pre-auth starter coins even if the user
+  /// re-ran the pre-auth flow as a guest beforehand. Conversely, a brand-new
+  /// Firebase Auth Google account without genuine progression or prior starter
+  /// bonus claim MUST still be classified as new even if a stub document
+  /// (e.g. FCM token registration) was created mid-OAuth.
+  @visibleForTesting
+  static bool classifyGoogleSignInNewUser({
+    required bool? additionalUserInfoIsNew,
+    required bool docExists,
+    required Map<String, dynamic>? existingData,
+  }) {
+    final data = existingData;
+    final coinHistory = data?['coinHistory'];
+    final hasClaimedStarter =
+        coinHistory is List &&
+        coinHistory.any(
+          (e) =>
+              e is Map && e['titleKey'] == 'coin_history.egg_hatch_starter_bonus',
+        );
+    final coins = (data?['coins'] as num?)?.toInt() ?? 0;
+    final totalExp = (data?['totalExp'] as num?)?.toInt() ?? 0;
+    final completedCount = (data?['totalLevelsCompleted'] as num?)?.toInt() ?? 0;
+    final hasEmail = (data?['email'] as String?)?.trim().isNotEmpty ?? false;
+    final hasSetup = data?['hasCompletedWelcomeSetup'] == true;
+    final hasLogin = data?['lastLoginDate'] != null;
+    final hasHistory = coinHistory is List && coinHistory.isNotEmpty;
+
+    final hasGenuineActivity =
+        totalExp > 0 ||
+        coins > 0 ||
+        completedCount > 0 ||
+        hasSetup ||
+        hasClaimedStarter;
+
+    final hasProvisionedProfile =
+        docExists &&
+        data != null &&
+        (hasEmail || hasLogin || hasHistory || hasGenuineActivity);
+
+    if (additionalUserInfoIsNew == true && !hasGenuineActivity) {
+      return true;
+    }
+
+    return !hasProvisionedProfile;
   }
 
   // ---------------------------------------------------------------------------

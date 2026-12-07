@@ -206,6 +206,93 @@ void main() {
       );
     });
 
+    test('regional accents never get hijacked by US local voices even when regional voices are network-backed', () {
+      const realAndroidHybridPool = [
+        {'name': 'en-us-x-sfg-local', 'locale': 'en-US'},
+        {'name': 'en-us-x-iol-local', 'locale': 'en-US'},
+        {'name': 'en-gb-x-rjs-network', 'locale': 'en-GB'},
+        {'name': 'en-au-x-aub-network', 'locale': 'en-AU'},
+        {'name': 'en-in-x-end-network', 'locale': 'en-IN'},
+        {'name': 'en-in-x-ena-network', 'locale': 'en-IN'},
+      ];
+
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          realAndroidHybridPool,
+          TtsVoicePreset.indianEnglish,
+          'en-IN',
+        )?['name'],
+        equals('en-in-x-end-network'),
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          realAndroidHybridPool,
+          TtsVoicePreset.australianAccent,
+          'en-AU',
+        )?['name'],
+        equals('en-au-x-aub-network'),
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          realAndroidHybridPool,
+          TtsVoicePreset.britishAccent,
+          'en-GB',
+        )?['name'],
+        equals('en-gb-x-rjs-network'),
+      );
+      // Missing regional pack returns null so OS resolves setLanguage('en-IN') natively
+      const usOnlyPool = [
+        {'name': 'en-us-x-sfg-local', 'locale': 'en-US'},
+        {'name': 'en-us-x-iol-local', 'locale': 'en-US'},
+      ];
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          usOnlyPool,
+          TtsVoicePreset.indianEnglish,
+          'en-IN',
+        ),
+        isNull,
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          usOnlyPool,
+          TtsVoicePreset.australianAccent,
+          'en-AU',
+        ),
+        isNull,
+      );
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          usOnlyPool,
+          TtsVoicePreset.britishAccent,
+          'en-GB',
+        ),
+        isNull,
+      );
+      // Explicit regional locale override (e.g. 'en-IN') under a US preset stays in region
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          realAndroidHybridPool,
+          TtsVoicePreset.clearGuide,
+          'en-IN',
+        )?['name'],
+        equals('en-in-x-end-network'),
+      );
+      // Script-tagged BCP-47 tags like en-Latn-IN still resolve region 'in'
+      const scriptTaggedPool = [
+        {'name': 'en-us-x-sfg-local', 'locale': 'en-US'},
+        {'name': 'en-in-x-end-local', 'locale': 'en-Latn-IN'},
+      ];
+      expect(
+        TtsVoiceHelper.resolveVoice(
+          scriptTaggedPool,
+          TtsVoicePreset.indianEnglish,
+          'en-IN',
+        )?['name'],
+        equals('en-in-x-end-local'),
+      );
+    });
+
     test('Arabic avoids network voices and locks deterministically across presets', () {
       for (final preset in [
         TtsVoicePreset.indianEnglish,

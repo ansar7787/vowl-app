@@ -780,5 +780,60 @@ void main() {
         }
       },
     );
+
+    testWidgets(
+      'system back on slide 1 allows app exit without firing onSkip, and steps back on later slides',
+      (tester) async {
+        bool skipFired = false;
+        await tester.pumpWidget(
+          ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder: (context, child) => MediaQuery(
+              data: const MediaQueryData(
+                size: Size(360, 780),
+                disableAnimations: true,
+              ),
+              child: MaterialApp(
+                home: OnboardingScreen(
+                  onSkip: () => skipFired = true,
+                  onGetStarted: () {},
+                  onLogin: () {},
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+
+        // On Slide 1 (index 0), PopScope allows system back to close/pop.
+        final popScopeFinder = find.descendant(
+          of: find.byType(OnboardingScreen),
+          matching: find.byWidgetPredicate((w) => w is PopScope),
+        );
+        expect((tester.widget(popScopeFinder) as PopScope).canPop, isTrue);
+
+        // System back on Slide 1 does not skip forward to WelcomeSetup.
+        await tester.binding.handlePopRoute();
+        await tester.pump();
+        expect(skipFired, isFalse);
+
+        // Advance to Slide 2 (index 1): PopScope intercepts back to step back.
+        await tester.tap(find.text('Continue'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+
+        expect(find.text('Translate & Learn'), findsOneWidget);
+        expect((tester.widget(popScopeFinder) as PopScope).canPop, isFalse);
+
+        // Mobile back on Slide 2 returns to Slide 1 (still without firing skip).
+        await tester.binding.handlePopRoute();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+
+        expect(find.text('Speak & Play English'), findsOneWidget);
+        expect(skipFired, isFalse);
+        expect((tester.widget(popScopeFinder) as PopScope).canPop, isTrue);
+      },
+    );
   });
 }

@@ -195,7 +195,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
     });
   }
 
-  void _completeCurrentRound() {
+  void _completeCurrentRound({Future<void>? waitForSpeech}) {
     if (_isTransitioning) return;
     _isTransitioning = true;
     _roundWatch.stop();
@@ -219,6 +219,14 @@ class _EggChallengePageState extends State<EggChallengePage> {
 
     _transitionTimer?.cancel();
     _transitionTimer = Timer(const Duration(milliseconds: 850), () async {
+      if (waitForSpeech != null) {
+        try {
+          await waitForSpeech.timeout(
+            const Duration(seconds: 6),
+            onTimeout: () {},
+          );
+        } catch (_) {}
+      }
       if (!mounted) return;
       if (_roundIndex == 0) {
         _glitchBranch = PlacementEngine.nextGlitchBranch(perf);
@@ -338,8 +346,8 @@ class _EggChallengePageState extends State<EggChallengePage> {
         _nudgeMessage = null;
       });
       if (_lockedRunes.length >= round.orderedChunks.length) {
-        _speakLine(round.audioAfterSnap);
-        _completeCurrentRound();
+        final speechFuture = _speakLine(round.audioAfterSnap);
+        _completeCurrentRound(waitForSpeech: speechFuture);
       }
     } else {
       _recordSoftMistake(round.hintText);

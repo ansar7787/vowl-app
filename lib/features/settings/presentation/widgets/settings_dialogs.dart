@@ -1293,7 +1293,9 @@ class _FinalDeleteDialogContentState extends State<_FinalDeleteDialogContent> {
             rootNavigator: true,
           ).context;
           // Dismiss the dialog so the user is returned to the screen and can see feedback
-          Navigator.pop(context);
+          if (ModalRoute.of(context)?.isActive ?? false) {
+            Navigator.pop(context);
+          }
           if (rootContext.mounted) {
             CustomSnackBar.show(
               context: rootContext,

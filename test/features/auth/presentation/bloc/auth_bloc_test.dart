@@ -19,6 +19,7 @@ import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/notification_service.dart';
+import 'package:vowl/core/utils/onboarding_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/core/utils/voice_discovery_service.dart';
 import 'package:vowl/core/utils/welcome_setup_service.dart';
@@ -82,6 +83,7 @@ void main() {
     await FeatureBadgeService.resetAll();
     await VoiceDiscoveryService.reset();
     await WelcomeSetupService.resetSetup();
+    await OnboardingService.resetOnboarding();
     mockNotificationService = MockNotificationService();
     when(
       () => mockNotificationService.cancelAllReminders(),
@@ -135,6 +137,7 @@ void main() {
     await FeatureBadgeService.resetAll();
     await VoiceDiscoveryService.reset();
     await WelcomeSetupService.resetSetup();
+    await OnboardingService.resetOnboarding();
     if (di.sl.isRegistered<NotificationService>()) {
       di.sl.unregister<NotificationService>();
     }
@@ -248,6 +251,7 @@ void main() {
       ],
       verify: (_) {
         verify(() => mockLogOut(any())).called(1);
+        expect(OnboardingService.hasCompletedAuthSessionCached, isTrue);
       },
     );
 
@@ -380,6 +384,7 @@ void main() {
       ],
       verify: (_) {
         verify(() => mockDeleteAccount(any())).called(1);
+        expect(OnboardingService.hasCompletedAuthSessionCached, isTrue);
       },
     );
 

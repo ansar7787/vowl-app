@@ -306,13 +306,6 @@ class CustomSnackBar {
           color: cardBgColor,
           borderRadius: BorderRadius.circular(18.r),
           border: Border.all(color: borderColor, width: 1.2),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.42 : 0.10),
-              blurRadius: 22,
-              offset: const Offset(0, 8),
-            ),
-          ],
         ),
         clipBehavior: Clip.antiAlias,
         child: Row(

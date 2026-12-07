@@ -422,8 +422,12 @@ class AppRouter {
     // 1. Auth state still unknown — send back to splash.
     if (authState.status == AuthStatus.unknown) return splashRoute;
 
-    // 2. Logout in progress — do not redirect mid-transition.
-    if (authState.status == AuthStatus.loggingOut) return null;
+    // 2. Logout in progress — do not redirect mid-transition and drop any
+    // queued deep link so it cannot carry over into a different account.
+    if (authState.status == AuthStatus.loggingOut) {
+      pendingDeepLink = null;
+      return null;
+    }
 
     // 3. Unauthenticated — capture duel/invite deep links before forcing onboarding/prologue.
     if (!isAuthenticated) {
@@ -434,6 +438,14 @@ class AppRouter {
         return isOnboardingRoute ? null : onboardingRoute;
       }
       if (!isAllowedUnauth) {
+        if (PreAuthOnboardingCache.hasCompletedOrSyncedHatching) {
+          return signupRoute;
+        }
+        // Signed-out and deleted-account sessions land cleanly on /login
+        // instead of replaying pre-auth WelcomeSetup / EggChallenge.
+        if (OnboardingService.hasCompletedAuthSessionCached) {
+          return loginRoute;
+        }
         if (!WelcomeSetupService.isCompletedCached) {
           return welcomeSetupRoute;
         }
@@ -480,7 +492,7 @@ class AppRouter {
     // even if the app was closed midway and cold-started through Splash.
     if (WelcomeSetupService.isPendingCached &&
         needsWelcomeSetup &&
-        !PreAuthOnboardingCache.hasCompletedHatchingCached) {
+        !PreAuthOnboardingCache.hasCompletedOrSyncedHatching) {
       if (path == welcomeSetupRoute) return null;
       final returningSuffix = isReturningAccount ? '&returning=1' : '';
       return '$welcomeSetupRoute?name=$encodedName$returningSuffix';
@@ -510,13 +522,30 @@ class AppRouter {
       return normalized;
     }
 
-    // 6. Authenticated and verified — redirect away from auth/verify/root.
-    if (isAuthRoute || path == verifyEmailRoute || path == '/') {
-      if (PreAuthOnboardingCache.hasCompletedOrSyncedHatching ||
-          hasCompletedRemoteSetup) {
-        return homeRoute;
-      }
+    // 6. Authenticated and verified — redirect away from auth/verify/root,
+    // and prevent replaying prologue routes once hatching has already happened.
+    // Note: Keep authenticated users who signed in BEFORE hatching (e.g.
+    // /login -> Google Sign-In -> /welcome-setup -> /egg-challenge) allowed
+    // onto prologue routes until they have a synced/hatched mascot or progress.
+    final hasAlreadyHatched =
+        PreAuthOnboardingCache.hasCompletedOrSyncedHatching ||
+        (user != null &&
+            (user.vowlMascot != null ||
+                user.totalLevelsCompleted > 0 ||
+                user.totalExp > 0));
+    if (isPrologueRoute && hasAlreadyHatched) {
+      return homeRoute;
+    }
 
+    final isAlreadyProvisioned =
+        PreAuthOnboardingCache.hasCompletedOrSyncedHatching ||
+        hasCompletedRemoteSetup;
+    if (isAlreadyProvisioned &&
+        (isAuthRoute || path == verifyEmailRoute || path == '/')) {
+      return homeRoute;
+    }
+
+    if (isAuthRoute || path == verifyEmailRoute || path == '/') {
       final isNewUser = isRecentAuth && !isReturningAccount;
 
       if (isNewUser) {

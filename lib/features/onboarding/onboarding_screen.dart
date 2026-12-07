@@ -442,16 +442,21 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             ? Brightness.light
             : Brightness.dark,
       ),
-      child: PopScope(
-        canPop: false,
-        onPopInvokedWithResult: (didPop, _) {
-          if (didPop) return;
-          final currentPage = _pageNotifier.value;
-          if (currentPage > 0) {
-            _goTo(currentPage - 1); // back steps through slides first
-          } else {
-            _leave(widget.onSkip);
-          }
+      child: ValueListenableBuilder<int>(
+        valueListenable: _pageNotifier,
+        builder: (context, currentPage, scaffoldChild) {
+          return PopScope(
+            // Slide 0 lets the system back gesture exit the app (or pop back
+            // if opened as a tutorial preview); later slides step backward.
+            canPop: currentPage == 0,
+            onPopInvokedWithResult: (didPop, _) {
+              if (didPop) return;
+              if (currentPage > 0) {
+                _goTo(currentPage - 1);
+              }
+            },
+            child: scaffoldChild!,
+          );
         },
         child: Scaffold(
           backgroundColor: bg,

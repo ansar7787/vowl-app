@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
+import 'package:vowl/core/presentation/widgets/buddy_rename_dialog.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -199,7 +200,9 @@ void main() {
       );
       expect(semanticsFinder, findsOneWidget);
 
-      // Start learning button should NOT be present in stage 0
+      // Start learning button and tier spoiler should NOT appear in stage 0
+      expect(find.text('Mystery Buddy Inside'), findsOneWidget);
+      expect(find.text('Beginner Match'), findsNothing);
       expect(find.text('Start Learning!'), findsNothing);
       expect(find.byType(BuddyAvatar), findsNothing);
     });
@@ -566,5 +569,39 @@ void main() {
       verify(() => mockTts.stop()).called(greaterThanOrEqualTo(1));
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets(
+      'BuddyEditChip opens BuddyRenameDialog and saves/cancels without TextEditingController disposal crash',
+      (tester) async {
+        await tester.pumpWidget(buildHatchingHarness());
+        await tester.pump();
+        await tester.tap(find.byType(ProgressiveEggWidget));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 1600));
+
+        expect(find.byType(BuddyEditChip), findsOneWidget);
+
+        // Ensure chip is scrolled into view, then open rename dialog, enter custom name, and press Save
+        await tester.ensureVisible(find.byType(BuddyEditChip));
+        await tester.pump();
+        await tester.tap(find.byType(BuddyEditChip));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.byType(BuddyRenameDialog), findsOneWidget);
+
+        await tester.enterText(find.byType(TextField), 'Sparky');
+        await tester.pump();
+        await tester.tap(find.text('Save'));
+        await tester.pump();
+        // Pump past dialog exit animation (~200ms) where old code threw used-after-disposed
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('Sparky'), findsOneWidget);
+        expect(PreAuthOnboardingCache.buddyNicknameCached, equals('Sparky'));
+
+        await tester.pump(const Duration(seconds: 3));
+      },
+    );
   });
 }

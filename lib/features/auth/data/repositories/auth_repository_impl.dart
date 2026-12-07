@@ -46,6 +46,9 @@ class AuthRepositoryImpl
   StreamSubscription<firebase_auth.User?>? _authSubscription;
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>?
   _firestoreSubscription;
+  int _authFlowDepth = 0;
+  firebase_auth.User? _deferredAuthUser;
+  bool _hasDeferredAuthEvent = false;
 
   /// Creates an [AuthRepositoryImpl] instance with required data sources and Firebase services.
   AuthRepositoryImpl({
@@ -142,6 +145,12 @@ class AuthRepositoryImpl
   // ---------------------------------------------------------------------------
 
   void _onAuthStateChanged(firebase_auth.User? firebaseUser) {
+    if (_authFlowDepth > 0) {
+      _deferredAuthUser = firebaseUser;
+      _hasDeferredAuthEvent = true;
+      return;
+    }
+
     _firestoreSubscription?.cancel();
     _firestoreSubscription = null;
 
@@ -152,6 +161,25 @@ class AuthRepositoryImpl
     }
 
     _subscribeToFirestore(firebaseUser);
+  }
+
+  /// Holds transient Firebase `userChanges()` emissions while an active auth
+  /// flow (`signUp`, `logInWithEmail`, `logInWithGoogle`) is still writing or
+  /// fetching the authoritative Firestore profile, preventing premature
+  /// minimal-user (`coins: 0`) flashes, router redirects, and stub writes.
+  Future<T> _runWithAuthBarrier<T>(Future<T> Function() action) async {
+    _authFlowDepth++;
+    try {
+      return await action();
+    } finally {
+      _authFlowDepth--;
+      if (_authFlowDepth == 0 && _hasDeferredAuthEvent) {
+        final deferredUser = _deferredAuthUser;
+        _deferredAuthUser = null;
+        _hasDeferredAuthEvent = false;
+        _onAuthStateChanged(deferredUser);
+      }
+    }
   }
 
   void _subscribeToFirestore(firebase_auth.User firebaseUser) {
@@ -497,18 +525,20 @@ class AuthRepositoryImpl
     required String email,
     required String password,
   }) async {
-    try {
-      final userModel = await _remoteDataSource.signUp(
-        name: name,
-        email: email,
-        password: password,
-      );
-      await _localDataSource.cacheUser(userModel);
-      _emit(userModel);
-      return Right(userModel);
-    } catch (e) {
-      return Left(handleFirebaseException(e));
-    }
+    return _runWithAuthBarrier(() async {
+      try {
+        final userModel = await _remoteDataSource.signUp(
+          name: name,
+          email: email,
+          password: password,
+        );
+        await _localDataSource.cacheUser(userModel);
+        _emit(userModel);
+        return Right(userModel);
+      } catch (e) {
+        return Left(handleFirebaseException(e));
+      }
+    });
   }
 
   @override
@@ -516,106 +546,160 @@ class AuthRepositoryImpl
     required String email,
     required String password,
   }) async {
-    try {
-      final userModel = await _remoteDataSource.logInWithEmail(
-        email: email,
-        password: password,
-      );
-      await _localDataSource.cacheUser(userModel);
-      return Right(userModel);
-    } catch (e) {
-      return Left(handleFirebaseException(e));
-    }
+    return _runWithAuthBarrier(() async {
+      try {
+        final userModel = await _remoteDataSource.logInWithEmail(
+          email: email,
+          password: password,
+        );
+        await _localDataSource.cacheUser(userModel);
+        return Right(userModel);
+      } catch (e) {
+        return Left(handleFirebaseException(e));
+      }
+    });
   }
 
   @override
   Future<Either<Failure, bool>> logInWithGoogle() async {
-    try {
-      final isNewUser = await _remoteDataSource.logInWithGoogle();
-      final current = _firebaseAuth.currentUser;
-      if (current != null) {
-        try {
-          await current.reload();
-        } catch (_) {}
-        final activeUser = _firebaseAuth.currentUser ?? current;
+    // Capture pending pre-auth prologue BEFORE remote sign-in clears the cache
+    // so Firestore fallbacks and self-healing never lose starter coins.
+    final capturedHasPrologue = PreAuthOnboardingCache.hasPendingSyncData;
+    final capturedStarterCoins = capturedHasPrologue
+        ? PreAuthOnboardingCache.starterCoinsCached.clamp(0, 250)
+        : 0;
+    final capturedTier = capturedHasPrologue
+        ? PreAuthOnboardingCache.skillTierCached
+        : null;
+    final capturedMascot = capturedHasPrologue
+        ? PreAuthOnboardingCache.matchedMascotIdCached
+        : null;
+    final capturedBuddyNick = capturedHasPrologue
+        ? PreAuthOnboardingCache.buddyNicknameCached
+        : null;
+    final capturedScore = capturedHasPrologue
+        ? PreAuthOnboardingCache.placementScoreCached
+        : null;
+    final capturedSetupDone =
+        PreAuthOnboardingCache.hasCompletedHatchingCached ||
+        WelcomeSetupService.isCompletedCached;
 
-        final isVerified = AuthVerificationHelper.isVerifiedUser(activeUser);
+    return _runWithAuthBarrier(() async {
+      try {
+        final isNewUser = await _remoteDataSource.logInWithGoogle();
+        final current = _firebaseAuth.currentUser;
+        if (current != null) {
+          try {
+            await current.reload();
+          } catch (_) {}
+          final activeUser = _firebaseAuth.currentUser ?? current;
 
-        // Fetch authoritative fresh profile from Firestore so local cache has real data
-        UserModel? model;
-        try {
-          final doc = await _firestore
-              .collection('users')
-              .doc(activeUser.uid)
-              .get();
-          if (doc.exists && doc.data() != null) {
-            final parsed = UserModel.fromMap(doc.data()!, doc.id);
-            model = parsed.copyWith(
-              isEmailVerified: isVerified || parsed.isEmailVerified,
+          final isVerified = AuthVerificationHelper.isVerifiedUser(activeUser);
+
+          // Fetch authoritative fresh profile from Firestore so local cache has real data
+          UserModel? model;
+          try {
+            final doc = await _firestore
+                .collection('users')
+                .doc(activeUser.uid)
+                .get();
+            if (doc.exists && doc.data() != null) {
+              final parsed = UserModel.fromMap(doc.data()!, doc.id);
+              model = parsed.copyWith(
+                isEmailVerified: isVerified || parsed.isEmailVerified,
+              );
+            }
+          } catch (_) {}
+
+          final eligibleStarterCoins =
+              (isNewUser && capturedHasPrologue) ? capturedStarterCoins : 0;
+          final fallbackCoinHistory = eligibleStarterCoins > 0
+              ? CoinLedgerHelper.recordEntry(
+                  const [],
+                  titleKey: 'coin_history.egg_hatch_starter_bonus',
+                  amount: eligibleStarterCoins,
+                  isEarned: true,
+                  params: {if (capturedTier != null) 'tier': capturedTier.id},
+                )
+              : const <Map<String, dynamic>>[];
+
+          if (model != null &&
+              eligibleStarterCoins > 0 &&
+              model.coins == 0 &&
+              model.totalExp == 0 &&
+              !model.coinHistory.any(
+                (t) => t['titleKey'] == 'coin_history.egg_hatch_starter_bonus',
+              )) {
+            final healedHistory = CoinLedgerHelper.recordEntry(
+              model.coinHistory,
+              titleKey: 'coin_history.egg_hatch_starter_bonus',
+              amount: eligibleStarterCoins,
+              isEarned: true,
+              params: {if (capturedTier != null) 'tier': capturedTier.id},
             );
+            model = model.copyWith(
+              coins: eligibleStarterCoins,
+              coinHistory: healedHistory,
+              vowlMascot: model.vowlMascot ?? capturedMascot,
+              buddyNickname: model.buddyNickname ?? capturedBuddyNick,
+              skillTier: model.skillTier ?? capturedTier?.id,
+              placementScore: model.placementScore ?? capturedScore,
+              hasCompletedWelcomeSetup:
+                  model.hasCompletedWelcomeSetup || capturedSetupDone,
+            );
+            try {
+              await _firestore.collection('users').doc(activeUser.uid).set({
+                'coins': model.coins,
+                'coinHistory': model.coinHistory,
+                if (model.vowlMascot != null) 'vowlMascot': model.vowlMascot,
+                if (model.buddyNickname != null)
+                  'buddyNickname': model.buddyNickname,
+                if (model.skillTier != null) 'skillTier': model.skillTier,
+                if (model.placementScore != null)
+                  'placementScore': model.placementScore,
+                'hasCompletedWelcomeSetup': model.hasCompletedWelcomeSetup,
+                'lastRewardTimestamp': FieldValue.serverTimestamp(),
+              }, SetOptions(merge: true));
+              if (PreAuthOnboardingCache.hasPendingSyncData) {
+                await PreAuthOnboardingCache.clear(markSyncedIfHatched: true);
+              }
+            } catch (_) {}
           }
-        } catch (_) {}
 
-        final hasPrologue =
-            isNewUser && PreAuthOnboardingCache.hasPendingSyncData;
-        final starterCoins = hasPrologue
-            ? PreAuthOnboardingCache.starterCoinsCached.clamp(0, 250)
-            : 0;
-        final fallbackTier = hasPrologue
-            ? PreAuthOnboardingCache.skillTierCached
-            : null;
-        final fallbackMascot = hasPrologue
-            ? PreAuthOnboardingCache.matchedMascotIdCached
-            : null;
-        final fallbackBuddyNick = hasPrologue
-            ? PreAuthOnboardingCache.buddyNicknameCached
-            : null;
-        final fallbackCoinHistory = starterCoins > 0
-            ? CoinLedgerHelper.recordEntry(
-                const [],
-                titleKey: 'coin_history.egg_hatch_starter_bonus',
-                amount: starterCoins,
-                isEarned: true,
-                params: {if (fallbackTier != null) 'tier': fallbackTier.id},
-              )
-            : const <Map<String, dynamic>>[];
+          final hasPrologue = isNewUser && capturedHasPrologue;
+          model ??= UserModel(
+            id: activeUser.uid,
+            email: activeUser.email ?? '',
+            displayName:
+                (activeUser.displayName != null &&
+                    activeUser.displayName!.trim().isNotEmpty)
+                ? activeUser.displayName!.trim()
+                : 'Vowl Learner',
+            photoUrl: activeUser.photoURL,
+            isEmailVerified: isVerified,
+            coins: eligibleStarterCoins,
+            coinHistory: fallbackCoinHistory,
+            vowlMascot: hasPrologue ? capturedMascot : null,
+            buddyNickname: hasPrologue ? capturedBuddyNick : null,
+            skillTier: hasPrologue ? capturedTier?.id : null,
+            placementScore: hasPrologue ? capturedScore : null,
+            hasCompletedWelcomeSetup: capturedSetupDone,
+            lastLoginDate: DateTime.now(),
+            currentStreak: 0,
+            previousStreak: 0,
+            lastStreakDate: null,
+            dailyXpHistory: const {},
+            recentActivities: const [],
+          );
 
-        model ??= UserModel(
-          id: activeUser.uid,
-          email: activeUser.email ?? '',
-          displayName:
-              (activeUser.displayName != null &&
-                  activeUser.displayName!.trim().isNotEmpty)
-              ? activeUser.displayName!.trim()
-              : 'Vowl Learner',
-          photoUrl: activeUser.photoURL,
-          isEmailVerified: isVerified,
-          coins: starterCoins,
-          coinHistory: fallbackCoinHistory,
-          vowlMascot: fallbackMascot,
-          buddyNickname: fallbackBuddyNick,
-          skillTier: fallbackTier?.id,
-          placementScore: hasPrologue
-              ? PreAuthOnboardingCache.placementScoreCached
-              : null,
-          hasCompletedWelcomeSetup:
-              PreAuthOnboardingCache.hasCompletedHatchingCached ||
-              WelcomeSetupService.isCompletedCached,
-          lastLoginDate: DateTime.now(),
-          currentStreak: 0,
-          previousStreak: 0,
-          lastStreakDate: null,
-          dailyXpHistory: const {},
-          recentActivities: const [],
-        );
-
-        await _localDataSource.cacheUser(model);
-        _emit(model);
+          await _localDataSource.cacheUser(model);
+          _emit(model);
+        }
+        return Right(isNewUser);
+      } catch (e) {
+        return Left(handleFirebaseException(e));
       }
-      return Right(isNewUser);
-    } catch (e) {
-      return Left(handleFirebaseException(e));
-    }
+    });
   }
 
   @override
