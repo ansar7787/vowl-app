@@ -16,7 +16,6 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/utils/story_service.dart';
 import 'package:vowl/core/presentation/widgets/story_dialogue_box.dart';
@@ -51,8 +50,6 @@ class ModernCategoryMap extends StatefulWidget {
 
 class _ModernCategoryMapState extends State<ModernCategoryMap>
     with TickerProviderStateMixin {
-  String? _buddyMessage;
-  Timer? _buddyMessageTimer;
   late ScrollController _scrollController;
   StoryBeat? _activeStoryBeat;
   int _totalLevels = 10;
@@ -210,29 +207,6 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
             _updateState();
           }
         });
-      } else if (unlockedLevel == 1) {
-        // PERF: reduced from 2000ms → 800ms for the same reason.
-        Future.delayed(const Duration(milliseconds: 800), () {
-          if (mounted && _buddyMessage == null) {
-            final mascotName = VowlAssets.resolveBuddyDisplayName(
-              user.vowlMascot,
-              customNickname: user.getBuddyNickname(user.vowlMascot),
-              context: context,
-            );
-            _buddyMessage = context.tr(
-              'category_map.first_level_greeting',
-              args: [mascotName],
-              fallback: "Hey! $mascotName here. Let's start Level 1!",
-            );
-            _updateState();
-            _buddyMessageTimer = Timer(const Duration(seconds: 5), () {
-              if (mounted) {
-                _buddyMessage = null;
-                _updateState();
-              }
-            });
-          }
-        });
       }
     }
   }
@@ -274,7 +248,6 @@ class _ModernCategoryMapState extends State<ModernCategoryMap>
 
   @override
   void dispose() {
-    _buddyMessageTimer?.cancel();
     if (di.sl.isRegistered<TtsService>()) {
       di.sl<TtsService>().stop();
     }

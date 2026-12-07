@@ -1,4 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/data/services/asset_quest_service.dart';
+import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/games/maps/components/glass_map_header.dart';
 import 'package:vowl/core/presentation/widgets/games/maps/modern_category_map.dart';
 import 'package:vowl/core/presentation/widgets/games/maps/modern_map_node.dart';
@@ -497,6 +499,143 @@ void main() {
             .where((w) => w.isNotEmpty)
             .length;
         expect(wordCount, lessThanOrEqualTo(8));
+        expect(
+          spokenText,
+          isNot(matches(RegExp(r'^\d+\s+is ready when you are'))),
+        );
+
+        // Verify clean speech card renders speaker icon & dismisses when tapped
+        expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
+        await tester.tap(find.byIcon(Icons.volume_up_rounded));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'speech card stays strictly inside 320dp screen and never overlaps buddy for left, center, and right nodes',
+      (tester) async {
+        Future<void> verifyPlacement({
+          required double dx,
+          required List<Offset> points,
+          required int index,
+          required bool expectOnRight,
+        }) async {
+          const double screenW = 320;
+          tester.view.physicalSize = const Size(screenW, 640);
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+
+          final vsync = tester;
+          final unlockController = AnimationController(vsync: vsync);
+          final glowController = AnimationController(vsync: vsync);
+          final confettiController = ConfettiController(
+            duration: const Duration(seconds: 1),
+          );
+          addTearDown(unlockController.dispose);
+          addTearDown(glowController.dispose);
+          addTearDown(confettiController.dispose);
+
+          final nodeTheme = ThemeResult(
+            primaryColor: Colors.blue,
+            accentColor: Colors.amber,
+            backgroundColors: const [Colors.blue, Colors.lightBlue],
+            title: 'Reading',
+            icon: Icons.book,
+            category: GameCategory.reading,
+          );
+
+          when(() => mockAuthBloc.state).thenReturn(
+            AuthState.authenticated(testUser),
+          );
+          when(() => mockAuthBloc.stream).thenAnswer(
+            (_) => const Stream.empty(),
+          );
+
+          await tester.pumpWidget(
+            ScreenUtilInit(
+              designSize: const Size(screenW, 640),
+              builder: (context, _) => MaterialApp(
+                home: BlocProvider<AuthBloc>.value(
+                  value: mockAuthBloc,
+                  child: Scaffold(
+                    body: SingleChildScrollView(
+                      child: ModernMapNode(
+                        index: index,
+                        levelNumber: index + 1,
+                        totalLevels: points.length,
+                        point: Offset(dx, 85),
+                        points: points,
+                        rowSpacing: 170,
+                        unlockedLevels: index + 1,
+                        completedLevels: index,
+                        isPremium: false,
+                        justUnlockedLevel: null,
+                        celebratingLevel: null,
+                        unlockPathController: unlockController,
+                        glowController: glowController,
+                        confettiController: confettiController,
+                        theme: nodeTheme,
+                        isDark: false,
+                        categoryId: 'reading',
+                        gameType: 'readAndAnswer',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+
+          await tester.tap(find.byType(VowlMascot));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+
+          final mascotRect = tester.getRect(find.byType(VowlMascot));
+          final bubbleRect = tester.getRect(
+            find.ancestor(
+              of: find.byIcon(Icons.volume_up_rounded),
+              matching: find.byType(CustomPaint),
+            ).first,
+          );
+
+          expect(bubbleRect.left, greaterThanOrEqualTo(11.0));
+          expect(bubbleRect.right, lessThanOrEqualTo(screenW - 11.0));
+          if (expectOnRight) {
+            expect(bubbleRect.left, greaterThanOrEqualTo(mascotRect.right));
+          } else {
+            expect(bubbleRect.right, lessThanOrEqualTo(mascotRect.left));
+          }
+          expect(tester.takeException(), isNull);
+        }
+
+        // 1. Center node (Level 1 at 160dp) where next node swings right -> card opens cleanly Left
+        await verifyPlacement(
+          dx: 160,
+          points: const [Offset(160, 85), Offset(240, 255)],
+          index: 0,
+          expectOnRight: false,
+        );
+
+        // 2. Left node (55dp) -> card opens cleanly Right inside screen bounds
+        await verifyPlacement(
+          dx: 55,
+          points: const [Offset(160, 85), Offset(55, 255), Offset(160, 425)],
+          index: 1,
+          expectOnRight: true,
+        );
+
+        // 3. Right node (265dp) -> card opens cleanly Left inside screen bounds
+        await verifyPlacement(
+          dx: 265,
+          points: const [Offset(160, 85), Offset(265, 255), Offset(160, 425)],
+          index: 1,
+          expectOnRight: false,
+        );
       },
     );
   });

@@ -87,8 +87,10 @@ class ModernMapNode extends StatefulWidget {
 }
 
 class _ModernMapNodeState extends State<ModernMapNode> {
-  final ValueNotifier<String?> _buddyMessageNotifier = ValueNotifier(null);
+  final ValueNotifier<({String message, String mascotName})?> _buddySpeechNotifier =
+      ValueNotifier(null);
   Timer? _buddyMessageTimer;
+  int? _lastCheerIndex;
 
   @override
   void dispose() {
@@ -96,8 +98,13 @@ class _ModernMapNodeState extends State<ModernMapNode> {
     if (di.sl.isRegistered<TtsService>()) {
       di.sl<TtsService>().stop();
     }
-    _buddyMessageNotifier.dispose();
+    _buddySpeechNotifier.dispose();
     super.dispose();
+  }
+
+  void _dismissBuddySpeech() {
+    _buddyMessageTimer?.cancel();
+    _buddySpeechNotifier.value = null;
   }
 
   Color _getTierColor(int level, bool isTollGate, Color baseColor) {
@@ -129,64 +136,111 @@ class _ModernMapNodeState extends State<ModernMapNode> {
     );
   }
 
-  Widget _buildModernSpeechBubble(Color primaryColor, bool isLeft) {
-    return CustomPaint(
-          painter: _PremiumBubblePainter(
-            baseColor: primaryColor,
-            isDark: widget.isDark,
-            isLeft: isLeft,
+  Widget _buildModernSpeechBubble({
+    required Color primaryColor,
+    required bool isLeft,
+    required String message,
+    required String mascotName,
+  }) {
+    final isMidnight =
+        widget.isDark &&
+        Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final accentColor = CategoryColors.accessibleAccent(
+      primaryColor,
+      isDark: widget.isDark,
+    );
+    final surfaceColor = isMidnight
+        ? AppColors.midnightSurface
+        : (widget.isDark ? AppColors.slate800 : Colors.white);
+    final borderColor = accentColor.withValues(
+      alpha: widget.isDark ? 0.42 : 0.30,
+    );
+    final textColor = widget.isDark ? Colors.white : AppColors.slate900;
+
+    final card = GestureDetector(
+      onTap: _dismissBuddySpeech,
+      child: CustomPaint(
+        painter: _SpeechBubbleCardPainter(
+          surfaceColor: surfaceColor,
+          borderColor: borderColor,
+          isDark: widget.isDark,
+          isLeft: isLeft,
+        ),
+        child: Container(
+          padding: EdgeInsets.only(
+            top: 10.h,
+            bottom: 10.h,
+            left: isLeft ? 20.w : 12.w,
+            right: !isLeft ? 20.w : 12.w,
           ),
-          child: Container(
-            constraints: BoxConstraints(maxWidth: 190.w),
-            padding: EdgeInsets.only(
-              top: 14.h,
-              bottom: 14.h,
-              left: isLeft ? 28.w : 16.w,
-              right: !isLeft ? 28.w : 16.w,
-            ),
-            child: AutoSizeText(
-              _buddyMessageNotifier.value!,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontFamilyFallback: const [
-                  'Noto Color Emoji',
-                  'Apple Color Emoji',
-                  'Segoe UI Emoji',
-                ],
-                color: Colors.white,
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w700,
-                shadows: const [
-                  Shadow(
-                    color: Colors.black45,
-                    offset: Offset(0, 1),
-                    blurRadius: 2,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.volume_up_rounded,
+                    size: 12.r,
+                    color: accentColor,
+                  ),
+                  SizedBox(width: 4.w),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        mascotName,
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 10.5.sp,
+                          fontWeight: FontWeight.w800,
+                          color: accentColor,
+                          letterSpacing: 0.3,
+                          height: 1.1,
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),
-              maxLines: 4,
-              minFontSize: 9,
-              overflow: TextOverflow.ellipsis,
-            ),
+              SizedBox(height: 3.h),
+              AutoSizeText(
+                message,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  color: textColor,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w700,
+                  height: 1.25,
+                ),
+                maxLines: 4,
+                minFontSize: 9,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
           ),
-        )
+        ),
+      ),
+    );
+
+    return card
         .animate()
-        .fadeIn(duration: 200.ms)
+        .fadeIn(duration: 180.ms)
         .scale(
-          alignment: isLeft ? Alignment.bottomLeft : Alignment.bottomRight,
+          begin: const Offset(0.92, 0.92),
+          end: const Offset(1, 1),
+          alignment: isLeft ? Alignment.centerLeft : Alignment.centerRight,
           curve: Curves.easeOutCubic,
+          duration: 220.ms,
         );
   }
 
   Widget _buildMascotMarker(BuildContext context) {
-    final theme = LevelThemeHelper.of(context, widget.gameType);
     final user = context.read<AuthBloc>().state.user;
     final mascotId = user?.vowlMascot ?? 'vowl_prime';
-
-    // 10/10 Smart Alignment: Flips the bubble to face the empty center of the screen
-    // This absolutely guarantees it will never clip off the sides, and since it expands sideways,
-    // it will never clip off the top edge of the screen either.
-    final bool isLeftHalf = widget.point.dx <= ScreenUtil().screenWidth / 2;
 
     return Semantics(
       button: true,
@@ -202,82 +256,167 @@ class _ModernMapNodeState extends State<ModernMapNode> {
             customNickname: user?.getBuddyNickname(mascotId),
             context: context,
           );
+          final levelStr = widget.levelNumber.toString();
+          final hasCompletedProgress =
+              widget.completedLevels > 0 || widget.levelNumber > 1;
 
-          final messageKeys = [
-            'category_map.cheer_ready',
-            'category_map.cheer_got_this',
-            'category_map.cheer_next_up',
-            'category_map.cheer_do_this',
-            'category_map.cheer_looking_good',
-            'category_map.cheer_on_a_roll',
-            'category_map.cheer_here_we_go',
-            'category_map.cheer_with_you',
-            'category_map.cheer_waiting',
-            'category_map.cheer_time_for',
+          final cheers = <({String key, String fallback, List<String> args})>[
+            (
+              key: 'category_map.cheer_ready',
+              fallback: "Ready for Level {0}? Let's go!",
+              args: [levelStr],
+            ),
+            (
+              key: 'category_map.cheer_got_this',
+              fallback: "You've got this!",
+              args: const [],
+            ),
+            (
+              key: 'category_map.cheer_do_this',
+              fallback: "Let's do this!",
+              args: const [],
+            ),
+            (
+              key: 'category_map.cheer_looking_good',
+              fallback: "Looking good! Let's play!",
+              args: const [],
+            ),
+            (
+              key: 'category_map.cheer_here_we_go',
+              fallback: 'Level {0}, here we go!',
+              args: [levelStr],
+            ),
+            (
+              key: 'category_map.cheer_with_you',
+              fallback: '{0} is ready when you are!',
+              args: [mascotName],
+            ),
+            (
+              key: 'category_map.cheer_time_for',
+              fallback: 'Time for Level {0}!',
+              args: [levelStr],
+            ),
+            if (hasCompletedProgress) ...[
+              (
+                key: 'category_map.cheer_next_up',
+                fallback: 'Nice work! Level {0} is up!',
+                args: [levelStr],
+              ),
+              (
+                key: 'category_map.cheer_on_a_roll',
+                fallback: 'On a roll! Keep it up!',
+                args: const [],
+              ),
+              (
+                key: 'category_map.cheer_waiting',
+                fallback: "Great job! Next one's waiting!",
+                args: const [],
+              ),
+            ],
           ];
-          const fallbacks = [
-            "Ready for Level {0}? Let's go! 🚀",
-            "You've got this! ⭐",
-            "Nice work! Level {0} is up! 🎯",
-            "Let's do this! 💪",
-            "Looking good! Let's play! ✨",
-            "On a roll! Keep it up! 🏃",
-            "Level {0}, here we go! 🌟",
-            "{1} is ready when you are! ⚡",
-            "Great job! Next one's waiting! 🔥",
-            "Time for Level {0}! 🎈",
-          ];
-          final pick = math.Random().nextInt(messageKeys.length);
+
+          final rng = math.Random();
+          var pick = rng.nextInt(cheers.length);
+          if (cheers.length > 1 && pick == _lastCheerIndex) {
+            pick = (pick + 1 + rng.nextInt(cheers.length - 1)) % cheers.length;
+          }
+          _lastCheerIndex = pick;
+
+          final entry = cheers[pick];
+          final fallbackResolved = entry.args.isEmpty
+              ? entry.fallback
+              : entry.fallback.replaceAll('{0}', entry.args.first);
           final message = context.tr(
-            messageKeys[pick],
-            args: [widget.levelNumber.toString(), mascotName],
-            fallback: fallbacks[pick]
-                .replaceAll('{0}', widget.levelNumber.toString())
-                .replaceAll('{1}', mascotName),
+            entry.key,
+            args: entry.args,
+            fallback: fallbackResolved,
           );
 
-          _buddyMessageNotifier.value = message;
+          _buddySpeechNotifier.value = (
+            message: message,
+            mascotName: mascotName,
+          );
 
           final cleanMessage = TtsTextCleaner.clean(message);
-          di.sl<TtsService>().speak(cleanMessage);
+          if (cleanMessage.isNotEmpty && di.sl.isRegistered<TtsService>()) {
+            di.sl<TtsService>().speak(cleanMessage);
+          }
 
           HapticFeedback.lightImpact();
           _buddyMessageTimer = Timer(const Duration(seconds: 4), () {
-            if (mounted) _buddyMessageNotifier.value = null;
+            if (mounted) _buddySpeechNotifier.value = null;
           });
         },
         child: ExcludeSemantics(
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: [
-              // Mascot
-              VowlMascot(
-                size: 55.r,
-                useFloatingAnimation: true,
-                mascotId: mascotId,
-              ).animate().scale(curve: Curves.elasticOut, duration: 500.ms),
-
-              // 10/10 Glassmorphism Speech Bubble
-              ValueListenableBuilder<String?>(
-                valueListenable: _buddyMessageNotifier,
-                builder: (context, message, child) {
-                  if (message == null) return const SizedBox.shrink();
-                  return Positioned(
-                    top: -30.h,
-                    left: isLeftHalf ? 45.r : null,
-                    right: !isLeftHalf ? 45.r : null,
-                    child: _buildModernSpeechBubble(
-                      theme.primaryColor,
-                      isLeftHalf,
-                    ),
-                  );
-                },
-              ),
-            ],
-          ),
+          child: VowlMascot(
+            size: 55.r,
+            useFloatingAnimation: true,
+            mascotId: mascotId,
+            equippedAccessories: user?.effectiveEquippedAccessories,
+            level: user?.level ?? 1,
+          ).animate().scale(curve: Curves.elasticOut, duration: 500.ms),
         ),
       ),
+    );
+  }
+
+  Widget _buildMascotSpeechOverlay(BuildContext context, Color fallbackColor) {
+    final theme = LevelThemeHelper.of(context, widget.gameType);
+    final primaryColor = theme.primaryColor;
+    final screenWidth = ScreenUtil().screenWidth;
+    final double edgeMargin = 12.w;
+    final double mascotGap = 36.r;
+
+    // Pick side cleanly: Left nodes open right, Right nodes open left, and Center
+    // nodes lean away from the outgoing path curve (or toward the wider side).
+    final bool showOnRight;
+    if (widget.point.dx < screenWidth * 0.44) {
+      showOnRight = true;
+    } else if (widget.point.dx > screenWidth * 0.56) {
+      showOnRight = false;
+    } else {
+      final double rightRoom = screenWidth - widget.point.dx;
+      final double leftRoom = widget.point.dx;
+      if ((rightRoom - leftRoom).abs() > 8.0) {
+        showOnRight = rightRoom >= leftRoom;
+      } else if (widget.index + 1 < widget.points.length) {
+        showOnRight = widget.points[widget.index + 1].dx <= widget.point.dx;
+      } else {
+        showOnRight = true;
+      }
+    }
+
+    final double sideAnchor = showOnRight
+        ? (widget.point.dx + mascotGap)
+        : ((screenWidth - widget.point.dx) + mascotGap);
+    final double availableWidth = (screenWidth - sideAnchor - edgeMargin).clamp(
+      96.w,
+      204.w,
+    );
+    final double cardTop = ((widget.rowSpacing - 220.h) / 2 - 4.h).clamp(
+      2.h,
+      math.max(2.h, widget.rowSpacing - 64.h),
+    );
+
+    return ValueListenableBuilder<({String message, String mascotName})?>(
+      valueListenable: _buddySpeechNotifier,
+      builder: (context, speech, child) {
+        if (speech == null) return const SizedBox.shrink();
+        return Positioned(
+          top: cardTop,
+          left: showOnRight ? sideAnchor : null,
+          right: !showOnRight ? sideAnchor : null,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: availableWidth),
+            child: _buildModernSpeechBubble(
+              primaryColor: primaryColor,
+              isLeft: showOnRight,
+              message: speech.message,
+              mascotName: speech.mascotName,
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -682,18 +821,24 @@ class _ModernMapNodeState extends State<ModernMapNode> {
           );
         },
         child: SizedBox(
+          width: double.infinity,
           height: widget.rowSpacing,
-          child: Align(
+          child: Stack(
+            clipBehavior: Clip.none,
             alignment: Alignment.center,
-            child: Transform.translate(
-              offset: Offset(widget.point.dx - ScreenUtil().screenWidth / 2, 0),
-              child: SizedBox(
-                width: 160.r,
-                height: 220.h,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  alignment: Alignment.center,
-                  children: [
+            children: [
+              Transform.translate(
+                offset: Offset(
+                  widget.point.dx - ScreenUtil().screenWidth / 2,
+                  0,
+                ),
+                child: SizedBox(
+                  width: 160.r,
+                  height: 220.h,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    alignment: Alignment.center,
+                    children: [
                     Semantics(
                       button: true,
                       label: context.tr(
@@ -703,8 +848,7 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                       ),
                       child: ScaleButton(
                         onTap: () async {
-                          _buddyMessageTimer?.cancel();
-                          _buddyMessageNotifier.value = null;
+                          _dismissBuddySpeech();
                           if (di.sl.isRegistered<TtsService>()) {
                             di.sl<TtsService>().stop();
                           }
@@ -864,6 +1008,9 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                 ),
               ),
             ),
+              if (isCurrent)
+                _buildMascotSpeechOverlay(context, widget.theme.primaryColor),
+            ],
           ),
         ),
       ),
@@ -877,8 +1024,8 @@ class _SpeechBubbleClipper extends CustomClipper<Path> {
 
   @override
   Path getClip(Size size) {
-    final double r = 16.r;
-    final double tailW = 14.w;
+    final double r = 14.r;
+    final double tailW = 8.w;
 
     final path = Path();
     if (isLeft) {
@@ -895,9 +1042,9 @@ class _SpeechBubbleClipper extends CustomClipper<Path> {
         Offset(tailW, size.height - r),
         radius: Radius.circular(r),
       );
-      path.lineTo(tailW, size.height - r - 10.h);
+      path.lineTo(tailW, size.height - r - 6.h);
       path.lineTo(0, size.height - r - 2.h);
-      path.lineTo(tailW, size.height - r - 26.h);
+      path.lineTo(tailW, size.height - r - 18.h);
       path.lineTo(tailW, r);
       path.arcToPoint(Offset(tailW + r, 0), radius: Radius.circular(r));
     } else {
@@ -907,9 +1054,9 @@ class _SpeechBubbleClipper extends CustomClipper<Path> {
         Offset(size.width - tailW, r),
         radius: Radius.circular(r),
       );
-      path.lineTo(size.width - tailW, size.height - r - 26.h);
+      path.lineTo(size.width - tailW, size.height - r - 18.h);
       path.lineTo(size.width, size.height - r - 2.h);
-      path.lineTo(size.width - tailW, size.height - r - 10.h);
+      path.lineTo(size.width - tailW, size.height - r - 6.h);
       path.lineTo(size.width - tailW, size.height - r);
       path.arcToPoint(
         Offset(size.width - tailW - r, size.height),
@@ -929,52 +1076,50 @@ class _SpeechBubbleClipper extends CustomClipper<Path> {
       oldClipper.isLeft != isLeft;
 }
 
-class _PremiumBubblePainter extends CustomPainter {
-  final Color baseColor;
+class _SpeechBubbleCardPainter extends CustomPainter {
+  final Color surfaceColor;
+  final Color borderColor;
   final bool isDark;
   final bool isLeft;
 
-  _PremiumBubblePainter({
-    required this.baseColor,
+  const _SpeechBubbleCardPainter({
+    required this.surfaceColor,
+    required this.borderColor,
     required this.isDark,
     required this.isLeft,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
-    final clipper = _SpeechBubbleClipper(isLeft: isLeft);
-    final path = clipper.getClip(size);
+    final path = _SpeechBubbleClipper(isLeft: isLeft).getClip(size);
 
-    // High-performance translucent gradient instead of expensive blur
-    final gradient = LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [
-        baseColor.withValues(alpha: isDark ? 0.85 : 0.95),
-        baseColor.withValues(alpha: isDark ? 0.45 : 0.75),
-      ],
+    canvas.drawPath(
+      path.shift(Offset(0, 3.h)),
+      Paint()
+        ..color = Colors.black.withValues(alpha: isDark ? 0.34 : 0.10)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 7.r),
     );
 
-    final paint = Paint()
-      ..shader = gradient.createShader(
-        Rect.fromLTWH(0, 0, size.width, size.height),
-      )
-      ..style = PaintingStyle.fill;
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = surfaceColor
+        ..style = PaintingStyle.fill,
+    );
 
-    canvas.drawPath(path, paint);
-
-    // Crisp solid inner highlight border (cheap to render, sells the 3D look)
-    final borderPaint = Paint()
-      ..color = Colors.white.withValues(alpha: isDark ? 0.2 : 0.4)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5.r;
-
-    canvas.drawPath(path, borderPaint);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = borderColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.25.r,
+    );
   }
 
   @override
-  bool shouldRepaint(covariant _PremiumBubblePainter oldDelegate) =>
-      oldDelegate.baseColor != baseColor ||
+  bool shouldRepaint(covariant _SpeechBubbleCardPainter oldDelegate) =>
+      oldDelegate.surfaceColor != surfaceColor ||
+      oldDelegate.borderColor != borderColor ||
       oldDelegate.isDark != isDark ||
       oldDelegate.isLeft != isLeft;
 }
