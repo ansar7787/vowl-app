@@ -19,8 +19,8 @@ enum SkillTier {
   /// Matched free starter mascot key from `VowlAssets.mascotMap`.
   String get matchedMascotId => switch (this) {
     SkillTier.beginner => 'vowl_prime',
-    SkillTier.intermediate => 'neon_parrot',
-    SkillTier.advanced => 'silver_wing',
+    SkillTier.intermediate => 'crystal_swan',
+    SkillTier.advanced => 'neon_parrot',
   };
 
   /// Starter coin gift granted on first-time account provisioning (<= 250 cap).

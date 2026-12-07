@@ -175,7 +175,7 @@ void main() {
       expect(find.text('Save Pip & your progress!'), findsOneWidget);
       expect(find.text('Advanced Level'), findsOneWidget);
       expect(find.byIcon(LucideIcons.coins), findsOneWidget);
-      expect(find.text('+100 Starter Coins'), findsOneWidget);
+      expect(find.text('Starter 100'), findsOneWidget);
       expect(find.textContaining('Match'), findsNothing);
       expect(find.textContaining('·'), findsNothing);
     },

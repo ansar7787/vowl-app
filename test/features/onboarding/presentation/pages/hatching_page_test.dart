@@ -320,7 +320,7 @@ void main() {
       );
 
       testWidgets(
-        'hatches Rio for Intermediate tier and routes unauth users to Save Rio -> /signup',
+        'hatches Luna for Intermediate tier and routes unauth users to Save Luna -> /signup',
         (tester) async {
           tester.view.physicalSize = const Size(390 * 3, 844 * 3);
           tester.view.devicePixelRatio = 3.0;
@@ -330,7 +330,7 @@ void main() {
             const PlacementResult(
               tier: SkillTier.intermediate,
               score: 62,
-              matchedMascotId: 'neon_parrot',
+              matchedMascotId: 'crystal_swan',
               starterCoins: 75,
             ),
           );
@@ -343,14 +343,14 @@ void main() {
           await tester.pump(const Duration(milliseconds: 1500));
           await tester.pump(const Duration(milliseconds: 800));
 
-          expect(find.text('Rio'), findsOneWidget);
+          expect(find.text('Luna'), findsOneWidget);
           expect(find.text('Intermediate Level'), findsOneWidget);
           expect(find.byIcon(LucideIcons.coins), findsOneWidget);
-          expect(find.text('+75 Starter Coins'), findsOneWidget);
+          expect(find.text('Starter 75'), findsOneWidget);
           expect(find.textContaining('Match'), findsNothing);
-          expect(find.text('Save Rio & Start'), findsOneWidget);
+          expect(find.text('Save Luna & Start'), findsOneWidget);
 
-          await tester.tap(find.text('Save Rio & Start'));
+          await tester.tap(find.text('Save Luna & Start'));
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 300));
           expect(find.text('SIGNUP_SCREEN_REACHED'), findsOneWidget);

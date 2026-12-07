@@ -75,13 +75,13 @@ void main() {
       );
 
       expect(result.tier, SkillTier.advanced);
-      expect(result.matchedMascotId, 'silver_wing');
+      expect(result.matchedMascotId, 'neon_parrot');
       expect(result.starterCoins, 100);
       expect(result.score, greaterThanOrEqualTo(75));
       expect(result.wasSkipped, isFalse);
     });
 
-    test('evaluate maps mixed intermediate performance to Intermediate + Rio', () {
+    test('evaluate maps mixed intermediate performance to Intermediate + Luna', () {
       const rounds = [
         RoundPerformance(
           roundIndex: 0,
@@ -110,7 +110,7 @@ void main() {
       );
 
       expect(result.tier, SkillTier.intermediate);
-      expect(result.matchedMascotId, 'neon_parrot');
+      expect(result.matchedMascotId, 'crystal_swan');
       expect(result.starterCoins, 75);
       expect(result.score, inInclusiveRange(45, 74));
     });
@@ -152,7 +152,7 @@ void main() {
     test('fromManualTier awards standard 50 starter coins and marks skipped', () {
       final result = PlacementEngine.fromManualTier(SkillTier.advanced);
       expect(result.tier, SkillTier.advanced);
-      expect(result.matchedMascotId, 'silver_wing');
+      expect(result.matchedMascotId, 'neon_parrot');
       expect(result.starterCoins, 50);
       expect(result.wasSkipped, isTrue);
     });

@@ -582,32 +582,36 @@ class _HatchingPageState extends State<HatchingPage> {
               color: AppColors.amber400.withValues(alpha: 0.45),
             ),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                LucideIcons.coins,
-                size: 14.r,
-                color: isDark ? AppColors.gold : AppColors.amber600,
-              ),
-              SizedBox(width: 5.w),
-              Flexible(
-                child: Text(
-                  context.tr(
-                    'hatching.starter_gift_badge',
-                    fallback: '+$_starterCoins Starter Coins',
-                    args: ['$_starterCoins'],
-                  ),
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.5.sp,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? AppColors.amber400 : AppColors.amber600,
+          child: Semantics(
+            label: '$_starterCoins Starter Coins',
+            excludeSemantics: true,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    context.tr(
+                      'hatching.starter_gift_badge',
+                      fallback: 'Starter $_starterCoins',
+                      args: ['$_starterCoins'],
+                    ),
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.5.sp,
+                      fontWeight: FontWeight.w800,
+                      color: isDark ? AppColors.amber400 : AppColors.amber600,
+                    ),
                   ),
                 ),
-              ),
-            ],
+                SizedBox(width: 4.w),
+                Icon(
+                  LucideIcons.coins,
+                  size: 14.r,
+                  color: isDark ? AppColors.gold : AppColors.amber600,
+                ),
+              ],
+            ),
           ),
         )
             .animate()

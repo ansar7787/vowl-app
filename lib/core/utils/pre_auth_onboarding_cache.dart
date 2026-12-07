@@ -52,7 +52,7 @@ class PreAuthOnboardingCache {
   /// Silent placement fluency score (`0..100`), if evaluated.
   static int? get placementScoreCached => _placementScore;
 
-  /// Matched starter mascot key (`'vowl_prime'`, `'neon_parrot'`, `'silver_wing'`).
+  /// Matched starter mascot key (`'vowl_prime'`, `'crystal_swan'`, `'neon_parrot'`).
   static String? get matchedMascotIdCached => _matchedMascotId;
 
   /// Optional custom nickname given by the user to their hatched buddy.

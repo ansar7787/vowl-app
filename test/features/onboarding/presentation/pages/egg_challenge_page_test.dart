@@ -150,7 +150,7 @@ void main() {
         expect(find.text('HATCHING_Aria'), findsOneWidget);
         expect(PreAuthOnboardingCache.hasCompletedEggChallengeCached, isTrue);
         expect(PreAuthOnboardingCache.skillTierCached, SkillTier.advanced);
-        expect(PreAuthOnboardingCache.matchedMascotIdCached, 'silver_wing');
+        expect(PreAuthOnboardingCache.matchedMascotIdCached, 'neon_parrot');
         expect(PreAuthOnboardingCache.starterCoinsCached, 100);
         expect(tester.takeException(), isNull);
       },
@@ -193,7 +193,7 @@ void main() {
 
         expect(find.text('HATCHING_Aria'), findsOneWidget);
         expect(PreAuthOnboardingCache.skillTierCached, SkillTier.intermediate);
-        expect(PreAuthOnboardingCache.matchedMascotIdCached, 'neon_parrot');
+        expect(PreAuthOnboardingCache.matchedMascotIdCached, 'crystal_swan');
         expect(PreAuthOnboardingCache.starterCoinsCached, 50);
         expect(PreAuthOnboardingCache.wasSkippedCached, isTrue);
       },

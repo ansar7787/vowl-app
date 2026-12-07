@@ -792,36 +792,40 @@ class _SaveHatchedBuddyBanner extends StatelessWidget {
                             color: AppColors.amber400.withValues(alpha: 0.36),
                           ),
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              LucideIcons.coins,
-                              size: 12.5.r,
-                              color: isDark
-                                  ? AppColors.gold
-                                  : AppColors.amber600,
-                            ),
-                            SizedBox(width: 4.w),
-                            Flexible(
-                              child: Text(
-                                context.tr(
-                                  'hatching.starter_gift_badge',
-                                  fallback: '+$coins Starter Coins',
-                                  args: ['$coins'],
-                                ),
-                                softWrap: true,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 11.5.sp,
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark
-                                      ? AppColors.amber400
-                                      : AppColors.amber600,
+                        child: Semantics(
+                          label: '$coins Starter Coins',
+                          excludeSemantics: true,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  context.tr(
+                                    'hatching.starter_gift_badge',
+                                    fallback: 'Starter $coins',
+                                    args: ['$coins'],
+                                  ),
+                                  softWrap: true,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 11.5.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: isDark
+                                        ? AppColors.amber400
+                                        : AppColors.amber600,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                              SizedBox(width: 4.w),
+                              Icon(
+                                LucideIcons.coins,
+                                size: 12.5.r,
+                                color: isDark
+                                    ? AppColors.gold
+                                    : AppColors.amber600,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                   ],
