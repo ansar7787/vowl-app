@@ -108,7 +108,7 @@ abstract final class PlacementEngine {
   /// Determines which Round 2 (`glitchZap`) branch to present based on Round 1.
   static String nextGlitchBranch(RoundPerformance round1) {
     final isStrong =
-        round1.mistakes == 0 && !round1.hintUsed && round1.elapsedMs <= 18000;
+        round1.mistakes == 0 && !round1.hintUsed && round1.elapsedMs <= 22000;
     return isStrong ? 'challenge' : 'guided';
   }
 
@@ -121,7 +121,7 @@ abstract final class PlacementEngine {
     final usedHint = round1.hintUsed || round2.hintUsed;
     final totalMs = round1.elapsedMs + round2.elapsedMs;
 
-    if (totalMistakes == 0 && !usedHint && totalMs <= 34000) {
+    if (totalMistakes == 0 && !usedHint && totalMs <= 42000) {
       return 'advanced';
     }
     if (totalMistakes <= 2) {

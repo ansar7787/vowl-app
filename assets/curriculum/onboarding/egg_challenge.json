@@ -165,7 +165,7 @@
       "id": "glitch_alarm_off",
       "speakerEmoji": "⚡",
       "promptTag": "Real-Life Flow",
-      "instruction": "Tap the glitching word, then snap the natural phrase!",
+      "instruction": "Tap the word that sounds off, then snap the natural phrase!",
       "hintText": "An alarm rings when it goes ___.",
       "tokens": ["Sorry", "I'm", "late—my", "alarm", "didn't", "go", "up!"],
       "glitchIndex": 6,
@@ -180,7 +180,7 @@
         "id": "glitch_look_forward",
         "speakerEmoji": "👋",
         "promptTag": "Real-Life Flow",
-        "instruction": "Tap the glitching word, then snap the natural phrase!",
+        "instruction": "Tap the word that sounds off, then snap the natural phrase!",
         "hintText": "We say 'looking forward to ___ing' someone.",
         "tokens": ["I'm", "really", "looking", "forward", "to", "meet", "you."],
         "glitchIndex": 5,
@@ -194,7 +194,7 @@
         "id": "glitch_depend_on",
         "speakerEmoji": "⛅",
         "promptTag": "Real-Life Flow",
-        "instruction": "Tap the glitching word, then snap the natural phrase!",
+        "instruction": "Tap the word that sounds off, then snap the natural phrase!",
         "hintText": "Check the little word right after 'depends'.",
         "tokens": ["Our", "picnic", "depends", "in", "the", "weather", "today."],
         "glitchIndex": 3,
@@ -208,7 +208,7 @@
         "id": "glitch_make_sense",
         "speakerEmoji": "💬",
         "promptTag": "Real-Life Flow",
-        "instruction": "Tap the glitching word, then snap the natural phrase!",
+        "instruction": "Tap the word that sounds off, then snap the natural phrase!",
         "hintText": "In English, ideas ___ sense (not 'do' sense).",
         "tokens": ["Wait,", "that", "story", "doesn't", "do", "any", "sense."],
         "glitchIndex": 4,
@@ -222,7 +222,7 @@
         "id": "glitch_run_out",
         "speakerEmoji": "🥛",
         "promptTag": "Real-Life Flow",
-        "instruction": "Tap the glitching word, then snap the natural phrase!",
+        "instruction": "Tap the word that sounds off, then snap the natural phrase!",
         "hintText": "When there's none left, we've run ___ of something.",
         "tokens": ["We've", "run", "away", "of", "milk—I'll", "buy", "some."],
         "glitchIndex": 2,
@@ -274,33 +274,33 @@
       "situationEmoji": "🗓️",
       "situationPrompt": "Friendly weekend plan",
       "hintText": "Begin with 'Let's' to suggest an idea!",
-      "orderedChunks": ["Let's", "catch up", "this weekend!"],
-      "audioAfterSnap": "Let's catch up this weekend!"
+      "orderedChunks": ["Let's", "catch up", "over coffee", "this weekend!"],
+      "audioAfterSnap": "Let's catch up over coffee this weekend!"
     },
     "intermediateVariants": [
       {
         "id": "rune_on_my_way",
         "situationEmoji": "🏃",
         "situationPrompt": "Quick text to a friend",
-        "hintText": "Start with 'I'm running'!",
-        "orderedChunks": ["I'm running", "five minutes", "late, sorry!"],
-        "audioAfterSnap": "I'm running five minutes late, sorry!"
+        "hintText": "Start with 'Sorry I'm'!",
+        "orderedChunks": ["Sorry I'm", "running", "a few minutes", "late!"],
+        "audioAfterSnap": "Sorry I'm running a few minutes late!"
       },
       {
         "id": "rune_rain_plan",
         "situationEmoji": "☔",
         "situationPrompt": "Simple backup plan",
         "hintText": "Start with the condition 'If it'!",
-        "orderedChunks": ["If it", "starts raining,", "we'll stay inside."],
-        "audioAfterSnap": "If it starts raining, we'll stay inside."
+        "orderedChunks": ["If it", "starts to rain,", "we can", "stay inside."],
+        "audioAfterSnap": "If it starts to rain, we can stay inside."
       },
       {
         "id": "rune_dinner_choice",
         "situationEmoji": "🍝",
         "situationPrompt": "Pick dinner together",
         "hintText": "Open the question with 'Would you'!",
-        "orderedChunks": ["Would you", "rather cook", "or order out?"],
-        "audioAfterSnap": "Would you rather cook or order out?"
+        "orderedChunks": ["Would you", "rather cook", "at home", "or eat out?"],
+        "audioAfterSnap": "Would you rather cook at home or eat out?"
       }
     ],
     "advanced": {
@@ -308,33 +308,33 @@
       "situationEmoji": "🚀",
       "situationPrompt": "Polite, fluent raincheck",
       "hintText": "Open warmly before giving the reason!",
-      "orderedChunks": ["I'd love to,", "but I'm", "swamped today!"],
-      "audioAfterSnap": "I'd love to, but I'm swamped today!"
+      "orderedChunks": ["I'd love to,", "but I'm", "totally swamped", "today!"],
+      "audioAfterSnap": "I'd love to, but I'm totally swamped today!"
     },
     "advancedVariants": [
       {
         "id": "rune_coffee_catchup",
         "situationEmoji": "☕",
         "situationPrompt": "Reconnect with a friend",
-        "hintText": "Begin with 'It's been'!",
-        "orderedChunks": ["It's been", "ages since", "we last hung out."],
-        "audioAfterSnap": "It's been ages since we last hung out."
+        "hintText": "Begin with 'It feels like'!",
+        "orderedChunks": ["It feels like", "ages since", "we last", "hung out."],
+        "audioAfterSnap": "It feels like ages since we last hung out."
       },
       {
         "id": "rune_calm_reassure",
         "situationEmoji": "✨",
         "situationPrompt": "Put someone at ease",
-        "hintText": "Start gently with 'No worries'!",
-        "orderedChunks": ["No worries", "at all—take", "your time!"],
-        "audioAfterSnap": "No worries at all—take your time!"
+        "hintText": "Start gently with 'There's'!",
+        "orderedChunks": ["There's", "no rush", "at all—take", "your time!"],
+        "audioAfterSnap": "There's no rush at all—take your time!"
       },
       {
         "id": "rune_honest_thought",
         "situationEmoji": "🤔",
         "situationPrompt": "Share an undecided view",
         "hintText": "Open with 'To be'!",
-        "orderedChunks": ["To be", "honest, I'm", "still on the fence."],
-        "audioAfterSnap": "To be honest, I'm still on the fence."
+        "orderedChunks": ["To be", "honest, I'm", "still a bit", "on the fence."],
+        "audioAfterSnap": "To be honest, I'm still a bit on the fence."
       }
     ]
   }

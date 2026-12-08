@@ -54,7 +54,10 @@ void main() {
         expect(pool.length, greaterThanOrEqualTo(4));
         for (final round in pool) {
           expect(round.id, isNotEmpty);
-          expect(round.orderedChunks.length, greaterThanOrEqualTo(3));
+          expect(
+            round.orderedChunks.length,
+            greaterThanOrEqualTo(branch == 'beginner' ? 3 : 4),
+          );
           // Chunks must be distinct because tapped chunks are tracked by string value
           expect(round.orderedChunks.toSet().length, round.orderedChunks.length);
         }

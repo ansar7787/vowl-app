@@ -137,18 +137,30 @@ void main() {
         await tester.pump(const Duration(milliseconds: 950));
         await tester.pump(const Duration(milliseconds: 400));
 
-        // Round 2: Challenge branch of Glitch Zap
+        // Round 2: Challenge branch of Glitch Zap hides purple pre-highlight on glitch token
         expect(
-          find.text('Tap the glitching word, then snap the natural phrase!'),
+          find.text(
+            'Tap the word that sounds off, then snap the natural phrase!',
+          ),
           findsOneWidget,
         );
+        final glitchChipContainer = tester.widget<AnimatedContainer>(
+          find
+              .ancestor(
+                of: find.text('up!'),
+                matching: find.byType(AnimatedContainer),
+              )
+              .first,
+        );
+        final glitchDeco = glitchChipContainer.decoration! as BoxDecoration;
+        expect((glitchDeco.border! as Border).top.color, Colors.transparent);
         await tester.tap(find.text('up!'));
         await tester.pump();
         await tester.tap(find.text('off!'));
         await tester.pump(const Duration(milliseconds: 950));
         await tester.pump(const Duration(milliseconds: 400));
 
-        // Round 3: Advanced Rune Lock
+        // Round 3: Advanced Rune Lock (4 chunks)
         expect(
           find.text('Tap the stones in order to lock the shell!'),
           findsOneWidget,
@@ -157,7 +169,9 @@ void main() {
         await tester.pump();
         await tester.tap(find.text("but I'm"));
         await tester.pump();
-        await tester.tap(find.text('swamped today!'));
+        await tester.tap(find.text('totally swamped'));
+        await tester.pump();
+        await tester.tap(find.text('today!'));
         await tester.pump(const Duration(milliseconds: 950));
         for (var i = 0; i < 6; i++) {
           await tester.pump(const Duration(milliseconds: 60));
@@ -169,7 +183,7 @@ void main() {
         expect(PreAuthOnboardingCache.matchedMascotIdCached, 'neon_parrot');
         expect(PreAuthOnboardingCache.starterCoinsCached, 100);
         verify(() => mockSound.precacheEggSounds()).called(1);
-        verify(() => mockSound.playEggTapPop()).called(3);
+        verify(() => mockSound.playEggTapPop()).called(4);
         verify(() => mockSound.playEggGlitchZap()).called(1);
         verify(() => mockSound.playEggCrack(1)).called(1);
         verify(() => mockSound.playEggCrack(2)).called(1);
@@ -258,7 +272,9 @@ void main() {
         await tester.pump();
         await tester.tap(find.text("but I'm"));
         await tester.pump();
-        await tester.tap(find.text('swamped today!'));
+        await tester.tap(find.text('totally swamped'));
+        await tester.pump();
+        await tester.tap(find.text('today!'));
 
         // Transitions cleanly after the 850ms reaction pause without speaking Round 3 audioAfterSnap
         await tester.pump(const Duration(milliseconds: 950));

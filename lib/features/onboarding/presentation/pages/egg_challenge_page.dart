@@ -141,8 +141,14 @@ class _EggChallengePageState extends State<EggChallengePage> {
       _isLoaded = true;
       _showAudioCaption = _isMutedMode;
     });
-    _roundWatch.start();
-    _speakLine(_activeEchoRound.audioText);
+    _roundWatch.reset();
+    await _speakLine(_activeEchoRound.audioText);
+    if (mounted &&
+        !_roundWatch.isRunning &&
+        _roundIndex == 0 &&
+        !_isTransitioning) {
+      _roundWatch.start();
+    }
   }
 
   T _pickFromPool<T>({
@@ -382,8 +388,18 @@ class _EggChallengePageState extends State<EggChallengePage> {
 
   // ── Round interaction handlers ─────────────────────────────────────────────
 
+  String _resolveHintText(String specificHint, String generalKey) {
+    final isEnglishUi = !di.sl.isRegistered<LocaleService>() ||
+        di.sl<LocaleService>().currentLocale.languageCode == 'en';
+    if (isEnglishUi) return specificHint;
+    return context.tr(generalKey, fallback: specificHint);
+  }
+
   void _onTapBubble(BubbleChoice choice) {
     if (_isTransitioning || _poppedBubbleIds.contains(choice.id)) return;
+    if (!_roundWatch.isRunning) {
+      _roundWatch.start();
+    }
     if (choice.isCorrect) {
       final completesRound =
           _poppedBubbleIds.length + 1 >= _activeEchoRound.requiredCount;
@@ -400,7 +416,10 @@ class _EggChallengePageState extends State<EggChallengePage> {
       }
     } else {
       _recordSoftMistake(
-        _activeEchoRound.hintText,
+        _resolveHintText(
+          _activeEchoRound.hintText,
+          'egg_challenge.echo_hint_general',
+        ),
         wrongBubbleId: choice.id,
       );
     }
@@ -419,7 +438,9 @@ class _EggChallengePageState extends State<EggChallengePage> {
         );
       });
     } else {
-      _recordSoftMistake(round.hintText);
+      _recordSoftMistake(
+        _resolveHintText(round.hintText, 'egg_challenge.glitch_hint_general'),
+      );
     }
   }
 
@@ -428,10 +449,16 @@ class _EggChallengePageState extends State<EggChallengePage> {
     if (!_glitchZapped) {
       _triggerLightHaptic();
       setState(() {
-        _nudgeMessage = context.tr(
-          'egg_challenge.zap_first_nudge',
-          fallback: 'Tap the highlighted word in the sentence first.',
-        );
+        final isGuided = _glitchBranch == 'guided';
+        _nudgeMessage = isGuided
+            ? context.tr(
+                'egg_challenge.zap_first_nudge',
+                fallback: 'Tap the highlighted word in the sentence first.',
+              )
+            : context.tr(
+                'egg_challenge.zap_first_nudge_challenge',
+                fallback: 'Tap the wrong word in the sentence first.',
+              );
       });
       return;
     }
@@ -439,7 +466,9 @@ class _EggChallengePageState extends State<EggChallengePage> {
       setState(() => _snappedOrbWord = orb.word);
       _completeCurrentRound();
     } else {
-      _recordSoftMistake(round.hintText);
+      _recordSoftMistake(
+        _resolveHintText(round.hintText, 'egg_challenge.glitch_hint_general'),
+      );
     }
   }
 
@@ -461,7 +490,9 @@ class _EggChallengePageState extends State<EggChallengePage> {
         _completeCurrentRound();
       }
     } else {
-      _recordSoftMistake(round.hintText);
+      _recordSoftMistake(
+        _resolveHintText(round.hintText, 'egg_challenge.rune_hint_general'),
+      );
     }
   }
 
@@ -840,7 +871,10 @@ class _EggChallengePageState extends State<EggChallengePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          round.promptLabel,
+          context.tr(
+            'egg_challenge.echo_prompt',
+            fallback: round.promptLabel,
+          ),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'Outfit',
@@ -906,8 +940,12 @@ class _EggChallengePageState extends State<EggChallengePage> {
                             ),
                           ),
                           TextButton(
-                            onPressed: () =>
-                                setState(() => _showAudioCaption = true),
+                            onPressed: () {
+                              if (!_roundWatch.isRunning) {
+                                _roundWatch.start();
+                              }
+                              setState(() => _showAudioCaption = true);
+                            },
                             style: TextButton.styleFrom(
                               padding: EdgeInsets.symmetric(
                                 horizontal: 6.w,
@@ -1040,6 +1078,19 @@ class _EggChallengePageState extends State<EggChallengePage> {
     required Color subtitleColor,
   }) {
     final round = _activeGlitchRound;
+    final isGuided = _glitchBranch == 'guided';
+    final localizedTag = context.tr(
+      isGuided
+          ? 'egg_challenge.glitch_tag_guided'
+          : 'egg_challenge.glitch_tag_challenge',
+      fallback: round.promptTag,
+    );
+    final localizedInstruction = context.tr(
+      isGuided
+          ? 'egg_challenge.glitch_instruction_guided'
+          : 'egg_challenge.glitch_instruction_challenge',
+      fallback: round.instruction,
+    );
     return Column(
       key: key,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1052,7 +1103,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
-              '${round.speakerEmoji}  ${round.promptTag}',
+              '${round.speakerEmoji}  $localizedTag',
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 12.5.sp,
@@ -1064,7 +1115,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
         ),
         SizedBox(height: 10.h),
         Text(
-          round.instruction,
+          localizedInstruction,
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'Outfit',
@@ -1083,6 +1134,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
             runSpacing: 8.h,
             children: List.generate(round.tokens.length, (index) {
               final isGlitch = index == round.glitchIndex;
+              final showGuidedPreHighlight = isGlitch && isGuided;
               final word = isGlitch && _snappedOrbWord != null
                   ? _snappedOrbWord!
                   : (isGlitch && _glitchZapped ? '___' : round.tokens[index]);
@@ -1100,7 +1152,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
                         ? AppColors.emerald500.withValues(alpha: 0.22)
                         : (isGlitch && _glitchZapped
                               ? AppColors.amber400.withValues(alpha: 0.22)
-                              : (isGlitch
+                              : (showGuidedPreHighlight
                                     ? AppColors.violet500.withValues(alpha: 0.18)
                                     : (isDark
                                           ? Colors.white.withValues(alpha: 0.08)
@@ -1108,7 +1160,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
                     border: Border.all(
                       color: isGlitch && _snappedOrbWord != null
                           ? AppColors.emerald500
-                          : (isGlitch
+                          : (showGuidedPreHighlight
                                 ? AppColors.violet500
                                 : Colors.transparent),
                       width: 1.5,
@@ -1119,7 +1171,10 @@ class _EggChallengePageState extends State<EggChallengePage> {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 16.sp,
-                      fontWeight: isGlitch ? FontWeight.w800 : FontWeight.w600,
+                      fontWeight: (showGuidedPreHighlight ||
+                              (isGlitch && _glitchZapped))
+                          ? FontWeight.w800
+                          : FontWeight.w600,
                       color: titleColor,
                     ),
                   ),
@@ -1201,7 +1256,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
-              '${round.situationEmoji}  ${round.situationPrompt}',
+              '${round.situationEmoji}  ${context.tr('egg_challenge.situation_${round.id}', fallback: round.situationPrompt)}',
               textAlign: TextAlign.center,
               softWrap: true,
               style: TextStyle(
