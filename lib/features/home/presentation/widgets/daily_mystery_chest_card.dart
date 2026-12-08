@@ -37,6 +37,14 @@ class DailyMysteryChestCard extends StatefulWidget {
   final void Function({required Offset originOffset, required int coins})?
   onClaimed;
 
+  /// Notifies [HomeScreen] when today's chest has already been claimed locally
+  /// so inline banner priority can immediately promote the next card.
+  static final ValueNotifier<bool> claimedLocallyNotifier = ValueNotifier(false);
+
+  /// Remains `true` while the card is playing its victory + collapse animation
+  /// so [InlineNotificationCard] waits until the chest has fully collapsed.
+  static final ValueNotifier<bool> isClaimingNotifier = ValueNotifier(false);
+
   const DailyMysteryChestCard({super.key, this.onClaimed});
 
   @override
@@ -90,6 +98,9 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
 
   @override
   void dispose() {
+    if (_isClaiming) {
+      DailyMysteryChestCard.isClaimingNotifier.value = false;
+    }
     _collapseController.dispose();
     super.dispose();
   }
@@ -111,8 +122,11 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
           ? userDate == todayStr
           : localDate == todayStr;
 
-      if (mounted && alreadyClaimed) {
-        setState(() => _isClaimedLocally = true);
+      if (mounted) {
+        DailyMysteryChestCard.claimedLocallyNotifier.value = alreadyClaimed;
+        if (alreadyClaimed) {
+          setState(() => _isClaimedLocally = true);
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -145,6 +159,7 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
 
     if (!mounted) return;
 
+    DailyMysteryChestCard.isClaimingNotifier.value = true;
     setState(() => _isClaiming = true);
 
     // 1. Roll rewards
@@ -225,11 +240,14 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
       if (!mounted) return;
 
       await _collapseController.forward();
+      DailyMysteryChestCard.claimedLocallyNotifier.value = true;
+      DailyMysteryChestCard.isClaimingNotifier.value = false;
       if (mounted) {
         setState(() => _isClaimedLocally = true);
       }
     } else {
       // 7. Backend failure / timeout: rollback optimistic coins & restore card
+      DailyMysteryChestCard.isClaimingNotifier.value = false;
       if (mounted) {
         context.read<AuthBloc>().add(AuthCoinsRollback(totalCoins));
         setState(() {
@@ -258,6 +276,7 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
       _lastUserId = currentUserId;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
+        DailyMysteryChestCard.claimedLocallyNotifier.value = false;
         setState(() => _isClaimedLocally = false);
         _verifyLocalClaimStatus();
       });
@@ -275,12 +294,11 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
 
     final tokens = context.tokens;
     final isDark = context.isDark;
-    final isMidnight = context.isMidnight;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
     _collapseController.duration = reduceMotion
         ? Duration.zero
         : const Duration(milliseconds: 380);
-    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final giftAccent = isDark ? AppColors.goldLight : AppColors.goldInk;
     final successAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
 
     // Main Card Widget wrapped in Semantics for accessibility
@@ -299,9 +317,7 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
           color: tokens.surface,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: AppColors.indigo500.withValues(
-              alpha: isMidnight ? 0.30 : (isDark ? 0.24 : 0.18),
-            ),
+            color: tokens.border,
             width: 1.0,
           ),
         ),
@@ -315,24 +331,24 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
             ),
             child: Row(
               children: [
-                // Circular Brand Indigo gift icon anchor
+                // Circular Warm Gold Gift Icon Anchor (hints at coins while CTA stays Brand Indigo)
                 Container(
                   width: 36.r,
                   height: 36.r,
                   decoration: BoxDecoration(
-                    color: AppColors.indigo500.withValues(
+                    color: giftAccent.withValues(
                       alpha: isDark ? 0.16 : 0.10,
                     ),
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: indigoAccent.withValues(alpha: isDark ? 0.35 : 0.24),
+                      color: giftAccent.withValues(alpha: isDark ? 0.35 : 0.24),
                       width: 1.0,
                     ),
                   ),
                   child: Center(
                     child: Icon(
                       LucideIcons.gift,
-                      color: indigoAccent,
+                      color: giftAccent,
                       size: 17.r,
                     ),
                   ),
@@ -374,7 +390,7 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                           SizedBox(width: 4.w),
                           Icon(
                             LucideIcons.sparkles,
-                            color: indigoAccent,
+                            color: giftAccent,
                             size: 11.r,
                           ),
                         ],

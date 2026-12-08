@@ -35,8 +35,11 @@ import 'package:vowl/features/home/presentation/widgets/global_progress_card.dar
 import 'package:vowl/features/home/presentation/widgets/home_section_header.dart';
 import 'package:vowl/features/home/presentation/widgets/daily_mystery_chest_card.dart';
 import 'package:vowl/features/home/presentation/widgets/daily_words_sprint_card.dart';
+import 'package:vowl/features/home/presentation/widgets/inline_notification_card.dart';
 import 'package:vowl/features/home/presentation/widgets/unified_stats_row.dart';
+import 'package:vowl/features/home/presentation/widgets/weekly_league_reward_home_card.dart';
 import 'package:vowl/features/leaderboard/domain/repositories/leaderboard_repository.dart';
+import 'package:vowl/features/leaderboard/domain/utils/weekly_league_reward_helper.dart';
 
 class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
 
@@ -969,6 +972,69 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(GlobalProgressCard), findsOneWidget);
         expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'caps inline banners at 2 max when Weekly League, Daily Mystery, and Notification are all eligible',
+      (tester) async {
+        final prevWeekKey = WeeklyLeagueRewardHelper.getPreviousWeekKey();
+        final winnerUser = UserEntity(
+          id: 'u_winner',
+          email: 'winner@vowl.app',
+          displayName: 'Winner',
+          currentStreak: 3,
+          previousRank: 1,
+          previousRankWeekKey: prevWeekKey,
+          claimedWeeklyRewardWeekKeys: const [],
+        );
+        InlineNotificationCard.cachedShouldShow = true;
+        DailyMysteryChestCard.claimedLocallyNotifier.value = false;
+        DailyMysteryChestCard.isClaimingNotifier.value = false;
+        addTearDown(() {
+          InlineNotificationCard.cachedShouldShow = null;
+          DailyMysteryChestCard.claimedLocallyNotifier.value = false;
+          DailyMysteryChestCard.isClaimingNotifier.value = false;
+        });
+
+        final economyStreamController =
+            StreamController<EconomyState>.broadcast();
+        whenListen(
+          mockEconomyBloc,
+          economyStreamController.stream,
+          initialState: const EconomyState(isDailyRewardAvailable: true),
+        );
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(winnerUser));
+
+        await pumpHomeScreen(tester);
+
+        // Priority 1 & 2 render; Priority 3 (InlineNotificationCard) is deferred
+        expect(find.byType(WeeklyLeagueRewardHomeCard), findsOneWidget);
+        expect(find.text('Weekly League Champion'), findsOneWidget);
+        expect(find.byType(DailyMysteryChestCard), findsOneWidget);
+        expect(find.text('Daily Mystery'), findsOneWidget);
+        expect(find.byType(InlineNotificationCard), findsNothing);
+
+        // Even while Daily Mystery is animating its Coins Collected collapse,
+        // InlineNotificationCard waits until collapse completes
+        DailyMysteryChestCard.isClaimingNotifier.value = true;
+        economyStreamController.add(
+          const EconomyState(isDailyRewardAvailable: false),
+        );
+        await tester.pump();
+        expect(find.byType(InlineNotificationCard), findsNothing);
+
+        // Once Daily Mystery finishes collapsing, InlineNotificationCard appears
+        DailyMysteryChestCard.isClaimingNotifier.value = false;
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 450));
+
+        expect(find.byType(WeeklyLeagueRewardHomeCard), findsOneWidget);
+        expect(find.byType(InlineNotificationCard), findsOneWidget);
+
+        await economyStreamController.close();
       },
     );
   });

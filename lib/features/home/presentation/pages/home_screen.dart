@@ -19,6 +19,7 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/features/home/presentation/widgets/global_progress_card.dart';
 import 'package:vowl/features/leaderboard/domain/repositories/leaderboard_repository.dart';
 import 'package:vowl/features/leaderboard/domain/utils/leaderboard_ranking_helper.dart';
+import 'package:vowl/features/leaderboard/domain/utils/weekly_league_reward_helper.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 
 import 'package:vowl/core/utils/app_router.dart';
@@ -400,26 +401,57 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
 
                       // --------------------------------------------------
-                      // 1.5 INLINE NOTIFICATION (Conditional)
-                      // --------------------------------------------------
-                      SliverToBoxAdapter(
-                        child: InlineNotificationCard(
-                          streak: user.currentStreak,
-                        ),
-                      ),
-
-                      // --------------------------------------------------
-                      // 1.55 WEEKLY LEAGUE REWARD CLAIM (Conditional Inline)
+                      // 1.5 WEEKLY LEAGUE REWARD CLAIM (Priority 1)
                       // --------------------------------------------------
                       SliverToBoxAdapter(
                         child: WeeklyLeagueRewardHomeCard(user: user),
                       ),
 
                       // --------------------------------------------------
-                      // 1.6 DAILY MYSTERY CHEST (Conditional Inline Claim)
+                      // 1.55 DAILY MYSTERY CHEST (Priority 2)
                       // --------------------------------------------------
                       SliverToBoxAdapter(
                         child: DailyMysteryChestCard(onClaimed: _spawnCoins),
+                      ),
+
+                      // --------------------------------------------------
+                      // 1.6 INLINE NOTIFICATION (Priority 3 — max 2 inline banners at once)
+                      // --------------------------------------------------
+                      SliverToBoxAdapter(
+                        child: Builder(
+                          builder: (context) {
+                            final hasWeeklyReward =
+                                WeeklyLeagueRewardHelper.hasUnclaimedReward(
+                                  user,
+                                );
+                            final isDailyRewardAvailable = context
+                                .select<EconomyBloc, bool>(
+                                  (bloc) => bloc.state.isDailyRewardAvailable,
+                                );
+                            return ValueListenableBuilder<bool>(
+                              valueListenable:
+                                  DailyMysteryChestCard.claimedLocallyNotifier,
+                              builder: (context, claimedDailyLocally, _) {
+                                return ValueListenableBuilder<bool>(
+                                  valueListenable:
+                                      DailyMysteryChestCard.isClaimingNotifier,
+                                  builder: (context, isClaimingDaily, _) {
+                                    final showDailyChest =
+                                        (isDailyRewardAvailable &&
+                                            !claimedDailyLocally) ||
+                                        isClaimingDaily;
+                                    if (hasWeeklyReward && showDailyChest) {
+                                      return const SizedBox.shrink();
+                                    }
+                                    return InlineNotificationCard(
+                                      streak: user.currentStreak,
+                                    );
+                                  },
+                                );
+                              },
+                            );
+                          },
+                        ),
                       ),
 
                       // --------------------------------------------------

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/home/presentation/widgets/weekly_league_reward_home_card.dart';
@@ -63,6 +64,10 @@ void main() {
         expect(find.byType(VowlCoinIcon), findsOneWidget);
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
+        expect(
+          tester.widget<Icon>(find.byIcon(LucideIcons.trophy)).color,
+          AppColors.goldInk,
+        );
 
         // Clean card: no outer shadow and no gradients inside card or CTA
         final outerCard = tester.widget<Container>(find.byType(Container).first);
@@ -105,6 +110,10 @@ void main() {
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.medal), findsOneWidget);
         expect(
+          tester.widget<Icon>(find.byIcon(LucideIcons.medal)).color,
+          AppColors.slate600,
+        );
+        expect(
           tester.widget<Text>(find.text('Claim')).style!.color,
           Colors.white,
         );
@@ -132,6 +141,37 @@ void main() {
         expect(find.byType(VowlCoinIcon), findsOneWidget);
         expect(find.text('Claim'), findsOneWidget);
         expect(find.byIcon(LucideIcons.award), findsOneWidget);
+        expect(
+          tester.widget<Icon>(find.byIcon(LucideIcons.award)).color,
+          const Color(0xFFC2410C),
+        );
+      },
+    );
+
+    testWidgets(
+      'renders Top 10 card with Brand Indigo badge and white Claim CTA',
+      (tester) async {
+        final topTenUser = UserEntity(
+          id: 'u_top10',
+          email: 'top10@vowl.app',
+          displayName: 'Top Ten User',
+          previousRank: 5,
+          previousRankWeekKey: prevWeekKey,
+          claimedWeeklyRewardWeekKeys: const [],
+        );
+
+        await tester.pumpWidget(buildSubject(topTenUser));
+        await tester.pumpAndSettle();
+
+        expect(find.byIcon(LucideIcons.zap), findsOneWidget);
+        expect(
+          tester.widget<Icon>(find.byIcon(LucideIcons.zap)).color,
+          AppColors.indigo600,
+        );
+        expect(
+          tester.widget<Text>(find.text('Claim')).style!.color,
+          Colors.white,
+        );
       },
     );
   });

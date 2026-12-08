@@ -88,7 +88,12 @@ class _WeeklyLeagueRewardHomeCardState
         ? '$placeLabel · ${vipDays}d VIP · '
         : '$placeLabel · ';
 
-    final accentColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final Color badgeColor = switch (rank) {
+      1 => isDark ? AppColors.goldLight : AppColors.goldInk,
+      2 => isDark ? AppColors.slate200 : AppColors.slate600,
+      3 => isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C),
+      _ => isDark ? AppColors.indigo400 : AppColors.indigo600,
+    };
     final IconData icon = switch (rank) {
       1 => LucideIcons.trophy,
       2 => LucideIcons.medal,
@@ -118,20 +123,20 @@ class _WeeklyLeagueRewardHomeCardState
           ),
           child: Row(
             children: [
-              // Clean Brand Indigo Icon Badge
+              // Rank-Matched Circular Trophy Badge (Gold / Silver / Bronze / Brand Indigo)
               Container(
                 padding: EdgeInsets.all(9.r),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.indigo500.withValues(
+                  color: badgeColor.withValues(
                     alpha: isDark ? 0.16 : 0.10,
                   ),
                   border: Border.all(
-                    color: accentColor.withValues(alpha: isDark ? 0.35 : 0.24),
+                    color: badgeColor.withValues(alpha: isDark ? 0.35 : 0.24),
                     width: 1.0,
                   ),
                 ),
-                child: Icon(icon, size: 20.sp, color: accentColor),
+                child: Icon(icon, size: 20.sp, color: badgeColor),
               ),
               SizedBox(width: 12.w),
 
