@@ -20,11 +20,9 @@ Before you can upload anything, you need an official developer account. Google i
 You cannot upload an app without screenshots and an icon. We are using the "Rainbow Strategy" to make the app look massive and packed with fun games.
 
 ### Part 1: The App Icon (512x512)
-1. Open **Canva.com** and click "Create a design". Type in `512 x 512` pixels.
-2. Click the "Background" color tool and type in `#A8E063` (this is your Vowl green).
-3. Upload a high-quality image of just the **Vowl Mascot's Face**. Make it huge so it fills the square.
-4. Export as a **PNG**.
-*   **WHY DO THIS? (The Psychology):** App icons with character faces looking directly at the user have the highest click-through rate in the world. Look at Duolingo (the Owl) or Clash of Clans (the Barbarian). It builds an emotional connection before they even click. Do not use a boring text logo.
+1. Use the exported glossy **Vowl Indigo Owl** Play Store icon (`assets/images/playstore/ic_launcher-playstore.png`, `512x512` PNG) matching Vowl's primary `#6366F1` Brand Indigo identity.
+2. Keep the badge crisp, high-contrast, and free of extra overlaid text or clutter so it stands out cleanly on both light and dark Play Store surfaces.
+*   **WHY THIS WORKS:** A distinctive, mature brand emblem signals a serious language-learning platform (aligned with a **13+** teen and adult audience) and stays consistent across Splash, Auth, Web (`vowl.in`), and Play Store.
 
 ### Part 2: The 8 Screenshots (Deep Breakdown)
 1. Go to **Previewed.app** in your browser.
@@ -33,16 +31,16 @@ You cannot upload an app without screenshots and an icon. We are using the "Rain
 4. Here is exactly what to put on each screenshot, and **WHY** we are doing it:
 
 #### Image 1: The Hook
-*   **What screen to capture:** The Main Dashboard / Home Menu where the Vowl mascot welcomes the user.
-*   **Colors:** `#A8E063` (Neon Green) blending into `#22C55E` (Deep Forest).
-*   **Heading:** **YOUR ENGLISH ADVENTURE BEGINS**
-*   **WHY THIS WORKS:** When a user opens your page, you have 3 seconds before they leave. The word "Adventure" tells their brain this is a game, not boring homework. The Neon Green instantly connects them to your brand identity.
+*   **What screen to capture:** The Home Dashboard (`Continue Learning`, `Daily Words`, and habit streak stats).
+*   **Colors:** `#6366F1` (Brand Indigo) blending cleanly into `#4F46E5`.
+*   **Heading:** **LEARN ENGLISH FOR REAL**
+*   **WHY THIS WORKS:** The primary dashboard shows real structured daily progress (`Continue Learning` + `Daily Words` + streak telemetry) immediately, building trust for serious teens and adult learners.
 
 #### Image 2: The Action
 *   **What screen to capture:** The "Fill in the Blanks" Grammar Game. Take a picture of a sentence missing a word, with the word choices at the bottom.
 *   **Colors:** `#F59E0B` (Amber) blending into `#EA580C` (Deep Orange).
 *   **Heading:** **INTERACTIVE LEARNING, FIX SENTENCES**
-*   **WHY THIS WORKS:** The brain loves contrast. Swiping from Green to Orange keeps their attention. Showing interactive UI proves your app has unique mechanics that no other app has.
+*   **WHY THIS WORKS:** The brain loves contrast. Swiping from Indigo to Amber keeps their attention. Showing interactive UI proves your app has unique mechanics that no other app has.
 
 #### Image 3: The Advanced Promise
 *   **What screen to capture:** The Writing / Sentence Builder Game. Take a picture of the screen where users drag words or paragraphs into the correct order.
@@ -50,11 +48,11 @@ You cannot upload an app without screenshots and an icon. We are using the "Rain
 *   **Heading:** **BUILD PERFECT PARAGRAPHS**
 *   **WHY THIS WORKS:** After showing them fun (Image 2), you must prove the app actually teaches high-level skills. The Blue color represents intelligence and trust, assuring them they will learn advanced writing.
 
-#### Image 4: The Massive Audience Reach
-*   **What screen to capture:** The Kids Zone. Take a picture of the colorful alphabet/animals section, preferably right when a game is won and Confetti is exploding on screen.
-*   **Colors:** `#EC4899` (Hot Pink) blending into `#E11D48` (Rose).
-*   **Heading:** **FUN & SAFE KIDS CURRICULUM**
-*   **WHY THIS WORKS:** Pink signifies playfulness. By highlighting the Kids Zone halfway through, you instantly capture parents who are looking for an app their children can safely use.
+#### Image 4: Competitive 1v1 Mastery
+*   **What screen to capture:** The `1v1 Duel Arena` or Reading comprehension quest in progress.
+*   **Colors:** `#0F172A` (Deep Slate) and `#6366F1` (Brand Indigo).
+*   **Heading:** **7-ROUND 1V1 WORD DUELS**
+*   **WHY THIS WORKS:** Competitive 7-round vocabulary duels and timed reading drills position Vowl clearly as a skill-building app for teens and adults (**13+**), driving repeat daily engagement.
 
 #### Image 5: The Real-World Application
 *   **What screen to capture:** The Speaking Roleplay screen. Take a picture of a conversation scenario where the microphone button is visible.
@@ -97,35 +95,27 @@ Now you will create the app inside Google's system and paste your optimized text
 ### Adding the SEO Text
 1.  Look at the menu on the far left side of your screen. Scroll all the way down to **Grow**.
 2.  Under "Grow", click **Store presence** -> **Main store listing**.
-3.  **Short description box:** Copy and paste this: 
-    *`Master English grammar, speaking, and vocabulary through fun, interactive games!`*
-4.  **Full description box:** Copy and paste the massive text below:
+3.  **Short description box:** Use the listing metadata in `docs/PLAY_STORE_METADATA.md`:
+    *`Master English with 100+ interactive games! Speech AI, Roleplay & Grammar. Free.`*
+4.  **Full description box:** Keep copy focused on teen and adult learners (`13+`, or `16+` in EEA/UK) with real features:
 
-Welcome to Vowl, the ultimate gamified English learning adventure! Whether you are a beginner taking your first steps or an advanced learner aiming for elite fluency, Vowl makes mastering the English language fun, fast, and completely interactive.
-
-Say goodbye to boring textbooks. With Vowl, you learn by playing! Fill in the blanks to fix broken sentences, drag and drop words to build perfect paragraphs, and practice real-world conversations in our immersive roleplay scenarios.
+Welcome to Vowl — stop memorizing textbooks and start *using* English in real-world scenarios! Built for teen and adult learners (**13+**), Vowl helps you master pronunciation, vocabulary, grammar, and conversation through 100+ interactive challenges.
 
 🌟 **WHY CHOOSE VOWL?**
 
-🎮 **Interactive Gamified Learning:** 
-Don't just memorize—play! Fill in the missing words, drag and drop fragments, and solve dynamic puzzles to lock grammar rules into your brain permanently.
+🎯 **Structured Skill Quests:**
+Master Vocabulary, Grammar, Reading, Writing, Listening, Speaking, Accent, Roleplay, and Elite Mastery through dynamic puzzles, speed drills, and error review.
 
-🗣️ **Real-World Speaking & Roleplay:** 
-Practice your pronunciation and conversational skills in safe, guided roleplay scenarios. Train your ear to understand different accents and speak fearlessly in any situation.
+🗣️ **Real-World Speaking & Roleplay:**
+Practice pronunciation and conversational fluency in branching, real-world scenarios—from workplace discussions to travel—and refine your accent with waveform feedback.
 
-✍️ **Advanced Grammar & Writing:** 
-Master English writing effortlessly. Use our interactive sentence builder to draft perfect emails, essays, and paragraphs. 
+⚔️ **1v1 Duel Arena & Weekly Leagues:**
+Challenge other learners in 7-round word duels, earn XP, keep your streak alive, and climb the Weekly League & Global Leaderboard.
 
-🧸 **Fun & Safe Kids Zone:** 
-Learning for all ages! Our colorful Kids Zone features curriculum on phonics, animals, numbers, and daily routines, complete with massive confetti celebrations to keep young minds engaged.
+🚀 **Daily Words & Smart On-Device Translation:**
+Learn 10 practical words every day and get instant translations and audio hints offline right on your device.
 
-🏆 **Earn Rewards & Climb the Ranks:** 
-Learning is addictive when you are rewarded! Earn coins, gain XP, level up your profile, and compete against learners worldwide on the Elite Mastery Global Leaderboard.
-
-📈 **Track Your Daily Progress:** 
-Build a learning streak and watch your vocabulary and grammar skills skyrocket day by day. 
-
-Download Vowl today and start your epic English learning adventure. Master vocabulary, perfect your pronunciation, and achieve Elite fluency—all while playing the most fun educational games on the planet!
+Download Vowl today and start speaking English with confidence!
 
 5.  **Graphics:** Scroll down on that same page and upload your 512x512 Icon and your 8 screenshots. Click **Save**.
 
@@ -136,10 +126,10 @@ Download Vowl today and start your epic English learning adventure. Master vocab
 **Google will immediately reject your app if you forget this section.** 
 Go to the left menu and scroll to the bottom. Click **App content**. You must fill out these forms:
 
-1. **Privacy Policy:** You MUST provide a web link to a privacy policy. Go to `FreePrivacyPolicy.com`, generate a free policy for Vowl, and paste the web link here.
-2. **Data Safety:** You must declare what user data you collect (e.g., Email addresses for accounts, audio for the microphone). Be honest here!
-3. **Target Audience (The "Kids Zone" Trap):** Google asks what age groups your app targets. **WARNING:** If you select ages under 13, Google applies extreme "Families Policy" rules. You won't be able to use standard ads, and review times are very strict. 
-   * *Pro-Tip:* To avoid legal headaches, select ages **13 and older** only. You can still market the "Kids Zone" internally as "Beginner Basics", but officially tell Google the app is for teens and adults.
+1. **Privacy Policy & Account Deletion:** Link directly to your hosted policies: `https://vowl.in/privacy` and `https://vowl.in/delete-account` (matching `public/privacy.html` and `assets/legal/privacy_policy.md`).
+2. **Data Safety:** Declare the user data collected accurately (e.g., email/profile for Firebase Auth, microphone audio for speech practice, crash/analytics telemetry).
+3. **Target Audience (13+ Only):** In **App content → Target audience and content**, select **13–15**, **16–17**, and **18 and over** only (never select any under-13 group). Keep store copy, screenshots, and visuals clearly aimed at teen and adult learners, matching your Privacy Policy (`13+`, or `16+` in EEA/UK).
+4. **Content Rating (`Rated for 3+`):** Note that IARC `Rated for 3+` reflects clean, non-violent content — it is separate from Target Audience and is normal for general `13+` education apps.
 
 ---
 
