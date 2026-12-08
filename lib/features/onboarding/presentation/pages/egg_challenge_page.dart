@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:confetti/confetti.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -49,6 +51,8 @@ class EggChallengePage extends StatefulWidget {
 
 class _EggChallengePageState extends State<EggChallengePage> {
   late EggChallengeBundle _bundle;
+  SharedPreferences? _prefs;
+  final math.Random _rng = math.Random();
   bool _isLoaded = false;
 
   /// Active round index (`0`: Echo Bubbles, `1`: Glitch Zap, `2`: Rune Lock).
@@ -58,6 +62,13 @@ class _EggChallengePageState extends State<EggChallengePage> {
   // Adaptive branch keys resolved dynamically from Round 1 & 2 performance.
   String _glitchBranch = 'guided';
   String _runeBranch = 'beginner';
+
+  // Active selected question & shuffled choices for each round.
+  late EchoBubblesRound _activeEchoRound;
+  late List<BubbleChoice> _shuffledBubbles;
+  late GlitchZapRound _activeGlitchRound;
+  late List<OrbReplacement> _shuffledOrbs;
+  late RuneLockRound _activeRuneRound;
 
   // Per-round telemetry
   final Stopwatch _roundWatch = Stopwatch();
@@ -96,15 +107,18 @@ class _EggChallengePageState extends State<EggChallengePage> {
     );
     _bundle = widget.initialBundle ?? EggChallengeLoader.fallbackBundle;
     _isLoaded = widget.initialBundle != null;
+    _prepareEchoRound(_bundle.entryEcho);
+    _prepareGlitchRound(_bundle.glitchForBranch(_glitchBranch));
+    _prepareRuneRound(_bundle.runeForBranch(_runeBranch));
     _initStage();
   }
 
   Future<void> _initStage() async {
     try {
-      final prefs = di.sl.isRegistered<SharedPreferences>()
+      _prefs = di.sl.isRegistered<SharedPreferences>()
           ? di.sl<SharedPreferences>()
           : await SharedPreferences.getInstance();
-      _isMutedMode = !(prefs.getBool('sound_enabled') ?? true);
+      _isMutedMode = !(_prefs?.getBool('sound_enabled') ?? true);
     } catch (_) {}
 
     if (!_isMutedMode) {
@@ -115,12 +129,65 @@ class _EggChallengePageState extends State<EggChallengePage> {
       _bundle = await EggChallengeLoader.load();
     }
     if (!mounted) return;
+    final selectedEcho = _pickFromPool(
+      pool: _bundle.echoPool,
+      prefKey: 'egg_challenge_last_echo_id',
+      idOf: (r) => r.id,
+    );
     setState(() {
+      if (selectedEcho.id != _activeEchoRound.id) {
+        _prepareEchoRound(selectedEcho);
+      }
       _isLoaded = true;
       _showAudioCaption = _isMutedMode;
     });
     _roundWatch.start();
-    _speakLine(_bundle.entryEcho.audioText);
+    _speakLine(_activeEchoRound.audioText);
+  }
+
+  T _pickFromPool<T>({
+    required List<T> pool,
+    required String prefKey,
+    required String Function(T) idOf,
+  }) {
+    if (pool.length <= 1) return pool.first;
+    final lastId = _prefs?.getString(prefKey);
+    final candidates = lastId == null
+        ? pool
+        : pool.where((item) => idOf(item) != lastId).toList();
+    final source = candidates.isNotEmpty ? candidates : pool;
+    final picked = source[_rng.nextInt(source.length)];
+    try {
+      unawaited(_prefs?.setString(prefKey, idOf(picked)));
+    } catch (_) {}
+    return picked;
+  }
+
+  List<T> _shuffledDifferentOrder<T>(List<T> items) {
+    final copy = List<T>.from(items);
+    if (copy.length < 2) return copy;
+    for (var attempt = 0; attempt < 10; attempt++) {
+      copy.shuffle(_rng);
+      if (!listEquals(copy, items)) return copy;
+    }
+    final first = copy.removeAt(0);
+    copy.add(first);
+    return copy;
+  }
+
+  void _prepareEchoRound(EchoBubblesRound round) {
+    _activeEchoRound = round;
+    _shuffledBubbles = _shuffledDifferentOrder(round.bubbles);
+  }
+
+  void _prepareGlitchRound(GlitchZapRound round) {
+    _activeGlitchRound = round;
+    _shuffledOrbs = _shuffledDifferentOrder(round.replacementOrbs);
+  }
+
+  void _prepareRuneRound(RuneLockRound round) {
+    _activeRuneRound = round;
+    _prepareRuneOrder(round.orderedChunks);
   }
 
   @override
@@ -264,11 +331,21 @@ class _EggChallengePageState extends State<EggChallengePage> {
       if (!mounted) return;
       if (_roundIndex == 0) {
         _glitchBranch = PlacementEngine.nextGlitchBranch(perf);
+        final glitchRound = _pickFromPool(
+          pool: _bundle.glitchPoolForBranch(_glitchBranch),
+          prefKey: 'egg_challenge_last_glitch_${_glitchBranch}_id',
+          idOf: (r) => r.id,
+        );
+        _prepareGlitchRound(glitchRound);
         _advanceToRound(1);
       } else if (_roundIndex == 1) {
         _runeBranch = PlacementEngine.nextRuneBranch(_performances[0], perf);
-        final runeRound = _bundle.runeForBranch(_runeBranch);
-        _prepareRuneOrder(runeRound.orderedChunks);
+        final runeRound = _pickFromPool(
+          pool: _bundle.runePoolForBranch(_runeBranch),
+          prefKey: 'egg_challenge_last_rune_${_runeBranch}_id',
+          idOf: (r) => r.id,
+        );
+        _prepareRuneRound(runeRound);
         _advanceToRound(2);
       } else {
         final result = PlacementEngine.evaluate(
@@ -299,17 +376,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
   }
 
   void _prepareRuneOrder(List<String> ordered) {
-    final copy = List<String>.from(ordered);
-    if (copy.length >= 2) {
-      // Deterministic gentle rotation so stones are never already in solved order
-      final first = copy.removeAt(0);
-      copy.add(first);
-      if (copy.length >= 3) {
-        final last = copy.removeLast();
-        copy.insert(1, last);
-      }
-    }
-    _scrambledRunes = copy;
+    _scrambledRunes = _shuffledDifferentOrder(ordered);
     _lockedRunes.clear();
   }
 
@@ -319,7 +386,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
     if (_isTransitioning || _poppedBubbleIds.contains(choice.id)) return;
     if (choice.isCorrect) {
       final completesRound =
-          _poppedBubbleIds.length + 1 >= _bundle.entryEcho.requiredCount;
+          _poppedBubbleIds.length + 1 >= _activeEchoRound.requiredCount;
       if (!completesRound) {
         _triggerLightHaptic();
         _triggerSound((s) => s.playEggTapPop());
@@ -333,7 +400,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
       }
     } else {
       _recordSoftMistake(
-        _bundle.entryEcho.hintText,
+        _activeEchoRound.hintText,
         wrongBubbleId: choice.id,
       );
     }
@@ -505,7 +572,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
         statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-        systemNavigationBarColor: bg,
+        systemNavigationBarColor: Colors.transparent,
         systemNavigationBarIconBrightness: isDark
             ? Brightness.light
             : Brightness.dark,
@@ -767,7 +834,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
     required Color subtitleColor,
     required bool reduceMotion,
   }) {
-    final round = _bundle.entryEcho;
+    final round = _activeEchoRound;
     return Column(
       key: key,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -873,8 +940,8 @@ class _EggChallengePageState extends State<EggChallengePage> {
           alignment: WrapAlignment.center,
           spacing: 12.w,
           runSpacing: 12.h,
-          children: List.generate(round.bubbles.length, (i) {
-            final bubble = round.bubbles[i];
+          children: List.generate(_shuffledBubbles.length, (i) {
+            final bubble = _shuffledBubbles[i];
             final isPopped = _poppedBubbleIds.contains(bubble.id);
             final isWrong = _wrongBubbleId == bubble.id;
             Widget chip = ScaleButton(
@@ -972,7 +1039,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
     required Color titleColor,
     required Color subtitleColor,
   }) {
-    final round = _bundle.glitchForBranch(_glitchBranch);
+    final round = _activeGlitchRound;
     return Column(
       key: key,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1070,7 +1137,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
             spacing: 10.w,
             runSpacing: 10.h,
             children: [
-              for (final orb in round.replacementOrbs)
+              for (final orb in _shuffledOrbs)
                 ScaleButton(
                   key: ValueKey('orb_${orb.word}'),
                   debounceDuration: const Duration(milliseconds: 120),
@@ -1121,7 +1188,7 @@ class _EggChallengePageState extends State<EggChallengePage> {
     required Color titleColor,
     required Color subtitleColor,
   }) {
-    final round = _bundle.runeForBranch(_runeBranch);
+    final round = _activeRuneRound;
     return Column(
       key: key,
       crossAxisAlignment: CrossAxisAlignment.stretch,

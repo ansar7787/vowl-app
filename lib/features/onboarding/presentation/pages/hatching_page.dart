@@ -405,9 +405,7 @@ class _HatchingPageState extends State<HatchingPage> {
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
         statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-        systemNavigationBarColor: isMidnight
-            ? Colors.black
-            : (isDark ? AppColors.slate900 : AppColors.white),
+        systemNavigationBarColor: Colors.transparent,
         systemNavigationBarIconBrightness: isDark
             ? Brightness.light
             : Brightness.dark,
@@ -426,6 +424,7 @@ class _HatchingPageState extends State<HatchingPage> {
                 children: [
                   const Positioned.fill(child: MeshGradientBackground()),
                   SafeArea(
+                    maintainBottomViewPadding: true,
                     child: Column(
                       children: [
                         Padding(
@@ -664,7 +663,7 @@ class _HatchingPageState extends State<HatchingPage> {
   Widget _buildMascotStage(BuildContext context, int currentStage) {
     if (currentStage < 2) {
       return ProgressiveEggWidget(
-        crackStage: currentStage == 0 ? 2 : 3,
+        crackStage: 3,
         width: 170.r,
         isShaking: currentStage == 1,
         dramaticHatch: true,

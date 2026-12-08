@@ -204,12 +204,12 @@ void main() {
 
       expect(find.byType(MeshGradientBackground), findsOneWidget);
       expect(find.byType(ProgressiveEggWidget), findsOneWidget);
-      expect(
-        tester
-            .widget<ProgressiveEggWidget>(find.byType(ProgressiveEggWidget))
-            .dramaticHatch,
-        isTrue,
+      final eggWidget = tester.widget<ProgressiveEggWidget>(
+        find.byType(ProgressiveEggWidget),
       );
+      expect(eggWidget.crackStage, 3);
+      expect(eggWidget.isShaking, isFalse);
+      expect(eggWidget.dramaticHatch, isTrue);
       expect(find.text('Egg cracked! Tap to hatch your buddy!'), findsOneWidget);
       expect(
         tester.getTopLeft(find.byType(PreHomeStepHeader)).dy,
@@ -718,6 +718,47 @@ void main() {
         expect(tester.getRect(ctaFinder), equals(initialCtaRect));
 
         await tester.pump(const Duration(seconds: 3));
+      },
+    );
+
+    testWidgets(
+      'CTA button clears 3-button Android nav bar (48dp) and gesture bar (24dp)',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+          tester.view.resetPadding();
+          tester.view.resetViewPadding();
+        });
+
+        for (final bottomInset in [48.0, 24.0]) {
+          tester.view.padding = FakeViewPadding(
+            top: 24 * 2,
+            bottom: bottomInset * 2,
+          );
+          tester.view.viewPadding = FakeViewPadding(
+            top: 24 * 2,
+            bottom: bottomInset * 2,
+          );
+
+          await tester.pumpWidget(buildHatchingHarness());
+          await tester.pump();
+          await tester.tap(find.byType(ProgressiveEggWidget));
+          await tester.pump(const Duration(milliseconds: 1500));
+          await tester.pump(const Duration(milliseconds: 700));
+
+          final ctaBottom =
+              tester.getBottomLeft(find.text('Start Learning!')).dy;
+          expect(
+            ctaBottom,
+            lessThanOrEqualTo(844.0 - bottomInset),
+            reason: 'CTA must stay above $bottomInset dp system bar',
+          );
+          expect(tester.takeException(), isNull);
+          await tester.pump(const Duration(seconds: 3));
+        }
       },
     );
   });

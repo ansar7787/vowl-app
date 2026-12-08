@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -437,7 +438,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
         statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-        systemNavigationBarColor: bg,
+        systemNavigationBarColor: Colors.transparent,
         systemNavigationBarIconBrightness: isDark
             ? Brightness.light
             : Brightness.dark,
@@ -1238,7 +1239,13 @@ class _BottomDock extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
-    final bottomPadding = MediaQuery.paddingOf(context).bottom;
+    final systemBottom = math.max(
+      MediaQuery.paddingOf(context).bottom,
+      MediaQuery.viewPaddingOf(context).bottom,
+    );
+    final double dockBottomPadding = systemBottom >= 36
+        ? systemBottom + 12.0
+        : (systemBottom > 0 ? systemBottom + 14.0 : 24.0);
     final linkColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
 
     return Padding(
@@ -1246,7 +1253,7 @@ class _BottomDock extends StatelessWidget {
         AppSpacing.spacious,
         13,
         AppSpacing.spacious,
-        bottomPadding > 0 ? bottomPadding + 12 : 24,
+        dockBottomPadding,
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 380),

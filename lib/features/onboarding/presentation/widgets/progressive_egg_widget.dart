@@ -109,6 +109,12 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
     } else if (nextStage == 0 && oldWidget.crackStage > 0) {
       _lastAnimatedStage = 0;
       _crackController.value = 0.0;
+    } else if (widget.isShaking && !oldWidget.isShaking && widget.dramaticHatch) {
+      if (_reduceMotion) {
+        _crackController.value = 1.0;
+      } else {
+        _crackController.forward(from: 0.0);
+      }
     }
 
     _syncShakeAnimation();
@@ -233,6 +239,9 @@ class _ProgressiveEggWidgetState extends State<ProgressiveEggWidget>
                     dramatic: isDramatic,
                     latestStageProgress:
                         (!isDramatic || reduceMotion) ? 1.0 : crackProgress,
+                    hatchFractureProgress: (isDramatic && widget.isShaking)
+                        ? (reduceMotion ? 1.0 : crackProgress)
+                        : 0.0,
                   ),
                 ),
               ),
@@ -361,78 +370,63 @@ class _CuriousEggEyes extends StatelessWidget {
 
 /// Draws progressive glowing crack lines across the egg (`stage` 1, 2, or 3).
 ///
-/// When [dramatic] is `true` (used on `HatchingPage`), draws richer branching
-/// fissures animated along [latestStageProgress]. Otherwise draws lighter,
-/// clean 3-step standard cracks suitable for the challenge rounds.
+/// The base 3 crack lines are identical between the 3-round challenge and the
+/// pre-tap `HatchingPage` so the shell matches seamlessly. When actively
+/// hatching (`hatchFractureProgress > 0`), additional branching fissures grow
+/// outward from the existing cracks.
 class EggCrackPainter extends CustomPainter {
   final int stage;
   final bool dramatic;
   final double latestStageProgress;
+  final double hatchFractureProgress;
 
   const EggCrackPainter({
     this.stage = 3,
     this.dramatic = false,
     this.latestStageProgress = 1.0,
+    this.hatchFractureProgress = 0.0,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
     final isFinal = stage >= 3;
+    final isHatchingBurst = dramatic && hatchFractureProgress > 0.0;
     final paint = Paint()
       ..color = isFinal
-          ? (dramatic ? const Color(0xFFFEF08A) : const Color(0xFFFDE047))
+          ? (isHatchingBurst
+                ? const Color(0xFFFEF08A)
+                : const Color(0xFFFDE047))
           : AppColors.amber400
-      ..strokeWidth = isFinal ? (dramatic ? 3.5 : 3.4) : 2.8
+      ..strokeWidth = isFinal ? (isHatchingBurst ? 3.6 : 3.4) : 2.8
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
     final glowPaint = Paint()
       ..color = AppColors.amber400.withValues(
-        alpha: isFinal ? (dramatic ? 0.65 : 0.55) : (dramatic ? 0.38 : 0.35),
+        alpha: isFinal ? (isHatchingBurst ? 0.68 : 0.55) : 0.35,
       )
-      ..strokeWidth = isFinal ? (dramatic ? 8.5 : 7.5) : 5.5
+      ..strokeWidth = isFinal ? (isHatchingBurst ? 8.5 : 7.5) : 5.5
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    final crack1 = dramatic
-        ? (Path()
-            ..moveTo(size.width * 0.50, size.height * 0.24)
-            ..lineTo(size.width * 0.44, size.height * 0.39)
-            ..lineTo(size.width * 0.56, size.height * 0.53)
-            ..lineTo(size.width * 0.46, size.height * 0.68)
-            ..lineTo(size.width * 0.52, size.height * 0.78))
-        : (Path()
-            ..moveTo(size.width * 0.50, size.height * 0.28)
-            ..lineTo(size.width * 0.45, size.height * 0.43)
-            ..lineTo(size.width * 0.55, size.height * 0.57)
-            ..lineTo(size.width * 0.48, size.height * 0.72));
+    // Canonical 3-stage crack lines shared between EggChallengePage & HatchingPage
+    final crack1 = Path()
+      ..moveTo(size.width * 0.50, size.height * 0.28)
+      ..lineTo(size.width * 0.45, size.height * 0.43)
+      ..lineTo(size.width * 0.55, size.height * 0.57)
+      ..lineTo(size.width * 0.48, size.height * 0.72);
 
-    final crack2 = dramatic
-        ? (Path()
-            ..moveTo(size.width * 0.44, size.height * 0.39)
-            ..lineTo(size.width * 0.31, size.height * 0.45)
-            ..lineTo(size.width * 0.24, size.height * 0.41)
-            ..lineTo(size.width * 0.15, size.height * 0.49))
-        : (Path()
-            ..moveTo(size.width * 0.45, size.height * 0.43)
-            ..lineTo(size.width * 0.29, size.height * 0.47)
-            ..lineTo(size.width * 0.20, size.height * 0.52));
+    final crack2 = Path()
+      ..moveTo(size.width * 0.45, size.height * 0.43)
+      ..lineTo(size.width * 0.29, size.height * 0.47)
+      ..lineTo(size.width * 0.20, size.height * 0.52);
 
-    final crack3 = dramatic
-        ? (Path()
-            ..moveTo(size.width * 0.56, size.height * 0.53)
-            ..lineTo(size.width * 0.70, size.height * 0.48)
-            ..lineTo(size.width * 0.78, size.height * 0.56)
-            ..lineTo(size.width * 0.87, size.height * 0.51)
-            ..moveTo(size.width * 0.44, size.height * 0.39)
-            ..lineTo(size.width * 0.64, size.height * 0.33)
-            ..lineTo(size.width * 0.74, size.height * 0.25))
-        : (Path()
-            ..moveTo(size.width * 0.55, size.height * 0.57)
-            ..lineTo(size.width * 0.73, size.height * 0.55)
-            ..lineTo(size.width * 0.82, size.height * 0.62));
+    final crack3 = Path()
+      ..moveTo(size.width * 0.55, size.height * 0.57)
+      ..lineTo(size.width * 0.73, size.height * 0.55)
+      ..lineTo(size.width * 0.82, size.height * 0.62);
 
     final stagePaths = <(int, Path)>[
       if (stage >= 1) (1, crack1),
@@ -442,7 +436,7 @@ class EggCrackPainter extends CustomPainter {
 
     for (final (crackLevel, path) in stagePaths) {
       final fraction =
-          dramatic && crackLevel == stage
+          dramatic && crackLevel == stage && !isHatchingBurst
               ? latestStageProgress.clamp(0.0, 1.0)
               : 1.0;
       if (fraction <= 0.0) continue;
@@ -451,6 +445,29 @@ class EggCrackPainter extends CustomPainter {
           fraction >= 0.999 ? path : _extractPartialPath(path, fraction);
       canvas.drawPath(drawPath, glowPaint);
       canvas.drawPath(drawPath, paint);
+    }
+
+    // Extra branching fissures animated during active hatching tap/shake
+    if (isHatchingBurst) {
+      final burstFraction = hatchFractureProgress.clamp(0.0, 1.0);
+      final hatchBranches = Path()
+        ..moveTo(size.width * 0.50, size.height * 0.28)
+        ..lineTo(size.width * 0.47, size.height * 0.18)
+        ..moveTo(size.width * 0.45, size.height * 0.43)
+        ..lineTo(size.width * 0.64, size.height * 0.35)
+        ..lineTo(size.width * 0.75, size.height * 0.27)
+        ..moveTo(size.width * 0.20, size.height * 0.52)
+        ..lineTo(size.width * 0.12, size.height * 0.48)
+        ..moveTo(size.width * 0.82, size.height * 0.62)
+        ..lineTo(size.width * 0.90, size.height * 0.58)
+        ..moveTo(size.width * 0.48, size.height * 0.72)
+        ..lineTo(size.width * 0.53, size.height * 0.82);
+
+      final drawBurst = burstFraction >= 0.999
+          ? hatchBranches
+          : _extractPartialPath(hatchBranches, burstFraction);
+      canvas.drawPath(drawBurst, glowPaint);
+      canvas.drawPath(drawBurst, paint);
     }
   }
 
@@ -469,7 +486,8 @@ class EggCrackPainter extends CustomPainter {
   bool shouldRepaint(covariant EggCrackPainter oldDelegate) =>
       oldDelegate.stage != stage ||
       oldDelegate.dramatic != dramatic ||
-      oldDelegate.latestStageProgress != latestStageProgress;
+      oldDelegate.latestStageProgress != latestStageProgress ||
+      oldDelegate.hatchFractureProgress != hatchFractureProgress;
 }
 
 /// Explosive outward eggshell shards + golden shockwave ring played once when

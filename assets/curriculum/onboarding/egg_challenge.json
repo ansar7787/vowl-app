@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "echoBubbles": {
     "entry": {
       "id": "echo_umbrella_rain",
@@ -8,13 +8,85 @@
       "promptLabel": "Pop the 2 bubbles you hear!",
       "hintText": "Listen for the weather and what you carry.",
       "bubbles": [
-        { "id": "umbrella", "emoji": "☂️", "label": "Umbrella", "isCorrect": true },
-        { "id": "pouring", "emoji": "🌧️", "label": "Pouring", "isCorrect": true },
         { "id": "pizza", "emoji": "🍕", "label": "Pizza", "isCorrect": false },
+        { "id": "umbrella", "emoji": "☂️", "label": "Umbrella", "isCorrect": true },
         { "id": "guitar", "emoji": "🎸", "label": "Guitar", "isCorrect": false },
+        { "id": "pouring", "emoji": "🌧️", "label": "Pouring", "isCorrect": true },
         { "id": "desert", "emoji": "🌵", "label": "Desert", "isCorrect": false }
       ]
-    }
+    },
+    "variants": [
+      {
+        "id": "echo_coffee_train",
+        "audioText": "I grabbed a hot coffee before catching the train.",
+        "captionHint": "I grabbed a hot coffee before catching the train.",
+        "promptLabel": "Pop the 2 bubbles you hear!",
+        "hintText": "Listen for a warm drink and how I traveled.",
+        "bubbles": [
+          { "id": "camera", "emoji": "📷", "label": "Camera", "isCorrect": false },
+          { "id": "blanket", "emoji": "🧣", "label": "Blanket", "isCorrect": false },
+          { "id": "coffee", "emoji": "☕", "label": "Coffee", "isCorrect": true },
+          { "id": "tennis", "emoji": "🎾", "label": "Tennis", "isCorrect": false },
+          { "id": "train", "emoji": "🚆", "label": "Train", "isCorrect": true }
+        ]
+      },
+      {
+        "id": "echo_battery_charger",
+        "audioText": "My phone battery is low, pass me the charger.",
+        "captionHint": "My phone battery is low, pass me the charger.",
+        "promptLabel": "Pop the 2 bubbles you hear!",
+        "hintText": "Listen for what is running out and what plugs in.",
+        "bubbles": [
+          { "id": "battery", "emoji": "🔋", "label": "Battery", "isCorrect": true },
+          { "id": "jacket", "emoji": "🧥", "label": "Jacket", "isCorrect": false },
+          { "id": "banana", "emoji": "🍌", "label": "Banana", "isCorrect": false },
+          { "id": "charger", "emoji": "🔌", "label": "Charger", "isCorrect": true },
+          { "id": "pillow", "emoji": "🛏️", "label": "Pillow", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "echo_grocery_milk",
+        "audioText": "Could you pick up some bread and fresh milk?",
+        "captionHint": "Could you pick up some bread and fresh milk?",
+        "promptLabel": "Pop the 2 bubbles you hear!",
+        "hintText": "Listen for the two groceries on the list.",
+        "bubbles": [
+          { "id": "suitcase", "emoji": "🧳", "label": "Suitcase", "isCorrect": false },
+          { "id": "bread", "emoji": "🍞", "label": "Bread", "isCorrect": true },
+          { "id": "candle", "emoji": "🕯️", "label": "Candle", "isCorrect": false },
+          { "id": "ticket", "emoji": "🎟️", "label": "Ticket", "isCorrect": false },
+          { "id": "milk", "emoji": "🥛", "label": "Milk", "isCorrect": true }
+        ]
+      },
+      {
+        "id": "echo_park_dog",
+        "audioText": "Let's walk the dog in the park before sunset.",
+        "captionHint": "Let's walk the dog in the park before sunset.",
+        "promptLabel": "Pop the 2 bubbles you hear!",
+        "hintText": "Listen for the pet and the place we are going.",
+        "bubbles": [
+          { "id": "laptop", "emoji": "💻", "label": "Laptop", "isCorrect": false },
+          { "id": "dog", "emoji": "🐶", "label": "Dog", "isCorrect": true },
+          { "id": "hammer", "emoji": "🔨", "label": "Hammer", "isCorrect": false },
+          { "id": "park", "emoji": "🌳", "label": "Park", "isCorrect": true },
+          { "id": "soup", "emoji": "🍲", "label": "Soup", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "echo_keys_door",
+        "audioText": "Check your pockets—did you lock the front door?",
+        "captionHint": "Check your pockets—did you lock the front door?",
+        "promptLabel": "Pop the 2 bubbles you hear!",
+        "hintText": "Listen for where you check and what gets locked.",
+        "bubbles": [
+          { "id": "violin", "emoji": "🎻", "label": "Violin", "isCorrect": false },
+          { "id": "apple", "emoji": "🍎", "label": "Apple", "isCorrect": false },
+          { "id": "pockets", "emoji": "👖", "label": "Pockets", "isCorrect": true },
+          { "id": "door", "emoji": "🚪", "label": "Door", "isCorrect": true },
+          { "id": "ocean", "emoji": "🌊", "label": "Ocean", "isCorrect": false }
+        ]
+      }
+    ]
   },
   "glitchZap": {
     "guided": {
@@ -26,11 +98,69 @@
       "tokens": ["I", "am", "go", "home", "now."],
       "glitchIndex": 2,
       "replacementOrbs": [
-        { "word": "going", "isCorrect": true },
         { "word": "went", "isCorrect": false },
+        { "word": "going", "isCorrect": true },
         { "word": "goes", "isCorrect": false }
       ]
     },
+    "guidedVariants": [
+      {
+        "id": "glitch_yesterday_movie",
+        "speakerEmoji": "🎬",
+        "promptTag": "Everyday Chat",
+        "instruction": "Tap the glitching word, then snap the smooth fit!",
+        "hintText": "It happened last night—pick the past tense verb.",
+        "tokens": ["We", "watch", "a", "great", "movie", "last", "night."],
+        "glitchIndex": 1,
+        "replacementOrbs": [
+          { "word": "watching", "isCorrect": false },
+          { "word": "watches", "isCorrect": false },
+          { "word": "watched", "isCorrect": true }
+        ]
+      },
+      {
+        "id": "glitch_two_tickets",
+        "speakerEmoji": "🚆",
+        "promptTag": "Everyday Chat",
+        "instruction": "Tap the glitching word, then snap the smooth fit!",
+        "hintText": "There is more than one—check the word after 'two'.",
+        "tokens": ["She", "bought", "two", "ticket", "for", "the", "train."],
+        "glitchIndex": 3,
+        "replacementOrbs": [
+          { "word": "tickets", "isCorrect": true },
+          { "word": "ticketing", "isCorrect": false },
+          { "word": "ticketed", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "glitch_doesnt_drink",
+        "speakerEmoji": "🍵",
+        "promptTag": "Everyday Chat",
+        "instruction": "Tap the glitching word, then snap the smooth fit!",
+        "hintText": "Check the word right after 'My brother'.",
+        "tokens": ["My", "brother", "don't", "drink", "tea", "at", "night."],
+        "glitchIndex": 2,
+        "replacementOrbs": [
+          { "word": "isn't", "isCorrect": false },
+          { "word": "doesn't", "isCorrect": true },
+          { "word": "aren't", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "glitch_need_go",
+        "speakerEmoji": "🌙",
+        "promptTag": "Everyday Chat",
+        "instruction": "Tap the glitching word, then snap the smooth fit!",
+        "hintText": "After 'need to', use the base form of the verb.",
+        "tokens": ["I'm", "tired,", "I", "need", "to", "going", "home."],
+        "glitchIndex": 5,
+        "replacementOrbs": [
+          { "word": "went", "isCorrect": false },
+          { "word": "goes", "isCorrect": false },
+          { "word": "go", "isCorrect": true }
+        ]
+      }
+    ],
     "challenge": {
       "id": "glitch_alarm_off",
       "speakerEmoji": "⚡",
@@ -40,11 +170,69 @@
       "tokens": ["Sorry", "I'm", "late—my", "alarm", "didn't", "go", "up!"],
       "glitchIndex": 6,
       "replacementOrbs": [
-        { "word": "off!", "isCorrect": true },
         { "word": "down!", "isCorrect": false },
+        { "word": "off!", "isCorrect": true },
         { "word": "out!", "isCorrect": false }
       ]
-    }
+    },
+    "challengeVariants": [
+      {
+        "id": "glitch_look_forward",
+        "speakerEmoji": "👋",
+        "promptTag": "Real-Life Flow",
+        "instruction": "Tap the glitching word, then snap the natural phrase!",
+        "hintText": "We say 'looking forward to ___ing' someone.",
+        "tokens": ["I'm", "really", "looking", "forward", "to", "meet", "you."],
+        "glitchIndex": 5,
+        "replacementOrbs": [
+          { "word": "met", "isCorrect": false },
+          { "word": "meets", "isCorrect": false },
+          { "word": "meeting", "isCorrect": true }
+        ]
+      },
+      {
+        "id": "glitch_depend_on",
+        "speakerEmoji": "⛅",
+        "promptTag": "Real-Life Flow",
+        "instruction": "Tap the glitching word, then snap the natural phrase!",
+        "hintText": "Check the little word right after 'depends'.",
+        "tokens": ["Our", "picnic", "depends", "in", "the", "weather", "today."],
+        "glitchIndex": 3,
+        "replacementOrbs": [
+          { "word": "on", "isCorrect": true },
+          { "word": "at", "isCorrect": false },
+          { "word": "to", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "glitch_make_sense",
+        "speakerEmoji": "💬",
+        "promptTag": "Real-Life Flow",
+        "instruction": "Tap the glitching word, then snap the natural phrase!",
+        "hintText": "In English, ideas ___ sense (not 'do' sense).",
+        "tokens": ["Wait,", "that", "story", "doesn't", "do", "any", "sense."],
+        "glitchIndex": 4,
+        "replacementOrbs": [
+          { "word": "take", "isCorrect": false },
+          { "word": "make", "isCorrect": true },
+          { "word": "give", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "glitch_run_out",
+        "speakerEmoji": "🥛",
+        "promptTag": "Real-Life Flow",
+        "instruction": "Tap the glitching word, then snap the natural phrase!",
+        "hintText": "When there's none left, we've run ___ of something.",
+        "tokens": ["We've", "run", "away", "of", "milk—I'll", "buy", "some."],
+        "glitchIndex": 2,
+        "replacementOrbs": [
+          { "word": "over", "isCorrect": false },
+          { "word": "through", "isCorrect": false },
+          { "word": "out", "isCorrect": true }
+        ]
+      }
+    ]
   },
   "runeLock": {
     "beginner": {
@@ -55,6 +243,32 @@
       "orderedChunks": ["Can I", "get a", "coffee, please?"],
       "audioAfterSnap": "Can I get a coffee, please?"
     },
+    "beginnerVariants": [
+      {
+        "id": "rune_ask_time",
+        "situationEmoji": "⌚",
+        "situationPrompt": "Ask someone the time",
+        "hintText": "Open politely with 'Excuse me,'!",
+        "orderedChunks": ["Excuse me,", "what time", "is it now?"],
+        "audioAfterSnap": "Excuse me, what time is it now?"
+      },
+      {
+        "id": "rune_nice_meet",
+        "situationEmoji": "😊",
+        "situationPrompt": "Greet someone new",
+        "hintText": "Say hello first with 'Hi there,'!",
+        "orderedChunks": ["Hi there,", "it's nice", "to meet you!"],
+        "audioAfterSnap": "Hi there, it's nice to meet you!"
+      },
+      {
+        "id": "rune_thank_help",
+        "situationEmoji": "🙏",
+        "situationPrompt": "Thank a friend warmly",
+        "hintText": "Begin with 'Thank you'!",
+        "orderedChunks": ["Thank you", "so much", "for your help!"],
+        "audioAfterSnap": "Thank you so much for your help!"
+      }
+    ],
     "intermediate": {
       "id": "rune_weekend_catchup",
       "situationEmoji": "🗓️",
@@ -63,6 +277,32 @@
       "orderedChunks": ["Let's", "catch up", "this weekend!"],
       "audioAfterSnap": "Let's catch up this weekend!"
     },
+    "intermediateVariants": [
+      {
+        "id": "rune_on_my_way",
+        "situationEmoji": "🏃",
+        "situationPrompt": "Quick text to a friend",
+        "hintText": "Start with 'I'm running'!",
+        "orderedChunks": ["I'm running", "five minutes", "late, sorry!"],
+        "audioAfterSnap": "I'm running five minutes late, sorry!"
+      },
+      {
+        "id": "rune_rain_plan",
+        "situationEmoji": "☔",
+        "situationPrompt": "Simple backup plan",
+        "hintText": "Start with the condition 'If it'!",
+        "orderedChunks": ["If it", "starts raining,", "we'll stay inside."],
+        "audioAfterSnap": "If it starts raining, we'll stay inside."
+      },
+      {
+        "id": "rune_dinner_choice",
+        "situationEmoji": "🍝",
+        "situationPrompt": "Pick dinner together",
+        "hintText": "Open the question with 'Would you'!",
+        "orderedChunks": ["Would you", "rather cook", "or order out?"],
+        "audioAfterSnap": "Would you rather cook or order out?"
+      }
+    ],
     "advanced": {
       "id": "rune_polite_raincheck",
       "situationEmoji": "🚀",
@@ -70,6 +310,32 @@
       "hintText": "Open warmly before giving the reason!",
       "orderedChunks": ["I'd love to,", "but I'm", "swamped today!"],
       "audioAfterSnap": "I'd love to, but I'm swamped today!"
-    }
+    },
+    "advancedVariants": [
+      {
+        "id": "rune_coffee_catchup",
+        "situationEmoji": "☕",
+        "situationPrompt": "Reconnect with a friend",
+        "hintText": "Begin with 'It's been'!",
+        "orderedChunks": ["It's been", "ages since", "we last hung out."],
+        "audioAfterSnap": "It's been ages since we last hung out."
+      },
+      {
+        "id": "rune_calm_reassure",
+        "situationEmoji": "✨",
+        "situationPrompt": "Put someone at ease",
+        "hintText": "Start gently with 'No worries'!",
+        "orderedChunks": ["No worries", "at all—take", "your time!"],
+        "audioAfterSnap": "No worries at all—take your time!"
+      },
+      {
+        "id": "rune_honest_thought",
+        "situationEmoji": "🤔",
+        "situationPrompt": "Share an undecided view",
+        "hintText": "Open with 'To be'!",
+        "orderedChunks": ["To be", "honest, I'm", "still on the fence."],
+        "audioAfterSnap": "To be honest, I'm still on the fence."
+      }
+    ]
   }
 }

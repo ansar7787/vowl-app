@@ -279,5 +279,81 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+
+    testWidgets(
+      'shuffles Round 1 bubbles, Round 2 orbs, and Round 3 runes so screen order differs from raw JSON order',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() => tester.view.resetPhysicalSize());
+
+        await tester.pumpWidget(buildHarness(userName: 'Aria'));
+        await tester.pumpAndSettle();
+
+        // Round 1 bubbles should not match raw fallbackBundle order
+        final bubbleLabels = EggChallengeLoader.fallbackBundle.entryEcho.bubbles
+            .map((b) => b.label)
+            .toList();
+        final renderedBubbles = bubbleLabels
+            .map((label) => (label, tester.getTopLeft(find.text(label))))
+            .toList()
+          ..sort((a, b) {
+            final dyCmp = a.$2.dy.compareTo(b.$2.dy);
+            return dyCmp != 0 ? dyCmp : a.$2.dx.compareTo(b.$2.dx);
+          });
+        expect(
+          renderedBubbles.map((e) => e.$1).toList(),
+          isNot(equals(bubbleLabels)),
+        );
+
+        await tester.tap(find.text('Umbrella'));
+        await tester.pump();
+        await tester.tap(find.text('Pouring'));
+        await tester.pump(const Duration(milliseconds: 950));
+        await tester.pump(const Duration(milliseconds: 400));
+
+        // Round 2 orbs should not match raw fallbackBundle order
+        final orbWords = EggChallengeLoader
+            .fallbackBundle
+            .glitchBranches['challenge']!
+            .replacementOrbs
+            .map((o) => o.word)
+            .toList();
+        final renderedOrbs = orbWords
+            .map((word) => (word, tester.getTopLeft(find.text(word))))
+            .toList()
+          ..sort((a, b) {
+            final dyCmp = a.$2.dy.compareTo(b.$2.dy);
+            return dyCmp != 0 ? dyCmp : a.$2.dx.compareTo(b.$2.dx);
+          });
+        expect(
+          renderedOrbs.map((e) => e.$1).toList(),
+          isNot(equals(orbWords)),
+        );
+
+        await tester.tap(find.text('up!'));
+        await tester.pump();
+        await tester.tap(find.text('off!'));
+        await tester.pump(const Duration(milliseconds: 950));
+        await tester.pump(const Duration(milliseconds: 400));
+
+        // Round 3 rune stones should never start in solved order
+        final runeChunks = EggChallengeLoader
+            .fallbackBundle
+            .runeBranches['advanced']!
+            .orderedChunks;
+        final renderedRunes = runeChunks
+            .map((chunk) => (chunk, tester.getTopLeft(find.text(chunk))))
+            .toList()
+          ..sort((a, b) {
+            final dyCmp = a.$2.dy.compareTo(b.$2.dy);
+            return dyCmp != 0 ? dyCmp : a.$2.dx.compareTo(b.$2.dx);
+          });
+        expect(
+          renderedRunes.map((e) => e.$1).toList(),
+          isNot(equals(runeChunks)),
+        );
+      },
+    );
   });
 }

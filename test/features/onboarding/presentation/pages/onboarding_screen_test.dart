@@ -835,5 +835,52 @@ void main() {
         expect((tester.widget(popScopeFinder) as PopScope).canPop, isTrue);
       },
     );
+
+    testWidgets(
+      'bottom dock clears 3-button Android nav bar (48dp) and gesture bar (24dp) without conflict',
+      (tester) async {
+        tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+          tester.view.resetPadding();
+          tester.view.resetViewPadding();
+        });
+
+        for (final bottomInset in [48.0, 24.0]) {
+          tester.view.padding = FakeViewPadding(
+            top: 24 * 2,
+            bottom: bottomInset * 2,
+          );
+          tester.view.viewPadding = FakeViewPadding(
+            top: 24 * 2,
+            bottom: bottomInset * 2,
+          );
+
+          await tester.pumpWidget(
+            ScreenUtilInit(
+              designSize: const Size(390, 844),
+              builder: (context, child) => MaterialApp(
+                home: OnboardingScreen(
+                  onSkip: () {},
+                  onGetStarted: () {},
+                  onLogin: () {},
+                ),
+              ),
+            ),
+          );
+          await tester.pump();
+
+          final loginBottom = tester.getBottomLeft(find.text('Log In')).dy;
+          expect(
+            loginBottom,
+            lessThanOrEqualTo(844.0 - bottomInset - 12.0),
+            reason: 'Bottom dock must stay safely above $bottomInset dp nav bar',
+          );
+          expect(tester.takeException(), isNull);
+        }
+      },
+    );
   });
 }

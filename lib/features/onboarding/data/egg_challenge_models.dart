@@ -156,20 +156,40 @@ class RuneLockRound {
 @immutable
 class EggChallengeBundle {
   final EchoBubblesRound entryEcho;
+  final List<EchoBubblesRound> echoVariants;
   final Map<String, GlitchZapRound> glitchBranches;
+  final Map<String, List<GlitchZapRound>> glitchVariantPools;
   final Map<String, RuneLockRound> runeBranches;
+  final Map<String, List<RuneLockRound>> runeVariantPools;
 
   const EggChallengeBundle({
     required this.entryEcho,
+    this.echoVariants = const [],
     required this.glitchBranches,
+    this.glitchVariantPools = const {},
     required this.runeBranches,
+    this.runeVariantPools = const {},
   });
+
+  List<EchoBubblesRound> get echoPool => [entryEcho, ...echoVariants];
 
   GlitchZapRound glitchForBranch(String branch) =>
       glitchBranches[branch] ?? glitchBranches.values.first;
 
+  List<GlitchZapRound> glitchPoolForBranch(String branch) {
+    final base = glitchForBranch(branch);
+    final variants = glitchVariantPools[branch] ?? const [];
+    return [base, ...variants];
+  }
+
   RuneLockRound runeForBranch(String branch) =>
       runeBranches[branch] ?? runeBranches.values.first;
+
+  List<RuneLockRound> runePoolForBranch(String branch) {
+    final base = runeForBranch(branch);
+    final variants = runeVariantPools[branch] ?? const [];
+    return [base, ...variants];
+  }
 
   factory EggChallengeBundle.fromJson(Map<String, dynamic> json) {
     final echoMap =
@@ -180,23 +200,57 @@ class EggChallengeBundle {
 
     final entryEchoJson =
         (echoMap['entry'] as Map<String, dynamic>?) ?? const {};
+    final rawEchoVariants =
+        (echoMap['variants'] as List<dynamic>?) ?? const [];
+
+    final glitchBranches = <String, GlitchZapRound>{};
+    final glitchVariantPools = <String, List<GlitchZapRound>>{};
+    for (final entry in glitchMap.entries) {
+      if (entry.value is Map<String, dynamic>) {
+        glitchBranches[entry.key] = GlitchZapRound.fromJson(
+          entry.value as Map<String, dynamic>,
+        );
+      } else if (entry.key.endsWith('Variants') && entry.value is List) {
+        final branchKey = entry.key.substring(
+          0,
+          entry.key.length - 'Variants'.length,
+        );
+        glitchVariantPools[branchKey] = (entry.value as List<dynamic>)
+            .whereType<Map<String, dynamic>>()
+            .map(GlitchZapRound.fromJson)
+            .toList();
+      }
+    }
+
+    final runeBranches = <String, RuneLockRound>{};
+    final runeVariantPools = <String, List<RuneLockRound>>{};
+    for (final entry in runeMap.entries) {
+      if (entry.value is Map<String, dynamic>) {
+        runeBranches[entry.key] = RuneLockRound.fromJson(
+          entry.value as Map<String, dynamic>,
+        );
+      } else if (entry.key.endsWith('Variants') && entry.value is List) {
+        final branchKey = entry.key.substring(
+          0,
+          entry.key.length - 'Variants'.length,
+        );
+        runeVariantPools[branchKey] = (entry.value as List<dynamic>)
+            .whereType<Map<String, dynamic>>()
+            .map(RuneLockRound.fromJson)
+            .toList();
+      }
+    }
 
     return EggChallengeBundle(
       entryEcho: EchoBubblesRound.fromJson(entryEchoJson),
-      glitchBranches: {
-        for (final entry in glitchMap.entries)
-          if (entry.value is Map<String, dynamic>)
-            entry.key: GlitchZapRound.fromJson(
-              entry.value as Map<String, dynamic>,
-            ),
-      },
-      runeBranches: {
-        for (final entry in runeMap.entries)
-          if (entry.value is Map<String, dynamic>)
-            entry.key: RuneLockRound.fromJson(
-              entry.value as Map<String, dynamic>,
-            ),
-      },
+      echoVariants: rawEchoVariants
+          .whereType<Map<String, dynamic>>()
+          .map(EchoBubblesRound.fromJson)
+          .toList(),
+      glitchBranches: glitchBranches,
+      glitchVariantPools: glitchVariantPools,
+      runeBranches: runeBranches,
+      runeVariantPools: runeVariantPools,
     );
   }
 }
