@@ -277,6 +277,7 @@ class _CorrectionWritingScreenState extends State<CorrectionWritingScreen>
                                     CorrectionWritingKeyboardInput(
                                       color: theme.primaryColor,
                                       isDark: isDark,
+                                      enabled: !isAnswered,
                                       onSubmit: (text) =>
                                           _submitAnswer(isAnswered, text),
                                     ),
@@ -373,11 +374,7 @@ class _CorrectionWritingScreenState extends State<CorrectionWritingScreen>
                           ),
                           SliverToBoxAdapter(
                             child: SizedBox(
-                              height:
-                                  MediaQuery.of(context).viewInsets.bottom > 0
-                                  ? MediaQuery.of(context).viewInsets.bottom +
-                                        40.h
-                                  : 120.h,
+                              height: isAnswered ? 160.h : 120.h,
                             ),
                           ),
                         ],

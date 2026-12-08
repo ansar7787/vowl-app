@@ -1,9 +1,11 @@
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:vowl/core/presentation/widgets/in_app_qwerty_keyboard.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -64,26 +66,35 @@ class _TypeToConfirmOverlayState extends State<TypeToConfirmOverlay> {
   final ValueNotifier<int> _attempts = ValueNotifier(0);
   final ValueNotifier<_ConfirmResult?> _result = ValueNotifier(null);
   final ValueNotifier<bool> _isSubmitting = ValueNotifier(false);
+  final ValueNotifier<bool> _canSubmit = ValueNotifier(false);
+
+  void _onControllerChanged() {
+    if (_textController.showDiff) {
+      _textController.showDiff = false;
+    }
+    final next = _textController.text.trim().isNotEmpty;
+    if (_canSubmit.value != next) {
+      _canSubmit.value = next;
+    }
+  }
 
   @override
   void initState() {
     super.initState();
     _textController = SmartTypoController(expectedText: widget.expectedText);
-    _textController.addListener(() {
-      if (_textController.showDiff) {
-        _textController.showDiff = false;
-      }
-    });
+    _textController.addListener(_onControllerChanged);
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
     _focusNode.dispose();
+    _textController.removeListener(_onControllerChanged);
     _textController.dispose();
     _attempts.dispose();
     _result.dispose();
     _isSubmitting.dispose();
+    _canSubmit.dispose();
     super.dispose();
   }
 
@@ -139,7 +150,7 @@ class _TypeToConfirmOverlayState extends State<TypeToConfirmOverlay> {
       child: Padding(
         padding: EdgeInsets.only(
           bottom: widget.isPositioned
-              ? MediaQuery.of(context).viewInsets.bottom + 12.h
+              ? MediaQuery.viewPaddingOf(context).bottom + 12.h
               : 0,
           top: widget.isPositioned
               ? MediaQuery.paddingOf(context).top + 12.h
@@ -435,7 +446,11 @@ class _TypeToConfirmOverlayState extends State<TypeToConfirmOverlay> {
                             focusNode: _focusNode,
                             minLines: 1,
                             maxLines: 4,
-                            keyboardType: TextInputType.multiline,
+                            keyboardType: TextInputType.none,
+                            showCursor: true,
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            textCapitalization: TextCapitalization.none,
                             textInputAction: TextInputAction.done,
                             style: TextStyle(
                               fontFamily: 'Outfit',
@@ -494,126 +509,182 @@ class _TypeToConfirmOverlayState extends State<TypeToConfirmOverlay> {
                       ),
                     );
 
-                    return Column(
-                      children: [
-                        // Input field
-                        reduceMotion
-                            ? inputContainer
-                            : inputContainer
-                                  .animate(
-                                    target: result == _ConfirmResult.mismatch
-                                        ? 1
-                                        : 0,
-                                  )
-                                  .shakeX(amount: 5, duration: 400.ms),
+                    void clearFeedbackOnEdit(String _) {
+                      if (_result.value == _ConfirmResult.mismatch ||
+                          _result.value == _ConfirmResult.empty) {
+                        _result.value = null;
+                      }
+                    }
 
-                        // Status message
-                        if (result == _ConfirmResult.mismatch ||
-                            result == _ConfirmResult.empty)
-                          Padding(
-                            padding: EdgeInsets.only(top: 12.h),
-                            child: AutoSizeText(
-                              result == _ConfirmResult.mismatch
-                                  ? 'Not quite right. Check your spelling.'
-                                  : 'Please type your answer.',
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              minFontSize: 8,
-                              overflow: TextOverflow.visible,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w600,
-                                color: result == _ConfirmResult.mismatch
-                                    ? AppColors.gameIncorrect
-                                    : Colors.orangeAccent,
+                    return TextFieldTapRegion(
+                      child: Column(
+                        children: [
+                          // Input field
+                          reduceMotion
+                              ? inputContainer
+                              : inputContainer
+                                    .animate(
+                                      target: result == _ConfirmResult.mismatch
+                                          ? 1
+                                          : 0,
+                                    )
+                                    .shakeX(amount: 5, duration: 400.ms),
+
+                          // Status message
+                          if (result == _ConfirmResult.mismatch ||
+                              result == _ConfirmResult.empty)
+                            Padding(
+                              padding: EdgeInsets.only(top: 12.h),
+                              child: AutoSizeText(
+                                result == _ConfirmResult.mismatch
+                                    ? 'Not quite right. Check your spelling.'
+                                    : 'Please type your answer.',
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                minFontSize: 8,
+                                overflow: TextOverflow.visible,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: result == _ConfirmResult.mismatch
+                                      ? AppColors.gameIncorrect
+                                      : Colors.orangeAccent,
+                                ),
                               ),
+                            ),
+
+                          // Submit / Continue button
+                          Padding(
+                            padding: EdgeInsets.only(top: 16.h),
+                            child: ValueListenableBuilder<int>(
+                              valueListenable: _attempts,
+                              builder: (context, attempts, _) {
+                                final outOfAttempts =
+                                    attempts >= widget.maxAttempts;
+                                return ValueListenableBuilder<bool>(
+                                  valueListenable: _isSubmitting,
+                                  builder: (context, isSubmitting, _) {
+                                    return ScaleButton(
+                                      onTap: isSubmitting
+                                          ? null
+                                          : () {
+                                              if (outOfAttempts) {
+                                                _isSubmitting.value = true;
+                                                widget.onSkipped();
+                                              } else {
+                                                _evaluate();
+                                              }
+                                            },
+                                      child: Container(
+                                        width: double.infinity,
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 16.h,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: outOfAttempts
+                                                ? [
+                                                    Colors.grey.withValues(
+                                                      alpha: 0.8,
+                                                    ),
+                                                    Colors.grey.withValues(
+                                                      alpha: 0.6,
+                                                    ),
+                                                  ]
+                                                : [
+                                                    widget.primaryColor,
+                                                    widget.primaryColor
+                                                        .withValues(alpha: 0.8),
+                                                  ],
+                                            begin: Alignment.topLeft,
+                                            end: Alignment.bottomRight,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            16.r,
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: outOfAttempts
+                                                  ? Colors.black26
+                                                  : widget.primaryColor
+                                                        .withValues(alpha: 0.4),
+                                              blurRadius: 12,
+                                              offset: const Offset(0, 4),
+                                            ),
+                                          ],
+                                        ),
+                                        child: Center(
+                                          child: AutoSizeText(
+                                            outOfAttempts
+                                                ? 'CONTINUE'
+                                                : 'SUBMIT',
+                                            maxLines: 1,
+                                            minFontSize: 10,
+                                            overflow: TextOverflow.visible,
+                                            style: TextStyle(
+                                              fontFamily: 'Outfit',
+                                              fontSize: 15.sp,
+                                              fontWeight: FontWeight.w700,
+                                              color: Colors.white,
+                                              letterSpacing: 1.5,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                );
+                              },
                             ),
                           ),
 
-                        // Submit / Continue button
-                        Padding(
-                          padding: EdgeInsets.only(top: 20.h),
-                          child: ValueListenableBuilder<int>(
+                          // Scoped in-app keyboard (hidden once attempts exhausted or submitting)
+                          ValueListenableBuilder<int>(
                             valueListenable: _attempts,
                             builder: (context, attempts, _) {
-                              final outOfAttempts =
-                                  attempts >= widget.maxAttempts;
+                              if (attempts >= widget.maxAttempts) {
+                                return const SizedBox.shrink();
+                              }
                               return ValueListenableBuilder<bool>(
                                 valueListenable: _isSubmitting,
                                 builder: (context, isSubmitting, _) {
-                                  return ScaleButton(
-                                    onTap: isSubmitting
-                                        ? null
-                                        : () {
-                                            if (outOfAttempts) {
-                                              _isSubmitting.value = true;
-                                              widget.onSkipped();
-                                            } else {
-                                              _evaluate();
-                                            }
-                                          },
-                                    child: Container(
-                                      width: double.infinity,
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 16.h,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: outOfAttempts
-                                              ? [
-                                                  Colors.grey.withValues(
-                                                    alpha: 0.8,
-                                                  ),
-                                                  Colors.grey.withValues(
-                                                    alpha: 0.6,
-                                                  ),
-                                                ]
-                                              : [
-                                                  widget.primaryColor,
-                                                  widget.primaryColor
-                                                      .withValues(alpha: 0.8),
-                                                ],
-                                          begin: Alignment.topLeft,
-                                          end: Alignment.bottomRight,
-                                        ),
-                                        borderRadius: BorderRadius.circular(
-                                          16.r,
-                                        ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: outOfAttempts
-                                                ? Colors.black26
-                                                : widget.primaryColor
-                                                      .withValues(alpha: 0.4),
-                                            blurRadius: 12,
-                                            offset: const Offset(0, 4),
+                                  if (isSubmitting) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  return Padding(
+                                    padding: EdgeInsets.only(top: 14.h),
+                                    child: InAppQwertyKeyboard(
+                                      keyPrefix: 'type_to_confirm_qwerty',
+                                      mode: InAppKeyboardMode.fullSentence,
+                                      actionType: InAppKeyboardAction.submit,
+                                      controller: _textController,
+                                      onChanged: clearFeedbackOnEdit,
+                                      accentColor: widget.primaryColor,
+                                      isDark: isDark,
+                                      isMidnight: AppTheme.isMidnight(context),
+                                      canSubmitListenable: _canSubmit,
+                                      showQuickPunctuationBar: false,
+                                      onKeyTap: (ch) =>
+                                          InAppQwertyKeyboard.insertText(
+                                            _textController,
+                                            ch,
+                                            onChanged: clearFeedbackOnEdit,
                                           ),
-                                        ],
-                                      ),
-                                      child: Center(
-                                        child: AutoSizeText(
-                                          outOfAttempts ? 'CONTINUE' : 'SUBMIT',
-                                          maxLines: 1,
-                                          minFontSize: 10,
-                                          overflow: TextOverflow.visible,
-                                          style: TextStyle(
-                                            fontFamily: 'Outfit',
-                                            fontSize: 15.sp,
-                                            fontWeight: FontWeight.w700,
-                                            color: Colors.white,
-                                            letterSpacing: 1.5,
+                                      onBackspace: () =>
+                                          InAppQwertyKeyboard.deleteBackward(
+                                            _textController,
+                                            onChanged: clearFeedbackOnEdit,
                                           ),
-                                        ),
-                                      ),
+                                      onSubmit: _evaluate,
                                     ),
                                   );
                                 },
                               );
                             },
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     );
                   },
                 ),

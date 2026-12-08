@@ -11,6 +11,7 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/game_skip_bypass_button.dart';
+import 'package:vowl/core/presentation/widgets/in_app_qwerty_keyboard.dart';
 
 /// Interactive sentence builder prompting users to compose an original sentence
 /// utilizing a specified target keyword.
@@ -58,10 +59,21 @@ class _ContextSentenceBuilderState extends State<ContextSentenceBuilder> {
   );
   final ValueNotifier<String> _feedbackMessage = ValueNotifier('');
   final ValueNotifier<bool> _isSubmitting = ValueNotifier(false);
+  final ValueNotifier<bool> _canSubmit = ValueNotifier(false);
+
+  void _syncCanSubmit() {
+    final text = _controller.text.trim();
+    final wordCount = text.isEmpty ? 0 : text.split(RegExp(r'\s+')).length;
+    final next = wordCount >= widget.minWordCount;
+    if (_canSubmit.value != next) {
+      _canSubmit.value = next;
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    _controller.addListener(_syncCanSubmit);
     _focusNode.addListener(() {
       if (_focusNode.hasFocus && !widget.isPositioned) {
         Future.delayed(const Duration(milliseconds: 300), () {
@@ -79,14 +91,24 @@ class _ContextSentenceBuilderState extends State<ContextSentenceBuilder> {
   }
 
   @override
+  void didUpdateWidget(covariant ContextSentenceBuilder oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.minWordCount != widget.minWordCount) {
+      _syncCanSubmit();
+    }
+  }
+
+  @override
   void dispose() {
     _scrollController.dispose();
+    _controller.removeListener(_syncCanSubmit);
     _controller.dispose();
     _focusNode.dispose();
     _attempts.dispose();
     _status.dispose();
     _feedbackMessage.dispose();
     _isSubmitting.dispose();
+    _canSubmit.dispose();
     super.dispose();
   }
 
@@ -224,17 +246,12 @@ class _ContextSentenceBuilderState extends State<ContextSentenceBuilder> {
       child: widget.isPositioned
           ? Padding(
               padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom + 12.h,
+                bottom: MediaQuery.viewPaddingOf(context).bottom + 12.h,
                 top: MediaQuery.paddingOf(context).top + 12.h,
               ),
               child: innerContent,
             )
-          : Padding(
-              padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom,
-              ),
-              child: innerContent,
-            ),
+          : innerContent,
     );
 
     final animatedContent = reduceMotion
@@ -414,147 +431,222 @@ class _ContextSentenceBuilderState extends State<ContextSentenceBuilder> {
               return const SizedBox.shrink();
             }
 
-            return Column(
-              children: [
-                Container(
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? Colors.black.withValues(alpha: 0.2)
-                            : Colors.white.withValues(alpha: 0.5),
-                        borderRadius: BorderRadius.circular(16.r),
-                        border: Border.all(
-                          color: status == _BuilderStatus.error
-                              ? AppColors.gameIncorrect.withValues(alpha: 0.5)
-                              : isDark
-                              ? Colors.white10
-                              : Colors.black12,
+            void clearErrorOnEdit(String _) {
+              if (_status.value == _BuilderStatus.error) {
+                _status.value = _BuilderStatus.idle;
+              }
+            }
+
+            final isMidnight =
+                isDark &&
+                (Theme.of(context).scaffoldBackgroundColor ==
+                        AppColors.midnightBase ||
+                    Theme.of(context).colorScheme.surface ==
+                        AppColors.midnightSurface ||
+                    Theme.of(context).colorScheme.surface ==
+                        AppColors.midnightBase);
+
+            return TextFieldTapRegion(
+              child: Column(
+                children: [
+                  Container(
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? Colors.black.withValues(alpha: 0.2)
+                              : Colors.white.withValues(alpha: 0.5),
+                          borderRadius: BorderRadius.circular(16.r),
+                          border: Border.all(
+                            color: status == _BuilderStatus.error
+                                ? AppColors.gameIncorrect.withValues(alpha: 0.5)
+                                : isDark
+                                ? Colors.white10
+                                : Colors.black12,
+                          ),
                         ),
-                      ),
-                      child: Stack(
-                        children: [
-                          TextField(
-                            controller: _controller,
-                            focusNode: _focusNode,
+                        child: Stack(
+                          children: [
+                            TextField(
+                              controller: _controller,
+                              focusNode: _focusNode,
+                              keyboardType: TextInputType.none,
+                              showCursor: true,
+                              autocorrect: false,
+                              enableSuggestions: false,
+                              textCapitalization: TextCapitalization.none,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 15.sp,
+                                color: textColor,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              maxLines: 3,
+                              minLines: 1,
+                              onChanged: clearErrorOnEdit,
+                              onSubmitted: (_) => _evaluate(),
+                              decoration: InputDecoration(
+                                hintText: ContextSentenceStrings.hintText(
+                                  context,
+                                ),
+                                hintStyle: TextStyle(
+                                  color: subtitleColor.withValues(alpha: 0.5),
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                border: InputBorder.none,
+                                contentPadding: EdgeInsets.only(
+                                  left: 16.w,
+                                  right: 16.w,
+                                  top: 12.h,
+                                  bottom: 44.h,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              bottom: 12.h,
+                              right: 16.w,
+                              child: ValueListenableBuilder<TextEditingValue>(
+                                valueListenable: _controller,
+                                builder: (context, value, _) {
+                                  final text = value.text.trim();
+                                  final wordCount = text.isEmpty
+                                      ? 0
+                                      : text.split(RegExp(r'\s+')).length;
+                                  return AutoSizeText(
+                                    '$wordCount / ${widget.minWordCount} ${ContextSentenceStrings.wordsSuffix(context)}',
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 10.sp,
+                                      fontWeight: FontWeight.w700,
+                                      color: wordCount >= widget.minWordCount
+                                          ? AppColors.gameCorrect
+                                          : subtitleColor.withValues(
+                                              alpha: 0.6,
+                                            ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            Positioned(
+                              bottom: 12.h,
+                              left: 16.w,
+                              child: ValueListenableBuilder<int>(
+                                valueListenable: _attempts,
+                                builder: (context, attempts, _) {
+                                  if (attempts > 0) {
+                                    final remaining =
+                                        widget.maxAttempts - attempts;
+                                    if (remaining > 0) {
+                                      return AutoSizeText(
+                                        '$remaining ${ContextSentenceStrings.attemptsLeftSuffix(context)}',
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: 10.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.gameIncorrect
+                                              .withValues(alpha: 0.8),
+                                        ),
+                                      );
+                                    } else {
+                                      return AutoSizeText(
+                                        ContextSentenceStrings.practiceMode(
+                                          context,
+                                        ),
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: 10.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: subtitleColor.withValues(
+                                            alpha: 0.85,
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  }
+                                  return const SizedBox.shrink();
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                      .animate(target: status == _BuilderStatus.error ? 1 : 0)
+                      .shakeX(amount: 5, duration: 400.ms),
+
+                  // Error message
+                  if (status == _BuilderStatus.error)
+                    ValueListenableBuilder<String>(
+                      valueListenable: _feedbackMessage,
+                      builder: (context, feedback, _) {
+                        if (feedback.isEmpty) {
+                          return const SizedBox.shrink();
+                        }
+                        return Padding(
+                          padding: EdgeInsets.only(top: 12.h),
+                          child: AutoSizeText(
+                            feedback,
+                            textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 15.sp,
-                              color: textColor,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            maxLines: 3,
-                            minLines: 1,
-                            onChanged: (_) {
-                              if (_status.value == _BuilderStatus.error) {
-                                _status.value = _BuilderStatus.idle;
-                              }
-                            },
-                            onSubmitted: (_) => _evaluate(),
-                            decoration: InputDecoration(
-                              hintText: ContextSentenceStrings.hintText(
-                                context,
-                              ),
-                              hintStyle: TextStyle(
-                                color: subtitleColor.withValues(alpha: 0.5),
-                                fontWeight: FontWeight.w400,
-                              ),
-                              border: InputBorder.none,
-                              contentPadding: EdgeInsets.only(
-                                left: 16.w,
-                                right: 16.w,
-                                top: 12.h,
-                                bottom: 44.h,
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.gameIncorrect.withValues(
+                                alpha: 0.9,
                               ),
                             ),
                           ),
-                          Positioned(
-                            bottom: 12.h,
-                            right: 16.w,
-                            child: ValueListenableBuilder<TextEditingValue>(
-                              valueListenable: _controller,
-                              builder: (context, value, _) {
-                                final text = value.text.trim();
-                                final wordCount = text.isEmpty
-                                    ? 0
-                                    : text.split(RegExp(r'\s+')).length;
-                                return AutoSizeText(
-                                  '$wordCount / ${widget.minWordCount} ${ContextSentenceStrings.wordsSuffix(context)}',
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 10.sp,
-                                    fontWeight: FontWeight.w700,
-                                    color: wordCount >= widget.minWordCount
-                                        ? AppColors.gameCorrect
-                                        : subtitleColor.withValues(alpha: 0.6),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 12.h,
-                            left: 16.w,
-                            child: ValueListenableBuilder<int>(
-                              valueListenable: _attempts,
-                              builder: (context, attempts, _) {
-                                if (attempts > 0) {
-                                  final remaining =
-                                      widget.maxAttempts - attempts;
-                                  if (remaining > 0) {
-                                    return AutoSizeText(
-                                      '$remaining ${ContextSentenceStrings.attemptsLeftSuffix(context)}',
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 10.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.gameIncorrect
-                                            .withValues(alpha: 0.8),
-                                      ),
-                                    );
-                                  } else {
-                                    return AutoSizeText(
-                                      ContextSentenceStrings.practiceMode(
-                                        context,
-                                      ),
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 10.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: subtitleColor.withValues(
-                                          alpha: 0.85,
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                }
-                                return const SizedBox.shrink();
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                    .animate(target: status == _BuilderStatus.error ? 1 : 0)
-                    .shakeX(amount: 5, duration: 400.ms),
+                        );
+                      },
+                    ),
 
-                // Error message
-                if (status == _BuilderStatus.error)
-                  ValueListenableBuilder<String>(
-                    valueListenable: _feedbackMessage,
-                    builder: (context, feedback, _) {
-                      if (feedback.isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return Padding(
-                        padding: EdgeInsets.only(top: 12.h),
-                        child: AutoSizeText(
-                          feedback,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.gameIncorrect.withValues(
-                              alpha: 0.9,
+                  SizedBox(height: 16.h),
+
+                  // Submit / Continue button
+                  ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _controller,
+                    builder: (context, textValue, _) {
+                      final text = textValue.text.trim();
+                      final wordCount = text.isEmpty
+                          ? 0
+                          : text.split(RegExp(r'\s+')).length;
+                      final hasEnoughWords = wordCount >= widget.minWordCount;
+
+                      return GestureDetector(
+                        onTap: () {
+                          if (!hasEnoughWords) return;
+                          _evaluate();
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          padding: EdgeInsets.symmetric(vertical: 16.h),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: !hasEnoughWords
+                                  ? [
+                                      Colors.grey.withValues(alpha: 0.8),
+                                      Colors.grey.withValues(alpha: 0.6),
+                                    ]
+                                  : [
+                                      widget.primaryColor,
+                                      widget.primaryColor.withValues(
+                                        alpha: 0.8,
+                                      ),
+                                    ],
+                            ),
+                            borderRadius: BorderRadius.circular(20.r),
+                          ),
+                          child: Center(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: AutoSizeText(
+                                ContextSentenceStrings.submitButton(context),
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -562,64 +654,36 @@ class _ContextSentenceBuilderState extends State<ContextSentenceBuilder> {
                     },
                   ),
 
-                SizedBox(height: 24.h),
+                  SizedBox(height: 14.h),
+                  InAppQwertyKeyboard(
+                    keyPrefix: 'context_sentence_qwerty',
+                    mode: InAppKeyboardMode.fullSentence,
+                    actionType: InAppKeyboardAction.submit,
+                    controller: _controller,
+                    onChanged: clearErrorOnEdit,
+                    accentColor: widget.primaryColor,
+                    isDark: isDark,
+                    isMidnight: isMidnight,
+                    canSubmitListenable: _canSubmit,
+                    showQuickPunctuationBar: false,
+                    onKeyTap: (ch) => InAppQwertyKeyboard.insertText(
+                      _controller,
+                      ch,
+                      onChanged: clearErrorOnEdit,
+                    ),
+                    onBackspace: () => InAppQwertyKeyboard.deleteBackward(
+                      _controller,
+                      onChanged: clearErrorOnEdit,
+                    ),
+                    onSubmit: _evaluate,
+                  ),
 
-                // Submit / Continue button
-                ValueListenableBuilder<TextEditingValue>(
-                  valueListenable: _controller,
-                  builder: (context, textValue, _) {
-                    final text = textValue.text.trim();
-                    final wordCount = text.isEmpty
-                        ? 0
-                        : text.split(RegExp(r'\s+')).length;
-                    final hasEnoughWords = wordCount >= widget.minWordCount;
-
-                    return GestureDetector(
-                      onTap: () {
-                        if (!hasEnoughWords) return;
-                        _evaluate();
-                      },
-                      child: Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.symmetric(vertical: 16.h),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: !hasEnoughWords
-                                ? [
-                                    Colors.grey.withValues(alpha: 0.8),
-                                    Colors.grey.withValues(alpha: 0.6),
-                                  ]
-                                : [
-                                    widget.primaryColor,
-                                    widget.primaryColor.withValues(alpha: 0.8),
-                                  ],
-                          ),
-                          borderRadius: BorderRadius.circular(20.r),
-                        ),
-                        child: Center(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: AutoSizeText(
-                              ContextSentenceStrings.submitButton(context),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                                letterSpacing: 1.0,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                if (widget.allowSkip) ...[
-                  SizedBox(height: 12.h),
-                  Center(child: _buildSkipButton(subtitleColor)),
+                  if (widget.allowSkip) ...[
+                    SizedBox(height: 12.h),
+                    Center(child: _buildSkipButton(subtitleColor)),
+                  ],
                 ],
-              ],
+              ),
             );
           },
         ),

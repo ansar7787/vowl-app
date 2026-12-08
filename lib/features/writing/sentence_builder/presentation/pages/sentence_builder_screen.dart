@@ -401,6 +401,7 @@ class _SentenceBuilderBody extends StatelessWidget {
                           controller: textController,
                           color: theme.primaryColor,
                           isDark: isDark,
+                          enabled: !isAnswered && !showTypeToConfirm,
                         ),
                       ] else ...[
                         SentenceBuilderWorkbench(
@@ -433,18 +434,8 @@ class _SentenceBuilderBody extends StatelessWidget {
                     onSkipped: onSkipped,
                     isPositioned: false, // Renders inline instead of stacked!
                   ),
-                SizedBox(
-                  height: !isAnswered
-                      ? ((level >= 6 || showTypeToConfirm)
-                            ? MediaQuery.viewInsetsOf(context).bottom + 40.h
-                            : 60.h)
-                      : 160.h,
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).viewInsets.bottom > 0
-                      ? MediaQuery.of(context).viewInsets.bottom + 40.h
-                      : 120.h,
-                ),
+                SizedBox(height: !isAnswered ? 60.h : 160.h),
+                SizedBox(height: isAnswered ? 160.h : 120.h),
               ],
             ),
           ),

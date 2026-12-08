@@ -395,16 +395,13 @@ void main() {
       tester.state<ScaffoldMessengerState>(messengerFinder).clearSnackBars();
       await tester.pump();
     }
-    await tester.drag(
-      find.byKey(const Key('describe_situation_scroll_view')),
-      const Offset(0, -600),
-    );
-    await tester.pumpAndSettle();
     final submitButton = find.byKey(
       const Key('describe_situation_submit_button'),
     );
     if (submitButton.evaluate().isNotEmpty) {
-      await tester.tap(submitButton, warnIfMissed: false);
+      await tester.ensureVisible(submitButton);
+      await tester.pumpAndSettle();
+      await tester.tap(submitButton);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
     }

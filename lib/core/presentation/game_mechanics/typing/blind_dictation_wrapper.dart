@@ -11,8 +11,8 @@ import 'package:vowl/core/utils/gibberish_detector_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/presentation/game_mechanics/shared/game_skip_bypass_button.dart';
-
 import 'package:vowl/core/presentation/game_mechanics/typing/smart_typo_controller.dart';
+import 'package:vowl/core/presentation/widgets/in_app_qwerty_keyboard.dart';
 
 /// Audio dictation mechanic where text is hidden and the user types what they hear.
 class BlindDictationWrapper extends StatefulWidget {
@@ -62,16 +62,23 @@ class _BlindDictationWrapperState extends State<BlindDictationWrapper> {
   final ValueNotifier<bool> _hasError = ValueNotifier(false);
   final ValueNotifier<int> _attempts = ValueNotifier(0);
   final ValueNotifier<bool> _isSubmitting = ValueNotifier(false);
+  final ValueNotifier<bool> _canSubmit = ValueNotifier(false);
+
+  void _onControllerChanged() {
+    if (_controller.showDiff) {
+      _controller.showDiff = false;
+    }
+    final next = _controller.text.trim().isNotEmpty;
+    if (_canSubmit.value != next) {
+      _canSubmit.value = next;
+    }
+  }
 
   @override
   void initState() {
     super.initState();
     _controller = SmartTypoController(expectedText: widget.expectedText);
-    _controller.addListener(() {
-      if (_controller.showDiff) {
-        _controller.showDiff = false;
-      }
-    });
+    _controller.addListener(_onControllerChanged);
     _focusNode.addListener(_onFocusChange);
   }
 
@@ -85,21 +92,20 @@ class _BlindDictationWrapperState extends State<BlindDictationWrapper> {
   void didUpdateWidget(covariant BlindDictationWrapper oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.expectedText != widget.expectedText) {
+      _controller.removeListener(_onControllerChanged);
       _controller.dispose();
       _controller = SmartTypoController(expectedText: widget.expectedText);
-      _controller.addListener(() {
-        if (_controller.showDiff) {
-          _controller.showDiff = false;
-        }
-      });
+      _controller.addListener(_onControllerChanged);
       _hasError.value = false;
       _attempts.value = 0;
       _isSubmitting.value = false;
+      _canSubmit.value = false;
     }
   }
 
   @override
   void dispose() {
+    _controller.removeListener(_onControllerChanged);
     _controller.dispose();
     _focusNode.removeListener(_onFocusChange);
     _focusNode.dispose();
@@ -107,6 +113,7 @@ class _BlindDictationWrapperState extends State<BlindDictationWrapper> {
     _hasError.dispose();
     _attempts.dispose();
     _isSubmitting.dispose();
+    _canSubmit.dispose();
     super.dispose();
   }
 
@@ -173,6 +180,12 @@ class _BlindDictationWrapperState extends State<BlindDictationWrapper> {
     final textColor = isDark ? Colors.white : AppColors.slate900;
     final subtitleColor = isDark ? Colors.white70 : AppColors.slate600;
     final errorColor = tokens.gameIncorrect;
+
+    void clearErrorOnEdit(String _) {
+      if (_hasError.value) {
+        _hasError.value = false;
+      }
+    }
 
     final content = Material(
       type: MaterialType.transparency,
@@ -290,176 +303,231 @@ class _BlindDictationWrapperState extends State<BlindDictationWrapper> {
               ),
               SizedBox(height: 24.h),
 
-              // Text Input
-              ValueListenableBuilder<bool>(
-                valueListenable: _isFocused,
-                builder: (context, isFocused, _) {
-                  final activeBorderColor = hasError
-                      ? errorColor
-                      : (isFocused
-                            ? widget.primaryColor
-                            : widget.primaryColor.withValues(
-                                alpha: isDark ? 0.6 : 0.45,
-                              ));
-                  final activeBorderWidth = (hasError || isFocused)
-                      ? 2.0.w
-                      : 1.5.w;
-                  final fieldBgColor = Color.alphaBlend(
-                    hasError
-                        ? errorColor.withValues(alpha: isDark ? 0.12 : 0.05)
-                        : (isFocused
-                              ? widget.primaryColor.withValues(
-                                  alpha: isDark ? 0.10 : 0.045,
+              // Text Input & Scoped In-App Keyboard
+              TextFieldTapRegion(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ValueListenableBuilder<bool>(
+                      valueListenable: _isFocused,
+                      builder: (context, isFocused, _) {
+                        final activeBorderColor = hasError
+                            ? errorColor
+                            : (isFocused
+                                  ? widget.primaryColor
+                                  : widget.primaryColor.withValues(
+                                      alpha: isDark ? 0.6 : 0.45,
+                                    ));
+                        final activeBorderWidth = (hasError || isFocused)
+                            ? 2.0.w
+                            : 1.5.w;
+                        final fieldBgColor = Color.alphaBlend(
+                          hasError
+                              ? errorColor.withValues(
+                                  alpha: isDark ? 0.12 : 0.05,
                                 )
-                              : (isDark
-                                    ? Colors.white.withValues(alpha: 0.06)
-                                    : widget.primaryColor.withValues(
-                                        alpha: 0.035,
-                                      ))),
-                    bgColor,
-                  );
+                              : (isFocused
+                                    ? widget.primaryColor.withValues(
+                                        alpha: isDark ? 0.10 : 0.045,
+                                      )
+                                    : (isDark
+                                          ? Colors.white.withValues(alpha: 0.06)
+                                          : widget.primaryColor.withValues(
+                                              alpha: 0.035,
+                                            ))),
+                          bgColor,
+                        );
 
-                  final inputBorder = OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16.r),
-                    borderSide: BorderSide(
-                      color: activeBorderColor,
-                      width: activeBorderWidth,
-                    ),
-                  );
-
-                  return Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(
+                        final inputBorder = OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16.r),
-                        ),
-                        child: Stack(
-                          children: [
-                            TextField(
-                              controller: _controller,
-                              focusNode: _focusNode,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.w600,
-                                color: textColor,
+                          borderSide: BorderSide(
+                            color: activeBorderColor,
+                            width: activeBorderWidth,
+                          ),
+                        );
+
+                        return Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16.r),
                               ),
-                              maxLines: 3,
-                              minLines: 1,
-                              onChanged: (_) {
-                                if (_hasError.value) {
-                                  _hasError.value = false;
-                                }
-                              },
-                              onSubmitted: (_) => _onSubmit(),
-                              decoration: InputDecoration(
-                                filled: true,
-                                fillColor: fieldBgColor,
-                                hintText: 'Type here...',
-                                hintStyle: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 16.sp,
-                                  fontWeight: FontWeight.w500,
-                                  color: subtitleColor.withValues(alpha: 0.5),
-                                ),
-                                contentPadding: EdgeInsets.only(
-                                  left: 16.w,
-                                  right: 16.w,
-                                  top: 16.h,
-                                  bottom: 32.h,
-                                ),
-                                border: inputBorder,
-                                enabledBorder: inputBorder,
-                                focusedBorder: inputBorder,
-                                errorBorder: inputBorder,
-                                focusedErrorBorder: inputBorder,
-                              ),
-                            ),
-                            Positioned(
-                              bottom: 12.h,
-                              left: 16.w,
-                              child: ValueListenableBuilder<int>(
-                                valueListenable: _attempts,
-                                builder: (context, attempts, _) {
-                                  if (attempts > 0) {
-                                    return AutoSizeText(
-                                      '${widget.maxAttempts - attempts} attempts left',
-                                      maxLines: 1,
-                                      minFontSize: 7,
-                                      style: TextStyle(
+                              child: Stack(
+                                children: [
+                                  TextField(
+                                    controller: _controller,
+                                    focusNode: _focusNode,
+                                    keyboardType: TextInputType.none,
+                                    showCursor: true,
+                                    autocorrect: false,
+                                    enableSuggestions: false,
+                                    textCapitalization: TextCapitalization.none,
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: textColor,
+                                    ),
+                                    maxLines: 3,
+                                    minLines: 1,
+                                    onChanged: clearErrorOnEdit,
+                                    onSubmitted: (_) => _onSubmit(),
+                                    decoration: InputDecoration(
+                                      filled: true,
+                                      fillColor: fieldBgColor,
+                                      hintText: 'Type here...',
+                                      hintStyle: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: 10.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: tokens.gameIncorrect.withValues(
-                                          alpha: 0.8,
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.w500,
+                                        color: subtitleColor.withValues(
+                                          alpha: 0.5,
                                         ),
                                       ),
-                                    );
-                                  }
-                                  return const SizedBox.shrink();
-                                },
+                                      contentPadding: EdgeInsets.only(
+                                        left: 16.w,
+                                        right: 16.w,
+                                        top: 16.h,
+                                        bottom: 32.h,
+                                      ),
+                                      border: inputBorder,
+                                      enabledBorder: inputBorder,
+                                      focusedBorder: inputBorder,
+                                      errorBorder: inputBorder,
+                                      focusedErrorBorder: inputBorder,
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: 12.h,
+                                    left: 16.w,
+                                    child: ValueListenableBuilder<int>(
+                                      valueListenable: _attempts,
+                                      builder: (context, attempts, _) {
+                                        if (attempts > 0) {
+                                          return AutoSizeText(
+                                            '${widget.maxAttempts - attempts} attempts left',
+                                            maxLines: 1,
+                                            minFontSize: 7,
+                                            style: TextStyle(
+                                              fontFamily: 'Outfit',
+                                              fontSize: 10.sp,
+                                              fontWeight: FontWeight.w600,
+                                              color: tokens.gameIncorrect
+                                                  .withValues(alpha: 0.8),
+                                            ),
+                                          );
+                                        }
+                                        return const SizedBox.shrink();
+                                      },
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                          ],
-                        ),
-                      )
-                      .animate(target: hasError ? 1 : 0)
-                      .shakeX(amount: 5, duration: 400.ms);
-                },
-              ),
+                            )
+                            .animate(target: hasError ? 1 : 0)
+                            .shakeX(amount: 5, duration: 400.ms);
+                      },
+                    ),
 
-              SizedBox(height: 24.h),
+                    SizedBox(height: 18.h),
 
-              // Controls
-              ValueListenableBuilder<bool>(
-                valueListenable: _isSubmitting,
-                builder: (context, isSubmitting, _) {
-                  return ValueListenableBuilder<int>(
-                    valueListenable: _attempts,
-                    builder: (context, attempts, _) {
-                      final outOfAttempts = attempts >= widget.maxAttempts;
-                      return SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: isSubmitting
-                              ? null
-                              : () {
-                                  if (outOfAttempts) {
-                                    _isSubmitting.value = true;
-                                    widget.onSkipped();
-                                  } else {
-                                    _onSubmit();
-                                  }
-                                },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: outOfAttempts
-                                ? Colors.grey.withValues(alpha: 0.8)
-                                : hasError
-                                ? errorColor
-                                : widget.primaryColor,
-                            padding: EdgeInsets.symmetric(vertical: 16.h),
-                            elevation: outOfAttempts ? 0 : 2,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16.r),
-                            ),
-                          ),
-                          child: AutoSizeText(
-                            outOfAttempts ? 'CONTINUE' : 'SUBMIT',
-                            maxLines: 1,
-                            minFontSize: 10,
-                            overflow: TextOverflow.visible,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                              letterSpacing: 1.5,
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                },
+                    // Controls
+                    ValueListenableBuilder<bool>(
+                      valueListenable: _isSubmitting,
+                      builder: (context, isSubmitting, _) {
+                        return ValueListenableBuilder<int>(
+                          valueListenable: _attempts,
+                          builder: (context, attempts, _) {
+                            final outOfAttempts =
+                                attempts >= widget.maxAttempts;
+                            return SizedBox(
+                              width: double.infinity,
+                              child: ElevatedButton(
+                                onPressed: isSubmitting
+                                    ? null
+                                    : () {
+                                        if (outOfAttempts) {
+                                          _isSubmitting.value = true;
+                                          widget.onSkipped();
+                                        } else {
+                                          _onSubmit();
+                                        }
+                                      },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: outOfAttempts
+                                      ? Colors.grey.withValues(alpha: 0.8)
+                                      : hasError
+                                      ? errorColor
+                                      : widget.primaryColor,
+                                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                                  elevation: outOfAttempts ? 0 : 2,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16.r),
+                                  ),
+                                ),
+                                child: AutoSizeText(
+                                  outOfAttempts ? 'CONTINUE' : 'SUBMIT',
+                                  maxLines: 1,
+                                  minFontSize: 10,
+                                  overflow: TextOverflow.visible,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 15.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                    letterSpacing: 1.5,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
+
+                    ValueListenableBuilder<bool>(
+                      valueListenable: _isSubmitting,
+                      builder: (context, isSubmitting, _) {
+                        if (isSubmitting) return const SizedBox.shrink();
+                        return ValueListenableBuilder<int>(
+                          valueListenable: _attempts,
+                          builder: (context, attempts, _) {
+                            if (attempts >= widget.maxAttempts) {
+                              return const SizedBox.shrink();
+                            }
+                            return Padding(
+                              padding: EdgeInsets.only(top: 14.h),
+                              child: InAppQwertyKeyboard(
+                                keyPrefix: 'blind_dictation_qwerty',
+                                mode: InAppKeyboardMode.fullSentence,
+                                actionType: InAppKeyboardAction.submit,
+                                controller: _controller,
+                                onChanged: clearErrorOnEdit,
+                                accentColor: widget.primaryColor,
+                                isDark: isDark,
+                                isMidnight: isMidnight,
+                                canSubmitListenable: _canSubmit,
+                                showQuickPunctuationBar: false,
+                                onKeyTap: (ch) =>
+                                    InAppQwertyKeyboard.insertText(
+                                      _controller,
+                                      ch,
+                                      onChanged: clearErrorOnEdit,
+                                    ),
+                                onBackspace: () =>
+                                    InAppQwertyKeyboard.deleteBackward(
+                                      _controller,
+                                      onChanged: clearErrorOnEdit,
+                                    ),
+                                onSubmit: _onSubmit,
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
             ],
           );
@@ -471,7 +539,7 @@ class _BlindDictationWrapperState extends State<BlindDictationWrapper> {
                     24.w,
                     20.h,
                     24.w,
-                    MediaQuery.of(context).viewInsets.bottom + 32.h,
+                    MediaQuery.viewPaddingOf(context).bottom + 24.h,
                   )
                 : EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
             decoration: BoxDecoration(

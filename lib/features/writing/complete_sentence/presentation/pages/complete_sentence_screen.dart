@@ -339,6 +339,7 @@ class _CompleteSentenceBody extends StatelessWidget {
                       CompleteSentenceKeyboardInput(
                         color: theme.primaryColor,
                         isDark: isDark,
+                        enabled: !isAnswered && !showAnagram,
                         onFire: onFire,
                       ),
                     ] else
@@ -369,11 +370,7 @@ class _CompleteSentenceBody extends StatelessWidget {
             ),
           ),
         SliverToBoxAdapter(
-          child: SizedBox(
-            height: MediaQuery.of(context).viewInsets.bottom > 0
-                ? MediaQuery.of(context).viewInsets.bottom + 40.h
-                : 120.h,
-          ),
+          child: SizedBox(height: isAnswered ? 160.h : 120.h),
         ),
       ],
     );

@@ -98,18 +98,19 @@ class _DailyJournalScreenState extends State<DailyJournalScreen>
   void initState() {
     super.initState();
     _showSpeakToConfirm.addListener(() {
-      if (_showSpeakToConfirm.value &&
-          mounted &&
-          _scrollController.hasClients) {
-        Future.delayed(const Duration(milliseconds: 300), () {
-          if (mounted && _scrollController.hasClients) {
-            _scrollController.animateTo(
-              _scrollController.position.maxScrollExtent,
-              duration: const Duration(milliseconds: 400),
-              curve: Curves.easeOutCubic,
-            );
-          }
-        });
+      if (_showSpeakToConfirm.value && mounted) {
+        _focusNode.unfocus();
+        if (_scrollController.hasClients) {
+          Future.delayed(const Duration(milliseconds: 300), () {
+            if (mounted && _scrollController.hasClients) {
+              _scrollController.animateTo(
+                _scrollController.position.maxScrollExtent,
+                duration: const Duration(milliseconds: 400),
+                curve: Curves.easeOutCubic,
+              );
+            }
+          });
+        }
       }
     });
     _scrollController = ScrollController();
@@ -296,7 +297,6 @@ class _DailyJournalScreenState extends State<DailyJournalScreen>
               _wordCount,
               _journalProgress,
               _isSubmitting,
-              _controller,
             ]),
             builder: (context, _) {
               return activeQuest == null
@@ -404,11 +404,16 @@ class _DailyJournalScreenState extends State<DailyJournalScreen>
                                     ),
                                   SizedBox(height: 24.h),
 
-                                  DailyJournalBoosterTokens(
-                                    keywords: targetKeywords,
-                                    text: _controller.text,
-                                    color: theme.primaryColor,
-                                    isDark: isDark,
+                                  ValueListenableBuilder<TextEditingValue>(
+                                    valueListenable: _controller,
+                                    builder: (context, value, _) {
+                                      return DailyJournalBoosterTokens(
+                                        keywords: targetKeywords,
+                                        text: value.text,
+                                        color: theme.primaryColor,
+                                        isDark: isDark,
+                                      );
+                                    },
                                   ),
                                   SizedBox(height: 24.h),
 
@@ -416,6 +421,7 @@ class _DailyJournalScreenState extends State<DailyJournalScreen>
                                     controller: _controller,
                                     focusNode: _focusNode,
                                     isAnswered: isAnswered,
+                                    enabled: !_showSpeakToConfirm.value,
                                     wordCount: _wordCount.value,
                                     journalProgress: _journalProgress.value,
                                     color: theme.primaryColor,
@@ -482,15 +488,7 @@ class _DailyJournalScreenState extends State<DailyJournalScreen>
                                     height: !isAnswered
                                         ? (_showSpeakToConfirm.value
                                               ? 20.h
-                                              : (MediaQuery.of(
-                                                          context,
-                                                        ).viewInsets.bottom >
-                                                        0
-                                                    ? MediaQuery.of(
-                                                            context,
-                                                          ).viewInsets.bottom +
-                                                          20.h
-                                                    : 40.h))
+                                              : 40.h)
                                         : 200.h, // Space for Feedback Card
                                   ),
                                 ],

@@ -86,7 +86,7 @@ class WritingBaseLayout extends StatelessWidget {
       showConfetti: showConfetti,
       useScrolling: useScrolling,
       disablePadding: disablePadding,
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       horizontalPadding: AppSpacing.compact,
       onBriefingShow: onPause,
       onBriefingDismiss: onResume,

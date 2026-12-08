@@ -97,18 +97,19 @@ class _DescribeSituationScreenState extends State<DescribeSituationScreen>
   void initState() {
     super.initState();
     _showSpeakToConfirm.addListener(() {
-      if (_showSpeakToConfirm.value &&
-          mounted &&
-          _scrollController.hasClients) {
-        Future.delayed(const Duration(milliseconds: 300), () {
-          if (mounted && _scrollController.hasClients) {
-            _scrollController.animateTo(
-              _scrollController.position.maxScrollExtent,
-              duration: const Duration(milliseconds: 400),
-              curve: Curves.easeOutCubic,
-            );
-          }
-        });
+      if (_showSpeakToConfirm.value && mounted) {
+        _focusNode.unfocus();
+        if (_scrollController.hasClients) {
+          Future.delayed(const Duration(milliseconds: 300), () {
+            if (mounted && _scrollController.hasClients) {
+              _scrollController.animateTo(
+                _scrollController.position.maxScrollExtent,
+                duration: const Duration(milliseconds: 400),
+                curve: Curves.easeOutCubic,
+              );
+            }
+          });
+        }
       }
     });
     _scrollController = ScrollController();
@@ -448,6 +449,9 @@ class _DescribeSituationScreenState extends State<DescribeSituationScreen>
                                   DescribeSituationWritingArea(
                                     textController: _textController,
                                     focusNode: _focusNode,
+                                    enabled:
+                                        !isAnswered &&
+                                        !_showSpeakToConfirm.value,
                                     minWords: minWords,
                                     wordCount: _wordCount.value,
                                     usedKeywords: _usedKeywords.value,
@@ -456,17 +460,19 @@ class _DescribeSituationScreenState extends State<DescribeSituationScreen>
                                   ),
                                   SizedBox(height: 24.h),
 
-                                  DescribeSituationConstellationMap(
-                                    emojis: emojis,
-                                    keywords: rawKeywords,
-                                    color: theme.primaryColor,
-                                    isDark: isDark,
-                                    expandedEmojiIndex:
-                                        _expandedEmojiIndex.value,
-                                    onEmojiTap: (idx) =>
-                                        _onEmojiTap(idx, isAnswered),
-                                    onInjectKeyword: (kw) =>
-                                        _injectKeyword(kw, isAnswered),
+                                  TextFieldTapRegion(
+                                    child: DescribeSituationConstellationMap(
+                                      emojis: emojis,
+                                      keywords: rawKeywords,
+                                      color: theme.primaryColor,
+                                      isDark: isDark,
+                                      expandedEmojiIndex:
+                                          _expandedEmojiIndex.value,
+                                      onEmojiTap: (idx) =>
+                                          _onEmojiTap(idx, isAnswered),
+                                      onInjectKeyword: (kw) =>
+                                          _injectKeyword(kw, isAnswered),
+                                    ),
                                   ),
                                   if (activeQuest.modelAnswer != null &&
                                       isAnswered) ...[
