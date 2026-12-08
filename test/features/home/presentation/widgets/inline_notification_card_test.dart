@@ -139,6 +139,11 @@ void main() {
   testWidgets('renders short title and subtitle for streak >= 3', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(393 * 2.0, 852 * 2.0);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(createSubject(streak: 14));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
@@ -153,6 +158,39 @@ void main() {
     expect(find.text('Remind Me'), findsOneWidget);
     expect(find.byIcon(Icons.close_rounded), findsOneWidget);
     expect(find.byIcon(Icons.notifications_active_rounded), findsOneWidget);
+
+    // Title stays on 1 crisp line with tight 2.h gap to Subtitle (no unwanted gap)
+    final titleRect = tester.getRect(find.text("Save your 14-day streak!"));
+    final subtitleRect = tester.getRect(
+      find.text("A quick alert before midnight so you never lose it"),
+    );
+    expect(titleRect.height, lessThanOrEqualTo(22.0));
+    expect((subtitleRect.top - titleRect.bottom).abs(), lessThanOrEqualTo(3.0));
+
+    // Bell icon and Remind Me pill align on the same vertical center; corner close never overlaps pill
+    final bellCenterY = tester
+        .getCenter(find.byIcon(Icons.notifications_active_rounded))
+        .dy;
+    final remindPillFinder = find
+        .ancestor(
+          of: find.text('Remind Me'),
+          matching: find.byType(Container),
+        )
+        .first;
+    final remindPillRect = tester.getRect(remindPillFinder);
+    expect((bellCenterY - remindPillRect.center.dy).abs(), lessThan(2.5));
+    expect(remindPillRect.width, greaterThanOrEqualTo(86.0));
+    expect(remindPillRect.height, greaterThanOrEqualTo(32.0));
+
+    final closeRect = tester.getRect(find.byIcon(Icons.close_rounded));
+    expect(closeRect.left, greaterThan(remindPillRect.right));
+
+    // Subtitle renders without ellipsis or maxLines truncation
+    final subtitleWidget = tester.widget<Text>(
+      find.text("A quick alert before midnight so you never lose it"),
+    );
+    expect(subtitleWidget.overflow, isNot(TextOverflow.ellipsis));
+    expect(subtitleWidget.maxLines, isNull);
   });
 
   testWidgets('renders starter momentum copy for streak = 1 or 2', (

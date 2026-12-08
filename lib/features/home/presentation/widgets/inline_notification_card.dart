@@ -323,170 +323,163 @@ class _InlineNotificationCardState extends State<InlineNotificationCard>
                       width: 1.0,
                     ),
                   ),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: AppSpacing.card,
-                      vertical: 11.h,
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        // Leading Notification Icon — Brand Indigo Anchor
-                        Container(
-                          width: 36.r,
-                          height: 36.r,
-                          decoration: BoxDecoration(
-                            color: AppColors.indigo500.withValues(
-                              alpha: isDark ? 0.16 : 0.10,
-                            ),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: indigoAccent.withValues(
-                                alpha: isDark ? 0.35 : 0.24,
-                              ),
-                              width: 1.0,
-                            ),
-                          ),
-                          child: Center(
-                            child: Icon(
-                              Icons.notifications_active_rounded,
-                              color: indigoAccent,
-                              size: 18.r,
-                            ),
-                          ),
+                  child: Stack(
+                    children: [
+                      Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          AppSpacing.card,
+                          12.h,
+                          28.w,
+                          12.h,
                         ),
-                        SizedBox(width: 10.w),
-
-                        // Main Content (Title Row + Subtitle/CTA Row)
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              // Row 1: Full-Width Title + Pinned Top-Right Close
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Expanded(
-                                    child: Semantics(
-                                      header: true,
-                                      child: AutoSizeText(
-                                        title,
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 13.5.sp,
-                                          fontWeight: FontWeight.w700,
-                                          color: tokens.textPrimary,
-                                          height: 1.15,
-                                        ),
-                                        maxLines: 1,
-                                        minFontSize: 11,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            // Leading Notification Icon — Brand Indigo Anchor
+                            Container(
+                              width: 36.r,
+                              height: 36.r,
+                              decoration: BoxDecoration(
+                                color: AppColors.indigo500.withValues(
+                                  alpha: isDark ? 0.16 : 0.10,
+                                ),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: indigoAccent.withValues(
+                                    alpha: isDark ? 0.35 : 0.24,
                                   ),
-                                  SizedBox(width: 6.w),
-
-                                  // Pinned Close Button (✕) with generous hit box
-                                  Semantics(
-                                    button: true,
-                                    label: context.tr(
-                                      'common.close',
-                                      fallback: 'Close',
-                                    ),
-                                    child: GestureDetector(
-                                      onTap: _dismissCard,
-                                      behavior: HitTestBehavior.opaque,
-                                      child: SizedBox(
-                                        width: 32.r,
-                                        height: 32.r,
-                                        child: Center(
-                                          child: Container(
-                                            width: 19.r,
-                                            height: 19.r,
-                                            alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                              color: isDark
-                                                  ? Colors.white.withValues(
-                                                      alpha: 0.08,
-                                                    )
-                                                  : Colors.black.withValues(
-                                                      alpha: 0.05,
-                                                    ),
-                                              shape: BoxShape.circle,
-                                            ),
-                                            child: Icon(
-                                              Icons.close_rounded,
-                                              size: 11.5.r,
-                                              color: tokens.textSecondary,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                  width: 1.0,
+                                ),
                               ),
-                              // Tight, professional typography gap between title and subtitle
-                              SizedBox(height: 3.h),
+                              child: Center(
+                                child: Icon(
+                                  Icons.notifications_active_rounded,
+                                  color: indigoAccent,
+                                  size: 18.r,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 10.w),
 
-                              // Row 2: Subtitle on Left (2 lines) + Remind Me CTA on Bottom-Right
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
+                            // Centered Title + 2.h + Subtitle lockup (matches sibling cards)
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Expanded(
-                                    child: Text(
-                                      subtitle,
+                                  Semantics(
+                                    header: true,
+                                    child: AutoSizeText(
+                                      title,
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: 11.5.sp,
-                                        fontWeight: FontWeight.w500,
-                                        color: tokens.textSecondary,
-                                        height: 1.2,
+                                        fontSize: 13.5.sp,
+                                        fontWeight: FontWeight.w800,
+                                        color: tokens.textPrimary,
+                                        height: 1.15,
+                                        letterSpacing: -0.1,
                                       ),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
+                                      minFontSize: 9,
                                     ),
                                   ),
-                                   SizedBox(width: 10.w),
-
-                                  // Remind Me Action Pill (clean Brand Indigo + white text)
-                                  ScaleButton(
-                                    onTap: _requestPermission,
-                                    child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 12.w,
-                                        vertical: 7.h,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.indigo600,
-                                        borderRadius: BorderRadius.circular(
-                                          10.r,
-                                        ),
-                                      ),
-                                      child: Text(
-                                        context.tr(
-                                          'notification_card.remind_me',
-                                          fallback: 'Remind Me',
-                                        ),
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 11.5.sp,
-                                          fontWeight: FontWeight.w800,
-                                          color: Colors.white,
-                                          letterSpacing: 0.2,
-                                          height: 1.1,
-                                        ),
-                                      ),
+                                  SizedBox(height: 2.h),
+                                  Text(
+                                    subtitle,
+                                    softWrap: true,
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 11.5.sp,
+                                      fontWeight: FontWeight.w500,
+                                      color: tokens.textSecondary,
+                                      height: 1.25,
                                     ),
                                   ),
                                 ],
                               ),
-                            ],
+                            ),
+                            SizedBox(width: 10.w),
+
+                            // Vertically centered CTA matching Claim width & height
+                            ScaleButton(
+                              onTap: _requestPermission,
+                              child: Container(
+                                constraints: BoxConstraints(
+                                  minWidth: 74.w,
+                                  maxWidth: 96.w,
+                                  minHeight: 30.h,
+                                ),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 9.w,
+                                  vertical: 6.h,
+                                ),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: AppColors.indigo600,
+                                  borderRadius: BorderRadius.circular(10.r),
+                                ),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    context.tr(
+                                      'notification_card.remind_me',
+                                      fallback: 'Remind Me',
+                                    ),
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 11.5.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white,
+                                      letterSpacing: 0.15,
+                                      height: 1.1,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      PositionedDirectional(
+                        top: 3.h,
+                        end: 3.w,
+                        child: Semantics(
+                          button: true,
+                          label: context.tr(
+                            'common.close',
+                            fallback: 'Close',
+                          ),
+                          child: GestureDetector(
+                            onTap: _dismissCard,
+                            behavior: HitTestBehavior.opaque,
+                            child: SizedBox(
+                              width: 24.r,
+                              height: 24.r,
+                              child: Center(
+                                child: Container(
+                                  width: 16.r,
+                                  height: 16.r,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: isDark
+                                        ? Colors.white.withValues(alpha: 0.08)
+                                        : Colors.black.withValues(alpha: 0.05),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    Icons.close_rounded,
+                                    size: 11.r,
+                                    color: tokens.textSecondary,
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),

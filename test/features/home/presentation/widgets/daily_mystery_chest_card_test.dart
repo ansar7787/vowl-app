@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/locale_service.dart';
@@ -292,12 +293,22 @@ void main() {
     },
   );
 
-  testWidgets('renders cleanly in Light Mode without errors', (tester) async {
+  testWidgets('renders cleanly in Light Mode with crisp amber gift icon', (
+    tester,
+  ) async {
     await pumpCard(tester, themeMode: ThemeMode.light);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.byType(DailyMysteryChestCard), findsOneWidget);
+    expect(
+      tester.widget<Icon>(find.byIcon(LucideIcons.gift)).color,
+      AppColors.amber500,
+    );
+    expect(
+      tester.widget<Icon>(find.byIcon(LucideIcons.sparkles)).color,
+      AppColors.amber500,
+    );
     expect(tester.takeException(), isNull);
   });
 }

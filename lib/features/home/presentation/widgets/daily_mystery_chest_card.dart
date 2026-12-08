@@ -276,8 +276,12 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
       _lastUserId = currentUserId;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
+        _collapseController.reset();
         DailyMysteryChestCard.claimedLocallyNotifier.value = false;
-        setState(() => _isClaimedLocally = false);
+        setState(() {
+          _isClaimedLocally = false;
+          _awardedCoins = null;
+        });
         _verifyLocalClaimStatus();
       });
     }
@@ -298,7 +302,13 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
     _collapseController.duration = reduceMotion
         ? Duration.zero
         : const Duration(milliseconds: 380);
-    final giftAccent = isDark ? AppColors.goldLight : AppColors.goldInk;
+    final giftAccent = isDark ? AppColors.amber400 : AppColors.amber500;
+    final giftBg = isDark
+        ? AppColors.amber500.withValues(alpha: 0.16)
+        : AppColors.amber100;
+    final giftBorder = isDark
+        ? AppColors.amber400.withValues(alpha: 0.35)
+        : AppColors.amber400.withValues(alpha: 0.55);
     final successAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
 
     // Main Card Widget wrapped in Semantics for accessibility
@@ -327,21 +337,19 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: AppSpacing.card,
-              vertical: 11.h,
+              vertical: 12.h,
             ),
             child: Row(
               children: [
-                // Circular Warm Gold Gift Icon Anchor (hints at coins while CTA stays Brand Indigo)
+                // Circular Crisp Warm-Amber Gift Icon Anchor
                 Container(
                   width: 36.r,
                   height: 36.r,
                   decoration: BoxDecoration(
-                    color: giftAccent.withValues(
-                      alpha: isDark ? 0.16 : 0.10,
-                    ),
+                    color: giftBg,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: giftAccent.withValues(alpha: isDark ? 0.35 : 0.24),
+                      color: giftBorder,
                       width: 1.0,
                     ),
                   ),
@@ -377,14 +385,14 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                                     ),
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 13.sp,
+                                fontSize: 13.5.sp,
                                 fontWeight: FontWeight.w800,
                                 color: tokens.textPrimary,
+                                height: 1.15,
                                 letterSpacing: -0.1,
                               ),
                               maxLines: 1,
-                              minFontSize: 10,
-                              overflow: TextOverflow.ellipsis,
+                              minFontSize: 9,
                             ),
                           ),
                           SizedBox(width: 4.w),
@@ -396,26 +404,25 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                         ],
                       ),
                       SizedBox(height: 2.h),
-                      AutoSizeText(
+                      Text(
                         _awardedCoins != null
                             ? '+$_awardedCoins ${context.tr('home.coins_unit', fallback: 'coins')}!'
                             : context.tr(
                                 'home.chest_tap_unveil',
                                 fallback: 'Tap to unveil',
                               ),
+                        softWrap: true,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 11.sp,
+                          fontSize: 11.5.sp,
                           fontWeight: _awardedCoins != null
                               ? FontWeight.w800
                               : FontWeight.w500,
                           color: _awardedCoins != null
                               ? successAccent
                               : tokens.textSecondary,
+                          height: 1.25,
                         ),
-                        maxLines: 1,
-                        minFontSize: 10,
-                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
@@ -426,13 +433,19 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                 ScaleButton(
                   onTap: _handleClaim,
                   child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 13.w,
-                      vertical: 7.h,
+                    constraints: BoxConstraints(
+                      minWidth: 74.w,
+                      maxWidth: 96.w,
+                      minHeight: 30.h,
                     ),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 9.w,
+                      vertical: 6.h,
+                    ),
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: AppColors.indigo600,
-                      borderRadius: BorderRadius.circular(11.r),
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: _awardedCoins != null
                         ? Icon(
@@ -440,17 +453,23 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
                             size: 14.r,
                             color: Colors.white,
                           )
-                        : Text(
-                            context.tr(
-                              'home.chest_claim_cta',
-                              fallback: 'Claim',
-                            ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.5.sp,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              letterSpacing: 0.2,
+                        : FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              context.tr(
+                                'home.chest_claim_cta',
+                                fallback: 'Claim',
+                              ),
+                              maxLines: 1,
+                              softWrap: false,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 11.5.sp,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                                letterSpacing: 0.15,
+                                height: 1.1,
+                              ),
                             ),
                           ),
                   ),
@@ -463,19 +482,22 @@ class _DailyMysteryChestCardState extends State<DailyMysteryChestCard>
     );
 
     // Eating animation: smooth reverse SizeTransition (vertical shrink) + ScaleTransition
-    Widget animatedCard = SizeTransition(
-      sizeFactor: Tween<double>(begin: 1.0, end: 0.0).animate(_sizeAnimation),
-      axisAlignment: 0.0,
-      child: ScaleTransition(
-        scale: _scaleAnimation,
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            AppSpacing.screen,
-            14.h,
-            AppSpacing.screen,
-            0,
+    Widget animatedCard = MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.25,
+      child: SizeTransition(
+        sizeFactor: Tween<double>(begin: 1.0, end: 0.0).animate(_sizeAnimation),
+        axisAlignment: 0.0,
+        child: ScaleTransition(
+          scale: _scaleAnimation,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.screen,
+              14.h,
+              AppSpacing.screen,
+              0,
+            ),
+            child: cardContent,
           ),
-          child: cardContent,
         ),
       ),
     );

@@ -66,7 +66,7 @@ void main() {
         expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
         expect(
           tester.widget<Icon>(find.byIcon(LucideIcons.trophy)).color,
-          AppColors.goldInk,
+          AppColors.amber500,
         );
 
         // Clean card: no outer shadow and no gradients inside card or CTA
