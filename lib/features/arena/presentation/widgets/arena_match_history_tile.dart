@@ -255,64 +255,49 @@ class _ArenaMatchHistoryTileState extends State<ArenaMatchHistoryTile> {
 
           if (record.rounds.isNotEmpty) ...[
             SizedBox(height: 10.h),
-            Wrap(
-              spacing: 6.w,
-              runSpacing: 6.h,
-              children: List.generate(record.rounds.length, (idx) {
-                final r = record.rounds[idx];
-                final chipColor = r.isCorrect
-                    ? AppColors.emerald500
-                    : AppColors.rose500;
-                final isSelected = _selectedRoundIndex == idx;
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      _selectedRoundIndex = isSelected ? null : idx;
-                    });
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 7.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: chipColor.withValues(alpha: isSelected ? 0.22 : 0.10),
-                      borderRadius: BorderRadius.circular(8.r),
-                      border: Border.all(
-                        color: chipColor.withValues(alpha: isSelected ? 0.90 : 0.30),
-                        width: isSelected ? 1.3 : 0.8,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          r.mechanic.iconData,
-                          size: 11.sp,
-                          color: chipColor,
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final gap = 4.w;
+                final slotCount = record.rounds.length <= 7
+                    ? 7
+                    : record.rounds.length;
+                final chipWidth =
+                    ((constraints.maxWidth - gap * (slotCount - 1)) / slotCount)
+                        .floorToDouble()
+                        .clamp(24.0, 56.0);
+                final chipHeight = 25.h;
+
+                if (record.rounds.length <= 7) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      for (int idx = 0; idx < record.rounds.length; idx++) ...[
+                        if (idx > 0) SizedBox(width: gap),
+                        _buildRoundChip(
+                          idx: idx,
+                          round: record.rounds[idx],
+                          width: chipWidth,
+                          height: chipHeight,
                         ),
-                        SizedBox(width: 4.w),
-                        if (r.rapidCorrectItems != null)
-                          Text(
-                            '${r.rapidCorrectItems}/${r.rapidTotalItems ?? 6}',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w700,
-                              color: chipColor,
-                            ),
-                          )
-                        else
-                          Icon(
-                            r.isCorrect ? LucideIcons.check : LucideIcons.x,
-                            size: 11.sp,
-                            color: chipColor,
-                          ),
                       ],
-                    ),
-                  ),
+                    ],
+                  );
+                }
+
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (int idx = 0; idx < record.rounds.length; idx++)
+                      _buildRoundChip(
+                        idx: idx,
+                        round: record.rounds[idx],
+                        width: chipWidth,
+                        height: chipHeight,
+                      ),
+                  ],
                 );
-              }),
+              },
             ),
             if (hasReviewDetails) ...[
               SizedBox(height: 8.h),
@@ -390,6 +375,65 @@ class _ArenaMatchHistoryTileState extends State<ArenaMatchHistoryTile> {
             ],
           ],
         ],
+      ),
+    );
+  }
+
+  Widget _buildRoundChip({
+    required int idx,
+    required ArenaRoundResult round,
+    required double width,
+    required double height,
+  }) {
+    final chipColor = round.isCorrect ? AppColors.emerald500 : AppColors.rose500;
+    final isSelected = _selectedRoundIndex == idx;
+    return GestureDetector(
+      key: ValueKey('arena_history_round_chip_$idx'),
+      onTap: () {
+        setState(() {
+          _selectedRoundIndex = isSelected ? null : idx;
+        });
+      },
+      child: Container(
+        width: width,
+        height: height,
+        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 3.h),
+        decoration: BoxDecoration(
+          color: chipColor.withValues(alpha: isSelected ? 0.22 : 0.10),
+          borderRadius: BorderRadius.circular(7.r),
+          border: Border.all(
+            color: chipColor.withValues(alpha: isSelected ? 0.90 : 0.30),
+            width: isSelected ? 1.3 : 0.8,
+          ),
+        ),
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(round.mechanic.iconData, size: 11.r, color: chipColor),
+                SizedBox(width: 2.5.w),
+                if (round.rapidCorrectItems != null)
+                  Text(
+                    '${round.rapidCorrectItems}/${round.rapidTotalItems ?? 6}',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 9.5.sp,
+                      fontWeight: FontWeight.w800,
+                      color: chipColor,
+                    ),
+                  )
+                else
+                  Icon(
+                    round.isCorrect ? LucideIcons.check : LucideIcons.x,
+                    size: 11.r,
+                    color: chipColor,
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

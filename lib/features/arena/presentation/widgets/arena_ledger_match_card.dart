@@ -247,7 +247,7 @@ class _ArenaLedgerMatchCardState extends State<ArenaLedgerMatchCard> {
         label = context.tr('arena.defeat', fallback: 'Defeat');
         subtitle = '+${entry.amount} Coins Consolation';
         amountText = '+${entry.amount} coins';
-        statusColor = AppColors.blue500;
+        statusColor = AppColors.rose500;
         statusIcon = LucideIcons.shieldAlert;
       case ArenaLedgerMatchOutcome.draw:
         label = context.tr('arena.draw', fallback: 'Draw');

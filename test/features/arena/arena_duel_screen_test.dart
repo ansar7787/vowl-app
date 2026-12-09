@@ -1311,4 +1311,234 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
     },
   );
+
+  test(
+    'ArenaStatsScreen.calculateDailyDuelsPlayedToday counts draws and Day-1 multi-match counts accurately',
+    () {
+      final now = DateTime.now();
+      final dayOneMultiUser = testUser.copyWith(
+        duelWins: 2,
+        duelLosses: 0,
+        dailyDuelsPlayedToday: 2,
+        lastDuelDate: now,
+        coinHistory: const [],
+      );
+      expect(
+        ArenaStatsScreen.calculateDailyDuelsPlayedToday(dayOneMultiUser),
+        equals(2),
+      );
+
+      final drawHistoryUser = testUser.copyWith(
+        coinHistory: [
+          {
+            'titleKey': 'coin_history.arena_duel_draw',
+            'amount': 30,
+            'isEarned': true,
+            'date': now.toIso8601String(),
+          },
+          {
+            'titleKey': 'coin_history.arena_duel_win',
+            'amount': 50,
+            'isEarned': true,
+            'date': now.toIso8601String(),
+          },
+        ],
+      );
+      expect(
+        ArenaStatsScreen.calculateDailyDuelsPlayedToday(drawHistoryUser),
+        equals(2),
+      );
+    },
+  );
+
+  testWidgets(
+    'ArenaStatsScreen renders clean coin economy, equal metric rows, zero ellipsis, and Midnight/320dp safety',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(393, 852),
+          minTextAdapt: true,
+          builder: (_, _) => BlocProvider<AuthBloc>.value(
+            value: mockAuthBloc,
+            child: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(320, 568),
+                textScaler: TextScaler.linear(1.3),
+              ),
+              child: MaterialApp(
+                themeMode: ThemeMode.dark,
+                darkTheme: AppTheme.darkTheme.copyWith(
+                  scaffoldBackgroundColor: Colors.black,
+                ),
+                home: const ArenaStatsScreen(user: testUser),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Entry'), findsOneWidget);
+      expect(find.text('Win / Perfect'), findsOneWidget);
+      expect(find.text('Consolation'), findsOneWidget);
+      expect(find.text('R1 Snap'), findsNothing);
+
+      // Metric tiles & dock labels must never truncate with ellipsis
+      for (final label in [
+        'Wins',
+        'Losses',
+        'Win Rate',
+        'Played Today',
+        'Play Arena Duel',
+        'Join',
+        'Invite',
+      ]) {
+        final w = tester.widget<Text>(find.text(label));
+        expect(w.overflow, isNot(TextOverflow.ellipsis));
+      }
+
+      // All 4 metric tile cards share exact identical width and height across both rows
+      final tileKeys = [
+        const ValueKey('arena_metric_tile_wins'),
+        const ValueKey('arena_metric_tile_losses'),
+        const ValueKey('arena_metric_tile_win_rate'),
+        const ValueKey('arena_metric_tile_played_today'),
+      ];
+      final tileSizes = tileKeys.map((k) => tester.getSize(find.byKey(k))).toList();
+      for (final size in tileSizes) {
+        expect(size.width, closeTo(tileSizes.first.width, 0.5));
+        expect(size.height, closeTo(tileSizes.first.height, 0.5));
+      }
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
+
+  testWidgets(
+    'ArenaStatsScreen recent match renders all 7 round chips on 1 single row with uniform width & height',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      fakeRepo.savedRecords.add(
+        ArenaMatchRecord(
+          id: 'REC_7ROUNDS',
+          roomCode: 'VOWL-7R',
+          opponentName: 'Luna',
+          opponentRank: ArenaRank.champion,
+          result: 'win',
+          myScore: 680,
+          rivalScore: 520,
+          myCorrectCount: 6,
+          rivalCorrectCount: 5,
+          rounds: const [
+            ArenaRoundResult(
+              mechanic: ArenaMechanicType.wordSnap,
+              isCorrect: true,
+              myTimeMs: 2100,
+              myPoints: 90,
+            ),
+            ArenaRoundResult(
+              mechanic: ArenaMechanicType.typeDuel,
+              isCorrect: true,
+              myTimeMs: 3200,
+              myPoints: 95,
+            ),
+            ArenaRoundResult(
+              mechanic: ArenaMechanicType.rapidJudge,
+              isCorrect: true,
+              myTimeMs: 4800,
+              myPoints: 100,
+              rapidCorrectItems: 5,
+              rapidTotalItems: 6,
+            ),
+            ArenaRoundResult(
+              mechanic: ArenaMechanicType.sentenceBuild,
+              isCorrect: false,
+              myTimeMs: 6500,
+              myPoints: 0,
+            ),
+            ArenaRoundResult(
+              mechanic: ArenaMechanicType.spotError,
+              isCorrect: true,
+              myTimeMs: 3900,
+              myPoints: 85,
+            ),
+            ArenaRoundResult(
+              mechanic: ArenaMechanicType.mcq,
+              isCorrect: true,
+              myTimeMs: 2400,
+              myPoints: 95,
+            ),
+            ArenaRoundResult(
+              mechanic: ArenaMechanicType.speedSpell,
+              isCorrect: true,
+              myTimeMs: 4100,
+              myPoints: 100,
+            ),
+          ],
+          timestamp: DateTime.now(),
+        ),
+      );
+
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(393, 852),
+          minTextAdapt: true,
+          builder: (_, _) => BlocProvider<AuthBloc>.value(
+            value: mockAuthBloc,
+            child: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(320, 568),
+                textScaler: TextScaler.linear(1.3),
+              ),
+              child: MaterialApp(
+                theme: AppTheme.lightTheme,
+                home: const ArenaStatsScreen(user: testUser),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('arena_history_round_chip_0')),
+        120.0,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+
+      final chipKeys = List.generate(
+        7,
+        (i) => ValueKey('arena_history_round_chip_$i'),
+      );
+      final chipTopYs = chipKeys
+          .map((k) => tester.getTopLeft(find.byKey(k)).dy)
+          .toList();
+      final chipSizes = chipKeys.map((k) => tester.getSize(find.byKey(k))).toList();
+
+      for (int i = 0; i < 7; i++) {
+        // Single row ("1 section"): all 7 chips share exact top Y coordinate
+        expect(chipTopYs[i], closeTo(chipTopYs.first, 0.5));
+        // Uniform size: all 7 chips have identical width and height
+        expect(chipSizes[i].width, closeTo(chipSizes.first.width, 0.5));
+        expect(chipSizes[i].height, closeTo(chipSizes.first.height, 0.5));
+      }
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
 }

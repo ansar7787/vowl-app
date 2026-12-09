@@ -2,10 +2,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/uniform_height_column.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
@@ -60,7 +62,8 @@ class ArenaStatsScreen extends StatelessWidget {
       final isDuelEvent = titleKey.contains('arena_duel_win') ||
           titleKey.contains('arena_duel_perfect') ||
           titleKey.contains('arena_duel_consolation') ||
-          titleKey.contains('arena_duel_refund');
+          titleKey.contains('arena_duel_refund') ||
+          titleKey.contains('arena_duel_draw');
       if (!isDuelEvent) continue;
 
       final rawDate = entry['date'] ?? entry['timestamp'];
@@ -106,10 +109,10 @@ class ArenaStatsScreen extends StatelessWidget {
       return 0;
     }
 
-    // 3. Fallback to dailyDuelsPlayedToday, guarding against legacy all-time duplication
+    // 3. Fallback to dailyDuelsPlayedToday, guarding against impossible legacy overflow
     if (user.dailyDuelsPlayedToday > 0) {
       final totalDuels = user.duelWins + user.duelLosses;
-      if (totalDuels > 0 && user.dailyDuelsPlayedToday >= totalDuels) {
+      if (totalDuels > 0 && user.dailyDuelsPlayedToday > totalDuels) {
         return 1;
       }
       return user.dailyDuelsPlayedToday;
@@ -172,7 +175,10 @@ class ArenaStatsScreen extends StatelessWidget {
                     // Scrollable Body
                     Expanded(
                       child: isLoading
-                          ? _ArenaStatsShimmer(isDark: isDark)
+                          ? _ArenaStatsShimmer(
+                              isDark: isDark,
+                              isMidnight: isMidnight,
+                            )
                           : SingleChildScrollView(
                               physics: const BouncingScrollPhysics(),
                               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -239,6 +245,7 @@ class ArenaStatsScreen extends StatelessWidget {
                   child: _PlayArenaDock(
                     user: liveUser,
                     isDark: isDark,
+                    isMidnight: isMidnight,
                     bottomInset: bottomInset,
                   ),
                 ),
@@ -283,35 +290,32 @@ class _ArenaAppBar extends StatelessWidget {
       child: Row(
         children: [
           // iOS Frosted Glass Back Button
-          ScaleButton(
-            onTap: () {
-              if (di.sl.isRegistered<HapticService>()) {
-                di.sl<HapticService>().selection();
-              }
-              Navigator.of(context).maybePop();
-            },
-            child: Container(
-              width: 38.r,
-              height: 38.r,
-              decoration: BoxDecoration(
-                color: cardBg,
-                shape: BoxShape.circle,
-                border: Border.all(color: borderColor, width: 1.0),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Center(
-                child: Padding(
-                  padding: EdgeInsets.only(left: 4.w),
-                  child: Icon(
-                    Icons.arrow_back_ios_new_rounded,
-                    size: 16.r,
-                    color: isDark ? Colors.white : AppColors.slate800,
+          Semantics(
+            button: true,
+            label: context.tr('common.back', fallback: 'Back'),
+            child: ScaleButton(
+              onTap: () {
+                if (di.sl.isRegistered<HapticService>()) {
+                  di.sl<HapticService>().selection();
+                }
+                Navigator.of(context).maybePop();
+              },
+              child: Container(
+                width: 38.r,
+                height: 38.r,
+                decoration: BoxDecoration(
+                  color: cardBg,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: borderColor, width: 1.0),
+                ),
+                child: Center(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 4.w),
+                    child: Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 16.r,
+                      color: isDark ? Colors.white : AppColors.slate800,
+                    ),
                   ),
                 ),
               ),
@@ -333,7 +337,10 @@ class _ArenaAppBar extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        '1v1 Word Arena',
+                        context.tr(
+                          'arena.stats_title',
+                          fallback: '1v1 Word Arena',
+                        ),
                         softWrap: true,
                         style: TextStyle(
                           fontFamily: 'Outfit',
@@ -369,7 +376,7 @@ class _ArenaAppBar extends StatelessWidget {
                 ),
                 SizedBox(height: 1.h),
                 Text(
-                  'Arena Record',
+                  context.tr('arena.record_subtitle', fallback: 'Arena Record'),
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 10.sp,
@@ -380,6 +387,8 @@ class _ArenaAppBar extends StatelessWidget {
               ],
             ),
           ),
+
+          SizedBox(width: 10.w),
 
           // Live Coin Pill
           Container(
@@ -398,7 +407,7 @@ class _ArenaAppBar extends StatelessWidget {
                 VowlCoinIcon(size: 15.sp),
                 SizedBox(width: 5.w),
                 Text(
-                  '$coins',
+                  NumberFormat('#,###').format(coins),
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 13.sp,
@@ -451,6 +460,9 @@ class _ArenaHeroCard extends StatelessWidget {
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.12)
         : (isDark ? gaugeColor.withValues(alpha: 0.25) : AppColors.slate200);
+    final rankTextColor = (!isDark && rank == ArenaRank.champion)
+        ? AppColors.goldInk
+        : rank.color;
 
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -458,13 +470,6 @@ class _ArenaHeroCard extends StatelessWidget {
         color: cardBg,
         borderRadius: BorderRadius.circular(22.r),
         border: Border.all(color: borderColor, width: 1.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.04),
-            blurRadius: 16,
-            offset: const Offset(0, 4),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -491,8 +496,7 @@ class _ArenaHeroCard extends StatelessWidget {
                   children: [
                     Text(
                       user.safeDisplayName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 17.sp,
@@ -507,28 +511,29 @@ class _ArenaHeroCard extends StatelessWidget {
                       compact: false,
                       isDark: isDark,
                     ),
-                    SizedBox(height: 4.h),
+                    SizedBox(height: 5.h),
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
                           LucideIcons.swords,
                           size: 13.r,
-                          color:
-                              isDark ? AppColors.indigo400 : AppColors.indigo600,
+                          color: isDark
+                              ? AppColors.indigo400
+                              : AppColors.indigo600,
                         ),
                         SizedBox(width: 5.w),
                         Flexible(
                           child: Text(
-                            '$totalDuels ${totalDuels == 1 ? "match" : "matches"} played',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            '$totalDuels ${totalDuels == 1 ? context.tr('arena.match_singular', fallback: 'match') : context.tr('arena.match_plural', fallback: 'matches')} ${context.tr('arena.played_suffix', fallback: 'played')}',
+                            softWrap: true,
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 11.5.sp,
                               fontWeight: FontWeight.w700,
-                              color:
-                                  isDark ? Colors.white70 : AppColors.slate600,
+                              color: isDark
+                                  ? Colors.white70
+                                  : AppColors.slate600,
                             ),
                           ),
                         ),
@@ -562,23 +567,25 @@ class _ArenaHeroCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       nextRank != null
-                          ? 'Next: ${nextRank.label}'
-                          : 'Max Arena Rank Reached',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                          ? '${context.tr('arena.next_rank_prefix', fallback: 'Next:')} ${nextRank.label}'
+                          : context.tr(
+                              'arena.max_rank_reached',
+                              fallback: 'Max Arena Rank Reached',
+                            ),
+                      softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 10.5.sp,
                         fontWeight: FontWeight.w700,
-                        color: rank.color,
+                        color: rankTextColor,
                       ),
                     ),
                   ),
                   SizedBox(width: 8.w),
                   Text(
                     nextRank != null
-                        ? '${user.duelWins}/${nextRank.minWins} wins'
-                        : '${user.duelWins} wins',
+                        ? '${user.duelWins}/${nextRank.minWins} ${context.tr('arena.wins_suffix', fallback: 'wins')}'
+                        : '${user.duelWins} ${context.tr('arena.wins_suffix', fallback: 'wins')}',
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 10.5.sp,
@@ -676,12 +683,12 @@ class _CircularGauge extends StatelessWidget {
                   ),
                   SizedBox(height: 1.h),
                   Text(
-                    'WIN RATE',
+                    context.tr('arena.win_rate_caps', fallback: 'WIN RATE'),
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 6.5.sp,
                       fontWeight: FontWeight.w800,
-                      color: isDark ? Colors.white38 : AppColors.slate500,
+                      color: isDark ? Colors.white60 : AppColors.slate600,
                       letterSpacing: 0.4,
                     ),
                   ),
@@ -716,62 +723,90 @@ class _ArenaMetricsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final dailyPlayed = ArenaStatsScreen.calculateDailyDuelsPlayedToday(user);
 
-    return Column(
+    return UniformHeightColumn(
+      spacing: 10.h,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: _CenteredMetricTile(
-                icon: LucideIcons.trophy,
-                label: 'Wins',
-                value: '${user.duelWins}',
-                subtitle: '+50 coins each',
-                color: AppColors.emerald500,
-                isDark: isDark,
-                isMidnight: isMidnight,
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _CenteredMetricTile(
+                  key: const ValueKey('arena_metric_tile_wins'),
+                  icon: LucideIcons.trophy,
+                  label: context.tr('arena.wins_label', fallback: 'Wins'),
+                  value: NumberFormat('#,###').format(user.duelWins),
+                  subtitle: context.tr(
+                    'arena.wins_coin_hint',
+                    fallback: '+50 coins each',
+                  ),
+                  color: AppColors.emerald500,
+                  isDark: isDark,
+                  isMidnight: isMidnight,
+                ),
               ),
-            ),
-            SizedBox(width: 10.w),
-            Expanded(
-              child: _CenteredMetricTile(
-                icon: LucideIcons.shieldAlert,
-                label: 'Losses',
-                value: '${user.duelLosses}',
-                subtitle: '+10 coins each',
-                color: AppColors.rose500,
-                isDark: isDark,
-                isMidnight: isMidnight,
+              SizedBox(width: 10.w),
+              Expanded(
+                child: _CenteredMetricTile(
+                  key: const ValueKey('arena_metric_tile_losses'),
+                  icon: LucideIcons.shieldAlert,
+                  label: context.tr('arena.losses_label', fallback: 'Losses'),
+                  value: NumberFormat('#,###').format(user.duelLosses),
+                  subtitle: context.tr(
+                    'arena.losses_coin_hint',
+                    fallback: '+10 coins each',
+                  ),
+                  color: AppColors.rose500,
+                  isDark: isDark,
+                  isMidnight: isMidnight,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-        SizedBox(height: 10.h),
-        Row(
-          children: [
-            Expanded(
-              child: _CenteredMetricTile(
-                icon: LucideIcons.percent,
-                label: 'Win Rate',
-                value: '$winRatePercent%',
-                subtitle: 'All time',
-                color: AppColors.indigo500,
-                isDark: isDark,
-                isMidnight: isMidnight,
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _CenteredMetricTile(
+                  key: const ValueKey('arena_metric_tile_win_rate'),
+                  icon: LucideIcons.percent,
+                  label: context.tr(
+                    'arena.win_rate_label',
+                    fallback: 'Win Rate',
+                  ),
+                  value: '$winRatePercent%',
+                  subtitle: context.tr(
+                    'arena.all_time_label',
+                    fallback: 'All time',
+                  ),
+                  color: AppColors.indigo500,
+                  isDark: isDark,
+                  isMidnight: isMidnight,
+                ),
               ),
-            ),
-            SizedBox(width: 10.w),
-            Expanded(
-              child: _CenteredMetricTile(
-                icon: LucideIcons.flame,
-                label: 'Played Today',
-                value: '$dailyPlayed',
-                subtitle: 'Daily matches',
-                color: AppColors.amber500,
-                isDark: isDark,
-                isMidnight: isMidnight,
+              SizedBox(width: 10.w),
+              Expanded(
+                child: _CenteredMetricTile(
+                  key: const ValueKey('arena_metric_tile_played_today'),
+                  icon: LucideIcons.flame,
+                  label: context.tr(
+                    'arena.played_today_label',
+                    fallback: 'Played Today',
+                  ),
+                  value: '$dailyPlayed',
+                  subtitle: context.tr(
+                    'arena.daily_matches_label',
+                    fallback: 'Daily matches',
+                  ),
+                  color: AppColors.amber500,
+                  isDark: isDark,
+                  isMidnight: isMidnight,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
@@ -788,6 +823,7 @@ class _CenteredMetricTile extends StatelessWidget {
   final bool isMidnight;
 
   const _CenteredMetricTile({
+    super.key,
     required this.icon,
     required this.label,
     required this.value,
@@ -807,19 +843,19 @@ class _CenteredMetricTile extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.10)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
 
+    final readableSubtitleColor = isDark
+        ? Colors.white60
+        : AppColors.slate600;
+    final iconAccent = (!isDark && color == AppColors.amber500)
+        ? AppColors.goldInk
+        : color;
+
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 10.w),
+      padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 12.w),
       decoration: BoxDecoration(
         color: cardBg,
         borderRadius: BorderRadius.circular(18.r),
         border: Border.all(color: borderColor, width: 1.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -829,10 +865,10 @@ class _CenteredMetricTile extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(8.r),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
+              color: color.withValues(alpha: isDark ? 0.16 : 0.12),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, size: 18.r, color: color),
+            child: Icon(icon, size: 18.r, color: iconAccent),
           ),
 
           SizedBox(height: 8.h),
@@ -859,13 +895,12 @@ class _CenteredMetricTile extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 11.5.sp,
-              fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white70 : AppColors.slate600,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w800,
+              color: isDark ? Colors.white70 : AppColors.slate700,
             ),
           ),
 
@@ -875,13 +910,12 @@ class _CenteredMetricTile extends StatelessWidget {
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 9.sp,
+              fontSize: 10.sp,
               fontWeight: FontWeight.w600,
-              color: isDark ? Colors.white38 : AppColors.slate400,
+              color: readableSubtitleColor,
             ),
           ),
         ],
@@ -891,7 +925,7 @@ class _CenteredMetricTile extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// 5. Coin Summary & 7-Round Preview Strip
+// 5. Coin Summary & Payout Breakdown
 // ---------------------------------------------------------------------------
 
 class _ArenaCoinSummaryCard extends StatelessWidget {
@@ -914,7 +948,7 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
     final careerStaked = totalDuels * 30;
     final careerEarned = (user.duelWins * 50) + (user.duelLosses * 10);
 
-    // 2. Incorporate any perfect win bonuses (+60) or recorded stakes from ledger:
+    // 2. Incorporate any perfect win bonuses (+60), draw refunds (+30), or stakes from ledger:
     int historyEarned = 0;
     int historyStaked = 0;
     for (final entry in user.coinHistory) {
@@ -922,7 +956,9 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
       final amt = (entry['amount'] as num?)?.toInt() ?? 0;
       if (key.contains('arena_duel_win') ||
           key.contains('arena_duel_perfect') ||
-          key.contains('arena_duel_consolation')) {
+          key.contains('arena_duel_consolation') ||
+          key.contains('arena_duel_refund') ||
+          key.contains('arena_duel_draw')) {
         historyEarned += amt;
       } else if (key.contains('arena_duel_stake')) {
         historyStaked += amt.abs();
@@ -933,6 +969,7 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
     final totalStaked = max(careerStaked, historyStaked);
     final netCoins = totalEarned - totalStaked;
     final bool isNetPositive = netCoins >= 0;
+    final formatter = NumberFormat('#,###');
 
     final cardBg = isMidnight
         ? AppColors.midnightSurface
@@ -941,6 +978,9 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
     final borderColor = isMidnight
         ? Colors.white.withValues(alpha: 0.10)
         : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
+    final dividerColor = isDark
+        ? Colors.white.withValues(alpha: 0.08)
+        : AppColors.slate200;
 
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -948,13 +988,6 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
         color: cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(color: borderColor, width: 1.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -963,17 +996,29 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Arena Coins',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w900,
-                  color: isDark ? Colors.white : AppColors.slate900,
+              Expanded(
+                child: Row(
+                  children: [
+                    VowlCoinIcon(size: 16.r),
+                    SizedBox(width: 6.w),
+                    Flexible(
+                      child: Text(
+                        context.tr('arena.coins_title', fallback: 'Arena Coins'),
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.5.sp,
+                          fontWeight: FontWeight.w900,
+                          color: isDark ? Colors.white : AppColors.slate900,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              SizedBox(width: 8.w),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.5.h),
                 decoration: BoxDecoration(
                   color:
                       (isNetPositive ? AppColors.emerald500 : AppColors.rose500)
@@ -981,14 +1026,16 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
-                  '${isNetPositive ? "+" : ""}$netCoins coins',
+                  '${isNetPositive ? "+" : "-"}${formatter.format(netCoins.abs())} ${context.tr('arena.net_coins_label', fallback: 'net')}',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.sp,
+                    fontSize: 10.5.sp,
                     fontWeight: FontWeight.w900,
                     color: isNetPositive
-                        ? AppColors.emerald500
-                        : AppColors.rose500,
+                        ? (isDark ? AppColors.emerald400 : AppColors.emerald600)
+                        : (isDark
+                              ? const Color(0xFFFB7185)
+                              : AppColors.rose500),
                   ),
                 ),
               ),
@@ -1005,19 +1052,24 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      totalEarned > 0 ? '+$totalEarned coins' : '0 coins',
+                      totalEarned > 0
+                          ? '+${formatter.format(totalEarned)} ${context.tr('arena.coins_unit', fallback: 'coins')}'
+                          : '0 ${context.tr('arena.coins_unit', fallback: 'coins')}',
+                      softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.emerald500,
+                        color: isDark
+                            ? AppColors.emerald400
+                            : AppColors.emerald600,
                       ),
                     ),
                     Text(
-                      'Coins Won',
+                      context.tr('arena.coins_won_label', fallback: 'Coins Won'),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.5.sp,
+                        fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
                         color: isDark ? Colors.white60 : AppColors.slate600,
                       ),
@@ -1025,12 +1077,16 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
                   ],
                 ),
               ),
+              SizedBox(width: 10.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      totalStaked > 0 ? '-$totalStaked coins' : '0 coins',
+                      totalStaked > 0
+                          ? '-${formatter.format(totalStaked)} ${context.tr('arena.coins_unit', fallback: 'coins')}'
+                          : '0 ${context.tr('arena.coins_unit', fallback: 'coins')}',
+                      softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 16.sp,
@@ -1039,10 +1095,13 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Coins Staked',
+                      context.tr(
+                        'arena.coins_staked_label',
+                        fallback: 'Coins Staked',
+                      ),
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.5.sp,
+                        fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
                         color: isDark ? Colors.white60 : AppColors.slate600,
                       ),
@@ -1054,85 +1113,93 @@ class _ArenaCoinSummaryCard extends StatelessWidget {
           ),
 
           SizedBox(height: 12.h),
+          Divider(height: 1, thickness: 1, color: dividerColor),
+          SizedBox(height: 10.h),
 
-          // 7-Rounds Hybrid Pentathlon Preview Strip
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-            decoration: BoxDecoration(
-              color: AppColors.indigo500.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(10.r),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        '7 Hybrid Rounds per Match',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 9.sp,
-                          fontWeight: FontWeight.w800,
-                          color: isDark
-                              ? AppColors.indigo400
-                              : AppColors.indigo600,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      'EASY → HARD',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 8.sp,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.amber500,
-                      ),
-                    ),
-                  ],
+          // Clean 3-column Match Stakes & Rewards Guide (no nested card clutter)
+          Row(
+            children: [
+              Expanded(
+                child: _EconomyStat(
+                  label: context.tr('arena.entry_label', fallback: 'Entry'),
+                  value: '30',
+                  valueColor: isDark ? Colors.white70 : AppColors.slate700,
+                  labelColor: isDark ? Colors.white60 : AppColors.slate600,
                 ),
-                SizedBox(height: 6.h),
-                Wrap(
-                  spacing: 4.w,
-                  runSpacing: 4.h,
-                  children: [
-                    _roundChip('R1 Snap', AppColors.indigo500),
-                    _roundChip('R2 Type', AppColors.emerald500),
-                    _roundChip('R3 Judge', AppColors.blue500),
-                    _roundChip('R4 Build', AppColors.violet500),
-                    _roundChip('R5 Error', AppColors.rose500),
-                    _roundChip('R6 MCQ', AppColors.teal500),
-                    _roundChip('R7 Spell', AppColors.amber500),
-                  ],
+              ),
+              Expanded(
+                child: _EconomyStat(
+                  label: context.tr(
+                    'arena.win_perfect_label',
+                    fallback: 'Win / Perfect',
+                  ),
+                  value: '+50 / +60',
+                  valueColor: isDark
+                      ? AppColors.emerald400
+                      : AppColors.emerald600,
+                  labelColor: isDark ? Colors.white60 : AppColors.slate600,
                 ),
-              ],
-            ),
+              ),
+              Expanded(
+                child: _EconomyStat(
+                  label: context.tr(
+                    'arena.loss_consolation_label',
+                    fallback: 'Consolation',
+                  ),
+                  value: '+10',
+                  valueColor: isDark ? AppColors.indigo400 : AppColors.indigo600,
+                  labelColor: isDark ? Colors.white60 : AppColors.slate600,
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _roundChip(String label, Color color) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 3.h),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(6.r),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontFamily: 'Outfit',
-          fontSize: 8.5.sp,
-          fontWeight: FontWeight.w800,
-          color: color,
+class _EconomyStat extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color valueColor;
+  final Color labelColor;
+
+  const _EconomyStat({
+    required this.label,
+    required this.value,
+    required this.valueColor,
+    required this.labelColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          softWrap: true,
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 10.sp,
+            fontWeight: FontWeight.w600,
+            color: labelColor,
+          ),
         ),
-      ),
+        SizedBox(height: 2.h),
+        Text(
+          value,
+          softWrap: true,
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w800,
+            color: valueColor,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -1216,7 +1283,7 @@ class _ArenaRecentMatchesState extends State<_ArenaRecentMatches> {
 
     final displayHistory = ArenaLedgerHistoryHelper.extractFromUser(
       user,
-      limit: 5,
+      limit: 3,
     );
 
     final cardBg = isMidnight
@@ -1337,7 +1404,10 @@ class _ArenaRecentMatchesState extends State<_ArenaRecentMatches> {
               Icon(LucideIcons.swords, size: 28.r, color: AppColors.indigo500),
               SizedBox(height: 8.h),
               Text(
-                'No arena matches yet',
+                context.tr(
+                  'arena.no_matches_title',
+                  fallback: 'No arena matches yet',
+                ),
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 13.5.sp,
@@ -1347,13 +1417,17 @@ class _ArenaRecentMatchesState extends State<_ArenaRecentMatches> {
               ),
               SizedBox(height: 3.h),
               Text(
-                'Play a 1v1 match to challenge other players and win coins!',
+                context.tr(
+                  'arena.no_matches_subtitle',
+                  fallback:
+                      'Play a 1v1 match to challenge other players and win coins!',
+                ),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white54 : AppColors.slate500,
+                  color: isDark ? Colors.white60 : AppColors.slate600,
                 ),
               ),
             ],
@@ -1385,11 +1459,13 @@ class _ArenaRecentMatchesState extends State<_ArenaRecentMatches> {
 class _PlayArenaDock extends StatefulWidget {
   final UserEntity user;
   final bool isDark;
+  final bool isMidnight;
   final double bottomInset;
 
   const _PlayArenaDock({
     required this.user,
     required this.isDark,
+    this.isMidnight = false,
     required this.bottomInset,
   });
 
@@ -1413,14 +1489,25 @@ class _PlayArenaDockState extends State<_PlayArenaDock> {
   @override
   Widget build(BuildContext context) {
     final isDark = widget.isDark;
-    final secondaryBg = isDark
-        ? AppColors.slate800.withValues(alpha: 0.92)
-        : AppColors.indigo50;
-    final secondaryBorder = isDark
-        ? AppColors.indigo400.withValues(alpha: 0.25)
-        : AppColors.indigo500.withValues(alpha: 0.22);
+    final isMidnight = widget.isMidnight;
+    final secondaryBg = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark
+              ? AppColors.slate800.withValues(alpha: 0.92)
+              : AppColors.indigo50);
+    final secondaryBorder = isMidnight
+        ? Colors.white.withValues(alpha: 0.14)
+        : (isDark
+              ? AppColors.indigo400.withValues(alpha: 0.25)
+              : AppColors.indigo500.withValues(alpha: 0.22));
     final secondaryText = isDark ? Colors.white : AppColors.indigo600;
     final secondaryIcon = isDark ? AppColors.indigo400 : AppColors.indigo500;
+    final dockSurface = isMidnight
+        ? Colors.black
+        : (isDark ? AppColors.ultraDeep : Colors.white);
+    final dockTopBorder = isMidnight
+        ? Colors.white.withValues(alpha: 0.10)
+        : (isDark ? AppColors.slate800 : AppColors.slate200);
 
     return Container(
       padding: EdgeInsets.fromLTRB(
@@ -1430,13 +1517,8 @@ class _PlayArenaDockState extends State<_PlayArenaDock> {
         10.h + widget.bottomInset,
       ),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.ultraDeep : Colors.white,
-        border: Border(
-          top: BorderSide(
-            color: isDark ? AppColors.slate800 : AppColors.slate200,
-            width: 0.8,
-          ),
-        ),
+        color: dockSurface,
+        border: Border(top: BorderSide(color: dockTopBorder, width: 0.8)),
       ),
       child: IntrinsicHeight(
         child: Row(
@@ -1466,18 +1548,20 @@ class _PlayArenaDockState extends State<_PlayArenaDock> {
                       ),
                       SizedBox(width: 5.w),
                       Flexible(
-                        child: Text(
-                          context.tr(
-                            'arena.play_duel_cta',
-                            fallback: 'Play Arena Duel',
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.5.sp,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            context.tr(
+                              'arena.play_duel_cta',
+                              fallback: 'Play Arena Duel',
+                            ),
+                            softWrap: false,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.5.sp,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),
@@ -1551,13 +1635,13 @@ class _PlayArenaDockState extends State<_PlayArenaDock> {
     required VoidCallback? onTap,
     bool isLoading = false,
   }) {
-    return SizedBox(
-      width: 52.w,
+    return ConstrainedBox(
+      constraints: BoxConstraints(minWidth: 54.w),
       child: ScaleButton(
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
-          padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
+          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
           decoration: BoxDecoration(
             color: bgColor,
             borderRadius: BorderRadius.circular(14.r),
@@ -1573,8 +1657,7 @@ class _PlayArenaDockState extends State<_PlayArenaDock> {
                     SizedBox(height: 2.h),
                     Text(
                       label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 10.sp,
@@ -1596,13 +1679,18 @@ class _PlayArenaDockState extends State<_PlayArenaDock> {
 
 class _ArenaStatsShimmer extends StatelessWidget {
   final bool isDark;
+  final bool isMidnight;
 
-  const _ArenaStatsShimmer({required this.isDark});
+  const _ArenaStatsShimmer({required this.isDark, this.isMidnight = false});
 
   @override
   Widget build(BuildContext context) {
-    final baseColor = isDark ? AppColors.slate800 : AppColors.slate200;
-    final highlightColor = isDark ? AppColors.slate700 : const Color(0xFFF8FAFC);
+    final baseColor = isMidnight
+        ? AppColors.midnightSurface
+        : (isDark ? AppColors.slate800 : AppColors.slate200);
+    final highlightColor = isMidnight
+        ? const Color(0xFF1F2937)
+        : (isDark ? AppColors.slate700 : const Color(0xFFF8FAFC));
 
     return Shimmer.fromColors(
       baseColor: baseColor,
