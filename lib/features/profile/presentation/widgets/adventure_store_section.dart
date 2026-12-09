@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
@@ -17,7 +18,7 @@ import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
 
-/// Adventure store carousel presenting streak freezes, XP boosts, and item purchases.
+/// Adventure store section presenting uniform full-width Power-Up cards.
 class AdventureStoreSection extends StatelessWidget {
   /// Current authenticated [user] entity.
   final UserEntity user;
@@ -188,218 +189,294 @@ class AdventureStoreSection extends StatelessWidget {
             ),
             SizedBox(height: 16.h),
 
-            // ── Store items ──
-            SizedBox(
-              height: 112.h,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                physics: const BouncingScrollPhysics(),
-                itemCount: offers.length,
-                separatorBuilder: (context, index) => SizedBox(width: 12.r),
-                itemBuilder: (context, index) {
-                  final item = offers[index];
-                  final isLocked = item['locked'] as bool? ?? false;
-                  final isCurrentlyActive = item['active'] == true;
-                  final isProcessing =
-                      state.isLoading && state.lastPurchaseType == item['type'];
-                  final accentColor = item['color'] as Color;
-                  final readableAccent = (!isDark &&
-                          accentColor == AppColors.emerald500)
-                      ? AppColors.emerald600
-                      : accentColor;
+            // ── Store items (Uniform full-width cards, zero text truncation) ──
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: _UniformHeightColumn(
+                spacing: 10.h,
+                children: [
+                  for (final item in offers)
+                    Builder(
+                      builder: (context) {
+                        final isLocked = item['locked'] as bool? ?? false;
+                        final isCurrentlyActive = item['active'] == true;
+                        final isProcessing =
+                            state.isLoading &&
+                            state.lastPurchaseType == item['type'];
+                        final accentColor = item['color'] as Color;
+                        final readableAccent =
+                            (!isDark && accentColor == AppColors.emerald500)
+                            ? AppColors.emerald600
+                            : accentColor;
 
-                  return Semantics(
-                    label:
-                        '${item['title']}, ${isLocked
-                            ? context.tr('adventure.locked', fallback: 'locked')
-                            : isCurrentlyActive
-                            ? item['activeText']
-                            : '${item['cost']} ${context.tr('adventure.coins_label', fallback: 'Coins')}'}',
-                    child: Opacity(
-                      opacity: isLocked ? 0.65 : 1.0,
-                      child: ScaleButton(
-                        onTap: state.isLoading
-                            ? null
-                            : () async {
-                                if (di.sl.isRegistered<HapticService>()) {
-                                  di.sl<HapticService>().selection();
-                                }
-                                if (isLocked) {
-                                  CustomSnackBar.show(
-                                    context: context,
-                                    message: context.tr(
-                                      'adventure.locked_requirement',
-                                      fallback: 'Requires Premium + Level 200',
-                                    ),
-                                    type: CustomSnackBarType.info,
-                                  );
-                                  return;
-                                }
+                        final Color statusColor;
+                        final Color statusBg;
+                        final String statusText;
+                        if (isLocked) {
+                          statusColor = isDark
+                              ? const Color(0xFFFB7185)
+                              : const Color(0xFFBE123C);
+                          statusBg = statusColor.withValues(
+                            alpha: isDark ? 0.16 : 0.10,
+                          );
+                          statusText = context.tr(
+                            'adventure.locked_premium_200',
+                            fallback: 'Premium + Lvl 200',
+                          );
+                        } else if (isCurrentlyActive) {
+                          statusColor = isDark
+                              ? AppColors.amber400
+                              : AppColors.goldInk;
+                          statusBg = AppColors.amber500.withValues(
+                            alpha: isDark ? 0.18 : 0.12,
+                          );
+                          statusText =
+                              item['activeText'] as String? ??
+                              context.tr(
+                                'adventure.item_active',
+                                fallback: 'ITEM ACTIVE',
+                              );
+                        } else {
+                          statusColor = isDark
+                              ? AppColors.emerald400
+                              : const Color(0xFF047857);
+                          statusBg = AppColors.emerald500.withValues(
+                            alpha: isDark ? 0.16 : 0.10,
+                          );
+                          statusText = NumberFormat('#,###').format(
+                            item['cost'] as int,
+                          );
+                        }
 
-                                if (isCurrentlyActive) {
-                                  CustomSnackBar.show(
-                                    context: context,
-                                    message: item['type'] == 'shield'
-                                        ? context.tr(
-                                            'adventure.shield_already_active',
+                        return Semantics(
+                          label:
+                              '${item['title']}, ${isLocked
+                                  ? context.tr('adventure.locked', fallback: 'locked')
+                                  : isCurrentlyActive
+                                  ? item['activeText']
+                                  : '${item['cost']} ${context.tr('adventure.coins_label', fallback: 'Coins')}'}',
+                          child: Opacity(
+                            opacity: isLocked ? 0.68 : 1.0,
+                            child: ScaleButton(
+                              onTap: state.isLoading
+                                  ? null
+                                  : () async {
+                                      if (di.sl.isRegistered<HapticService>()) {
+                                        di.sl<HapticService>().selection();
+                                      }
+                                      if (isLocked) {
+                                        CustomSnackBar.show(
+                                          context: context,
+                                          message: context.tr(
+                                            'adventure.locked_requirement',
                                             fallback:
-                                                'Maximum Streak Shields already active!',
-                                          )
-                                        : context.tr(
-                                            'adventure.boost_already_active',
-                                            fallback:
-                                                'You already have this boost!',
+                                                'Requires Premium + Level 200',
                                           ),
-                                    type: CustomSnackBarType.info,
-                                  );
-                                  return;
-                                }
+                                          type: CustomSnackBarType.info,
+                                        );
+                                        return;
+                                      }
 
-                                final confirmed =
-                                    await _showPurchaseConfirmation(
-                                  context,
-                                  title: item['title'] as String,
-                                  description: item['desc'] as String,
-                                  cost: item['cost'] as int,
-                                  currentBalance: user.coins,
-                                  icon: item['icon'] as IconData,
-                                  color: readableAccent,
-                                );
+                                      if (isCurrentlyActive) {
+                                        CustomSnackBar.show(
+                                          context: context,
+                                          message: item['type'] == 'shield'
+                                              ? context.tr(
+                                                  'adventure.shield_already_active',
+                                                  fallback:
+                                                      'Maximum Streak Shields already active!',
+                                                )
+                                              : context.tr(
+                                                  'adventure.boost_already_active',
+                                                  fallback:
+                                                      'You already have this boost!',
+                                                ),
+                                          type: CustomSnackBarType.info,
+                                        );
+                                        return;
+                                      }
 
-                                if (!confirmed || !context.mounted) return;
+                                      final confirmed =
+                                          await _showPurchaseConfirmation(
+                                            context,
+                                            title: item['title'] as String,
+                                            description: item['desc'] as String,
+                                            cost: item['cost'] as int,
+                                            currentBalance: user.coins,
+                                            icon: item['icon'] as IconData,
+                                            color: readableAccent,
+                                          );
 
-                                if (item['type'] == 'shield') {
-                                  context.read<ProgressionBloc>().add(
-                                    ProgressionPurchaseStreakFreezeRequested(
-                                      item['cost'] as int,
-                                    ),
-                                  );
-                                } else if (item['type'] == 'warp') {
-                                  context.read<ProgressionBloc>().add(
-                                    ProgressionActivateDoubleXPRequested(
-                                      item['cost'] as int,
-                                    ),
-                                  );
-                                } else if (item['type'] == 'scroll') {
-                                  context.read<ProgressionBloc>().add(
-                                    ProgressionPurchasePermanentXPBoostRequested(
-                                      item['cost'] as int,
-                                    ),
-                                  );
-                                }
-                              },
-                        child: Container(
-                          width: 212.r,
-                          padding: EdgeInsets.all(14.r),
-                          decoration: BoxDecoration(
-                            color: cardSurface,
-                            borderRadius: BorderRadius.circular(22.r),
-                            border: Border.all(
-                              color: isMidnight
-                                  ? Colors.white.withValues(alpha: 0.12)
-                                  : tokens.borderSubtle,
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: EdgeInsets.all(10.r),
-                                decoration: BoxDecoration(
-                                  color: readableAccent.withValues(alpha: 0.12),
-                                  shape: BoxShape.circle,
+                                      if (!confirmed || !context.mounted) {
+                                        return;
+                                      }
+
+                                      if (item['type'] == 'shield') {
+                                        context.read<ProgressionBloc>().add(
+                                          ProgressionPurchaseStreakFreezeRequested(
+                                            item['cost'] as int,
+                                          ),
+                                        );
+                                      } else if (item['type'] == 'warp') {
+                                        context.read<ProgressionBloc>().add(
+                                          ProgressionActivateDoubleXPRequested(
+                                            item['cost'] as int,
+                                          ),
+                                        );
+                                      } else if (item['type'] == 'scroll') {
+                                        context.read<ProgressionBloc>().add(
+                                          ProgressionPurchasePermanentXPBoostRequested(
+                                            item['cost'] as int,
+                                          ),
+                                        );
+                                      }
+                                    },
+                              child: Container(
+                                width: double.infinity,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 14.w,
+                                  vertical: 12.h,
                                 ),
-                                child: isProcessing
-                                    ? SizedBox(
-                                        width: 20.r,
-                                        height: 20.r,
-                                        child: VowlButtonSpinner(
-                                          size: 18.r,
-                                          color: readableAccent,
-                                        ),
-                                      )
-                                    : Icon(
-                                        item['icon'] as IconData,
-                                        size: 20.r,
-                                        color: readableAccent,
-                                      ),
-                              ),
-                              SizedBox(width: 12.r),
-                              Expanded(
-                                child: SingleChildScrollView(
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        item['title'] as String,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 13.5.sp,
-                                          fontWeight: FontWeight.w900,
-                                          color: tokens.textPrimary,
-                                        ),
-                                      ),
-                                      SizedBox(height: 2.h),
-                                      Text(
-                                        isLocked
-                                            ? context.tr(
-                                                'adventure.locked_premium_200',
-                                                fallback: 'Premium + Lvl 200',
-                                              )
-                                            : isCurrentlyActive
-                                            ? (item['activeText'] as String? ??
-                                                  context.tr(
-                                                    'adventure.item_active',
-                                                    fallback: 'ITEM ACTIVE',
-                                                  ))
-                                            : '${item['cost']} ${context.tr('adventure.coins_label', fallback: 'Coins')}',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 11.sp,
-                                          fontWeight: FontWeight.w800,
-                                          color: isLocked
-                                              ? (isDark
-                                                    ? const Color(0xFFFB7185)
-                                                    : const Color(0xFFBE123C))
-                                              : isCurrentlyActive
-                                              ? (isDark
-                                                    ? AppColors.amber400
-                                                    : AppColors.goldInk)
-                                              : (isDark
-                                                    ? AppColors.emerald400
-                                                    : const Color(0xFF047857)),
-                                        ),
-                                      ),
-                                      SizedBox(height: 2.h),
-                                      Text(
-                                        item['desc'] as String,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 10.sp,
-                                          fontWeight: FontWeight.w500,
-                                          color: tokens.textSecondary,
-                                        ),
-                                      ),
-                                    ],
+                                decoration: BoxDecoration(
+                                  color: cardSurface,
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  border: Border.all(
+                                    color: isMidnight
+                                        ? Colors.white.withValues(alpha: 0.12)
+                                        : tokens.borderSubtle,
                                   ),
                                 ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      width: 42.r,
+                                      height: 42.r,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        color: readableAccent.withValues(
+                                          alpha: 0.12,
+                                        ),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: isProcessing
+                                          ? SizedBox(
+                                              width: 20.r,
+                                              height: 20.r,
+                                              child: VowlButtonSpinner(
+                                                size: 18.r,
+                                                color: readableAccent,
+                                              ),
+                                            )
+                                          : Icon(
+                                              item['icon'] as IconData,
+                                              size: 20.r,
+                                              color: readableAccent,
+                                            ),
+                                    ),
+                                    SizedBox(width: 12.w),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  item['title'] as String,
+                                                  style: TextStyle(
+                                                    fontFamily: 'Outfit',
+                                                    fontSize: 13.5.sp,
+                                                    fontWeight: FontWeight.w900,
+                                                    color: tokens.textPrimary,
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(width: 8.w),
+                                              ConstrainedBox(
+                                                constraints: BoxConstraints(
+                                                  maxWidth: 185.w,
+                                                ),
+                                                child: Container(
+                                                  padding: EdgeInsets.symmetric(
+                                                    horizontal: 8.w,
+                                                    vertical: 3.5.h,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    color: statusBg,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          10.r,
+                                                        ),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      if (!isLocked &&
+                                                          !isCurrentlyActive) ...[
+                                                        VowlCoinIcon(
+                                                          size: 12.r,
+                                                        ),
+                                                        SizedBox(width: 4.w),
+                                                      ] else if (isLocked) ...[
+                                                        Icon(
+                                                          Icons.lock_rounded,
+                                                          size: 11.r,
+                                                          color: statusColor,
+                                                        ),
+                                                        SizedBox(width: 3.w),
+                                                      ],
+                                                      Flexible(
+                                                        child: Text(
+                                                          statusText,
+                                                          softWrap: true,
+                                                          style: TextStyle(
+                                                            fontFamily:
+                                                                'Outfit',
+                                                            fontSize: 10.sp,
+                                                            fontWeight:
+                                                                FontWeight.w800,
+                                                            color: statusColor,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(height: 4.h),
+                                          Text(
+                                            item['desc'] as String,
+                                            softWrap: true,
+                                            style: TextStyle(
+                                              fontFamily: 'Outfit',
+                                              fontSize: 11.sp,
+                                              fontWeight: FontWeight.w500,
+                                              height: 1.3,
+                                              color: tokens.textSecondary,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ],
+                            ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
-                  );
-                },
+                ],
               ),
             ),
           ],
@@ -604,5 +681,159 @@ class AdventureStoreSection extends StatelessWidget {
       },
     );
     return result ?? false;
+  }
+}
+
+/// Vertical column that gives every child identical width and the tallest
+/// child's natural height, preventing truncation or mismatched card heights.
+class _UniformHeightColumn extends MultiChildRenderObjectWidget {
+  final double spacing;
+
+  const _UniformHeightColumn({
+    required this.spacing,
+    required super.children,
+  });
+
+  @override
+  RenderObject createRenderObject(BuildContext context) {
+    return _RenderUniformHeightColumn(spacing: spacing);
+  }
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderUniformHeightColumn renderObject,
+  ) {
+    renderObject.spacing = spacing;
+  }
+}
+
+class _UniformHeightParentData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderUniformHeightColumn extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _UniformHeightParentData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _UniformHeightParentData> {
+  double _spacing;
+
+  _RenderUniformHeightColumn({required double spacing}) : _spacing = spacing;
+
+  set spacing(double value) {
+    if (_spacing == value) return;
+    _spacing = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _UniformHeightParentData) {
+      child.parentData = _UniformHeightParentData();
+    }
+  }
+
+  double _resolveWidth(BoxConstraints constraints) {
+    if (constraints.hasBoundedWidth) {
+      return constraints.maxWidth;
+    }
+    var maxChildWidth = 0.0;
+    var child = firstChild;
+    while (child != null) {
+      final w = child.getMaxIntrinsicWidth(double.infinity);
+      if (w > maxChildWidth) {
+        maxChildWidth = w;
+      }
+      child = childAfter(child);
+    }
+    return constraints.constrainWidth(maxChildWidth);
+  }
+
+  ({double uniformHeight, double totalHeight}) _measure(double maxWidth) {
+    var uniformHeight = 0.0;
+    var child = firstChild;
+    while (child != null) {
+      final dry = child.getDryLayout(BoxConstraints.tightFor(width: maxWidth));
+      if (dry.height > uniformHeight) {
+        uniformHeight = dry.height;
+      }
+      child = childAfter(child);
+    }
+    final count = childCount;
+    final totalHeight = count == 0
+        ? 0.0
+        : (uniformHeight * count) + (_spacing * (count - 1));
+    return (uniformHeight: uniformHeight, totalHeight: totalHeight);
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) {
+    var width = 0.0;
+    var child = firstChild;
+    while (child != null) {
+      final w = child.getMinIntrinsicWidth(height);
+      if (w > width) width = w;
+      child = childAfter(child);
+    }
+    return width;
+  }
+
+  @override
+  double computeMaxIntrinsicWidth(double height) {
+    var width = 0.0;
+    var child = firstChild;
+    while (child != null) {
+      final w = child.getMaxIntrinsicWidth(height);
+      if (w > width) width = w;
+      child = childAfter(child);
+    }
+    return width;
+  }
+
+  @override
+  double computeMinIntrinsicHeight(double width) {
+    if (!width.isFinite) return 0.0;
+    return _measure(width).totalHeight;
+  }
+
+  @override
+  double computeMaxIntrinsicHeight(double width) {
+    return computeMinIntrinsicHeight(width);
+  }
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final width = _resolveWidth(constraints);
+    final metrics = _measure(width);
+    return constraints.constrain(Size(width, metrics.totalHeight));
+  }
+
+  @override
+  void performLayout() {
+    final width = _resolveWidth(constraints);
+    final metrics = _measure(width);
+    final childConstraints = BoxConstraints.tightFor(
+      width: width,
+      height: metrics.uniformHeight,
+    );
+
+    var y = 0.0;
+    var child = firstChild;
+    while (child != null) {
+      child.layout(childConstraints, parentUsesSize: true);
+      (child.parentData! as _UniformHeightParentData).offset = Offset(0, y);
+      y += metrics.uniformHeight + _spacing;
+      child = childAfter(child);
+    }
+
+    size = constraints.constrain(Size(width, metrics.totalHeight));
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
+    return defaultHitTestChildren(result, position: position);
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    defaultPaint(context, offset);
   }
 }

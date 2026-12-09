@@ -445,6 +445,50 @@ void main() {
         ),
       ).called(1);
     });
+
+    testWidgets(
+      'renders all 3 power-up cards with uniform width/height and zero ellipsis',
+      (tester) async {
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pumpAndSettle();
+
+        await tester.scrollUntilVisible(
+          find.text('Golden Scroll'),
+          100.0,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.ensureVisible(find.text('Golden Scroll'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Streak Shield'), findsOneWidget);
+        expect(find.text('Double XP'), findsOneWidget);
+        expect(find.text('Golden Scroll'), findsOneWidget);
+
+        final storeFinder = find.byType(AdventureStoreSection);
+        final cardFinder = find.descendant(
+          of: storeFinder,
+          matching: find.byType(ScaleButton),
+        );
+        expect(cardFinder, findsNWidgets(3));
+
+        final cardSizes = cardFinder
+            .evaluate()
+            .map((e) => tester.getSize(find.byWidget(e.widget)))
+            .toList();
+        for (final size in cardSizes) {
+          expect(size.width, closeTo(cardSizes.first.width, 0.5));
+          expect(size.height, closeTo(cardSizes.first.height, 0.5));
+        }
+
+        final textWidgets = find
+            .descendant(of: storeFinder, matching: find.byType(Text))
+            .evaluate()
+            .map((e) => e.widget as Text);
+        for (final text in textWidgets) {
+          expect(text.overflow, isNot(TextOverflow.ellipsis));
+        }
+      },
+    );
   });
 
   group('Group 7: Recent Activity', () {
@@ -606,6 +650,28 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(CustomScrollView), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Golden Scroll'),
+          100.0,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+
+        final storeFinder = find.byType(AdventureStoreSection);
+        final cardFinder = find.descendant(
+          of: storeFinder,
+          matching: find.byType(ScaleButton),
+        );
+        expect(cardFinder, findsNWidgets(3));
+        final sizes = cardFinder
+            .evaluate()
+            .map((e) => tester.getSize(find.byWidget(e.widget)))
+            .toList();
+        for (final size in sizes) {
+          expect(size.width, closeTo(sizes.first.width, 0.5));
+          expect(size.height, closeTo(sizes.first.height, 0.5));
+        }
+
         expect(tester.takeException(), isNull);
       },
     );
@@ -630,6 +696,28 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(CustomScrollView), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Golden Scroll'),
+        100.0,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
+      final storeFinder = find.byType(AdventureStoreSection);
+      final cardFinder = find.descendant(
+        of: storeFinder,
+        matching: find.byType(ScaleButton),
+      );
+      expect(cardFinder, findsNWidgets(3));
+      final sizes = cardFinder
+          .evaluate()
+          .map((e) => tester.getSize(find.byWidget(e.widget)))
+          .toList();
+      for (final size in sizes) {
+        expect(size.width, closeTo(sizes.first.width, 0.5));
+        expect(size.height, closeTo(sizes.first.height, 0.5));
+      }
+
       expect(tester.takeException(), isNull);
     });
 
