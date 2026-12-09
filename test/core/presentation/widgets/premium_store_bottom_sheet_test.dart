@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -641,6 +642,40 @@ void main() {
         verify(() => mockHapticService.light()).called(1);
         expect(find.text('Processing Payment...'), findsNothing);
         expect(find.text('PURCHASE FAILED'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'uses workspace_premium_rounded and shieldCheck icons with zero crown icons for free and VIP users',
+      (tester) async {
+        // Free user state -> VOWL PREMIUM upsell card
+        await openSheet(tester);
+        expect(find.byIcon(LucideIcons.crown), findsNothing);
+        expect(find.byIcon(Icons.workspace_premium_rounded), findsOneWidget);
+
+        await tester.tap(find.byIcon(Icons.close_rounded));
+        await tester.pumpAndSettle();
+
+        // Active VIP user state -> Pro Membership Active banner
+        final vipUser = UserEntity(
+          id: baseUser.id,
+          email: baseUser.email,
+          displayName: baseUser.displayName,
+          coins: baseUser.coins,
+          hintCount: baseUser.hintCount,
+          isPremium: true,
+          premiumExpiryDate: DateTime.now().add(const Duration(days: 30)),
+        );
+        when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(vipUser));
+        when(
+          () => mockAuthBloc.stream,
+        ).thenAnswer((_) => Stream.value(AuthState.authenticated(vipUser)));
+
+        await tester.tap(find.text('Open Store'));
+        await tester.pumpAndSettle();
+
+        expect(find.byIcon(LucideIcons.crown), findsNothing);
+        expect(find.byIcon(LucideIcons.shieldCheck), findsOneWidget);
       },
     );
   });

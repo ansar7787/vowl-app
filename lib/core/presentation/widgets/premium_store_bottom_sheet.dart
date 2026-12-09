@@ -1072,7 +1072,7 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                LucideIcons.crown,
+                LucideIcons.shieldCheck,
                 color: Colors.white,
                 size: 18.r,
               ),
@@ -1157,9 +1157,9 @@ class _PremiumStoreBottomSheetState extends State<PremiumStoreBottomSheet> {
               ),
               child: Center(
                 child: Icon(
-                  LucideIcons.crown,
+                  Icons.workspace_premium_rounded,
                   color: Colors.white,
-                  size: 24.r,
+                  size: 26.r,
                 ),
               ),
             ),
