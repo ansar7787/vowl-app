@@ -20,6 +20,7 @@ import 'package:url_launcher_platform_interface/url_launcher_platform_interface.
 import 'package:vowl/core/services/in_app_purchase_service.dart';
 import 'package:flutter/services.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/theme_cubit.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -1612,6 +1613,42 @@ void main() {
         expect(find.text('TRANSACTION FAILED'), findsNothing);
         expect(find.text('RETRY'), findsNothing);
         expect(find.text('CLOSE'), findsOneWidget);
+
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+
+    testWidgets(
+      'uses clean uniform white background across AppBar and body with zero StaticGlow blue haze in light mode',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            child: const PremiumScreen(),
+            authBloc: mockAuthBloc,
+            tester: tester,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(StaticGlow), findsNothing);
+
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+        final sliverAppBar = tester.widget<SliverAppBar>(
+          find.byType(SliverAppBar),
+        );
+        expect(scaffold.backgroundColor, equals(AppColors.white));
+        expect(sliverAppBar.backgroundColor, equals(AppColors.white));
+
+        final shieldContainer = tester.widget<Container>(
+          find
+              .ancestor(
+                of: find.byIcon(LucideIcons.shieldCheck),
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        final shieldDecoration = shieldContainer.decoration as BoxDecoration?;
+        expect(shieldDecoration?.boxShadow, isNull);
 
         await tester.pumpWidget(const SizedBox());
       },

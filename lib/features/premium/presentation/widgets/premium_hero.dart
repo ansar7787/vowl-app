@@ -25,18 +25,6 @@ class PremiumHero extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.indigo500.withValues(alpha: 0.35),
-            blurRadius: 24,
-            spreadRadius: 4,
-          ),
-          BoxShadow(
-            color: AppColors.violet500.withValues(alpha: 0.2),
-            blurRadius: 10,
-            offset: const Offset(0, 6),
-          ),
-        ],
         border: Border.all(
           color: Colors.white.withValues(alpha: 0.25),
           width: 1.5,

@@ -2,7 +2,6 @@ import 'package:vowl/core/constants/app_urls.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -442,43 +441,13 @@ class _PremiumScreenState extends State<PremiumScreen> {
           }
         },
         child: Scaffold(
+          backgroundColor: backgroundColor,
           body: Container(
             width: double.infinity,
             height: double.infinity,
             decoration: BoxDecoration(color: backgroundColor),
             child: Stack(
               children: [
-                // 2026 Ultra-Premium Mesh Gradient Background
-                Positioned(
-                  top: -150.h,
-                  right: -100.w,
-                  child: StaticGlow(
-                    color: isDark
-                        ? AppColors.indigo500.withValues(alpha: 0.15)
-                        : AppColors.indigo500.withValues(alpha: 0.08),
-                    radius: 300,
-                  ),
-                ),
-                Positioned(
-                  bottom: -100.h,
-                  left: -100.w,
-                  child: StaticGlow(
-                    color: isDark
-                        ? AppColors.violet500.withValues(alpha: 0.15)
-                        : AppColors.violet500.withValues(alpha: 0.08),
-                    radius: 250,
-                  ),
-                ),
-                Positioned(
-                  top: 200.h,
-                  left: -50.w,
-                  child: StaticGlow(
-                    color: isDark
-                        ? IllustrationColors.richPurple.withValues(alpha: 0.1)
-                        : IllustrationColors.richPurple.withValues(alpha: 0.05),
-                    radius: 200,
-                  ),
-                ),
                 LayoutBuilder(
                   builder: (context, constraints) {
                     return CustomScrollView(
@@ -631,31 +600,17 @@ class _PremiumScreenState extends State<PremiumScreen> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
+        color: context.isMidnight
+            ? AppColors.midnightSurface
+            : (isDark ? AppColors.midnightNavy : Colors.white),
         borderRadius: BorderRadius.circular(28.r),
-        gradient: isDark
-            ? LinearGradient(
-                colors: context.isMidnight
-                    ? const [
-                        AppColors.midnightSurface,
-                        Color(0xFF0F172A),
-                        Colors.black,
-                      ]
-                    : const [
-                        Color(0xFF0F172A),
-                        Color(0xFF1E1B4B),
-                        Color(0xFF0A0F1D),
-                      ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              )
-            : const LinearGradient(
-                colors: [Colors.white, Color(0xFFF8FAFC), Color(0xFFEEF2FF)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
         border: Border.all(
-          color: AppColors.indigo500.withValues(alpha: isDark ? 0.35 : 0.25),
-          width: 1.2,
+          color: context.isMidnight
+              ? Colors.white.withValues(alpha: 0.12)
+              : (isDark
+                    ? AppColors.indigo500.withValues(alpha: 0.35)
+                    : AppColors.slate200),
+          width: 1.0,
         ),
       ),
       padding: EdgeInsets.all(AppSpacing.cardSpacious),
@@ -749,25 +704,18 @@ class _PremiumScreenState extends State<PremiumScreen> {
           Container(
             width: 58.r,
             height: 58.r,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: const LinearGradient(
-                colors: [AppColors.indigo500, AppColors.violet500],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.indigo500.withValues(alpha: 0.35),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const LinearGradient(
+                  colors: [AppColors.indigo500, AppColors.violet500],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
-              ],
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.6),
-                width: 1.5,
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.6),
+                  width: 1.5,
+                ),
               ),
-            ),
             child: Center(
               child: Icon(
                 LucideIcons.shieldCheck,
