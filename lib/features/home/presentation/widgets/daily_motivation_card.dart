@@ -9,9 +9,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/core/presentation/widgets/opponent_buddy.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
@@ -486,20 +487,25 @@ class _DailyMotivationCardState extends State<DailyMotivationCard>
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Semantics(
-                                button: true,
-                                label: context.tr(
-                                  'home.mascot_semantics_label',
-                                  fallback: 'Companion mascot: {0}',
-                                  args: [footerNoteLabel],
+                              Container(
+                                width: 28.r,
+                                height: 28.r,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: AppColors.violet500.withValues(
+                                    alpha: isDark ? 0.18 : 0.10,
+                                  ),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: AppColors.violet500.withValues(
+                                      alpha: isDark ? 0.36 : 0.22,
+                                    ),
+                                  ),
                                 ),
-                                child: VowlBuddyBadge(
-                                  size: 26.r,
-                                  mascotSize: 19.r,
-                                  onTap: () {
-                                    _triggerSelectionHaptic();
-                                    context.push(AppRouter.vowlMascotRoute);
-                                  },
+                                child: OpponentBuddy(
+                                  mood: OpponentMood.happy,
+                                  size: 22.r,
+                                  enableMotion: false,
                                 ),
                               ),
                               SizedBox(width: 8.w),

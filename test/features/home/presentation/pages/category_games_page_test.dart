@@ -187,14 +187,13 @@ void main() {
 
   group('Group 2: Floating Glass Island AppBar', () {
     testWidgets(
-      'renders category title in uppercase and back button in app bar',
+      'renders balanced AppBar with Back button, uppercase category, and levels pill',
       (tester) async {
         await pumpCategoryGamesPage(tester, categoryId: 'grammar');
 
         expect(find.text('GRAMMAR'), findsOneWidget);
-
-        final backButton = find.bySemanticsLabel('Back');
-        expect(backButton, findsOneWidget);
+        expect(find.bySemanticsLabel('Back'), findsOneWidget);
+        expect(find.text('5/3800'), findsOneWidget);
       },
     );
 
@@ -257,20 +256,27 @@ void main() {
   });
 
   group('Group 3: Mastery Dashboard', () {
-    testWidgets('renders OVERALL MASTERY label and level stats in dashboard', (
+    testWidgets('renders compact Hero Card stats and embeds Buddy Duel on vocabulary', (
       tester,
     ) async {
       await pumpCategoryGamesPage(tester, categoryId: 'grammar');
 
-      expect(find.text('OVERALL MASTERY'), findsOneWidget);
-      expect(find.text('POWER'), findsOneWidget);
-      expect(find.text('GAMES'), findsOneWidget);
-      expect(find.text('RANK'), findsOneWidget);
+      expect(find.text('GRAMMAR'), findsOneWidget);
+      expect(find.textContaining('%'), findsOneWidget);
+      expect(find.textContaining('XP'), findsOneWidget);
+      expect(find.textContaining('Games'), findsOneWidget);
 
       // Stat icons
       expect(find.byIcon(Icons.bolt_rounded), findsOneWidget);
       expect(find.byIcon(Icons.sports_esports_rounded), findsOneWidget);
       expect(find.byIcon(Icons.stars_rounded), findsOneWidget);
+
+      // Vocabulary embeds Buddy Duel strip inside the same Hero Card without overflow.
+      await pumpCategoryGamesPage(tester, categoryId: 'vocabulary');
+      expect(find.text('VOCABULARY'), findsOneWidget);
+      expect(find.text('Revo'), findsOneWidget);
+      expect(find.text('5 coin win'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 
@@ -319,6 +325,12 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(CategoryGamesPage), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(createWidgetUnderTest(categoryId: 'vocabulary'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Revo'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

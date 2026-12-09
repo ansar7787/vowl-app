@@ -111,6 +111,7 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
   bool _waitingForRematchAccept = false;
   bool _isProcessingRematchNav = false;
   bool _isResultDialogOpen = false;
+  BuildContext? _resultDialogContext;
   bool _isExitingDuel = false;
   bool _isClaimingPostMatchAd = false;
   bool _watchedPostMatchRewardedAd = false;
@@ -196,6 +197,13 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
           if (status == 'pending' &&
               requesterId != null &&
               requesterId != authUser.id) {
+            if (_isResultDialogOpen &&
+                (_resultDialogContext?.mounted ?? false) &&
+                Navigator.of(_resultDialogContext!).canPop()) {
+              Navigator.of(_resultDialogContext!).pop();
+              _isResultDialogOpen = false;
+              _resultDialogContext = null;
+            }
             setState(() {
               _incomingRematchRequester = requesterName;
             });
@@ -331,6 +339,10 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
       di.sl<ArenaRepository>().declineRematch(
         roomCode: widget.initialSession.roomCode,
       );
+    }
+    final cubitState = context.read<ArenaDuelCubit>().state;
+    if (cubitState.isCompleted && !_isResultDialogOpen) {
+      _showResultDialog(context, cubitState);
     }
   }
 
@@ -1096,11 +1108,15 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
         ? state.payoutCoins.clamp(10, 100)
         : 20;
 
-    showDialog<void>(
+    showGeneralDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (dialogCtx) => ArenaResultDialog(
-        isWinner: state.isWinner,
+      barrierLabel: 'Arena Result',
+      transitionDuration: const Duration(milliseconds: 260),
+      pageBuilder: (dialogCtx, _, _) {
+        _resultDialogContext = dialogCtx;
+        return ArenaResultDialog(
+          isWinner: state.isWinner,
         isDraw: state.isDraw,
         isSpeedTieBreak: state.isSpeedTieBreak,
         speedDiffSeconds: state.speedDiffSeconds,
@@ -1135,12 +1151,15 @@ class _ArenaDuelViewState extends State<_ArenaDuelView>
         },
         onClose: () {
           _isResultDialogOpen = false;
+          _resultDialogContext = null;
           Navigator.of(dialogCtx).pop();
           _exitAfterMatchCompletion(context);
         },
-      ),
+        );
+      },
     ).whenComplete(() {
       _isResultDialogOpen = false;
+      _resultDialogContext = null;
     });
   }
 

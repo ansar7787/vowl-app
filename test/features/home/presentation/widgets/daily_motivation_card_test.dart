@@ -7,7 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/core/presentation/widgets/opponent_buddy.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/vowl_buddy_badge.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -221,9 +223,23 @@ void main() {
 
       expect(find.byType(DailyMotivationCard), findsOneWidget);
       expect(find.byIcon(Icons.calendar_today_rounded), findsOneWidget);
+      expect(find.byType(OpponentBuddy), findsOneWidget);
+      expect(find.byType(VowlBuddyBadge), findsNothing);
       expect(find.text('Date Formats'), findsOneWidget);
       expect(find.text('Practice Grammar'), findsOneWidget);
       expect(find.text('Hoot of Wisdom'), findsOneWidget);
+    });
+
+    testWidgets('tapping Revo badge never navigates to user buddy screen', (
+      tester,
+    ) async {
+      await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(OpponentBuddy));
+      await tester.pumpAndSettle();
+
+      expect(navigatedRoutes, isNot(contains(AppRouter.vowlMascotRoute)));
     });
 
     testWidgets('note text is start-aligned without artificial quote wrapping', (

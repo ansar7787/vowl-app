@@ -22,6 +22,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/utils/category_games_logic.dart';
 import 'package:vowl/features/home/presentation/widgets/category_overworld/category_overworld_map.dart';
+import 'package:vowl/features/mastery_duel/domain/repositories/mastery_duel_repository.dart';
 import 'package:vowl/features/mastery_duel/presentation/widgets/mastery_duel_entry_button.dart';
 
 /// Category-specific hub screen displaying games, mastery progress, and level roadmaps.
@@ -134,21 +135,16 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
                 parent: AlwaysScrollableScrollPhysics(),
               ),
               slivers: [
-                // Responsive spacer matching the dynamic floating App Bar
+                // Responsive spacer matching the slim floating AppBar
                 SliverToBoxAdapter(
                   child: SizedBox(
-                    height: MediaQuery.of(context).padding.top + 64.h,
+                    height: MediaQuery.of(context).padding.top + 52.h,
                   ),
                 ),
 
-                // 3. Mastery Dashboard Header
+                // 3. All-in-1 Category Hero Card (Mastery + Embedded Duel Entry)
                 SliverToBoxAdapter(
                   child: _buildMasteryDashboard(theme, user, _games, isDark),
-                ),
-
-                // 3b. Conditional Offline Mastery Duel Entry (Vocabulary only for now)
-                SliverToBoxAdapter(
-                  child: MasteryDuelEntryButton(categoryId: widget.categoryId),
                 ),
 
                 // 4. Category Overworld Adventure Map
@@ -171,7 +167,13 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
               top: 0,
               left: 0,
               right: 0,
-              child: _buildReactiveGlassAppBar(theme, isDark, contentColor),
+              child: _buildReactiveGlassAppBar(
+                theme,
+                user,
+                _games,
+                isDark,
+                contentColor,
+              ),
             ),
           ],
         ),
@@ -179,8 +181,26 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
     );
   }
 
+  ({int cleared, int total, double progress}) _computeProgress(
+    UserEntity user,
+    List<GameSubtype> games,
+  ) {
+    int cleared = 0;
+    int total = 0;
+    for (final g in games) {
+      final gameLevels = CurriculumManifest.getLevels(g.name);
+      final completed = user.completedLevels[g.name]?.length ?? 0;
+      cleared += completed.clamp(0, gameLevels);
+      total += gameLevels;
+    }
+    final progress = total > 0 ? (cleared / total) : 0.0;
+    return (cleared: cleared, total: total, progress: progress);
+  }
+
   Widget _buildReactiveGlassAppBar(
     ThemeResult theme,
+    UserEntity user,
+    List<GameSubtype> games,
     bool isDark,
     Color contentColor,
   ) {
@@ -191,6 +211,130 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
     );
     final isMidnight =
         isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
+    final stats = _computeProgress(user, games);
+
+    final headerRow = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Semantics(
+          button: true,
+          label: context.tr('common.back', fallback: 'Back'),
+          child: ScaleButton(
+            onTap: () {
+              HapticFeedback.lightImpact();
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(AppRouter.homeRoute);
+              }
+            },
+            child: Container(
+              constraints: BoxConstraints(minWidth: 44.r, minHeight: 44.r),
+              alignment: Alignment.center,
+              child: ExcludeSemantics(
+                child: Container(
+                  padding: EdgeInsets.all(9.r),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.06)
+                        : Colors.black.withValues(alpha: 0.04),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: (isDark ? Colors.white : Colors.black).withValues(
+                        alpha: 0.10,
+                      ),
+                    ),
+                  ),
+                  child: Icon(
+                    isRtl
+                        ? Icons.arrow_forward_ios_rounded
+                        : Icons.arrow_back_ios_new_rounded,
+                    color: contentColor,
+                    size: 18.r,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        SizedBox(width: 8.w),
+
+        // Centered Glass Category Capsule (always visible per standard nav bar)
+        Flexible(
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
+            decoration: BoxDecoration(
+              color: displayColor.withValues(alpha: isDark ? 0.18 : 0.12),
+              borderRadius: BorderRadius.circular(24.r),
+              border: Border.all(
+                color: displayColor.withValues(alpha: isDark ? 0.50 : 0.40),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(theme.icon, color: displayColor, size: 15.r),
+                SizedBox(width: 7.w),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      widget.categoryId
+                          .replaceAllMapped(
+                            RegExp('(?<=[a-z])(?=[A-Z])'),
+                            (_) => ' ',
+                          )
+                          .toUpperCase(),
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w900,
+                        color: contentColor,
+                        letterSpacing: 1.4,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(width: 8.w),
+
+        // Balanced Trailing Levels Pill
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 84.w, minWidth: 44.r),
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
+              decoration: BoxDecoration(
+                color: displayColor.withValues(alpha: isDark ? 0.16 : 0.10),
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  context.tr(
+                    'category_games.levels_count_short',
+                    fallback: '${stats.cleared}/${stats.total}',
+                    args: ['${stats.cleared}', '${stats.total}'],
+                  ),
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 10.sp,
+                    fontWeight: FontWeight.w900,
+                    color: displayColor,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
 
     return ValueListenableBuilder<double>(
       valueListenable: _scrollOffset,
@@ -209,10 +353,10 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
 
         return Container(
           padding: EdgeInsets.only(
-            top: MediaQuery.of(context).padding.top + 12.h,
-            bottom: 16.h,
-            left: 20.w,
-            right: 20.w,
+            top: MediaQuery.of(context).padding.top + 6.h,
+            bottom: 8.h,
+            left: 16.w,
+            right: 16.w,
           ),
           decoration: BoxDecoration(
             color: isMidnight
@@ -242,96 +386,7 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
           child: child,
         );
       },
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Semantics(
-            button: true,
-            label: context.tr('common.back', fallback: 'Back'),
-            child: ScaleButton(
-              onTap: () {
-                HapticFeedback.lightImpact();
-                if (context.canPop()) {
-                  context.pop();
-                } else {
-                  context.go(AppRouter.homeRoute);
-                }
-              },
-              child: Container(
-                constraints: BoxConstraints(minWidth: 48.r, minHeight: 48.r),
-                alignment: Alignment.center,
-                child: ExcludeSemantics(
-                  child: Container(
-                    padding: EdgeInsets.all(10.r),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.05)
-                          : Colors.black.withValues(alpha: 0.03),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: (isDark ? Colors.white : Colors.black)
-                            .withValues(alpha: 0.1),
-                      ),
-                    ),
-                    child: Icon(
-                      isRtl
-                          ? Icons.arrow_forward_ios_rounded
-                          : Icons.arrow_back_ios_new_rounded,
-                      color: contentColor,
-                      size: 20.r,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-          // Centered Glass Capsule
-          Flexible(
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              decoration: BoxDecoration(
-                color: displayColor.withValues(alpha: isDark ? 0.18 : 0.12),
-                borderRadius: BorderRadius.circular(24.r),
-                border: Border.all(
-                  color: displayColor.withValues(alpha: isDark ? 0.50 : 0.40),
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(theme.icon, color: displayColor, size: 16.r),
-                  SizedBox(width: 8.w),
-                  Flexible(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        widget.categoryId
-                            .replaceAllMapped(
-                              RegExp('(?<=[a-z])(?=[A-Z])'),
-                              (_) => ' ',
-                            )
-                            .toUpperCase(),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w900,
-                          color: contentColor,
-                          letterSpacing: 1.5,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // Symmetrical spacer matching the back button (48.r) to keep title centered
-          SizedBox(width: 48.r, height: 48.r),
-        ],
-      ),
+      child: headerRow,
     );
   }
 
@@ -347,24 +402,18 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
       isDark: isDark,
     );
 
-    // Calculate Progress dynamically using real per-game level counts
-    int clearedLevels = 0;
-    int totalLevels = 0;
-    for (var g in games) {
-      final gameLevels = CurriculumManifest.getLevels(g.name);
-      final completed = user.completedLevels[g.name]?.length ?? 0;
-      clearedLevels += completed.clamp(0, gameLevels);
-      totalLevels += gameLevels;
-    }
-    // 10/10 Safeguard: Prevents NaN crashes if a category has no mapped games
-    final targetProgress = totalLevels > 0
-        ? (clearedLevels / totalLevels)
-        : 0.0;
+    final stats = _computeProgress(user, games);
+    final clearedLevels = stats.cleared;
+    final totalLevels = stats.total;
+    final targetProgress = stats.progress;
     final rankText = CategoryGamesLogic.getRank(context, targetProgress);
 
     final tokens = context.tokens;
     final cardBg = tokens.surface;
     final cardBorder = displayColor.withValues(alpha: isDark ? 0.50 : 0.40);
+    final hasEmbeddedDuel = MasteryDuelRepository.isCategorySupported(
+      widget.categoryId,
+    );
 
     return Semantics(
           label: context.tr(
@@ -379,171 +428,133 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
             child: Container(
-              padding: EdgeInsets.all(AppSpacing.card),
+              padding: EdgeInsets.all(12.r),
               decoration: BoxDecoration(
                 color: cardBg,
-                borderRadius: BorderRadius.circular(24.r),
-                border: Border.all(color: cardBorder, width: 1.4),
+                borderRadius: BorderRadius.circular(20.r),
+                border: Border.all(color: cardBorder, width: 1.3),
+                boxShadow: [
+                  BoxShadow(
+                    color: displayColor.withValues(alpha: isDark ? 0.10 : 0.06),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
               ),
-              child: ExcludeSemantics(
-                child: Column(
-                  children: [
-                    Row(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  context.tr(
-                                    'category_games.overall_mastery',
-                                    fallback: 'OVERALL MASTERY',
-                                  ),
+                        // Row 1: Big Animated % on Left | Compact Stats Strip on Right
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            TweenAnimationBuilder<double>(
+                              tween: Tween<double>(
+                                begin: 0.0,
+                                end: targetProgress,
+                              ),
+                              duration: const Duration(milliseconds: 1200),
+                              curve: Curves.easeOutExpo,
+                              builder: (context, value, child) {
+                                final percentLabel = (value * 100)
+                                    .toStringAsFixed(
+                                      value < 0.01 && value > 0 ? 2 : 1,
+                                    );
+                                return Text(
+                                  '$percentLabel%',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 10.sp,
-                                    fontWeight: FontWeight.w800,
+                                    fontSize: 18.sp,
+                                    fontWeight: FontWeight.w900,
                                     color: displayColor,
-                                    letterSpacing: 2,
                                   ),
-                                ),
-                              ),
-                              SizedBox(height: 4.h),
-                              FittedBox(
+                                );
+                              },
+                            ),
+                            SizedBox(width: 10.w),
+                            Expanded(
+                              child: FittedBox(
                                 fit: BoxFit.scaleDown,
-                                alignment: AlignmentDirectional.centerStart,
-                                child: TweenAnimationBuilder<double>(
-                                  tween: Tween<double>(
-                                    begin: 0.0,
-                                    end: targetProgress,
-                                  ),
-                                  duration: const Duration(milliseconds: 1200),
-                                  curve: Curves.easeOutExpo,
-                                  builder: (context, value, child) {
-                                    final percentLabel = (value * 100)
-                                        .toStringAsFixed(
-                                          value < 0.01 && value > 0 ? 2 : 1,
-                                        );
-                                    return Text(
-                                      context.tr(
-                                        'category_games.percent_completed',
-                                        fallback: 'Completed',
-                                        args: [percentLabel],
-                                      ),
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 22.sp,
-                                        fontWeight: FontWeight.w900,
-                                        color: contentColor,
-                                      ),
-                                      maxLines: 1,
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(width: 12.w),
-                        Flexible(
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 12.w,
-                              vertical: 6.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: theme.primaryColor.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: TweenAnimationBuilder<double>(
-                                tween: Tween<double>(
-                                  begin: 0.0,
-                                  end: clearedLevels.toDouble(),
-                                ),
-                                duration: const Duration(milliseconds: 1200),
-                                curve: Curves.easeOutExpo,
-                                builder: (context, value, child) {
-                                  return Text(
-                                    context.tr(
-                                      'category_games.levels_count_short',
-                                      fallback: 'Levels',
-                                      args: [
-                                        value.toInt().toString(),
-                                        totalLevels.toString(),
-                                      ],
-                                    ),
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 10.sp,
-                                      fontWeight: FontWeight.w900,
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    _buildInlineStat(
+                                      icon: Icons.bolt_rounded,
+                                      text:
+                                          '${clearedLevels * 10} ${context.tr('common.xp_suffix', fallback: 'XP')}',
                                       color: displayColor,
+                                      contentColor: contentColor,
                                     ),
-                                    maxLines: 1,
-                                  );
-                                },
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 5.w,
+                                      ),
+                                      child: Text(
+                                        '•',
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: 11.sp,
+                                          fontWeight: FontWeight.w800,
+                                          color: tokens.textTertiary,
+                                        ),
+                                      ),
+                                    ),
+                                    _buildInlineStat(
+                                      icon: Icons.sports_esports_rounded,
+                                      text:
+                                          '${games.length} ${context.tr('category_games.games', fallback: 'Games')}',
+                                      color: displayColor,
+                                      contentColor: contentColor,
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 5.w,
+                                      ),
+                                      child: Text(
+                                        '•',
+                                        style: TextStyle(
+                                          fontFamily: 'Outfit',
+                                          fontSize: 11.sp,
+                                          fontWeight: FontWeight.w800,
+                                          color: tokens.textTertiary,
+                                        ),
+                                      ),
+                                    ),
+                                    _buildInlineStat(
+                                      icon: Icons.stars_rounded,
+                                      text: rankText,
+                                      color: displayColor,
+                                      contentColor: contentColor,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 10.h),
-                    _buildLiquidProgressBar(
-                      color: displayColor,
-                      progress: targetProgress,
-                    ),
-                    SizedBox(height: 10.h),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildStatMini(
-                            icon: Icons.bolt_rounded,
-                            label: context.tr(
-                              'category_games.power',
-                              fallback: 'POWER',
-                            ),
-                            value:
-                                '${clearedLevels * 10} ${context.tr('common.xp_suffix', fallback: 'XP')}',
-                            color: displayColor,
-                            isDark: isDark,
-                          ),
-                        ),
-                        Expanded(
-                          child: Center(
-                            child: _buildStatMini(
-                              icon: Icons.sports_esports_rounded,
-                              label: context.tr(
-                                'category_games.games',
-                                fallback: 'GAMES',
-                              ),
-                              value: '${games.length}',
-                              color: displayColor,
-                              isDark: isDark,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: _buildStatMini(
-                              icon: Icons.stars_rounded,
-                              label: context.tr('home.rank', fallback: 'RANK'),
-                              value: rankText,
-                              color: displayColor,
-                              isDark: isDark,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                        SizedBox(height: 8.h),
 
+                        // Row 2: Slim Liquid Progress Bar
+                        _buildLiquidProgressBar(
+                          color: displayColor,
+                          progress: targetProgress,
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (hasEmbeddedDuel) ...[
+                    SizedBox(height: 9.h),
+                    MasteryDuelEntryButton(
+                      categoryId: widget.categoryId,
+                      embedded: true,
+                    ),
                   ],
-                ),
+                ],
               ),
             ),
           ),
@@ -553,53 +564,25 @@ class _CategoryGamesPageState extends State<CategoryGamesPage> {
         .slideY(begin: 0.05, end: 0, curve: Curves.easeOutCubic);
   }
 
-  Widget _buildStatMini({
+  Widget _buildInlineStat({
     required IconData icon,
-    required String label,
-    required String value,
+    required String text,
     required Color color,
-    required bool isDark,
+    required Color contentColor,
   }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: color, size: 12.r),
-            SizedBox(width: 4.w),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 8.sp,
-                    fontWeight: FontWeight.w800,
-                    color: (isDark ? Colors.white : Colors.black).withValues(
-                      alpha: 0.4,
-                    ),
-                    letterSpacing: 1,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            value,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w900,
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-            maxLines: 1,
+        Icon(icon, color: color, size: 13.r),
+        SizedBox(width: 3.w),
+        Text(
+          text,
+          maxLines: 1,
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 11.sp,
+            fontWeight: FontWeight.w800,
+            color: contentColor,
           ),
         ),
       ],
