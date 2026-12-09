@@ -10,14 +10,18 @@ import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
+import 'package:vowl/core/presentation/widgets/opponent_buddy.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
+import 'package:vowl/features/mastery_duel/presentation/widgets/duel_buddy_stage.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
@@ -137,8 +141,303 @@ class _MasteryDuelHubPageState extends State<MasteryDuelHubPage> {
     }
   }
 
+  void _triggerSelectionHaptic() {
+    if (di.sl.isRegistered<HapticService>()) {
+      try {
+        di.sl<HapticService>().selection();
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _openGameLevels(GameSubtype gameType) async {
+    await context.push(
+      '${AppRouter.levelsRoute}?category=${Uri.encodeQueryComponent(widget.categoryId)}&gameType=${Uri.encodeQueryComponent(gameType.name)}',
+    );
+    if (mounted) {
+      unawaited(_loadAndSync());
+    }
+  }
+
+  void _showUnlockSheet({
+    required String title,
+    required String description,
+    required IconData icon,
+    required Color accentColor,
+    required GameSubtype? targetGame,
+    required String ctaLabel,
+    String? progressText,
+  }) {
+    _triggerSelectionHaptic();
+    final tokens = context.tokens;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final ctaFg =
+        ThemeData.estimateBrightnessForColor(accentColor) == Brightness.dark
+            ? Colors.white
+            : AppColors.slate900;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: tokens.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      ),
+      builder: (sheetCtx) {
+        final maxSheetHeight = MediaQuery.sizeOf(sheetCtx).height * 0.85;
+        return SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: maxSheetHeight),
+            child: SingleChildScrollView(
+              padding: AppSpacing.bottomSheetPadding(sheetCtx, top: 14.h),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 36.w,
+                    height: 4.h,
+                    decoration: BoxDecoration(
+                      color: tokens.border,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                  SizedBox(height: 14.h),
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      width: 56.r,
+                      height: 56.r,
+                      decoration: BoxDecoration(
+                        color: accentColor.withValues(
+                          alpha: isDark ? 0.22 : 0.12,
+                        ),
+                        borderRadius: BorderRadius.circular(18.r),
+                      ),
+                      child: Icon(icon, size: 28.r, color: accentColor),
+                    ),
+                    Positioned(
+                      right: -4.r,
+                      bottom: -4.r,
+                      child: Container(
+                        width: 22.r,
+                        height: 22.r,
+                        decoration: BoxDecoration(
+                          color: tokens.surface,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: tokens.border),
+                        ),
+                        child: Icon(
+                          LucideIcons.lock,
+                          size: 12.r,
+                          color: tokens.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 12.h),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 17.sp,
+                    fontWeight: FontWeight.w900,
+                    color: tokens.textPrimary,
+                  ),
+                ),
+                SizedBox(height: 6.h),
+                Text(
+                  description,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                    height: 1.35,
+                    color: tokens.textSecondary,
+                  ),
+                ),
+                if (progressText != null) ...[
+                  SizedBox(height: 10.h),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 5.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: accentColor.withValues(
+                        alpha: isDark ? 0.18 : 0.10,
+                      ),
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    child: Text(
+                      progressText,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 11.5.sp,
+                        fontWeight: FontWeight.w800,
+                        color: accentColor,
+                      ),
+                    ),
+                  ),
+                ],
+                SizedBox(height: 18.h),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ScaleButton(
+                        onTap: () => Navigator.of(sheetCtx).pop(),
+                        child: Container(
+                          height: 46.h,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: tokens.surfaceVariant,
+                            borderRadius: BorderRadius.circular(14.r),
+                            border: Border.all(color: tokens.border),
+                          ),
+                          child: Text(
+                            context.tr('common.close', fallback: 'Close'),
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 13.5.sp,
+                              fontWeight: FontWeight.w800,
+                              color: tokens.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (targetGame != null) ...[
+                      SizedBox(width: 10.w),
+                      Expanded(
+                        flex: 2,
+                        child: ScaleButton(
+                          onTap: () {
+                            Navigator.of(sheetCtx).pop();
+                            unawaited(_openGameLevels(targetGame));
+                          },
+                          child: Container(
+                            height: 46.h,
+                            padding: EdgeInsets.symmetric(horizontal: 12.w),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: accentColor,
+                              borderRadius: BorderRadius.circular(14.r),
+                            ),
+                            child: Text(
+                              ctaLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 13.5.sp,
+                                fontWeight: FontWeight.w900,
+                                color: ctaFg,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _onLockedMixTap(
+    MasteryDuelHubSnapshot snap,
+    ThemeResult catTheme,
+    String categoryLabel,
+  ) {
+    final remaining = (MasteryDuelRepository.minQuestionsPerDuel -
+            snap.totalCompletedLevels)
+        .clamp(1, MasteryDuelRepository.minQuestionsPerDuel);
+    final nextGame =
+        snap.games.where((g) => !g.isUnlocked).firstOrNull?.gameType ??
+        snap.games.firstOrNull?.gameType;
+    final nextGameTitle = nextGame != null
+        ? LevelThemeHelper.getTheme(
+            nextGame.name,
+            isDark: Theme.of(context).brightness == Brightness.dark,
+          ).title
+        : categoryLabel;
+    final accentColor = CategoryColors.accessibleAccent(
+      catTheme.primaryColor,
+      isDark: Theme.of(context).brightness == Brightness.dark,
+    );
+
+    _showUnlockSheet(
+      title: context.tr(
+        'mastery_duel.unlock_mix_title',
+        args: [categoryLabel],
+        fallback: 'Unlock All $categoryLabel Mix',
+      ),
+      description: context.tr(
+        'mastery_duel.unlock_mix_desc',
+        args: ['$remaining', categoryLabel],
+        fallback:
+            'Complete $remaining more $categoryLabel level(s) in any game to unlock Mix Duels.',
+      ),
+      icon: catTheme.icon,
+      accentColor: accentColor,
+      targetGame: nextGame,
+      ctaLabel: context.tr(
+        'mastery_duel.go_to_game_btn',
+        args: [nextGameTitle],
+        fallback: 'Play $nextGameTitle',
+      ),
+      progressText: context.tr(
+        'mastery_duel.mix_progress',
+        args: [
+          '${snap.totalCompletedLevels}',
+          '${MasteryDuelRepository.minQuestionsPerDuel}',
+        ],
+        fallback:
+            '${snap.totalCompletedLevels}/${MasteryDuelRepository.minQuestionsPerDuel} completed',
+      ),
+    );
+  }
+
+  void _onLockedGameTap(MasteryDuelGameStatus status, String title) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final gameTheme = LevelThemeHelper.getTheme(
+      status.gameType.name,
+      isDark: isDark,
+    );
+    _showUnlockSheet(
+      title: context.tr(
+        'mastery_duel.unlock_game_title',
+        args: [title],
+        fallback: 'Unlock $title Duel',
+      ),
+      description: context.tr(
+        'mastery_duel.unlock_game_desc',
+        args: [title, VowlAssets.opponentDefaultName],
+        fallback:
+            'Complete Level 1 of $title to unlock 1v1 duels against ${VowlAssets.opponentDefaultName}.',
+      ),
+      icon: gameTheme.icon,
+      accentColor: gameTheme.primaryColor,
+      targetGame: status.gameType,
+      ctaLabel: context.tr(
+        'mastery_duel.start_level_1_btn',
+        fallback: 'Go to Level 1',
+      ),
+    );
+  }
+
   void _onGameCardTap(MasteryDuelGameStatus status, String title) {
-    if (!status.isUnlocked) return;
+    if (!status.isUnlocked) {
+      _onLockedGameTap(status, title);
+      return;
+    }
     if (status.tiers.length <= 1) {
       unawaited(
         _launchDuel(
@@ -524,7 +823,6 @@ class _MasteryDuelHubPageState extends State<MasteryDuelHubPage> {
     bool isDark,
   ) {
     final tokens = context.tokens;
-    final onCatColor = CategoryColors.onColor(widget.categoryId);
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -568,230 +866,341 @@ class _MasteryDuelHubPageState extends State<MasteryDuelHubPage> {
           ),
         ],
 
-        // Hero Category Mix Card (Solid category color — zero gradients)
-        ScaleButton(
-          onTap: snap.mixUnlocked
-              ? () => _launchDuel(
-                  gameTitle: context.tr(
-                    'mastery_duel.mix_duel_title',
-                    args: [categoryLabel],
-                    fallback: '$categoryLabel Mix Duel',
-                  ),
-                )
-              : null,
-          child: Container(
-            padding: EdgeInsets.all(16.r),
-            decoration: BoxDecoration(
-              color: snap.mixUnlocked ? catTheme.primaryColor : tokens.surface,
-              borderRadius: BorderRadius.circular(22.r),
-              border: Border.all(
-                color: snap.mixUnlocked
-                    ? Colors.transparent
-                    : tokens.border,
-              ),
-              boxShadow: snap.mixUnlocked
-                  ? [
-                      BoxShadow(
-                        color: catTheme.primaryColor.withValues(
-                          alpha: isDark ? 0.30 : 0.22,
+        // Hero Category Mix Card (Clean colorful elevated VS card)
+        Builder(
+          builder: (context) {
+            final user = _currentUser(context);
+            final userBuddyKey = VowlAssets.resolveMascotKey(user?.vowlMascot);
+            final userBuddyName = VowlAssets.resolveBuddyDisplayName(
+              user?.vowlMascot,
+              customNickname: user?.getBuddyNickname(),
+              context: context,
+            );
+            final equipped =
+                user?.effectiveEquippedAccessories ?? const {};
+            final accentColor = CategoryColors.accessibleAccent(
+              catTheme.primaryColor,
+              isDark: isDark,
+            );
+            final playFg =
+                ThemeData.estimateBrightnessForColor(accentColor) ==
+                        Brightness.dark
+                    ? Colors.white
+                    : AppColors.slate900;
+
+            return ScaleButton(
+              onTap: snap.mixUnlocked
+                  ? () => _launchDuel(
+                        gameTitle: context.tr(
+                          'mastery_duel.mix_duel_title',
+                          args: [categoryLabel],
+                          fallback: '$categoryLabel Mix Duel',
                         ),
-                        blurRadius: 14,
-                        offset: const Offset(0, 6),
-                      ),
-                    ]
-                  : null,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+                      )
+                  : () => _onLockedMixTap(snap, catTheme, categoryLabel),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 11.h),
+                decoration: BoxDecoration(
+                  color: tokens.surface,
+                  borderRadius: BorderRadius.circular(20.r),
+                  border: Border.all(
+                    color: snap.mixUnlocked
+                        ? accentColor.withValues(alpha: isDark ? 0.60 : 0.50)
+                        : tokens.border,
+                    width: snap.mixUnlocked ? 1.5 : 1.1,
+                  ),
+                  boxShadow: snap.mixUnlocked
+                      ? [
+                          BoxShadow(
+                            color: accentColor.withValues(
+                              alpha: isDark ? 0.18 : 0.11,
+                            ),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: 46.r,
-                      height: 46.r,
-                      decoration: BoxDecoration(
-                        color: snap.mixUnlocked
-                            ? Colors.white.withValues(alpha: 0.2)
-                            : tokens.surfaceVariant,
-                        borderRadius: BorderRadius.circular(14.r),
-                      ),
-                      child: Icon(
-                        snap.mixUnlocked
-                            ? LucideIcons.swords
-                            : LucideIcons.lock,
-                        color: snap.mixUnlocked
-                            ? onCatColor
-                            : tokens.textDisabled,
-                        size: 22.r,
-                      ),
-                    ),
-                    SizedBox(width: 12.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
+                    // Top header bar: small icon + Mix title & subtitle + +5 coin pill
+                    Row(
+                      children: [
+                        Container(
+                          width: 28.r,
+                          height: 28.r,
+                          decoration: BoxDecoration(
+                            color: snap.mixUnlocked
+                                ? accentColor.withValues(
+                                    alpha: isDark ? 0.24 : 0.14,
+                                  )
+                                : tokens.surfaceVariant,
+                            borderRadius: BorderRadius.circular(9.r),
+                          ),
+                          child: Icon(
+                            snap.mixUnlocked
+                                ? catTheme.icon
+                                : LucideIcons.lock,
+                            color: snap.mixUnlocked
+                                ? accentColor
+                                : tokens.textDisabled,
+                            size: 15.r,
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Flexible(
-                                child: AutoSizeText(
-                                  context.tr(
-                                    'mastery_duel.all_category_mix',
-                                    args: [categoryLabel],
-                                    fallback: 'All $categoryLabel Mix',
+                              Row(
+                                children: [
+                                  Flexible(
+                                    child: AutoSizeText(
+                                      context.tr(
+                                        'mastery_duel.all_category_mix',
+                                        args: [categoryLabel],
+                                        fallback: 'All $categoryLabel Mix',
+                                      ),
+                                      maxLines: 1,
+                                      minFontSize: 12,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 14.5.sp,
+                                        fontWeight: FontWeight.w900,
+                                        color: tokens.textPrimary,
+                                      ),
+                                    ),
                                   ),
-                                  maxLines: 1,
-                                  minFontSize: 13,
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.w900,
-                                    color: snap.mixUnlocked
-                                        ? onCatColor
-                                        : tokens.textPrimary,
-                                  ),
+                                  if (snap.mixHasCrown) ...[
+                                    SizedBox(width: 5.w),
+                                    Icon(
+                                      LucideIcons.award,
+                                      size: 14.r,
+                                      color: AppColors.amber500,
+                                    ),
+                                  ],
+                                ],
+                              ),
+                              Text(
+                                snap.mixUnlocked
+                                    ? context.tr(
+                                        'mastery_duel.mix_desc_unlocked',
+                                        fallback: 'Shuffles all unlocked games',
+                                      )
+                                    : context.tr(
+                                        'mastery_duel.mix_desc_locked',
+                                        args: [
+                                          '${MasteryDuelRepository.minQuestionsPerDuel}',
+                                        ],
+                                        fallback:
+                                            'Complete ${MasteryDuelRepository.minQuestionsPerDuel} levels total to unlock',
+                                      ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 11.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: tokens.textSecondary,
                                 ),
                               ),
-                              if (snap.mixHasCrown) ...[
-                                SizedBox(width: 6.w),
-                                Icon(
-                                  LucideIcons.award,
-                                  size: 16.r,
-                                  color: AppColors.amber400,
-                                ),
-                              ],
                             ],
                           ),
-                          SizedBox(height: 2.h),
-                          Text(
-                            snap.mixUnlocked
-                                ? context.tr(
-                                    'mastery_duel.mix_desc_unlocked',
-                                    fallback: 'Shuffles all unlocked games',
-                                  )
-                                : context.tr(
-                                    'mastery_duel.mix_desc_locked',
-                                    args: [
-                                      '${MasteryDuelRepository.minQuestionsPerDuel}',
-                                    ],
-                                    fallback:
-                                        'Complete ${MasteryDuelRepository.minQuestionsPerDuel} levels total to unlock',
-                                  ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w600,
-                              color: snap.mixUnlocked
-                                  ? onCatColor.withValues(alpha: 0.88)
-                                  : tokens.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 12.h),
-                Container(
-                  height: 1,
-                  color: snap.mixUnlocked
-                      ? onCatColor.withValues(alpha: 0.16)
-                      : tokens.borderSubtle,
-                ),
-                SizedBox(height: 10.h),
-                Row(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 5.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: snap.mixUnlocked
-                            ? Colors.white.withValues(alpha: 0.18)
-                            : tokens.surfaceVariant,
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            snap.mixUnlocked
-                                ? (snap.mixBestScore > 0
-                                      ? LucideIcons.award
-                                      : Icons.bolt_rounded)
-                                : LucideIcons.layers,
-                            size: 13.r,
-                            color: snap.mixUnlocked
-                                ? onCatColor
-                                : tokens.textSecondary,
-                          ),
-                          SizedBox(width: 5.w),
-                          Text(
-                            snap.mixUnlocked
-                                ? (snap.mixBestScore > 0
-                                      ? context.tr(
-                                          'mastery_duel.best_score_pill',
-                                          args: ['${snap.mixBestScore}'],
-                                          fallback:
-                                              'Best: ${snap.mixBestScore} pts',
-                                        )
-                                      : context.tr(
-                                          'mastery_duel.ready_to_play',
-                                          fallback: 'Ready to play',
-                                        ))
-                                : context.tr(
-                                    'mastery_duel.mix_progress',
-                                    args: [
-                                      '${snap.totalCompletedLevels}',
-                                      '${MasteryDuelRepository.minQuestionsPerDuel}',
-                                    ],
-                                    fallback:
-                                        '${snap.totalCompletedLevels}/${MasteryDuelRepository.minQuestionsPerDuel} completed',
-                                  ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.5.sp,
-                              fontWeight: FontWeight.w800,
-                              color: snap.mixUnlocked
-                                  ? onCatColor
-                                  : tokens.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Spacer(),
-                    if (snap.mixUnlocked)
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 14.w,
-                          vertical: 7.h,
                         ),
+                        SizedBox(width: 8.w),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 7.w,
+                            vertical: 4.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: (isDark
+                                    ? AppColors.goldLight
+                                    : AppColors.goldSolid)
+                                .withValues(alpha: isDark ? 0.18 : 0.11),
+                            borderRadius: BorderRadius.circular(9.r),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              VowlCoinIcon(size: 12.r),
+                              SizedBox(width: 3.w),
+                              Text(
+                                '+${MasteryDuelRepository.winCoinReward}',
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 11.sp,
+                                  fontWeight: FontWeight.w900,
+                                  color: isDark
+                                      ? AppColors.goldLight
+                                      : AppColors.goldInk,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 8.h),
+
+                    // Compact Inline VS Showcase: User Buddy (neutral) vs Revo
+                    DuelBuddyStage(
+                      userBuddyKey: userBuddyKey,
+                      userBuddyName: userBuddyName,
+                      userEquipped: equipped,
+                      opponentMood: snap.mixUnlocked
+                          ? OpponentMood.smug
+                          : OpponentMood.closed,
+                      accentColor: accentColor,
+                      vsTextColor: playFg,
+                      avatarSize: 38.r,
+                      vsBadgeSize: 28.r,
+                      isLocked: !snap.mixUnlocked,
+                      showGradientTint: true,
+                      compactInline: true,
+                    ),
+                    SizedBox(height: 8.h),
+
+                    // Bottom Action Row: Side-by-side Best Points & Play buttons
+                    if (snap.mixUnlocked)
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              height: 38.h,
+                              padding: EdgeInsets.symmetric(horizontal: 10.w),
+                              decoration: BoxDecoration(
+                                color: accentColor.withValues(
+                                  alpha: isDark ? 0.18 : 0.10,
+                                ),
+                                borderRadius: BorderRadius.circular(11.r),
+                                border: Border.all(
+                                  color: accentColor.withValues(
+                                    alpha: isDark ? 0.34 : 0.22,
+                                  ),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    snap.mixBestScore > 0
+                                        ? LucideIcons.award
+                                        : Icons.bolt_rounded,
+                                    size: 14.r,
+                                    color: accentColor,
+                                  ),
+                                  SizedBox(width: 5.w),
+                                  Flexible(
+                                    child: Text(
+                                      snap.mixBestScore > 0
+                                          ? context.tr(
+                                              'mastery_duel.best_score_pill',
+                                              args: ['${snap.mixBestScore}'],
+                                              fallback:
+                                                  'Best: ${snap.mixBestScore} pts',
+                                            )
+                                          : context.tr(
+                                              'mastery_duel.ready_to_play',
+                                              fallback: 'Ready to play',
+                                            ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 11.5.sp,
+                                        fontWeight: FontWeight.w800,
+                                        color: accentColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 8.w),
+                          Expanded(
+                            child: Container(
+                              height: 38.h,
+                              padding: EdgeInsets.symmetric(horizontal: 10.w),
+                              decoration: BoxDecoration(
+                                color: accentColor,
+                                borderRadius: BorderRadius.circular(11.r),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: accentColor.withValues(
+                                      alpha: isDark ? 0.28 : 0.20,
+                                    ),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.play_arrow_rounded,
+                                    size: 16.r,
+                                    color: playFg,
+                                  ),
+                                  SizedBox(width: 4.w),
+                                  Text(
+                                    context.tr(
+                                      'mastery_duel.play_btn',
+                                      fallback: 'Play',
+                                    ),
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w900,
+                                      color: playFg,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    else
+                      Container(
+                        width: double.infinity,
+                        height: 36.h,
+                        padding: EdgeInsets.symmetric(horizontal: 10.w),
                         decoration: BoxDecoration(
-                          color: onCatColor,
-                          borderRadius: BorderRadius.circular(12.r),
+                          color: tokens.surfaceVariant,
+                          borderRadius: BorderRadius.circular(11.r),
                         ),
                         child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              Icons.play_arrow_rounded,
-                              size: 16.r,
-                              color: catTheme.primaryColor,
+                              LucideIcons.layers,
+                              size: 13.r,
+                              color: tokens.textSecondary,
                             ),
-                            SizedBox(width: 3.w),
-                            Text(
-                              context.tr(
-                                'mastery_duel.play_btn',
-                                fallback: 'Play',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w900,
-                                color: catTheme.primaryColor,
+                            SizedBox(width: 5.w),
+                            Flexible(
+                              child: Text(
+                                context.tr(
+                                  'mastery_duel.mix_progress',
+                                  args: [
+                                    '${snap.totalCompletedLevels}',
+                                    '${MasteryDuelRepository.minQuestionsPerDuel}',
+                                  ],
+                                  fallback:
+                                      '${snap.totalCompletedLevels}/${MasteryDuelRepository.minQuestionsPerDuel} completed',
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 11.5.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: tokens.textSecondary,
+                                ),
                               ),
                             ),
                           ],
@@ -799,9 +1208,9 @@ class _MasteryDuelHubPageState extends State<MasteryDuelHubPage> {
                       ),
                   ],
                 ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
         SizedBox(height: 18.h),
 
@@ -845,12 +1254,12 @@ class _MasteryDuelHubPageState extends State<MasteryDuelHubPage> {
     );
 
     return Semantics(
-      button: status.isUnlocked,
-      label: '${gameTheme.title}, ${status.completedLevels.length} completed',
+      button: true,
+      label: status.isUnlocked
+          ? '${gameTheme.title}, ${status.completedLevels.length} completed'
+          : '${gameTheme.title}, locked. Complete Level 1 to unlock',
       child: ScaleButton(
-        onTap: status.isUnlocked
-            ? () => _onGameCardTap(status, gameTheme.title)
-            : null,
+        onTap: () => _onGameCardTap(status, gameTheme.title),
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
           decoration: BoxDecoration(
@@ -1047,6 +1456,43 @@ class _MasteryDuelHubPageState extends State<MasteryDuelHubPage> {
                       ),
                     );
                   },
+                )
+              else
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 7.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: tokens.surfaceVariant,
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: tokens.border.withValues(alpha: 0.9),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        LucideIcons.lock,
+                        size: 13.r,
+                        color: tokens.textSecondary,
+                      ),
+                      SizedBox(width: 4.w),
+                      Text(
+                        context.tr(
+                          'mastery_duel.unlock_pill',
+                          fallback: 'Unlock',
+                        ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 11.5.sp,
+                          fontWeight: FontWeight.w800,
+                          color: tokens.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
             ],
           ),

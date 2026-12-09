@@ -26,6 +26,7 @@ class MasteryDuelFaceOff extends MasteryDuelState {
   final MasteryDuelBotProfile botProfile;
   final List<MasteryDuelQuestion> questions;
   final int winStreak;
+  final int countdownSeconds;
 
   const MasteryDuelFaceOff({
     required this.categoryId,
@@ -34,7 +35,20 @@ class MasteryDuelFaceOff extends MasteryDuelState {
     required this.botProfile,
     required this.questions,
     this.winStreak = 0,
+    this.countdownSeconds = 3,
   });
+
+  MasteryDuelFaceOff copyWith({int? countdownSeconds}) {
+    return MasteryDuelFaceOff(
+      categoryId: categoryId,
+      gameKey: gameKey,
+      gameTitle: gameTitle,
+      botProfile: botProfile,
+      questions: questions,
+      winStreak: winStreak,
+      countdownSeconds: countdownSeconds ?? this.countdownSeconds,
+    );
+  }
 
   @override
   List<Object?> get props => [
@@ -44,6 +58,7 @@ class MasteryDuelFaceOff extends MasteryDuelState {
     botProfile,
     questions,
     winStreak,
+    countdownSeconds,
   ];
 }
 

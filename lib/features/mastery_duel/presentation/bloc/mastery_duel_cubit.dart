@@ -37,10 +37,14 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
   Timer? _botTimer;
   Timer? _advanceTimer;
   Timer? _introTimer;
+  Timer? _introCountdownTimer;
+  Timer? _firstBloodTimer;
   DateTime? _roundStartedAt;
   ({bool isCorrect, int delayMs})? _currentBotRoll;
   UserEntity? _activeUser;
   bool _isClosed = false;
+  bool _hasTriggeredFirstBlood = false;
+  int? _lastUrgencySecond;
 
   MasteryDuelCubit({
     required MasteryDuelRepository repository,
@@ -50,7 +54,7 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
     Random? random,
     Duration roundDuration = const Duration(seconds: 10),
     Duration revealDuration = const Duration(milliseconds: 850),
-    Duration introDuration = const Duration(milliseconds: 950),
+    Duration introDuration = const Duration(seconds: 3),
   }) : _repository = repository,
        _soundService = soundService,
        _hapticService = hapticService,
@@ -81,8 +85,13 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
     MasteryDuelTier? tier,
   }) async {
     _cancelTimers();
+    _hasTriggeredFirstBlood = false;
+    _lastUrgencySecond = null;
     _activeUser = user;
     emit(const MasteryDuelLoading());
+
+    unawaited(_soundService?.precacheArenaSounds());
+    unawaited(_soundService?.precacheEggSounds());
 
     final persistedStreak = await _repository.getWinStreak(user.id);
     if (persistedStreak > _sessionWinStreak) {
@@ -119,10 +128,11 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
       random: _random,
     );
 
-    unawaited(_soundService?.playArenaMatchFound());
-
     final gameKey = gameType?.name ?? MasteryDuelRepository.mixGameKey;
     if (_introDuration > Duration.zero) {
+      final startSecs = (_introDuration.inMilliseconds / 1000)
+          .ceil()
+          .clamp(1, 9);
       emit(
         MasteryDuelFaceOff(
           categoryId: categoryId,
@@ -131,12 +141,35 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
           botProfile: botProfile,
           questions: questions,
           winStreak: _sessionWinStreak,
+          countdownSeconds: startSecs,
         ),
       );
+      unawaited(_soundService?.playArenaMatchFound());
+      unawaited(_soundService?.playArenaCountdown());
+      unawaited(_hapticService?.heavy());
+
       _introTimer = Timer(_introDuration, skipIntro);
+      if (startSecs > 1) {
+        _introCountdownTimer = Timer.periodic(const Duration(seconds: 1), (
+          timer,
+        ) {
+          final current = state;
+          if (_isClosed || current is! MasteryDuelFaceOff) {
+            timer.cancel();
+            return;
+          }
+          final next = current.countdownSeconds - 1;
+          if (next <= 0) {
+            timer.cancel();
+            return;
+          }
+          emit(current.copyWith(countdownSeconds: next));
+        });
+      }
       return;
     }
 
+    unawaited(_soundService?.playArenaMatchFound());
     _enterPlayingState(
       categoryId: categoryId,
       gameKey: gameKey,
@@ -152,6 +185,10 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
     if (_isClosed || current is! MasteryDuelFaceOff) return;
     _introTimer?.cancel();
     _introTimer = null;
+    _introCountdownTimer?.cancel();
+    _introCountdownTimer = null;
+    unawaited(_soundService?.playArenaStartGo());
+    unawaited(_hapticService?.selection());
     _enterPlayingState(
       categoryId: current.categoryId,
       gameKey: current.gameKey,
@@ -202,6 +239,7 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
     if (_isClosed || current is! MasteryDuelPlaying) return;
 
     _roundStartedAt = DateTime.now();
+    _lastUrgencySecond = null;
     roundProgressNotifier.value = 1.0;
 
     final roll = current.botProfile.rollRoundDecision(_random);
@@ -227,6 +265,24 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
       final totalMs = _roundDuration.inMilliseconds;
       final fraction = (1.0 - (elapsedMs / totalMs)).clamp(0.0, 1.0);
       roundProgressNotifier.value = fraction;
+
+      final live = state;
+      final remainingSecs = ((totalMs - elapsedMs) / 1000).ceil().clamp(0, 10);
+      if (live is MasteryDuelPlaying &&
+          !live.playerAnswered &&
+          !live.roundRevealing &&
+          remainingSecs >= 1 &&
+          remainingSecs <= 3 &&
+          _lastUrgencySecond != remainingSecs) {
+        _lastUrgencySecond = remainingSecs;
+        unawaited(_soundService?.playArenaTick());
+        if (remainingSecs == 3) {
+          unawaited(_hapticService?.warning());
+        } else {
+          unawaited(_hapticService?.light());
+        }
+      }
+
       if (elapsedMs >= totalMs) {
         timer.cancel();
         _handleRoundTimeout();
@@ -332,6 +388,14 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
     if (isPlayerCorrect) {
       unawaited(_soundService?.playCorrect(comboStep: nextStreak.clamp(1, 4)));
       unawaited(_hapticService?.success());
+      if (!_hasTriggeredFirstBlood) {
+        _hasTriggeredFirstBlood = true;
+        _firstBloodTimer?.cancel();
+        _firstBloodTimer = Timer(const Duration(milliseconds: 280), () {
+          if (_isClosed) return;
+          unawaited(_soundService?.playArenaFirstBlood());
+        });
+      }
     } else {
       unawaited(_soundService?.playWrong());
       unawaited(_hapticService?.error());
@@ -418,11 +482,9 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
     if (outcome == MasteryDuelOutcome.win) {
       _sessionWinStreak++;
       _lostPreviousMatch = false;
-      unawaited(_soundService?.playArenaVictory());
-    } else if (outcome == MasteryDuelOutcome.loss) {
+    } else {
       _sessionWinStreak = 0;
       _lostPreviousMatch = true;
-      unawaited(_soundService?.playArenaDefeat());
     }
 
     final rawResult = MasteryDuelResult(
@@ -462,10 +524,6 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
 
     if (_isClosed) return;
 
-    if (persistedResult.coinsAwarded > 0) {
-      unawaited(_soundService?.playCoinTally());
-    }
-
     emit(
       MasteryDuelFinished(
         result: persistedResult,
@@ -496,7 +554,15 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
 
     if (s.playerTotalTimeMs < s.botTotalTimeMs) return MasteryDuelOutcome.win;
     if (s.playerTotalTimeMs > s.botTotalTimeMs) return MasteryDuelOutcome.loss;
-    return MasteryDuelOutcome.draw;
+
+    // Never return a draw: deterministic final tie-breaker by accuracy & score > 0.
+    final playerCorrectCount = s.reviews.where((r) => r.isCorrect).length;
+    if (playerCorrectCount > (s.reviews.length / 2)) {
+      return MasteryDuelOutcome.win;
+    }
+    return s.playerScore > 0 && playerCorrectCount >= 1
+        ? MasteryDuelOutcome.win
+        : MasteryDuelOutcome.loss;
   }
 
   int _computePoints(int elapsedMs, int totalMs) {
@@ -508,6 +574,10 @@ class MasteryDuelCubit extends Cubit<MasteryDuelState> {
   void _cancelTimers() {
     _introTimer?.cancel();
     _introTimer = null;
+    _introCountdownTimer?.cancel();
+    _introCountdownTimer = null;
+    _firstBloodTimer?.cancel();
+    _firstBloodTimer = null;
     _tickTimer?.cancel();
     _tickTimer = null;
     _botTimer?.cancel();

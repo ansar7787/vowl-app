@@ -267,7 +267,9 @@ class MasteryDuelRepositoryImpl implements MasteryDuelRepository {
     }
 
     selected.shuffle(rng);
-    return selected;
+    return [
+      for (final q in selected) MasteryQuestionAdapter.shuffleOptions(q, rng),
+    ];
   }
 
   Future<List<MasteryDuelQuestion>> _loadBatchForTier({

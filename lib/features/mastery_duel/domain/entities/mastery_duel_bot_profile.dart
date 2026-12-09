@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:equatable/equatable.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 
 /// Difficulty and timing profile for the offline computer opponent in Mastery Duel.
 class MasteryDuelBotProfile extends Equatable {
@@ -47,7 +48,7 @@ class MasteryDuelBotProfile extends Equatable {
     if (lostPreviousMatch && maxLevel <= 80) {
       return MasteryDuelBotProfile(
         id: 'computer_easy',
-        displayName: 'Computer',
+        displayName: VowlAssets.opponentDefaultName,
         title: 'Easy',
         accuracy: (0.62 + jitter).clamp(0.58, 0.66),
         minDelayMs: 3400,
@@ -58,7 +59,7 @@ class MasteryDuelBotProfile extends Equatable {
     if (winStreak >= 3 || maxLevel > 80) {
       return MasteryDuelBotProfile(
         id: 'computer_hard',
-        displayName: 'Computer',
+        displayName: VowlAssets.opponentDefaultName,
         title: 'Hard',
         accuracy: (0.82 + jitter).clamp(0.78, 0.85),
         minDelayMs: 2000,
@@ -69,7 +70,7 @@ class MasteryDuelBotProfile extends Equatable {
     if (maxLevel > 20 || winStreak >= 1) {
       return MasteryDuelBotProfile(
         id: 'computer_medium',
-        displayName: 'Computer',
+        displayName: VowlAssets.opponentDefaultName,
         title: 'Medium',
         accuracy: (0.73 + jitter).clamp(0.69, 0.77),
         minDelayMs: 2600,
@@ -79,7 +80,7 @@ class MasteryDuelBotProfile extends Equatable {
 
     return MasteryDuelBotProfile(
       id: 'computer_easy',
-      displayName: 'Computer',
+      displayName: VowlAssets.opponentDefaultName,
       title: 'Easy',
       accuracy: (0.64 + jitter).clamp(0.60, 0.68),
       minDelayMs: 3200,

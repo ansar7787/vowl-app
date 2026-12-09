@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
+import 'package:vowl/core/presentation/widgets/opponent_buddy.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -17,6 +19,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/mastery_duel/domain/repositories/mastery_duel_repository.dart';
+import 'package:vowl/features/mastery_duel/presentation/widgets/duel_buddy_stage.dart';
 
 /// Conditional CTA launching the category-scoped offline Mastery Duel Hub.
 ///
@@ -25,11 +28,13 @@ import 'package:vowl/features/mastery_duel/domain/repositories/mastery_duel_repo
 class MasteryDuelEntryButton extends StatelessWidget {
   final String categoryId;
   final bool compact;
+  final bool embedded;
 
   const MasteryDuelEntryButton({
     super.key,
     required this.categoryId,
     this.compact = false,
+    this.embedded = false,
   });
 
   void _openHub(BuildContext context) {
@@ -54,6 +59,10 @@ class MasteryDuelEntryButton extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final tokens = context.tokens;
+    final catTheme = LevelThemeHelper.getCategoryTheme(
+      categoryId,
+      isDark: isDark,
+    );
     final baseColor = CategoryColors.forCategory(categoryId);
     final accentColor = CategoryColors.accessibleAccent(
       baseColor,
@@ -68,9 +77,7 @@ class MasteryDuelEntryButton extends StatelessWidget {
       }
     }
 
-    final isGoldTone =
-        LevelThemeHelper.getCategoryTheme(categoryId, isDark: isDark).category ==
-        GameCategory.eliteMastery;
+    final isGoldTone = catTheme.category == GameCategory.eliteMastery;
     final iconShadows = [
       Shadow(
         color: isGoldTone || isDark ? AppColors.goldShadow : Colors.black26,
@@ -123,14 +130,6 @@ class MasteryDuelEntryButton extends StatelessWidget {
       );
     }
 
-    final kicker = context.tr(
-      'mastery_duel.entry_mode_kicker',
-      fallback: '1v1 Arena',
-    );
-    final matchTitle = context.tr(
-      'mastery_duel.entry_mode_title',
-      fallback: 'Mastery Duel vs AI',
-    );
     final subtitle = unlockedGames > 0
         ? context.tr(
             'mastery_duel.entry_mode_unlocked_sub',
@@ -141,180 +140,166 @@ class MasteryDuelEntryButton extends StatelessWidget {
             'mastery_duel.entry_mode_locked_sub',
             fallback: 'Complete 1 level to unlock',
           );
+    final coinWinLabel = context.tr(
+      'mastery_duel.coin_win_short',
+      args: ['${MasteryDuelRepository.winCoinReward}'],
+      fallback: '${MasteryDuelRepository.winCoinReward} coin win',
+    );
+
+    final userBuddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
+    final userBuddyName = VowlAssets.resolveBuddyDisplayName(
+      user.vowlMascot,
+      customNickname: user.getBuddyNickname(),
+      context: context,
+    );
+    final equipped = user.effectiveEquippedAccessories;
+    const opponentName = VowlAssets.opponentDefaultName;
+    final opponentMood = unlockedGames > 0
+        ? OpponentMood.determined
+        : OpponentMood.neutral;
+
+    final innerRows = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Row 1: Full-Width Symmetrical Buddy vs Revo Stage (no side icons/arrows offsetting either buddy)
+        DuelBuddyStage(
+          userBuddyKey: userBuddyKey,
+          userBuddyName: userBuddyName,
+          userEquipped: equipped,
+          opponentName: opponentName,
+          opponentMood: opponentMood,
+          accentColor: accentColor,
+          vsTextColor: CategoryColors.onColor(categoryId),
+          avatarSize: embedded ? 30.r : 32.r,
+          vsBadgeSize: embedded ? 22.r : 24.r,
+          isLocked: unlockedGames == 0,
+          showGradientTint: !embedded,
+          showContainerBox: !embedded,
+          compactInline: true,
+        ),
+        SizedBox(height: embedded ? 6.h : 7.h),
+
+        // Row 2: Status + Coin Win Pill + Trailing Chevron
+        Row(
+          children: [
+            Icon(
+              unlockedGames > 0
+                  ? (embedded ? LucideIcons.swords : catTheme.icon)
+                  : Icons.lock_outline_rounded,
+              size: 13.r,
+              color: unlockedGames > 0 ? accentColor : tokens.textSecondary,
+            ),
+            SizedBox(width: 5.w),
+            Expanded(
+              child: Text(
+                subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w700,
+                  color: unlockedGames > 0
+                      ? tokens.textPrimary
+                      : tokens.textSecondary,
+                ),
+              ),
+            ),
+            SizedBox(width: 6.w),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: 7.w,
+                vertical: 2.5.h,
+              ),
+              decoration: BoxDecoration(
+                color: (isDark ? AppColors.goldLight : AppColors.goldSolid)
+                    .withValues(alpha: isDark ? 0.18 : 0.11),
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  VowlCoinIcon(size: 12.r),
+                  SizedBox(width: 3.w),
+                  Text(
+                    coinWinLabel,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 10.5.sp,
+                      fontWeight: FontWeight.w800,
+                      color: isDark
+                          ? AppColors.goldLight
+                          : AppColors.goldInk,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: 5.w),
+            Icon(
+              isRtl
+                  ? Icons.arrow_back_ios_new_rounded
+                  : Icons.arrow_forward_ios_rounded,
+              size: 12.r,
+              color: accentColor,
+            ),
+          ],
+        ),
+      ],
+    );
+
+    if (embedded) {
+      return Semantics(
+        button: true,
+        label: '$userBuddyName vs $opponentName. $subtitle. $coinWinLabel.',
+        child: ScaleButton(
+          onTap: () => _openHub(context),
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+            decoration: BoxDecoration(
+              color: accentColor.withValues(alpha: isDark ? 0.12 : 0.06),
+              borderRadius: BorderRadius.circular(14.r),
+              border: Border.all(
+                color: accentColor.withValues(alpha: isDark ? 0.28 : 0.20),
+              ),
+            ),
+            child: innerRows,
+          ),
+        ),
+      );
+    }
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.screen,
-        10.h,
+        8.h,
         AppSpacing.screen,
         2.h,
       ),
       child: Semantics(
         button: true,
-        label: '$kicker: $matchTitle. $subtitle. +5 coins',
+        label:
+            '$userBuddyName vs $opponentName. $subtitle. $coinWinLabel.',
         child: ScaleButton(
           onTap: () => _openHub(context),
           child: Container(
-            padding: EdgeInsets.all(AppSpacing.card),
+            padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 9.h),
             decoration: BoxDecoration(
               color: tokens.surface,
-              borderRadius: BorderRadius.circular(24.r),
+              borderRadius: BorderRadius.circular(18.r),
               border: Border.all(
                 color: accentColor.withValues(alpha: isDark ? 0.50 : 0.40),
-                width: 1.4,
+                width: 1.3,
               ),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  width: 46.r,
-                  height: 46.r,
-                  decoration: BoxDecoration(
-                    color: accentColor,
-                    borderRadius: BorderRadius.circular(14.r),
-                  ),
-                  child: Icon(
-                    LucideIcons.swords,
-                    color: Colors.white,
-                    shadows: iconShadows,
-                    size: 22.r,
-                  ),
-                ),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              kicker,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 10.5.sp,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.2,
-                                color: accentColor,
-                              ),
-                            ),
-                          ),
-                          SizedBox(width: 6.w),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 6.w,
-                              vertical: 2.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.emerald500.withValues(
-                                alpha: isDark ? 0.22 : 0.12,
-                              ),
-                              borderRadius: BorderRadius.circular(6.r),
-                            ),
-                            child: Text(
-                              context.tr(
-                                'mastery_duel.free_badge',
-                                fallback: 'Free',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 10.sp,
-                                fontWeight: FontWeight.w800,
-                                color: isDark
-                                    ? AppColors.emerald400
-                                    : AppColors.emerald600,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 3.h),
-                      Text(
-                        matchTitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 15.5.sp,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: -0.2,
-                          color: tokens.textPrimary,
-                        ),
-                      ),
-                      SizedBox(height: 3.h),
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              subtitle,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 11.5.sp,
-                                fontWeight: FontWeight.w600,
-                                color: tokens.textSecondary,
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(
-                              '•',
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 11.5.sp,
-                                fontWeight: FontWeight.w700,
-                                color: tokens.textSecondary,
-                              ),
-                            ),
-                          ),
-                          VowlCoinIcon(size: 13.r),
-                          SizedBox(width: 3.w),
-                          Text(
-                            '+5',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.5.sp,
-                              fontWeight: FontWeight.w800,
-                              color: isDark
-                                  ? AppColors.goldLight
-                                  : AppColors.goldInk,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(width: 10.w),
-                Container(
-                  width: 32.r,
-                  height: 32.r,
-                  decoration: BoxDecoration(
-                    color: accentColor.withValues(alpha: isDark ? 0.16 : 0.10),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: accentColor.withValues(
-                        alpha: isDark ? 0.35 : 0.25,
-                      ),
-                      width: 1.0,
-                    ),
-                  ),
-                  child: Icon(
-                    isRtl
-                        ? Icons.arrow_back_ios_new_rounded
-                        : Icons.arrow_forward_ios_rounded,
-                    size: 13.r,
-                    color: accentColor,
-                  ),
+              boxShadow: [
+                BoxShadow(
+                  color: accentColor.withValues(alpha: isDark ? 0.10 : 0.06),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
+            child: innerRows,
           ),
         ),
       ),

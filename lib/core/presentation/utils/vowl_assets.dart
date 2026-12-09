@@ -391,4 +391,45 @@ class VowlAssets {
   /// Resolves the Vowl Coin price for an accessory [key].
   static int getAccessoryPrice(String key, {int fallback = 0}) =>
       accessoryPrices[key] ?? fallback;
+
+  // =========================================================================
+  // Official App Opponent Buddy (Revo) — strictly isolated from user shop,
+  // buddy picker, nest, unlock lists, and inventory.
+  // =========================================================================
+
+  /// Default display name for the official 1v1 Mastery Duel opponent buddy.
+  static const String opponentDefaultName = 'Revo';
+
+  /// Supported opponent moods matching bundled SVG layers & emotion assets.
+  static const List<String> opponentSupportedMoods = [
+    'neutral',
+    'happy',
+    'closed',
+    'sad',
+    'smug',
+    'determined',
+    'thinking',
+    'surprised',
+    'worried',
+    'win',
+    'loss',
+  ];
+
+  /// Static SVG path for the opponent buddy in [mood].
+  static String opponentSvg([String mood = 'neutral', bool scarf = true]) {
+    final safeMood = opponentSupportedMoods.contains(mood) ? mood : 'neutral';
+    final dir = scarf
+        ? 'assets/images/mascot/opponent'
+        : 'assets/images/mascot/opponent/no_scarf';
+    if (scarf) {
+      return safeMood == 'neutral'
+          ? '$dir/vex.svg'
+          : '$dir/emotions/vex_$safeMood.svg';
+    }
+    return safeMood == 'neutral' ? '$dir/vex.svg' : '$dir/vex_$safeMood.svg';
+  }
+
+  /// Layered SVG component path (`vex_body`, `vex_eyes_happy`, etc.) for [OpponentBuddy].
+  static String opponentLayerSvg(String layerName) =>
+      'assets/images/mascot/opponent/layers/$layerName.svg';
 }

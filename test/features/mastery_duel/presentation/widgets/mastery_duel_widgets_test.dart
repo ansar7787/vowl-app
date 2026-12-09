@@ -9,6 +9,10 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
+import 'package:vowl/core/presentation/widgets/opponent_buddy.dart';
+import 'package:vowl/core/presentation/widgets/progressive_egg_widget.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/ad_service.dart';
@@ -35,14 +39,18 @@ class _MockAdService extends Mock implements AdService {}
 class _MockTtsService extends Mock implements TtsService {}
 
 class _FakeRepo extends Fake implements MasteryDuelRepository {
+  _FakeRepo({this.mixUnlocked = true});
+
+  final bool mixUnlocked;
+
   @override
   Future<MasteryDuelHubSnapshot> getHubSnapshot({
     required UserEntity user,
     required String categoryId,
   }) async {
-    return const MasteryDuelHubSnapshot(
+    return MasteryDuelHubSnapshot(
       categoryId: 'vocabulary',
-      games: [
+      games: const [
         MasteryDuelGameStatus(
           gameType: GameSubtype.idioms,
           completedLevels: [1, 2, 3],
@@ -64,8 +72,8 @@ class _FakeRepo extends Fake implements MasteryDuelRepository {
           bestScore: 0,
         ),
       ],
-      totalCompletedLevels: 3,
-      mixUnlocked: true,
+      totalCompletedLevels: mixUnlocked ? 3 : 1,
+      mixUnlocked: mixUnlocked,
       mixHasCrown: false,
       mixBestScore: 0,
       dailyRewardedWins: 2,
@@ -115,6 +123,13 @@ class _FakeRepo extends Fake implements MasteryDuelRepository {
 
   @override
   Future<int> getWinStreak(String userId) async => 0;
+
+  @override
+  Future<MasteryDuelResult> recordMatchResult({
+    required UserEntity user,
+    required MasteryDuelResult rawResult,
+    required bool canCreditCoinsOnlineNow,
+  }) async => rawResult.copyWith(coinsAwarded: 5, earnedCrown: true);
 }
 
 Widget _wrapTestApp(Widget child, AuthBloc authBloc) {
@@ -163,8 +178,27 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('1v1 Arena'), findsOneWidget);
-    expect(find.text('Mastery Duel vs AI'), findsOneWidget);
+    expect(find.text('1v1 Arena'), findsNothing);
+    expect(find.text('Mastery Duel vs AI'), findsNothing);
+    expect(find.text('Free'), findsNothing);
+    expect(find.text('5 coin win'), findsOneWidget);
+    expect(find.text('1/12 modes ready'), findsOneWidget);
+    expect(find.text('VS'), findsOneWidget);
+    expect(find.text(VowlAssets.opponentDefaultName), findsOneWidget);
+    final buddyAvatar = tester.widget<BuddyAvatar>(find.byType(BuddyAvatar));
+    expect(buddyAvatar.emotion, 'neutral');
+    expect(find.byType(OpponentBuddy), findsOneWidget);
+  });
+
+  test('Opponent buddy (Revo) is isolated from user buddy shop and picker maps', () {
+    expect(VowlAssets.mascotMap.containsKey('revo'), isFalse);
+    expect(VowlAssets.mascotMap.containsKey('vex'), isFalse);
+    expect(VowlAssets.mascotMap.containsKey('opponent'), isFalse);
+    expect(
+      VowlAssets.mascotNames.values.map((n) => n.toLowerCase()),
+      isNot(contains('revo')),
+    );
+    expect(VowlAssets.mascotPrices.containsKey('revo'), isFalse);
   });
 
   testWidgets('MasteryDuelHubPage renders Mix card, game cards, and daily cap', (
@@ -187,9 +221,51 @@ void main() {
     expect(find.text('Best: 95 pts'), findsOneWidget);
     expect(find.text('Completed levels only'), findsOneWidget);
     expect(find.text('2/5 today'), findsOneWidget);
-    expect(find.byType(VowlCoinIcon), findsOneWidget);
+    expect(find.byType(VowlCoinIcon), findsNWidgets(2));
     expect(find.text('Complete Level 1 to unlock'), findsOneWidget);
+    expect(find.text('Unlock'), findsOneWidget);
     expect(find.text('Play'), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('MasteryDuelHubPage tapping locked cards opens unlock guidance', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrapTestApp(
+        MasteryDuelHubPage(
+          categoryId: 'vocabulary',
+          repositoryOverride: _FakeRepo(mixUnlocked: false),
+        ),
+        authBloc,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tapping locked game card opens game unlock sheet.
+    await tester.tap(find.text('Unlock'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Unlock FLASHCARDS Duel'), findsOneWidget);
+    expect(
+      find.text(
+        'Complete Level 1 of FLASHCARDS to unlock 1v1 duels against Revo.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Go to Level 1'), findsOneWidget);
+
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+
+    // Tapping locked Mix card opens Mix unlock sheet.
+    await tester.tap(find.text('All Vocabulary Mix'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Unlock All Vocabulary Mix'), findsOneWidget);
+    expect(find.text('Play FLASHCARDS'), findsOneWidget);
+    expect(find.text('Close'), findsOneWidget);
+
     expect(tester.takeException(), isNull);
   });
 
@@ -246,7 +322,8 @@ void main() {
 
     expect(find.text('DAMAGE'), findsOneWidget);
     expect(find.text('INJURE'), findsOneWidget);
-    expect(find.text('TestUser'), findsOneWidget);
+    expect(find.text('Ollie'), findsOneWidget);
+    expect(find.text('TestUser'), findsNothing);
 
     // Tap quit button -> shows confirmation dialog.
     await tester.tap(find.byIcon(Icons.close_rounded));
@@ -287,7 +364,52 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('MasteryDuelPage FaceOff shows 3-Win Streak Hard Computer hint', (
+  testWidgets('full MasteryDuelEntryButton renders locked and unlocked without overflow at 320dp', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    const lockedUser = UserEntity(
+      id: 'u_locked',
+      email: 'locked@vowl.app',
+      displayName: 'LockedUser',
+      completedLevels: {},
+    );
+    when(() => authBloc.state).thenReturn(AuthState.authenticated(lockedUser));
+
+    await tester.pumpWidget(
+      _wrapTestApp(
+        const Scaffold(
+          body: MasteryDuelEntryButton(categoryId: 'vocabulary'),
+        ),
+        authBloc,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Complete 1 level to unlock'), findsOneWidget);
+    expect(find.text('5 coin win'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    when(() => authBloc.state).thenReturn(AuthState.authenticated(user));
+    await tester.pumpWidget(
+      _wrapTestApp(
+        const Scaffold(
+          body: MasteryDuelEntryButton(categoryId: 'vocabulary'),
+        ),
+        authBloc,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('1/12 modes ready'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('MasteryDuelPage FaceOff shows 3-Win Streak Hard Revo hint and countdown', (
     tester,
   ) async {
     final cubit = _FixedStateCubit(
@@ -297,7 +419,7 @@ void main() {
         gameTitle: 'Idioms',
         botProfile: MasteryDuelBotProfile(
           id: 'computer_hard',
-          displayName: 'Computer',
+          displayName: 'Revo',
           title: 'Hard',
           accuracy: 0.82,
           minDelayMs: 2000,
@@ -315,6 +437,7 @@ void main() {
           ),
         ],
         winStreak: 3,
+        countdownSeconds: 3,
       ),
     );
 
@@ -329,11 +452,15 @@ void main() {
       ),
     );
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(
-      find.text('3-Win Streak • Computer stepped up to Hard'),
+      find.text('3-Win Streak • Revo stepped up to Hard'),
       findsOneWidget,
     );
+    expect(find.text('Starting in 3...'), findsOneWidget);
+    expect(find.byType(BuddyAvatar), findsOneWidget);
+    expect(find.byType(OpponentBuddy), findsOneWidget);
     expect(find.byIcon(LucideIcons.flame), findsOneWidget);
 
     await cubit.close();
@@ -389,7 +516,7 @@ void main() {
 
     const bot = MasteryDuelBotProfile(
       id: 'computer_easy',
-      displayName: 'Computer',
+      displayName: 'Revo',
       title: 'Easy',
       accuracy: 0.64,
       minDelayMs: 3200,
@@ -402,7 +529,6 @@ void main() {
           body: MasteryDuelResultDialog(
             result: result,
             botProfile: bot,
-            playerName: 'TestUser',
             gameTitle: 'Idioms',
             accentColor: Colors.purple,
             onRematch: () {},
@@ -412,10 +538,24 @@ void main() {
         authBloc,
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.byIcon(LucideIcons.award), findsOneWidget);
+    expect(find.text('VICTORY'), findsNothing);
+    expect(find.text('DEFEAT'), findsNothing);
     expect(find.byIcon(LucideIcons.crown), findsNothing);
+    expect(find.text('You Win!'), findsOneWidget);
+    expect(find.text('NEW BEST!'), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
+    expect(find.text('Play Again'), findsOneWidget);
+    expect(
+      tester.widget<BuddyAvatar>(find.byType(BuddyAvatar)).emotion,
+      'happy',
+    );
+    expect(
+      tester.widget<OpponentBuddy>(find.byType(OpponentBuddy)).mood,
+      OpponentMood.loss,
+    );
     expect(find.text('2x Bonus (+5 Coins)'), findsOneWidget);
     expect(find.text('Watch Ad for +10 Bonus Coins'), findsNothing);
     expect(find.text('Answer: piece of cake'), findsNothing);
@@ -424,12 +564,12 @@ void main() {
     expect(find.text('Listen'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Listen'));
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(find.text('Listen'));
     await tester.pump();
     verify(() => mockTts.speak('After training it is a piece of cake.')).called(1);
 
-    // Loss screen also offers optional +5 Ad for free users.
+    // Loss screen: Opponent happy (win), User buddy sad, distinct Defeat UI + +5 Ad.
     const lossResult = MasteryDuelResult(
       categoryId: 'vocabulary',
       gameKey: 'idioms',
@@ -454,7 +594,6 @@ void main() {
           body: MasteryDuelResultDialog(
             result: lossResult,
             botProfile: bot,
-            playerName: 'TestUser',
             gameTitle: 'Idioms',
             accentColor: Colors.purple,
             onRematch: () {},
@@ -464,7 +603,20 @@ void main() {
         authBloc,
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('DEFEAT'), findsNothing);
+    expect(find.text('Revo Wins!'), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
+    expect(find.text('Rematch'), findsOneWidget);
+    expect(
+      tester.widget<BuddyAvatar>(find.byType(BuddyAvatar)).emotion,
+      'sad',
+    );
+    expect(
+      tester.widget<OpponentBuddy>(find.byType(OpponentBuddy)).mood,
+      OpponentMood.win,
+    );
     expect(find.text('Watch Ad (+5 Coins)'), findsOneWidget);
 
     const premiumUser = UserEntity(
@@ -481,7 +633,6 @@ void main() {
           body: MasteryDuelResultDialog(
             result: result,
             botProfile: bot,
-            playerName: 'PremUser',
             gameTitle: 'Idioms',
             accentColor: Colors.purple,
             onRematch: () {},
@@ -491,10 +642,62 @@ void main() {
         authBloc,
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
 
     expect(find.text('2x Bonus (+5 Coins)'), findsNothing);
     expect(find.text('Watch Ad (+5 Coins)'), findsNothing);
+  });
+
+  testWidgets('MasteryDuelPage auto-hatches egg on game over and opens ResultDialog', (
+    tester,
+  ) async {
+    final cubit = MasteryDuelCubit(
+      repository: _FakeRepo(),
+      roundDuration: const Duration(seconds: 10),
+      revealDuration: const Duration(milliseconds: 20),
+      introDuration: Duration.zero,
+    );
+    await cubit.startDuel(
+      user: user,
+      categoryId: 'vocabulary',
+      gameTitle: 'Idioms',
+      gameType: GameSubtype.idioms,
+    );
+
+    await tester.pumpWidget(
+      _wrapTestApp(
+        MasteryDuelPage(
+          categoryId: 'vocabulary',
+          gameTitle: 'Idioms',
+          cubitOverride: cubit,
+        ),
+        authBloc,
+      ),
+    );
+    await tester.pump();
+
+    // Finish all 3 rounds so match ends.
+    for (int i = 0; i < 3; i++) {
+      await cubit.submitAnswer(0);
+      await tester.pump(const Duration(milliseconds: 40));
+    }
+    await tester.pump();
+
+    // Automatic egg hatch starts immediately without user tap.
+    expect(find.byType(ProgressiveEggWidget), findsOneWidget);
+    expect(find.text('Tap anywhere to skip'), findsOneWidget);
+
+    // Tap to skip jumps directly to ResultDialog.
+    await tester.tap(find.text('Tap anywhere to skip'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.byType(MasteryDuelResultDialog), findsOneWidget);
+
+    await cubit.close();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
   });
 }
 

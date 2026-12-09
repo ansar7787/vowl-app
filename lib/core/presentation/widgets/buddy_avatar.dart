@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 
 /// Layered SVG companion renderer stacking aura, buddy emotion, and
 /// equipped slot accessories on a shared 200x200 coordinate canvas.
@@ -128,6 +131,106 @@ class BuddyAvatar extends StatelessWidget {
             if (VowlAssets.hasAccessory(equipped[slot]))
               _buildAccessoryLayer(VowlAssets.accessorySvg(equipped[slot]!)),
         ],
+      ),
+    );
+  }
+}
+
+/// Motion styles for [AnimatedBuddyMotion].
+enum BuddyMotionKind { idle, celebrate, droop }
+
+/// Adds gentle looping reaction motion (celebratory hop/tilt or sad slump/sway)
+/// around any [BuddyAvatar] while respecting `VowlMotion.shouldReduceMotion`.
+class AnimatedBuddyMotion extends StatefulWidget {
+  final Widget child;
+  final BuddyMotionKind kind;
+  final double avatarSize;
+
+  const AnimatedBuddyMotion({
+    super.key,
+    required this.child,
+    this.kind = BuddyMotionKind.idle,
+    this.avatarSize = 72,
+  });
+
+  @override
+  State<AnimatedBuddyMotion> createState() => _AnimatedBuddyMotionState();
+}
+
+class _AnimatedBuddyMotionState extends State<AnimatedBuddyMotion>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  );
+  bool _reduceMotion = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = VowlMotion.shouldReduceMotion(context);
+    _syncAnimation();
+  }
+
+  @override
+  void didUpdateWidget(covariant AnimatedBuddyMotion oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.kind != widget.kind) {
+      _syncAnimation();
+    }
+  }
+
+  void _syncAnimation() {
+    if (!_reduceMotion && widget.kind != BuddyMotionKind.idle) {
+      if (!_controller.isAnimating) {
+        _controller.repeat();
+      }
+    } else {
+      _controller.stop();
+      _controller.value = 0.0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_reduceMotion || widget.kind == BuddyMotionKind.idle) {
+      return widget.child;
+    }
+
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _controller,
+        child: widget.child,
+        builder: (context, child) {
+          final t = _controller.value;
+          double dy = 0;
+          double tilt = 0;
+          double scale = 1.0;
+          if (widget.kind == BuddyMotionKind.celebrate) {
+            final hop = math.sin(math.pi * t * 2).abs();
+            dy = -0.075 * widget.avatarSize * hop;
+            tilt = 2.6 * math.sin(math.pi * t * 2) * math.pi / 180;
+            scale = 1.0 + 0.03 * hop;
+          } else if (widget.kind == BuddyMotionKind.droop) {
+            dy = 0.022 * widget.avatarSize;
+            tilt = 3.2 * math.sin(math.pi * t * 2) * math.pi / 180;
+            scale = 0.97;
+          }
+          return Transform.translate(
+            offset: Offset(0, dy),
+            child: Transform.rotate(
+              angle: tilt,
+              alignment: const Alignment(0, 0.72),
+              child: Transform.scale(scale: scale, child: child),
+            ),
+          );
+        },
       ),
     );
   }

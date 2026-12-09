@@ -50,7 +50,7 @@ class MasteryQuestionAdapter {
         final parsed = _parseCollocationsQuest(quest, gameTypeName, level, rng);
         if (parsed != null) results.add(parsed);
       } else {
-        final parsed = _parseStandardQuest(quest, gameTypeName, level);
+        final parsed = _parseStandardQuest(quest, gameTypeName, level, rng);
         if (parsed != null) results.add(parsed);
       }
     }
@@ -101,15 +101,18 @@ class MasteryQuestionAdapter {
       );
 
       out.add(
-        MasteryDuelQuestion(
-          id: '${idBase}_c$cIdx',
-          gameTypeName: gameTypeName,
-          level: level,
-          prompt: 'Which topic category does "$chosenWord" belong to?',
-          options: buckets,
-          correctIndex: correctIdx,
-          explanation: matchingNote,
-          ttsText: chosenWord,
+        shuffleOptions(
+          MasteryDuelQuestion(
+            id: '${idBase}_c$cIdx',
+            gameTypeName: gameTypeName,
+            level: level,
+            prompt: 'Which topic category does "$chosenWord" belong to?',
+            options: buckets,
+            correctIndex: correctIdx,
+            explanation: matchingNote,
+            ttsText: chosenWord,
+          ),
+          rng,
         ),
       );
     }
@@ -175,6 +178,7 @@ class MasteryQuestionAdapter {
     Map<String, dynamic> quest,
     String gameTypeName,
     int level,
+    Random rng,
   ) {
     final id = (quest['id'] as String? ?? '').trim();
     final rawOptions = quest['options'];
@@ -219,15 +223,44 @@ class MasteryQuestionAdapter {
       ttsText = rawWord;
     }
 
+    return shuffleOptions(
+      MasteryDuelQuestion(
+        id: id,
+        gameTypeName: gameTypeName,
+        level: level,
+        prompt: prompt,
+        options: options,
+        correctIndex: correctIndex,
+        explanation: explanation,
+        ttsText: ttsText,
+      ),
+      rng,
+    );
+  }
+
+  /// Returns a copy of [question] with its `options` shuffled via [random]
+  /// and `correctIndex` updated to point to the exact same answer option.
+  static MasteryDuelQuestion shuffleOptions(
+    MasteryDuelQuestion question,
+    Random random,
+  ) {
+    if (question.options.length <= 1) return question;
+    final indices = List<int>.generate(question.options.length, (i) => i);
+    indices.shuffle(random);
+    final shuffledOptions = [
+      for (final i in indices) question.options[i],
+    ];
+    final newCorrectIndex = indices.indexOf(question.correctIndex);
+    if (newCorrectIndex == -1) return question;
     return MasteryDuelQuestion(
-      id: id,
-      gameTypeName: gameTypeName,
-      level: level,
-      prompt: prompt,
-      options: options,
-      correctIndex: correctIndex,
-      explanation: explanation,
-      ttsText: ttsText,
+      id: question.id,
+      gameTypeName: question.gameTypeName,
+      level: question.level,
+      prompt: question.prompt,
+      options: shuffledOptions,
+      correctIndex: newCorrectIndex,
+      explanation: question.explanation,
+      ttsText: question.ttsText,
     );
   }
 

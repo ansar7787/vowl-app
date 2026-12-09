@@ -5,10 +5,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/network/network_info.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
+import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
+import 'package:vowl/core/presentation/widgets/opponent_buddy.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/ad_service.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
@@ -24,12 +28,14 @@ import 'package:vowl/features/mastery_duel/domain/entities/mastery_duel_question
 import 'package:vowl/features/mastery_duel/domain/entities/mastery_duel_result.dart';
 import 'package:vowl/features/mastery_duel/domain/repositories/mastery_duel_repository.dart';
 
-/// Post-duel modal presenting outcome, coin/badge status, optional free-user
-/// rewarded ad bonus, and post-match mistake review with inline translation & TTS.
+/// Post-duel view presenting animated winner/loser buddies, scores & lives,
+/// compact coin/ad reward strip, mistake review, and pinned bottom action buttons.
 class MasteryDuelResultDialog extends StatefulWidget {
   final MasteryDuelResult result;
   final MasteryDuelBotProfile botProfile;
-  final String playerName;
+  final String userBuddyKey;
+  final String userBuddyName;
+  final Map<AccessorySlot, String> userEquipped;
   final String gameTitle;
   final Color accentColor;
   final VoidCallback onRematch;
@@ -40,7 +46,9 @@ class MasteryDuelResultDialog extends StatefulWidget {
     super.key,
     required this.result,
     required this.botProfile,
-    required this.playerName,
+    this.userBuddyKey = 'vowl_prime',
+    this.userBuddyName = 'Ollie',
+    this.userEquipped = const {},
     required this.gameTitle,
     required this.accentColor,
     required this.onRematch,
@@ -172,32 +180,36 @@ class _MasteryDuelResultDialogState extends State<MasteryDuelResultDialog> {
     final isPremium = _isPremiumUser(context);
     final result = widget.result;
 
-    final isWin = result.outcome == MasteryDuelOutcome.win;
-    final isDraw = result.outcome == MasteryDuelOutcome.draw;
+    final isWin = result.outcome != MasteryDuelOutcome.loss;
+    final botName = widget.botProfile.displayName.trim().isNotEmpty
+        ? widget.botProfile.displayName
+        : VowlAssets.opponentDefaultName;
 
     final headline = isWin
         ? context.tr('mastery_duel.result_win', fallback: 'You Win!')
-        : (isDraw
-              ? context.tr('mastery_duel.result_draw', fallback: 'Tie Match')
-              : context.tr(
-                  'mastery_duel.result_loss',
-                  fallback: 'Computer Wins',
-                ));
+        : context.tr(
+            'mastery_duel.result_loss_buddy',
+            args: [botName],
+            fallback: '$botName Wins!',
+          );
     final subHeadline = isWin && result.isKnockout
         ? context.tr(
-            'mastery_duel.ko_opponent',
-            fallback: 'Computer ran out of lives',
+            'mastery_duel.ko_opponent_buddy',
+            args: [botName],
+            fallback: '$botName ran out of lives',
           )
-        : (!isWin && !isDraw && result.isKnockout)
+        : (!isWin && result.isKnockout)
         ? context.tr('mastery_duel.ko_player', fallback: 'Out of lives')
-        : null;
+        : (!isWin
+              ? context.tr(
+                  'mastery_duel.loss_comeback_sub',
+                  args: [botName],
+                  fallback: '$botName edged ahead — rematch for +5 coins!',
+                )
+              : null);
 
-    final heroColor = isWin
-        ? AppColors.emerald500
-        : (isDraw ? AppColors.amber500 : AppColors.rose500);
-    final heroIcon = isWin
-        ? LucideIcons.award
-        : (isDraw ? LucideIcons.scale : LucideIcons.shieldAlert);
+    final heroColor = isWin ? AppColors.emerald500 : AppColors.rose500;
+    final ctaColor = isWin ? widget.accentColor : AppColors.rose500;
 
     final mistakes = result.reviews.where((r) => !r.isCorrect).toList();
     final showAdOption =
@@ -208,228 +220,376 @@ class _MasteryDuelResultDialogState extends State<MasteryDuelResultDialog> {
         !_adClaimedThisMatch;
 
     return SafeArea(
-      child: Center(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(18.w),
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(20.r),
-            decoration: BoxDecoration(
-              color: tokens.surface,
-              borderRadius: BorderRadius.circular(26.r),
-              border: Border.all(
-                color: heroColor.withValues(alpha: isDark ? 0.45 : 0.35),
-                width: 1.5,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.screen,
+          10.h,
+          AppSpacing.screen,
+          14.h,
+        ),
+        child: Column(
+          children: [
+            // Scrollable Result Content Card
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: mistakes.isEmpty ? constraints.maxHeight : 0,
+                      ),
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            // Headline + Optional Inline New Best Badge (no Defeat/Victory pill)
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    headline,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 24.sp,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 0.2,
+                                      color: heroColor,
+                                    ),
+                                  ),
+                                ),
+                                if (isWin && result.isNewBest) ...[
+                                  SizedBox(width: 8.w),
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 8.w,
+                                      vertical: 3.h,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.amber500.withValues(
+                                        alpha: isDark ? 0.22 : 0.14,
+                                      ),
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Text(
+                                      context.tr(
+                                        'mastery_duel.new_best_pill',
+                                        fallback: 'NEW BEST!',
+                                      ),
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 9.5.sp,
+                                        fontWeight: FontWeight.w900,
+                                        color: isDark
+                                            ? AppColors.amber400
+                                            : AppColors.amber600,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                            if (subHeadline != null) ...[
+                              SizedBox(height: 3.h),
+                              Text(
+                                subHeadline,
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.5.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: tokens.textSecondary,
+                                ),
+                              ),
+                            ],
+                            SizedBox(height: 14.h),
+
+                            // Clean Full-Width Podium: Animated Buddies + Names + Scores + Lives
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 14.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: tokens.surface,
+                                borderRadius: BorderRadius.circular(20.r),
+                                border: Border.all(
+                                  color: tokens.borderSubtle,
+                                ),
+                              ),
+                              child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: _ResultSideColumn(
+                                        name: widget.userBuddyName,
+                                        score: result.playerScore,
+                                        lives: result.playerLives,
+                                        highlight: isWin,
+                                        accentColor: AppColors.emerald500,
+                                        avatar: AnimatedBuddyMotion(
+                                          avatarSize: 64.r,
+                                          kind: isWin
+                                              ? BuddyMotionKind.celebrate
+                                              : BuddyMotionKind.droop,
+                                          child: BuddyAvatar(
+                                            buddyKey: widget.userBuddyKey,
+                                            emotion: isWin ? 'happy' : 'sad',
+                                            equipped: widget.userEquipped,
+                                            size: 64.r,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 6.w,
+                                      ),
+                                      child: Container(
+                                        width: 30.r,
+                                        height: 30.r,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: heroColor.withValues(
+                                            alpha: isDark ? 0.22 : 0.13,
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Text(
+                                          'VS',
+                                          style: TextStyle(
+                                            fontFamily: 'Outfit',
+                                            fontSize: 10.5.sp,
+                                            fontWeight: FontWeight.w900,
+                                            color: heroColor,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: _ResultSideColumn(
+                                        name: botName,
+                                        score: result.botScore,
+                                        lives: result.botLives,
+                                        highlight: !isWin,
+                                        accentColor: AppColors.violet500,
+                                        avatar: OpponentBuddy(
+                                          mood: isWin
+                                              ? OpponentMood.loss
+                                              : OpponentMood.win,
+                                          size: 64.r,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: 10.h),
+
+                              // Compact Reward + Small Standard Watch Ad Bar
+                              _UnifiedRewardCard(
+                                result: result,
+                                isDark: isDark,
+                                showAdOption: showAdOption,
+                                adLoading: _adLoading,
+                                adClaimed: _adClaimedThisMatch,
+                                adBonusCoins: _adBonusCoins,
+                                onWatchAd: _watchBonusAd,
+                              ),
+
+                              // Clean Mistake Review List (part of main scroll)
+                              if (mistakes.isNotEmpty) ...[
+                                SizedBox(height: 12.h),
+                                Row(
+                                  children: [
+                                    Icon(
+                                      LucideIcons.bookOpen,
+                                      size: 13.r,
+                                      color: tokens.textSecondary,
+                                    ),
+                                    SizedBox(width: 5.w),
+                                    Text(
+                                      context.tr(
+                                        'mastery_duel.mistake_review_header',
+                                        args: ['${mistakes.length}'],
+                                        fallback:
+                                            'MISTAKE REVIEW (${mistakes.length})',
+                                      ),
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 11.sp,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: 0.7,
+                                        color: tokens.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 7.h),
+                                ListView.separated(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemCount: mistakes.length,
+                                  separatorBuilder: (_, _) =>
+                                      SizedBox(height: 8.h),
+                                  itemBuilder: (context, idx) =>
+                                      _MistakeReviewTile(
+                                        review: mistakes[idx],
+                                        accentColor: widget.accentColor,
+                                        isDark: isDark,
+                                      ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                    ),
+                  );
+                },
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.1),
-                  blurRadius: 20,
-                  offset: const Offset(0, 8),
-                ),
-              ],
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+            SizedBox(height: 10.h),
+
+            // Pinned Bottom Action Buttons (Always 100% visible)
+            Row(
               children: [
-                Container(
-                  width: 64.r,
-                  height: 64.r,
-                  decoration: BoxDecoration(
-                    color: heroColor.withValues(alpha: isDark ? 0.22 : 0.12),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(heroIcon, color: heroColor, size: 32.r),
-                ),
-                SizedBox(height: 12.h),
-                Text(
-                  headline,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 24.sp,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0.4,
-                    color: heroColor,
-                  ),
-                ),
-                if (subHeadline != null) ...[
-                  SizedBox(height: 2.h),
-                  Text(
-                    subHeadline,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
-                      color: tokens.textSecondary,
-                    ),
-                  ),
-                ],
-                SizedBox(height: 4.h),
-                Text(
-                  widget.gameTitle,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
-                    color: tokens.textSecondary,
-                  ),
-                ),
-                SizedBox(height: 16.h),
-
-                // Score & Lives Comparison
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 14.w,
-                    vertical: 12.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: tokens.surfaceVariant,
-                    borderRadius: BorderRadius.circular(18.r),
-                    border: Border.all(color: tokens.borderSubtle),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: _FinalSideTile(
-                          label: widget.playerName,
-                          score: result.playerScore,
-                          lives: result.playerLives,
-                          highlight: isWin,
-                          accentColor: widget.accentColor,
-                        ),
+                Expanded(
+                  child: ScaleButton(
+                    onTap: widget.onDone,
+                    child: Container(
+                      height: 48.h,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: tokens.surface,
+                        borderRadius: BorderRadius.circular(16.r),
+                        border: Border.all(color: tokens.border),
                       ),
-                      Container(
-                        width: 1,
-                        height: 44.h,
-                        color: tokens.divider,
-                      ),
-                      Expanded(
-                        child: _FinalSideTile(
-                          label: widget.botProfile.displayName,
-                          score: result.botScore,
-                          lives: result.botLives,
-                          highlight: result.outcome == MasteryDuelOutcome.loss,
-                          accentColor: AppColors.violet500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 12.h),
-
-                _UnifiedRewardCard(
-                  result: result,
-                  isDark: isDark,
-                  showAdOption: showAdOption,
-                  adLoading: _adLoading,
-                  adClaimed: _adClaimedThisMatch,
-                  adBonusCoins: _adBonusCoins,
-                  onWatchAd: _watchBonusAd,
-                ),
-
-                if (mistakes.isNotEmpty) ...[
-                  SizedBox(height: 16.h),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      context.tr(
-                        'mastery_duel.mistake_review_header',
-                        args: ['${mistakes.length}'],
-                        fallback: 'MISTAKE REVIEW (${mistakes.length})',
-                      ),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0.7,
-                        color: tokens.textSecondary,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 8.h),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxHeight: 220.h),
-                    child: ListView.separated(
-                      shrinkWrap: true,
-                      itemCount: mistakes.length,
-                      separatorBuilder: (_, _) => SizedBox(height: 8.h),
-                      itemBuilder: (context, idx) => _MistakeReviewTile(
-                        review: mistakes[idx],
-                        accentColor: widget.accentColor,
-                        isDark: isDark,
-                      ),
-                    ),
-                  ),
-                ],
-                SizedBox(height: 18.h),
-
-                Row(
-                  children: [
-                    Expanded(
-                      child: ScaleButton(
-                        onTap: widget.onDone,
-                        child: Container(
-                          height: 48.h,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: tokens.surfaceVariant,
-                            borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: tokens.border),
-                          ),
-                          child: Text(
-                            context.tr(
-                              'mastery_duel.done',
-                              fallback: 'Done',
-                            ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w800,
-                              color: tokens.textPrimary,
-                            ),
-                          ),
+                      child: Text(
+                        context.tr('mastery_duel.done', fallback: 'Done'),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w800,
+                          color: tokens.textPrimary,
                         ),
                       ),
                     ),
-                    SizedBox(width: 10.w),
-                    Expanded(
-                      child: ScaleButton(
-                        onTap: widget.onRematch,
-                        child: Container(
-                          height: 48.h,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: widget.accentColor,
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          child: Text(
-                            context.tr(
-                              'mastery_duel.play_again',
-                              fallback: 'Play Again',
-                            ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w900,
-                              color:
-                                  ThemeData.estimateBrightnessForColor(
-                                        widget.accentColor,
-                                      ) ==
-                                      Brightness.dark
-                                  ? Colors.white
-                                  : AppColors.slate900,
-                            ),
-                          ),
+                  ),
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: ScaleButton(
+                    onTap: widget.onRematch,
+                    child: Container(
+                      height: 48.h,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: ctaColor,
+                        borderRadius: BorderRadius.circular(16.r),
+                      ),
+                      child: Text(
+                        isWin
+                            ? context.tr(
+                                'mastery_duel.play_again',
+                                fallback: 'Play Again',
+                              )
+                            : context.tr(
+                                'mastery_duel.rematch_btn',
+                                fallback: 'Rematch',
+                              ),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w900,
+                          color:
+                              ThemeData.estimateBrightnessForColor(ctaColor) ==
+                                  Brightness.dark
+                              ? Colors.white
+                              : AppColors.slate900,
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ],
             ),
-          ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+class _ResultSideColumn extends StatelessWidget {
+  final String name;
+  final int score;
+  final int lives;
+  final bool highlight;
+  final Color accentColor;
+  final Widget avatar;
+
+  const _ResultSideColumn({
+    required this.name,
+    required this.score,
+    required this.lives,
+    required this.highlight,
+    required this.accentColor,
+    required this.avatar,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        avatar,
+        SizedBox(height: 4.h),
+        Text(
+          name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 12.5.sp,
+            fontWeight: FontWeight.w800,
+            color: highlight ? accentColor : tokens.textPrimary,
+          ),
+        ),
+        SizedBox(height: 2.h),
+        Text(
+          context.tr(
+            'mastery_duel.score_pts',
+            args: ['$score'],
+            fallback: '$score pts',
+          ),
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w900,
+            color: highlight ? accentColor : tokens.textPrimary,
+          ),
+        ),
+        SizedBox(height: 2.h),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: List.generate(3, (idx) {
+            final active = idx < lives;
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 1.5.w),
+              child: Icon(
+                active ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                size: 13.r,
+                color: active ? AppColors.rose500 : tokens.textDisabled,
+              ),
+            );
+          }),
+        ),
+      ],
     );
   }
 }
@@ -526,10 +686,10 @@ class _MistakeReviewTileState extends State<_MistakeReviewTile> {
     );
 
     return Container(
-      padding: EdgeInsets.all(10.r),
+      padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: tokens.surfaceVariant,
-        borderRadius: BorderRadius.circular(14.r),
+        color: tokens.surface,
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(color: tokens.borderSubtle),
       ),
       child: Column(
@@ -544,7 +704,7 @@ class _MistakeReviewTileState extends State<_MistakeReviewTile> {
             overflow: TextOverflow.ellipsis,
           ),
           if (m.question.explanation.isNotEmpty) ...[
-            SizedBox(height: 4.h),
+            SizedBox(height: 3.h),
             Text(
               m.question.explanation,
               maxLines: 3,
@@ -556,7 +716,7 @@ class _MistakeReviewTileState extends State<_MistakeReviewTile> {
               ),
             ),
           ],
-          SizedBox(height: 8.h),
+          SizedBox(height: 7.h),
           Wrap(
             spacing: 8.w,
             runSpacing: 6.h,
@@ -680,70 +840,6 @@ class _MistakeReviewTileState extends State<_MistakeReviewTile> {
   }
 }
 
-class _FinalSideTile extends StatelessWidget {
-  final String label;
-  final int score;
-  final int lives;
-  final bool highlight;
-  final Color accentColor;
-
-  const _FinalSideTile({
-    required this.label,
-    required this.score,
-    required this.lives,
-    required this.highlight,
-    required this.accentColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    return Column(
-      children: [
-        Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w700,
-            color: tokens.textSecondary,
-          ),
-        ),
-        SizedBox(height: 3.h),
-        Text(
-          context.tr(
-            'mastery_duel.score_pts',
-            args: ['$score'],
-            fallback: '$score pts',
-          ),
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 18.sp,
-            fontWeight: FontWeight.w900,
-            color: highlight ? accentColor : tokens.textPrimary,
-          ),
-        ),
-        SizedBox(height: 2.h),
-        Text(
-          context.tr(
-            'mastery_duel.lives_left',
-            args: ['$lives'],
-            fallback: '$lives ❤️ left',
-          ),
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 11.sp,
-            fontWeight: FontWeight.w700,
-            color: tokens.textTertiary,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 class _UnifiedRewardCard extends StatelessWidget {
   final MasteryDuelResult result;
   final bool isDark;
@@ -767,11 +863,11 @@ class _UnifiedRewardCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final coinColor = isDark ? AppColors.goldLight : AppColors.goldSolid;
-    final isDoubleWin = result.outcome == MasteryDuelOutcome.win && result.coinsAwarded > 0;
+    final isDoubleWin =
+        result.outcome == MasteryDuelOutcome.win && result.coinsAwarded > 0;
     String text;
     Color color;
     IconData icon;
-
     bool isCoinReward = false;
 
     if (result.coinsAwarded > 0) {
@@ -819,13 +915,10 @@ class _UnifiedRewardCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(12.r),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: BoxDecoration(
         color: cardTint.withValues(alpha: isDark ? 0.14 : 0.08),
-        borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(
-          color: cardTint.withValues(alpha: isDark ? 0.30 : 0.22),
-        ),
+        borderRadius: BorderRadius.circular(14.r),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -834,8 +927,8 @@ class _UnifiedRewardCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               isCoinReward
-                  ? VowlCoinIcon.stack(size: 18.r)
-                  : Icon(icon, size: 16.r, color: color),
+                  ? VowlCoinIcon.stack(size: 16.r)
+                  : Icon(icon, size: 15.r, color: color),
               SizedBox(width: 6.w),
               Flexible(
                 child: Text(
@@ -843,7 +936,7 @@ class _UnifiedRewardCard extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 12.5.sp,
+                    fontSize: 12.sp,
                     fontWeight: FontWeight.w800,
                     color: color,
                   ),
@@ -864,7 +957,7 @@ class _UnifiedRewardCard extends StatelessWidget {
                     ),
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 9.sp,
+                      fontSize: 8.5.sp,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
                     ),
@@ -874,16 +967,16 @@ class _UnifiedRewardCard extends StatelessWidget {
             ],
           ),
           if (adClaimed) ...[
-            SizedBox(height: 8.h),
+            SizedBox(height: 6.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
                   Icons.check_circle_rounded,
-                  size: 14.r,
+                  size: 13.r,
                   color: AppColors.emerald500,
                 ),
-                SizedBox(width: 5.w),
+                SizedBox(width: 4.w),
                 Text(
                   context.tr(
                     'mastery_duel.ad_bonus_added',
@@ -892,7 +985,7 @@ class _UnifiedRewardCard extends StatelessWidget {
                   ),
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.5.sp,
+                    fontSize: 11.sp,
                     fontWeight: FontWeight.w800,
                     color: isDark ? AppColors.emerald400 : AppColors.emerald600,
                   ),
@@ -900,82 +993,59 @@ class _UnifiedRewardCard extends StatelessWidget {
               ],
             ),
           ] else if (showAdOption) ...[
-            SizedBox(height: 9.h),
+            SizedBox(height: 7.h),
             ScaleButton(
               onTap: adLoading ? null : onWatchAd,
               child: Container(
-                width: double.infinity,
-                constraints: BoxConstraints(minHeight: 38.h),
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                height: 34.h,
+                padding: EdgeInsets.symmetric(horizontal: 14.w),
                 decoration: BoxDecoration(
                   color: isDoubleWin
                       ? AppColors.amber500
                       : coinColor.withValues(alpha: isDark ? 0.22 : 0.14),
-                  borderRadius: BorderRadius.circular(12.r),
+                  borderRadius: BorderRadius.circular(10.r),
                   border: isDoubleWin
                       ? null
                       : Border.all(color: coinColor.withValues(alpha: 0.45)),
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       Icons.play_circle_filled_rounded,
-                      size: 16.r,
+                      size: 15.r,
                       color: isDoubleWin ? Colors.white : coinColor,
-                      shadows: isDoubleWin
-                          ? const [
-                              Shadow(
-                                color: AppColors.goldShadow,
-                                offset: Offset(0, 1),
-                                blurRadius: 2,
-                              ),
-                            ]
-                          : null,
-                    ),
-                    SizedBox(width: 6.w),
-                    Flexible(
-                      child: Text(
-                        adLoading
-                            ? context.tr(
-                                'mastery_duel.loading_ad',
-                                fallback: 'Loading ad...',
-                              )
-                            : (isDoubleWin
-                                  ? context.tr(
-                                      'mastery_duel.ad_double_coins',
-                                      args: ['$adBonusCoins'],
-                                      fallback:
-                                          '2x Bonus (+$adBonusCoins Coins)',
-                                    )
-                                  : context.tr(
-                                      'mastery_duel.ad_earn_coins',
-                                      args: ['$adBonusCoins'],
-                                      fallback:
-                                          'Watch Ad (+$adBonusCoins Coins)',
-                                    )),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.5.sp,
-                          fontWeight: FontWeight.w900,
-                          color: isDoubleWin ? Colors.white : coinColor,
-                          shadows: isDoubleWin
-                              ? const [
-                                  Shadow(
-                                    color: AppColors.goldShadow,
-                                    offset: Offset(0, 1),
-                                    blurRadius: 2,
-                                  ),
-                                ]
-                              : null,
-                        ),
-                      ),
                     ),
                     SizedBox(width: 5.w),
+                    Text(
+                      adLoading
+                          ? context.tr(
+                              'mastery_duel.loading_ad',
+                              fallback: 'Loading ad...',
+                            )
+                          : (isDoubleWin
+                                ? context.tr(
+                                    'mastery_duel.ad_double_coins',
+                                    args: ['$adBonusCoins'],
+                                    fallback:
+                                        '2x Bonus (+$adBonusCoins Coins)',
+                                  )
+                                : context.tr(
+                                    'mastery_duel.ad_earn_coins',
+                                    args: ['$adBonusCoins'],
+                                    fallback:
+                                        'Watch Ad (+$adBonusCoins Coins)',
+                                  )),
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 11.5.sp,
+                        fontWeight: FontWeight.w900,
+                        color: isDoubleWin ? Colors.white : coinColor,
+                      ),
+                    ),
+                    SizedBox(width: 4.w),
                     VowlCoinIcon(
-                      size: 15.r,
+                      size: 13.r,
                       color: isDoubleWin ? Colors.white : null,
                     ),
                   ],

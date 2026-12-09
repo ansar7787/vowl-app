@@ -5,6 +5,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/mastery_duel/data/adapters/mastery_question_adapter.dart';
 import 'package:vowl/features/mastery_duel/domain/entities/mastery_duel_bot_profile.dart';
 import 'package:vowl/features/mastery_duel/domain/entities/mastery_duel_game_status.dart';
 import 'package:vowl/features/mastery_duel/domain/entities/mastery_duel_question.dart';
@@ -273,9 +274,9 @@ void main() {
     await cubit.close();
   });
 
-  test('MasteryDuelBotProfile adapts Computer tier by level and streak', () {
+  test('MasteryDuelBotProfile adapts Revo tier by level and streak', () {
     final easy = MasteryDuelBotProfile.forLevel(5, random: Random(1));
-    expect(easy.displayName, 'Computer');
+    expect(easy.displayName, 'Revo');
     expect(easy.title, 'Easy');
 
     final streakMedium = MasteryDuelBotProfile.forLevel(
@@ -298,5 +299,77 @@ void main() {
       random: Random(1),
     );
     expect(recoveryEasy.title, 'Easy');
+  });
+
+  test('duel never ends in draw when score and lives tie', () async {
+    when(
+      () => repo.loadDuelQuestions(
+        user: any(named: 'user'),
+        categoryId: any(named: 'categoryId'),
+        gameType: any(named: 'gameType'),
+        tier: any(named: 'tier'),
+        random: any(named: 'random'),
+      ),
+    ).thenAnswer((_) async => _sampleQuestions(3));
+
+    // fixedDouble = 0.0 -> bot answers every round right.
+    final cubit = MasteryDuelCubit(
+      repository: repo,
+      networkInfo: networkInfo,
+      random: _FakeRandom(fixedDouble: 0.0, fixedInt: 0),
+      roundDuration: const Duration(seconds: 10),
+      revealDuration: const Duration(milliseconds: 20),
+      introDuration: Duration.zero,
+    );
+
+    await cubit.startDuel(
+      user: user,
+      categoryId: 'vocabulary',
+      gameTitle: 'Idioms',
+      gameType: GameSubtype.idioms,
+    );
+
+    final finishedFuture = cubit.stream.firstWhere(
+      (s) => s is MasteryDuelFinished,
+    );
+    for (int round = 0; round < 3; round++) {
+      await cubit.submitAnswer(0);
+      if (round < 2) {
+        await cubit.stream.firstWhere(
+          (s) =>
+              s is MasteryDuelPlaying &&
+              !s.roundRevealing &&
+              s.currentIndex == round + 1,
+        );
+      }
+    }
+    final finished = (await finishedFuture) as MasteryDuelFinished;
+    expect(finished.result.outcome, isNot(MasteryDuelOutcome.draw));
+
+    await cubit.close();
+  });
+
+  test('MasteryQuestionAdapter.shuffleOptions changes option index and keeps correctOption identical', () {
+    const original = MasteryDuelQuestion(
+      id: 'q_shuf',
+      gameTypeName: 'idioms',
+      level: 1,
+      prompt: 'Test prompt',
+      options: ['Alpha', 'Beta', 'Gamma', 'Delta'],
+      correctIndex: 0,
+      explanation: 'Alpha is right',
+    );
+
+    final seenIndices = <int>{};
+    for (int seed = 0; seed < 20; seed++) {
+      final shuffled = MasteryQuestionAdapter.shuffleOptions(
+        original,
+        Random(seed),
+      );
+      expect(shuffled.correctOption, 'Alpha');
+      expect(shuffled.options.toSet(), original.options.toSet());
+      seenIndices.add(shuffled.correctIndex);
+    }
+    expect(seenIndices.length, greaterThan(1));
   });
 }
