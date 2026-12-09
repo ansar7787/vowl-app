@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vowl — Play Store Localization Tracker</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-2: #1a233d;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+        radial-gradient(800px 450px at 95% 0%, rgba(16, 185, 129, 0.14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(19, 26, 46, 0.95));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #c7d2fe;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0 6px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .progress-card {
+      background: rgba(11, 16, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .progress-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .progress-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), #34d399);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .stat-k {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-v {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .stat-s {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 16px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+    .tab.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
+    .search {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      min-width: 240px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--indigo); }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e2e8f0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+
+    .card.is-done {
+      border-color: rgba(16, 185, 129, 0.38);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface) 55%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .lang-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-tag {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-done { background: var(--green-soft); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-pending { background: var(--amber-soft); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+    }
+
+    .chip-ui { background: var(--blue-soft); color: #7dd3fc; }
+    .chip-tr { background: var(--indigo-soft); color: #c7d2fe; }
+    .chip-tier { background: rgba(255,255,255,0.08); color: #e2e8f0; }
+
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--indigo);
+      color: #fff;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn-muted {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      cursor: default;
+    }
+
+    .rules-box {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .rules-box h3 { margin: 0 0 8px; font-size: 15px; }
+    .rules-box ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+    .rules-box li { margin: 6px 0; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 16, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .field {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c7d2fe;
+    }
+
+    .field pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="brand-pill">🦉 Vowl • Google Play Console</span>
+        <h1>Play Store Localization Tracker</h1>
+        <p class="sub">
+          Step-by-step tracker for the <strong>33 highest-demand ESL markets</strong> (all 18 app UI languages + top translator-supported countries + key English variants).
+        </p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-top">
+          <span class="progress-label">Overall Completion</span>
+          <span class="progress-num" id="pctText">3%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barFill" style="width:3%"></div></div>
+        <div class="progress-meta">
+          <span id="doneCountText">✅ 1 Done</span>
+          <span id="pendingCountText">⏳ 32 Pending</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-k">Completed</div>
+        <div class="stat-v" style="color:var(--green)" id="statDone">1</div>
+        <div class="stat-s">Saved in Play Console</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Ready to Paste</div>
+        <div class="stat-v" style="color:var(--blue)" id="statReady">1</div>
+        <div class="stat-s">en-GB generated</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Next Up</div>
+        <div class="stat-v" style="color:var(--green)">33/33</div>
+        <div class="stat-s">All Target Locales Complete</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Total Target</div>
+        <div class="stat-v">33</div>
+        <div class="stat-s">Out of 87 Console locales</div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-filter="all">All (33)</button>
+        <button class="tab" data-filter="done">✅ Done</button>
+        <button class="tab" data-filter="pending">⏳ Pending</button>
+        <button class="tab" data-filter="tier1">🔥 Tier 1 Priority</button>
+        <button class="tab" data-filter="tier2">🌍 Tier 2 Markets</button>
+      </div>
+      <input class="search" id="searchBox" type="search" placeholder="Search language, country or code (e.g. es-419)..." />
+    </section>
+
+    <div id="content"></div>
+
+    <section class="rules-box">
+      <h3>Verified App Facts Used Across All Listings (Zero Fake Claims)</h3>
+      <ul>
+        <li><strong>Core Content:</strong> 100 interactive English games, 20,000 levels (200 per game), 9 skill categories, plus 4 daily guided workouts (Smart Focus, Daily Workout, Rapid Recall, Sentence Lab).</li>
+        <li><strong>Arena &amp; Mastery:</strong> 7-round live 1v1 duels (Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, MCQ), 5 ranks (Recruit to Legend), private room codes, adaptive computer rival, and offline Vocabulary Mastery Duel vs AI.</li>
+        <li><strong>Speaking &amp; Accents:</strong> Speech-to-text voice recognition + voice recording playback against native audio, with free American, British (IELTS), Australian &amp; Indian English voices.</li>
+        <li><strong>Extras:</strong> Daily Words + Leitner Word Bank, 10 mascot buddies &amp; 14 accessories, Weekly Leagues, Progress Dashboard (Weekly XP &amp; category mastery), Trophy Room, Referral Hub (bonus coins + 1-day VIP), Light/Dark/OLED Midnight themes.</li>
+        <li><strong>Languages &amp; Billing:</strong> 58-language offline translator (app + lessons), 18 UI languages (including Arabic RTL), and Vowl Pro one-time weekly/monthly/yearly passes (no auto-renewal) + optional coin packs. Target audience: <strong>13+</strong>.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 style="margin:0;font-size:18px" id="modalTitle">Listing Copy</h2>
+        <button class="close-btn" id="closeModal">Close ✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const COPY_BANK = {
+      "en-US": {
+        title: "Vowl: English Learning Games",
+        short: "Speak, grammar & vocab in 100 games! Battle friends 1v1 & offline translator",
+        full: `Turn daily English practice into a game! Vowl packs 100 interactive English games, 20,000 progressive levels, a live 1v1 English Arena, and a 58-language offline translator into one app—built for teen and adult learners to read, write, listen, and speak English with confidence.
+
+Stop memorizing boring textbook rules. Hatch your Vowl study buddy in a quick placement challenge and build real fluency in minutes a day.
+
+🎮 100 ENGLISH GAMES • 20,000 LEVELS (9 CATEGORIES)
+Progress through 200 levels in every game across 9 skill categories, plus daily guided workouts (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D flashcards, idioms, phrasal verbs, collocations, synonyms & affixes
+• Grammar: Tenses, conditionals, clauses, modals, prepositions & sentence correction
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking & dialogue practice
+• Listening: Fast speech decoder, audio fill-in-the-blanks, inference & sound matching
+• Reading: Speed reading, cloze tests, paragraph summaries & comprehension
+• Writing: Email drafting, essay structure, daily journal & sentence building
+• Accent: Minimal pairs, syllable stress, connected speech, pitch & shadowing
+• Roleplay: Job interviews, travel desk, restaurant ordering, doctor visits & emergencies
+• Elite Mastery: High-challenge speed spelling, idiom match & story builder
+
+⚔️ 1V1 ENGLISH ARENA & MASTERY DUELS
+Challenge other learners in fast 7-round live duels combining Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, and MCQ rounds:
+• Quick Match or Private Rooms: Battle online players or invite friends with a room code.
+• Always a Match Ready: Face an adaptive computer rival if nobody is online, and climb 5 Arena ranks (Recruit to Legend).
+• Mastery Duel vs AI (Vocabulary): Replay completed Vocabulary levels in solo offline duels to earn crowns and bonus coins.
+
+🎙️ SPEAKING & ACCENT PRACTICE
+Speak out loud with speech-to-text voice recognition and voice recording. Play back your recording against native audio to refine pronunciation, and switch freely between American, British (IELTS), Australian, and Indian English voices.
+
+📖 DAILY WORDS & SPACED-REPETITION WORD BANK
+Learn curated Daily Words (with audio, definitions, and examples) and review your learned vocabulary in the Word Bank with Leitner spaced-repetition stages (Learning, Reviewing, Mastered).
+
+🦉 STUDY BUDDY, TROPHY ROOM & WEEKLY LEAGUES
+• Collect 10 Vowl mascot buddies, rename them, and equip 14 accessories in the Buddy Boutique
+• Earn XP, use 2x XP boosters, open Daily Mystery Chests, protect streaks with Streak Freezes, and climb Weekly Leagues
+• Track Weekly XP trends, category mastery, and earned badges in your Progress Dashboard & Trophy Room
+• Invite friends in the Referral Hub to earn bonus coins and 1-day VIP rewards
+
+🌍 58-LANGUAGE OFFLINE TRANSLATOR
+Translate words and phrases across 58 languages inside the built-in translator or directly inside lessons—works offline after downloading a language pack.
+
+🌐 USE THE APP IN 18 LANGUAGES
+Interface available in English, Hindi, Spanish, Portuguese, Arabic (RTL), French, German, Japanese, Korean, Chinese, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, and Russian. (All game content is in English.)
+• Clean Light, Dark & OLED Midnight themes
+
+VOWL PRO (OPTIONAL — NO AUTO-RENEWAL)
+Play online for free with ads, or upgrade with one-time weekly, monthly, or yearly passes (no auto-renewal or recurring charges) to remove ads, unlock all 20,000 levels immediately, get unlimited offline play, Pro Voice Studio speed controls (0.5x–1.5x & Slow Mode), unlimited Daily Words, and 100 daily bonus coins. Optional coin packs are also available in the app.
+
+Download Vowl and make English practice a daily game!`
+      },
+      "hi-IN": {
+        title: "Vowl: इंग्लिश सीखने के गेम्स",
+        short: "100 गेम्स से इंग्लिश बोलना, ग्रामर व वोकैब सीखें! 1v1 बैटल व ऑफलाइन ट्रांसलेटर",
+        full: `खेल-खेल में रोज़ इंग्लिश बोलना सीखें! Vowl एक ऐप में 100 इंटरैक्टिव इंग्लिश गेम्स, 20,000 प्रोग्रेसिव लेवल्स, लाइव 1v1 इंग्लिश एरीना और 58 भाषाओं का ऑफलाइन ट्रांसलेटर लाता है—ताकि किशोर और वयस्क (13+) आत्मविश्वास के साथ इंग्लिश पढ़ना, लिखना, सुनना और बोलना सीख सकें।
+
+बोरिंग किताबें रटना बंद करें। एक छोटे प्लेसमेंट चैलेंज में अपना Vowl स्टडी बडी हैच करें और रोज़ कुछ ही मिनटों में फ्लुएंसी बनाएं।
+
+🎮 100 इंग्लिश गेम्स • 20,000 लेवल्स (9 श्रेणियाँ)
+9 स्किल श्रेणियों में हर गेम के 200 लेवल्स खेलें, साथ ही रोज़ के गाइडेड वर्कआउट्स (Smart Focus, Daily Workout, Rapid Recall और Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D फ्लैशकार्ड्स, मुहावरे (Idioms), Phrasal Verbs, Collocations, Synonyms और Affixes
+• Grammar: Tenses, Conditionals, Clauses, Modals, Prepositions और वाक्य सुधार
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking और डायलॉग प्रैक्टिस
+• Listening: तेज़ स्पीच डिकोडर, ऑडियो फिल-इन-द-ब्लैंक्स, इन्फरेंस और साउंड मैचिंग
+• Reading: स्पीड रीडिंग, क्लोज़ टेस्ट, पैराग्राफ समरी और कॉम्प्रिहेंशन
+• Writing: ईमेल ड्राफ्टिंग, निबंध संरचना, डेली जर्नल और वाक्य निर्माण
+• Accent: मिनिमल पेयर्स, सिलेबल स्ट्रेस, कनेक्टेड स्पीच, पिच और शैडोइंग
+• Roleplay: जॉब इंटरव्यू, ट्रैवल डेस्क, रेस्तरां ऑर्डर, डॉक्टर विज़िट और इमरजेंसी
+• Elite Mastery: तेज़ स्पेलिंग चैलेंज, इडियम मैच और स्टोरी बिल्डर
+
+⚔️ 1V1 इंग्लिश एरीना और मास्टरी ड्यूल्स
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell और MCQ राउंड्स वाले तेज़ 7-राउंड लाइव ड्यूल में दूसरे लर्नर्स से मुकाबला करें:
+• क्विक मैच या प्राइवेट रूम: ऑनलाइन खिलाड़ियों से भिड़ें या रूम कोड से दोस्तों को इनवाइट करें।
+• हमेशा मैच तैयार: कोई ऑनलाइन न हो तो अडेप्टिव कंप्यूटर प्रतिद्वंद्वी से खेलें, और 5 एरीना रैंक (Recruit से Legend) ऊपर चढ़ें।
+• Mastery Duel vs AI (Vocabulary): पूरे किए गए Vocabulary लेवल्स पर सोलो ऑफलाइन ड्यूल खेलकर क्राउन और बोनस कॉइन्स जीतें।
+
+🎙️ इंग्लिश स्पीकिंग और उच्चारण प्रैक्टिस
+स्पीच-टू-टेक्स्ट वॉइस रिकग्निशन और वॉइस रिकॉर्डिंग के साथ जोर से बोलकर अभ्यास करें। उच्चारण सुधारने के लिए अपनी रिकॉर्डिंग को नेटिव ऑडियो के साथ सुनकर तुलना करें, और American, British (IELTS), Australian व Indian English आवाज़ों में से मुफ्त चुनें।
+
+📖 डेली वर्ड्स और स्पेस्ड-रिपीटिशन वर्ड बैंक
+ऑडियो, अर्थ और उदाहरणों के साथ Daily Words सीखें और Leitner स्पेस्ड-रिपीटिशन स्टेज (Learning, Reviewing, Mastered) के साथ Word Bank में दोहराएं।
+
+🦉 स्टडी बडी, ट्रॉफी रूम और वीकली लीग्स
+• Buddy Boutique में 10 Vowl मैस्कॉट बडीज़ अनलॉक करें, नाम बदलें और 14 एक्सेसरीज़ सजाएं
+• XP कमाएं, 2x XP बूस्टर इस्तेमाल करें, Daily Mystery Chests खोलें, Streak Freeze से स्ट्रीक बचाएं और Weekly Leagues में ऊपर बढ़ें
+• Progress Dashboard और Trophy Room में Weekly XP ट्रेंड्स, कैटेगरी मास्टरी और बैजेस देखें
+• Referral Hub में दोस्तों को इनवाइट करके बोनस कॉइन्स और 1-दिन का VIP रिवॉर्ड पाएं
+
+🌍 58 भाषाओं का ऑफलाइन ट्रांसलेटर
+बिल्ट-इन ट्रांसलेटर या सीधे लेसन के अंदर 58 भाषाओं में शब्दों और वाक्यों का अनुवाद करें—लैंग्वेज पैक डाउनलोड करने के बाद ऑफलाइन भी काम करता है।
+
+🌐 ऐप को अपनी भाषा (18 भाषाओं) में चलाएं
+ऐप इंटरफेस हिंदी, इंग्लिश, बंगाली, तमिल, तेलुगु, मराठी, गुजराती, कन्नड़, मलयालम, स्पेनिश, पुर्तगाली, अरबी (RTL), फ्रेंच, जर्मन, जापानी, कोरियन, चाइनीज़ और रशियन में उपलब्ध है। (सभी गेम कंटेंट इंग्लिश में हैं।)
+• साफ Light, Dark और OLED Midnight थीम
+
+VOWL PRO (वैकल्पिक — कोई ऑटो-रिन्यूअल नहीं)
+विज्ञापनों के साथ ऑनलाइन मुफ्त खेलें, या विज्ञापन हटाने, सभी 20,000 लेवल्स तुरंत अनलॉक करने, अनलिमिटेड ऑफलाइन प्ले, Pro Voice Studio स्पीड कंट्रोल (0.5x–1.5x व Slow Mode), अनलिमिटेड Daily Words और रोज़ 100 बोनस कॉइन्स पाने के लिए वन-टाइम वीकली, मंथली या ईयरली पास लें (कोई ऑटो-रिन्यूअल या बार-बार कटने वाला चार्ज नहीं)। ऐप में वैकल्पिक कॉइन पैक्स भी उपलब्ध हैं।
+
+आज ही Vowl डाउनलोड करें और इंग्लिश प्रैक्टिस को अपना डेली गेम बनाएं!`
+      },
+      "en-IN": {
+        title: "Vowl: Spoken English & Games",
+        short: "Spoken English, grammar & vocab in 100 games! Battle friends 1v1 & translate",
+        full: `Speak English fluently by playing games! Vowl turns spoken English, grammar, vocabulary, and listening practice into 100 interactive English games with 20,000 progressive levels, a live 1v1 Arena, and a 58-language offline translator—built for students, job seekers, and professionals (13+).
+
+Know English in your head, but hesitate when speaking? Hatch your Vowl study buddy in a quick placement challenge and build real spoken English confidence in minutes a day.
+
+🎮 100 ENGLISH GAMES • 20,000 LEVELS (9 CATEGORIES)
+Progress through 200 levels in every game across 9 skill categories, plus daily guided workouts (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking & dialogue practice
+• Vocabulary (Learn → Practice → Mastery): 3D flashcards, idioms, phrasal verbs, collocations, synonyms & affixes
+• Grammar: Tenses, conditionals, clauses, modals, prepositions & sentence correction
+• Listening: Fast speech decoder, audio fill-in-the-blanks, inference & sound matching
+• Reading: Speed reading, cloze tests, paragraph summaries & comprehension
+• Writing: Email drafting, essay structure, daily journal & sentence building
+• Accent: Minimal pairs, syllable stress, connected speech, pitch & shadowing
+• Roleplay: Job interviews, travel desk, restaurant ordering, doctor visits & emergencies
+• Elite Mastery: High-challenge speed spelling, idiom match & story builder
+
+⚔️ 1V1 ENGLISH ARENA & MASTERY DUELS
+Challenge learners in fast 7-round live duels with Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, and MCQ rounds:
+• Quick Match or Private Rooms: Battle online players or invite friends with a room code.
+• Always a Match Ready: Face an adaptive computer rival if nobody is online, and climb 5 Arena ranks (Recruit to Legend).
+• Mastery Duel vs AI (Vocabulary): Replay completed Vocabulary levels in solo offline duels to earn crowns and bonus coins.
+
+🎙️ SPOKEN ENGLISH & ACCENT PRACTICE
+Speak out loud with speech-to-text voice recognition and voice recording. Play back your recording against native audio to refine pronunciation, and switch freely between Indian English, British (IELTS), American, and Australian voices.
+
+📖 DAILY WORDS & SPACED-REPETITION WORD BANK
+Learn curated Daily Words (with audio, meanings, and examples) and review your learned vocabulary in the Word Bank with Leitner spaced-repetition stages (Learning, Reviewing, Mastered).
+
+🦉 STUDY BUDDY, TROPHY ROOM & WEEKLY LEAGUES
+• Collect 10 Vowl mascot buddies, rename them, and equip 14 accessories in the Buddy Boutique
+• Earn XP, use 2x XP boosters, open Daily Mystery Chests, protect streaks with Streak Freezes, and climb Weekly Leagues
+• Track Weekly XP trends, category mastery, and earned badges in your Progress Dashboard & Trophy Room
+• Invite friends in the Referral Hub for bonus coins and 1-day VIP rewards
+
+🌍 58-LANGUAGE OFFLINE TRANSLATOR
+Translate across 58 languages—including Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, and Urdu—inside the translator or directly inside lessons, even offline after downloading a language pack.
+
+🌐 USE THE APP IN 18 LANGUAGES
+Interface available in English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Spanish, Portuguese, Arabic (RTL), French, German, Japanese, Korean, Chinese, and Russian. (All game content is in English.)
+• Clean Light, Dark & OLED Midnight themes
+
+VOWL PRO (OPTIONAL — NO AUTO-RENEWAL)
+Play online free with ads, or upgrade with one-time weekly, monthly, or yearly passes (no auto-renewal) to remove ads, unlock all 20,000 levels immediately, get unlimited offline play, Pro Voice Studio speed controls (0.5x–1.5x & Slow Mode), unlimited Daily Words, and 100 daily bonus coins. Optional coin packs are also available.
+
+Download Vowl and make spoken English a daily game!`
+      },
+      "en-GB": {
+        title: "Vowl: English Learning Games",
+        short: "Speak, grammar & vocab in 100 games! Battle friends 1v1 & offline translator",
+        full: `Turn daily English practice into a game! Vowl packs 100 interactive English games, 20,000 progressive levels, a live 1v1 English Arena, and a 58-language offline translator into one app—built for teen and adult learners to read, write, listen, and speak English with confidence.
+
+Stop memorising boring textbook rules. Hatch your Vowl study buddy in a quick placement challenge and build real fluency in minutes a day.
+
+🎮 100 ENGLISH GAMES • 20,000 LEVELS (9 CATEGORIES)
+Progress through 200 levels in every game across 9 skill categories, plus daily guided workouts (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D flashcards, idioms, phrasal verbs, collocations, synonyms & affixes
+• Grammar: Tenses, conditionals, clauses, modals, prepositions & sentence correction
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking & dialogue practice
+• Listening: Fast speech decoder, audio fill-in-the-blanks, inference & sound matching
+• Reading: Speed reading, cloze tests, paragraph summaries & comprehension
+• Writing: Email drafting, essay structure, daily journal & sentence building
+• Accent: Minimal pairs, syllable stress, connected speech, pitch & shadowing
+• Roleplay: Job interviews, travel desk, restaurant ordering, doctor visits & emergencies
+• Elite Mastery: High-challenge speed spelling, idiom match & story builder
+
+⚔️ 1V1 ENGLISH ARENA & MASTERY DUELS
+Challenge other learners in fast 7-round live duels combining Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, and MCQ rounds:
+• Quick Match or Private Rooms: Battle online players or invite friends with a room code.
+• Always a Match Ready: Face an adaptive computer rival if nobody is online, and climb 5 Arena ranks (Recruit to Legend).
+• Mastery Duel vs AI (Vocabulary): Replay completed Vocabulary levels in solo offline duels to earn crowns and bonus coins.
+
+🎙️ SPEAKING, IELTS & ACCENT PRACTICE
+Speak out loud with speech-to-text voice recognition and voice recording. Play back your recording against native audio to refine pronunciation, and switch freely between British (IELTS), American, Australian, and Indian English voices.
+
+📖 DAILY WORDS & SPACED-REPETITION WORD BANK
+Learn curated Daily Words (with audio, definitions, and examples) and review your learned vocabulary in the Word Bank with Leitner spaced-repetition stages (Learning, Reviewing, Mastered).
+
+🦉 STUDY BUDDY, TROPHY ROOM & WEEKLY LEAGUES
+• Collect 10 Vowl mascot buddies, rename them, and equip 14 accessories in the Buddy Boutique
+• Earn XP, use 2x XP boosters, open Daily Mystery Chests, protect streaks with Streak Freezes, and climb Weekly Leagues
+• Track Weekly XP trends, category mastery, and earned badges in your Progress Dashboard & Trophy Room
+• Invite friends in the Referral Hub to earn bonus coins and 1-day VIP rewards
+
+🌍 58-LANGUAGE OFFLINE TRANSLATOR
+Translate words and phrases across 58 languages inside the built-in translator or directly inside lessons—works offline after downloading a language pack.
+
+🌐 USE THE APP IN 18 LANGUAGES
+Interface available in English, Hindi, Spanish, Portuguese, Arabic (RTL), French, German, Japanese, Korean, Chinese, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, and Russian. (All game content is in English.)
+• Clean Light, Dark & OLED Midnight themes
+
+VOWL PRO (OPTIONAL — NO AUTO-RENEWAL)
+Play online for free with ads, or upgrade with one-time weekly, monthly, or yearly passes (no auto-renewal or recurring charges) to remove ads, unlock all 20,000 levels immediately, get unlimited offline play, Pro Voice Studio speed controls (0.5x–1.5x & Slow Mode), unlimited Daily Words, and 100 daily bonus coins. Optional coin packs are also available in the app.
+
+Download Vowl and make English practice a daily game!`
+      },
+      "es-419": {
+        title: "Vowl: Aprende Inglés Jugando",
+        short: "Habla inglés, gramática y vocabulario en 100 juegos. ¡Duelos 1v1 y traductor!",
+        full: `¡Convierte tu práctica diaria de inglés en un juego! Vowl reúne 100 juegos interactivos de inglés, 20,000 niveles progresivos, una Arena 1v1 en vivo y un traductor sin conexión de 58 idiomas en una app—pensada para jóvenes y adultos (13+) que quieren leer, escribir, escuchar y hablar inglés con confianza.
+
+Deja de memorizar reglas aburridas. Incuba tu compañero Vowl en un reto rápido de nivelación y gana fluidez en minutos al día.
+
+🎮 100 JUEGOS DE INGLÉS • 20,000 NIVELES (9 CATEGORÍAS)
+Avanza por 200 niveles en cada juego en 9 categorías, más rutinas diarias (Smart Focus, Daily Workout, Rapid Recall y Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): tarjetas 3D, idioms, phrasal verbs, colocaciones, sinónimos y afijos
+• Grammar: tiempos verbales, condicionales, cláusulas, modales, preposiciones y corrección
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking y diálogos
+• Listening: habla rápida, audio para completar, inferencia y sonidos
+• Reading: lectura rápida, cloze, resúmenes y comprensión
+• Writing: correos, ensayos, diario personal y construcción de oraciones
+• Accent: pares mínimos, acentuación, habla conectada, tono y shadowing
+• Roleplay: entrevistas, viajes, restaurantes, consultas médicas y emergencias
+• Elite Mastery: ortografía veloz, idioms y creación de historias
+
+⚔️ ARENA 1V1 EN INGLÉS Y DUELOS DE MAESTRÍA
+Compite en duelos rápidos de 7 rondas en vivo con Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell y MCQ:
+• Partida rápida o salas privadas: juega en línea o invita amigos con un código.
+• Siempre hay rival: enfrenta a un rival adaptativo de computadora si no hay nadie conectado y sube por 5 rangos (Recruit a Legend).
+• Mastery Duel vs AI (Vocabulary): repite niveles completados de Vocabulario en duelos sin conexión para ganar coronas y monedas.
+
+🎙️ PRÁCTICA DE CONVERSACIÓN Y ACENTO
+Habla en voz alta con reconocimiento de voz (speech-to-text) y grabación. Compara tu audio con la voz nativa para mejorar tu pronunciación y cambia gratis entre voces de inglés estadounidense, británico (IELTS), australiano e indio.
+
+📖 PALABRAS DIARIAS Y BANCO DE PALABRAS
+Aprende Daily Words (con audio, definición y ejemplos) y repasa tu vocabulario en el Word Bank con repetición espaciada Leitner (Learning, Reviewing, Mastered).
+
+🦉 COMPAÑERO VOWL, TROFEOS Y LIGAS SEMANALES
+• Colecciona 10 compañeros Vowl, cámbiales el nombre y equípales 14 accesorios en la Buddy Boutique
+• Gana XP, usa potenciadores 2x XP, abre Daily Mystery Chests, protege tu racha con Streak Freezes y sube en Ligas Semanales
+• Revisa tu XP semanal, dominio por categoría e insignias en Progress Dashboard y Trophy Room
+• Invita amigos en el Referral Hub para ganar monedas extra y 1 día VIP
+
+🌍 TRADUCTOR SIN CONEXIÓN DE 58 IDIOMAS
+Traduce palabras y frases entre 58 idiomas en el traductor integrado o dentro de las lecciones; funciona sin conexión al descargar un paquete de idioma.
+
+🌐 APP EN 18 IDIOMAS
+Interfaz en español, inglés, portugués, hindi, árabe (RTL), francés, alemán, japonés, coreano, chino, bengalí, tamil, telugu, maratí, gujarati, canarés, malayalam y ruso. (El contenido de los juegos está en inglés.)
+• Temas Claro, Oscuro y OLED Medianoche
+
+VOWL PRO (OPCIONAL — SIN RENOVACIÓN AUTOMÁTICA)
+Juega gratis en línea con anuncios o elige pases únicos semanales, mensuales o anuales (sin renovación automática ni cobros recurrentes) para quitar anuncios, desbloquear los 20,000 niveles al instante, jugar sin conexión sin límites, usar Pro Voice Studio (0.5x–1.5x y modo lento), Daily Words ilimitadas y 100 monedas diarias extra. También hay paquetes de monedas opcionales.
+
+¡Descarga Vowl y haz del inglés tu juego diario!`
+      },
+      "es-ES": {
+        title: "Vowl: Aprende Inglés Jugando",
+        short: "Habla inglés, gramática y vocabulario en 100 juegos. ¡Duelos 1v1 y traductor!",
+        full: `¡Convierte tu práctica diaria de inglés en un juego! Vowl reúne 100 juegos interactivos de inglés, 20,000 niveles progresivos, una Arena 1v1 en vivo y un traductor sin conexión de 58 idiomas en una sola app—pensada para jóvenes y adultos (13+) que quieren leer, escribir, escuchar y hablar inglés con soltura.
+
+Deja de memorizar reglas aburridas. Eclosiona tu compañero Vowl en una prueba rápida de nivel y gana fluidez en pocos minutos al día.
+
+🎮 100 JUEGOS DE INGLÉS • 20,000 NIVELES (9 CATEGORÍAS)
+Supera 200 niveles en cada juego dentro de 9 categorías, además de entrenamientos diarios guiados (Smart Focus, Daily Workout, Rapid Recall y Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): tarjetas 3D, modismos (idioms), phrasal verbs, colocaciones, sinónimos y afijos
+• Grammar: tiempos verbales, condicionales, cláusulas, modales, preposiciones y corrección de frases
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking y diálogos
+• Listening: habla rápida, audio para rellenar huecos, inferencia y sonidos
+• Reading: lectura rápida, tests cloze, resúmenes y comprensión
+• Writing: redacción de correos, ensayos, diario personal y construcción de frases
+• Accent: pares mínimos, acentuación silábica, habla conectada, entonación y shadowing
+• Roleplay: entrevistas de trabajo, viajes, restaurantes, consultas médicas y emergencias
+• Elite Mastery: ortografía rápida, idioms y creación de historias
+
+⚔️ ARENA 1V1 EN INGLÉS Y DUELOS DE MAESTRÍA
+Desafía a otros estudiantes en duelos rápidos de 7 rondas en vivo con Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell y MCQ:
+• Partida rápida o salas privadas: juega online o invita a tus amigos con un código de sala.
+• Siempre hay rival: compite contra un rival adaptativo controlado por ordenador si no hay nadie conectado y sube por 5 rangos (Recruit a Legend).
+• Mastery Duel vs AI (Vocabulary): vuelve a jugar niveles completados de Vocabulario en duelos sin conexión para ganar coronas y monedas.
+
+🎙️ PRÁCTICA DE CONVERSACIÓN Y PRONUNCIACIÓN
+Habla en voz alta con reconocimiento de voz (speech-to-text) y grabación. Compara tu grabación con el audio nativo para perfeccionar tu acento y cambia gratis entre voces de inglés británico (IELTS), estadounidense, australiano e indio.
+
+📖 PALABRAS DIARIAS Y BANCO DE PALABRAS
+Aprende Daily Words seleccionadas (con audio, definición y ejemplos) y repasa tu vocabulario en el Word Bank con repetición espaciada Leitner (Learning, Reviewing, Mastered).
+
+🦉 COMPAÑERO VOWL, SALA DE TROFEOS Y LIGAS SEMANALES
+• Colecciona 10 compañeros Vowl, cámbiales el nombre y equípales 14 accesorios en la Buddy Boutique
+• Gana XP, usa potenciadores 2x XP, abre Daily Mystery Chests, protege tu racha con Streak Freezes y sube en Ligas Semanales
+• Consulta tu XP semanal, dominio por categoría e insignias en Progress Dashboard y Trophy Room
+• Invita amigos desde el Referral Hub para ganar monedas extra y 1 día VIP
+
+🌍 TRADUCTOR SIN CONEXIÓN DE 58 IDIOMAS
+Traduce palabras y frases entre 58 idiomas en el traductor integrado o dentro de las lecciones; funciona sin conexión tras descargar un paquete de idioma.
+
+🌐 APP EN 18 IDIOMAS
+Interfaz en español, inglés, portugués, hindi, árabe (RTL), francés, alemán, japonés, coreano, chino, bengalí, tamil, telugu, maratí, gujarati, canarés, malayalam y ruso. (Todo el contenido de los juegos está en inglés.)
+• Temas Claro, Oscuro y OLED Medianoche
+
+VOWL PRO (OPCIONAL — SIN RENOVACIÓN AUTOMÁTICA)
+Juega gratis online con anuncios o consigue pases únicos semanales, mensuales o anuales (sin renovación automática ni cargos recurrentes) para quitar anuncios, desbloquear los 20,000 niveles al instante, jugar sin conexión sin límites, usar Pro Voice Studio (0.5x–1.5x y modo lento), Daily Words ilimitadas y 100 monedas diarias de regalo. También hay paquetes de monedas opcionales.
+
+¡Descarga Vowl y haz del inglés tu juego diario!`
+      },
+      "pt-BR": {
+        title: "Vowl: Aprenda Inglês Jogando",
+        short: "Fale inglês, gramática e vocab em 100 jogos! Duelos 1v1 e tradutor offline",
+        full: `Transforme sua prática diária de inglês em um jogo! O Vowl reúne 100 jogos interativos de inglês, 20.000 níveis progressivos, uma Arena 1v1 ao vivo e um tradutor offline de 58 idiomas em um só app—feito para jovens e adultos (13+) lerem, escreverem, ouvirem e falarem inglês com confiança.
+
+Pare de decorar regras chatas. Choque seu mascote Vowl em um desafio rápido de nivelamento e ganhe fluência em poucos minutos por dia.
+
+🎮 100 JOGOS DE INGLÊS • 20.000 NÍVEIS (9 CATEGORIAS)
+Avance por 200 níveis em cada jogo em 9 categorias, além de treinos diários guiados (Smart Focus, Daily Workout, Rapid Recall e Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): flashcards 3D, expressões (idioms), phrasal verbs, colocações, sinônimos e afixos
+• Grammar: tempos verbais, condicionais, orações, modais, preposições e correção de frases
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking e prática de diálogos
+• Listening: fala rápida, áudio para completar lacunas, inferência e associação de sons
+• Reading: leitura rápida, testes cloze, resumos e compreensão
+• Writing: e-mails, estrutura de redações, diário e montagem de frases
+• Accent: pares mínimos, sílaba tônica, fala conectada, entonação e shadowing
+• Roleplay: entrevistas de emprego, viagens, restaurantes, consultas médicas e emergências
+• Elite Mastery: ortografia rápida, idioms e criação de histórias
+
+⚔️ ARENA 1V1 EM INGLÊS E DUELOS DE MAESTRIA
+Desafie outros estudantes em duelos rápidos de 7 rodadas ao vivo com Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell e MCQ:
+• Partida rápida ou salas privadas: jogue online ou convide amigos com um código de sala.
+• Sempre há partida: enfrente um rival adaptativo controlado pelo computador se não houver ninguém online e suba por 5 ranques (Recruit a Legend).
+• Mastery Duel vs AI (Vocabulary): rejogue níveis concluídos de Vocabulário em duelos solo offline para ganhar coroas e moedas extras.
+
+🎙️ PRÁTICA DE FALA E PRONÚNCIA
+Fale em voz alta com reconhecimento de voz (speech-to-text) e gravação. Compare sua gravação com o áudio nativo para aprimorar a pronúncia e alterne grátis entre vozes de inglês americano, britânico (IELTS), australiano e indiano.
+
+📖 PALAVRAS DIÁRIAS E BANCO DE PALAVRAS
+Aprenda Daily Words selecionadas (com áudio, definições e exemplos) e revise seu vocabulário no Word Bank com repetição espaçada Leitner (Learning, Reviewing, Mastered).
+
+🦉 MASCOTE VOWL, SALA DE TROFÉUS E LIGAS SEMANAIS
+• Colecione 10 mascotes Vowl, renomeie seu parceiro e equipe 14 acessórios na Buddy Boutique
+• Ganhe XP, use bônus 2x XP, abra Daily Mystery Chests, proteja sua sequência com Streak Freezes e suba nas Ligas Semanais
+• Acompanhe seu XP semanal, domínio por categoria e medalhas no Progress Dashboard e Trophy Room
+• Convide amigos no Referral Hub para ganhar moedas extras e 1 dia de VIP
+
+🌍 TRADUTOR OFFLINE DE 58 IDIOMAS
+Traduza palavras e frases em 58 idiomas no tradutor integrado ou direto nas lições—funciona offline após baixar o pacote de idioma.
+
+🌐 APP EM 18 IDIOMAS
+Interface em português, inglês, espanhol, hindi, árabe (RTL), francês, alemão, japonês, coreano, chinês, bengali, tâmil, telugu, marata, gujarati, canarês, malaiala e russo. (Todo o conteúdo dos jogos é em inglês.)
+• Temas Claro, Escuro e OLED Meia-Noite
+
+VOWL PRO (OPCIONAL — SEM RENOVAÇÃO AUTOMÁTICA)
+Jogue grátis online com anúncios ou escolha passes avulsos semanais, mensais ou anuais (sem renovação automática nem cobranças recorrentes) para remover anúncios, liberar todos os 20.000 níveis na hora, jogar offline sem limites, usar Pro Voice Studio (0.5x–1.5x e modo lento), Daily Words ilimitadas e 100 moedas diárias de bônus. Pacotes de moedas opcionais também estão disponíveis.
+
+Baixe o Vowl e transforme o inglês no seu jogo diário!`
+      },
+      "ar": {
+        title: "Vowl: ألعاب تعلم الإنجليزية",
+        short: "تحدث الإنجليزية، القواعد والمفردات بـ100 لعبة! تحديات 1v1 ومترجم بدون إنترنت",
+        full: `حوّل ممارسة اللغة الإنجليزية اليومية إلى لعبة! يجمع Vowl بين 100 لعبة تفاعلية لتعلم الإنجليزية، و20,000 مستوى متدرج، وساحة تحديات 1v1 مباشرة، ومترجم بدون إنترنت يدعم 58 لغة في تطبيق واحد—مصمم للمراهقين والبالغين (13+) لتطوير القراءة والكتابة والاستماع والتحدث بثقة.
+
+توقف عن حفظ القواعد المملة. فقّس رفيقك Vowl في اختبار تحديد مستوى سريع وابنِ طلاقتك في دقائق يومياً.
+
+🎮 100 لعبة إنجليزية • 20,000 مستوى (9 فئات)
+تقدّم عبر 200 مستوى في كل لعبة ضمن 9 فئات مهارات، بالإضافة إلى تمارين يومية موجّهة (Smart Focus وDaily Workout وRapid Recall وSentence Lab):
+• المفردات (تعلّم ← تدريب ← إتقان): بطاقات ثلاثية الأبعاد، تعابير اصطلاحية، أفعال مركبة، متلازمات لفظية، مترادفات وبوادئ
+• القواعد: الأزمنة، الجمل الشرطية، الروابط، الأفعال المساعدة، حروف الجر وتصحيح الجمل
+• التحدث: Repeat Sentence وDaily Expressions وSituation Speaking وتدريبات الحوار
+• الاستماع: فك شيفرة الكلام السريع، إكمال الفراغات الصوتية، الاستنتاج ومطابقة الأصوات
+• القراءة: القراءة السريعة، اختبارات cloze، تلخيص الفقرات والفهم القرائي
+• الكتابة: صياغة البريد الإلكتروني، هيكلة المقالات، اليوميات وبناء الجمل
+• النطق واللكنة: Minimal Pairs، تشديد المقاطع، الكلام المتصل، النبرة والتظليل الصوتي
+• تمثيل الأدوار (Roleplay): مقابلات العمل، السفر، الطلب في المطاعم، زيارة الطبيب والطوارئ
+• إتقان النخبة (Elite Mastery): تحديات الإملاء السريع، مطابقة التعابير وبناء القصص
+
+⚔️ ساحة التحديات 1V1 ومباريات الإتقان
+نافس متعلمين آخرين في مواجهات سريعة من 7 جولات مباشرة تشمل Word Snap وType Duel وRapid Fire Judge وSentence Build وSpot the Error وSpeed Spell وMCQ:
+• مباراة سريعة أو غرف خاصة: واجه لاعبين عبر الإنترنت أو ادعُ أصدقاءك برمز الغرفة.
+• خصم جاهز دائماً: واجه خصماً ذكياً يتكيّف مع مستواك إذا لم يتوفر لاعب متصل، وارتقِ عبر 5 رتب (من Recruit إلى Legend).
+• Mastery Duel vs AI (المفردات): أعد لعب مستويات المفردات المكتملة في تحديات فردية بدون إنترنت لكسب التيجان والعملات الإضافية.
+
+🎙️ تدريب التحدث والنطق
+تحدث بصوت عالٍ مع التعرف الصوتي على الكلام (Speech-to-Text) وتسجيل الصوت. أعد تشغيل تسجيلك ومقارنته بالصوت الأصلي لتحسين النطق، وبدّل مجاناً بين أصوات الإنجليزية الأمريكية والبريطانية (IELTS) والأسترالية والهندية.
+
+📖 كلمات يومية وبنك الكلمات بالتكرار المتباعد
+تعلّم Daily Words مختارة يومياً (مع الصوت والتعريفات والأمثلة)، وراجع مفرداتك في Word Bank عبر مراحل التكرار المتباعد Leitner (Learning وReviewing وMastered).
+
+🦉 رفيق VOWL، غرفة الكؤوس والدوريات الأسبوعية
+• اجمع 10 رفقاء Vowl، غيّر أسماءهم، وجهّز 14 إكسسواراً في Buddy Boutique
+• اكسب نقاط XP، استخدم معززات 2x XP، افتح الصناديق اليومية، احمِ سلسلتك بـ Streak Freezes وتصدر الدوريات الأسبوعية
+• تابع XP الأسبوعي وإتقان الفئات والشارات في Progress Dashboard وTrophy Room
+• ادعُ أصدقاءك عبر Referral Hub لكسب عملات إضافية ومكافأة VIP ليوم واحد
+
+🌍 مترجم بدون إنترنت بـ 58 لغة
+ترجم الكلمات والعبارات بين 58 لغة داخل المترجم المدمج أو مباشرة أثناء الدروس—يعمل بدون إنترنت بعد تنزيل حزمة اللغة.
+
+🌐 استخدم التطبيق بـ 18 لغة (مع دعم كامل للعربية RTL)
+واجهة التطبيق متوفرة بالعربية (RTL)، الإنجليزية، الهندية، الإسبانية، البرتغالية، الفرنسية، الألمانية، اليابانية، الكورية، الصينية، البنغالية، التاميلية، التيلوغو، الماراثية، الغوجاراتية، الكانادا، المالايالامية والروسية. (جميع الألعاب باللغة الإنجليزية.)
+• ثيمات الفاتح والداكن وOLED منتصف الليل
+
+VOWL PRO (اختياري — بدون تجديد تلقائي)
+العب مجاناً عبر الإنترنت مع إعلانات، أو قم بالترقية بباقات دفع لمرة واحدة أسبوعية أو شهرية أو سنوية (بدون تجديد تلقائي أو رسوم متكررة) لإزالة الإعلانات، فتح جميع الـ 20,000 مستوى فوراً، لعب غير محدود بدون إنترنت، تحكم بسرعة الصوت في Pro Voice Studio (0.5x–1.5x والوضع البطيء)، Daily Words غير محدودة و100 عملة يومية إضافية. تتوفر أيضاً حزم عملات اختيارية داخل التطبيق.
+
+حمّل Vowl واجعل ممارسة الإنجليزية لعبتك اليومية!`
+      },
+      "id": {
+        title: "Vowl: Belajar Bahasa Inggris",
+        short: "Speaking, grammar & kosakata di 100 game! Duel 1v1 & penerjemah offline",
+        full: `Ubah latihan bahasa Inggris harianmu menjadi permainan seru! Vowl menghadirkan 100 game interaktif bahasa Inggris, 20.000 level bertahap, Arena duel 1v1 langsung, dan penerjemah offline 58 bahasa (termasuk Indonesia) dalam satu aplikasi—untuk pelajar remaja dan dewasa (13+) agar lancar membaca, menulis, mendengar, dan berbicara bahasa Inggris.
+
+Berhenti menghafal aturan membosankan. Tetaskan buddy Vowl milikmu di tantangan penempatan singkat dan bangun kefasihan dalam beberapa menit sehari.
+
+🎮 100 GAME BAHASA INGGRIS • 20.000 LEVEL (9 KATEGORI)
+Selesaikan 200 level di setiap game pada 9 kategori keahlian, plus latihan harian terpandu (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): flashcard 3D, idiom, phrasal verb, kolokasi, sinonim & imbuhan
+• Grammar: tenses, kalimat pengandaian, klausa, modal, preposisi & perbaikan kalimat
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking & dialog
+• Listening: bicara cepat, isi bagian kosong audio, inferensi & pencocokan suara
+• Reading: baca cepat, tes cloze, ringkasan paragraf & pemahaman
+• Writing: email, struktur esai, jurnal harian & menyusun kalimat
+• Accent: minimal pairs, penekanan suku kata, ucapan tersambung, intonasi & shadowing
+• Roleplay: wawancara kerja, perjalanan, restoran, konsultasi dokter & darurat
+• Elite Mastery: mengeja cepat, idiom match & menyusun cerita
+
+⚔️ ARENA INGGRIS 1V1 & MASTERY DUEL
+Tantang pemain lain di duel cepat 7 ronde langsung dengan Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, dan MCQ:
+• Quick Match atau Ruang Privat: Duel lawan pemain online atau undang teman dengan kode ruang.
+• Selalu Ada Lawan: Hadapi rival komputer adaptif jika belum ada pemain online, dan naikkan 5 peringkat Arena (Recruit ke Legend).
+• Mastery Duel vs AI (Vocabulary): Ulangi level Kosakata yang selesai dalam duel solo offline untuk mahkota dan koin bonus.
+
+🎙️ LATIHAN SPEAKING & PELAFALAN
+Berbicara lantang dengan pengenalan suara (speech-to-text) dan rekaman suara. Putar ulang rekamanmu dibandingkan audio penutur asli untuk mengasah pelafalan, dan pilih gratis suara Inggris Amerika, Inggris (IELTS), Australia, atau India.
+
+📖 DAILY WORDS & WORD BANK SPACED-REPETITION
+Pelajari Daily Words pilihan (audio, arti & contoh) dan ulangi kosakata di Word Bank dengan sistem Leitner spaced-repetition (Learning, Reviewing, Mastered).
+
+🦉 BUDDY VOWL, TROPHY ROOM & LIGA MINGGUAN
+• Koleksi 10 maskot Vowl, beri nama, dan pasang 14 aksesori di Buddy Boutique
+• Kumpulkan XP, pakai booster 2x XP, buka Daily Mystery Chests, lindungi streak dengan Streak Freeze & naik di Liga Mingguan
+• Pantau tren XP mingguan, penguasaan kategori & lencana di Progress Dashboard dan Trophy Room
+• Undang teman di Referral Hub untuk koin bonus & hadiah VIP 1 hari
+
+🌍 PENERJEMAH OFFLINE 58 BAHASA (TERMASUK INDONESIA)
+Terjemahkan kata dan frasa antar 58 bahasa—termasuk bahasa Indonesia—di penerjemah bawaan atau langsung di pelajaran; bekerja offline setelah paket bahasa diunduh.
+
+🌐 ANTARMUKA APLIKASI DALAM 18 BAHASA
+Menu aplikasi tersedia dalam 18 bahasa (Inggris, Hindi, Spanyol, Portugis, Arab RTL, Prancis, Jerman, Jepang, Korea, Mandarin, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam & Rusia), sedangkan penerjemah mendukung bahasa Indonesia. (Konten game berbahasa Inggris.)
+• Tema Light, Dark & OLED Midnight
+
+VOWL PRO (OPSIONAL — TANPA PERPANJANGAN OTOMATIS)
+Main gratis online dengan iklan, atau pilih paket sekali bayar mingguan, bulanan, atau tahunan (tanpa perpanjangan otomatis/tagihan berulang) untuk hapus iklan, buka semua 20.000 level seketika, main offline tanpa batas, Pro Voice Studio (0.5x–1.5x & mode lambat), Daily Words tanpa batas & 100 koin harian. Paket koin opsional juga tersedia.
+
+Unduh Vowl dan jadikan latihan bahasa Inggris game harianmu!`
+      },
+      "vi": {
+        title: "Vowl: Học Tiếng Anh Qua Game",
+        short: "Luyện nói, ngữ pháp & từ vựng qua 100 game! Đấu 1v1 & dịch ngoại tuyến",
+        full: `Biến việc luyện tiếng Anh mỗi ngày thành trò chơi thú vị! Vowl mang đến 100 trò chơi tương tác tiếng Anh, 20.000 cấp độ tăng dần, Đấu trường 1v1 trực tiếp và trình dịch ngoại tuyến 58 ngôn ngữ (gồm tiếng Việt) trong một ứng dụng—dành cho thanh thiếu niên và người lớn (13+) muốn đọc, viết, nghe và nói tiếng Anh tự tin.
+
+Ngừng học vẹt quy tắc nhàm chán. Ấp thú cưng Vowl của riêng bạn qua thử thách xếp lớp nhanh và rèn sự trôi chảy chỉ trong vài phút mỗi ngày.
+
+🎮 100 TRÒ CHƠI TIẾNG ANH • 20.000 CẤP ĐỘ (9 CHỦ ĐỀ)
+Chinh phục 200 cấp độ ở mỗi trò chơi thuộc 9 kỹ năng, cùng 4 bài luyện hàng ngày (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Từ vựng (Learn → Practice → Mastery): thẻ học 3D, thành ngữ, cụm động từ, kết hợp từ, từ đồng nghĩa & tiền/hậu tố
+• Ngữ pháp: thì, câu điều kiện, mệnh đề, động từ khuyết thiếu, giới từ & sửa lỗi câu
+• Luyện nói: Repeat Sentence, Daily Expressions, Situation Speaking & hội thoại
+• Luyện nghe: giải mã lời nói nhanh, điền vào chỗ trống qua âm thanh, suy luận & ghép âm
+• Luyện đọc: đọc nhanh, bài kiểm tra cloze, tóm tắt đoạn văn & đọc hiểu
+• Luyện viết: viết email, bố cục bài luận, nhật ký & ghép câu
+• Phát âm & Giọng điệu: cặp âm tối thiểu, trọng âm từ, nối âm, ngữ điệu & shadowing
+• Nhập vai (Roleplay): phỏng vấn việc làm, du lịch, gọi món nhà hàng, khám bác sĩ & khẩn cấp
+• Elite Mastery: đánh vần tốc độ, ghép thành ngữ & xây dựng câu chuyện
+
+⚔️ ĐẤU TRƯỜNG TIẾNG ANH 1V1 & MASTERY DUEL
+Thách đấu người học khác trong trận 7 vòng trực tiếp đầy kịch tính với Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell và MCQ:
+• Ghép nhanh hoặc Phòng riêng: Đấu với người chơi online hoặc mời bạn bè bằng mã phòng.
+• Luôn có đối thủ sẵn sàng: Gặp đối thủ máy thích ứng nếu chưa có ai online và leo 5 hạng Arena (Recruit đến Legend).
+• Mastery Duel vs AI (Từ vựng): Chơi lại các cấp độ Từ vựng đã hoàn thành ở chế độ đấu đơn ngoại tuyến để nhận vương miện và xu thưởng.
+
+🎙️ LUYỆN NÓI & PHÁT ÂM CHUẨN
+Nói to rõ với nhận diện giọng nói (speech-to-text) và ghi âm giọng nói. Nghe lại bản ghi âm đối chiếu với âm thanh bản ngữ để cải thiện phát âm, đồng thời chuyển đổi miễn phí giữa giọng Anh-Mỹ, Anh-Anh (IELTS), Anh-Úc và Anh-Ấn.
+
+📖 TỪ VỰNG HÀNG NGÀY & WORD BANK LẶP LẠI NGẮT QUÃNG
+Học Daily Words chọn lọc (kèm âm thanh, định nghĩa & ví dụ) và ôn tập trong Word Bank theo phương pháp lặp lại ngắt quãng Leitner (Learning, Reviewing, Mastered).
+
+🦉 THÚ CƯNG VOWL, PHÒNG CÚP & BẢNG XẾP HẠNG TUẦN
+• Sưu tầm 10 linh vật Vowl, đặt tên riêng và trang bị 14 phụ kiện tại Buddy Boutique
+• Kiếm XP, dùng tăng tốc 2x XP, mở rương Daily Mystery Chests, giữ chuỗi ngày bằng Streak Freeze và leo hạng Weekly Leagues
+• Theo dõi biểu đồ XP tuần, mức thành thạo từng kỹ năng và huy hiệu trong Progress Dashboard & Trophy Room
+• Mời bạn bè tại Referral Hub để nhận xu thưởng và gói VIP 1 ngày
+
+🌍 TRÌNH DỊCH NGOẠI TUYẾN 58 NGÔN NGỮ (CÓ TIẾNG VIỆT)
+Dịch từ và cụm từ giữa 58 ngôn ngữ—bao gồm tiếng Việt—ngay trong trình dịch tích hợp hoặc trực tiếp trong bài học; dùng ngoại tuyến sau khi tải gói ngôn ngữ.
+
+🌐 GIAO DIỆN 18 NGÔN NGỮ
+Giao diện ứng dụng hỗ trợ 18 ngôn ngữ (Anh, Hindi, Tây Ban Nha, Bồ Đào Nha, Ả Rập RTL, Pháp, Đức, Nhật, Hàn, Trung, Bengal, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam & Nga), còn trình dịch ngoại tuyến hỗ trợ tiếng Việt. (Nội dung game bằng tiếng Anh.)
+• Giao diện Light, Dark & OLED Midnight
+
+VOWL PRO (TÙY CHỌN — KHÔNG TỰ ĐỘNG GIA HẠN)
+Chơi miễn phí trực tuyến có quảng cáo, hoặc nâng cấp bằng gói trả một lần theo tuần, tháng hoặc năm (không tự động gia hạn hay trừ tiền định kỳ) để bỏ quảng cáo, mở khóa ngay 20.000 cấp độ, chơi ngoại tuyến không giới hạn, Pro Voice Studio (0.5x–1.5x & chế độ chậm), Daily Words không giới hạn và 100 xu thưởng mỗi ngày. Có tùy chọn mua thêm gói xu trong ứng dụng.
+
+Tải Vowl ngay và biến việc luyện tiếng Anh thành trò chơi mỗi ngày!`
+      },
+      "bn-BD": {
+        title: "Vowl: ইংরেজি শেখার গেমস",
+        short: "১০০ গেমে ইংরেজি বলা, গ্রামার ও ভোকাবুলারি শিখুন! 1v1 ডুয়েল ও অফলাইন অনুবাদক",
+        full: `খেলাধুলার মাধ্যমে প্রতিদিন ইংরেজি শেখাকে মজার করে তুলুন! Vowl একটি অ্যাপেই নিয়ে এসেছে ১০০টি ইন্টারেক্টিভ ইংরেজি গেম, ২০,০০০টি ধাপে ধাপে সাজানো লেভেল, লাইভ 1v1 ইংরেজি অ্যারেনা এবং ৫৮টি ভাষার অফলাইন ট্রান্সলেটর—যাতে কিশোর ও প্রাপ্তবয়স্ক শিক্ষার্থীরা (১৩+) আত্মবিশ্বাসের সাথে ইংরেজি পড়া, লেখা, শোনা এবং বলা শিখতে পারে।
+
+একঘেয়ে গ্রামার মুখস্থ করা বন্ধ করুন। একটি ছোট প্লেসমেন্ট চ্যালেঞ্জে আপনার Vowl স্টাডি বাডি হ্যাচ করুন এবং দিনে মাত্র কয়েক মিনিটে ইংরেজিতে সাবলীল হয়ে উঠুন।
+
+🎮 ১০০টি ইংরেজি গেম • ২০,০০০ লেভেল (৯টি ক্যাটাগরি)
+৯টি স্কিল ক্যাটাগরির প্রতিটি গেমে ২০০টি করে লেভেল খেলুন, সাথে প্রতিদিন গাইডেড ওয়ার্কআউট (Smart Focus, Daily Workout, Rapid Recall ও Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): থ্রিডি ফ্ল্যাশকার্ড, ইডিয়ম, ফ্রেজাল ভার্ব, কলোকেশন, সমার্থক শব্দ ও অ্যাফিক্স
+• Grammar: টেন্স, কন্ডিশনাল, ক্লজ, মডাল, প্রিপোজিশন ও বাক্য সংশোধন
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking ও সংলাপ অনুশীলন
+• Listening: দ্রুত কথার ডিকোডার, অডিও শূন্যস্থান পূরণ, অনুমান ও শব্দ মেলানো
+• Reading: দ্রুত পড়া, ক্লোজ টেস্ট, অনুচ্ছেদ সারাংশ ও বোধগম্যতা
+• Writing: ইমেইল লেখা, প্রবন্ধ গঠন, দৈনিক জার্নাল ও বাক্য তৈরি
+• Accent: মিনিমাল পেয়ারস, সিলেবল স্ট্রেস, কানেক্টেড স্পিচ, পিচ ও শ্যাডোয়িং
+• Roleplay: চাকরির ইন্টারভিউ, ভ্রমণ, রেস্তোরাঁর অর্ডার, ডাক্তার দেখানো ও জরুরি অবস্থা
+• Elite Mastery: দ্রুত বানান চ্যালেঞ্জ, ইডিয়ম ম্যাচ ও গল্প তৈরি
+
+⚔️ 1V1 ইংরেজি অ্যারেনা ও মাস্টারি ডুয়েল
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell ও MCQ রাউন্ড নিয়ে দ্রুতগতির ৭-রাউন্ডের লাইভ ডুয়েলে অন্য শিক্ষার্থীদের সাথে প্রতিদ্বন্দ্বিতা করুন:
+• কুইক ম্যাচ বা প্রাইভেট রুম: অনলাইন খেলোয়াড়দের সাথে খেলুন বা রুম কোড দিয়ে বন্ধুদের আমন্ত্রণ জানান।
+• সবসময় প্রতিপক্ষ প্রস্তুত: কেউ অনলাইনে না থাকলে অ্যাডাপ্টিভ কম্পিউটার প্রতিদ্বন্দ্বীর সাথে খেলুন এবং ৫টি অ্যারেনা র‍্যাঙ্কে (Recruit থেকে Legend) উপরে উঠুন।
+• Mastery Duel vs AI (Vocabulary): মুকুট ও বোনাস কয়েন জিততে সম্পূর্ণ করা Vocabulary লেভেলে একক অফলাইন ডুয়েল খেলুন।
+
+🎙️ স্পোকেন ইংলিশ ও উচ্চারণ অনুশীলন
+স্পিচ-টু-টেক্সট ভয়েস রিকগনিশন ও ভয়েস রেকর্ডিং দিয়ে জোরে কথা বলে অনুশীলন করুন। উচ্চারণ উন্নত করতে নেটিভ অডিওর সাথে আপনার রেকর্ডিং শুনে মিলিয়ে দেখুন এবং বিনামূল্যে American, British (IELTS), Australian ও Indian English ভয়েস বেছে নিন।
+
+📖 ডেইলি ওয়ার্ডস ও স্পেসড-রিপিটিশন ওয়ার্ড ব্যাংক
+অডিও, অর্থ ও উদাহরণসহ Daily Words শিখুন এবং Leitner স্পেসড-রিপিটিশন ধাপ (Learning, Reviewing, Mastered) ব্যবহার করে Word Bank-এ শব্দগুলো রিভিউ করুন।
+
+🦉 স্টাডি বাডি, ট্রফি রুম ও সাপ্তাহিক লিগ
+• Buddy Boutique-এ ১০টি Vowl ম্যাসকট বাডি সংগ্রহ করুন, নাম দিন এবং ১৪টি অ্যাক্সেসরি পরান
+• XP অর্জন করুন, 2x XP বুস্টার ব্যবহার করুন, Daily Mystery Chests খুলুন, Streak Freeze দিয়ে স্ট্রিক রক্ষা করুন এবং সাপ্তাহিক লিগে উঠুন
+• Progress Dashboard ও Trophy Room-এ সাপ্তাহিক XP, ক্যাটাগরি দক্ষতা ও অর্জিত ব্যাজ দেখুন
+• Referral Hub-এ বন্ধুদের আমন্ত্রণ জানিয়ে বোনাস কয়েন ও ১ দিনের VIP পুরস্কার পান
+
+🌍 ৫৮টি ভাষার অফলাইন ট্রান্সলেটর (বাংলাসহ)
+বিল্ট-ইন ট্রান্সলেটরে বা সরাসরি লেসনের ভেতরে বাংলাসহ ৫৮টি ভাষায় শব্দ ও বাক্য অনুবাদ করুন—ল্যাঙ্গুয়েজ প্যাক ডাউনলোড করলে অফলাইনেও কাজ করে।
+
+🌐 ১৮টি ভাষায় অ্যাপ ইন্টারফেস
+অ্যাপটি বাংলা, ইংরেজি, হিন্দি, স্প্যানিশ, পর্তুগিজ, আরবি (RTL), ফরাসি, জার্মান, জাপানি, কোরিয়ান, চাইনিজ, তামিল, তেলুগু, মারাঠি, গুজরাটি, কন্নড়, মালয়ালম ও রাশিয়ান ভাষায় ব্যবহার করুন। (সব গেম কনটেন্ট ইংরেজিতে।)
+• পরিচ্ছন্ন Light, Dark ও OLED Midnight থিম
+
+VOWL PRO (ঐচ্ছিক — কোনো অটো-রিনিউয়াল নেই)
+বিজ্ঞাপনসহ অনলাইনে বিনামূল্যে খেলুন, অথবা বিজ্ঞাপন সরাতে, সাথে সাথে ২০,০০০ লেভেল আনলক করতে, আনলিমিটেড অফলাইন প্লে, Pro Voice Studio স্পিড কন্ট্রোল (0.5x–1.5x ও Slow Mode), আনলিমিটেড Daily Words এবং প্রতিদিন ১০০ বোনাস কয়েন পেতে এককালীন সাপ্তাহিক, মাসিক বা বার্ষিক পাস নিন (কোনো অটো-রিনিউয়াল বা পুনরাবৃত্ত চার্জ নেই)। অ্যাপে ঐচ্ছিক কয়েন প্যাকও রয়েছে।
+
+আজই Vowl ডাউনলোড করুন এবং ইংরেজি চর্চাকে প্রতিদিনের খেলা বানান!`
+      },
+      "ta-IN": {
+        title: "Vowl: ஆங்கிலம் கற்கும் கேம்ஸ்",
+        short: "100 கேம்களில் ஆங்கிலம், இலக்கணம் & சொற்கள் கற்க! 1v1 போட்டி & மொழிபெயர்ப்பாளர்",
+        full: `விளையாட்டாகவே தினமும் ஆங்கிலம் கற்றுக்கொள்ளுங்கள்! Vowl ஒரே செயலியில் 100 ஆங்கிலக் கற்றல் கேம்கள், 20,000 நிலைகள், நேரலை 1v1 ஆங்கில அரங்கம் மற்றும் 58 மொழிகளின் ஆஃப்லைன் மொழிபெயர்ப்பாளரைத் தருகிறது—பதின்ம வயதினர் மற்றும் பெரியவர்கள் (13+) தன்னம்பிக்கையுடன் ஆங்கிலம் படிக்க, எழுத, கேட்க மற்றும் பேச உருவாக்கப்பட்டது.
+
+சலிப்பூட்டும் இலக்கண மனப்பாடம் வேண்டாம். சிறிய நிலைச் சோதனையில் உங்கள் Vowl நண்பரைத் திறந்து, தினமும் சில நிமிடங்களில் சரளமாகப் பேசுங்கள்.
+
+🎮 100 ஆங்கில கேம்கள் • 20,000 நிலைகள் (9 பிரிவுகள்)
+9 திறன் பிரிவுகளில் ஒவ்வொரு கேமிலும் 200 நிலைகள் உள்ளன; கூடவே தினசரி பயிற்சிகள் (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D ஃபிளாஷ்கார்டுகள், idioms, phrasal verbs, collocations, ஒத்த சொற்கள் & affixes
+• Grammar: காலங்கள், நிபந்தனைகள், clauses, modals, prepositions & வாக்கியத் திருத்தம்
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking & உரையாடல்
+• Listening: வேகப் பேச்சு புரிதல், ஆடியோ கோடிட்ட இடங்கள், அனுமானம் & ஒலி பொருத்தம்
+• Reading: வேக வாசிப்பு, cloze தேர்வுகள், பத்திச் சுருக்கம் & புரிந்துணர்வு
+• Writing: மின்னஞ்சல், கட்டுரை அமைப்பு, தினசரி நாட்குறிப்பு & வாக்கிய உருவாக்கம்
+• Accent: minimal pairs, அசை அழுத்தம், இணைந்த பேச்சு, தொனி & shadowing
+• Roleplay: நேர்முகத் தேர்வு, பயணம், உணவகம், மருத்துவ ஆலோசனை & அவசர நிலை
+• Elite Mastery: வேக எழுத்துக்கூட்டல், idiom இணைப்பு & கதை உருவாக்கம்
+
+⚔️ 1V1 ஆங்கில அரங்கம் & Mastery Duel
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell மற்றும் MCQ கொண்ட 7-சுற்று நேரலைப் போட்டிகளில் மோதுங்கள்:
+• Quick Match அல்லது தனியார் அறை: ஆன்லைன் வீரர்களுடன் ஆடுங்கள் அல்லது அறைக் குறியீட்டால் நண்பர்களை அழையுங்கள்.
+• எப்போதும் போட்டி தயார்: ஆன்லைன் வீரர் இல்லாவிட்டால் கணினிப் போட்டியாளருடன் ஆடி, 5 Arena நிலைகளில் (Recruit–Legend) உயருங்கள்.
+• Mastery Duel vs AI (Vocabulary): முடித்த Vocabulary நிலைகளை ஆஃப்லைனில் மீண்டும் ஆடி கிரீடங்களும் நாணயங்களும் வெல்லுங்கள்.
+
+🎙️ ஆங்கிலப் பேச்சு & உச்சரிப்பு
+பேச்சு-உரை (speech-to-text) மற்றும் குரல் பதிவு மூலம் சத்தமாகப் பேசிப் பழகுங்கள். உங்கள் பதிவை இயல்பான குரலுடன் ஒப்பிட்டுக் கேளுங்கள்; American, British (IELTS), Australian & Indian English குரல்களை இலவசமாகத் தேர்வுசெய்யுங்கள்.
+
+📖 Daily Words & Word Bank
+ஒலி, பொருள் & எடுத்துக்காட்டுகளுடன் Daily Words கற்று, Leitner spaced-repetition (Learning, Reviewing, Mastered) மூலம் Word Bank-இல் மீள்பார்வை செய்யுங்கள்.
+
+🦉 Vowl நண்பன், Trophy Room & வாராந்திர லீக்
+• Buddy Boutique-இல் 10 Vowl நண்பர்களைப் பெற்று, பெயர் சூட்டி, 14 அணிகலன்களை அணியுங்கள்
+• XP, 2x XP பூஸ்டர், Daily Mystery Chests, Streak Freeze பெற்று Weekly Leagues-இல் உயருங்கள்
+• Progress Dashboard & Trophy Room-இல் வாராந்திர XP, பிரிவுத் தேர்ச்சி & பதக்கங்களைப் பாருங்கள்
+• Referral Hub வழியே நண்பர்களை அழைத்து போனஸ் நாணயங்கள் & 1-நாள் VIP பெறுங்கள்
+
+🌍 58 மொழிகள் ஆஃப்லைன் மொழிபெயர்ப்பாளர் (தமிழ் உட்பட)
+தமிழ் உட்பட 58 மொழிகளில் உள்ளமைந்த மொழிபெயர்ப்பாளரிலோ பாடத்திலோ மொழிபெயருங்கள்—மொழித் தொகுப்பைப் பதிவிறக்கிய பின் ஆஃப்லைனிலும் இயங்கும்.
+
+🌐 18 மொழிகளில் செயலி முகப்பு
+தமிழ், ஆங்கிலம், இந்தி, மலையாளம், தெலுங்கு, கன்னடம், வங்காளம், மராத்தி, குஜராத்தி, ஸ்பானிஷ், போர்த்துகீசியம், அரபிக் (RTL), பிரெஞ்சு, ஜெர்மன், ஜப்பானியம், கொரியன், சீனம் & ரஷ்யன் மொழிகளில் முகப்பு உள்ளது. (கேம்கள் ஆங்கிலத்தில் இருக்கும்.)
+• Light, Dark & OLED Midnight தீம்கள்
+
+VOWL PRO (விருப்பத்தேர்வு — தானியங்கி புதுப்பிப்பு இல்லை)
+விளம்பரங்களுடன் இலவசமாக ஆடுங்கள்; அல்லது விளம்பரங்கள் நீக்க, 20,000 நிலைகளையும் திறக்க, வரம்பற்ற ஆஃப்லைன் விளையாட்டு, Pro Voice Studio (0.5x–1.5x & மெதுவான முறை), வரம்பற்ற Daily Words & தினம் 100 போனஸ் நாணயங்களுக்கு வார/மாத/ஆண்டு ஒருமுறை கட்டணப் பாஸ் பெறுங்கள் (தானியங்கி புதுப்பிப்பு இல்லை). விருப்ப நாணயப் பொதிகளும் உள்ளன.
+
+இன்றே Vowl பதிவிறக்கி ஆங்கிலப் பயிற்சியைத் தினசரி விளையாட்டாக்குங்கள்!`
+      },
+      "te-IN": {
+        title: "Vowl: ఇంగ్లీష్ నేర్చుకోండి",
+        short: "100 గేమ్స్‌తో ఇంగ్లీష్, గ్రామర్ & పదాలు నేర్చుకోండి! 1v1 పోటీ & ట్రాన్స్‌లేటర్",
+        full: `ఆటలాడుతూనే రోజూ ఇంగ్లీష్ మాట్లాడటం నేర్చుకోండి! Vowl ఒకే యాప్‌లో 100 ఇంటరాక్టివ్ ఇంగ్లీష్ గేమ్స్, 20,000 స్థాయిలు, లైవ్ 1v1 ఇంగ్లీష్ అరేనా మరియు 58 భాషల ఆఫ్‌లైన్ ట్రాన్స్‌లేటర్‌ను అందిస్తుంది—టీనేజర్లు మరియు పెద్దలు (13+) ఆత్మవిశ్వాసంతో ఇంగ్లీష్ చదవడానికి, రాయడానికి, వినడానికి మరియు మాట్లాడటానికి రూపొందించబడింది.
+
+విసుగు పుట్టించే గ్రామర్ బట్టీ పట్టడం ఆపండి. చిన్న ప్లేస్‌మెంట్ ఛాలెంజ్‌లో మీ Vowl స్టడీ బడ్డీని హాచ్ చేసి, రోజుకు కొద్ది నిమిషాల్లోనే ఇంగ్లీష్ ఫ్లూయెన్సీ పెంచుకోండి.
+
+🎮 100 ఇంగ్లీష్ గేమ్స్ • 20,000 లెవెల్స్ (9 విభాగాలు)
+9 స్కిల్ విభాగాలలో ప్రతి గేమ్‌లో 200 లెవెల్స్ ఆడండి, అలాగే రోజువారీ గైడెడ్ వర్కౌట్స్ (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D ఫ్లాష్‌కార్డ్‌లు, idioms, phrasal verbs, collocations, పర్యాయపదాలు & affixes
+• Grammar: టెన్సెస్, కండిషనల్స్, clauses, modals, prepositions & వాక్య సవరణ
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking & సంభాషణ ప్రాక్టీస్
+• Listening: వేగవంతమైన మాటల డీకోడర్, ఆడియో ఖాళీలు పూరించడం, ఊహ & శబ్ద జతపరచడం
+• Reading: వేగంగా చదవడం, cloze టెస్ట్‌లు, పేరా సారాంశం & అవగాహన
+• Writing: ఈమెయిల్ రాయడం, వ్యాస నిర్మాణం, డైలీ జర్నల్ & వాక్య నిర్మాణం
+• Accent: minimal pairs, అక్షర ఒత్తిడి, కనెక్టెడ్ స్పీచ్, స్వరం & shadowing
+• Roleplay: జాబ్ ఇంటర్వ్యూలు, ప్రయాణం, రెస్టారెంట్ ఆర్డర్, డాక్టర్ సందర్శన & అత్యవసర పరిస్థితులు
+• Elite Mastery: స్పీడ్ స్పెల్లింగ్, idiom మ్యాచ్ & కథ నిర్మాణం
+
+⚔️ 1V1 ఇంగ్లీష్ అరేనా & Mastery Duel
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell మరియు MCQ రౌండ్‌లతో 7-రౌండ్ల లైవ్ డ్యూయల్స్‌లో పోటీపడండి:
+• Quick Match లేదా ప్రైవేట్ రూమ్: ఆన్‌లైన్ ప్లేయర్స్‌తో ఆడండి లేదా రూమ్ కోడ్‌తో స్నేహితులను ఆహ్వానించండి.
+• ఎప్పుడూ మ్యాచ్ సిద్ధం: ఎవరూ ఆన్‌లైన్‌లో లేకపోతే అడాప్టివ్ కంప్యూటర్ ప్రత్యర్థితో ఆడి, 5 అరేనా ర్యాంకులు (Recruit నుండి Legend) ఎక్కండి.
+• Mastery Duel vs AI (Vocabulary): పూర్తి చేసిన Vocabulary లెవెల్స్‌ను ఆఫ్‌లైన్ సోలో డ్యూయల్స్‌లో మళ్లీ ఆడి క్రౌన్స్ & బోనస్ కాయిన్స్ గెలవండి.
+
+🎙️ ఇంగ్లీష్ స్పీకింగ్ & ఉచ్చారణ ప్రాక్టీస్
+స్పీచ్-టు-టెక్స్ట్ వాయిస్ రికగ్నిషన్ మరియు వాయిస్ రికార్డింగ్‌తో గట్టిగా మాట్లాడి సాధన చేయండి. మీ రికార్డింగ్‌ను నేటివ్ ఆడియోతో పోల్చి విని ఉచ్చారణను మెరుగుపరచండి; American, British (IELTS), Australian మరియు Indian English వాయిస్‌లను ఉచితంగా మార్చుకోండి.
+
+📖 Daily Words & Word Bank
+ఆడియో, అర్థాలు & ఉదాహరణలతో Daily Words నేర్చుకోండి; Leitner spaced-repetition దశలతో (Learning, Reviewing, Mastered) Word Bank‌లో పునశ్చరణ చేయండి.
+
+🦉 Vowl బడ్డీ, Trophy Room & వీక్లీ లీగ్స్
+• Buddy Boutique‌లో 10 Vowl మస్కట్ బడ్డీలను పొందండి, పేరు పెట్టండి, 14 యాక్సెసరీలు ధరింపజేయండి
+• XP సంపాదించండి, 2x XP బూస్టర్లు వాడండి, Daily Mystery Chests తెరవండి, Streak Freezeతో స్ట్రీక్ కాపాడుకోండి & Weekly Leagues‌లో ఎదగండి
+• Progress Dashboard & Trophy Room‌లో వీక్లీ XP ట్రెండ్స్, విభాగ నైపుణ్యం & బ్యాడ్జ్‌లు చూడండి
+• Referral Hubలో స్నేహితులను ఆహ్వానించి బోనస్ కాయిన్స్ & 1-రోజు VIP పొందండి
+
+🌍 58 భాషల ఆఫ్‌లైన్ ట్రాన్స్‌లేటర్ (తెలుగుతో సహా)
+తెలుగుతో సహా 58 భాషలలో అంతర్నిర్మిత ట్రాన్స్‌లేటర్‌లో లేదా నేరుగా పాఠాల్లోనే పదాలు, వాక్యాలను అనువదించండి—లాంగ్వేజ్ ప్యాక్ డౌన్‌లోడ్ చేసిన తర్వాత ఆఫ్‌లైన్‌లోనూ పనిచేస్తుంది.
+
+🌐 18 భాషల్లో యాప్ ఇంటర్‌ఫేస్
+తెలుగు, ఇంగ్లీష్, హిందీ, తమిళం, మలయాళం, కన్నడ, బెంగాలీ, మరాఠీ, గుజరాతీ, స్పానిష్, పోర్చుగీస్, అరబిక్ (RTL), ఫ్రెంచ్, జర్మన్, జపనీస్, కొరియన్, చైనీస్ & రష్యన్ భాషల్లో యాప్ వాడండి. (గేమ్స్ ఇంగ్లీష్‌లో ఉంటాయి.)
+• Light, Dark & OLED Midnight థీమ్స్
+
+VOWL PRO (ఐచ్ఛికం — ఆటో-రెన్యూవల్ లేదు)
+యాడ్స్‌తో ఆన్‌లైన్‌లో ఉచితంగా ఆడండి; లేదా యాడ్స్ తొలగించడానికి, 20,000 లెవెల్స్ వెంటనే అన్‌లాక్ చేయడానికి, అపరిమిత ఆఫ్‌లైన్ ప్లే, Pro Voice Studio స్పీడ్ కంట్రోల్స్ (0.5x–1.5x & స్లో మోడ్), అపరిమిత Daily Words & రోజుకు 100 బోనస్ కాయిన్స్ కోసం వన్-టైమ్ వీక్లీ, మంత్లీ లేదా ఇయర్లీ పాస్‌లు తీసుకోండి (ఆటో-రెన్యూవల్ లేదా పునరావృత ఛార్జీలు లేవు). ఐచ్ఛిక కాయిన్ ప్యాక్‌లు కూడా ఉన్నాయి.
+
+ఈరోజే Vowl డౌన్‌లోడ్ చేసి ఇంగ్లీష్ ప్రాక్టీస్‌ను రోజూవారీ ఆటగా మార్చుకోండి!`
+      },
+      "mr-IN": {
+        title: "Vowl: इंग्रजी शिकण्याचे गेम्स",
+        short: "100 गेम्समध्ये इंग्रजी बोलणे, ग्रामर व शब्द शिका! 1v1 ड्युएल व ट्रान्सलेटर",
+        full: `खेळता-खेळता रोज इंग्रजी बोलणे शिका! Vowl एकाच अ‍ॅपमध्ये 100 इंटरअ‍ॅक्टिव्ह इंग्रजी गेम्स, 20,000 लेव्हल्स, लाइव्ह 1v1 इंग्रजी अ‍ॅरिना आणि 58 भाषांचा ऑफलाइन ट्रान्सलेटर देते—जेणेकरून किशोरवयीन आणि प्रौढ (13+) आत्मविश्वासाने इंग्रजी वाचणे, लिहिणे, ऐकणे आणि बोलणे शिकू शकतील.
+
+कंटाळवाणे ग्रामर पाठ करणे थांबवा. छोट्या प्लेसमेंट आव्हानात तुमचा Vowl स्टडी बडी हॅच करा आणि दिवसातून काही मिनिटांत इंग्रजीत अस्खलित बना.
+
+🎮 100 इंग्रजी गेम्स • 20,000 लेव्हल्स (9 प्रकार)
+9 कौशल्य विभागांमधील प्रत्येक गेममध्ये 200 लेव्हल्स पूर्ण करा, सोबत दैनंदिन मार्गदर्शित सराव (Smart Focus, Daily Workout, Rapid Recall व Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D फ्लॅशकार्ड्स, idioms, phrasal verbs, collocations, समानार्थी शब्द व affixes
+• Grammar: काळ (Tenses), conditionals, clauses, modals, prepositions व वाक्य दुरुस्ती
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking व संभाषण सराव
+• Listening: जलद बोलणे समजणे, ऑडिओ रिकाम्या जागा भरा, अनुमान व ध्वनी जुळवणे
+• Reading: जलद वाचन, cloze चाचण्या, परिच्छेद सारांश व आकलन
+• Writing: ईमेल लेखन, निबंध रचना, दैनंदिन जर्नल व वाक्य बांधणी
+• Accent: minimal pairs, अक्षर जोर, जोडलेले बोलणे, स्वर व shadowing
+• Roleplay: जॉब इंटरव्ह्यू, प्रवास, रेस्टॉरंट ऑर्डर, डॉक्टर भेट व आपत्कालीन स्थिती
+• Elite Mastery: जलद स्पेलिंग, idiom मॅच व कथा बांधणी
+
+⚔️ 1V1 इंग्रजी अ‍ॅरिना आणि Mastery Duel
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell आणि MCQ फेऱ्या असलेल्या वेगवान 7-फेऱ्यांच्या लाइव्ह ड्युएलमध्ये इतरांशी स्पर्धा करा:
+• Quick Match किंवा प्रायव्हेट रूम: ऑनलाइन खेळाडूंशी खेळा किंवा रूम कोडने मित्रांना आमंत्रित करा.
+• नेहमी प्रतिस्पर्धी तयार: कोणी ऑनलाइन नसेल तर अ‍ॅडॅप्टिव्ह कॉम्प्युटर प्रतिस्पर्ध्याशी खेळा आणि 5 अ‍ॅरिना रँक्स (Recruit ते Legend) वर चढा.
+• Mastery Duel vs AI (Vocabulary): पूर्ण केलेल्या Vocabulary लेव्हल्सवर एकट्याने ऑफलाइन ड्युएल खेळून मुकुट व बोनस कॉइन्स जिंका.
+
+🎙️ इंग्रजी बोलणे आणि उच्चार सराव
+स्पीच-टू-टेक्स्ट व्हॉइस रिकग्निशन आणि व्हॉइस रेकॉर्डिंगद्वारे मोठ्याने बोलून सराव करा. उच्चार सुधारण्यासाठी तुमचे रेकॉर्डिंग मूळ ऑडिओसोबत तपासा आणि American, British (IELTS), Australian व Indian English आवाज मोफत निवडा.
+
+📖 Daily Words आणि Word Bank
+ऑडिओ, अर्थ व उदाहरणांसह Daily Words शिका आणि Leitner spaced-repetition टप्प्यांसह (Learning, Reviewing, Mastered) Word Bank मध्ये उजळणी करा.
+
+🦉 Vowl बडी, Trophy Room आणि वीकली लीग्स
+• Buddy Boutique मध्ये 10 Vowl मॅस्कॉट बडी मिळवा, नाव बदला आणि 14 अ‍ॅक्सेसरीज सजवा
+• XP मिळवा, 2x XP बूस्टर वापरा, Daily Mystery Chests उघडा, Streak Freeze ने स्ट्रीक जपा आणि Weekly Leagues मध्ये पुढे जा
+• Progress Dashboard आणि Trophy Room मध्ये साप्ताहिक XP, विभाग प्राविण्य व बॅजेस पहा
+• Referral Hub मध्ये मित्रांना आमंत्रित करून बोनस कॉइन्स व 1-दिवसाचे VIP रिवॉर्ड मिळवा
+
+🌍 58 भाषांचा ऑफलाइन ट्रान्सलेटर (मराठीसह)
+मराठीसह 58 भाषांमधील शब्द व वाक्ये अ‍ॅपमधील ट्रान्सलेटरमध्ये किंवा थेट धड्यांमध्ये भाषांतरित करा—लँग्वेज पॅक डाउनलोड केल्यावर ऑफलाइनही चालते.
+
+🌐 18 भाषांमध्ये अ‍ॅप इंटरफेस
+मराठी, इंग्रजी, हिंदी, गुजराती, तमिळ, तेलुगू, कन्नड, मल्याळम, बंगाली, स्पॅनिश, पोर्तुगीज, अरबी (RTL), फ्रेंच, जर्मन, जपानी, कोरियन, चायनीज व रशियन भाषेत अ‍ॅप वापरा. (सर्व गेम्स इंग्रजीत आहेत.)
+• स्वच्छ Light, Dark आणि OLED Midnight थीम्स
+
+VOWL PRO (पर्यायी — ऑटो-रिन्यूअल नाही)
+जाहिरातींसह ऑनलाइन मोफत खेळा, किंवा जाहिराती काढण्यासाठी, सर्व 20,000 लेव्हल्स लगेच अनलॉक करण्यासाठी, अमर्यादित ऑफलाइन प्ले, Pro Voice Studio स्पीड कंट्रोल (0.5x–1.5x व स्लो मोड), अमर्यादित Daily Words आणि रोज 100 बोनस कॉइन्ससाठी वन-टाइम साप्ताहिक, मासिक किंवा वार्षिक पास घ्या (कोणतेही ऑटो-रिन्यूअल किंवा पुन्हा कापले जाणारे शुल्क नाही). पर्यायी कॉइन पॅक्सही उपलब्ध आहेत.
+
+आजच Vowl डाउनलोड करा आणि इंग्रजी सरावाला तुमचा रोजचा खेळ बनवा!`
+      },
+      "gu": {
+        title: "Vowl: ઇંગ્લિશ શીખવાની ગેમ્સ",
+        short: "100 ગેમ્સથી ઇંગ્લિશ બોલતા, ગ્રામર ને શબ્દો શીખો! 1v1 ડ્યુઅલ ને ટ્રાન્સલેટર",
+        full: `રમતાં-રમતાં રોજ ઇંગ્લિશ બોલતા શીખો! Vowl એક જ એપમાં 100 ઇન્ટરેક્ટિવ ઇંગ્લિશ ગેમ્સ, 20,000 લેવલ્સ, લાઇવ 1v1 ઇંગ્લિશ એરેના અને 58 ભાષાઓનો ઓફલાઇન ટ્રાન્સલેટર આપે છે—જેથી ટીનેજર્સ અને વયસ્કો (13+) આત્મવિશ્વાસથી ઇંગ્લિશ વાંચવું, લખવું, સાંભળવું અને બોલવું શીખી શકે.
+
+કંટાળાજનક ગ્રામર ગોખવાનું બંધ કરો. નાની પ્લેસમેન્ટ ચેલેન્જમાં તમારો Vowl સ્ટડી બડી હેચ કરો અને દિવસની થોડી જ મિનિટોમાં ફ્લુઅન્સી મેળવો.
+
+🎮 100 ઇંગ્લિશ ગેમ્સ • 20,000 લેવલ્સ (9 કેટેગરી)
+9 સ્કિલ કેટેગરીની દરેક ગેમમાં 200 લેવલ્સ રમો, સાથે રોજની ગાઇડેડ પ્રેક્ટિસ (Smart Focus, Daily Workout, Rapid Recall અને Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D ફ્લેશકાર્ડ્સ, idioms, phrasal verbs, collocations, સમાનાર્થી શબ્દો અને affixes
+• Grammar: કાળ (Tenses), conditionals, clauses, modals, prepositions અને વાક્ય સુધારણા
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking અને સંવાદ પ્રેક્ટિસ
+• Listening: ઝડપી બોલવાનું સમજવું, ઓડિયો ખાલી જગ્યા, અનુમાન અને અવાજ મેચિંગ
+• Reading: ઝડપી વાંચન, cloze ટેસ્ટ, ફકરાનો સારાંશ અને સમજણ
+• Writing: ઈમેલ લેખન, નિબંધ રચના, દૈનિક જર્નલ અને વાક્ય રચના
+• Accent: minimal pairs, અક્ષર ભાર, જોડાયેલું બોલવું, સ્વર અને shadowing
+• Roleplay: જોબ ઇન્ટરવ્યૂ, મુસાફરી, રેસ્ટોરન્ટ ઓર્ડર, ડૉક્ટર વિઝિટ અને ઈમરજન્સી
+• Elite Mastery: ઝડપી સ્પેલિંગ, idiom મેચ અને વાર્તા નિર્માણ
+
+⚔️ 1V1 ઇંગ્લિશ એરેના અને Mastery Duel
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell અને MCQ રાઉન્ડ્સવાળી ઝડપી 7-રાઉન્ડની લાઇવ ડ્યુઅલમાં અન્ય લર્નર્સ સાથે હરીફાઈ કરો:
+• Quick Match કે પ્રાઇવેટ રૂમ: ઓનલાઇન ખેલાડીઓ સાથે રમો અથવા રૂમ કોડથી મિત્રોને આમંત્રિત કરો.
+• હંમેશા હરીફ તૈયાર: કોઈ ઓનલાઇન ન હોય તો અડેપ્ટિવ કોમ્પ્યુટર હરીફ સામે રમો અને 5 એરેના રેન્ક (Recruit થી Legend) ઉપર ચઢો.
+• Mastery Duel vs AI (Vocabulary): પૂર્ણ કરેલા Vocabulary લેવલ્સ પર એકલા ઓફલાઇન ડ્યુઅલ રમીને ક્રાઉન અને બોનસ કોઇન્સ જીતો.
+
+🎙️ ઇંગ્લિશ સ્પીકિંગ અને ઉચ્ચારણ પ્રેક્ટિસ
+સ્પીચ-ટુ-ટેક્સ્ટ વોઇસ રિકગ્નિશન અને વોઇસ રેકોર્ડિંગ વડે મોટેથી બોલીને પ્રેક્ટિસ કરો. ઉચ્ચારણ સુધારવા માટે તમારા રેકોર્ડિંગને મૂળ ઓડિયો સાથે સરખાવો અને American, British (IELTS), Australian અને Indian English અવાજો મફત પસંદ કરો.
+
+📖 Daily Words અને Word Bank
+ઓડિયો, અર્થ અને ઉદાહરણો સાથે Daily Words શીખો અને Leitner spaced-repetition તબક્કા (Learning, Reviewing, Mastered) દ્વારા Word Bankમાં રિવિઝન કરો.
+
+🦉 Vowl બડી, Trophy Room અને વીકલી લીગ્સ
+• Buddy Boutiqueમાં 10 Vowl મેસ્કોટ બડી મેળવો, નામ બદલો અને 14 એક્સેસરીઝ સજાવો
+• XP મેળવો, 2x XP બૂસ્ટર વાપરો, Daily Mystery Chests ખોલો, Streak Freezeથી સ્ટ્રીક બચાવો અને Weekly Leaguesમાં આગળ વધો
+• Progress Dashboard અને Trophy Roomમાં સાપ્તાહિક XP, કેટેગરી માસ્ટરી અને બેજ જુઓ
+• Referral Hubમાં મિત્રોને આમંત્રિત કરીને બોનસ કોઇન્સ અને 1-દિવસનું VIP રિવોર્ડ મેળવો
+
+🌍 58 ભાષાઓનો ઓફલાઇન ટ્રાન્સલેટર (ગુજરાતી સહિત)
+ગુજરાતી સહિત 58 ભાષાઓમાં બિલ્ટ-ઇન ટ્રાન્સલેટરમાં અથવા સીધા પાઠની અંદર શબ્દો અને વાક્યોનો અનુવાદ કરો—લેંગ્વેજ પેક ડાઉનલોડ કર્યા પછી ઓફલાઇન પણ ચાલે છે.
+
+🌐 18 ભાષાઓમાં એપ ઇન્ટરફેસ
+ગુજરાતી, ઇંગ્લિશ, હિન્દી, મરાઠી, તમિલ, તેલુગુ, કન્નડ, મલયાલમ, બંગાળી, સ્પેનિશ, પોર્ટુગીઝ, અરેબિક (RTL), ફ્રેન્ચ, જર્મન, જાપાનીઝ, કોરિયન, ચાઇનીઝ અને રશિયનમાં એપ વાપરો. (બધી ગેમ્સ ઇંગ્લિશમાં છે.)
+• સ્વચ્છ Light, Dark અને OLED Midnight થીમ્સ
+
+VOWL PRO (વૈકલ્પિક — કોઈ ઓટો-રિન્યુઅલ નહીં)
+જાહેરાતો સાથે ઓનલાઇન મફત રમો, અથવા જાહેરાતો દૂર કરવા, બધા 20,000 લેવલ્સ તરત અનલોક કરવા, અમર્યાદિત ઓફલાઇન પ્લે, Pro Voice Studio સ્પીડ કંટ્રોલ (0.5x–1.5x અને સ્લો મોડ), અમર્યાદિત Daily Words અને રોજ 100 બોનસ કોઇન્સ માટે વન-ટાઇમ વીકલી, મંથલી કે યરલી પાસ લો (કોઈ ઓટો-રિન્યુઅલ કે વારંવાર કપાતો ચાર્જ નથી). વૈકલ્પિક કોઇન પેક્સ પણ ઉપલબ્ધ છે.
+
+આજે જ Vowl ડાઉનલોડ કરો અને ઇંગ્લિશ પ્રેક્ટિસને તમારી રોજની ગેમ બનાવો!`
+      },
+      "kn-IN": {
+        title: "Vowl: ಇಂಗ್ಲಿಷ್ ಕಲಿಯುವ ಗೇಮ್ಸ್",
+        short: "100 ಗೇಮ್‌ಗಳಿಂದ ಇಂಗ್ಲಿಷ್ ಮಾತು, ಗ್ರಾಮರ್ & ಪದ ಕಲಿಯಿರಿ! 1v1 ಸ್ಪರ್ಧೆ & ಟ್ರಾನ್ಸ್‌ಲೇಟರ್",
+        full: `ಆಟ ಆಡುತ್ತಲೇ ಪ್ರತಿದಿನ ಇಂಗ್ಲಿಷ್ ಕಲಿಯಿರಿ! Vowl ಒಂದೇ ಆ್ಯಪ್‌ನಲ್ಲಿ 100 ಇಂಟರಾಕ್ಟಿವ್ ಇಂಗ್ಲಿಷ್ ಗೇಮ್ಸ್, 20,000 ಹಂತಗಳು, ಲೈವ್ 1v1 ಇಂಗ್ಲಿಷ್ ಅರೇನಾ ಮತ್ತು 58 ಭಾಷೆಗಳ ಆಫ್‌ಲೈನ್ ಟ್ರಾನ್ಸ್‌ಲೇಟರ್ ತರುತ್ತದೆ—ಹದಿಹರೆಯದವರು ಮತ್ತು ವಯಸ್ಕರು (13+) ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಇಂಗ್ಲಿಷ್ ಓದಲು, ಬರೆಯಲು, ಕೇಳಲು ಮತ್ತು ಮಾತನಾಡಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ.
+
+ಬೇಸರದ ಗ್ರಾಮರ್ ಬಾಯಿಪಾಠ ನಿಲ್ಲಿಸಿ. ಚಿಕ್ಕ ಪ್ಲೇಸ್‌ಮೆಂಟ್ ಸವಾಲಿನಲ್ಲಿ ನಿಮ್ಮ Vowl ಬಡ್ಡಿಯನ್ನು ಹ್ಯಾಚ್ ಮಾಡಿ, ದಿನಕ್ಕೆ ಕೆಲವೇ ನಿಮಿಷಗಳಲ್ಲಿ ನಿರರ್ಗಳವಾಗಿ ಮಾತನಾಡಿ.
+
+🎮 100 ಇಂಗ್ಲಿಷ್ ಗೇಮ್ಸ್ • 20,000 ಹಂತಗಳು (9 ವಿಭಾಗಗಳು)
+9 ಕೌಶಲ್ಯ ವಿಭಾಗಗಳ ಪ್ರತಿಯೊಂದು ಗೇಮ್‌ನಲ್ಲಿ 200 ಹಂತಗಳನ್ನು ಆಡಿ, ಜೊತೆಗೆ ದೈನಂದಿನ ಅಭ್ಯಾಸಗಳು (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D ಫ್ಲ್ಯಾಶ್‌ಕಾರ್ಡ್‌ಗಳು, idioms, phrasal verbs, collocations, ಸಮಾನಾರ್ಥಕ ಪದಗಳು & affixes
+• Grammar: ಕಾಲಗಳು (Tenses), conditionals, clauses, modals, prepositions & ವಾಕ್ಯ ತಿದ್ದುಪಡಿ
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking & ಸಂಭಾಷಣೆ
+• Listening: ವೇಗದ ಮಾತಿನ ಡಿಕೋಡರ್, ಆಡಿಯೋ ಖಾಲಿ ಜಾಗ, ಊಹೆ & ಧ್ವನಿ ಹೊಂದಾಣಿಕೆ
+• Reading: ವೇಗದ ಓದು, cloze ಪರೀಕ್ಷೆಗಳು, ಪ್ಯಾರಾ ಸಾರಾಂಶ & ಗ್ರಹಿಕೆ
+• Writing: ಇಮೇಲ್, ಪ್ರಬಂಧ ರಚನೆ, ದೈನಂದಿನ ಜರ್ನಲ್ & ವಾಕ್ಯ ನಿರ್ಮಾಣ
+• Accent: minimal pairs, ಅಕ್ಷರ ಒತ್ತು, ಜೋಡಿಸಿದ ಮಾತು, ಸ್ವರ & shadowing
+• Roleplay: ಉದ್ಯೋಗ ಸಂದರ್ಶನ, ಪ್ರಯಾಣ, ರೆಸ್ಟೋರೆಂಟ್, ವೈದ್ಯರ ಭೇಟಿ & ತುರ್ತು ಪರಿಸ್ಥಿತಿ
+• Elite Mastery: ವೇಗದ ಸ್ಪೆಲ್ಲಿಂಗ್, idiom ಹೊಂದಾಣಿಕೆ & ಕಥೆ ರಚನೆ
+
+⚔️ 1V1 ಇಂಗ್ಲಿಷ್ ಅರೇನಾ ಮತ್ತು Mastery Duel
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell ಮತ್ತು MCQ ಸುತ್ತುಗಳ 7-ಸುತ್ತಿನ ಲೈವ್ ಡ್ಯುಯಲ್‌ಗಳಲ್ಲಿ ಸ್ಪರ್ಧಿಸಿ:
+• Quick Match ಅಥವಾ ಖಾಸಗಿ ರೂಮ್: ಆನ್‌ಲೈನ್ ಆಟಗಾರರೊಂದಿಗೆ ಆಡಿ ಅಥವಾ ರೂಮ್ ಕೋಡ್ ಮೂಲಕ ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ.
+• ಯಾವಾಗಲೂ ಪಂದ್ಯ ಸಿದ್ಧ: ಯಾರೂ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ ಅಡಾಪ್ಟಿವ್ ಕಂಪ್ಯೂಟರ್ ಪ್ರತಿಸ್ಪರ್ಧಿಯೊಂದಿಗೆ ಆಡಿ, 5 ಅರೇನಾ ಶ್ರೇಣಿಗಳಲ್ಲಿ (Recruit–Legend) ಮೇಲೇರಿ.
+• Mastery Duel vs AI (Vocabulary): ಪೂರ್ಣಗೊಳಿಸಿದ Vocabulary ಹಂತಗಳನ್ನು ಆಫ್‌ಲೈನ್ ಸೋಲೋ ಡ್ಯುಯಲ್‌ಗಳಲ್ಲಿ ಮರುಆಡಿ ಕಿರೀಟ & ನಾಣ್ಯ ಗೆಲ್ಲಿರಿ.
+
+🎙️ ಇಂಗ್ಲಿಷ್ ಮಾತು ಮತ್ತು ಉಚ್ಚಾರಣೆ
+ಸ್ಪೀಚ್-ಟು-ಟೆಕ್ಸ್ಟ್ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಮತ್ತು ಧ್ವನಿ ರೆಕಾರ್ಡಿಂಗ್ ಮೂಲಕ ಜೋರಾಗಿ ಮಾತನಾಡಿ ಅಭ್ಯಾಸ ಮಾಡಿ. ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಮೂಲ ಆಡಿಯೋ ಜೊತೆ ಹೋಲಿಸಿ ಕೇಳಿ; American, British (IELTS), Australian & Indian English ಧ್ವನಿಗಳನ್ನು ಉಚಿತವಾಗಿ ಆಯ್ಕೆಮಾಡಿ.
+
+📖 Daily Words & Word Bank
+ಆಡಿಯೋ, ಅರ್ಥ & ಉದಾಹರಣೆಗಳೊಂದಿಗೆ Daily Words ಕಲಿಯಿರಿ ಮತ್ತು Leitner spaced-repetition ಹಂತಗಳಲ್ಲಿ (Learning, Reviewing, Mastered) Word Bank‌ನಲ್ಲಿ ಪುನರಾವರ್ತನೆ ಮಾಡಿ.
+
+🦉 Vowl ಬಡ್ಡಿ, Trophy Room & ವಾರದ ಲೀಗ್‌ಗಳು
+• Buddy Boutique‌ನಲ್ಲಿ 10 Vowl ಬಡ್ಡಿಗಳನ್ನು ಪಡೆಯಿರಿ, ಹೆಸರಿಡಿ ಮತ್ತು 14 ಆಕ್ಸೆಸರಿಗಳನ್ನು ಧರಿಸಿ
+• XP, 2x XP ಬೂಸ್ಟರ್, Daily Mystery Chests, Streak Freeze ಪಡೆದು Weekly Leagues‌ನಲ್ಲಿ ಮೇಲೇರಿ
+• Progress Dashboard & Trophy Room‌ನಲ್ಲಿ ವಾರದ XP, ವಿಭಾಗ ನೈಪುಣ್ಯ & ಬ್ಯಾಡ್ಜ್‌ಗಳನ್ನು ನೋಡಿ
+• Referral Hub ಮೂಲಕ ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ ಬೋನಸ್ ನಾಣ್ಯ & 1-ದಿನದ VIP ಪಡೆಯಿರಿ
+
+🌍 58 ಭಾಷೆಗಳ ಆಫ್‌ಲೈನ್ ಟ್ರಾನ್ಸ್‌ಲೇಟರ್ (ಕನ್ನಡ ಸೇರಿದಂತೆ)
+ಕನ್ನಡ ಸೇರಿದಂತೆ 58 ಭಾಷೆಗಳಲ್ಲಿ ಟ್ರಾನ್ಸ್‌ಲೇಟರ್‌ನಲ್ಲಿ ಅಥವಾ ಪಾಠದ ಒಳಗೇ ಅನುವಾದಿಸಿ—ಲ್ಯಾಂಗ್ವೇಜ್ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ನಂತರ ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.
+
+🌐 18 ಭಾಷೆಗಳಲ್ಲಿ ಆ್ಯಪ್ ಇಂಟರ್‌ಫೇಸ್
+ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ, ತಮಿಳು, ತೆಲುಗು, ಮಲಯಾಳಂ, ಮರಾಠಿ, ಗುಜರಾತಿ, ಬೆಂಗಾಲಿ, ಸ್ಪ್ಯಾನಿಷ್, ಪೋರ್ಚುಗೀಸ್, ಅರೇಬಿಕ್ (RTL), ಫ್ರೆಂಚ್, ಜರ್ಮನ್, ಜಪಾನೀಸ್, ಕೊರಿಯನ್, ಚೈನೀಸ್ & ರಷ್ಯನ್ ಭಾಷೆಗಳಲ್ಲಿ ಆ್ಯಪ್ ಬಳಸಿ. (ಗೇಮ್‌ಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿವೆ.)
+• Light, Dark & OLED Midnight ಥೀಮ್‌ಗಳು
+
+VOWL PRO (ಐಚ್ಛಿಕ — ಆಟೋ-ರಿನ್ಯೂವಲ್ ಇಲ್ಲ)
+ಜಾಹೀರಾತುಗಳೊಂದಿಗೆ ಉಚಿತವಾಗಿ ಆಡಿ; ಅಥವಾ ಜಾಹೀರಾತು ತೆಗೆಯಲು, 20,000 ಹಂತಗಳನ್ನು ತಕ್ಷಣ ಅನ್‌ಲಾಕ್ ಮಾಡಲು, ಅಪರಿಮಿತ ಆಫ್‌ಲೈನ್ ಆಟ, Pro Voice Studio (0.5x–1.5x & ಸ್ಲೋ ಮೋಡ್), ಅಪರಿಮಿತ Daily Words ಮತ್ತು ದಿನಕ್ಕೆ 100 ಬೋನಸ್ ನಾಣ್ಯಗಳಿಗೆ ಒನ್-ಟೈಮ್ ವಾರ/ತಿಂಗಳ/ವಾರ್ಷಿಕ ಪಾಸ್ ಪಡೆಯಿರಿ (ಆಟೋ-ರಿನ್ಯೂವಲ್ ಇಲ್ಲ). ಐಚ್ಛಿಕ ನಾಣ್ಯ ಪ್ಯಾಕ್‌ಗಳೂ ಲಭ್ಯವಿವೆ.
+
+ಇಂದೇ Vowl ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಅಭ್ಯಾಸವನ್ನು ನಿಮ್ಮ ದೈನಂದಿನ ಆಟವಾಗಿಸಿ!`
+      },
+      "ml-IN": {
+        title: "Vowl: ഇംഗ്ലീഷ് പഠന ഗെയിമുകൾ",
+        short: "100 ഗെയിമുകളിൽ ഇംഗ്ലീഷ്, ഗ്രാമർ & വാക്കുകൾ പഠിക്കൂ! 1v1 ഡ്യുവൽ & ട്രാൻസ്ലേറ്റർ",
+        full: `കളിച്ചുകൊണ്ട് ദിവസവും ഇംഗ്ലീഷ് സംസാരിക്കാൻ പഠിക്കൂ! Vowl ഒറ്റ ആപ്പിൽ 100 ഇന്ററാക്ടീവ് ഇംഗ്ലീഷ് ഗെയിമുകൾ, 20,000 ലെവലുകൾ, ലൈവ് 1v1 ഇംഗ്ലീഷ് അരീന, 58 ഭാഷകളുള്ള ഓഫ്‌ലൈൻ ട്രാൻസ്ലേറ്റർ എന്നിവ നൽകുന്നു—കൗമാരക്കാർക്കും മുതിർന്നവർക്കും (13+) ആത്മവിശ്വാസത്തോടെ ഇംഗ്ലീഷ് വായിക്കാനും എഴുതാനും കേൾക്കാനും സംസാരിക്കാനും നിർമ്മിച്ചതാണ്.
+
+വിരസമായ ഗ്രാമർ കാണാതെ പഠിക്കുന്നത് നിർത്തൂ. ചെറിയ പ്ലേസ്‌മെന്റ് ചലഞ്ചിൽ നിങ്ങളുടെ Vowl ബഡ്ഡിയെ ഹാച്ച് ചെയ്ത്, ദിവസവും കുറച്ച് മിനിറ്റുകളിൽ ഒഴുക്കോടെ സംസാരിക്കൂ.
+
+🎮 100 ഇംഗ്ലീഷ് ഗെയിമുകൾ • 20,000 ലെവലുകൾ (9 വിഭാഗങ്ങൾ)
+9 സ്കിൽ വിഭാഗങ്ങളിലായി ഓരോ ഗെയിമിലും 200 ലെവലുകൾ കളിക്കൂ; ഒപ്പം ദൈനംദിന ഗൈഡഡ് പരിശീലനങ്ങളും (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D ഫ്ലാഷ്കാർഡുകൾ, idioms, phrasal verbs, collocations, പര്യായപദങ്ങൾ & affixes
+• Grammar: കാലങ്ങൾ (Tenses), conditionals, clauses, modals, prepositions & വാക്യ തിരുത്തൽ
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking & സംഭാഷണ പരിശീലനം
+• Listening: വേഗത്തിലുള്ള സംസാര ഡീകോഡർ, ഓഡിയോ വിട്ട ഭാഗങ്ങൾ പൂരിപ്പിക്കൽ, അനുമാനം & ശബ്ദ പൊരുത്തം
+• Reading: വേഗത്തിലുള്ള വായന, cloze ടെസ്റ്റുകൾ, ഖണ്ഡികാ സംഗ്രഹം & ഗ്രഹണം
+• Writing: ഇമെയിൽ, ഉപന്യാസ ഘടന, ഡെയ്‌ലി ജേണൽ & വാക്യ നിർമ്മാണം
+• Accent: minimal pairs, അക്ഷര സമ്മർദ്ദം, കണക്റ്റഡ് സ്പീച്ച്, ടോൺ & shadowing
+• Roleplay: ജോബ് ഇന്റർവ്യൂ, യാത്ര, റസ്റ്റോറന്റ് ഓർഡർ, ഡോക്ടർ സന്ദർശനം & അടിയന്തര സാഹചര്യം
+• Elite Mastery: വേഗത്തിലുള്ള സ്പെല്ലിംഗ്, idiom മാച്ച് & കഥാ നിർമ്മാണം
+
+⚔️ 1V1 ഇംഗ്ലീഷ് അരീന & Mastery Duel
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, MCQ റൗണ്ടുകൾ ഉള്ള 7-റൗണ്ട് ലൈവ് ഡ്യുവലുകളിൽ മത്സരിക്കൂ:
+• Quick Match അല്ലെങ്കിൽ പ്രൈവറ്റ് റൂം: ഓൺലൈൻ കളിക്കാരുമായി കളിക്കൂ, അല്ലെങ്കിൽ റൂം കോഡ് വഴി സുഹൃത്തുക്കളെ ക്ഷണിക്കൂ.
+• എപ്പോഴും എതിരാളി തയ്യാർ: ആരും ഓൺലൈനിൽ ഇല്ലെങ്കിൽ അഡാപ്റ്റീവ് കമ്പ്യൂട്ടർ എതിരാളിയുമായി കളിച്ച് 5 അരീന റാങ്കുകളിൽ (Recruit–Legend) ഉയരൂ.
+• Mastery Duel vs AI (Vocabulary): പൂർത്തിയാക്കിയ Vocabulary ലെവലുകളിൽ ഓഫ്‌ലൈൻ സോളോ ഡ്യുവലുകൾ കളിച്ച് കിരീടങ്ങളും ബോണസ് നാണയങ്ങളും നേടൂ.
+
+🎙️ ഇംഗ്ലീഷ് സംസാരവും ഉച്ചാരണവും
+സ്പീച്ച്-ടു-ടെക്സ്റ്റ് വോയ്സ് റെക്കഗ്നിഷനും വോയ്സ് റെക്കോർഡിംഗും ഉപയോഗിച്ച് ഉറക്കെ സംസാരിച്ച് പരിശീലിക്കൂ. ഉച്ചാരണം മെച്ചപ്പെടുത്താൻ നിങ്ങളുടെ റെക്കോർഡിംഗ് നേറ്റീവ് ഓഡിയോയുമായി താരതമ്യം ചെയ്ത് കേൾക്കൂ; American, British (IELTS), Australian, Indian English ശബ്ദങ്ങൾ സൗജന്യമായി തിരഞ്ഞെടുക്കൂ.
+
+📖 Daily Words & Word Bank
+ഓഡിയോ, അർത്ഥം, ഉദാഹരണങ്ങൾ എന്നിവയോടെ Daily Words പഠിച്ച് Leitner spaced-repetition ഘട്ടങ്ങളിലൂടെ (Learning, Reviewing, Mastered) Word Bank-ൽ റിവിഷൻ ചെയ്യൂ.
+
+🦉 Vowl ബഡ്ഡി, Trophy Room & പ്രതിവാര ലീഗുകൾ
+• Buddy Boutique-ൽ 10 Vowl ബഡ്ഡികളെ നേടൂ, പേരിടൂ, 14 ആക്‌സസറികൾ അണിയിക്കൂ
+• XP, 2x XP ബൂസ്റ്റർ, Daily Mystery Chests, Streak Freeze എന്നിവ നേടി Weekly Leagues-ൽ മുന്നേറൂ
+• Progress Dashboard & Trophy Room-ൽ പ്രതിവാര XP, വിഭാഗ പ്രാവീണ്യം, ബാഡ്ജുകൾ എന്നിവ കാണൂ
+• Referral Hub വഴി സുഹൃത്തുക്കളെ ക്ഷണിച്ച് ബോണസ് നാണയങ്ങളും 1-ദിവസത്തെ VIP-യും നേടൂ
+
+🌍 58 ഭാഷകളുള്ള ഓഫ്‌ലൈൻ ട്രാൻസ്ലേറ്റർ (മലയാളം ഉൾപ്പെടെ)
+മലയാളം ഉൾപ്പെടെ 58 ഭാഷകളിൽ ട്രാൻസ്ലേറ്ററിലോ പാഠങ്ങൾക്കുള്ളിലോ വാക്കുകളും വാക്യങ്ങളും വിവർത്തനം ചെയ്യൂ—ലാംഗ്വേജ് പാക്ക് ഡൗൺലോഡ് ചെയ്ത ശേഷം ഓഫ്‌ലൈനായും പ്രവർത്തിക്കും.
+
+🌐 18 ഭാഷകളിൽ ആപ്പ് ഇന്റർഫേസ്
+മലയാളം, ഇംഗ്ലീഷ്, ഹിന്ദി, തമിഴ്, തെലുങ്ക്, കന്നഡ, മറാത്തി, ഗുജറാത്തി, ബംഗാളി, സ്പാനിഷ്, പോർച്ചുഗീസ്, അറബിക് (RTL), ഫ്രഞ്ച്, ജർമ്മൻ, ജാപ്പനീസ്, കൊറിയൻ, ചൈനീസ്, റഷ്യൻ ഭാഷകളിൽ ആപ്പ് ഉപയോഗിക്കാം. (ഗെയിമുകൾ ഇംഗ്ലീഷിലാണ്.)
+• Light, Dark & OLED Midnight തീമുകൾ
+
+VOWL PRO (ഐച്ഛಿಕം — ഓട്ടോ-റിന്യൂവൽ ഇല്ല)
+പരസ്യങ്ങളോടെ സൗജന്യമായി കളിക്കൂ; അല്ലെങ്കിൽ പരസ്യങ്ങൾ നീക്കാനും 20,000 ലെവലുകളും ഉടൻ അൺലോക്ക് ചെയ്യാനും പരിധിയില്ലാത്ത ഓഫ്‌ലൈൻ കളി, Pro Voice Studio (0.5x–1.5x & സ്ലോ മോഡ്), പരിധിയില്ലാത്ത Daily Words, ദിവസവും 100 ബോണസ് നാണയങ്ങൾ എന്നിവയ്ക്കും വൺ-ടൈം വീക്ക്‌ലി, മന്ത്‌ലി അല്ലെങ്കിൽ ഇയർലി പാസ് എടുക്കൂ (ഓട്ടോ-റിന്യൂവൽ ഇല്ല). ഐച്ഛിക കോയിൻ പാക്കുകളും ലഭ്യമാണ്.
+
+ഇന്നുതന്നെ Vowl ഡൗൺലോഡ് ചെയ്ത് ഇംഗ്ലീഷ് പഠനം ദിവസേനയുള്ള കളിയാക്കൂ!`
+      },
+      "ja-JP": {
+        title: "Vowl: 英語学習ゲーム＆英会話・1v1対戦",
+        short: "100のゲームで英会話・文法・単語・発音を練習！友達と1v1バトル＆58言語オフライン翻訳",
+        full: `毎日の英語学習を楽しいゲームに！Vowlは100種類のインタラクティブ英語ゲーム、20,000の段階的レベル、リアルタイム1v1英語アリーナ、58言語対応のオフライン翻訳を1つのアプリに集約。10代・大人（13歳以上）が自信を持って英語を読み・書き・聞き・話せるよう設計されています。
+
+退屈な暗記はもう不要。短いレベル診断チャレンジでVowlバディを孵化させ、1日わずか数分で実践的な英語力を育てましょう。
+
+🎮 100の英語ゲーム • 20,000レベル（9カテゴリー）
+9つのスキルカテゴリーで各ゲーム200レベルに挑戦でき、さらに毎日のガイド付きワークアウト（Smart Focus、Daily Workout、Rapid Recall、Sentence Lab）も利用できます：
+• 単語 (Learn → Practice → Mastery)：3Dフラッシュカード、イディオム、句動詞、コロケーション、類義語、接辞
+• 文法：時制、仮定法、節、助動詞、前置詞、英文添削
+• スピーキング：Repeat Sentence、Daily Expressions、Situation Speaking、会話練習
+• リスニング：早口聞き取りデコーダー、音声穴埋め、推論、音と画像のマッチング
+• リーディング：速読、クローズテスト、段落要約、長文読解
+• ライティング：メール作成、エッセイ構成、英語日記、文の組み立て
+• 発音・アクセント：ミニマルペア、音節アクセント、連結音、ピッチ、シャドーイング
+• ロールプレイ：就職面接、旅行デスク、レストラン注文、診察、緊急対応
+• Elite Mastery：スピードスペリング、イディオムマッチ、ストーリー作成
+
+⚔️ 1V1英語アリーナ＆マスタリーデュエル
+Word Snap、Type Duel、Rapid Fire Judge、Sentence Build、Spot the Error、Speed Spell、MCQを組み合わせた7ラウンド制の白熱ライブ対戦に挑戦：
+• クイックマッチ＆プライベートルーム：オンラインの学習者と対戦、またはルームコードで友達を招待。
+• いつでも対戦可能：オンライン相手がいない時はレベルに適応するAIライバルと対戦し、5つのアリーナランク（Recruit〜Legend）を駆け上がろう。
+• Mastery Duel vs AI（単語）：クリア済みの単語レベルを使ってオフラインのソロ対戦に挑戦し、クラウンとボーナスコインを獲得。
+
+🎙️ スピーキング＆発音トレーニング
+音声認識（Speech-to-Text）と音声録音を使って声に出して練習。自分の録音をネイティブ音声と聴き比べて発音を磨き、アメリカ英語・イギリス英語（IELTS）・オーストラリア英語・インド英語の音声を無料で自由に切り替えられます。
+
+📖 Daily Words＆間隔反復 Word Bank
+音声・意味・例文つきの厳選Daily Wordsを毎日学び、Leitner間隔反復ステージ（Learning、Reviewing、Mastered）でWord Bankから効率よく復習できます。
+
+🦉 バディ、トロフィールーム＆週間リーグ
+• Buddy Boutiqueで10体のVowlマスコットバディを集め、名前変更や14種のアクセサリー装備を楽しもう
+• XP獲得、2x XPブースター、Daily Mystery Chests、Streak Freezeで連続記録を守り、Weekly Leagues上位を目指そう
+• Progress Dashboard＆Trophy Roomで週間XP推移、カテゴリー習熟度、獲得バッジを確認
+• Referral Hubから友達を招待してボーナスコインと1日VIP特典を獲得
+
+🌍 58言語対応オフライン翻訳（日本語対応）
+アプリ内の翻訳ツールやレッスン中から、日本語を含む58言語で単語・フレーズを翻訳可能。言語パックをダウンロードすればオフラインでも使えます。
+
+🌐 18言語のアプリUIに対応
+日本語、英語、ヒンディー語、スペイン語、ポルトガル語、アラビア語（RTL）、フランス語、ドイツ語、韓国語、中国語、ベンガル語、タミル語、テルグ語、マラーティー語、グジャラート語、カンナダ語、マラヤーラム語、ロシア語に対応。（ゲーム内の学習コンテンツは英語です。）
+• 見やすいLight、Dark、OLED Midnightテーマ
+
+VOWL PRO（任意 — 自動更新なし）
+広告ありのオンラインプレイは無料。広告非表示、全20,000レベルの即時アンロック、無制限オフラインプレイ、Pro Voice Studio（0.5x〜1.5x再生速度＆スローモード）、無制限Daily Words、毎日100ボーナスコインを利用したい場合は、週間・月間・年間の買い切りパス（自動更新・継続課金なし）でアップグレードできます。任意のコインパックも用意しています。
+
+今すぐVowlをダウンロードして、英語練習を毎日のゲームにしよう！`
+      },
+      "ko-KR": {
+        title: "Vowl: 영어 학습 게임 & 영어 회화",
+        short: "100개 게임으로 영어 회화·문법·단어를 재미있게! 친구와 1v1 대결 & 오프라인 번역기",
+        full: `매일의 영어 공부를 신나는 게임으로 바꿔 보세요! Vowl은 100개의 인터랙티브 영어 게임, 20,000개의 단계별 레벨, 실시간 1v1 영어 아레나, 58개 언어 오프라인 번역기를 하나의 앱에 담았습니다—청소년과 성인(13세+)이 자신감 있게 영어를 읽고, 쓰고, 듣고, 말할 수 있도록 설계되었습니다.
+
+지루한 문법 암기는 이제 그만! 짧은 레벨 테스트에서 나만의 Vowl 버디를 부화시키고 하루 몇 분만으로 영어 실력을 키워 보세요.
+
+🎮 100개 영어 게임 • 20,000개 레벨 (9개 카테고리)
+9개 스킬 카테고리에서 각 게임 200레벨을 진행하고, 매일 제공되는 가이드 운동(Smart Focus, Daily Workout, Rapid Recall, Sentence Lab)도 즐기세요:
+• 어휘 (Learn → Practice → Mastery): 3D 플래시카드, 관용구(idioms), 구동사, 연어, 동의어 및 접사
+• 문법: 시제, 가정법, 절, 조동사, 전치사 및 문장 교정
+• 스피킹: Repeat Sentence, Daily Expressions, Situation Speaking 및 대화 연습
+• 리스닝: 빠른 말하기 디코더, 오디오 빈칸 채우기, 추론 및 소리 매칭
+• 리딩: 속독, 빈칸 채우기(Cloze), 문단 요약 및 독해
+• 라이팅: 이메일 작성, 에세이 구성, 영어 일기 및 문장 만들기
+• 발음·억양: 최소 대립쌍(Minimal Pairs), 강세, 연음, 억양 및 섀도잉
+• 롤플레이: 취업 면접, 여행 안내, 식당 주문, 병원 진료 및 응급 상황
+• Elite Mastery: 스피드 스펠링, 관용구 매칭 및 스토리 빌더
+
+⚔️ 1V1 영어 아레나 & 마스터리 듀얼
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, MCQ로 구성된 7라운드 실시간 대결에 도전하세요:
+• 퀵 매치 또는 비공개 방: 온라인 학습자와 대결하거나 방 코드로 친구를 초대하세요.
+• 언제든 대전 가능: 온라인 상대가 없으면 실력에 맞춰 반응하는 컴퓨터 라이벌과 대결하며 5개 아레나 등급(Recruit~Legend)을 올릴 수 있습니다.
+• Mastery Duel vs AI (어휘): 완료한 어휘 레벨로 오프라인 솔로 대결을 펼쳐 왕관과 보너스 코인을 획득하세요.
+
+🎙️ 스피킹 & 발음 연습
+음성 인식(Speech-to-Text)과 음성 녹음으로 큰 소리로 말하며 연습하세요. 내 녹음과 원어민 음성을 번갈아 들으며 발음을 다듬고, 미국식·영국식(IELTS)·호주식·인도식 영어 음성을 무료로 자유롭게 전환할 수 있습니다.
+
+📖 Daily Words & 간격 반복 Word Bank
+음성·뜻·예문이 포함된 오늘의 단어(Daily Words)를 배우고, Leitner 간격 반복 단계(Learning, Reviewing, Mastered)에 따라 Word Bank에서 복습하세요.
+
+🦉 Vowl 버디, 트로피 룸 & 주간 리그
+• Buddy Boutique에서 10종의 Vowl 마스코트 버디를 모으고 이름을 바꾸며 14가지 액세서리를 장착하세요
+• XP 획득, 2x XP 부스터, Daily Mystery Chests, Streak Freeze로 연속 학습을 지키고 Weekly Leagues 순위를 올리세요
+• Progress Dashboard & Trophy Room에서 주간 XP 추이, 카테고리별 숙련도, 획득 배지를 확인하세요
+• Referral Hub에서 친구를 초대해 보너스 코인과 1일 VIP 혜택을 받으세요
+
+🌍 58개 언어 오프라인 번역기 (한국어 지원)
+내장 번역기 또는 수업 화면 안에서 한국어를 포함한 58개 언어의 단어와 문장을 번역할 수 있으며, 언어 팩을 다운로드하면 오프라인에서도 작동합니다.
+
+🌐 18개 언어 앱 인터페이스 지원
+한국어, 영어, 힌디어, 스페인어, 포르투갈어, 아랍어(RTL), 프랑스어, 독일어, 일본어, 중국어, 벵골어, 타밀어, 텔루구어, 마라티어, 구자라트어, 칸나다어, 말라얄람어, 러시아어 UI를 지원합니다. (게임 학습 콘텐츠는 영어입니다.)
+• 깔끔한 Light, Dark, OLED Midnight 테마
+
+VOWL PRO (선택 사항 — 자동 갱신 없음)
+광고가 포함된 온라인 플레이는 무료입니다. 광고 제거, 20,000개 레벨 즉시 잠금 해제, 무제한 오프라인 플레이, Pro Voice Studio(0.5x~1.5x 속도 조절 & 느린 모드), 무제한 Daily Words, 매일 100 보너스 코인을 원하시면 주간·월간·연간 단발성 패스(자동 갱신 및 정기 결제 없음)로 업그레이드하세요. 선택적 코인 팩도 앱 내에서 이용할 수 있습니다.
+
+지금 Vowl을 다운로드하고 매일 영어를 게임처럼 즐겨 보세요!`
+      },
+      "zh-CN": {
+        title: "Vowl: 英语学习游戏·口语与1v1对战",
+        short: "在100款游戏中练英语口语、语法、听力与背单词！好友1v1对战及58语言离线翻译",
+        full: `把每天的英语练习变成一场好玩的游戏！Vowl 将 100 款互动英语游戏、20,000 个进阶关卡、实时 1v1 英语竞技场与 58 种语言离线翻译融为一体，专为青少年及成人学习者（13+）打造，助你自信听说读写英语。
+
+别再死记硬背枯燥规则！通过简短的水平测试孵化你的 Vowl 学习伙伴，每天只需几分钟即可提升英语流利度。
+
+🎮 100 款英语游戏 • 20,000 关卡（9 大分类）
+畅玩 9 大技能分类、每款游戏各 200 关，外加每日引导训练（Smart Focus、Daily Workout、Rapid Recall 与 Sentence Lab）：
+• 词汇 (Learn → Practice → Mastery)：3D 闪卡、习语、短语动词、固定搭配、同义词与词缀
+• 语法：时态、条件句、从句、情态动词、介词与句型改错
+• 口语：Repeat Sentence、Daily Expressions、Situation Speaking 与对话练习
+• 听力：快速语流解码、音频填空、听力推理与音画匹配
+• 阅读：快速阅读、完形填空（Cloze）、段落总结与阅读理解
+• 写作：英文邮件、议论文结构、每日日记与连词成句
+• 语音与口音：最小对立音素、音节重音、连读、语调与跟读（Shadowing）
+• 情景角色扮演：求职面试、旅行服务台、餐厅点餐、就医问诊与紧急情况
+• 精英大师（Elite Mastery）：极速拼写、习语匹配与故事创作
+
+⚔️ 1V1 英语竞技场 & 精通对决
+加入 7 回合快节奏实时对战，体验 Word Snap、Type Duel、Rapid Fire Judge、Sentence Build、Spot the Error、Speed Spell 与 MCQ 多种玩法：
+• 快速匹配或私人房间：与在线玩家对战，或使用房间码邀请好友切磋。
+• 随时开局：暂无在线对手时可挑战自适应电脑对手，并冲击 5 大竞技场段位（Recruit 至 Legend）。
+• Mastery Duel vs AI（词汇）：使用已通关的词汇关卡进行单人离线对决，赢取皇冠与额外金币。
+
+🎙️ 口语与发音训练
+结合语音识别（Speech-to-Text）与语音录音大声练习。将自己的录音与地道音频对比回放以打磨发音，并可免费切换美式、英式（IELTS）、澳式及印度英语发音。
+
+📖 Daily Words & 间隔重复词库 Word Bank
+学习每日精选词汇（附音频、释义与例句），并通过 Leitner 间隔重复阶段（Learning、Reviewing、Mastered）在 Word Bank 中高效复习。
+
+🦉 学习伙伴、奖杯室与每周联赛
+• 在 Buddy Boutique 收集 10 位 Vowl 伙伴、自定义昵称并搭配 14 种饰品
+• 赢取 XP、使用 2x XP 加速、开启 Daily Mystery Chests、用 Streak Freeze 守护连胜，并冲刺 Weekly Leagues
+• 在 Progress Dashboard 与 Trophy Room 查看每周 XP 趋势、分类掌握度与徽章
+• 在 Referral Hub 邀请好友赢取额外金币与 1 天 VIP 体验
+
+🌍 58 种语言离线翻译（支持中文）
+在内置翻译器或课程界面中即时翻译包含中文在内的 58 种语言词汇与句子，下载语言包后即可离线使用。
+
+🌐 支持 18 种应用界面语言
+界面支持简体中文、英语、印地语、西班牙语、葡萄牙语、阿拉伯语（RTL）、法语、德语、日语、韩语、孟加拉语、泰米尔语、泰卢固语、马拉地语、古吉拉特语、卡纳达语、马拉雅拉姆语和俄语。（所有游戏学习内容均为英语。）
+• 清爽 Light、Dark 与 OLED Midnight 主题
+
+VOWL PRO（可选 — 无自动续费）
+含广告的在线模式免费畅玩；如需去广告、立即解锁全部 20,000 关、无限离线游玩、Pro Voice Studio 语速调节（0.5x–1.5x 及慢速模式）、无限 Daily Words 与每日 100 赠送金币，可购买一次性周卡、月卡或年卡（无自动续费或循环扣费）。应用内亦提供可选金币礼包。
+
+立即下载 Vowl，让每天的英语练习成为乐趣！`
+      },
+      "zh-TW": {
+        title: "Vowl: 學英文遊戲・口說與1v1對戰",
+        short: "在100款遊戲中練英文口說、文法、聽力與背單字！好友1v1對戰及58語言離線翻譯",
+        full: `把每天的英文練習變成一場好玩遊戲！Vowl 將 100 款互動英文遊戲、20,000 個進階關卡、即時 1v1 英文競技場與 58 種語言離線翻譯整合進同一款 App，專為青少年與成人學習者（13+）打造，助你自信聽說讀寫英文。
+
+別再死記枯燥的文法規則！透過簡短的程度測試孵化你的 Vowl 學習夥伴，每天只要幾分鐘就能培養道地語感與流利度。
+
+🎮 100 款英文遊戲 • 20,000 關卡（9 大分類）
+暢玩 9 大技能分類、每款遊戲各 200 關，搭配每日引導訓練（Smart Focus、Daily Workout、Rapid Recall 與 Sentence Lab）：
+• 單字 (Learn → Practice → Mastery)：3D 單字卡、慣用語（Idioms）、片語動詞、搭配詞、同義字與字首字尾
+• 文法：時態、假設語氣、子句、情態動詞、介系詞與句子改錯
+• 口說：Repeat Sentence、Daily Expressions、Situation Speaking 與對話練習
+• 聽力：快速語流解碼、音訊填空、聽力推論與音圖配對
+• 閱讀：快速閱讀、克漏字（Cloze）、段落摘要與閱讀理解
+• 寫作：英文電子郵件、議論文架構、每日日記與重組造句
+• 發音與口音：最小對立音組、音節重音、連音、語調與跟讀（Shadowing）
+• 情境角色扮演：求職面試、旅遊服務台、餐廳點餐、就醫問診與緊急狀況
+• 菁英大師（Elite Mastery）：極速拼字、慣用語配對與故事創作
+
+⚔️ 1V1 英文競技場 & 精通對決
+加入 7 回合快節奏即時對戰，挑戰 Word Snap、Type Duel、Rapid Fire Judge、Sentence Build、Spot the Error、Speed Spell 與 MCQ 玩法：
+• 快速配對或私人房間：與線上玩家對戰，或輸入房間代碼邀請好友切磋。
+• 隨時開局：暫無線上對手時可挑戰自適應電腦對手，並挑戰 5 大競技場段位（Recruit 至 Legend）。
+• Mastery Duel vs AI（單字）：使用已通關的單字關卡進行單人離線對決，贏取皇冠與獎勵金幣。
+
+🎙️ 口說與發音訓練
+結合語音辨識（Speech-to-Text）與錄音功能大聲練習。將自己的錄音與道地母語音訊對比回放以打磨發音，並可免費自由切換美式、英式（IELTS）、澳式與印度式英語發音。
+
+📖 Daily Words & 間隔重複單字庫 Word Bank
+學習每日精選單字（附音訊、釋義與例句），並透過 Leitner 間隔重複階段（Learning、Reviewing、Mastered）在 Word Bank 中高效複習。
+
+🦉 學習夥伴、獎盃室與每週聯賽
+• 在 Buddy Boutique 收集 10 位 Vowl 夥伴、自訂暱稱並搭配 14 種飾品
+• 賺取 XP、使用 2x XP 加速、開啟 Daily Mystery Chests、用 Streak Freeze 守護連勝並衝刺 Weekly Leagues
+• 在 Progress Dashboard 與 Trophy Room 查看每週 XP 趨勢、分類熟練度與徽章
+• 在 Referral Hub 邀請好友贏取獎勵金幣與 1 天 VIP 體驗
+
+🌍 58 種語言離線翻譯（支援中文）
+在內建翻譯器或課程頁面中即時翻譯包含中文在內的 58 種語言單字與句子，下載語言包後即可離線使用。
+
+🌐 支援 18 種應用程式介面語言
+介面支援中文（繁體/簡體共用中文本地化）、英語、印地語、西班牙語、葡萄牙語、阿拉伯語（RTL）、法語、德語、日語、韓語、孟加拉語、泰米爾語、泰盧固語、馬拉地語、古吉拉特語、坎納達語、馬拉雅拉姆語與俄語。（所有遊戲內容皆為英文。）
+• 清爽 Light、Dark 與 OLED Midnight 主題
+
+VOWL PRO（可選 — 無自動續訂）
+含廣告的線上模式免費暢玩；若想移除廣告、立即解鎖全部 20,000 關、無限離線遊玩、Pro Voice Studio 語速調整（0.5x–1.5x 及慢速模式）、無限 Daily Words 與每日 100 贈送金幣，可購買一次性週卡、月卡或年卡（無自動續訂或循環扣款）。App 內亦提供可選金幣禮包。
+
+立即下載 Vowl，讓每天練習英文變成你的每日遊戲！`
+      },
+      "fr-FR": {
+        title: "Vowl: Apprendre l'anglais",
+        short: "Parlez anglais, grammaire & vocab en 100 jeux ! Duels 1v1 & traducteur offline",
+        full: `Transformez votre pratique quotidienne de l'anglais en jeu ! Vowl réunit 100 jeux interactifs d'anglais, 20 000 niveaux progressifs, une Arène 1v1 en direct et un traducteur hors ligne de 58 langues dans une appli—conçue pour les ados et adultes (13+) pour lire, écrire, écouter et parler anglais avec assurance.
+
+Fini le par-cœur ennuyeux. Faites éclore votre compagnon Vowl via un court défi de placement et gagnez en fluidité en quelques minutes par jour.
+
+🎮 100 JEUX D'ANGLAIS • 20 000 NIVEAUX (9 CATÉGORIES)
+Progressez sur 200 niveaux par jeu dans 9 catégories, plus des séances guidées quotidiennes (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab) :
+• Vocabulary (Learn → Practice → Mastery) : flashcards 3D, idioms, verbes à particule, collocations, synonymes & affixes
+• Grammar : temps, conditionnels, propositions, modaux, prépositions & correction
+• Speaking : Repeat Sentence, Daily Expressions, Situation Speaking & dialogues
+• Listening : débit rapide, texte à trous audio, inférence & association sonore
+• Reading : lecture rapide, tests cloze, résumés & compréhension
+• Writing : e-mails, structure d'essai, journal & construction de phrases
+• Accent : paires minimales, accentuation, discours lié, intonation & shadowing
+• Roleplay : entretiens, voyages, restaurant, médecin & urgences
+• Elite Mastery : orthographe rapide, idioms & création d'histoires
+
+⚔️ ARÈNE 1V1 EN ANGLAIS & MASTERY DUELS
+Affrontez d'autres joueurs en 7 manches rapides en direct : Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell et MCQ :
+• Match rapide ou salon privé : jouez en ligne ou invitez vos amis avec un code.
+• Toujours un adversaire prêt : affrontez un rival adaptatif géré par ordinateur si personne n'est en ligne, et grimpez 5 rangs (Recruit à Legend).
+• Mastery Duel vs AI (Vocabulary) : rejouez vos niveaux de Vocabulaire en solo hors ligne pour gagner couronnes et pièces bonus.
+
+🎙️ PRATIQUE ORALE & PRONONCIATION
+Parlez à voix haute avec la reconnaissance vocale (speech-to-text) et l'enregistrement audio. Réécoutez votre voix face à l'audio natif et passez gratuitement entre les voix américaine, britannique (IELTS), australienne et indienne.
+
+📖 DAILY WORDS & WORD BANK ESPACÉE
+Apprenez les Daily Words (audio, définitions & exemples) et révisez dans le Word Bank avec la répétition espacée Leitner (Learning, Reviewing, Mastered).
+
+🦉 COMPAGNON VOWL, TROPHÉES & LIGUES HEBDO
+• Collectionnez 10 compagnons Vowl, renommez-les et équipez 14 accessoires dans la Buddy Boutique
+• Gagnez de l'XP, utilisez des boosters 2x XP, ouvrez les Daily Mystery Chests, protégez votre série avec Streak Freeze et montez en Weekly Leagues
+• Suivez votre XP hebdo, maîtrise par catégorie et badges dans Progress Dashboard & Trophy Room
+• Invitez des amis via Referral Hub pour recevoir des pièces bonus et 1 jour VIP
+
+🌍 TRADUCTEUR HORS LIGNE 58 LANGUES (DONT FRANÇAIS)
+Traduisez mots et phrases en 58 langues dans le traducteur intégré ou en leçon—fonctionne hors ligne après téléchargement du pack de langue.
+
+🌐 APPLI EN 18 LANGUES
+Interface en français, anglais, hindi, espagnol, portugais, arabe (RTL), allemand, japonais, coréen, chinois, bengali, tamoul, télougou, marathi, gujarati, kannada, malayalam et russe. (Jeux en anglais.)
+• Thèmes Clair, Sombre & OLED Minuit
+
+VOWL PRO (OPTIONNEL — SANS RENOUVELLEMENT AUTO)
+Jouez gratuitement en ligne avec publicités, ou passez aux pass ponctuels hebdo, mensuel ou annuel (sans renouvellement automatique ni prélèvement récurrent) pour supprimer les pubs, débloquer les 20 000 niveaux, jouer hors ligne sans limite, utiliser Pro Voice Studio (0.5x–1.5x & mode lent), Daily Words illimités et 100 pièces bonus/jour. Packs de pièces optionnels disponibles.
+
+Téléchargez Vowl et faites de l'anglais votre jeu quotidien !`
+      },
+      "de-DE": {
+        title: "Vowl: Englisch lernen Spiele",
+        short: "Sprechen, Grammatik & Vokabeln in 100 Spielen! 1v1-Duelle & Offline-Übersetzer",
+        full: `Mach dein tägliches Englischtraining zum Spiel! Vowl vereint 100 interaktive Englisch-Spiele, 20.000 aufbauende Level, eine Live-1v1-Arena und einen 58-Sprachen-Offline-Übersetzer in einer App—für Jugendliche und Erwachsene (13+), um sicher Englisch zu lesen, schreiben, hören und sprechen.
+
+Schluss mit langweiligem Auswendiglernen. Brüte deinen Vowl-Buddy in einer kurzen Einstufung aus und gewinne in wenigen Minuten täglich echte Sprachsicherheit.
+
+🎮 100 ENGLISCH-SPIELE • 20.000 LEVEL (9 KATEGORIEN)
+Spiele 200 Level pro Spiel in 9 Kategorien sowie geführte Tages-Workouts (Smart Focus, Daily Workout, Rapid Recall & Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D-Lernkarten, Idiome, Phrasal Verbs, Kollokationen, Synonyme & Affixe
+• Grammar: Zeitformen, Konditionalsätze, Nebensätze, Modalverben, Präpositionen & Satzkorrektur
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking & Dialoge
+• Listening: Schnellsprech-Decoder, Audio-Lückentexte, Schlussfolgern & Klangzuordnung
+• Reading: Schnelllesen, Cloze-Tests, Absatzzusammenfassung & Leseverständnis
+• Writing: E-Mails verfassen, Essay-Aufbau, Tagebuch & Satzbau
+• Accent: Minimalpaare, Wortbetonung, Connected Speech, Intonation & Shadowing
+• Roleplay: Vorstellungsgespräch, Reise, Restaurant, Arztbesuch & Notfälle
+• Elite Mastery: Speed-Spelling, Idiom-Match & Story-Builder
+
+⚔️ 1V1-ENGLISCH-ARENA & MASTERY DUELS
+Tritt in schnellen Live-Duellen über 7 Runden mit Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell und MCQ an:
+• Quick Match oder privater Raum: Spiele online gegen andere oder lade Freunde per Raumcode ein.
+• Immer ein Gegner bereit: Ist niemand online, trittst du gegen einen adaptiven Computergegner an und steigst 5 Arena-Ränge auf (Recruit bis Legend).
+• Mastery Duel vs AI (Vocabulary): Spiele abgeschlossene Vokabel-Level in Solo-Offline-Duellen erneut für Kronen und Bonusmünzen.
+
+🎙️ SPRECH- & AUSSPRACHETRAINING
+Sprich laut mit Spracherkennung (Speech-to-Text) und Stimmaufnahme. Vergleiche deine Aufnahme direkt mit der Muttersprachler-Audioausgabe und wechsle kostenlos zwischen amerikanischem, britischem (IELTS), australischem und indischem Englisch.
+
+📖 DAILY WORDS & SPACED-REPETITION WORD BANK
+Lerne kuratierte Daily Words (mit Audio, Bedeutung & Beispielen) und wiederhole sie in der Word Bank nach dem Leitner-Prinzip (Learning, Reviewing, Mastered).
+
+🦉 VOWL-BUDDY, TROPHY ROOM & WOCHENLIGEN
+• Sammle 10 Vowl-Maskottchen, benenne sie um und rüste 14 Accessoires in der Buddy Boutique aus
+• Sammle XP, nutze 2x-XP-Booster, öffne Daily Mystery Chests, schütze Serien mit Streak Freezes und steige in den Weekly Leagues auf
+• Verfolge Wochen-XP, Kategorie-Fortschritt und Abzeichen im Progress Dashboard & Trophy Room
+• Lade Freunde im Referral Hub ein für Bonusmünzen und 1 Tag VIP
+
+🌍 58-SPRACHEN-OFFLINE-ÜBERSETZER (INKL. DEUTSCH)
+Übersetze Wörter und Sätze in 58 Sprachen im integrierten Übersetzer oder direkt in Lektionen—funktioniert nach Download des Sprachpakets offline.
+
+🌐 APP-OBERFLÄCHE IN 18 SPRACHEN
+Auf Deutsch, Englisch, Hindi, Spanisch, Portugiesisch, Arabisch (RTL), Französisch, Japanisch, Koreanisch, Chinesisch, Bengalisch, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam und Russisch. (Alle Spielinhalte auf Englisch.)
+• Klare Light-, Dark- & OLED-Midnight-Themes
+
+VOWL PRO (OPTIONAL — KEINE AUTO-VERLÄNGERUNG)
+Spiele online kostenlos mit Werbung oder schalte per einmaligem Wochen-, Monats- oder Jahrespass (ohne automatische Verlängerung oder Abo-Falle) Werbung ab, alle 20.000 Level sofort frei, unbegrenztes Offline-Spielen, Pro Voice Studio (0.5x–1.5x & Slow Mode), unbegrenzte Daily Words und 100 tägliche Bonusmünzen. Optionale Münzpakete sind ebenfalls verfügbar.
+
+Lade Vowl herunter und mach Englischlernen zu deinem täglichen Spiel!`
+      },
+      "ru-RU": {
+        title: "Vowl: Учим английский в играх",
+        short: "Разговорный английский, грамматика и слова в 100 играх! Дуэли 1v1 и переводчик",
+        full: `Превратите ежедневную практику английского в увлекательную игру! Vowl объединяет 100 интерактивных игр на английском, 20 000 уровней, живую 1v1 Арену и офлайн-переводчик на 58 языков в одном приложении—для подростков и взрослых (13+), чтобы уверенно читать, писать, слушать и говорить по-английски.
+
+Хватит зубрить скучные правила. Вырастите питомца Vowl в коротком вводном тесте и развивайте беглость речи за несколько минут в день.
+
+🎮 100 ИГР НА АНГЛИЙСКОМ • 20 000 УРОВНЕЙ (9 КАТЕГОРИЙ)
+Пройдите 200 уровней в каждой игре в 9 категориях навыков, плюс ежедневные тренировки (Smart Focus, Daily Workout, Rapid Recall и Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D-карточки, идиомы, фразовые глаголы, коллокации, синонимы и аффиксы
+• Grammar: времена, условные предложения, придаточные, модальные глаголы, предлоги и исправление фраз
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking и диалоги
+• Listening: распознавание быстрой речи, аудио-пропуски, выводы и подбор звуков
+• Reading: скорочтение, тесты cloze, краткое изложение и понимание текста
+• Writing: деловые письма, структура эссе, дневник и сборка предложений
+• Accent: минимальные пары, ударение в словах, связная речь, интонация и shadowing
+• Roleplay: собеседования, путешествия, ресторан, визит к врачу и экстренные ситуации
+• Elite Mastery: скоростное правописание, подбор идиом и создание историй
+
+⚔️ АРЕНА 1V1 И MASTERY DUEL
+Соревнуйтесь с другими учениками в быстрых 7-раундовых живых дуэлях: Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell и MCQ:
+• Быстрый матч или приватная комната: играйте онлайн или приглашайте друзей по коду комнаты.
+• Соперник есть всегда: если никого нет в сети, сразитесь с адаптивным компьютерным соперником и поднимитесь по 5 рангам Арены (от Recruit до Legend).
+• Mastery Duel vs AI (Vocabulary): переигрывайте пройденные уровни Словаря в сольных офлайн-дуэлях за короны и бонусные монеты.
+
+🎙️ РАЗГОВОРНАЯ ПРАКТИКА И ПРОИЗНОШЕНИЕ
+Говорите вслух с распознаванием речи (speech-to-text) и записью голоса. Сравнивайте свою запись с оригинальным аудио и бесплатно переключайтесь между американским, британским (IELTS), австралийским и индийским акцентами.
+
+📖 DAILY WORDS И WORD BANK С ИНТЕРВАЛЬНЫМ ПОВТОРЕНИЕМ
+Изучайте подборку Daily Words (с аудио, значениями и примерами) и повторяйте слова в Word Bank по системе интервального повторения Лейтнера (Learning, Reviewing, Mastered).
+
+🦉 КОМПАНЬОН VOWL, ЗАЛ ТРОФЕЕВ И НЕДЕЛЬНЫЕ ЛИГИ
+• Соберите 10 питомцев Vowl, переименуйте их и наденьте 14 аксессуаров в Buddy Boutique
+• Получайте XP, используйте бустеры 2x XP, открывайте Daily Mystery Chests, сохраняйте серию с Streak Freeze и поднимайтесь в Weekly Leagues
+• Отслеживайте недельный XP, прогресс по категориям и значки в Progress Dashboard и Trophy Room
+• Приглашайте друзей в Referral Hub за бонусные монеты и 1 день VIP
+
+🌍 ОФЛАЙН-ПЕРЕВОДЧИК НА 58 ЯЗЫКОВ (ВКЛЮЧАЯ РУССКИЙ)
+Переводите слова и фразы на 58 языков во встроенном переводчике или прямо внутри уроков—работает офлайн после загрузки языкового пакета.
+
+🌐 ИНТЕРФЕЙС ПРИЛОЖЕНИЯ НА 18 ЯЗЫКАХ
+Меню доступно на русском, английском, хинди, испанском, португальском, арабском (RTL), французском, немецком, японском, корейском, китайском, бенгальском, тамильском, телугу, маратхи, гуджарати, каннада и малаялам. (Контент игр — на английском.)
+• Темы Светлая, Тёмная и OLED Полночь
+
+VOWL PRO (ДОПОЛНИТЕЛЬНО — БЕЗ АВТОПРОДЛЕНИЯ)
+Играйте онлайн бесплатно с рекламой или оформите разовые пропускные планы на неделю, месяц или год (без автопродления и регулярных списаний), чтобы убрать рекламу, сразу открыть все 20 000 уровней, играть офлайн без лимитов, использовать Pro Voice Studio (скорость 0.5x–1.5x и медленный режим), безлимитные Daily Words и 100 бонусных монет в день. Также доступны пакеты монет.
+
+Скачайте Vowl и сделайте изучение английского ежедневной игрой!`
+      },
+      "tr-TR": {
+        title: "Vowl: İngilizce Öğrenme Oyunu",
+        short: "100 oyunda İngilizce konuşma, gramer ve kelime öğren! 1v1 düello & çeviri",
+        full: `Günlük İngilizce pratiğini eğlenceli bir oyuna dönüştür! Vowl; 100 etkileşimli İngilizce oyunu, 20.000 seviyeyi, canlı 1v1 Arenayı ve Türkçe destekli 58 dilli çevrimdışı çevirmeni tek uygulamada sunar—genç ve yetişkinlerin (13+) güvenle İngilizce okuması, yazması, dinlemesi ve konuşması için.
+
+Sıkıcı kuralları ezberlemeyi bırak. Kısa seviye görevinde Vowl arkadaşını çıkar ve günde birkaç dakikada akıcılık kazan.
+
+🎮 100 İNGİLİZCE OYUNU • 20.000 SEVİYE (9 KATEGORİ)
+9 beceri kategorisindeki her oyunda 200 seviye oyna; ayrıca günlük antrenmanlar (Smart Focus, Daily Workout, Rapid Recall, Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D kartlar, deyimler, phrasal verbs, kalıplar, eş anlamlılar, ekler
+• Grammar: zamanlar, koşul cümleleri, yan cümleler, kipler, edatlar, cümle düzeltme
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking, diyaloglar
+• Listening: hızlı konuşma, sesli boşluk doldurma, çıkarım, ses eşleştirme
+• Reading: hızlı okuma, cloze testleri, paragraf özeti, anlama
+• Writing: e-posta, kompozisyon yapısı, günlük, cümle kurma
+• Accent: minimal çiftler, hece vurgusu, ulama, tonlama, shadowing
+• Roleplay: iş görüşmeleri, seyahat, restoran, doktor ziyareti, acil durumlar
+• Elite Mastery: hızlı yazım, deyim eşleştirme, hikâye kurma
+
+⚔️ 1V1 İNGİLİZCE ARENA & MASTERY DUEL
+Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell ve MCQ turlarından oluşan 7 turluk canlı düellolarda yarış:
+• Hızlı Maç veya Özel Oda: Çevrimiçi oyuncularla oyna veya oda koduyla arkadaşlarını davet et.
+• Her Zaman Rakip Hazır: Çevrimiçi yoksa uyarlanabilir bilgisayar rakiple oyna, 5 Arena rütbesinde yüksel (Recruit–Legend).
+• Mastery Duel vs AI (Vocabulary): Tamamladığın Kelime seviyelerini solo çevrimdışı düellolarda tekrar oynayıp taç ve altın kazan.
+
+🎙️ KONUŞMA VE TELAFFUZ PRATİĞİ
+Ses tanıma (speech-to-text) ve ses kaydıyla sesli çalış. Kendi kaydını anadil sesiyle karşılaştır; Amerikan, İngiliz (IELTS), Avustralya ve Hint İngilizcesi sesleri arasında ücretsiz geçiş yap.
+
+📖 DAILY WORDS & WORD BANK
+Ses, anlam ve örneklerle Daily Words öğren; öğrendiklerini Leitner aralıklı tekrar aşamalarıyla (Learning, Reviewing, Mastered) Word Bank'te pekiştir.
+
+🦉 VOWL ARKADAŞIN, KUPA ODASI & HAFTALIK LİGLER
+• Buddy Boutique'te 10 Vowl maskotu topla, adlandır ve 14 aksesuar kuşan
+• XP kazan, 2x XP güçlendirici, Daily Mystery Chests ve Streak Freeze ile Weekly Leagues'de yüksel
+• Progress Dashboard ve Trophy Room'da haftalık XP, kategori ustalığı ve rozetlerini gör
+• Referral Hub'da arkadaş davet edip bonus altın ve 1 günlük VIP kazan
+
+🌍 58 DİLLİ ÇEVRİMDİŞI ÇEVİRMEN (TÜRKÇE DAHİL)
+Yerleşik çevirmende veya derslerin içinde Türkçe dahil 58 dilde kelime ve cümle çevir—dil paketi indirilince çevrimdışı çalışır.
+
+🌐 18 DİLDE UYGULAMA ARAYÜZÜ
+Arayüz 18 dilde (İngilizce, Hintçe, İspanyolca, Portekizce, Arapça RTL, Fransızca, Almanca, Japonca, Korece, Çince, Bengalce, Tamilce, Teluguca, Maratça, Guceratça, Kannadaca, Malayalamca, Rusça); çevrimdışı çevirmen Türkçe destekler. (Oyunlar İngilizcedir.)
+• Açık, Koyu ve OLED Gece temaları
+
+VOWL PRO (İSTEĞE BAĞLI — OTOMATİK YENİLEME YOK)
+Reklamlarla çevrimiçi ücretsiz oyna; veya reklamları kaldırmak, 20.000 seviyeyi hemen açmak, sınırsız çevrimdışı oyun, Pro Voice Studio (0.5x–1.5x & yavaş mod), sınırsız Daily Words ve günlük 100 bonus altın için tek seferlik haftalık, aylık ya da yıllık paket al (otomatik yenileme yoktur). İsteğe bağlı altın paketleri de vardır.
+
+Vowl'u indir ve İngilizceyi günlük oyununa dönüştür!`
+      },
+      "th": {
+        title: "Vowl: เกมเรียนภาษาอังกฤษ 1v1",
+        short: "ฝึกพูด ไวยากรณ์ & คำศัพท์อังกฤษใน 100 เกม! ดวล 1v1 และแปลภาษาออฟไลน์",
+        full: `เปลี่ยนการฝึกภาษาอังกฤษทุกวันให้เป็นเกมแสนสนุก! Vowl รวม 100 เกมภาษาอังกฤษแบบโต้ตอบ 20,000 ด่านไล่ระดับ ลานประลอง 1v1 แบบเรียลไทม์ และตัวแปลภาษาออฟไลน์ 58 ภาษา (รองรับภาษาไทย) ไว้ในแอปเดียว—ออกแบบมาสำหรับวัยรุ่นและผู้ใหญ่ (13+) เพื่อฝึกอ่าน เขียน ฟัง และพูดภาษาอังกฤษอย่างมั่นใจ
+
+เลิกท่องจำกฎไวยากรณ์ที่น่าเบื่อ ฟักบัดดี้ Vowl ของคุณในบททดสอบวัดระดับสั้นๆ และสร้างความคล่องแคล่วได้ในไม่กี่นาทีต่อวัน
+
+🎮 100 เกมภาษาอังกฤษ • 20,000 ด่าน (9 หมวดหมู่)
+ผ่าน 200 ด่านในทุกเกมครบทั้ง 9 ทักษะ พร้อมโหมดฝึกประจำวัน (Smart Focus, Daily Workout, Rapid Recall และ Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): แฟลชการ์ด 3 มิติ, สำนวน (Idioms), Phrasal Verbs, คำที่ใช้ร่วมกัน, คำพ้องความหมาย และคำเติมหน้า/หลัง
+• Grammar: Tenses, ประโยคเงื่อนไข, อนุประโยค, Modal Verbs, คำบุพบท และแก้ประโยค
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking และฝึกบทสนทนา
+• Listening: ถอดความพูดเร็ว, เติมคำจากเสียง, การอนุมาน และจับคู่เสียง
+• Reading: อ่านเร็ว, แบบทดสอบ Cloze, สรุปย่อหน้า และความเข้าใจ
+• Writing: เขียนอีเมล, โครงสร้างเรียงความ, บันทึกประจำวัน และเรียงประโยค
+• Accent: Minimal Pairs, การเน้นพยางค์, คำเชื่อมเสียง, น้ำเสียง และ Shadowing
+• Roleplay: สัมภาษณ์งาน, ท่องเที่ยว, สั่งอาหาร, พบแพทย์ และเหตุฉุกเฉิน
+• Elite Mastery: สะกดคำความเร็วสูง, จับคู่สำนวน และสร้างเรื่องราว
+
+⚔️ ลานประลอง 1V1 & MASTERY DUEL
+ท้าประลองผู้เรียนคนอื่นในศึก 7 รอบสุดมันส์ทั้ง Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell และ MCQ:
+• Quick Match หรือห้องส่วนตัว: ดวลกับผู้เล่นออนไลน์หรือเชิญเพื่อนด้วยรหัสห้อง
+• มีคู่แข่งพร้อมเสมอ: เจอกับคู่แข่งคอมพิวเตอร์ที่ปรับตามระดับหากไม่มีคนออนไลน์ และไต่ 5 ระดับ Arena (Recruit ถึง Legend)
+• Mastery Duel vs AI (Vocabulary): เล่นซ้ำด่านคำศัพท์ที่ผ่านแล้วในโหมดดวลเดี่ยวออฟไลน์เพื่อรับมงกุฎและเหรียญโบนัส
+
+🎙️ ฝึกพูดและออกเสียงภาษาอังกฤษ
+ฝึกพูดออกเสียงด้วยระบบรู้จำเสียง (Speech-to-Text) และการบันทึกเสียง เปิดฟังเสียงตัวเองเทียบกับเสียงเจ้าของภาษาเพื่อขัดเกลาสำเนียง และสลับเสียง American, British (IELTS), Australian และ Indian English ได้ฟรี
+
+📖 DAILY WORDS & WORD BANK ทบทวนเว้นระยะ
+เรียนรู้ Daily Words ที่คัดสรร (พร้อมเสียง ความหมาย และตัวอย่าง) และทบทวนคำศัพท์ใน Word Bank ด้วยระบบ Leitner Spaced Repetition (Learning, Reviewing, Mastered)
+
+🦉 บัดดี้ VOWL, ห้องถ้วยรางวัล & ลีกรายสัปดาห์
+• สะสมบัดดี้ Vowl 10 ตัว ตั้งชื่อเอง และแต่งตัวด้วยเครื่องประดับ 14 ชิ้นใน Buddy Boutique
+• สะสม XP, ใช้บูสเตอร์ 2x XP, เปิด Daily Mystery Chests, ป้องกันสถิติด้วย Streak Freeze และไต่อันดับ Weekly Leagues
+• ดูกราฟ XP รายสัปดาห์ ความถนัดแต่ละหมวด และเหรียญตราใน Progress Dashboard & Trophy Room
+• ชวนเพื่อนใน Referral Hub เพื่อรับเหรียญโบนัสและสิทธิ์ VIP 1 วัน
+
+🌍 ตัวแปลภาษาออฟไลน์ 58 ภาษา (รองรับภาษาไทย)
+แปลคำและวลีได้ถึง 58 ภาษา—รวมถึงภาษาไทย—ทั้งในเครื่องมือแปลในตัวหรือระหว่างบทเรียน ใช้งานแบบออฟไลน์ได้หลังดาวน์โหลดแพ็กภาษา
+
+🌐 เมนูแอป 18 ภาษา
+อินเทอร์เฟซแอปมี 18 ภาษา (อังกฤษ, ฮินดี, สเปน, โปรตุเกส, อาหรับ RTL, ฝรั่งเศส, เยอรมัน, ญี่ปุ่น, เกาหลี, จีน, เบงกาลี, ทมิฬ, เตลูกู, มราฐี, คุชราต, กันนาดา, มาลายาลัม และรัสเซีย) ส่วนตัวแปลภาษาออฟไลน์รองรับภาษาไทย (เนื้อหาเกมเป็นภาษาอังกฤษ)
+• ธีม Light, Dark และ OLED Midnight
+
+VOWL PRO (ทางเลือก — ไม่ต่ออายุอัตโนมัติ)
+เล่นออนไลน์ฟรีแบบมีโฆษณา หรือเลือกแพ็กเกจจ่ายครั้งเดียวแบบรายสัปดาห์ รายเดือน หรือรายปี (ไม่มีการต่ออายุอัตโนมัติหรือเรียกเก็บซ้ำ) เพื่อลบโฆษณา ปลดล็อกครบ 20,000 ด่านทันที เล่นออฟไลน์ไม่จำกัด ใช้ Pro Voice Studio (ความเร็ว 0.5x–1.5x และโหมดช้า) Daily Words ไม่จำกัด และโบนัส 100 เหรียญต่อวัน มีแพ็กเหรียญให้เลือกซื้อเพิ่มเติมในแอป
+
+ดาวน์โหลด Vowl เลย แล้วเปลี่ยนการฝึกภาษาอังกฤษให้เป็นเกมประจำวันของคุณ!`
+      },
+      "ur": {
+        title: "Vowl: انگریزی سیکھنے کے گیمز",
+        short: "100 گیمز سے انگریزی بولنا، گرامر اور الفاظ سیکھیں! 1v1 مقابلہ و آف لائن مترجم",
+        full: `روزانہ انگریزی کی مشق کو ایک دلچسپ گیم بنائیں! Vowl ایک ہی ایپ میں 100 انٹرایکٹو انگریزی گیمز، 20,000 لیولز، لائیو 1v1 انگلش ایرینا اور 58 زبانوں کا آف لائن مترجم (بشمول اردو) فراہم کرتا ہے—جو نوجوانوں اور بالغوں (13+) کے لیے اعتماد کے ساتھ انگریزی پڑھنے، لکھنے، سننے اور بولنے کے لیے تیار کیا گیا ہے۔
+
+بورنگ قواعد رٹنا چھوڑیں۔ مختصر پلیسمنٹ چیلنج میں اپنا Vowl بڈی ہیچ کریں اور روزانہ چند منٹوں میں روانی پیدا کریں۔
+
+🎮 100 انگریزی گیمز • 20,000 لیولز (9 کیٹیگریز)
+9 مہارتوں میں ہر گیم کے 200 لیولز کھیلیں، اور روزانہ گائیڈڈ مشقیں بھی کریں (Smart Focus، Daily Workout، Rapid Recall اور Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D فلیش کارڈز، idioms، phrasal verbs، collocations، مترادفات اور سابقے/لاحقے
+• Grammar: زمانے (Tenses)، conditionals، clauses، modals، prepositions اور جملوں کی درستگی
+• Speaking: Repeat Sentence، Daily Expressions، Situation Speaking اور مکالمہ مشق
+• Listening: تیز بول چال ڈی کوڈر، آڈیو خالی جگہیں، اندازہ اور آواز میچنگ
+• Reading: تیز مطالعہ، cloze ٹیسٹ، پیراگراف کا خلاصہ اور فہم
+• Writing: ای میل لکھنا، مضمون کی ساخت، روزانہ جرنل اور جملہ سازی
+• Accent: minimal pairs، الفاظ کا دباؤ، منسلک گفتگو، لہجہ اور shadowing
+• Roleplay: جاب انٹرویو، سفر، ریسٹورنٹ آرڈر، ڈاکٹر وزٹ اور ایمرجنسی
+• Elite Mastery: تیز ہجے (Speed Spelling)، idiom میچ اور کہانی بنانا
+
+⚔️ 1V1 انگلش ایرینا اور Mastery Duel
+Word Snap، Type Duel، Rapid Fire Judge، Sentence Build، Spot the Error، Speed Spell اور MCQ راؤنڈز والے تیز 7-راؤنڈ لائیو مقابلوں میں حصہ لیں:
+• Quick Match یا پرائیویٹ روم: آن لائن کھلاڑیوں سے کھیلیں یا روم کوڈ سے دوستوں کو مدعو کریں۔
+• ہمیشہ حریف تیار: کوئی آن لائن نہ ہو تو خودکار کمپیوٹر حریف سے کھیلیں اور 5 ایرینا رینکس (Recruit سے Legend) پر اوپر بڑھیں۔
+• Mastery Duel vs AI (Vocabulary): مکمل کیے گئے Vocabulary لیولز پر آف لائن سولو مقابلے کھیل کر تاج اور بونس سکے جیتیں۔
+
+🎙️ بولنے اور تلفظ کی مشق
+اسپیچ ٹو ٹیکسٹ آواز کی پہچان اور وائس ریکارڈنگ کے ساتھ بلند آواز میں بول کر مشق کریں۔ تلفظ بہتر بنانے کے لیے اپنی ریکارڈنگ کو اصل آڈیو کے ساتھ سن کر موازنہ کریں، اور American، British (IELTS)، Australian اور Indian English آوازیں مفت منتخب کریں۔
+
+📖 Daily Words اور Word Bank
+آڈیو، معانی اور مثالوں کے ساتھ Daily Words سیکھیں اور Leitner spaced-repetition مراحل (Learning، Reviewing، Mastered) کے ذریعے Word Bank میں دہرائیں۔
+
+🦉 Vowl بڈی، Trophy Room اور ہفتہ وار لیگز
+• Buddy Boutique میں 10 Vowl بڈیز حاصل کریں، نام بدلیں اور 14 ایکسیسریز پہنائیں
+• XP حاصل کریں، 2x XP بوسٹر استعمال کریں، Daily Mystery Chests کھولیں، Streak Freeze سے تسلسل بچائیں اور Weekly Leagues میں اوپر جائیں
+• Progress Dashboard اور Trophy Room میں ہفتہ وار XP، کیٹیگری مہارت اور بیجز دیکھیں
+• Referral Hub کے ذریعے دوستوں کو دعوت دے کر بونس سکے اور 1 دن کا VIP انعام پائیں
+
+🌍 58 زبانوں کا آف لائن مترجم (بشمول اردو)
+ان بلٹ مترجم میں یا براہِ راست اسباق کے اندر اردو سمیت 58 زبانوں میں الفاظ و جملوں کا ترجمہ کریں—لینگویج پیک ڈاؤن لوڈ کرنے کے بعد آف لائن بھی کام کرتا ہے۔
+
+🌐 18 زبانوں میں ایپ انٹرفیس
+ایپ کا مینو 18 زبانوں میں دستیاب ہے (انگریزی، ہندی، عربی RTL، ہسپانوی، پرتگالی، فرانسیسی، جرمن، جاپانی، کوریائی، چینی، بنگالی، تمل، تیلگو، مراٹھی، گجراتی، کنڑ، ملیالم اور روسی)، جبکہ آف لائن مترجم اردو کو سپورٹ کرتا ہے۔ (تمام گیمز انگریزی میں ہیں۔)
+• صاف Light، Dark اور OLED Midnight تھیمز
+
+VOWL PRO (اختیاری — کوئی آٹو رینیول نہیں)
+اشتہارات کے ساتھ آن لائن مفت کھیلیں، یا اشتہارات ہٹانے، تمام 20,000 لیولز فوراً ان لاک کرنے، لامحدود آف لائن پلے، Pro Voice Studio اسپیڈ کنٹرول (0.5x–1.5x اور سلو موڈ)، لامحدود Daily Words اور روزانہ 100 بونس سکوں کے لیے یکمشت ہفتہ وار، ماہانہ یا سالانہ پاس حاصل کریں (کوئی آٹو رینیول یا بار بار کٹنے والا چارج نہیں)۔ اختیاری کوائن پیکس بھی دستیاب ہیں۔
+
+آج ہی Vowl ڈاؤن لوڈ کریں اور انگریزی مشق کو اپنا روزانہ کا گیم بنائیں!`
+      },
+      "fil": {
+        title: "Vowl: Matuto ng Ingles sa Laro",
+        short: "Mag-Ingles, grammar & vocab sa 100 laro! 1v1 laban at offline translator",
+        full: `Gawing masayang laro ang araw-araw na pag-ensayo ng Ingles! Pinagsasama ng Vowl ang 100 laro sa Ingles, 20,000 level, live 1v1 Arena, at 58-language offline translator (kasama ang Tagalog) sa iisang app—para sa teens at adults (13+) na gustong magbasa, magsulat, makinig, at magsalita ng Ingles nang may kumpiyansa.
+
+Itigil na ang nakakabagot na pagmememorya. Papisain ang iyong Vowl buddy sa maikling placement challenge at maging matatas sa ilang minuto araw-araw.
+
+🎮 100 LARO SA INGLES • 20,000 LEVEL (9 KATEGORYA)
+Tapusin ang 200 level bawat laro sa 9 kategorya, plus araw-araw na guided workout (Smart Focus, Daily Workout, Rapid Recall at Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D flashcards, idioms, phrasal verbs, collocations, synonyms at affixes
+• Grammar: tenses, conditionals, clauses, modals, prepositions at pagwawasto
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking at usapan
+• Listening: fast speech decoder, audio fill-in-the-blanks, inference at sound match
+• Reading: speed reading, cloze tests, buod ng talata at pag-unawa
+• Writing: email, sanaysay, daily journal at pagbuo ng pangungusap
+• Accent: minimal pairs, diin sa pantig, connected speech, tono at shadowing
+• Roleplay: job interview, travel desk, restaurant order, doktor at emergency
+• Elite Mastery: speed spelling, idiom match at paggawa ng kwento
+
+⚔️ 1V1 ENGLISH ARENA AT MASTERY DUELS
+Makipaglaban sa 7-round live duel gamit ang Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, at MCQ:
+• Quick Match o Private Rooms: Labanan ang online players o imbitahan ang kaibigan gamit ang room code.
+• Laging May Kalaban: Harapin ang adaptive computer rival kung walang online, at umakyat sa 5 Arena rank (Recruit hanggang Legend).
+• Mastery Duel vs AI (Vocabulary): Ulitin ang natapos na Vocabulary levels sa solo offline duel para sa korona at bonus coins.
+
+🎙️ PAGSASALITA AT PAGBIGKAS
+Magsalita gamit ang speech-to-text voice recognition at voice recording. Pakinggan ang sarili mong recording katapat ng native audio, at magpalit nang libre sa American, British (IELTS), Australian, at Indian English voices.
+
+📖 DAILY WORDS AT WORD BANK
+Matuto ng Daily Words (may audio, kahulugan at halimbawa) at mag-review sa Word Bank gamit ang Leitner spaced-repetition (Learning, Reviewing, Mastered).
+
+🦉 STUDY BUDDY, TROPHY ROOM AT WEEKLY LEAGUES
+• Kolektahin ang 10 Vowl mascot buddies, palitan ang pangalan, at isuot ang 14 accessories sa Buddy Boutique
+• Kumita ng XP, 2x XP boosters, Daily Mystery Chests, Streak Freeze, at umakyat sa Weekly Leagues
+• Subaybayan ang Weekly XP, category mastery, at badges sa Progress Dashboard at Trophy Room
+• Mag-imbita ng kaibigan sa Referral Hub para sa bonus coins at 1-day VIP reward
+
+🌍 58-LANGUAGE OFFLINE TRANSLATOR (MAY TAGALOG)
+Magsalin sa 58 wika—kasama ang Tagalog—sa built-in translator o direkta sa mga aralin; gumagana offline kapag na-download ang language pack.
+
+🌐 APP INTERFACE SA 18 WIKA
+Available ang menu sa 18 wika (Ingles, Hindi, Espanyol, Portuges, Arabic RTL, Pranses, Aleman, Hapon, Koreano, Tsino, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam at Ruso), habang sinusuportahan ng offline translator ang Tagalog/Filipino. (Nasa Ingles ang lahat ng laro.)
+• Light, Dark at OLED Midnight themes
+
+VOWL PRO (OPSYONAL — WALANG AUTO-RENEWAL)
+Maglaro nang libre online na may ads, o kumuha ng one-time weekly, monthly, o yearly pass (walang auto-renewal) para alisin ang ads, buksan agad ang 20,000 level, unlimited offline play, Pro Voice Studio (0.5x–1.5x at Slow Mode), unlimited Daily Words, at 100 bonus coins araw-araw. May opsyonal ding coin packs.
+
+I-download ang Vowl ngayon at gawing laro ang pag-Ingles!`
+      },
+      "it-IT": {
+        title: "Vowl: Impara Inglese Giocando",
+        short: "Parlato, grammatica e vocaboli in 100 giochi! Duelli 1v1 e traduttore offline",
+        full: `Trasforma la pratica quotidiana dell'inglese in un gioco! Vowl unisce 100 giochi interattivi in inglese, 20.000 livelli, un'Arena 1v1 dal vivo e un traduttore offline in 58 lingue (italiano incluso) in un'app—pensata per ragazzi e adulti (13+) per leggere, scrivere, ascoltare e parlare inglese con sicurezza.
+
+Basta regole noiose. Fai schiudere il tuo compagno Vowl in una rapida sfida iniziale e migliora in pochi minuti al giorno.
+
+🎮 100 GIOCHI IN INGLESE • 20.000 LIVELLI (9 CATEGORIE)
+Avanza per 200 livelli a gioco in 9 categorie, più allenamenti guidati quotidiani (Smart Focus, Daily Workout, Rapid Recall e Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): flashcard 3D, idioms, phrasal verbs, collocazioni, sinonimi e affissi
+• Grammar: tempi, condizionali, proposizioni, modali, preposizioni e correzione frasi
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking e dialoghi
+• Listening: parlato veloce, audio con spazi da completare, inferenza e suoni
+• Reading: lettura veloce, test cloze, riassunti e comprensione
+• Writing: email, saggi, diario quotidiano e costruzione di frasi
+• Accent: coppie minime, accento sillabico, parlato fluido, intonazione e shadowing
+• Roleplay: colloqui, viaggi, ristorante, visite mediche ed emergenze
+• Elite Mastery: spelling veloce, idioms e creazione di storie
+
+⚔️ ARENA 1V1 IN INGLESE & MASTERY DUEL
+Sfida altri utenti in duelli live da 7 round con Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell e MCQ:
+• Partita rapida o stanze private: gioca online o invita amici con un codice.
+• Sempre un avversario: affronta un rivale adattivo del computer se nessuno è online e scala 5 gradi (da Recruit a Legend).
+• Mastery Duel vs AI (Vocabulary): rigioca i livelli di Vocabolario completati in duelli solo offline per corone e monete bonus.
+
+🎙️ PRATICA ORALE E PRONUNCIA
+Parla ad alta voce con riconoscimento vocale (speech-to-text) e registrazione. Confronta la tua registrazione con l'audio madrelingua e cambia gratis tra voci americano, britannico (IELTS), australiano e indiano.
+
+📖 DAILY WORDS & WORD BANK
+Impara Daily Words selezionate (audio, definizioni ed esempi) e ripassa nel Word Bank con ripetizione dilazionata Leitner (Learning, Reviewing, Mastered).
+
+🦉 COMPAGNO VOWL, TROFEI E LEGHE SETTIMANALI
+• Colleziona 10 mascotte Vowl, rinominale ed equipaggia 14 accessori nella Buddy Boutique
+• Ottieni XP, usa booster 2x XP, apri Daily Mystery Chests, proteggi la serie con Streak Freeze e sali nelle Weekly Leagues
+• Segui XP settimanale, padronanza e badge in Progress Dashboard e Trophy Room
+• Invita amici dal Referral Hub per monete bonus e 1 giorno VIP
+
+🌍 TRADUTTORE OFFLINE IN 58 LINGUE (ITALIANO INCLUSO)
+Traduci parole e frasi in 58 lingue—incluso l'italiano—nel traduttore integrato o nelle lezioni; funziona offline dopo aver scaricato il pacchetto lingua.
+
+🌐 INTERFACCIA APP IN 18 LINGUE
+Menu in 18 lingue (inglese, spagnolo, francese, tedesco, portoghese, russo, arabo RTL, hindi, giapponese, coreano, cinese, bengalese, tamil, telugu, marathi, gujarati, kannada e malayalam), mentre il traduttore supporta l'italiano. (I giochi sono in inglese.)
+• Temi Chiaro, Scuro e OLED Mezzanotte
+
+VOWL PRO (OPZIONALE — NESSUN RINNOVO AUTOMATICO)
+Gioca gratis online con pubblicità, o scegli pass una tantum settimanale, mensile o annuale (nessun rinnovo automatico né addebiti ricorrenti) per togliere gli annunci, sbloccare subito i 20.000 livelli, giocare offline senza limiti, Pro Voice Studio (0.5x–1.5x e modalità lenta), Daily Words illimitate e 100 monete bonus/giorno. Pacchetti di monete opzionali disponibili.
+
+Scarica Vowl e fai dell'inglese il tuo gioco quotidiano!`
+      },
+      "pl-PL": {
+        title: "Vowl: Gry – nauka angielskiego",
+        short: "Mówienie, gramatyka i słówka w 100 grach! Pojedynki 1v1 i tłumacz offline",
+        full: `Zamień codzienną naukę angielskiego w grę! Vowl łączy 100 interaktywnych gier po angielsku, 20 000 poziomów, arenę 1v1 na żywo oraz tłumacz offline w 58 językach (w tym polski) w jednej aplikacji—dla młodzieży i dorosłych (13+), aby pewnie czytać, pisać, słuchać i mówić po angielsku.
+
+Koniec z nudnym wkuwaniem regułek. Wykluj towarzysza Vowl w krótkim teście poziomującym i buduj płynność w kilka minut dziennie.
+
+🎮 100 GIER PO ANGIELSKU • 20 000 POZIOMÓW (9 KATEGORII)
+Przechodź 200 poziomów w każdej grze w 9 kategoriach, plus codzienne treningi (Smart Focus, Daily Workout, Rapid Recall i Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): fiszki 3D, idiomy, phrasal verbs, kolokacje, synonimy i afiksy
+• Grammar: czasy, tryby warunkowe, zdania złożone, czasowniki modalne, przyimki i poprawa zdań
+• Speaking: Repeat Sentence, Daily Expressions, Situation Speaking i dialogi
+• Listening: szybka mowa, luki ze słuchu, wnioskowanie i dopasowanie dźwięków
+• Reading: szybkie czytanie, testy cloze, streszczenia i czytanie ze zrozumieniem
+• Writing: e-maile, struktura eseju, dziennik i układanie zdań
+• Accent: pary minimalne, akcent, łączenie słów, intonacja i shadowing
+• Roleplay: rozmowa o pracę, podróż, restauracja, lekarz i nagłe sytuacje
+• Elite Mastery: szybka pisownia, idiomy i tworzenie historii
+
+⚔️ ARENA 1V1 PO ANGIELSKU I MASTERY DUEL
+Rywalizuj w 7-rundowych pojedynkach na żywo z Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell i MCQ:
+• Szybki mecz lub pokoje prywatne: graj online albo zaproś znajomych kodem pokoju.
+• Zawsze gotowy rywal: zmierz się z adaptacyjnym komputerem, gdy nikt nie jest online, i awansuj przez 5 rang (Recruit do Legend).
+• Mastery Duel vs AI (Vocabulary): powtarzaj ukończone poziomy Słownictwa w solowych pojedynkach offline o korony i monety.
+
+🎙️ PRAKTYKA MÓWIENIA I WYMOWY
+Mów na głos z rozpoznawaniem mowy (speech-to-text) i nagrywaniem głosu. Porównuj swoje nagranie z oryginalnym audio i przełączaj się za darmo między akcentem amerykańskim, brytyjskim (IELTS), australijskim i indyjskim.
+
+📖 DAILY WORDS I WORD BANK
+Ucz się Daily Words (z audio, definicjami i przykładami) i powtarzaj słówka w Word Bank metodą Leitnera (Learning, Reviewing, Mastered).
+
+🦉 TOWARZYSZ VOWL, TROFEA I LIGI TYGODNIOWE
+• Zbierz 10 maskotek Vowl, zmień im imię i załóż 14 akcesoriów w Buddy Boutique
+• Zdobywaj XP, boostery 2x XP, Daily Mystery Chests, Streak Freeze i awansuj w Weekly Leagues
+• Śledź tygodniowe XP, postępy i odznaki w Progress Dashboard oraz Trophy Room
+• Zapraszaj znajomych w Referral Hub po bonusowe monety i 1 dzień VIP
+
+🌍 TŁUMACZ OFFLINE W 58 JĘZYKACH (W TYM POLSKI)
+Tłumacz słowa i zdania między 58 językami—w tym na polski—w tłumaczu lub w lekcjach; działa offline po pobraniu pakietu języka.
+
+🌐 INTERFEJS APLIKACJI W 18 JĘZYKACH
+Menu dostępne w 18 językach (angielski, hiszpański, francuski, niemiecki, portugalski, rosyjski, arabski RTL, hindi, japoński, koreański, chiński, bengalski, tamilski, telugu, marathi, gudżarati, kannada i malajalam), a tłumacz obsługuje polski. (Wszystkie gry są po angielsku.)
+• Motywy Jasny, Ciemny i OLED Północ
+
+VOWL PRO (OPCJONALNIE — BEZ AUTO-ODNAWIANIA)
+Graj online za darmo z reklamami lub wybierz jednorazowy dostęp tygodniowy, miesięczny czy roczny (bez auto-odnawiania i cyklicznych opłat), aby usunąć reklamy, odblokować 20 000 poziomów, grać offline bez limitów, używać Pro Voice Studio (0.5x–1.5x i tryb wolny), nielimitowanych Daily Words i 100 monet dziennie. Dostępne są też pakiety monet.
+
+Pobierz Vowl i zamień naukę angielskiego w codzienną grę!`
+      },
+      "uk": {
+        title: `Vowl: Ігри для англійської`,
+        short: `100 ігор з англійської: розмовна, граматика, 1 на 1 з друзями й офлайн`,
+        full: `Перетворіть щоденну практику англійської на гру! Vowl об'єднує 100 інтерактивних ігор англійською мовою, 20 000 послідовних рівнів, Арену 1 на 1 та офлайн-перекладач на 58 мов в одному застосунку — щоб ви впевнено читали, писали, слухали й говорили англійською.
+
+Досить нудних підручників. Виведіть свого талісмана Vowl у короткому вступному тесті та формуйте вільність мовлення за кілька хвилин на день.
+
+🎮 100 ІГОР АНГЛІЙСЬКОЮ • 20 000 РІВНІВ (9 КАТЕГОРІЙ)
+Проходьте по 200 рівнів у кожній грі в 9 категоріях та 4 щоденні тренування (Smart Focus, Daily Workout, Rapid Recall, Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): 3D-флешкартки, ідіоми, фразові дієслова, колокації, синоніми та афікси
+• Grammar: часи, умовні та підрядні речення, модальні дієслова, прийменники й виправлення речень
+• Speaking: повторення речень, щоденні вирази, ситуаційна практика та діалоги
+• Listening: розпізнавання швидкого мовлення, аудіо-пропуски, висновки та звукові пари
+• Reading: швидке читання, тести з пропусками, резюме абзаців і розуміння тексту
+• Writing: листи, структура есе, щоденник та побудова речень
+• Accent: мінімальні пари, наголос у словах, злитне мовлення, інтонація та шедоуїнг
+• Roleplay: співбесіди, подорожі, ресторан, візит до лікаря та екстрені ситуації
+• Elite Mastery: швидкісний правопис підвищеної складності, ідіоми та побудова історій
+
+⚔️ АРЕНА 1 НА 1 І ДУЕЛІ МАЙСТЕРНОСТІ
+Кидайте виклик іншим учням у швидких дуелях на 7 раундів (Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, MCQ) та проходьте 5 рангів Арени (від Recruit до Legend):
+• Швидкий матч або приватні кімнати: грайте онлайн або запрошуйте друзів за кодом кімнати.
+• Суперник є завжди: змагайтеся з адаптивним комп'ютерним суперником, коли нікого немає в мережі.
+• Mastery Duel vs AI (Vocabulary): перепроходьте завершені рівні лексики в одиночних дуелях за корони й бонусні монети.
+
+🎙️ РОЗМОВНА ПРАКТИКА ТА ВИМОВА
+Говоріть уголос із розпізнаванням мовлення та записом голосу. Прослуховуйте свій запис у порівнянні з озвученням носіїв і вільно перемикайте американський, британський (IELTS), австралійський та індійський акценти.
+
+📖 СЛОВА ДНЯ ТА БАНК СЛІВ ІЗ ПОВТОРЕННЯМ
+Вивчайте добірки «Слова дня» з аудіо, значеннями й прикладами (база на 750 днів) та повторюйте вивчене в Банку слів за інтервальною системою Лейтнера (Learning, Reviewing, Mastered).
+
+🦉 ТАЛІСМАН, ЗАЛА ТРОФЕЇВ І ТИЖНЕВІ ЛІГИ
+• Відкривайте й перейменовуйте 10 талісманів Vowl і приміряйте 14 аксесуарів у Buddy Boutique
+• Заробляйте XP, вмикайте 2x XP-бустери, відкривайте скрині таємниць, зберігайте серії (Streak Freezes) і піднімайтеся в тижневих лігах
+• Відстежуйте тижневу динаміку XP, майстерність за категоріями та значки на панелі прогресу й у Залі трофеїв
+• Запрошуйте друзів у Referral Hub за бонусні монети та пробний доступ
+• Налаштовуйте вигляд: світла, темна та OLED Midnight теми
+
+🌍 ОФЛАЙН-ПЕРЕКЛАДАЧ НА 58 МОВ
+Перекладайте слова та фрази між 58 мовами, зокрема українською, прямо в застосунку — працює офлайн після завантаження мовного пакета.
+
+🌐 ІНТЕРФЕЙС 18 МОВАМИ
+Інтерфейс застосунку доступний 18 мовами (зокрема англійською), а українська підтримується в офлайн-перекладачі на 58 мов. Увесь ігровий контент — англійською.
+
+ДЛЯ КОГО VOWL?
+Для підлітків і дорослих (13+): студентів, шукачів роботи, спеціалістів і всіх, хто хоче вчити англійську у форматі щоденної гри.
+
+VOWL PRO (ЗА БАЖАННЯМ)
+Грайте онлайн безкоштовно з рекламою або відкрийте Vowl Pro: без реклами, миттєвий доступ до всіх 20 000 рівнів, безлімітна офлайн-гра (замість 3/день), швидкість у Pro Voice Studio (0.5x–1.5x і Slow Mode), безлімітні «Слова дня» та 100 бонусних монет щодня. Тижневі, місячні та річні плани — разові покупки без автопродовження (є також набори монет).
+
+Завантажуйте Vowl і перетворіть англійську на щоденну гру!`
+      },
+      "ms": {
+        title: `Vowl: Game Bahasa Inggeris`,
+        short: `100 game Inggeris: cakap, tatabahasa, cabar rakan 1v1 & terjemah offline`,
+        full: `Jadikan latihan bahasa Inggeris satu permainan! Vowl menggabungkan 100 permainan Inggeris interaktif, 20,000 tahap berperingkat, Arena 1v1 langsung dan penterjemah luar talian 58 bahasa dalam satu aplikasi — membantu anda membaca, menulis, mendengar & bertutur bahasa Inggeris dengan yakin.
+
+Tinggalkan buku teks membosankan. Tetaskan maskot Vowl dalam cabaran penempatan ringkas dan bina kefasihan dalam beberapa minit sehari.
+
+🎮 100 PERMAINAN INGGERIS • 20,000 TAHAP (9 KATEGORI)
+Lengkapkan 200 tahap setiap permainan merentas 9 kategori serta 4 latihan harian (Smart Focus, Daily Workout, Rapid Recall, Sentence Lab):
+• Vocabulary (Learn → Practice → Mastery): kad imbas 3D, simpulan bahasa, kata kerja frasa, kolokasi, sinonim & imbuhan
+• Grammar: kala (tenses), ayat bersyarat, klausa, kata bantu, kata sendi & pembetulan ayat
+• Speaking: ulang ayat, ungkapan harian, pertuturan situasi & dialog
+• Listening: penyahkod pertuturan pantas, isi tempat kosong audio, inferens & padanan bunyi
+• Reading: bacaan pantas, ujian kloz, ringkasan perenggan & pemahaman
+• Writing: penulisan e-mel, struktur esei, jurnal harian & bina ayat
+• Accent: pasangan minimal, tekanan suku kata, pertuturan bersambung, intonasi & shadowing
+• Roleplay: temu duga kerja, perjalanan, restoran, doktor & kecemasan
+• Elite Mastery: ejaan pantas tahap tinggi, simpulan bahasa & pembina cerita
+
+⚔️ ARENA 1V1 & PERTARUNGAN PENGUASAAN
+Lawan pelajar lain dalam pertarungan langsung 7 pusingan (Word Snap, Type Duel, Rapid Fire Judge, Sentence Build, Spot the Error, Speed Spell, MCQ) merentas 5 pangkat Arena (Recruit hingga Legend):
+• Perlawanan Pantas atau Bilik Peribadi: cabar pemain dalam talian atau jemput rakan dengan kod bilik.
+• Sentiasa Ada Lawan: berhadapan AI adaptif jika tiada pemain dalam talian.
+• Mastery Duel vs AI (Vocabulary): main semula tahap Vocabulary yang tamat dalam duel solo untuk mahkota & syiling bonus.
+
+🎙️ LATIHAN BERTUTUR & SEBUTAN
+Bertutur lantang dengan pengecaman pertuturan-ke-teks dan rakaman suara. Dengar semula rakaman anda berbanding audio penutur asli untuk memperhalusi sebutan, dan pilih loghat Inggeris Amerika, British (IELTS), Australia atau India.
+
+📖 KATA HARIAN & BANK KATA LEITNER
+Pelajari Kata Harian dengan audio, definisi dan contoh daripada korpus 750 hari, kemudian ulang kaji di Bank Kata mengikut peringkat ulang kaji berjarak Leitner (Learning, Reviewing, Mastered).
+
+🦉 MASKOT, BILIK TROFI & LIGA MINGGUAN
+• Buka & namakan semula 10 maskot Vowl dan gayakan 14 aksesori di Buddy Boutique
+• Kumpul XP, guna penggalak 2x XP, buka Peti Misteri Harian, lindungi rentetan dengan Streak Freeze & panjat Liga Mingguan
+• Pantau trend XP mingguan, penguasaan kategori & lencana di Papan Pemuka Kemajuan & Bilik Trofi
+• Jemput rakan di Referral Hub untuk syiling bonus & akses percubaan
+• Tema paparan: Terang, Gelap & OLED Midnight
+
+🌍 PENTERJEMAH LUAR TALIAN 58 BAHASA
+Terjemah perkataan & frasa merentas 58 bahasa termasuk bahasa Melayu — berfungsi luar talian selepas muat turun pek bahasa.
+
+🌐 ANTARAMUKA 18 BAHASA
+Antaramuka tersedia dalam 18 bahasa (termasuk bahasa Inggeris), manakala bahasa Melayu disokong dalam penterjemah luar talian 58 bahasa. Semua kandungan permainan dalam bahasa Inggeris.
+
+UNTUK SIAPA VOWL?
+Untuk remaja dan dewasa (13+): pelajar, pencari kerja, profesional dan sesiapa sahaja yang mahu menguasai bahasa Inggeris melalui permainan harian.
+
+VOWL PRO (PILIHAN)
+Main dalam talian percuma dengan iklan, atau naik taraf ke Vowl Pro untuk buang iklan, buka semua 20,000 tahap, main luar talian tanpa had (berbanding 3/hari), kelajuan Pro Voice Studio (0.5x–1.5x & Slow Mode), Kata Harian tanpa had & 100 syiling bonus harian. Pas mingguan, bulanan & tahunan ialah pembelian sekali sahaja TANPA pembaharuan automatik (pek syiling turut tersedia).
+
+Muat turun Vowl dan jadikan bahasa Inggeris permainan harian anda!`
+      },
+      "fa": {
+        title: `Vowl: بازی آموزش زبان انگلیسی`,
+        short: `100 بازی انگلیسی: مکالمه، گرامر، دوئل 1 به 1 با دوستان و مترجم آفلاین`,
+        full: `تمرین روزانه زبان انگلیسی را به یک بازی تبدیل کنید! Vowl صد بازی تعاملی انگلیسی، ۲۰,۰۰۰ مرحله پیش‌رونده، آرنای زنده ۱ به ۱ و مترجم آفلاین ۵۸ زبان را در یک اپلیکیشن جمع کرده است تا با اعتمادبه‌نفس انگلیسی بخوانید، بنویسید، بشنوید و صحبت کنید.
+
+دیگر سراغ کتاب‌های خسته‌کننده نروید. هم‌مسیر Vowl خود را در یک چالش تعیین‌سطح کوتاه به دنیا بیاورید و با روزی چند دقیقه تمرین، روانی واقعی بسازید.
+
+🎮 ۱۰۰ بازی انگلیسی • ۲۰,۰۰۰ مرحله (۹ دسته‌بندی)
+در هر بازی ۲۰۰ مرحله را در ۹ مهارت اصلی همراه با ۴ تمرین روزانه هدایت‌شده (Smart Focus، Daily Workout، Rapid Recall و Sentence Lab) پشت سر بگذارید:
+• واژگان (Learn → Practice → Mastery): فلش‌کارت سه‌بعدی، اصطلاحات، افعال عبارتی، هم‌آیی‌ها، مترادف‌ها و پیشوند و پسوندها
+• گرامر: زمان‌ها، جملات شرطی، جمله‌واره‌ها، افعال کمکی، حروف اضافه و اصلاح جمله
+• مکالمه: تکرار جمله، عبارات روزمره، مکالمه موقعیتی و تمرین دیالوگ
+• شنیداری: رمزگشایی گفتار سریع، پرکردن جای خالی صوتی، استنتاج و تطبیق صدا
+• خواندن: تندخوانی، آزمون کلوز، خلاصه پاراگراف و درک مطلب
+• نوشتن: ایمیل‌نویسی، ساختار مقاله، یادداشت روزانه و جمله‌سازی
+• لهجه: جفت‌های کمینه، تکیه هجاها، گفتار پیوسته، آهنگ کلام و شَدوینگ
+• نقش‌آفرینی (Roleplay): مصاحبه شغلی، سفر، سفارش غذا در رستوران، ویزیت پزشک و شرایط اضطراری
+• مهارت پیشرفته (Elite Mastery): املای سرعتی سطح بالا، تطبیق اصطلاحات و داستان‌سازی
+
+⚔️ آرنای ۱ به ۱ و دوئل‌های مهارت
+در دوئل‌های سریع ۷ راندی زنده (Word Snap، Type Duel، Rapid Fire Judge، Sentence Build، Spot the Error، Speed Spell و MCQ) با دیگر زبان‌آموزان رقابت کنید و ۵ رتبه آرنا (از Recruit تا Legend) را بالا بروید:
+• مسابقه سریع یا اتاق خصوصی: آنلاین رقابت کنید یا با کد اتاق، دوستانتان را دعوت کنید.
+• همیشه حریف آماده است: اگر کسی آنلاین نبود، با رقیب هوشمند تطبیقی بازی کنید.
+• Mastery Duel vs AI (واژگان): مراحل تکمیل‌شده واژگان را در دوئل تک‌نفره دوباره بازی کنید تا تاج و سکه جایزه بگیرید.
+
+🎙️ تمرین مکالمه و تلفظ
+با تشخیص گفتار به متن و ضبط صدا، با صدای بلند تمرین کنید. صدای ضبط‌شده خودتان را در کنار تلفظ بومی بشنوید تا لهجه‌تان دقیق‌تر شود و آزادانه بین صداهای انگلیسی آمریکایی، بریتانیایی (آیلتس)، استرالیایی و هندی جابه‌جا شوید.
+
+📖 واژه‌های روز و بانک واژگان لایتنر
+واژه‌های روز منتخب را با صوت، تعریف و مثال از مجموعه ۷۵۰ روزه یاد بگیرید و در بانک واژگان با مرور فاصله‌دار لایتنر (Learning، Reviewing، Mastered) تثبیت کنید.
+
+🦉 هم‌مسیر، تالار افتخارات و لیگ‌های هفتگی
+• ۱۰ هم‌مسیر Vowl را باز و نام‌گذاری کنید و ۱۴ اکسسوری در Buddy Boutique بپوشانید
+• XP بگیرید، تقویت‌کننده 2x XP بزنید، صندوقچه اسرار روزانه باز کنید، با Streak Freeze زنجیره خود را حفظ کنید و در لیگ‌های هفتگی بالا بروید
+• روند XP هفتگی، تسلط هر دسته و نشان‌ها را در داشبورد پیشرفت و تالار افتخارات ببینید
+• در بخش معرفی دوستان (Referral Hub) سکه جایزه و اشتراک آزمایشی بگیرید
+• ظاهر دلخواه را انتخاب کنید: تم روشن، تیره و OLED Midnight
+
+🌍 مترجم آفلاین ۵۸ زبان
+کلمات و عبارات را بین ۵۸ زبان از جمله فارسی مستقیماً در برنامه ترجمه کنید — پس از دانلود بسته زبان، به‌صورت آفلاین کار می‌کند.
+
+🌐 رابط کاربری به ۱۸ زبان
+رابط کاربری برنامه به ۱۸ زبان (از جمله انگلیسی) در دسترس است و زبان فارسی در مترجم آفلاین ۵۸ زبان پشتیبانی می‌شود. تمام محتوای بازی‌ها به زبان انگلیسی است.
+
+VOWL برای چه کسانی مناسب است؟
+نوجوانان و بزرگسالان (+۱۳): دانش‌آموزان، دانشجویان، جویندگان کار، متخصصان و همه کسانی که می‌خواهند یادگیری انگلیسی را به یک بازی روزانه تبدیل کنند.
+
+VOWL PRO (اختیاری)
+به‌صورت آنلاین و رایگان با تبلیغات بازی کنید، یا به Vowl Pro ارتقا دهید تا تبلیغات حذف شود، هر ۲۰,۰۰۰ مرحله فوراً باز شود، بازی آفلاین نامحدود (به‌جای ۳ بار در روز)، کنترل سرعت در Pro Voice Studio (۰.۵x تا ۱.۵x و Slow Mode)، واژه‌های روز نامحدود و ۱۰۰ سکه هدیه روزانه دریافت کنید. پلن‌های هفتگی، ماهانه و سالانه به‌صورت پرداخت یک‌باره و بدون تمدید خودکار هستند (بسته‌های سکه اختیاری نیز موجود است).
+
+Vowl را دانلود کنید و تمرین انگلیسی را به یک بازی روزانه تبدیل کنید!`
+      }
+    };
+
+    const LOCALES = [
+      { id: 1, code: "en-US", name: "English (US / Global)", tier: 1, status: "done", ui: true, tr: true, note: "Option 1 Short Description selected and saved in Play Console." },
+      { id: 2, code: "hi-IN", name: "Hindi (India)", tier: 1, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 3, code: "en-IN", name: "English (India)", tier: 1, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 4, code: "en-GB", name: "English (United Kingdom)", tier: 1, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 5, code: "es-419", name: "Spanish (Latin America)", tier: 1, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 6, code: "es-ES", name: "Spanish (Spain)", tier: 1, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 7, code: "pt-BR", name: "Portuguese (Brazil)", tier: 1, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 8, code: "ar", name: "Arabic", tier: 1, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 9, code: "id", name: "Indonesian", tier: 1, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 10, code: "vi", name: "Vietnamese", tier: 1, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 11, code: "bn-BD", name: "Bengali (Bangladesh)", tier: 1, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+
+      { id: 12, code: "ta-IN", name: "Tamil (India)", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 13, code: "te-IN", name: "Telugu (India)", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 14, code: "mr-IN", name: "Marathi (India)", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 15, code: "gu", name: "Gujarati", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 16, code: "kn-IN", name: "Kannada (India)", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 17, code: "ml-IN", name: "Malayalam (India)", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 18, code: "ja-JP", name: "Japanese", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 19, code: "ko-KR", name: "Korean", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 20, code: "zh-CN", name: "Chinese (Simplified)", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 21, code: "zh-TW", name: "Chinese (Traditional)", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 22, code: "fr-FR", name: "French (France)", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 23, code: "de-DE", name: "German", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 24, code: "ru-RU", name: "Russian", tier: 2, status: "done", ui: true, tr: true, note: "Saved in Play Console." },
+      { id: 25, code: "tr-TR", name: "Turkish", tier: 2, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 26, code: "th", name: "Thai", tier: 2, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 27, code: "ur", name: "Urdu", tier: 2, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 28, code: "fil", name: "Filipino", tier: 2, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 29, code: "it-IT", name: "Italian", tier: 2, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 30, code: "pl-PL", name: "Polish", tier: 2, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 31, code: "uk", name: "Ukrainian", tier: 2, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 32, code: "ms", name: "Malay", tier: 2, status: "done", ui: false, tr: true, note: "Saved in Play Console." },
+      { id: 33, code: "fa", name: "Persian", tier: 2, status: "done", ui: false, tr: true, note: "Saved in Play Console." }
+    ];
+
+    let activeFilter = "all";
+    let query = "";
+
+    function updateSummary() {
+      const done = LOCALES.filter(l => l.status === "done").length;
+      const total = LOCALES.length;
+      const pending = total - done;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("pctText").textContent = pct + "%";
+      document.getElementById("barFill").style.width = pct + "%";
+      document.getElementById("doneCountText").textContent = `✅ ${done} Done`;
+      document.getElementById("pendingCountText").textContent = `⏳ ${pending} Pending`;
+      document.getElementById("statDone").textContent = done;
+      document.getElementById("statReady").textContent = LOCALES.filter(l => l.status === "pending" && COPY_BANK[l.code]).length + " ready";
+      const readyNames = LOCALES.filter(l => l.status === "pending" && COPY_BANK[l.code]).map(l => l.code).join(", ");
+      const statReadyEl = document.getElementById("statReady");
+      if (statReadyEl) {
+        statReadyEl.textContent = LOCALES.filter(l => l.status === "pending" && COPY_BANK[l.code]).length;
+        statReadyEl.nextElementSibling.textContent = readyNames ? `${readyNames} generated` : "All generated done";
+      }
+    }
+
+    function renderCard(item) {
+      const hasCopy = Boolean(COPY_BANK[item.code]);
+      const badge = item.status === "done"
+        ? `<span class="badge badge-done">✅ Done</span>`
+        : `<span class="badge badge-pending">⏳ Pending</span>`;
+      const uiChip = item.ui
+        ? `<span class="chip chip-ui">✓ App UI Supported</span>`
+        : `<span class="chip">Translator Supported</span>`;
+      const actionBtn = hasCopy
+        ? `<button class="btn" onclick="openCopy('${item.code}')">View &amp; Copy</button>`
+        : `<button class="btn btn-muted" disabled>Waiting Step</button>`;
+
+      return `
+        <article class="card ${item.status === "done" ? "is-done" : ""}">
+          <div class="card-top">
+            <div>
+              <div class="lang-title"><span>#${item.id} ${item.name}</span></div>
+              <span class="code-tag">${item.code}</span>
+            </div>
+            ${badge}
+          </div>
+          <div class="chips">
+            <span class="chip chip-tier">Tier ${item.tier}</span>
+            ${uiChip}
+            ${item.tr ? '<span class="chip chip-tr">58-Lang Translator</span>' : ''}
+          </div>
+          <p class="note">${item.note}</p>
+          <div class="card-actions">
+            <span style="font-size:11.5px;color:var(--muted)">${hasCopy ? "Ready to paste" : "Ask in chat when ready"}</span>
+            ${actionBtn}
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const filtered = LOCALES.filter(item => {
+        if (activeFilter === "done" && item.status !== "done") return false;
+        if (activeFilter === "pending" && item.status !== "pending") return false;
+        if (activeFilter === "tier1" && item.tier !== 1) return false;
+        if (activeFilter === "tier2" && item.tier !== 2) return false;
+        if (q && !(item.name.toLowerCase().includes(q) || item.code.toLowerCase().includes(q) || item.note.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const t1 = filtered.filter(i => i.tier === 1);
+      const t2 = filtered.filter(i => i.tier === 2);
+      let html = "";
+      if (t1.length) {
+        html += `<div class="section-title">🔥 Tier 1 — Highest Download Volume (${t1.length})</div><div class="grid">${t1.map(renderCard).join("")}</div>`;
+      }
+      if (t2.length) {
+        html += `<div class="section-title">🌍 Tier 2 — Regional UI &amp; Top Global ESL Markets (${t2.length})</div><div class="grid">${t2.map(renderCard).join("")}</div>`;
+      }
+      if (!html) {
+        html = `<p style="color:var(--muted);text-align:center;padding:36px 0;">No languages match your filter.</p>`;
+      }
+      document.getElementById("content").innerHTML = html;
+    }
+
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied ✅";
+        setTimeout(() => btn.textContent = prev, 1400);
+      });
+    }
+
+    window.openCopy = function(code) {
+      const data = COPY_BANK[code];
+      const meta = LOCALES.find(l => l.code === code);
+      if (!data) return;
+      document.getElementById("modalTitle").textContent = `${meta.name} (${code})`;
+      const fields = [
+        { label: `App Name (${data.title.length}/30 chars)`, val: data.title },
+        { label: `Short Description (${data.short.length}/80 chars)`, val: data.short },
+        { label: `Full Description (${data.full.length}/4000 chars)`, val: data.full }
+      ];
+      const body = document.getElementById("modalBody");
+      body.innerHTML = "";
+      fields.forEach(f => {
+        const div = document.createElement("div");
+        div.className = "field";
+        const head = document.createElement("div");
+        head.className = "field-head";
+        const span = document.createElement("span");
+        span.textContent = f.label;
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "Copy";
+        btn.onclick = () => copyText(btn, f.val);
+        head.appendChild(span);
+        head.appendChild(btn);
+        const pre = document.createElement("pre");
+        pre.textContent = f.val;
+        div.appendChild(head);
+        div.appendChild(pre);
+        body.appendChild(div);
+      });
+      document.getElementById("modal").classList.add("open");
+    };
+
+    document.getElementById("closeModal").onclick = () => document.getElementById("modal").classList.remove("open");
+    document.getElementById("modal").onclick = (e) => {
+      if (e.target.id === "modal") document.getElementById("modal").classList.remove("open");
+    };
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      render();
+    });
+
+    document.getElementById("searchBox").addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    updateSummary();
+    render();
+  </script>
+</body>
+</html>
