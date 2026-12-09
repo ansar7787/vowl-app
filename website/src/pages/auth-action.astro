@@ -1,10 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import ollieThinking from '../assets/mascot/ollie-thinking.svg';
-import ollieHappy from '../assets/mascot/ollie-happy.svg';
-import ollieWorried from '../assets/mascot/ollie-worried.svg';
-import { SITE } from '../data/site';
+import revoThinking from '../assets/mascot/revo-thinking.svg';
+import revoHappy from '../assets/mascot/revo-happy.svg';
+import revoWorried from '../assets/mascot/revo-worried.svg';
 ---
 
 <BaseLayout
@@ -28,7 +27,7 @@ import { SITE } from '../data/site';
       <!-- 2. RESET PASSWORD -->
       <div id="stateReset" class="auth-state" hidden>
         <div class="auth-mascot">
-          <Image src={ollieThinking} alt="Ollie thinking" width={72} height={72} />
+          <Image src={revoThinking} alt="Revo thinking" width={74} height={74} />
         </div>
         <h1>Create New Password</h1>
         <p id="resetEmailSubtitle">Enter a new password for your Vowl account.</p>
@@ -78,8 +77,9 @@ import { SITE } from '../data/site';
 
       <!-- 3. SUCCESS / CONTINUEURL LANDING -->
       <div id="stateSuccess" class="auth-state" hidden>
-        <div class="auth-mascot">
-          <Image src={ollieHappy} alt="Ollie celebrating" width={76} height={76} />
+        <div class="auth-mascot auth-mascot--success">
+          <Image src={revoHappy} alt="Revo celebrating" width={78} height={78} />
+          <span class="auth-verified-badge" aria-hidden="true">✓</span>
         </div>
         <h1 id="successTitle">Email Verified!</h1>
         <p id="successDesc">
@@ -90,17 +90,9 @@ import { SITE } from '../data/site';
           <button type="button" id="openMobileAppBtn" class="btn btn--primary btn--full" hidden>
             Open Vowl App
           </button>
-          <a
-            id="desktopPlayLink"
-            href={SITE.playStoreUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--primary btn--full"
-            hidden
-          >
-            Get Vowl on Google Play
+          <a id="visitHomepageLink" href="/" class="btn btn--secondary btn--full">
+            Visit Vowl Homepage
           </a>
-          <a href="/" class="btn btn--secondary btn--full">Visit Vowl Homepage</a>
         </div>
 
         <p id="successNote" class="auth-note">
@@ -111,8 +103,8 @@ import { SITE } from '../data/site';
 
       <!-- 4. ERROR -->
       <div id="stateError" class="auth-state" hidden>
-        <div class="auth-mascot">
-          <Image src={ollieWorried} alt="Ollie concerned" width={76} height={76} />
+        <div class="auth-mascot auth-mascot--warn">
+          <Image src={revoWorried} alt="Revo concerned" width={76} height={76} />
         </div>
         <h1 id="errorTitle">Link Expired or Already Used</h1>
         <p id="errorDesc">
@@ -172,7 +164,7 @@ import { SITE } from '../data/site';
   const errorDesc = document.getElementById('errorDesc');
 
   const openMobileAppBtn = document.getElementById('openMobileAppBtn');
-  const desktopPlayLink = document.getElementById('desktopPlayLink');
+  const visitHomepageLink = document.getElementById('visitHomepageLink');
   const errorMobileBtn = document.getElementById('errorMobileBtn');
 
   let targetDeepLinkPath = 'verify-email';
@@ -186,7 +178,10 @@ import { SITE } from '../data/site';
 
     if (name === 'success') {
       if (openMobileAppBtn) openMobileAppBtn.hidden = !mobile;
-      if (desktopPlayLink) desktopPlayLink.hidden = mobile;
+      if (visitHomepageLink) {
+        visitHomepageLink.classList.toggle('btn--primary', !mobile);
+        visitHomepageLink.classList.toggle('btn--secondary', mobile);
+      }
     }
     if (name === 'error' && errorMobileBtn) {
       errorMobileBtn.hidden = !mobile;
@@ -211,11 +206,22 @@ import { SITE } from '../data/site';
   }
 
   openMobileAppBtn?.addEventListener('click', () => {
-    launchAppSafely(`vowl://${targetDeepLinkPath}`, targetDeepLinkPath, 'vowl');
+    launchAppSafely(
+      `vowl://${targetDeepLinkPath}`,
+      targetDeepLinkPath,
+      'vowl',
+      window.location.href,
+    );
+    window.setTimeout(() => {
+      if (!document.hidden && successNote) {
+        successNote.textContent =
+          'Open the Vowl app from your home screen — your verification syncs automatically within 3 seconds.';
+      }
+    }, 1200);
   });
 
   errorMobileBtn?.addEventListener('click', () => {
-    launchAppSafely('vowl://login', 'login', 'vowl');
+    launchAppSafely('vowl://login', 'login', 'vowl', window.location.href);
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-toggle-pw]').forEach((btn) => {
@@ -412,8 +418,9 @@ import { SITE } from '../data/site';
   }
 
   .auth-mascot {
-    width: 84px;
-    height: 84px;
+    position: relative;
+    width: 88px;
+    height: 88px;
     margin: 0 auto 18px;
     border-radius: 50%;
     background: var(--bg-card-muted);
@@ -422,6 +429,34 @@ import { SITE } from '../data/site';
     align-items: center;
     justify-content: center;
     padding: 6px;
+  }
+
+  .auth-mascot--success {
+    background: var(--emerald-soft, rgba(16, 185, 129, 0.12));
+    border-color: rgba(16, 185, 129, 0.32);
+  }
+
+  .auth-mascot--warn {
+    background: rgba(245, 158, 11, 0.10);
+    border-color: rgba(245, 158, 11, 0.30);
+  }
+
+  .auth-verified-badge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--emerald-500, #10b981);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2.5px solid var(--bg-card);
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);
   }
 
   .spinner {
