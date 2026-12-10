@@ -8,7 +8,7 @@
 
 [![Google Play](https://img.shields.io/badge/Google%20Play-Live%20(5.0%20%E2%98%85)-01875F?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.vowl.app)
 [![Website](https://img.shields.io/badge/Website-vowl.in-6366F1?style=for-the-badge&logo=google-chrome&logoColor=white)](https://vowl.in)
-[![Android](https://img.shields.io/badge/Android-minSdk%2026%2B%20%7C%20v1.0.7-3DDC84?style=for-the-badge&logo=android&logoColor=black)](https://play.google.com/store/apps/details?id=com.vowl.app)
+[![Android](https://img.shields.io/badge/Android-minSdk%2026%2B%20%7C%20v1.0.8-3DDC84?style=for-the-badge&logo=android&logoColor=black)](https://play.google.com/store/apps/details?id=com.vowl.app)
 [![Flutter](https://img.shields.io/badge/Flutter-3.38%2B-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.10%2B-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Functions-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
