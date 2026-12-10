@@ -127,7 +127,7 @@ void main() {
         await tester.tap(find.text('Similar word: Frugal'));
         await tester.pumpAndSettle();
         expect(
-          find.textContaining('smart with money (positive)'),
+          find.textContaining('careful with your own money (positive)'),
           findsOneWidget,
         );
 

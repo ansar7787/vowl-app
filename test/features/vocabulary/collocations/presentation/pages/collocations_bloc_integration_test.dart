@@ -277,7 +277,7 @@ void main() {
       }
 
       // Lock both pairs from real collocations_mastery_1_10.json Level 1 Quest 1
-      for (final word in ['heavy', 'traffic', 'set', 'an alarm']) {
+      for (final word in ['heavy', 'traffic', 'brush', 'your teeth']) {
         final finder = find.text(word);
         await tester.ensureVisible(finder);
         await tester.pump();

@@ -157,13 +157,16 @@ void main() {
         // AppBar Hint toggles hint box
         await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
         await tester.pumpAndSettle();
-        expect(find.textContaining("Opposite of 'stingy'"), findsOneWidget);
+        expect(
+          find.textContaining("Reverse 'stingy' and 'sad'"),
+          findsOneWidget,
+        );
 
         // Wrong pick shows diagnostic trap explanation
         await tester.tap(find.text('frugal'));
         await tester.pumpAndSettle();
         expect(
-          find.textContaining('smart with money (positive)'),
+          find.textContaining('careful with money (a positive trait)'),
           findsOneWidget,
         );
 
@@ -173,7 +176,7 @@ void main() {
         expect(find.text('50% done'), findsOneWidget);
         expect(find.text('Replace 1 highlighted word'), findsOneWidget);
 
-        await tester.tap(find.text('here'));
+        await tester.tap(find.text('happy'));
         await tester.pumpAndSettle();
         expect(find.text('100% done'), findsOneWidget);
         expect(find.text('Next'), findsOneWidget);
@@ -183,9 +186,9 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Message'), findsOneWidget);
 
-        await tester.tap(find.text('right'));
+        await tester.tap(find.text('lend'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('here'));
+        await tester.tap(find.text('rich'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Check Answer'));
         await tester.pumpAndSettle();
@@ -194,9 +197,11 @@ void main() {
         // Exercise 3: Story Reverser -> Mastery route
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('generous'));
+        await tester.tap(find.text('empty'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('here'));
+        await tester.tap(find.text('back'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('bottom'));
         await tester.pumpAndSettle();
         expect(find.text('Start Challenge'), findsOneWidget);
 

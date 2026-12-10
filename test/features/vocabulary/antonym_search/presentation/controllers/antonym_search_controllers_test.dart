@@ -211,27 +211,27 @@ void main() {
       expect(controller.isExerciseComplete.value, isFalse);
       expect(
         controller.feedbackMessage.value,
-        contains('smart with money (positive)'),
+        contains('careful with money (a positive trait)'),
       );
 
       // Right picks complete Story Reverser
       controller.pickStoryReplacement('generous');
       expect(controller.activeSlotId.value, equals('s2'));
-      controller.pickStoryReplacement('here');
+      controller.pickStoryReplacement('happy');
       expect(controller.isExerciseComplete.value, isTrue);
       expect(
         controller.buildCompletedStoryText(parsed[0]),
         contains('generous'),
       );
-      expect(controller.buildCompletedStoryText(parsed[0]), contains('here'));
+      expect(controller.buildCompletedStoryText(parsed[0]), contains('happy'));
 
       // Advance to Counter-Dialogue
       expect(controller.advanceExercise(), isTrue);
       expect(controller.currentIndex.value, equals(1));
       expect(controller.currentExercise!.isStoryReverser, isFalse);
 
-      controller.tapPoolWord('right');
-      controller.tapPoolWord('nearby');
+      controller.tapPoolWord('lend');
+      controller.tapPoolWord('busy');
       expect(controller.canCheckDialogue, isTrue);
 
       // Partial check keeps correct slot locked & clears wrong slot
@@ -240,10 +240,10 @@ void main() {
       expect(controller.placedWords.value[1], isNull);
       expect(controller.dialogueShakeCount.value, equals(1));
 
-      controller.tapPoolWord('here');
+      controller.tapPoolWord('rich');
       expect(
         controller.buildCompletedDialogueText(parsed[1]),
-        contains('here'),
+        contains('rich'),
       );
       controller.checkDialogueAnswer();
       expect(controller.isExerciseComplete.value, isTrue);
@@ -265,8 +265,8 @@ void main() {
 
       controller.selectDialogueSlot(1);
       expect(controller.activeDialogueSlot.value, equals(1));
-      controller.tapPoolWord('here');
-      expect(controller.placedWords.value, equals([null, 'here']));
+      controller.tapPoolWord('rich');
+      expect(controller.placedWords.value, equals([null, 'rich']));
 
       controller.selectDialogueSlot(1);
       expect(controller.placedWords.value, equals([null, null]));
@@ -544,12 +544,12 @@ void main() {
         final practice = AntonymPracticeController(weakPairVault: vault);
         practice.exercises.value = pracItems;
         practice.currentIndex.value = 1;
-        practice.placedWords.value = ['right', 'nearby'];
+        practice.placedWords.value = ['lend', 'busy'];
         practice.checkDialogueAnswer();
         await Future<void>.delayed(const Duration(milliseconds: 20));
         final recorded = await vault.loadWeakPairs();
         expect(
-          recorded.any((e) => e.left == 'HERE' || e.right == 'HERE'),
+          recorded.any((e) => e.left == 'RICH' || e.right == 'RICH'),
           isTrue,
         );
 

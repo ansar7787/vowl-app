@@ -394,6 +394,7 @@ void main() {
       streamController.add(initialLoaded);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.byType(MasterySocketStage), findsOneWidget);
       expect(find.byType(MasteryTwinFlipCard), findsNothing);

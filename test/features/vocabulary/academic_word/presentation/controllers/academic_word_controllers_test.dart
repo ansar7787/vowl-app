@@ -306,12 +306,12 @@ void main() {
         await store.load();
 
         expect(store.rank, EditorialRank.deskIntern);
-        expect(store.isWeakWord('METHOD'), isFalse);
+        expect(store.isWeakWord('AREA'), isFalse);
 
-        await store.recordMiss('METHOD', 1, nowMs: 1000);
-        expect(store.isWeakWord('METHOD'), isTrue);
-        await store.recordMiss('METHOD', 1, nowMs: 2000);
-        expect(store.dueWeakWords(2000).single.word, 'METHOD');
+        await store.recordMiss('AREA', 1, nowMs: 1000);
+        expect(store.isWeakWord('AREA'), isTrue);
+        await store.recordMiss('AREA', 1, nowMs: 2000);
+        expect(store.dueWeakWords(2000).single.word, 'AREA');
 
         // Auto-injects due weak word from Level 1 into Level 2 Learn & Practice
         final repo = AssetAcademicWordRepository(
@@ -323,12 +323,12 @@ void main() {
         await practiceCtrl.load(2, progressStore: store);
 
         expect(learnCtrl.items.value.length, 4);
-        expect(learnCtrl.items.value.first.word, 'METHOD');
+        expect(learnCtrl.items.value.first.word, 'AREA');
         expect(learnCtrl.items.value.first.isReviewTarget, isTrue);
 
         expect(practiceCtrl.exercises.value.length, 4);
-        expect(practiceCtrl.exercises.value.first.word, 'METHOD');
-        expect(practiceCtrl.reviewWords.value.contains('method'), isTrue);
+        expect(practiceCtrl.exercises.value.first.word, 'AREA');
+        expect(practiceCtrl.reviewWords.value.contains('area'), isTrue);
         learnCtrl.dispose();
         practiceCtrl.dispose();
 
@@ -342,7 +342,7 @@ void main() {
         final reloaded = AcademicWordProgressStore();
         await reloaded.load();
         expect(reloaded.rank, EditorialRank.juniorReviewer);
-        expect(reloaded.isWeakWord('METHOD'), isTrue);
+        expect(reloaded.isWeakWord('AREA'), isTrue);
         store.dispose();
         reloaded.dispose();
       },

@@ -80,21 +80,17 @@ void main() {
         await tester.pump();
         verify(() => mockHaptic.light()).called(1);
 
-        // Tap chunks: AU, THEN, TIC with debounce clearance
-        expect(find.text('AU'), findsOneWidget);
-        expect(find.text('THEN'), findsOneWidget);
-        expect(find.text('TIC'), findsOneWidget);
+        // Tap chunks: AC, CEPT with debounce clearance
+        expect(find.text('AC'), findsOneWidget);
+        expect(find.text('CEPT'), findsOneWidget);
+        expect(find.text('MENT'), findsOneWidget);
 
-        await tester.ensureVisible(find.text('AU'));
-        await tester.tap(find.text('AU'));
+        await tester.ensureVisible(find.text('AC'));
+        await tester.tap(find.text('AC'));
         await tester.pump(const Duration(milliseconds: 600));
 
-        await tester.ensureVisible(find.text('THEN'));
-        await tester.tap(find.text('THEN'));
-        await tester.pump(const Duration(milliseconds: 600));
-
-        await tester.ensureVisible(find.text('TIC'));
-        await tester.tap(find.text('TIC'));
+        await tester.ensureVisible(find.text('CEPT'));
+        await tester.tap(find.text('CEPT'));
         await tester.pump(const Duration(milliseconds: 600));
 
         // Tap Check Word with assembled word
@@ -102,15 +98,15 @@ void main() {
         await tester.pumpAndSettle();
 
         // Verify Auto-Pronunciation Climax: Target word is spoken immediately upon assembly
-        verify(() => mockTts.speak('AUTHENTIC')).called(1);
+        verify(() => mockTts.speak('ACCEPT')).called(1);
 
         // Collocation Challenge should now be visible
         expect(find.textContaining('partner'), findsOneWidget);
-        expect(find.text('authentic cuisine'), findsOneWidget);
+        expect(find.text('accept an offer'), findsOneWidget);
 
-        // Select authentic cuisine
-        await tester.ensureVisible(find.text('authentic cuisine'));
-        await tester.tap(find.text('authentic cuisine'));
+        // Select accept an offer
+        await tester.ensureVisible(find.text('accept an offer'));
+        await tester.tap(find.text('accept an offer'));
         await tester.pump(const Duration(milliseconds: 600));
         await tester.pumpAndSettle();
 
@@ -136,22 +132,20 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         // Assemble chunks for exercise 1
-        await tester.tap(find.text('AU'));
+        await tester.tap(find.text('AC'));
         await tester.pump(const Duration(milliseconds: 600));
-        await tester.tap(find.text('THEN'));
-        await tester.pump(const Duration(milliseconds: 600));
-        await tester.tap(find.text('TIC'));
+        await tester.tap(find.text('CEPT'));
         await tester.pump(const Duration(milliseconds: 600));
         await tester.tap(find.text('Check Word'));
         await tester.pumpAndSettle();
 
         // Intentionally pick incorrect collocation first
-        await tester.tap(find.text('authentic replica'));
+        await tester.tap(find.text('accept to pay'));
         await tester.pump(const Duration(milliseconds: 600));
         await tester.pumpAndSettle();
 
         // Now pick correct partner
-        await tester.tap(find.text('authentic cuisine'));
+        await tester.tap(find.text('accept an offer'));
         await tester.pump(const Duration(milliseconds: 600));
         await tester.pumpAndSettle();
 

@@ -152,14 +152,17 @@ void main() {
         final learnItems = await CollocationsCurriculumLoader.loadLearnItems(1);
         expect(learnItems.length, 3);
         expect(learnItems.first.cefr, 'A2');
-        expect(learnItems.first.register, 'Everyday');
+        expect(learnItems.first.register, 'Travel');
+        expect(learnItems.last.register, 'Everyday');
         expect(
-          learnItems.first.naturalnessTests.first.alternativePairs,
+          learnItems.first.naturalnessTests.last.alternativePairs,
           isNotEmpty,
         );
 
-        final workLearn = await CollocationsCurriculumLoader.loadLearnItems(5);
-        expect(workLearn.first.register, 'Workplace');
+        final academicLearn = await CollocationsCurriculumLoader.loadLearnItems(
+          5,
+        );
+        expect(academicLearn.first.register, 'Academic');
         final travelLearn = await CollocationsCurriculumLoader.loadLearnItems(
           8,
         );
@@ -173,15 +176,15 @@ void main() {
         final practiceL5 = await CollocationsCurriculumLoader.loadPracticeItems(
           5,
         );
-        expect(practiceL5.first.repairs[1].correctAnchor, 'deadline');
+        expect(practiceL5.first.repairs[1].correctAnchor, 'pass');
         final practiceL6 = await CollocationsCurriculumLoader.loadPracticeItems(
           6,
         );
-        expect(practiceL6.first.repairs[0].correctAnchor, 'in touch');
+        expect(practiceL6.first.repairs[0].correctAnchor, 'make');
         final practiceL7 = await CollocationsCurriculumLoader.loadPracticeItems(
           7,
         );
-        expect(practiceL7[1].repairs[0].correctAnchor, 'habit');
+        expect(practiceL7[1].repairs[0].correctAnchor, 'water');
 
         final masteryRaw = await rootBundle.loadString(
           'assets/curriculum/vocabulary/collocations_mastery_1_10.json',

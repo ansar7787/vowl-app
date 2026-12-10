@@ -173,32 +173,35 @@ void main() {
         });
         await tester.pumpAndSettle();
 
-        // Tap a supporting helper word ('zipper,') to reveal plain-English gloss
-        await tester.ensureVisible(find.text('zipper,'));
-        await tester.tap(find.text('zipper,'));
+        // Tap a supporting helper word ('market,') to reveal plain-English gloss
+        await tester.ensureVisible(find.text('market,'));
+        await tester.tap(find.text('market,'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('metal or plastic teeth'), findsOneWidget);
+        expect(
+          find.textContaining('outdoor place with many sellers'),
+          findsOneWidget,
+        );
 
         // Word 1: clue counter updates 0/2 -> 1/2 -> Unlocked
         expect(find.text('0/2 clues'), findsOneWidget);
-        await tester.ensureVisible(find.text('returning'));
-        await tester.tap(find.text('returning'));
+        await tester.ensureVisible(find.text('good'));
+        await tester.tap(find.text('good'));
         await tester.pumpAndSettle();
         expect(find.text('1/2 clues'), findsOneWidget);
-        await tester.ensureVisible(find.text('money'));
-        await tester.tap(find.text('money'));
+        await tester.ensureVisible(find.text('price.'));
+        await tester.tap(find.text('price.'));
         await tester.pumpAndSettle();
         expect(find.text('Unlocked'), findsOneWidget);
 
-        expect(find.text('REFUND = money paid back'), findsOneWidget);
+        expect(find.text('BARGAIN = a very good price'), findsOneWidget);
         expect(find.byType(LearnReplyCheckCard), findsOneWidget);
 
         // Select natural reply
         await tester.ensureVisible(
-          find.textContaining('return the money to your card today'),
+          find.textContaining('costs much less than I expected'),
         );
         await tester.tap(
-          find.textContaining('return the money to your card today'),
+          find.textContaining('costs much less than I expected'),
         );
         await tester.pumpAndSettle();
 
@@ -210,9 +213,9 @@ void main() {
         await tester.tap(find.text('Show Clue'));
         await tester.pumpAndSettle();
         await tester.ensureVisible(
-          find.textContaining('greet everyone warmly'),
+          find.textContaining('hardly any space'),
         );
-        await tester.tap(find.textContaining('greet everyone warmly'));
+        await tester.tap(find.textContaining('hardly any space'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Next Word'));
         await tester.pumpAndSettle();
@@ -222,8 +225,8 @@ void main() {
         // Word 3: Show Clue + natural reply + Start Practice
         await tester.tap(find.text('Show Clue'));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.textContaining('wait for a table'));
-        await tester.tap(find.textContaining('wait for a table'));
+        await tester.ensureVisible(find.textContaining('Put it down slowly'));
+        await tester.tap(find.textContaining('Put it down slowly'));
         await tester.pumpAndSettle();
 
         await tester.tap(find.text('Start Practice'));

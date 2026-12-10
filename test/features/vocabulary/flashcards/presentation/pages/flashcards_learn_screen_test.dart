@@ -62,7 +62,7 @@ void main() {
     ).thenAnswer((invocation) async {
       final onResult =
           invocation.namedArguments[#onResult] as SpeechResultCallback?;
-      onResult?.call(['AUTHENTIC'], true);
+      onResult?.call(['ACCEPT'], true);
     });
 
     if (di.sl.isRegistered<HapticService>()) {
@@ -110,24 +110,24 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(find.byType(FlashcardsLearnScreen), findsOneWidget);
-        expect(find.text('AUTHENTIC'), findsWidgets);
+        expect(find.text('ACCEPT'), findsWidgets);
         expect(find.text('Compare Words'), findsOneWidget);
         expect(find.text('Tap to Flip'), findsOneWidget);
         expect(find.text('3D DECK'), findsNothing);
         expect(find.text('Flip for Meaning & Context'), findsOneWidget);
 
         // Verify tap-to-speak syllable chips
-        expect(find.text('THEN'), findsOneWidget);
-        await tester.tap(find.text('THEN'));
+        expect(find.text('CEPT'), findsOneWidget);
+        await tester.tap(find.text('CEPT'));
         await tester.pump();
-        verify(() => mockTts.speak('THEN', rate: any(named: 'rate'))).called(1);
+        verify(() => mockTts.speak('CEPT', rate: any(named: 'rate'))).called(1);
         await tester.pump(const Duration(milliseconds: 1500));
 
         // Tap full audio button
         expect(find.byKey(const ValueKey('btn_full_audio')), findsOneWidget);
         await tester.tap(find.byKey(const ValueKey('btn_full_audio')));
         await tester.pump();
-        verify(() => mockTts.speak('AUTHENTIC', rate: any(named: 'rate'))).called(1);
+        verify(() => mockTts.speak('ACCEPT', rate: any(named: 'rate'))).called(1);
         await tester.pump(const Duration(milliseconds: 1500));
 
         // Tap Practice Speaking button
@@ -152,23 +152,23 @@ void main() {
         expect(find.text('Flip for Meaning & Context'), findsOneWidget);
 
         // Verify horizontal swipe navigation between cards in cluster
-        // Swipe Left: transitions from Word 1 (AUTHENTIC) to Word 2 (GENUINE)
+        // Swipe Left: transitions from Word 1 (ACCEPT) to Word 2 (RECEIVE)
         await tester.fling(
-          find.text('AUTHENTIC').first,
+          find.text('ACCEPT').first,
           const Offset(-300, 0),
           1000,
         );
         await tester.pumpAndSettle();
-        expect(find.text('GENUINE'), findsWidgets);
+        expect(find.text('RECEIVE'), findsWidgets);
 
-        // Swipe Right: transitions back from Word 2 (GENUINE) to Word 1 (AUTHENTIC)
+        // Swipe Right: transitions back from Word 2 (RECEIVE) to Word 1 (ACCEPT)
         await tester.fling(
-          find.text('GENUINE').first,
+          find.text('RECEIVE').first,
           const Offset(300, 0),
           1000,
         );
         await tester.pumpAndSettle();
-        expect(find.text('AUTHENTIC'), findsWidgets);
+        expect(find.text('ACCEPT'), findsWidgets);
 
         // Tap "Compare Words" to view the Nuance Duel / Cluster Contrast Matrix
         await tester.ensureVisible(find.text('Compare Words'));
@@ -185,7 +185,7 @@ void main() {
         await tester.ensureVisible(find.text('Cards'));
         await tester.tap(find.text('Cards'));
         await tester.pumpAndSettle();
-        expect(find.text('AUTHENTIC'), findsWidgets);
+        expect(find.text('ACCEPT'), findsWidgets);
 
         // Re-open "Compare Words" and verify swiping right returns to cards
         await tester.ensureVisible(find.text('Compare Words'));
@@ -200,7 +200,7 @@ void main() {
           1000,
         );
         await tester.pumpAndSettle();
-        expect(find.text('AUTHENTIC'), findsWidgets);
+        expect(find.text('ACCEPT'), findsWidgets);
       },
     );
 
@@ -213,8 +213,8 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        // Initial state: Card is on front face (AUTHENTIC)
-        expect(find.text('AUTHENTIC'), findsWidgets);
+        // Initial state: Card is on front face (ACCEPT)
+        expect(find.text('ACCEPT'), findsWidgets);
         expect(find.text('Flip Card to Continue'), findsOneWidget);
         expect(find.text('Next Word'), findsNothing);
 
@@ -228,19 +228,19 @@ void main() {
         expect(find.text('Next Word'), findsOneWidget);
         expect(find.text('Flip Card to Continue'), findsNothing);
 
-        // Now that the card has been flipped, tapping Next Word advances to Word 2 (GENUINE)
+        // Now that the card has been flipped, tapping Next Word advances to Word 2 (RECEIVE)
         await tester.ensureVisible(find.text('Next Word'));
         await tester.tap(find.text('Next Word'));
         await tester.pumpAndSettle();
 
-        expect(find.text('GENUINE'), findsWidgets);
+        expect(find.text('RECEIVE'), findsWidgets);
         // On Word 2, button resets to "Flip Card to Continue" to enforce pedagogy
         expect(find.text('Flip Card to Continue'), findsOneWidget);
         expect(find.text('Next Word'), findsNothing);
 
         // Swiping left without flipping Word 2 flips it to back face instead of skipping to Word 3
         await tester.fling(
-          find.text('GENUINE').first,
+          find.text('RECEIVE').first,
           const Offset(-300, 0),
           1000,
         );

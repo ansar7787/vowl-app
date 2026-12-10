@@ -317,8 +317,8 @@ void main() {
         await tester.ensureVisible(find.text('generous'));
         await tester.tap(find.text('generous'));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('here'));
-        await tester.tap(find.text('here'));
+        await tester.ensureVisible(find.text('happy'));
+        await tester.tap(find.text('happy'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
@@ -327,11 +327,11 @@ void main() {
         expect(find.byType(TranslateButtonWidget), findsNWidgets(2));
 
         // Fill both blanks -> Speaker B Reply also unlocks TranslateButtonWidget (3 total)
-        await tester.ensureVisible(find.text('right'));
-        await tester.tap(find.text('right'));
+        await tester.ensureVisible(find.text('lend'));
+        await tester.tap(find.text('lend'));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('here'));
-        await tester.tap(find.text('here'));
+        await tester.ensureVisible(find.text('rich'));
+        await tester.tap(find.text('rich'));
         await tester.pumpAndSettle();
         expect(find.byType(TranslateButtonWidget), findsNWidgets(3));
       },

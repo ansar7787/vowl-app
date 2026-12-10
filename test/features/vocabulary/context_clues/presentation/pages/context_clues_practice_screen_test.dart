@@ -181,18 +181,18 @@ void main() {
         await tester.pumpAndSettle();
 
         // Q1: Clue Wire
-        await tester.ensureVisible(find.text('refund'));
-        await tester.tap(find.text('refund'));
+        await tester.ensureVisible(find.text('bargain'));
+        await tester.tap(find.text('bargain'));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('money paid back'));
-        await tester.tap(find.text('money paid back'));
+        await tester.ensureVisible(find.text('a very good price'));
+        await tester.tap(find.text('a very good price'));
         await tester.pumpAndSettle();
 
-        await tester.ensureVisible(find.text('polite'));
-        await tester.tap(find.text('polite'));
+        await tester.ensureVisible(find.text('tiny'));
+        await tester.tap(find.text('tiny'));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('kind and respectful'));
-        await tester.tap(find.text('kind and respectful'));
+        await tester.ensureVisible(find.text('extremely little'));
+        await tester.tap(find.text('extremely little'));
         await tester.pumpAndSettle();
 
         await tester.tap(find.text('Next Exercise'));
@@ -200,16 +200,16 @@ void main() {
 
         // Q2: Clash Fixer
         expect(find.byType(PracticeClashFixerCard), findsOneWidget);
-        await tester.tap(find.text('stood shoulder-to-shoulder'));
+        await tester.tap(find.text('one hard knock could break them easily'));
         await tester.pumpAndSettle();
 
         // Tap trap first to verify coaching
-        await tester.tap(find.text('quiet'));
+        await tester.tap(find.text('heavy'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('rush hour'), findsOneWidget);
+        expect(find.textContaining('describes weight'), findsOneWidget);
 
         // Tap right repair
-        await tester.tap(find.text('crowded'));
+        await tester.tap(find.text('fragile'));
         await tester.pumpAndSettle();
 
         await tester.tap(find.text('Next Exercise'));
@@ -217,14 +217,14 @@ void main() {
 
         // Q3: Clue Wire
         expect(find.byType(PracticeClueWireBoard), findsOneWidget);
-        await tester.tap(find.text('crowded'));
+        await tester.tap(find.text('fragile'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('full of people'));
+        await tester.tap(find.text('easy to break'));
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('refund'));
+        await tester.tap(find.text('bargain'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('money paid back'));
+        await tester.tap(find.text('a very good price'));
         await tester.pumpAndSettle();
 
         await tester.tap(find.text('Start Quiz'));
@@ -251,7 +251,10 @@ void main() {
       await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Leo gets his money back'), findsOneWidget);
+      expect(
+        find.textContaining('Check each phrase after the comma:'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('shows GameErrorView on load failure and retries cleanly', (

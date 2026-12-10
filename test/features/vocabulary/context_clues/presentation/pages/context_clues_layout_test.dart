@@ -258,14 +258,14 @@ void main() {
         final prefs = await SharedPreferences.getInstance();
         final vault = ContextCluesWeakVault(prefs: prefs);
         await vault.recordAttempt(
-          word: 'crowded',
-          meaning: 'full of people',
+          word: 'bargain',
+          meaning: 'a very good price',
           clueType: 'Contrast',
           isCorrect: false,
         );
         await vault.recordAttempt(
-          word: 'polite',
-          meaning: 'kind and respectful',
+          word: 'tiny',
+          meaning: 'extremely little',
           clueType: 'Restatement',
           isCorrect: true,
         );

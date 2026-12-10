@@ -76,12 +76,26 @@ class _TestAssetBundle extends CachingAssetBundle {
   _TestAssetBundle(this.assets);
 
   @override
-  Future<String> loadString(String key, {bool cache = true}) async =>
-      assets[key] ?? '';
+  Future<String> loadString(String key, {bool cache = true}) async {
+    final override = assets[key];
+    if (override != null) return override;
+    final diskFile = File(key);
+    if (diskFile.existsSync()) return diskFile.readAsStringSync();
+    return '';
+  }
 
   @override
-  Future<ByteData> load(String key) async =>
-      ByteData.sublistView(Uint8List.fromList(utf8.encode(assets[key] ?? '')));
+  Future<ByteData> load(String key) async {
+    final override = assets[key];
+    if (override != null) {
+      return ByteData.sublistView(Uint8List.fromList(utf8.encode(override)));
+    }
+    final diskFile = File(key);
+    if (diskFile.existsSync()) {
+      return ByteData.sublistView(diskFile.readAsBytesSync());
+    }
+    return ByteData(0);
+  }
 }
 
 void main() {

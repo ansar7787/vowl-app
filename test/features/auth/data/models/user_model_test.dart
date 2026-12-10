@@ -97,7 +97,9 @@ void main() {
     });
 
     test('serializes and deserializes referral and duel fields correctly', () {
-      final now = DateTime.utc(2026, 11, 2, 10, 0);
+      final now = DateTime.now().toUtc();
+      final currentMonthKey =
+          '${now.year}-${now.month.toString().padLeft(2, '0')}';
       final model = UserModel(
         id: 'u11',
         email: 'ambassador@vowl.app',
@@ -107,7 +109,7 @@ void main() {
         hasClaimedReferral: true,
         totalReferralsCount: 15,
         monthlyReferralsCount: 5,
-        currentReferralMonthKey: '2026-11',
+        currentReferralMonthKey: currentMonthKey,
         claimedAmbassadorRewardMonthKeys: const ['2026-10'],
         claimedWeeklyRewardWeekKeys: const ['2026-W43'],
         dailyDuelsPlayedToday: 3,
@@ -127,7 +129,7 @@ void main() {
       expect(reconstructed.hasClaimedReferral, true);
       expect(reconstructed.totalReferralsCount, 15);
       expect(reconstructed.monthlyReferralsCount, 5);
-      expect(reconstructed.currentReferralMonthKey, '2026-11');
+      expect(reconstructed.currentReferralMonthKey, currentMonthKey);
       expect(reconstructed.claimedAmbassadorRewardMonthKeys, ['2026-10']);
       expect(reconstructed.claimedWeeklyRewardWeekKeys, ['2026-W43']);
       expect(reconstructed.dailyDuelsPlayedToday, 3);
