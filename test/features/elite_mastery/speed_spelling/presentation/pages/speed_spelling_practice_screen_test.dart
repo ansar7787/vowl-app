@@ -1,105 +1,229 @@
+import 'dart:convert';
+
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/sound_service.dart';
+import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/pages/speed_spelling_practice_screen.dart';
+
+class _MockAuthBloc extends MockBloc<AuthEvent, AuthState>
+    implements AuthBloc {}
+
+class _MockHapticService extends Mock implements HapticService {}
+
+class _MockSoundService extends Mock implements SoundService {}
+
+class _MockTtsService extends Mock implements TtsService {}
+
+class _MockLocaleService extends Mock implements LocaleService {}
+
+class _FakeAuthEvent extends Fake implements AuthEvent {}
+
+class _FakeAuthState extends Fake implements AuthState {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Widget buildTestableWidget(Widget child) {
-    return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      builder: (context, _) => MaterialApp(
-        home: child,
+  late _MockAuthBloc mockAuthBloc;
+  late _MockHapticService mockHaptic;
+  late _MockSoundService mockSound;
+  late _MockTtsService mockTts;
+  late _MockLocaleService mockLocale;
+
+  final samplePracticeJson = jsonEncode({
+    'gameType': 'speedSpelling',
+    'phase': 'practice',
+    'batchIndex': 1,
+    'levels': '1-10',
+    'cefr': 'A2',
+    'quests': [
+      {
+        'id': 'P1_Q1',
+        'level': 1,
+        'phase': 'practice',
+        'cefr': 'A2',
+        'word': 'pen',
+        'ipa': '/pɛn/',
+        'difficultyTier': 'Common',
+        'spellingRule': 'Short Vowel E',
+        'contextSentence': 'Sign your name with a black ____.',
+        'soundBeats': [
+          {'beatAudio': 'p', 'targetChunk': 'p', 'note': 'Opening /p/'},
+          {'beatAudio': 'eh', 'targetChunk': 'e', 'note': 'Use e, not a'},
+          {'beatAudio': 'n', 'targetChunk': 'n', 'note': 'Closing /n/'},
+        ],
+        'chunkPool': ['p', 'a', 'n', 'e'],
+        'hint': 'Short vowel matches bed.',
+        'explanation': 'Short /ɛ/ is spelled e in pen.',
+        'realLifeTip': 'Used at banks and offices.',
+      },
+    ],
+  });
+
+  setUpAll(() {
+    registerFallbackValue(_FakeAuthEvent());
+    registerFallbackValue(_FakeAuthState());
+  });
+
+  setUp(() async {
+    VowlMotion.lowAnimationModeOverride.value = true;
+    SharedPreferences.setMockInitialValues({});
+    await di.sl.reset();
+
+    mockAuthBloc = _MockAuthBloc();
+    mockHaptic = _MockHapticService();
+    mockSound = _MockSoundService();
+    mockTts = _MockTtsService();
+    mockLocale = _MockLocaleService();
+
+    when(() => mockAuthBloc.state).thenReturn(
+      AuthState.authenticated(
+        const UserEntity(id: 'u1', email: 'u1@vowl.app', displayName: 'Tester'),
+      ),
+    );
+    when(() => mockAuthBloc.stream).thenAnswer((_) => const Stream.empty());
+
+    when(() => mockHaptic.selection()).thenAnswer((_) async {});
+    when(() => mockHaptic.light()).thenAnswer((_) async {});
+    when(() => mockHaptic.success()).thenAnswer((_) async {});
+    when(() => mockHaptic.error()).thenAnswer((_) async {});
+
+    when(() => mockSound.playClick()).thenAnswer((_) async {});
+    when(() => mockSound.playCorrect()).thenAnswer((_) async {});
+    when(() => mockSound.playWrong()).thenAnswer((_) async {});
+    when(() => mockSound.stopAudio()).thenAnswer((_) async {});
+
+    when(() => mockTts.isSpeakingNotifier).thenReturn(ValueNotifier(false));
+    when(
+      () => mockTts.preWarm(locale: any(named: 'locale')),
+    ).thenAnswer((_) async {});
+    when(() => mockTts.stop()).thenAnswer((_) async {});
+    when(
+      () => mockTts.speak(
+        any(),
+        rate: any(named: 'rate'),
+        locale: any(named: 'locale'),
+      ),
+    ).thenAnswer((_) async {});
+
+    when(() => mockLocale.currentLocale).thenReturn(const Locale('en'));
+    when(
+      () => mockLocale.tr(any(), args: any(named: 'args')),
+    ).thenAnswer((inv) => inv.positionalArguments.first as String);
+
+    di.sl.registerSingleton<HapticService>(mockHaptic);
+    di.sl.registerSingleton<SoundService>(mockSound);
+    di.sl.registerSingleton<TtsService>(mockTts);
+    di.sl.registerSingleton<LocaleService>(mockLocale);
+  });
+
+  tearDown(() async {
+    VowlMotion.lowAnimationModeOverride.value = false;
+    await di.sl.reset();
+  });
+
+  Future<void> pumpPractice(
+    WidgetTester tester, {
+    required Future<String> Function(String) loader,
+    VoidCallback? onComplete,
+  }) async {
+    tester.view.physicalSize = const Size(780, 1688);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      BlocProvider<AuthBloc>.value(
+        value: mockAuthBloc,
+        child: ScreenUtilInit(
+          designSize: const Size(390, 844),
+          minTextAdapt: true,
+          builder: (_, _) => MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: SpeedSpellingPracticeScreen(
+              level: 1,
+              assetLoader: loader,
+              onOverrideComplete: onComplete,
+            ),
+          ),
+        ),
       ),
     );
   }
 
-  group('SpeedSpellingPracticeScreen', () {
-    testWidgets(
-      'renders orthography sprint, selects option, checks answer, displays explanation, and advances',
-      (tester) async {
-        tester.view.physicalSize = const Size(375, 812);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.resetPhysicalSize);
-
-        await tester.pumpWidget(
-          buildTestableWidget(
-            const SpeedSpellingPracticeScreen(level: 1),
-          ),
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 300));
-
-        expect(find.byType(SpeedSpellingPracticeScreen), findsOneWidget);
-        expect(find.text('Speed Spelling Practice'), findsOneWidget);
-        expect(find.text('ORTHOGRAPHY SPRINT'), findsOneWidget);
-
-        // Select first option
-        final firstOptionFinder = find.byKey(const Key('practice_option_0'));
-        expect(firstOptionFinder, findsOneWidget);
-        await tester.ensureVisible(firstOptionFinder);
-        await tester.tap(firstOptionFinder);
-        await tester.pumpAndSettle();
-
-        // Tap Check Spelling button
-        final checkFinder = find.byKey(const Key('practice_check_button'));
-        expect(checkFinder, findsOneWidget);
-        await tester.ensureVisible(checkFinder);
-        await tester.tap(checkFinder);
-        await tester.pumpAndSettle();
-
-        // Verify explanation card appears
-        expect(find.byKey(const Key('practice_explanation_card')), findsOneWidget);
-
-        // Tap audio button if present
-        final audioBtn = find.byKey(const Key('practice_audio_button'));
-        if (audioBtn.evaluate().isNotEmpty) {
-          await tester.tap(audioBtn);
-          await tester.pump();
-        }
-
-        // Verify continue button appears and tap it
-        final continueFinder = find.byKey(const Key('practice_continue_button'));
-        expect(continueFinder, findsOneWidget);
-        await tester.ensureVisible(continueFinder);
-        await tester.tap(continueFinder);
-        await tester.pumpAndSettle();
+  testWidgets('renders GameShimmerLoading while loading', (tester) async {
+    await pumpPractice(
+      tester,
+      loader: (_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        return samplePracticeJson;
       },
     );
+    await tester.pump();
+    expect(find.byType(GameShimmerLoading), findsOneWidget);
+    await tester.pumpAndSettle();
+  });
 
-    testWidgets('renders cleanly on narrow screen (320x568) with zero overflow',
-        (tester) async {
-      tester.view.physicalSize = const Size(320, 568);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
+  testWidgets('renders GameErrorView when loading fails', (tester) async {
+    await pumpPractice(tester, loader: (_) async => throw Exception('boom'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GameErrorView), findsOneWidget);
+  });
 
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const SpeedSpellingPracticeScreen(level: 1),
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+  testWidgets('snaps sound chunks, coaches wrong beat, and advances on fix', (
+    tester,
+  ) async {
+    var completed = false;
+    await pumpPractice(
+      tester,
+      loader: (_) async => samplePracticeJson,
+      onComplete: () => completed = true,
+    );
+    await tester.pumpAndSettle();
 
-      expect(tester.takeException(), isNull);
-    });
+    expect(find.byKey(const Key('practice_sound_beat_rail')), findsOneWidget);
+    expect(find.byKey(const Key('practice_chunk_pool')), findsOneWidget);
 
-    testWidgets('renders cleanly on tablet screen (768x1024) with zero overflow',
-        (tester) async {
-      tester.view.physicalSize = const Size(768, 1024);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
+    // Hint toggles banner
+    await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('practice_hint_banner')), findsOneWidget);
 
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const SpeedSpellingPracticeScreen(level: 1),
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+    // Snap p, wrong 'a', n -> CHECK WORD
+    await tester.tap(find.byKey(const Key('practice_chunk_tile_0')));
+    await tester.tap(find.byKey(const Key('practice_chunk_tile_1')));
+    await tester.tap(find.byKey(const Key('practice_chunk_tile_2')));
+    await tester.pumpAndSettle();
 
-      expect(tester.takeException(), isNull);
-    });
+    await tester.tap(find.text('CHECK WORD'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('practice_coaching_banner')), findsOneWidget);
+
+    // Fix middle beat with 'e' -> CHECK WORD -> START MASTERY
+    await tester.tap(find.byKey(const Key('practice_chunk_tile_3')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('CHECK WORD'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('practice_explanation_card')), findsOneWidget);
+    await tester.tap(find.text('START MASTERY'));
+    await tester.pumpAndSettle();
+    expect(completed, isTrue);
   });
 }

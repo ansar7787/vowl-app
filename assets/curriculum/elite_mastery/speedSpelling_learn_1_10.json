@@ -3,456 +3,1381 @@
   "phase": "learn",
   "batchIndex": 1,
   "levels": "1-10",
+  "cefr": "A2",
   "quests": [
     {
       "id": "ELT_SPEEDSPELLING_L1_LEARN_Q1",
       "level": 1,
       "phase": "learn",
-      "targetWord": "pen",
+      "cefr": "A2",
       "word": "pen",
-      "spellingRule": "Pattern: Short Vowel",
+      "ipa": "/pɛn/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "pen",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "In three-letter words, the short /e/ sound is spelled with the letter e: pen, net, red. The vowel sits between two consonants.",
-      "hint": "The vowel sounds like the one in 'bed'. Three letters in all.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Short Vowel.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Short Vowel E",
+      "patternGroups": [
+        {
+          "letters": "p",
+          "sound": "/p/",
+          "highlight": false,
+          "note": "Crisp opening consonant"
+        },
+        {
+          "letters": "e",
+          "sound": "/ɛ/",
+          "highlight": true,
+          "note": "Short e as in bed — never a"
+        },
+        {
+          "letters": "n",
+          "sound": "/n/",
+          "highlight": false,
+          "note": "Closing nasal consonant"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which middle vowel keeps the short /ɛ/ sound in pen?",
+        "focusLetters": "p _ n",
+        "choices": [
+          "e",
+          "a",
+          "i"
+        ],
+        "answer": "e"
+      },
+      "realLifeContext": "Could I borrow a black pen to sign this form?",
+      "commonTrap": {
+        "wrong": "pan",
+        "why": "Short /ɛ/ and /æ/ sound close, but 'pen' uses e for writing tools and 'a' for cooking pans."
+      },
+      "memoryHook": "Think: pEn writes lEtters."
     },
     {
       "id": "ELT_SPEEDSPELLING_L1_LEARN_Q2",
       "level": 1,
       "phase": "learn",
-      "targetWord": "bus",
+      "cefr": "A2",
       "word": "bus",
-      "spellingRule": "Pattern: Short Vowel",
+      "ipa": "/bʌs/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "bus",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "Short /ʌ/ in a small word is spelled u: bus, cup, sun. The closing /s/ is written with a plain s, not z or c.",
-      "hint": "Its vowel matches 'cup' and 'sun'; the final sound is /s/.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Short Vowel.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Short Vowel U",
+      "patternGroups": [
+        {
+          "letters": "b",
+          "sound": "/b/",
+          "highlight": false,
+          "note": "Voiced opening consonant"
+        },
+        {
+          "letters": "u",
+          "sound": "/ʌ/",
+          "highlight": true,
+          "note": "Short u as in cup — not o"
+        },
+        {
+          "letters": "s",
+          "sound": "/s/",
+          "highlight": false,
+          "note": "Single final s (short exception to -ss)"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which vowel and single ending finish the word bus?",
+        "focusLetters": "b _ _",
+        "choices": [
+          "us",
+          "os",
+          "uss"
+        ],
+        "answer": "us"
+      },
+      "realLifeContext": "Catch the express bus outside the main station.",
+      "commonTrap": {
+        "wrong": "buss",
+        "why": "Unlike miss or boss, short 'bus' (from omnibus) keeps a single s."
+      },
+      "memoryHook": "Just 3 letters for a city bUs."
     },
     {
       "id": "ELT_SPEEDSPELLING_L1_LEARN_Q3",
       "level": 1,
       "phase": "learn",
-      "targetWord": "job",
+      "cefr": "A2",
       "word": "job",
-      "spellingRule": "Pattern: Short Vowel",
+      "ipa": "/dʒɒb/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "job",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "Short /o/ is spelled o in words like job, hot and top. Some accents say it closer to /ɑ/, which can tempt you toward 'a', but the spelling stays o.",
-      "hint": "Short /o/ as in 'hot' and 'top'. The middle letter isn't an a.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Short Vowel.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Short Vowel O",
+      "patternGroups": [
+        {
+          "letters": "j",
+          "sound": "/dʒ/",
+          "highlight": false,
+          "note": "Always j before o for this word"
+        },
+        {
+          "letters": "o",
+          "sound": "/ɒ/",
+          "highlight": true,
+          "note": "Short o as in hot — even when pronounced open"
+        },
+        {
+          "letters": "b",
+          "sound": "/b/",
+          "highlight": false,
+          "note": "Voiced closing stop"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which vowel belongs in the middle of job?",
+        "focusLetters": "j _ b",
+        "choices": [
+          "o",
+          "a",
+          "u"
+        ],
+        "answer": "o"
+      },
+      "realLifeContext": "She applied for a full-time job at the hospital.",
+      "commonTrap": {
+        "wrong": "jab",
+        "why": "In some accents /ɒ/ sounds close to /ɑ/, tempting learners to write 'a', which spells a different word."
+      },
+      "memoryHook": "jOb = wOrk (both use o)."
     },
     {
       "id": "ELT_SPEEDSPELLING_L2_LEARN_Q1",
       "level": 2,
       "phase": "learn",
-      "targetWord": "miss",
+      "cefr": "A2",
       "word": "miss",
-      "spellingRule": "Pattern: Consonant Doubling",
+      "ipa": "/mɪs/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "miss",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "One-syllable words with a short vowel usually double a final s, f or l: boss, dress, stuff, hill. Teachers call this the FLOSS pattern.",
-      "hint": "It rhymes with 'kiss' and finishes with the same double letter.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Doubling.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "FLOSS Doubling (-ss)",
+      "patternGroups": [
+        {
+          "letters": "m",
+          "sound": "/m/",
+          "highlight": false,
+          "note": "Opening nasal consonant"
+        },
+        {
+          "letters": "i",
+          "sound": "/ɪ/",
+          "highlight": false,
+          "note": "Short i vowel triggers doubling"
+        },
+        {
+          "letters": "ss",
+          "sound": "/s/",
+          "highlight": true,
+          "note": "Double s after a short vowel in a 1-syllable word"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How is the final /s/ spelled after short /ɪ/ in miss?",
+        "focusLetters": "m i __",
+        "choices": [
+          "ss",
+          "s",
+          "se"
+        ],
+        "answer": "ss"
+      },
+      "realLifeContext": "Leave early so you do not miss your flight.",
+      "commonTrap": {
+        "wrong": "mis",
+        "why": "Dropping the second s leaves a prefix ('mis-') instead of the full verb 'miss'."
+      },
+      "memoryHook": "Two s's keep the short i safe: m-i-s-s."
     },
     {
       "id": "ELT_SPEEDSPELLING_L2_LEARN_Q2",
       "level": 2,
       "phase": "learn",
-      "targetWord": "bell",
+      "cefr": "A2",
       "word": "bell",
-      "spellingRule": "Pattern: Consonant Doubling",
+      "ipa": "/bɛl/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "bell",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The same doubling applies to l after a short vowel: doll, spell, shall. A few short words break the pattern, such as 'pal'.",
-      "hint": "It rhymes with 'tell'. Check how that word ends.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Doubling.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "FLOSS Doubling (-ll)",
+      "patternGroups": [
+        {
+          "letters": "b",
+          "sound": "/b/",
+          "highlight": false,
+          "note": "Opening consonant"
+        },
+        {
+          "letters": "e",
+          "sound": "/ɛ/",
+          "highlight": false,
+          "note": "Short e triggers double l"
+        },
+        {
+          "letters": "ll",
+          "sound": "/l/",
+          "highlight": true,
+          "note": "Double l closes one-syllable short-vowel words"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How does bell end after the short /ɛ/ vowel?",
+        "focusLetters": "b e __",
+        "choices": [
+          "ll",
+          "l",
+          "le"
+        ],
+        "answer": "ll"
+      },
+      "realLifeContext": "Ring the service bell at the hotel desk.",
+      "commonTrap": {
+        "wrong": "bel",
+        "why": "A single l looks incomplete in native English nouns after a short vowel."
+      },
+      "memoryHook": "Two l's stand tall like a church beLL."
     },
     {
       "id": "ELT_SPEEDSPELLING_L2_LEARN_Q3",
       "level": 2,
       "phase": "learn",
-      "targetWord": "off",
+      "cefr": "A2",
       "word": "off",
-      "spellingRule": "Pattern: Consonant Doubling",
+      "ipa": "/ɒf/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "off",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "'Off' follows the doubling pattern (cliff, sniff, off). 'Of' is a different word, and one of the very few where the letter f sounds like /v/.",
-      "hint": "The opposite of 'on'. Watch out for the look-alike word 'of'.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Doubling.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "FLOSS Doubling (-ff)",
+      "patternGroups": [
+        {
+          "letters": "o",
+          "sound": "/ɒ/",
+          "highlight": false,
+          "note": "Short o starts the word"
+        },
+        {
+          "letters": "ff",
+          "sound": "/f/",
+          "highlight": true,
+          "note": "Double f distinguishes 'off' from 'of' (/ʌv/)"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How many f letters end the opposite of 'on'?",
+        "focusLetters": "o __",
+        "choices": [
+          "ff",
+          "f",
+          "fe"
+        ],
+        "answer": "ff"
+      },
+      "realLifeContext": "Please turn off your phone before the meeting starts.",
+      "commonTrap": {
+        "wrong": "of",
+        "why": "Single-f 'of' sounds like /ʌv/ and connects nouns ('cup of tea'); double-f 'off' means away or inactive."
+      },
+      "memoryHook": "Turn oFF has two f's (opposite of on)."
     },
     {
       "id": "ELT_SPEEDSPELLING_L3_LEARN_Q1",
       "level": 3,
       "phase": "learn",
-      "targetWord": "shop",
+      "cefr": "A2",
       "word": "shop",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/ʃɒp/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "shop",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The digraph sh stands for a single sound, /ʃ/. Compare 'stop', where s and t are two separate sounds; in sh, the two letters fuse into one.",
-      "hint": "It opens with one sound written as two letters, then a short vowel.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Digraph.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Opening Digraph sh",
+      "patternGroups": [
+        {
+          "letters": "sh",
+          "sound": "/ʃ/",
+          "highlight": true,
+          "note": "Two letters fuse into one /ʃ/ sound"
+        },
+        {
+          "letters": "o",
+          "sound": "/ɒ/",
+          "highlight": false,
+          "note": "Short o vowel"
+        },
+        {
+          "letters": "p",
+          "sound": "/p/",
+          "highlight": false,
+          "note": "Crisp final stop"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which two letters fuse to make the opening /ʃ/ sound?",
+        "focusLetters": "__ o p",
+        "choices": [
+          "sh",
+          "ch",
+          "s"
+        ],
+        "answer": "sh"
+      },
+      "realLifeContext": "There is a bakery shop right across from the station.",
+      "commonTrap": {
+        "wrong": "shoop",
+        "why": "Short /ɒ/ needs only one o; adding a second letter changes the sound completely."
+      },
+      "memoryHook": "SH says quiet /ʃ/ at the start of SHop."
     },
     {
       "id": "ELT_SPEEDSPELLING_L3_LEARN_Q2",
       "level": 3,
       "phase": "learn",
-      "targetWord": "wish",
+      "cefr": "A2",
       "word": "wish",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/wɪʃ/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "wish",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The sh digraph can close a word as easily as open one: wish, dish, cash, fresh. After the short vowel, nothing extra is needed.",
-      "hint": "The same /ʃ/ sound, now at the end, right after a short i.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Digraph.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Closing Digraph sh",
+      "patternGroups": [
+        {
+          "letters": "w",
+          "sound": "/w/",
+          "highlight": false,
+          "note": "Smooth glide consonant"
+        },
+        {
+          "letters": "i",
+          "sound": "/ɪ/",
+          "highlight": false,
+          "note": "Short i vowel"
+        },
+        {
+          "letters": "sh",
+          "sound": "/ʃ/",
+          "highlight": true,
+          "note": "sh closes the syllable cleanly without extra letters"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How is the closing /ʃ/ sound written in wish?",
+        "focusLetters": "w i __",
+        "choices": [
+          "sh",
+          "ssh",
+          "ch"
+        ],
+        "answer": "sh"
+      },
+      "realLifeContext": "I wish you all the best in your new role.",
+      "commonTrap": {
+        "wrong": "wissh",
+        "why": "Digraph sh is never doubled to ssh at the end of English words."
+      },
+      "memoryHook": "One s + h finishes wISH cleanly."
     },
     {
       "id": "ELT_SPEEDSPELLING_L3_LEARN_Q3",
       "level": 3,
       "phase": "learn",
-      "targetWord": "much",
+      "cefr": "A2",
       "word": "much",
-      "spellingRule": "Pattern: Irregular Orthography",
+      "ipa": "/mʌtʃ/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "much",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "Spelling /tʃ/ as tch is common after short vowels (match, patch), but a few words end in plain ch: much, such, rich.",
-      "hint": "It means 'a lot' and ends with the /tʃ/ of 'chip', written with just two letters.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Irregular Orthography.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Short-Word -ch Exception",
+      "patternGroups": [
+        {
+          "letters": "m",
+          "sound": "/m/",
+          "highlight": false,
+          "note": "Opening consonant"
+        },
+        {
+          "letters": "u",
+          "sound": "/ʌ/",
+          "highlight": false,
+          "note": "Short u vowel"
+        },
+        {
+          "letters": "ch",
+          "sound": "/tʃ/",
+          "highlight": true,
+          "note": "Plain ch (exception to the usual -tch rule after short vowels)"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which exception ending spells /tʃ/ in much?",
+        "focusLetters": "m u __",
+        "choices": [
+          "ch",
+          "tch",
+          "sh"
+        ],
+        "answer": "ch"
+      },
+      "realLifeContext": "Thank you very much for sending the files early.",
+      "commonTrap": {
+        "wrong": "mutch",
+        "why": "Most short-vowel words take -tch (match, catch), but 'much', 'such', 'rich', and 'which' take plain -ch."
+      },
+      "memoryHook": "mUch, sUch, rIch, whIch skip the t!"
     },
     {
       "id": "ELT_SPEEDSPELLING_L4_LEARN_Q1",
       "level": 4,
       "phase": "learn",
-      "targetWord": "think",
+      "cefr": "A2",
       "word": "think",
-      "spellingRule": "Pattern: Consonant Cluster",
+      "ipa": "/θɪŋk/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "think",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "Before k, the /ŋ/ sound is written with n, not ng: think, bank, drink. The th at the start is a digraph for one sound.",
-      "hint": "It starts with a tongue-between-teeth sound and ends like 'bank'.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Cluster.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Nasal Cluster (-nk)",
+      "patternGroups": [
+        {
+          "letters": "th",
+          "sound": "/θ/",
+          "highlight": true,
+          "note": "Voiceless th digraph"
+        },
+        {
+          "letters": "i",
+          "sound": "/ɪ/",
+          "highlight": false,
+          "note": "Short i vowel"
+        },
+        {
+          "letters": "nk",
+          "sound": "/ŋk/",
+          "highlight": true,
+          "note": "Before k, the /ŋ/ sound is spelled n — never ng"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How is the /ŋk/ ending spelled in think?",
+        "focusLetters": "t h i __",
+        "choices": [
+          "nk",
+          "ngk",
+          "nc"
+        ],
+        "answer": "nk"
+      },
+      "realLifeContext": "Take a minute to think carefully before replying.",
+      "commonTrap": {
+        "wrong": "thingk",
+        "why": "English uses n (not ng) before k: think, bank, drink."
+      },
+      "memoryHook": "In thiNK, n sits right before k (never ngk)."
     },
     {
       "id": "ELT_SPEEDSPELLING_L4_LEARN_Q2",
       "level": 4,
       "phase": "learn",
-      "targetWord": "when",
+      "cefr": "A2",
       "word": "when",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/wɛn/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "when",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The h in wh- is easy to lose because most speakers just say /w/. It still has to be written: when, where, which.",
-      "hint": "This question word opens with the same two letters as 'what' and 'why'.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Digraph.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Question Digraph (wh-)",
+      "patternGroups": [
+        {
+          "letters": "wh",
+          "sound": "/w/",
+          "highlight": true,
+          "note": "Silent h follows w in question words"
+        },
+        {
+          "letters": "e",
+          "sound": "/ɛ/",
+          "highlight": false,
+          "note": "Short e vowel"
+        },
+        {
+          "letters": "n",
+          "sound": "/n/",
+          "highlight": false,
+          "note": "Closing consonant"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which two letters open the question word when?",
+        "focusLetters": "__ e n",
+        "choices": [
+          "wh",
+          "w",
+          "h"
+        ],
+        "answer": "wh"
+      },
+      "realLifeContext": "Let me know when the taxi arrives downstairs.",
+      "commonTrap": {
+        "wrong": "wen",
+        "why": "Even though /h/ is silent in most accents, wh- stays mandatory in question words (when, where, what, why)."
+      },
+      "memoryHook": "WHo, WHat, WHere, WHen all keep the silent H."
     },
     {
       "id": "ELT_SPEEDSPELLING_L4_LEARN_Q3",
       "level": 4,
       "phase": "learn",
-      "targetWord": "with",
+      "cefr": "A2",
       "word": "with",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/wɪð/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "with",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The digraph th ends this small word: two letters, one sound, always in the order t then h.",
-      "hint": "Only four letters, and it ends in the same digraph as 'bath'. It is a very small linking word.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Digraph.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Closing Digraph (-th)",
+      "patternGroups": [
+        {
+          "letters": "w",
+          "sound": "/w/",
+          "highlight": false,
+          "note": "Opening /w/"
+        },
+        {
+          "letters": "i",
+          "sound": "/ɪ/",
+          "highlight": false,
+          "note": "Short i vowel"
+        },
+        {
+          "letters": "th",
+          "sound": "/ð/",
+          "highlight": true,
+          "note": "Final th digraph (always t then h)"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which two letters end the preposition with?",
+        "focusLetters": "w i __",
+        "choices": [
+          "th",
+          "ht",
+          "t"
+        ],
+        "answer": "th"
+      },
+      "realLifeContext": "Would you like milk with your coffee?",
+      "commonTrap": {
+        "wrong": "wiht",
+        "why": "Reversing t and h is a fast typing slip — the digraph is always t followed by h."
+      },
+      "memoryHook": "wiTH ends just like baTH and paTH."
     },
     {
       "id": "ELT_SPEEDSPELLING_L5_LEARN_Q1",
       "level": 5,
       "phase": "learn",
-      "targetWord": "quick",
+      "cefr": "A2",
       "word": "quick",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/kwɪk/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "quick",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "In ordinary English words q is followed by u, and qu says /kw/: quick, quiet, queen. The word then closes with ck after its short vowel.",
-      "hint": "The letter q never travels alone. After a short i, the final /k/ takes two letters.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Digraph.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "qu- + Short-Vowel -ck",
+      "patternGroups": [
+        {
+          "letters": "qu",
+          "sound": "/kw/",
+          "highlight": true,
+          "note": "q is always paired with u in standard English"
+        },
+        {
+          "letters": "i",
+          "sound": "/ɪ/",
+          "highlight": false,
+          "note": "Short i vowel"
+        },
+        {
+          "letters": "ck",
+          "sound": "/k/",
+          "highlight": true,
+          "note": "Final /k/ after a short vowel uses ck"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which ending spells /k/ after short i in quick?",
+        "focusLetters": "q u i __",
+        "choices": [
+          "ck",
+          "k",
+          "c"
+        ],
+        "answer": "ck"
+      },
+      "realLifeContext": "Send me a quick message once you land.",
+      "commonTrap": {
+        "wrong": "qwik",
+        "why": "English never uses 'qw'; /kw/ is written qu, and short-vowel final /k/ takes ck."
+      },
+      "memoryHook": "Q + U lead, C + K close: qu-i-ck."
     },
     {
       "id": "ELT_SPEEDSPELLING_L5_LEARN_Q2",
       "level": 5,
       "phase": "learn",
-      "targetWord": "back",
+      "cefr": "A2",
       "word": "back",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/bæk/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "back",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "After a short vowel at the end of a word, /k/ is normally ck: pick, sock, duck. A plain k follows a consonant or a long vowel instead (milk, bank, week).",
-      "hint": "It rhymes with 'snack': a short a, then a final /k/ sound.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Digraph.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Short-Vowel -ck",
+      "patternGroups": [
+        {
+          "letters": "b",
+          "sound": "/b/",
+          "highlight": false,
+          "note": "Opening consonant"
+        },
+        {
+          "letters": "a",
+          "sound": "/æ/",
+          "highlight": false,
+          "note": "Short a vowel"
+        },
+        {
+          "letters": "ck",
+          "sound": "/k/",
+          "highlight": true,
+          "note": "ck follows a short vowel at word end"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How is the final /k/ spelled in back?",
+        "focusLetters": "b a __",
+        "choices": [
+          "ck",
+          "k",
+          "c"
+        ],
+        "answer": "ck"
+      },
+      "realLifeContext": "I will call you back right after lunch.",
+      "commonTrap": {
+        "wrong": "bak",
+        "why": "A plain final k only follows a consonant or long vowel (bank, week), not a single short vowel."
+      },
+      "memoryHook": "Short vowel + CK = baCK, paCK, snaCK."
     },
     {
       "id": "ELT_SPEEDSPELLING_L5_LEARN_Q3",
       "level": 5,
       "phase": "learn",
-      "targetWord": "clock",
+      "cefr": "A2",
       "word": "clock",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/klɒk/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "clock",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "Use c for the opening /k/ before l, and ck for the closing /k/. The ck digraph never begins a word, so 'klok' and 'cloc' both go wrong.",
-      "hint": "Two different spellings of /k/ appear in this word: one at the start, one at the end.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Digraph.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Initial c- vs. Final -ck",
+      "patternGroups": [
+        {
+          "letters": "c",
+          "sound": "/k/",
+          "highlight": true,
+          "note": "Plain c opens /k/ before l (never ck)"
+        },
+        {
+          "letters": "l",
+          "sound": "/l/",
+          "highlight": false,
+          "note": "Blends into cl-"
+        },
+        {
+          "letters": "o",
+          "sound": "/ɒ/",
+          "highlight": false,
+          "note": "Short o vowel"
+        },
+        {
+          "letters": "ck",
+          "sound": "/k/",
+          "highlight": true,
+          "note": "ck closes /k/ after the short vowel"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How are the two /k/ sounds spelled in clock?",
+        "focusLetters": "__ l o __",
+        "choices": [
+          "c ... ck",
+          "k ... k",
+          "ck ... c"
+        ],
+        "answer": "c ... ck"
+      },
+      "realLifeContext": "The station clock is five minutes fast.",
+      "commonTrap": {
+        "wrong": "klok",
+        "why": "ck never starts a word; use c before l at the front and ck after short o at the end."
+      },
+      "memoryHook": "C starts it, CK finishes it: c-l-o-ck."
     },
     {
       "id": "ELT_SPEEDSPELLING_L6_LEARN_Q1",
       "level": 6,
       "phase": "learn",
-      "targetWord": "boxes",
+      "cefr": "A2",
       "word": "boxes",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/ˈbɒk.sɪz/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "bo • xes",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "Nouns ending in x, s, z, sh or ch (as in 'church') form the plural with -es: box → boxes. The added e is the extra syllable.",
-      "hint": "One box, two ___. The plural needs an extra syllable you can hear.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Inflectional Ending.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Plural Ending (-es)",
+      "patternGroups": [
+        {
+          "letters": "box",
+          "sound": "/bɒks/",
+          "highlight": false,
+          "note": "Base noun ending in x"
+        },
+        {
+          "letters": "es",
+          "sound": "/ɪz/",
+          "highlight": true,
+          "note": "Add -es (extra syllable) after x, s, z, sh, or ch"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which plural ending adds an extra syllable after x?",
+        "focusLetters": "b o x __",
+        "choices": [
+          "es",
+          "s",
+          "ies"
+        ],
+        "answer": "es"
+      },
+      "realLifeContext": "Stack the delivery boxes beside the front door.",
+      "commonTrap": {
+        "wrong": "boxs",
+        "why": "You cannot pronounce an s straight after x without a buffer vowel — always add -es."
+      },
+      "memoryHook": "x + ES = boxES (you hear the extra syllable)."
     },
     {
       "id": "ELT_SPEEDSPELLING_L6_LEARN_Q2",
       "level": 6,
       "phase": "learn",
-      "targetWord": "plans",
+      "cefr": "A2",
       "word": "plans",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/plænz/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "plans",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "Most plurals just take -s: plan → plans, trip → trips. Save -es for endings you can't follow with an s without adding a syllable.",
-      "hint": "One plan, three ___. Nothing about the base word changes.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Inflectional Ending.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Regular Plural (-s)",
+      "patternGroups": [
+        {
+          "letters": "plan",
+          "sound": "/plæn/",
+          "highlight": false,
+          "note": "Base noun stays unchanged (no consonant doubling)"
+        },
+        {
+          "letters": "s",
+          "sound": "/z/",
+          "highlight": true,
+          "note": "Plain -s plural (sounds like /z/, spelled s)"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How does plan form its plural?",
+        "focusLetters": "p l a n __",
+        "choices": [
+          "s",
+          "es",
+          "ns"
+        ],
+        "answer": "s"
+      },
+      "realLifeContext": "Do you have any weekend plans yet?",
+      "commonTrap": {
+        "wrong": "planns",
+        "why": "Do not double the n when adding plural -s (doubling happens before -ed/-ing: planned, planning)."
+      },
+      "memoryHook": "Base word + plain S = planS."
     },
     {
       "id": "ELT_SPEEDSPELLING_L6_LEARN_Q3",
       "level": 6,
       "phase": "learn",
-      "targetWord": "classes",
+      "cefr": "A2",
       "word": "classes",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/ˈklɑː.sɪz/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "clas • ses",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The singular 'class' keeps both s letters, and the plural adds -es on top: class → classes. Nothing is dropped.",
-      "hint": "The singular already ends in a double s, and the plural is a whole syllable longer.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Inflectional Ending.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Double-S Plural (-es)",
+      "patternGroups": [
+        {
+          "letters": "class",
+          "sound": "/klɑːs/",
+          "highlight": true,
+          "note": "Keep both s letters from singular 'class'"
+        },
+        {
+          "letters": "es",
+          "sound": "/ɪz/",
+          "highlight": true,
+          "note": "Add -es on top of double s"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How many s letters appear before -es in classes?",
+        "focusLetters": "c l a __ e s",
+        "choices": [
+          "ss",
+          "s",
+          "c"
+        ],
+        "answer": "ss"
+      },
+      "realLifeContext": "Evening English classes start at six thirty.",
+      "commonTrap": {
+        "wrong": "clases",
+        "why": "Never drop one s from 'class' when adding -es."
+      },
+      "memoryHook": "CLASS + ES = classES (keep both s's!)."
     },
     {
       "id": "ELT_SPEEDSPELLING_L7_LEARN_Q1",
       "level": 7,
       "phase": "learn",
-      "targetWord": "catch",
+      "cefr": "A2",
       "word": "catch",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/kætʃ/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "catch",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "After a short vowel, /tʃ/ is usually written tch: match, patch, watch. Very few common words break this: much, such, rich, which.",
-      "hint": "After the short a, the /tʃ/ sound needs three letters.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Digraph.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Short-Vowel -tch",
+      "patternGroups": [
+        {
+          "letters": "c",
+          "sound": "/k/",
+          "highlight": false,
+          "note": "Plain c before a"
+        },
+        {
+          "letters": "a",
+          "sound": "/æ/",
+          "highlight": false,
+          "note": "Short a triggers 3-letter -tch"
+        },
+        {
+          "letters": "tch",
+          "sound": "/tʃ/",
+          "highlight": true,
+          "note": "After a single short vowel, /tʃ/ is normally -tch"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which 3-letter ending spells /tʃ/ after short a in catch?",
+        "focusLetters": "c a __",
+        "choices": [
+          "tch",
+          "ch",
+          "sh"
+        ],
+        "answer": "tch"
+      },
+      "realLifeContext": "I need to leave now to catch the 5:15 bus.",
+      "commonTrap": {
+        "wrong": "cach",
+        "why": "After a single short vowel, /tʃ/ takes -tch (catch, match, watch), with only rare exceptions like 'much'."
+      },
+      "memoryHook": "Short vowel + TCH: c-a-tch, m-a-tch, w-a-tch."
     },
     {
       "id": "ELT_SPEEDSPELLING_L7_LEARN_Q2",
       "level": 7,
       "phase": "learn",
-      "targetWord": "bridge",
+      "cefr": "A2",
       "word": "bridge",
-      "spellingRule": "Pattern: Silent E",
+      "ipa": "/brɪdʒ/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "brid • ge",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "After a short vowel, word-final /dʒ/ is spelled -dge: bridge, edge, badge. The final e is silent, and it signals that the g is soft.",
-      "hint": "Three consonants and then a final e follow the short i.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Silent E.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Short-Vowel -dge",
+      "patternGroups": [
+        {
+          "letters": "br",
+          "sound": "/br/",
+          "highlight": false,
+          "note": "Opening blend"
+        },
+        {
+          "letters": "i",
+          "sound": "/ɪ/",
+          "highlight": false,
+          "note": "Short i triggers -dge"
+        },
+        {
+          "letters": "dge",
+          "sound": "/dʒ/",
+          "highlight": true,
+          "note": "Silent e keeps g soft; d protects the short i"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which 3-letter ending spells /dʒ/ after short i in bridge?",
+        "focusLetters": "b r i __",
+        "choices": [
+          "dge",
+          "ge",
+          "j"
+        ],
+        "answer": "dge"
+      },
+      "realLifeContext": "Cross the stone bridge and turn left at the corner.",
+      "commonTrap": {
+        "wrong": "brige",
+        "why": "Without d, 'brige' looks like a long vowel; English adds d before ge after a short vowel (bridge, edge)."
+      },
+      "memoryHook": "Short vowel + DGE: briDGE, eDGE, baDGE."
     },
     {
       "id": "ELT_SPEEDSPELLING_L7_LEARN_Q3",
       "level": 7,
       "phase": "learn",
-      "targetWord": "kitchen",
+      "cefr": "A2",
       "word": "kitchen",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/ˈkɪtʃ.ən/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "kitchen",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The tch pattern also works inside words after a short vowel: kitchen, pitcher, itchy. Don't confuse it with 'chicken', where the /k/ comes from ck.",
-      "hint": "It has the same /tʃ/ spelling as 'catch', but here it sits in the middle of the word.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Digraph.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Medial -tch-",
+      "patternGroups": [
+        {
+          "letters": "k",
+          "sound": "/k/",
+          "highlight": true,
+          "note": "Always k before i (c before i would sound /s/)"
+        },
+        {
+          "letters": "i",
+          "sound": "/ɪ/",
+          "highlight": false,
+          "note": "Short i"
+        },
+        {
+          "letters": "tch",
+          "sound": "/tʃ/",
+          "highlight": true,
+          "note": "Medial -tch- follows the short i"
+        },
+        {
+          "letters": "en",
+          "sound": "/ən/",
+          "highlight": false,
+          "note": "Unstressed schwa ending spelled -en"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which letter opens kitchen before i, and how is the middle /tʃ/ spelled?",
+        "focusLetters": "_ i __ e n",
+        "choices": [
+          "k ... tch",
+          "c ... tch",
+          "k ... ch"
+        ],
+        "answer": "k ... tch"
+      },
+      "realLifeContext": "Fresh coffee is ready on the kitchen counter.",
+      "commonTrap": {
+        "wrong": "kichen",
+        "why": "Do not drop the t in kitchen, and do not confuse it with 'chicken' (which has ck)."
+      },
+      "memoryHook": "K before i + TCH after short i: ki-tch-en."
     },
     {
       "id": "ELT_SPEEDSPELLING_L8_LEARN_Q1",
       "level": 8,
       "phase": "learn",
-      "targetWord": "helping",
+      "cefr": "A2",
       "word": "helping",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/ˈhɛl.pɪŋ/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "hel • ping",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "When a base word ends in two consonants (lp), -ing goes straight on: helping, jumping, sending. Doubling and e-dropping don't apply here.",
-      "hint": "Add the ending to the whole base word: nothing dropped, nothing doubled.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Inflectional Ending.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Direct -ing (Double Consonant End)",
+      "patternGroups": [
+        {
+          "letters": "help",
+          "sound": "/hɛlp/",
+          "highlight": false,
+          "note": "Base ends in two consonants (l + p)"
+        },
+        {
+          "letters": "ing",
+          "sound": "/ɪŋ/",
+          "highlight": true,
+          "note": "Add -ing directly — never double after two consonants"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Does anything double or drop when adding -ing to help?",
+        "focusLetters": "h e l p + __",
+        "choices": [
+          "ing",
+          "ping",
+          "eing"
+        ],
+        "answer": "ing"
+      },
+      "realLifeContext": "Thank you for helping our team meet the deadline.",
+      "commonTrap": {
+        "wrong": "helpping",
+        "why": "Only double a final consonant after a single vowel + single consonant (stop → stopping), never after two consonants (lp)."
+      },
+      "memoryHook": "Two end consonants (lp) = just glue on -ING."
     },
     {
       "id": "ELT_SPEEDSPELLING_L8_LEARN_Q2",
       "level": 8,
       "phase": "learn",
-      "targetWord": "asked",
+      "cefr": "A2",
       "word": "asked",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/ɑːskt/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "as • ked",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "Regular past tense is written -ed even when it sounds like /t/ (asked, jumped) or /d/ (played). It never ends in a plain t.",
-      "hint": "The end sounds like /t/, but the past-tense spelling still uses two letters.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Inflectional Ending.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Past Tense -ed (/t/ Sound)",
+      "patternGroups": [
+        {
+          "letters": "ask",
+          "sound": "/ɑːsk/",
+          "highlight": false,
+          "note": "Base verb stays intact (s before k)"
+        },
+        {
+          "letters": "ed",
+          "sound": "/t/",
+          "highlight": true,
+          "note": "Sounds like /t/, but past tense is spelled -ed"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "The end sounds like /t/ — how is the past tense spelled?",
+        "focusLetters": "a s k __",
+        "choices": [
+          "ed",
+          "t",
+          "d"
+        ],
+        "answer": "ed"
+      },
+      "realLifeContext": "He asked the receptionist for a visitor badge.",
+      "commonTrap": {
+        "wrong": "aksed",
+        "why": "Watch two traps: 'ask' is s-then-k (never aks), and past tense is -ed even when it sounds like /t/."
+      },
+      "memoryHook": "ASK + ED (sounds /t/, writes -ed!)."
     },
     {
       "id": "ELT_SPEEDSPELLING_L8_LEARN_Q3",
       "level": 8,
       "phase": "learn",
-      "targetWord": "wanted",
+      "cefr": "A2",
       "word": "wanted",
-      "spellingRule": "Pattern: Pronunciation-Spelling Mismatch",
+      "ipa": "/ˈwɒn.tɪd/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "wan • ted",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The -ed ending is pronounced /ɪd/ after t or d (wanted, needed, started). After w, the letter a often sounds like /ɒ/, as in wash and watch, yet it is still written a.",
-      "hint": "The past-tense ending adds a full syllable here, and the vowel after w doesn't sound like an a.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Pronunciation-Spelling Mismatch.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "w + a (/ɒ/) & -ed (/ɪd/)",
+      "patternGroups": [
+        {
+          "letters": "w",
+          "sound": "/w/",
+          "highlight": false,
+          "note": "w rounds the following a vowel"
+        },
+        {
+          "letters": "a",
+          "sound": "/ɒ/",
+          "highlight": true,
+          "note": "After w, a often sounds like /ɒ/ (as in wash, watch)"
+        },
+        {
+          "letters": "nt",
+          "sound": "/nt/",
+          "highlight": false,
+          "note": "Consonant cluster nt"
+        },
+        {
+          "letters": "ed",
+          "sound": "/ɪd/",
+          "highlight": true,
+          "note": "Pronounced as a full syllable /ɪd/ after t"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which vowel follows w even though it sounds like short o?",
+        "focusLetters": "w _ n t e d",
+        "choices": [
+          "a",
+          "o",
+          "u"
+        ],
+        "answer": "a"
+      },
+      "realLifeContext": "I wanted to confirm our dinner reservation.",
+      "commonTrap": {
+        "wrong": "wonted",
+        "why": "Because w changes the sound of a toward /ɒ/, learners often write 'o' — remember want, wash, watch all use a."
+      },
+      "memoryHook": "W + A in WAnt, WAsh, WAtch."
     },
     {
       "id": "ELT_SPEEDSPELLING_L9_LEARN_Q1",
       "level": 9,
       "phase": "learn",
-      "targetWord": "train",
+      "cefr": "A2",
       "word": "train",
-      "spellingRule": "Pattern: Vowel Team",
+      "ipa": "/treɪn/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "train",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "Inside a syllable, /eɪ/ is commonly spelled ai: train, rain, wait. Words seldom end in ai, so a different spelling appears at the end.",
-      "hint": "Long a in the middle of the word, spelled with two vowels.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Vowel Team.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Medial Vowel Team (ai)",
+      "patternGroups": [
+        {
+          "letters": "tr",
+          "sound": "/tr/",
+          "highlight": false,
+          "note": "Opening blend"
+        },
+        {
+          "letters": "ai",
+          "sound": "/eɪ/",
+          "highlight": true,
+          "note": "Inside a syllable, long /eɪ/ is normally spelled ai"
+        },
+        {
+          "letters": "n",
+          "sound": "/n/",
+          "highlight": false,
+          "note": "Closing consonant"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which vowel team spells long /eɪ/ inside train?",
+        "focusLetters": "t r __ n",
+        "choices": [
+          "ai",
+          "ay",
+          "a"
+        ],
+        "answer": "ai"
+      },
+      "realLifeContext": "The airport express train departs every fifteen minutes.",
+      "commonTrap": {
+        "wrong": "trane",
+        "why": "Unlike 'plane', 'train' uses the medial vowel team ai rather than silent-e."
+      },
+      "memoryHook": "AI rides inside: tr-AI-n, r-AI-n, w-AI-t."
     },
     {
       "id": "ELT_SPEEDSPELLING_L9_LEARN_Q2",
       "level": 9,
       "phase": "learn",
-      "targetWord": "day",
+      "cefr": "A2",
       "word": "day",
-      "spellingRule": "Pattern: Vowel Team",
+      "ipa": "/deɪ/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "day",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "At the end of a word, /eɪ/ is spelled ay: day, say, way. English words rarely end in ai.",
-      "hint": "Long a at the very end of the word. Choose the spelling that finishes words.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Vowel Team.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Final Vowel Team (ay)",
+      "patternGroups": [
+        {
+          "letters": "d",
+          "sound": "/d/",
+          "highlight": false,
+          "note": "Opening consonant"
+        },
+        {
+          "letters": "ay",
+          "sound": "/eɪ/",
+          "highlight": true,
+          "note": "At the end of a word, /eɪ/ is spelled ay (never ai)"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which pair spells long /eɪ/ at the end of day?",
+        "focusLetters": "d __",
+        "choices": [
+          "ay",
+          "ai",
+          "ey"
+        ],
+        "answer": "ay"
+      },
+      "realLifeContext": "Have a great day at your new office!",
+      "commonTrap": {
+        "wrong": "dai",
+        "why": "Native English words almost never end in ai — use ay at word boundaries (day, say, pay)."
+      },
+      "memoryHook": "AY says hooray at the end: d-AY, p-AY, st-AY."
     },
     {
       "id": "ELT_SPEEDSPELLING_L9_LEARN_Q3",
       "level": 9,
       "phase": "learn",
-      "targetWord": "maybe",
+      "cefr": "A2",
       "word": "maybe",
-      "spellingRule": "Pattern: Vowel Team",
+      "ipa": "/ˈmeɪ.bi/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "may • be",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The ay closes the first syllable (may-be), so it keeps the ay spelling even in the middle of the written word. Syllable position matters, not just word position.",
-      "hint": "It means 'perhaps'. The first syllable rhymes with 'day' and uses the same ending spelling.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Vowel Team.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Syllable-End (ay) + Open (e)",
+      "patternGroups": [
+        {
+          "letters": "m",
+          "sound": "/m/",
+          "highlight": false,
+          "note": "Opening consonant"
+        },
+        {
+          "letters": "ay",
+          "sound": "/eɪ/",
+          "highlight": true,
+          "note": "ay ends the first syllable (may•be), so it keeps ay"
+        },
+        {
+          "letters": "be",
+          "sound": "/bi/",
+          "highlight": false,
+          "note": "Open second syllable spelled be"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Why does maybe use ay in the middle instead of ai?",
+        "focusLetters": "m __ b e",
+        "choices": [
+          "ay",
+          "ai",
+          "ey"
+        ],
+        "answer": "ay"
+      },
+      "realLifeContext": "Maybe we can grab coffee after the presentation.",
+      "commonTrap": {
+        "wrong": "maibe",
+        "why": "Think by syllables: may + be. Because /eɪ/ ends the first syllable 'may', it keeps ay."
+      },
+      "memoryHook": "Two real words joined: MAY + BE = maybe."
     },
     {
       "id": "ELT_SPEEDSPELLING_L10_LEARN_Q1",
       "level": 10,
       "phase": "learn",
-      "targetWord": "thanks",
+      "cefr": "A2",
       "word": "thanks",
-      "spellingRule": "Pattern: Consonant Cluster",
+      "ipa": "/θæŋks/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "thanks",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The n-before-k pattern returns: /ŋk/ is written nk. The final s belongs to this form: you thank someone, but you give thanks.",
-      "hint": "It starts with th, and the nasal before the k is written the way it is in 'think'.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Consonant Cluster.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Digraph th + -nk + Plural -s",
+      "patternGroups": [
+        {
+          "letters": "th",
+          "sound": "/θ/",
+          "highlight": false,
+          "note": "Voiceless th digraph"
+        },
+        {
+          "letters": "a",
+          "sound": "/æ/",
+          "highlight": false,
+          "note": "Short a vowel"
+        },
+        {
+          "letters": "nk",
+          "sound": "/ŋk/",
+          "highlight": true,
+          "note": "n before k for /ŋk/"
+        },
+        {
+          "letters": "s",
+          "sound": "/s/",
+          "highlight": true,
+          "note": "Plural -s for noun greeting 'thanks'"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How is the nasal /ŋ/ before k spelled in thanks?",
+        "focusLetters": "t h a __ s",
+        "choices": [
+          "nk",
+          "ngk",
+          "nc"
+        ],
+        "answer": "nk"
+      },
+      "realLifeContext": "Many thanks for your quick help today.",
+      "commonTrap": {
+        "wrong": "thangks",
+        "why": "Always use single n before k (thank, thanks) and keep the final s for the greeting."
+      },
+      "memoryHook": "THANK + S = quick everyday gratitude."
     },
     {
       "id": "ELT_SPEEDSPELLING_L10_LEARN_Q2",
       "level": 10,
       "phase": "learn",
-      "targetWord": "sandwich",
+      "cefr": "A2",
       "word": "sandwich",
-      "spellingRule": "Pattern: Pronunciation-Spelling Mismatch",
+      "ipa": "/ˈsæn.wɪtʃ/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "sandwich",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The final /tʃ/ is plain ch, not tch: another short-vowel exception, like much and which. Many speakers skip the d in casual speech, but it stays in the spelling: sand + wich.",
-      "hint": "It begins with a word for beach grains, and the second half is spelled like 'which'.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Pronunciation-Spelling Mismatch.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Silent d + Plain -ch",
+      "patternGroups": [
+        {
+          "letters": "san",
+          "sound": "/sæn/",
+          "highlight": false,
+          "note": "First word part 'sand'"
+        },
+        {
+          "letters": "d",
+          "sound": "silent",
+          "highlight": true,
+          "note": "Often skipped in fast speech, but stays in spelling!"
+        },
+        {
+          "letters": "wi",
+          "sound": "/wɪ/",
+          "highlight": false,
+          "note": "Second part begins like 'which'"
+        },
+        {
+          "letters": "ch",
+          "sound": "/tʃ/",
+          "highlight": true,
+          "note": "Plain -ch (exception, just like 'which')"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "Which silent letter must stay between n and w in sandwich?",
+        "focusLetters": "s a n _ w i c h",
+        "choices": [
+          "d",
+          "t",
+          "n"
+        ],
+        "answer": "d"
+      },
+      "realLifeContext": "I ordered a grilled cheese sandwich for lunch.",
+      "commonTrap": {
+        "wrong": "sanwich",
+        "why": "Fast speech drops the /d/ between n and w, causing \"sanwich\" — remember sand + wich."
+      },
+      "memoryHook": "SAND + WHICH (minus the second h) = sandwich."
     },
     {
       "id": "ELT_SPEEDSPELLING_L10_LEARN_Q3",
       "level": 10,
       "phase": "learn",
-      "targetWord": "jacket",
+      "cefr": "A2",
       "word": "jacket",
-      "spellingRule": "Pattern: Syllable Breakdown",
+      "ipa": "/ˈdʒæk.ɪt/",
       "difficultyTier": "Common",
-      "syllableBreakdown": "jac • ket",
-      "instruction": "Master the phoneme-grapheme correspondences, morphology, and orthographic patterns.",
-      "explanation": "The ck digraph also works in the middle of a word when a short vowel is followed by the next syllable: jacket, pocket, packet. A plain k would be wrong here.",
-      "hint": "A short coat. The /k/ that closes the first syllable is spelled the same way as in 'back' and 'clock'.",
-      "orthographyTip": "Analyze the root morpheme and etymological spelling pattern: Pattern: Syllable Breakdown.",
-      "authorInsight": "Orthographic mastery requires understanding morphemic roots and historical phonology rather than relying solely on acoustic memory."
+      "spellingRule": "Medial -ck- + -et",
+      "patternGroups": [
+        {
+          "letters": "j",
+          "sound": "/dʒ/",
+          "highlight": false,
+          "note": "Opening j"
+        },
+        {
+          "letters": "a",
+          "sound": "/æ/",
+          "highlight": false,
+          "note": "Short a triggers medial -ck-"
+        },
+        {
+          "letters": "ck",
+          "sound": "/k/",
+          "highlight": true,
+          "note": "ck closes the first short-vowel syllable"
+        },
+        {
+          "letters": "et",
+          "sound": "/ɪt/",
+          "highlight": false,
+          "note": "Unstressed -et ending (not -it)"
+        }
+      ],
+      "shutterPrompt": {
+        "question": "How is the middle /k/ spelled after short a in jacket?",
+        "focusLetters": "j a __ e t",
+        "choices": [
+          "ck",
+          "k",
+          "c"
+        ],
+        "answer": "ck"
+      },
+      "realLifeContext": "Bring a light jacket because it gets windy tonight.",
+      "commonTrap": {
+        "wrong": "jaket",
+        "why": "After a single short vowel, medial /k/ takes ck (jacket, pocket, ticket), and the ending is -et."
+      },
+      "memoryHook": "jaCKet rhymes with poCKet and tiCKet — all use -CKET."
     }
   ]
 }

@@ -1,0 +1,358 @@
+import 'package:flutter/foundation.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
+
+/// Controller managing Mastery Speed Spelling ("Reusable-Key Speed Pad").
+///
+/// Keys never disappear on tap, preventing double-letter giveaways (`miss`,
+/// `bell`, `off`, `classes`) and enabling instant auto-evaluation on the final
+/// letter without a Submit button.
+class SpeedSpellingMasteryController {
+  static const List<String> vowelKeys = ['a', 'e', 'i', 'o', 'u'];
+  static const Set<String> _vowelSet = {'a', 'e', 'i', 'o', 'u'};
+
+  static const Map<String, List<String>> _phoneticNeighbors = {
+    'b': ['p', 'd'],
+    'c': ['k', 's'],
+    'd': ['t', 'b'],
+    'f': ['v', 'p'],
+    'g': ['j', 'k'],
+    'h': ['w', 'y'],
+    'j': ['g', 'y'],
+    'k': ['c', 'q'],
+    'l': ['r', 'n'],
+    'm': ['n', 'b'],
+    'n': ['m', 'l'],
+    'p': ['b', 'f'],
+    'q': ['k', 'w'],
+    'r': ['l', 'w'],
+    's': ['z', 'c'],
+    't': ['d', 'k'],
+    'v': ['f', 'w'],
+    'w': ['v', 'h'],
+    'x': ['z', 's'],
+    'y': ['j', 'h'],
+    'z': ['s', 'x'],
+  };
+
+  static const List<String> _fallbackConsonants = [
+    's',
+    't',
+    'n',
+    'r',
+    'l',
+    'c',
+    'd',
+    'm',
+    'p',
+    'k',
+  ];
+
+  final ValueNotifier<List<String>> slots = ValueNotifier<List<String>>(
+    const [],
+  );
+  final ValueNotifier<int> activeSlotIndex = ValueNotifier<int>(0);
+  final ValueNotifier<Set<int>> lockedHintIndices = ValueNotifier<Set<int>>(
+    const {},
+  );
+  final ValueNotifier<List<String>> consonantKeys = ValueNotifier<List<String>>(
+    const [],
+  );
+  final ValueNotifier<int> comboStreak = ValueNotifier<int>(0);
+  final ValueNotifier<int> shakeCount = ValueNotifier<int>(0);
+
+  String _targetWord = '';
+  String? _configuredQuestKey;
+  bool _hintAppliedForCurrentQuest = false;
+  bool _disposed = false;
+
+  String get targetWord => _targetWord;
+
+  String get currentGuess => slots.value.join();
+
+  bool get hasUnlockedInput {
+    for (var i = 0; i < slots.value.length; i++) {
+      if (!lockedHintIndices.value.contains(i) && slots.value[i].isNotEmpty) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Configures keypad, slots, and target word for [quest].
+  /// Returns `true` if this represents a newly loaded/retried quest state.
+  bool configureForQuest(EliteMasteryQuest quest, {bool forceReset = false}) {
+    final word = (quest.word ?? quest.correctAnswer ?? '').trim().toLowerCase();
+    final key = '${quest.id}|$word';
+    if (!forceReset &&
+        _configuredQuestKey == key &&
+        slots.value.length == word.length) {
+      return false;
+    }
+    _configuredQuestKey = key;
+    _targetWord = word;
+    _hintAppliedForCurrentQuest = false;
+    lockedHintIndices.value = const {};
+    slots.value = List<String>.filled(word.length, '');
+    activeSlotIndex.value = 0;
+    consonantKeys.value = _buildConsonantKeys(word, quest.options);
+    return true;
+  }
+
+  /// Clears session state so restarting a level from the pause menu starts fresh.
+  void resetSession() {
+    _configuredQuestKey = null;
+    _hintAppliedForCurrentQuest = false;
+    comboStreak.value = 0;
+    lockedHintIndices.value = const {};
+    slots.value = const [];
+    activeSlotIndex.value = 0;
+  }
+
+  /// Resets typed slots for the current quest (e.g. on retry after wrong answer).
+  void resetSlotsForRetry() {
+    _hintAppliedForCurrentQuest = false;
+    lockedHintIndices.value = const {};
+    slots.value = List<String>.filled(_targetWord.length, '');
+    activeSlotIndex.value = 0;
+  }
+
+  /// Computes countdown duration tuned by [EliteMasteryQuest.speedMultiplier].
+  Duration durationForQuest(EliteMasteryQuest quest) {
+    final multiplier = (quest.speedMultiplier ?? 1.0).clamp(0.8, 1.8);
+    final millis = (24000 / multiplier).round().clamp(12000, 30000);
+    return Duration(milliseconds: millis);
+  }
+
+  /// Deterministic O(k) keypad construction: includes every distinct consonant
+  /// in [word], plus curated phonetic decoys from [options], padded up to 10.
+  List<String> _buildConsonantKeys(String word, List<String>? options) {
+    final chosen = <String>{};
+    for (var i = 0; i < word.length; i++) {
+      final ch = word[i];
+      if (_isAsciiLetter(ch) && !_vowelSet.contains(ch)) {
+        chosen.add(ch);
+      }
+    }
+
+    if (options != null) {
+      for (final raw in options) {
+        final clean = raw.trim().toLowerCase();
+        if (clean.length == 1 &&
+            _isAsciiLetter(clean) &&
+            !_vowelSet.contains(clean)) {
+          chosen.add(clean);
+        }
+        if (chosen.length >= 10) break;
+      }
+    }
+
+    if (chosen.length < 10) {
+      for (var i = 0; i < word.length && chosen.length < 10; i++) {
+        final neighbors = _phoneticNeighbors[word[i]];
+        if (neighbors == null) continue;
+        for (final n in neighbors) {
+          if (!_vowelSet.contains(n)) {
+            chosen.add(n);
+            if (chosen.length >= 10) break;
+          }
+        }
+      }
+    }
+
+    for (final fb in _fallbackConsonants) {
+      if (chosen.length >= 10) break;
+      chosen.add(fb);
+    }
+
+    final sorted = chosen.toList()..sort();
+    return sorted;
+  }
+
+  bool _isAsciiLetter(String ch) {
+    if (ch.length != 1) return false;
+    final code = ch.codeUnitAt(0);
+    return code >= 97 && code <= 122;
+  }
+
+  /// Places [letter] into the active unlocked slot. Returns the completed guess
+  /// string the instant every slot is filled (enabling zero-Submit auto-check).
+  String? tapKey(String letter) {
+    if (_targetWord.isEmpty || slots.value.isEmpty) return null;
+    final ch = letter.trim().toLowerCase();
+    if (ch.isEmpty) return null;
+
+    final nextSlots = List<String>.from(slots.value);
+    var targetIdx = activeSlotIndex.value.clamp(0, nextSlots.length - 1);
+    if (lockedHintIndices.value.contains(targetIdx) ||
+        nextSlots[targetIdx].isNotEmpty) {
+      targetIdx = _firstAvailableIndex(nextSlots);
+      if (targetIdx == -1) return null;
+    }
+
+    _hapticLight();
+    nextSlots[targetIdx] = ch;
+    slots.value = nextSlots;
+
+    final nextOpen = _firstAvailableIndex(nextSlots, startAfter: targetIdx);
+    if (nextOpen != -1) {
+      activeSlotIndex.value = nextOpen;
+      return null;
+    }
+    return nextSlots.join();
+  }
+
+  int _firstAvailableIndex(List<String> list, {int startAfter = -1}) {
+    for (var i = startAfter + 1; i < list.length; i++) {
+      if (!lockedHintIndices.value.contains(i) && list[i].isEmpty) {
+        return i;
+      }
+    }
+    for (var i = 0; i <= startAfter && i < list.length; i++) {
+      if (!lockedHintIndices.value.contains(i) && list[i].isEmpty) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  /// Tapping any unlocked slot clears it (if filled) and focuses it.
+  void tapSlot(int index) {
+    if (index < 0 || index >= slots.value.length) return;
+    if (lockedHintIndices.value.contains(index)) return;
+    _hapticSelection();
+    final nextSlots = List<String>.from(slots.value);
+    if (nextSlots[index].isNotEmpty) {
+      nextSlots[index] = '';
+      slots.value = nextSlots;
+    }
+    activeSlotIndex.value = index;
+  }
+
+  /// Deletes the last unlocked filled slot.
+  void backspace() {
+    if (slots.value.isEmpty) return;
+    final nextSlots = List<String>.from(slots.value);
+    final active = activeSlotIndex.value.clamp(0, nextSlots.length - 1);
+    int? removeIdx;
+    if (!lockedHintIndices.value.contains(active) &&
+        nextSlots[active].isNotEmpty) {
+      removeIdx = active;
+    } else {
+      for (var i = nextSlots.length - 1; i >= 0; i--) {
+        if (!lockedHintIndices.value.contains(i) && nextSlots[i].isNotEmpty) {
+          removeIdx = i;
+          break;
+        }
+      }
+    }
+    if (removeIdx == null) return;
+    _hapticSelection();
+    nextSlots[removeIdx] = '';
+    slots.value = nextSlots;
+    activeSlotIndex.value = removeIdx;
+  }
+
+  /// Clears all unlocked slots while keeping gold hint-locked letters intact.
+  void clear() {
+    if (!hasUnlockedInput) return;
+    _hapticSelection();
+    final nextSlots = List<String>.from(slots.value);
+    for (var i = 0; i < nextSlots.length; i++) {
+      if (!lockedHintIndices.value.contains(i)) {
+        nextSlots[i] = '';
+      }
+    }
+    slots.value = nextSlots;
+    final firstOpen = _firstAvailableIndex(nextSlots);
+    if (firstOpen != -1) activeSlotIndex.value = firstOpen;
+  }
+
+  /// Locks 1 tricky/unfilled letter in gold when hint is activated.
+  /// Returns completed guess if locking that final slot finishes the word.
+  String? applyHintReveal() {
+    if (_hintAppliedForCurrentQuest || _targetWord.isEmpty) return null;
+    _hintAppliedForCurrentQuest = true;
+
+    final nextSlots = List<String>.from(slots.value);
+    // Prefer revealing an unfilled middle/tricky slot, else index 0.
+    int? revealIdx;
+    final mid = _targetWord.length ~/ 2;
+    if (mid < nextSlots.length &&
+        nextSlots[mid] != _targetWord[mid] &&
+        !lockedHintIndices.value.contains(mid)) {
+      revealIdx = mid;
+    } else {
+      for (var i = 0; i < _targetWord.length; i++) {
+        if (nextSlots[i] != _targetWord[i] &&
+            !lockedHintIndices.value.contains(i)) {
+          revealIdx = i;
+          break;
+        }
+      }
+    }
+    revealIdx ??= 0;
+
+    nextSlots[revealIdx] = _targetWord[revealIdx];
+    lockedHintIndices.value = {...lockedHintIndices.value, revealIdx};
+    slots.value = nextSlots;
+
+    final nextOpen = _firstAvailableIndex(nextSlots);
+    if (nextOpen != -1) {
+      activeSlotIndex.value = nextOpen;
+      return null;
+    }
+    return nextSlots.join();
+  }
+
+  /// Updates combo streak on correct answer.
+  void recordCorrect() {
+    comboStreak.value = comboStreak.value + 1;
+  }
+
+  /// Resets combo streak and triggers slot shake on wrong answer.
+  void recordWrong() {
+    comboStreak.value = 0;
+    shakeCount.value = shakeCount.value + 1;
+  }
+
+  /// Speaks [text] safely via DI [TtsService] when registered.
+  void speakWord(String text, {double rate = 0.48}) {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty || _disposed) return;
+    try {
+      if (di.sl.isRegistered<TtsService>()) {
+        di.sl<TtsService>().speak(trimmed, rate: rate);
+      }
+    } catch (_) {}
+  }
+
+  void _hapticLight() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().light();
+      }
+    } catch (_) {}
+  }
+
+  void _hapticSelection() {
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      }
+    } catch (_) {}
+  }
+
+  /// Releases all ValueNotifiers.
+  void dispose() {
+    _disposed = true;
+    slots.dispose();
+    activeSlotIndex.dispose();
+    lockedHintIndices.dispose();
+    consonantKeys.dispose();
+    comboStreak.dispose();
+    shakeCount.dispose();
+  }
+}

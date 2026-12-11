@@ -3,636 +3,1183 @@
   "phase": "practice",
   "batchIndex": 1,
   "levels": "1-10",
+  "cefr": "A2",
   "quests": [
     {
       "id": "ELT_SPEEDSPELLING_L1_PRACTICE_Q1",
       "level": 1,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (3 letters):",
+      "cefr": "A2",
       "word": "pen",
-      "options": [
-        "pan",
-        "penn",
-        "pen",
-        "pin"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "pen",
-      "spellingRule": "Pattern: Short Vowel",
+      "ipa": "/pɛn/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "In three-letter words, the short /e/ sound is spelled with the letter e: pen, net, red. The vowel sits between two consonants. The correct form is \"pen\". Distractors represent common orthographic confusions.",
-      "hint": "The vowel sounds like the one in 'bed'. Three letters in all."
+      "spellingRule": "Short Vowel E",
+      "contextSentence": "Sign your name with a black ____.",
+      "soundBeats": [
+        {
+          "beatAudio": "p",
+          "targetChunk": "p",
+          "note": "Opening /p/ sound"
+        },
+        {
+          "beatAudio": "eh",
+          "targetChunk": "e",
+          "note": "Short /ɛ/ vowel — spelled e, not a"
+        },
+        {
+          "beatAudio": "n",
+          "targetChunk": "n",
+          "note": "Closing /n/ sound"
+        }
+      ],
+      "chunkPool": [
+        "p",
+        "nn",
+        "n",
+        "a",
+        "e"
+      ],
+      "hint": "Three letters — the middle vowel matches 'bed' and 'red'.",
+      "explanation": "In short three-letter words, the /ɛ/ sound between consonants is spelled e: pen, net, red.",
+      "realLifeTip": "Essential word at banks, offices, and hotel check-ins."
     },
     {
       "id": "ELT_SPEEDSPELLING_L1_PRACTICE_Q2",
       "level": 1,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (3 letters):",
+      "cefr": "A2",
       "word": "bus",
-      "options": [
-        "buss",
-        "bos",
-        "bus",
-        "buss"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "bus",
-      "spellingRule": "Pattern: Short Vowel",
+      "ipa": "/bʌs/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "Short /ʌ/ in a small word is spelled u: bus, cup, sun. The closing /s/ is written with a plain s, not z or c. The correct form is \"bus\". Distractors represent common orthographic confusions.",
-      "hint": "Its vowel matches 'cup' and 'sun'; the final sound is /s/."
+      "spellingRule": "Short Vowel U",
+      "contextSentence": "Catch the morning ____ outside the station.",
+      "soundBeats": [
+        {
+          "beatAudio": "b",
+          "targetChunk": "b",
+          "note": "Opening /b/ sound"
+        },
+        {
+          "beatAudio": "uh",
+          "targetChunk": "u",
+          "note": "Short /ʌ/ vowel like cup"
+        },
+        {
+          "beatAudio": "s",
+          "targetChunk": "s",
+          "note": "Single final s — no double s here"
+        }
+      ],
+      "chunkPool": [
+        "b",
+        "ss",
+        "s",
+        "o",
+        "u"
+      ],
+      "hint": "Three letters only; ends with a single s.",
+      "explanation": "Short /ʌ/ is spelled u (bus, cup, sun). Unlike most FLOSS words, 'bus' ends with a single s.",
+      "realLifeTip": "Everyday commuting and travel word."
     },
     {
       "id": "ELT_SPEEDSPELLING_L1_PRACTICE_Q3",
       "level": 1,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (3 letters):",
+      "cefr": "A2",
       "word": "job",
-      "options": [
-        "jod",
-        "job",
-        "jop",
-        "jub"
-      ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "job",
-      "spellingRule": "Pattern: Short Vowel",
+      "ipa": "/dʒɒb/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "Short /o/ is spelled o in words like job, hot and top. Some accents say it closer to /ɑ/, which can tempt you toward 'a', but the spelling stays o. The correct form is \"job\". Distractors represent common orthographic confusions.",
-      "hint": "Short /o/ as in 'hot' and 'top'. The middle letter isn't an a."
+      "spellingRule": "Short Vowel O",
+      "contextSentence": "He started a new ____ in customer support.",
+      "soundBeats": [
+        {
+          "beatAudio": "j",
+          "targetChunk": "j",
+          "note": "Opening /dʒ/ sound"
+        },
+        {
+          "beatAudio": "aw",
+          "targetChunk": "o",
+          "note": "Short /ɒ/ vowel — spelled o"
+        },
+        {
+          "beatAudio": "b",
+          "targetChunk": "b",
+          "note": "Closing /b/ sound"
+        }
+      ],
+      "chunkPool": [
+        "j",
+        "p",
+        "b",
+        "a",
+        "o"
+      ],
+      "hint": "Short vowel matching 'hot' and 'top' — not a.",
+      "explanation": "Short /ɒ/ is spelled o in words like job, hot, and top.",
+      "realLifeTip": "Core career and daily conversation noun."
     },
     {
       "id": "ELT_SPEEDSPELLING_L2_PRACTICE_Q1",
       "level": 2,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (4 letters):",
+      "cefr": "A2",
       "word": "miss",
-      "options": [
-        "mis",
-        "misse",
-        "myss",
-        "miss"
-      ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "miss",
-      "spellingRule": "Pattern: Consonant Doubling",
+      "ipa": "/mɪs/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "One-syllable words with a short vowel usually double a final s, f or l: boss, dress, stuff, hill. Teachers call this the FLOSS pattern. The correct form is \"miss\". Distractors represent common orthographic confusions.",
-      "hint": "It rhymes with 'kiss' and finishes with the same double letter."
+      "spellingRule": "FLOSS Doubling (-ss)",
+      "contextSentence": "Hurry up or we will ____ the last train.",
+      "soundBeats": [
+        {
+          "beatAudio": "m",
+          "targetChunk": "m",
+          "note": "Opening /m/"
+        },
+        {
+          "beatAudio": "ih",
+          "targetChunk": "i",
+          "note": "Short /ɪ/ vowel"
+        },
+        {
+          "beatAudio": "ss",
+          "targetChunk": "ss",
+          "note": "Double s after short vowel (FLOSS rule)"
+        }
+      ],
+      "chunkPool": [
+        "m",
+        "e",
+        "ss",
+        "s",
+        "i"
+      ],
+      "hint": "Rhymes with 'kiss' — finishes with a double consonant.",
+      "explanation": "One-syllable words with a single short vowel double final f, l, or s (miss, kiss, boss).",
+      "realLifeTip": "Common verb for transport, schedules, and messages."
     },
     {
       "id": "ELT_SPEEDSPELLING_L2_PRACTICE_Q2",
       "level": 2,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (4 letters):",
+      "cefr": "A2",
       "word": "bell",
-      "options": [
-        "bell",
-        "bel",
-        "bele",
-        "ball"
-      ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "bell",
-      "spellingRule": "Pattern: Consonant Doubling",
+      "ipa": "/bɛl/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The same doubling applies to l after a short vowel: doll, spell, shall. A few short words break the pattern, such as 'pal'. The correct form is \"bell\". Distractors represent common orthographic confusions.",
-      "hint": "It rhymes with 'tell'. Check how that word ends."
+      "spellingRule": "FLOSS Doubling (-ll)",
+      "contextSentence": "Please ring the ____ when you arrive at reception.",
+      "soundBeats": [
+        {
+          "beatAudio": "b",
+          "targetChunk": "b",
+          "note": "Opening /b/"
+        },
+        {
+          "beatAudio": "eh",
+          "targetChunk": "e",
+          "note": "Short /ɛ/ vowel"
+        },
+        {
+          "beatAudio": "ll",
+          "targetChunk": "ll",
+          "note": "Double l after short vowel"
+        }
+      ],
+      "chunkPool": [
+        "b",
+        "a",
+        "ll",
+        "l",
+        "e"
+      ],
+      "hint": "Rhymes with 'tell' and 'sell' — check the final pair.",
+      "explanation": "Single-syllable words with a short vowel double final l: bell, tell, spell, hill.",
+      "realLifeTip": "Seen at hotels, reception desks, and schools."
     },
     {
       "id": "ELT_SPEEDSPELLING_L2_PRACTICE_Q3",
       "level": 2,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (3 letters):",
+      "cefr": "A2",
       "word": "off",
-      "options": [
-        "aff",
-        "of",
-        "off",
-        "offe"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "off",
-      "spellingRule": "Pattern: Consonant Doubling",
+      "ipa": "/ɒf/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "'Off' follows the doubling pattern (cliff, sniff, off). 'Of' is a different word, and one of the very few where the letter f sounds like /v/. The correct form is \"off\". Distractors represent common orthographic confusions.",
-      "hint": "The opposite of 'on'. Watch out for the look-alike word 'of'."
+      "spellingRule": "FLOSS Doubling (-ff)",
+      "contextSentence": "Remember to switch ____ the lights when leaving.",
+      "soundBeats": [
+        {
+          "beatAudio": "aw",
+          "targetChunk": "o",
+          "note": "Short /ɒ/ opening vowel"
+        },
+        {
+          "beatAudio": "ff",
+          "targetChunk": "ff",
+          "note": "Double f — not 'of'"
+        }
+      ],
+      "chunkPool": [
+        "o",
+        "v",
+        "f",
+        "ff"
+      ],
+      "hint": "Opposite of 'on' — do not confuse with 'of'.",
+      "explanation": "'Off' doubles f after a short vowel (off, cliff, stuff), unlike 'of' where f sounds like /v/.",
+      "realLifeTip": "High-frequency phrasal verb particle (turn off, get off)."
     },
     {
       "id": "ELT_SPEEDSPELLING_L3_PRACTICE_Q1",
       "level": 3,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (4 letters):",
+      "cefr": "A2",
       "word": "shop",
-      "options": [
-        "sshop",
-        "shop",
-        "shopp",
-        "shup"
-      ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "shop",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/ʃɒp/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The digraph sh stands for a single sound, /ʃ/. Compare 'stop', where s and t are two separate sounds; in sh, the two letters fuse into one. The correct form is \"shop\". Distractors represent common orthographic confusions.",
-      "hint": "It opens with one sound written as two letters, then a short vowel."
+      "spellingRule": "Opening Digraph sh",
+      "contextSentence": "We stopped at a coffee ____ near the office.",
+      "soundBeats": [
+        {
+          "beatAudio": "sh",
+          "targetChunk": "sh",
+          "note": "Digraph sh = single /ʃ/ sound"
+        },
+        {
+          "beatAudio": "aw",
+          "targetChunk": "o",
+          "note": "Short /ɒ/ vowel"
+        },
+        {
+          "beatAudio": "p",
+          "targetChunk": "p",
+          "note": "Closing /p/"
+        }
+      ],
+      "chunkPool": [
+        "sh",
+        "pp",
+        "p",
+        "ch",
+        "o"
+      ],
+      "hint": "Starts with the quiet /ʃ/ digraph, followed by short o.",
+      "explanation": "The consonant digraph sh represents a single /ʃ/ phoneme (shop, ship, share).",
+      "realLifeTip": "Everyday retail and errands word."
     },
     {
       "id": "ELT_SPEEDSPELLING_L3_PRACTICE_Q2",
       "level": 3,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (4 letters):",
+      "cefr": "A2",
       "word": "wish",
-      "options": [
-        "wissh",
-        "wish",
-        "wishe",
-        "wesh"
-      ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "wish",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/wɪʃ/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The sh digraph can close a word as easily as open one: wish, dish, cash, fresh. After the short vowel, nothing extra is needed. The correct form is \"wish\". Distractors represent common orthographic confusions.",
-      "hint": "The same /ʃ/ sound, now at the end, right after a short i."
+      "spellingRule": "Closing Digraph sh",
+      "contextSentence": "We ____ you a safe and pleasant flight.",
+      "soundBeats": [
+        {
+          "beatAudio": "w",
+          "targetChunk": "w",
+          "note": "Opening /w/"
+        },
+        {
+          "beatAudio": "ih",
+          "targetChunk": "i",
+          "note": "Short /ɪ/ vowel"
+        },
+        {
+          "beatAudio": "sh",
+          "targetChunk": "sh",
+          "note": "Closing sh digraph (never ssh)"
+        }
+      ],
+      "chunkPool": [
+        "w",
+        "ch",
+        "sh",
+        "ssh",
+        "i"
+      ],
+      "hint": "Starts with w, short i, and finishes with the /ʃ/ digraph.",
+      "explanation": "At the end of a word after a short vowel, /ʃ/ stays plain sh (wish, dish, fish) — never doubled.",
+      "realLifeTip": "Warm polite phrase for emails, cards, and farewells."
     },
     {
       "id": "ELT_SPEEDSPELLING_L3_PRACTICE_Q3",
       "level": 3,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (4 letters):",
+      "cefr": "A2",
       "word": "much",
-      "options": [
-        "mucch",
-        "much",
-        "moch",
-        "mmuch"
-      ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "much",
-      "spellingRule": "Pattern: Irregular Orthography",
+      "ipa": "/mʌtʃ/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "Spelling /tʃ/ as tch is common after short vowels (match, patch), but a few words end in plain ch: much, such, rich. The correct form is \"much\". Distractors represent common orthographic confusions.",
-      "hint": "It means 'a lot' and ends with the /tʃ/ of 'chip', written with just two letters."
+      "spellingRule": "Short-Word -ch Exception",
+      "contextSentence": "How ____ does a monthly train pass cost?",
+      "soundBeats": [
+        {
+          "beatAudio": "m",
+          "targetChunk": "m",
+          "note": "Opening /m/"
+        },
+        {
+          "beatAudio": "uh",
+          "targetChunk": "u",
+          "note": "Short /ʌ/ vowel"
+        },
+        {
+          "beatAudio": "ch",
+          "targetChunk": "ch",
+          "note": "Plain -ch exception (no t before ch)"
+        }
+      ],
+      "chunkPool": [
+        "m",
+        "o",
+        "ch",
+        "tch",
+        "u"
+      ],
+      "hint": "Only 4 letters — one of the few words ending in plain -ch, not -tch.",
+      "explanation": "While most short-vowel /tʃ/ endings use -tch, high-frequency words like much, such, and rich end in plain -ch.",
+      "realLifeTip": "Essential for prices, quantities, and polite thanks."
     },
     {
       "id": "ELT_SPEEDSPELLING_L4_PRACTICE_Q1",
       "level": 4,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (5 letters):",
+      "cefr": "A2",
       "word": "think",
-      "options": [
-        "thinke",
-        "thinnk",
-        "tthink",
-        "think"
-      ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "think",
-      "spellingRule": "Pattern: Consonant Cluster",
+      "ipa": "/θɪŋk/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "Before k, the /ŋ/ sound is written with n, not ng: think, bank, drink. The th at the start is a digraph for one sound. The correct form is \"think\". Distractors represent common orthographic confusions.",
-      "hint": "It starts with a tongue-between-teeth sound and ends like 'bank'."
+      "spellingRule": "Nasal Cluster (-nk)",
+      "contextSentence": "What do you ____ about the revised schedule?",
+      "soundBeats": [
+        {
+          "beatAudio": "th",
+          "targetChunk": "th",
+          "note": "Digraph th"
+        },
+        {
+          "beatAudio": "ih",
+          "targetChunk": "i",
+          "note": "Short /ɪ/"
+        },
+        {
+          "beatAudio": "nk",
+          "targetChunk": "nk",
+          "note": "n before k makes the /ŋk/ sound"
+        }
+      ],
+      "chunkPool": [
+        "th",
+        "c",
+        "nk",
+        "ng",
+        "i"
+      ],
+      "hint": "Starts with th and finishes like 'bank' and 'drink'.",
+      "explanation": "Before k, the nasal /ŋ/ sound is always spelled with a single n (think, thank, bank).",
+      "realLifeTip": "Core verb for meetings and everyday opinions."
     },
     {
       "id": "ELT_SPEEDSPELLING_L4_PRACTICE_Q2",
       "level": 4,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (4 letters):",
+      "cefr": "A2",
       "word": "when",
-      "options": [
-        "whene",
-        "whan",
-        "whenn",
-        "when"
-      ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "when",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/wɛn/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The h in wh- is easy to lose because most speakers just say /w/. It still has to be written: when, where, which. The correct form is \"when\". Distractors represent common orthographic confusions.",
-      "hint": "This question word opens with the same two letters as 'what' and 'why'."
+      "spellingRule": "Question Digraph (wh-)",
+      "contextSentence": "Excuse me, ____ does the museum close today?",
+      "soundBeats": [
+        {
+          "beatAudio": "wh",
+          "targetChunk": "wh",
+          "note": "Question digraph wh (silent h)"
+        },
+        {
+          "beatAudio": "eh",
+          "targetChunk": "e",
+          "note": "Short /ɛ/ vowel"
+        },
+        {
+          "beatAudio": "n",
+          "targetChunk": "n",
+          "note": "Closing /n/"
+        }
+      ],
+      "chunkPool": [
+        "wh",
+        "a",
+        "n",
+        "w",
+        "e"
+      ],
+      "hint": "Question word starting with the same pair as 'what' and 'why'.",
+      "explanation": "Question words keep the historical wh- spelling (when, where, what, why) even when pronounced /w/.",
+      "realLifeTip": "Used constantly for schedules, travel, and appointments."
     },
     {
       "id": "ELT_SPEEDSPELLING_L4_PRACTICE_Q3",
       "level": 4,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (4 letters):",
+      "cefr": "A2",
       "word": "with",
-      "options": [
-        "witth",
-        "weth",
-        "with",
-        "withe"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "with",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/wɪð/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The digraph th ends this small word: two letters, one sound, always in the order t then h. The correct form is \"with\". Distractors represent common orthographic confusions.",
-      "hint": "Only four letters, and it ends in the same digraph as 'bath'. It is a very small linking word."
+      "spellingRule": "Closing Digraph (-th)",
+      "contextSentence": "I have an appointment ____ Dr. Patel at two.",
+      "soundBeats": [
+        {
+          "beatAudio": "w",
+          "targetChunk": "w",
+          "note": "Opening /w/"
+        },
+        {
+          "beatAudio": "ih",
+          "targetChunk": "i",
+          "note": "Short /ɪ/"
+        },
+        {
+          "beatAudio": "th",
+          "targetChunk": "th",
+          "note": "Closing th digraph (t then h)"
+        }
+      ],
+      "chunkPool": [
+        "w",
+        "f",
+        "th",
+        "ht",
+        "i"
+      ],
+      "hint": "Four letters total — finishes in the same digraph as 'path'.",
+      "explanation": "The closing th digraph stands for one voiced /ð/ sound and is always ordered t then h.",
+      "realLifeTip": "One of the top 20 most typed words in English."
     },
     {
       "id": "ELT_SPEEDSPELLING_L5_PRACTICE_Q1",
       "level": 5,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (5 letters):",
+      "cefr": "A2",
       "word": "quick",
-      "options": [
-        "qwick",
-        "cwick",
-        "quick",
-        "quik"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "quick",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/kwɪk/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "In ordinary English words q is followed by u, and qu says /kw/: quick, quiet, queen. The word then closes with ck after its short vowel. The correct form is \"quick\". Distractors represent common orthographic confusions.",
-      "hint": "The letter q never travels alone. After a short i, the final /k/ takes two letters."
+      "spellingRule": "qu- + Short-Vowel -ck",
+      "contextSentence": "Let's take a ____ break before the next session.",
+      "soundBeats": [
+        {
+          "beatAudio": "kw",
+          "targetChunk": "qu",
+          "note": "qu says /kw/ (q never stands alone)"
+        },
+        {
+          "beatAudio": "ih",
+          "targetChunk": "i",
+          "note": "Short /ɪ/ vowel"
+        },
+        {
+          "beatAudio": "k",
+          "targetChunk": "ck",
+          "note": "ck closes short-vowel /k/"
+        }
+      ],
+      "chunkPool": [
+        "qu",
+        "k",
+        "ck",
+        "kw",
+        "i"
+      ],
+      "hint": "Starts with qu and ends with two letters for /k/.",
+      "explanation": "In native English spelling, q is followed by u (/kw/), and final /k/ after a single short vowel takes ck.",
+      "realLifeTip": "Common in workplace chat ('quick update', 'quick call')."
     },
     {
       "id": "ELT_SPEEDSPELLING_L5_PRACTICE_Q2",
       "level": 5,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (4 letters):",
+      "cefr": "A2",
       "word": "back",
-      "options": [
-        "beck",
-        "back",
-        "bacck",
-        "backe"
-      ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "back",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/bæk/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "After a short vowel at the end of a word, /k/ is normally ck: pick, sock, duck. A plain k follows a consonant or a long vowel instead (milk, bank, week). The correct form is \"back\". Distractors represent common orthographic confusions.",
-      "hint": "It rhymes with 'snack': a short a, then a final /k/ sound."
+      "spellingRule": "Short-Vowel -ck",
+      "contextSentence": "Please write ____ as soon as you receive the invoice.",
+      "soundBeats": [
+        {
+          "beatAudio": "b",
+          "targetChunk": "b",
+          "note": "Opening /b/"
+        },
+        {
+          "beatAudio": "ae",
+          "targetChunk": "a",
+          "note": "Short /æ/ vowel"
+        },
+        {
+          "beatAudio": "k",
+          "targetChunk": "ck",
+          "note": "ck after short vowel"
+        }
+      ],
+      "chunkPool": [
+        "b",
+        "e",
+        "ck",
+        "k",
+        "a"
+      ],
+      "hint": "Rhymes with 'snack' and 'pack' — two letters for final /k/.",
+      "explanation": "Final /k/ immediately after a single short vowel is spelled ck (back, pack, lock).",
+      "realLifeTip": "Essential for callbacks, replies, and directions."
     },
     {
       "id": "ELT_SPEEDSPELLING_L5_PRACTICE_Q3",
       "level": 5,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (5 letters):",
+      "cefr": "A2",
       "word": "clock",
-      "options": [
-        "clocke",
-        "cllock",
-        "clock",
-        "cclock"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "clock",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/klɒk/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "Use c for the opening /k/ before l, and ck for the closing /k/. The ck digraph never begins a word, so 'klok' and 'cloc' both go wrong. The correct form is \"clock\". Distractors represent common orthographic confusions.",
-      "hint": "Two different spellings of /k/ appear in this word: one at the start, one at the end."
+      "spellingRule": "Initial c- vs. Final -ck",
+      "contextSentence": "Set an alarm ____ for six tomorrow morning.",
+      "soundBeats": [
+        {
+          "beatAudio": "k",
+          "targetChunk": "c",
+          "note": "Opening /k/ before l uses c"
+        },
+        {
+          "beatAudio": "l",
+          "targetChunk": "l",
+          "note": "Consonant l"
+        },
+        {
+          "beatAudio": "aw",
+          "targetChunk": "o",
+          "note": "Short /ɒ/"
+        },
+        {
+          "beatAudio": "k",
+          "targetChunk": "ck",
+          "note": "Closing /k/ after short vowel uses ck"
+        }
+      ],
+      "chunkPool": [
+        "c",
+        "c",
+        "o",
+        "ck",
+        "k",
+        "l"
+      ],
+      "hint": "Two different /k/ spellings: one letter at the front, two at the end.",
+      "explanation": "Use c (not k or ck) for /k/ before l at the start, and ck after the short o at the end.",
+      "realLifeTip": "Daily time and travel vocabulary."
     },
     {
       "id": "ELT_SPEEDSPELLING_L6_PRACTICE_Q1",
       "level": 6,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (5 letters):",
+      "cefr": "A2",
       "word": "boxes",
-      "options": [
-        "bxoes",
-        "boxes",
-        "boxese",
-        "boxess"
-      ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "boxes",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/ˈbɒk.sɪz/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "Nouns ending in x, s, z, sh or ch (as in 'church') form the plural with -es: box → boxes. The added e is the extra syllable. The correct form is \"boxes\". Distractors represent common orthographic confusions.",
-      "hint": "One box, two ___. The plural needs an extra syllable you can hear."
+      "spellingRule": "Plural Ending (-es)",
+      "contextSentence": "We packed all the office ____ before the move.",
+      "soundBeats": [
+        {
+          "beatAudio": "b",
+          "targetChunk": "b",
+          "note": "Opening /b/"
+        },
+        {
+          "beatAudio": "awks",
+          "targetChunk": "ox",
+          "note": "Base end -ox"
+        },
+        {
+          "beatAudio": "iz",
+          "targetChunk": "es",
+          "note": "Plural -es after x"
+        }
+      ],
+      "chunkPool": [
+        "b",
+        "is",
+        "es",
+        "s",
+        "ox"
+      ],
+      "hint": "One box, two ___ — listen for the extra vowel in the ending.",
+      "explanation": "Nouns ending in x, s, z, sh, or ch take -es in the plural (box → boxes), adding an audible syllable.",
+      "realLifeTip": "Everyday shipping, moving, and shopping plural."
     },
     {
       "id": "ELT_SPEEDSPELLING_L6_PRACTICE_Q2",
       "level": 6,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (5 letters):",
+      "cefr": "A2",
       "word": "plans",
-      "options": [
-        "planss",
-        "plans",
-        "pllans",
-        "planns"
-      ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "plans",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/plænz/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "Most plurals just take -s: plan → plans, trip → trips. Save -es for endings you can't follow with an s without adding a syllable. The correct form is \"plans\". Distractors represent common orthographic confusions.",
-      "hint": "One plan, three ___. Nothing about the base word changes."
+      "spellingRule": "Regular Plural (-s)",
+      "contextSentence": "We had to change our travel ____ due to rain.",
+      "soundBeats": [
+        {
+          "beatAudio": "pl",
+          "targetChunk": "pl",
+          "note": "Opening blend pl"
+        },
+        {
+          "beatAudio": "ae",
+          "targetChunk": "a",
+          "note": "Short /æ/"
+        },
+        {
+          "beatAudio": "n",
+          "targetChunk": "n",
+          "note": "Single n — no doubling"
+        },
+        {
+          "beatAudio": "z",
+          "targetChunk": "s",
+          "note": "Plural -s (sounds /z/, spelled s)"
+        }
+      ],
+      "chunkPool": [
+        "pl",
+        "es",
+        "n",
+        "s",
+        "z",
+        "a"
+      ],
+      "hint": "Base word 'plan' plus one regular plural letter.",
+      "explanation": "Most nouns simply add -s without changing the base spelling (plan → plans), even when -s sounds like /z/.",
+      "realLifeTip": "Common in scheduling, work, and weekend talk."
     },
     {
       "id": "ELT_SPEEDSPELLING_L6_PRACTICE_Q3",
       "level": 6,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (7 letters):",
+      "cefr": "A2",
       "word": "classes",
-      "options": [
-        "cclasses",
-        "cllasses",
-        "clases",
-        "classes"
-      ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "classes",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/ˈklɑː.sɪz/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The singular 'class' keeps both s letters, and the plural adds -es on top: class → classes. Nothing is dropped. The correct form is \"classes\". Distractors represent common orthographic confusions.",
-      "hint": "The singular already ends in a double s, and the plural is a whole syllable longer."
+      "spellingRule": "Double-S Plural (-es)",
+      "contextSentence": "All morning ____ were moved to Room 204.",
+      "soundBeats": [
+        {
+          "beatAudio": "kl",
+          "targetChunk": "cl",
+          "note": "Opening blend cl"
+        },
+        {
+          "beatAudio": "ah",
+          "targetChunk": "a",
+          "note": "Vowel a"
+        },
+        {
+          "beatAudio": "ss",
+          "targetChunk": "ss",
+          "note": "Keep double s from 'class'"
+        },
+        {
+          "beatAudio": "iz",
+          "targetChunk": "es",
+          "note": "Plural -es ending"
+        }
+      ],
+      "chunkPool": [
+        "cl",
+        "is",
+        "ss",
+        "es",
+        "s",
+        "a"
+      ],
+      "hint": "Keep the full word 'class' intact, then add the two-letter plural ending.",
+      "explanation": "Nouns ending in -ss keep both s letters and add -es (class → classes, address → addresses).",
+      "realLifeTip": "Essential for school, gym, and training schedules."
     },
     {
       "id": "ELT_SPEEDSPELLING_L7_PRACTICE_Q1",
       "level": 7,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (5 letters):",
+      "cefr": "A2",
       "word": "catch",
-      "options": [
-        "catch",
-        "catche",
-        "cattch",
-        "ccatch"
-      ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "catch",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/kætʃ/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "After a short vowel, /tʃ/ is usually written tch: match, patch, watch. Very few common words break this: much, such, rich, which. The correct form is \"catch\". Distractors represent common orthographic confusions.",
-      "hint": "After the short a, the /tʃ/ sound needs three letters."
+      "spellingRule": "Short-Vowel -tch",
+      "contextSentence": "Run fast if you want to ____ the ferry.",
+      "soundBeats": [
+        {
+          "beatAudio": "k",
+          "targetChunk": "c",
+          "note": "Opening /k/ spelled c before a"
+        },
+        {
+          "beatAudio": "ae",
+          "targetChunk": "a",
+          "note": "Short /æ/"
+        },
+        {
+          "beatAudio": "ch",
+          "targetChunk": "tch",
+          "note": "Three-letter -tch after short vowel"
+        }
+      ],
+      "chunkPool": [
+        "c",
+        "k",
+        "tch",
+        "ch",
+        "a"
+      ],
+      "hint": "After short a, the /tʃ/ sound needs three letters.",
+      "explanation": "After a single short vowel, word-final /tʃ/ is spelled -tch (catch, match, patch).",
+      "realLifeTip": "Everyday transport and conversation verb."
     },
     {
       "id": "ELT_SPEEDSPELLING_L7_PRACTICE_Q2",
       "level": 7,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (6 letters):",
+      "cefr": "A2",
       "word": "bridge",
-      "options": [
-        "bridg",
-        "bridge",
-        "brdige",
-        "brridge"
-      ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "bridge",
-      "spellingRule": "Pattern: Silent E",
+      "ipa": "/brɪdʒ/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "After a short vowel, word-final /dʒ/ is spelled -dge: bridge, edge, badge. The final e is silent, and it signals that the g is soft. The correct form is \"bridge\". Distractors represent common orthographic confusions.",
-      "hint": "Three consonants and then a final e follow the short i."
+      "spellingRule": "Short-Vowel -dge",
+      "contextSentence": "Traffic slowed down while crossing the river ____.",
+      "soundBeats": [
+        {
+          "beatAudio": "br",
+          "targetChunk": "br",
+          "note": "Opening blend br"
+        },
+        {
+          "beatAudio": "ih",
+          "targetChunk": "i",
+          "note": "Short /ɪ/ vowel"
+        },
+        {
+          "beatAudio": "j",
+          "targetChunk": "dge",
+          "note": "Three-letter -dge after short vowel"
+        }
+      ],
+      "chunkPool": [
+        "br",
+        "j",
+        "dge",
+        "ge",
+        "i"
+      ],
+      "hint": "Starts with br, short i, then three letters ending in silent e.",
+      "explanation": "Word-final /dʒ/ after a single short vowel is spelled -dge (bridge, edge, judge).",
+      "realLifeTip": "Key navigation and city directions word."
     },
     {
       "id": "ELT_SPEEDSPELLING_L7_PRACTICE_Q3",
       "level": 7,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (7 letters):",
+      "cefr": "A2",
       "word": "kitchen",
-      "options": [
-        "kitchenn",
-        "kitcchen",
-        "kitchen",
-        "kittchen"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "kitchen",
-      "spellingRule": "Pattern: Consonant Digraph",
+      "ipa": "/ˈkɪtʃ.ən/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The tch pattern also works inside words after a short vowel: kitchen, pitcher, itchy. Don't confuse it with 'chicken', where the /k/ comes from ck. The correct form is \"kitchen\". Distractors represent common orthographic confusions.",
-      "hint": "It has the same /tʃ/ spelling as 'catch', but here it sits in the middle of the word."
+      "spellingRule": "Medial -tch-",
+      "contextSentence": "Please leave the clean mugs on the ____ table.",
+      "soundBeats": [
+        {
+          "beatAudio": "k",
+          "targetChunk": "k",
+          "note": "k before i keeps /k/ hard"
+        },
+        {
+          "beatAudio": "ih",
+          "targetChunk": "i",
+          "note": "Short /ɪ/"
+        },
+        {
+          "beatAudio": "ch",
+          "targetChunk": "tch",
+          "note": "Medial -tch- after short vowel"
+        },
+        {
+          "beatAudio": "uhn",
+          "targetChunk": "en",
+          "note": "Unstressed -en ending"
+        }
+      ],
+      "chunkPool": [
+        "k",
+        "in",
+        "tch",
+        "en",
+        "ch",
+        "i"
+      ],
+      "hint": "Begins with k (before i) and uses the 3-letter /tʃ/ spelling inside.",
+      "explanation": "Use k before i so it stays /k/, and -tch- inside a word directly after a short vowel (kitchen).",
+      "realLifeTip": "Everyday home, apartment, and restaurant word."
     },
     {
       "id": "ELT_SPEEDSPELLING_L8_PRACTICE_Q1",
       "level": 8,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (7 letters):",
+      "cefr": "A2",
       "word": "helping",
-      "options": [
-        "hellping",
-        "helpinng",
-        "helping",
-        "helpping"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "helping",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/ˈhɛl.pɪŋ/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "When a base word ends in two consonants (lp), -ing goes straight on: helping, jumping, sending. Doubling and e-dropping don't apply here. The correct form is \"helping\". Distractors represent common orthographic confusions.",
-      "hint": "Add the ending to the whole base word: nothing dropped, nothing doubled."
+      "spellingRule": "Direct -ing (Double Consonant End)",
+      "contextSentence": "She is ____ a colleague prepare the slides.",
+      "soundBeats": [
+        {
+          "beatAudio": "h",
+          "targetChunk": "h",
+          "note": "Opening /h/"
+        },
+        {
+          "beatAudio": "ehlp",
+          "targetChunk": "elp",
+          "note": "Base end -elp (lp = two consonants)"
+        },
+        {
+          "beatAudio": "ing",
+          "targetChunk": "ing",
+          "note": "Direct -ing suffix"
+        }
+      ],
+      "chunkPool": [
+        "h",
+        "eng",
+        "ing",
+        "ping",
+        "elp"
+      ],
+      "hint": "Base word 'help' stays untouched before -ing.",
+      "explanation": "When a verb ends in two consonants (lp), add -ing directly with no doubling (helping, jumping).",
+      "realLifeTip": "Polite workplace and teamwork phrasing."
     },
     {
       "id": "ELT_SPEEDSPELLING_L8_PRACTICE_Q2",
       "level": 8,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (5 letters):",
+      "cefr": "A2",
       "word": "asked",
-      "options": [
-        "assked",
-        "aksed",
-        "asked",
-        "askede"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "asked",
-      "spellingRule": "Pattern: Inflectional Ending",
+      "ipa": "/ɑːskt/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "Regular past tense is written -ed even when it sounds like /t/ (asked, jumped) or /d/ (played). It never ends in a plain t. The correct form is \"asked\". Distractors represent common orthographic confusions.",
-      "hint": "The end sounds like /t/, but the past-tense spelling still uses two letters."
+      "spellingRule": "Past Tense -ed (/t/ Sound)",
+      "contextSentence": "The manager ____ everyone to join by ten.",
+      "soundBeats": [
+        {
+          "beatAudio": "ahs",
+          "targetChunk": "as",
+          "note": "Opening as-"
+        },
+        {
+          "beatAudio": "k",
+          "targetChunk": "k",
+          "note": "s then k in 'ask'"
+        },
+        {
+          "beatAudio": "t",
+          "targetChunk": "ed",
+          "note": "Past -ed sounds like /t/ after k"
+        }
+      ],
+      "chunkPool": [
+        "as",
+        "ks",
+        "ed",
+        "t",
+        "k"
+      ],
+      "hint": "Base verb plus the standard two-letter past-tense ending.",
+      "explanation": "Regular past verbs always use -ed even when pronounced /t/ after voiceless sounds (asked, worked).",
+      "realLifeTip": "High-frequency reporting verb for emails and stories."
     },
     {
       "id": "ELT_SPEEDSPELLING_L8_PRACTICE_Q3",
       "level": 8,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (6 letters):",
+      "cefr": "A2",
       "word": "wanted",
-      "options": [
-        "wanted",
-        "wannted",
-        "wantede",
-        "wantted"
-      ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "wanted",
-      "spellingRule": "Pattern: Pronunciation-Spelling Mismatch",
+      "ipa": "/ˈwɒn.tɪd/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The -ed ending is pronounced /ɪd/ after t or d (wanted, needed, started). After w, the letter a often sounds like /ɒ/, as in wash and watch, yet it is still written a. The correct form is \"wanted\". Distractors represent common orthographic confusions.",
-      "hint": "The past-tense ending adds a full syllable here, and the vowel after w doesn't sound like an a."
+      "spellingRule": "w + a (/ɒ/) & -ed (/ɪd/)",
+      "contextSentence": "They ____ to leave early before the storm hit.",
+      "soundBeats": [
+        {
+          "beatAudio": "w",
+          "targetChunk": "w",
+          "note": "Opening /w/"
+        },
+        {
+          "beatAudio": "aw",
+          "targetChunk": "a",
+          "note": "a after w sounds /ɒ/"
+        },
+        {
+          "beatAudio": "nt",
+          "targetChunk": "nt",
+          "note": "Cluster nt"
+        },
+        {
+          "beatAudio": "id",
+          "targetChunk": "ed",
+          "note": "Past -ed makes /ɪd/ after t"
+        }
+      ],
+      "chunkPool": [
+        "w",
+        "id",
+        "nt",
+        "ed",
+        "o",
+        "a"
+      ],
+      "hint": "The vowel after w sounds like short o, yet stays the letter a.",
+      "explanation": "After w, a often shifts toward /ɒ/ (want, wash, watch), and -ed adds a full /ɪd/ syllable after t or d.",
+      "realLifeTip": "Polite starter for requests ('I wanted to check...')."
     },
     {
       "id": "ELT_SPEEDSPELLING_L9_PRACTICE_Q1",
       "level": 9,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (5 letters):",
+      "cefr": "A2",
       "word": "train",
-      "options": [
-        "train",
-        "trainn",
-        "trrain",
-        "ttrain"
-      ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "train",
-      "spellingRule": "Pattern: Vowel Team",
+      "ipa": "/treɪn/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "Inside a syllable, /eɪ/ is commonly spelled ai: train, rain, wait. Words seldom end in ai, so a different spelling appears at the end. The correct form is \"train\". Distractors represent common orthographic confusions.",
-      "hint": "Long a in the middle of the word, spelled with two vowels."
+      "spellingRule": "Medial Vowel Team (ai)",
+      "contextSentence": "We took the morning ____ directly into downtown.",
+      "soundBeats": [
+        {
+          "beatAudio": "tr",
+          "targetChunk": "tr",
+          "note": "Opening blend tr"
+        },
+        {
+          "beatAudio": "ay",
+          "targetChunk": "ai",
+          "note": "Medial vowel team ai"
+        },
+        {
+          "beatAudio": "n",
+          "targetChunk": "n",
+          "note": "Closing /n/"
+        }
+      ],
+      "chunkPool": [
+        "tr",
+        "e",
+        "n",
+        "ay",
+        "ai"
+      ],
+      "hint": "Long a in the middle of the word using a two-vowel team.",
+      "explanation": "Inside a syllable closed by a consonant, long /eɪ/ is commonly spelled ai (train, rain, wait).",
+      "realLifeTip": "Essential commuting and rail travel word."
     },
     {
       "id": "ELT_SPEEDSPELLING_L9_PRACTICE_Q2",
       "level": 9,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (3 letters):",
+      "cefr": "A2",
       "word": "day",
-      "options": [
-        "daye",
-        "dey",
-        "daye",
-        "day"
-      ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "day",
-      "spellingRule": "Pattern: Vowel Team",
+      "ipa": "/deɪ/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "At the end of a word, /eɪ/ is spelled ay: day, say, way. English words rarely end in ai. The correct form is \"day\". Distractors represent common orthographic confusions.",
-      "hint": "Long a at the very end of the word. Choose the spelling that finishes words."
+      "spellingRule": "Final Vowel Team (ay)",
+      "contextSentence": "Let's schedule the follow-up call for another ____.",
+      "soundBeats": [
+        {
+          "beatAudio": "d",
+          "targetChunk": "d",
+          "note": "Opening /d/"
+        },
+        {
+          "beatAudio": "ay",
+          "targetChunk": "ay",
+          "note": "Word-final /eɪ/ is always ay"
+        }
+      ],
+      "chunkPool": [
+        "d",
+        "e",
+        "ai",
+        "ay"
+      ],
+      "hint": "Three letters — finishes with the end-of-word long-a team.",
+      "explanation": "At the end of a word or syllable, long /eɪ/ is spelled ay (day, say, way) because English avoids final ai.",
+      "realLifeTip": "Everyday greeting, calendar, and planning word."
     },
     {
       "id": "ELT_SPEEDSPELLING_L9_PRACTICE_Q3",
       "level": 9,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (5 letters):",
+      "cefr": "A2",
       "word": "maybe",
-      "options": [
-        "mmaybe",
-        "myabe",
-        "mayb",
-        "maybe"
-      ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "maybe",
-      "spellingRule": "Pattern: Vowel Team",
+      "ipa": "/ˈmeɪ.bi/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The ay closes the first syllable (may-be), so it keeps the ay spelling even in the middle of the written word. Syllable position matters, not just word position. The correct form is \"maybe\". Distractors represent common orthographic confusions.",
-      "hint": "It means 'perhaps'. The first syllable rhymes with 'day' and uses the same ending spelling."
+      "spellingRule": "Syllable-End (ay) + Open (e)",
+      "contextSentence": "I'm not sure yet — ____ I'll join you later.",
+      "soundBeats": [
+        {
+          "beatAudio": "m",
+          "targetChunk": "m",
+          "note": "Opening /m/"
+        },
+        {
+          "beatAudio": "ay",
+          "targetChunk": "ay",
+          "note": "Syllable-final ay in 'may'"
+        },
+        {
+          "beatAudio": "bee",
+          "targetChunk": "be",
+          "note": "Second syllable 'be'"
+        }
+      ],
+      "chunkPool": [
+        "m",
+        "ee",
+        "be",
+        "ai",
+        "ay"
+      ],
+      "hint": "Two short words combined: 'may' + 'be'.",
+      "explanation": "Compound/syllable boundary rule: 'may' ends its syllable with ay, and joins 'be' intact.",
+      "realLifeTip": "Natural conversational word for polite suggestions."
     },
     {
       "id": "ELT_SPEEDSPELLING_L10_PRACTICE_Q1",
       "level": 10,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (6 letters):",
+      "cefr": "A2",
       "word": "thanks",
-      "options": [
-        "thannks",
-        "thankss",
-        "tthanks",
-        "thanks"
-      ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "thanks",
-      "spellingRule": "Pattern: Consonant Cluster",
+      "ipa": "/θæŋks/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The n-before-k pattern returns: /ŋk/ is written nk. The final s belongs to this form: you thank someone, but you give thanks. The correct form is \"thanks\". Distractors represent common orthographic confusions.",
-      "hint": "It starts with th, and the nasal before the k is written the way it is in 'think'."
+      "spellingRule": "Digraph th + -nk + Plural -s",
+      "contextSentence": "____ again for sending the updated link!",
+      "soundBeats": [
+        {
+          "beatAudio": "th",
+          "targetChunk": "th",
+          "note": "Digraph th"
+        },
+        {
+          "beatAudio": "ae",
+          "targetChunk": "a",
+          "note": "Short /æ/"
+        },
+        {
+          "beatAudio": "nk",
+          "targetChunk": "nk",
+          "note": "n before k"
+        },
+        {
+          "beatAudio": "s",
+          "targetChunk": "s",
+          "note": "Final s for greeting 'thanks'"
+        }
+      ],
+      "chunkPool": [
+        "th",
+        "z",
+        "nk",
+        "s",
+        "ng",
+        "a"
+      ],
+      "hint": "Starts like 'think' and ends with a plural s.",
+      "explanation": "Uses th + n-before-k + final -s ('Many thanks!' vs verb 'I thank you').",
+      "realLifeTip": "One of the most common email sign-offs."
     },
     {
       "id": "ELT_SPEEDSPELLING_L10_PRACTICE_Q2",
       "level": 10,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (8 letters):",
+      "cefr": "A2",
       "word": "sandwich",
-      "options": [
-        "ssandwich",
-        "sandwich",
-        "sandwicch",
-        "sanndwich"
-      ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "sandwich",
-      "spellingRule": "Pattern: Pronunciation-Spelling Mismatch",
+      "ipa": "/ˈsæn.wɪtʃ/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The final /tʃ/ is plain ch, not tch: another short-vowel exception, like much and which. Many speakers skip the d in casual speech, but it stays in the spelling: sand + wich. The correct form is \"sandwich\". Distractors represent common orthographic confusions.",
-      "hint": "It begins with a word for beach grains, and the second half is spelled like 'which'."
+      "spellingRule": "Silent d + Plain -ch",
+      "contextSentence": "Would you like a turkey ____ from the cafe?",
+      "soundBeats": [
+        {
+          "beatAudio": "sae",
+          "targetChunk": "sa",
+          "note": "Opening sa-"
+        },
+        {
+          "beatAudio": "nd",
+          "targetChunk": "nd",
+          "note": "Keep the silent d in 'sand'"
+        },
+        {
+          "beatAudio": "wi",
+          "targetChunk": "wi",
+          "note": "Middle wi-"
+        },
+        {
+          "beatAudio": "ch",
+          "targetChunk": "ch",
+          "note": "Plain -ch ending (no t)"
+        }
+      ],
+      "chunkPool": [
+        "sa",
+        "tch",
+        "wi",
+        "ch",
+        "n",
+        "nd"
+      ],
+      "hint": "Starts with beach 'sand' and ends like 'which' without the h.",
+      "explanation": "Even though casual speech drops the d, 'sandwich' preserves 'sand' + '-wich' (with plain -ch, no t).",
+      "realLifeTip": "Everyday cafe, deli, and lunch order word."
     },
     {
       "id": "ELT_SPEEDSPELLING_L10_PRACTICE_Q3",
       "level": 10,
       "phase": "practice",
-      "question": "Which of the following represents the correct orthographic spelling?",
-      "prompt": "Select the correctly spelled word (6 letters):",
+      "cefr": "A2",
       "word": "jacket",
-      "options": [
-        "jaccket",
-        "jackett",
-        "jackete",
-        "jacket"
-      ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "jacket",
-      "spellingRule": "Pattern: Syllable Breakdown",
+      "ipa": "/ˈdʒæk.ɪt/",
       "difficultyTier": "Common",
-      "instruction": "Identify the correct spelling while avoiding phonetic traps and silent letter errors.",
-      "explanation": "The ck digraph also works in the middle of a word when a short vowel is followed by the next syllable: jacket, pocket, packet. A plain k would be wrong here. The correct form is \"jacket\". Distractors represent common orthographic confusions.",
-      "hint": "A short coat. The /k/ that closes the first syllable is spelled the same way as in 'back' and 'clock'."
+      "spellingRule": "Medial -ck- + -et",
+      "contextSentence": "Don't forget your winter ____ before going outside.",
+      "soundBeats": [
+        {
+          "beatAudio": "j",
+          "targetChunk": "j",
+          "note": "Opening /dʒ/"
+        },
+        {
+          "beatAudio": "ae",
+          "targetChunk": "a",
+          "note": "Short /æ/"
+        },
+        {
+          "beatAudio": "k",
+          "targetChunk": "ck",
+          "note": "Medial ck after short vowel"
+        },
+        {
+          "beatAudio": "it",
+          "targetChunk": "et",
+          "note": "Unstressed -et ending"
+        }
+      ],
+      "chunkPool": [
+        "j",
+        "it",
+        "ck",
+        "et",
+        "k",
+        "a"
+      ],
+      "hint": "Rhymes with 'pocket' and 'ticket' — uses the exact same middle + ending.",
+      "explanation": "Two-syllable words with a short first vowel keep ck between syllables and often end in -et (jacket, pocket, ticket).",
+      "realLifeTip": "Useful for travel packing, weather, and shopping."
     }
   ]
 }
