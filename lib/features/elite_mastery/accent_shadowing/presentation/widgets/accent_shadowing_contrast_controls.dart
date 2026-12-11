@@ -1,0 +1,256 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+
+/// Toggle chip used inside the Flat vs. Native contrast switch.
+class ContrastModeChip extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool active;
+  final Color activeColor;
+
+  const ContrastModeChip({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.active,
+    required this.activeColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final secondaryInk = ElitePhaseHelper.secondaryInk(context);
+    return Expanded(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 8.w),
+        decoration: BoxDecoration(
+          color: active ? activeColor : Colors.transparent,
+          borderRadius: BorderRadius.circular(10.r),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              size: 15.sp,
+              color: active ? Colors.white : secondaryInk,
+            ),
+            SizedBox(width: 6.w),
+            Flexible(
+              child: Text(
+                label,
+                softWrap: true,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w700,
+                  color: active ? Colors.white : secondaryInk,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Tactile audio trigger button for Hear Flat vs. Hear Native contrast.
+class AudioContrastButton extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool isActive;
+  final Color accentColor;
+  final VoidCallback onTap;
+  final bool reduceMotion;
+
+  const AudioContrastButton({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.isActive,
+    required this.accentColor,
+    required this.onTap,
+    required this.reduceMotion,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = ElitePhaseHelper.isDark(context);
+    final primaryInk = ElitePhaseHelper.primaryInk(context);
+
+    final btn = ScaleButton(
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+          decoration: BoxDecoration(
+            color: isActive
+                ? accentColor
+                : accentColor.withValues(alpha: dark ? 0.18 : 0.10),
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(
+              color: accentColor.withValues(alpha: isActive ? 1.0 : 0.35),
+              width: 1.5,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                size: 18.sp,
+                color: isActive
+                    ? Colors.white
+                    : (dark ? Colors.white : primaryInk),
+              ),
+              SizedBox(width: 6.w),
+              Flexible(
+                child: Text(
+                  label,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: isActive
+                        ? Colors.white
+                        : (dark ? Colors.white : primaryInk),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (isActive && !reduceMotion) {
+      return btn
+          .animate(onPlay: (c) => c.repeat(reverse: true))
+          .scale(
+            begin: const Offset(1, 1),
+            end: const Offset(1.02, 1.02),
+            duration: 500.ms,
+          );
+    }
+    return btn;
+  }
+}
+
+/// Mouth & breath tip + linking notes card for the Learn phase.
+class MouthCueNoteCard extends StatelessWidget {
+  final String mouthTip;
+  final List<String> linkingNotes;
+
+  const MouthCueNoteCard({
+    super.key,
+    required this.mouthTip,
+    required this.linkingNotes,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = ElitePhaseHelper.isDark(context);
+    final primaryInk = ElitePhaseHelper.primaryInk(context);
+    final amberInk = ElitePhaseHelper.accentInk(
+      context,
+      AppColors.amber400,
+      AppColors.amber600,
+    );
+    final emeraldInk = ElitePhaseHelper.accentInk(
+      context,
+      AppColors.emerald500,
+      AppColors.emerald600,
+    );
+
+    return Container(
+      padding: EdgeInsets.all(14.r),
+      decoration: ElitePhaseHelper.cardDecoration(
+        context,
+        borderAccent: AppColors.amber400,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.record_voice_over_rounded,
+                size: 16.sp,
+                color: amberInk,
+              ),
+              SizedBox(width: 6.w),
+              Expanded(
+                child: Text(
+                  'MOUTH & FLOW CUE',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w800,
+                    color: amberInk,
+                    letterSpacing: 0.6,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 6.h),
+          Text(
+            mouthTip,
+            softWrap: true,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 13.sp,
+              color: primaryInk,
+              height: 1.45,
+            ),
+          ),
+          if (linkingNotes.isNotEmpty) ...[
+            SizedBox(height: 10.h),
+            Wrap(
+              spacing: 6.w,
+              runSpacing: 6.h,
+              children: linkingNotes
+                  .map(
+                    (note) => Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 5.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.emerald500.withValues(
+                          alpha: dark ? 0.16 : 0.10,
+                        ),
+                        borderRadius: BorderRadius.circular(10.r),
+                        border: Border.all(
+                          color: AppColors.emerald500.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Text(
+                        note,
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
+                          color: emeraldInk,
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

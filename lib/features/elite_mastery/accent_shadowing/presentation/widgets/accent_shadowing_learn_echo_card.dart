@@ -1,0 +1,216 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
+import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+
+/// Optional zero-penalty echo practice & natural-flow explanation cards for Learn phase.
+class AccentShadowingLearnEchoCard extends StatelessWidget {
+  final AccentShadowingVoiceController voice;
+  final List<String> words;
+  final ValueNotifier<bool> hasEchoed;
+  final String targetPhrase;
+  final String explanation;
+
+  const AccentShadowingLearnEchoCard({
+    super.key,
+    required this.voice,
+    required this.words,
+    required this.hasEchoed,
+    required this.targetPhrase,
+    required this.explanation,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = ElitePhaseHelper.isDark(context);
+    final primaryInk = ElitePhaseHelper.primaryInk(context);
+    final indigoInk = ElitePhaseHelper.accentInk(
+      context,
+      AppColors.indigo400,
+      AppColors.indigo600,
+    );
+    final emeraldInk = ElitePhaseHelper.accentInk(
+      context,
+      AppColors.emerald500,
+      AppColors.emerald600,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: EdgeInsets.all(14.r),
+          decoration: ElitePhaseHelper.cardDecoration(
+            context,
+            borderAccent: AppColors.emerald500,
+          ),
+          child: ListenableBuilder(
+            listenable: Listenable.merge([
+              voice.isListening,
+              voice.spokenText,
+              hasEchoed,
+            ]),
+            builder: (context, _) {
+              final listening = voice.isListening.value;
+              final echoed = hasEchoed.value;
+              final spoken = voice.spokenText.value;
+
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.mic_none_rounded,
+                        size: 16.sp,
+                        color: emeraldInk,
+                      ),
+                      SizedBox(width: 6.w),
+                      Expanded(
+                        child: Text(
+                          'OPTIONAL QUICK ECHO',
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w800,
+                            color: emeraldInk,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 8.h),
+                  ScaleButton(
+                    key: const Key('learn_echo_mic_button'),
+                    onTap: () {
+                      if (listening) {
+                        voice.stopListening();
+                      } else {
+                        voice.startLiveShadowing(
+                          targetWords: words,
+                          passThreshold: 0.65,
+                          onPassed: () => hasEchoed.value = true,
+                        );
+                      }
+                    },
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 14.w,
+                          vertical: 11.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: echoed
+                              ? AppColors.emerald500
+                              : (listening
+                                    ? AppColors.rose500
+                                    : AppColors.emerald500.withValues(
+                                        alpha: dark ? 0.18 : 0.12,
+                                      )),
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(
+                            color: AppColors.emerald500.withValues(alpha: 0.4),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              echoed
+                                  ? Icons.check_circle_rounded
+                                  : (listening
+                                        ? Icons.stop_rounded
+                                        : Icons.mic_rounded),
+                              size: 18.sp,
+                              color: echoed || listening
+                                  ? Colors.white
+                                  : emeraldInk,
+                            ),
+                            SizedBox(width: 8.w),
+                            Flexible(
+                              child: Text(
+                                echoed
+                                    ? 'Nice Rhythm!'
+                                    : (listening
+                                          ? 'Listening... Tap to Stop'
+                                          : 'Try Saying It Aloud'),
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: echoed || listening
+                                      ? Colors.white
+                                      : emeraldInk,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (spoken.isNotEmpty) ...[
+                    SizedBox(height: 6.h),
+                    Text(
+                      'Heard: "$spoken"',
+                      softWrap: true,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 12.sp,
+                        color: primaryInk,
+                      ),
+                    ),
+                  ],
+                ],
+              );
+            },
+          ),
+        ),
+        if (explanation.isNotEmpty) ...[
+          SizedBox(height: 12.h),
+          Container(
+            padding: EdgeInsets.all(14.r),
+            decoration: ElitePhaseHelper.cardDecoration(context),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'WHY IT SOUNDS NATURAL',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 10.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.6,
+                    color: indigoInk,
+                  ),
+                ),
+                SizedBox(height: 6.h),
+                Text(
+                  explanation,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.sp,
+                    color: primaryInk,
+                    height: 1.45,
+                  ),
+                ),
+                ElitePhaseHelper.buildTranslateBar(
+                  context,
+                  text: targetPhrase,
+                  accentColor: indigoInk,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}

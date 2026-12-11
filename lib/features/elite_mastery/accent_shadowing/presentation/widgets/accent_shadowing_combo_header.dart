@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
+
+/// Mastery top bar uniting [SpeedChallengeTimer], CEFR/pace tier badge,
+/// and a live combo streak flame badge (`2x`, `3x`).
+class AccentShadowingComboHeader extends StatelessWidget {
+  final GlobalKey<SpeedChallengeTimerState> timerKey;
+  final int durationSeconds;
+  final int comboCount;
+  final String tierLabel;
+  final Color primaryColor;
+  final bool isDark;
+  final VoidCallback onTimeUp;
+
+  const AccentShadowingComboHeader({
+    super.key,
+    required this.timerKey,
+    required this.durationSeconds,
+    required this.comboCount,
+    required this.tierLabel,
+    required this.primaryColor,
+    required this.isDark,
+    required this.onTimeUp,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = VowlMotion.shouldReduceMotion(context);
+    final showCombo = comboCount >= 2;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8.w,
+          runSpacing: 6.h,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+              decoration: BoxDecoration(
+                color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.10),
+                borderRadius: BorderRadius.circular(10.r),
+                border: Border.all(color: primaryColor.withValues(alpha: 0.35)),
+              ),
+              child: Text(
+                tierLabel.isNotEmpty ? tierLabel : 'Native Speed Trial',
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w800,
+                  color: isDark ? Colors.white : AppColors.slate900,
+                ),
+              ),
+            ),
+            if (showCombo) _buildComboPill(reduceMotion),
+          ],
+        ),
+        SizedBox(height: 10.h),
+        SpeedChallengeTimer(
+          key: timerKey,
+          durationSeconds: durationSeconds,
+          primaryColor: primaryColor,
+          onTimeUp: onTimeUp,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildComboPill(bool reduceMotion) {
+    final pill = Container(
+      key: const Key('mastery_combo_badge'),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+      decoration: BoxDecoration(
+        color: AppColors.amber500.withValues(alpha: isDark ? 0.22 : 0.15),
+        borderRadius: BorderRadius.circular(10.r),
+        border: Border.all(color: AppColors.amber500.withValues(alpha: 0.6)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.local_fire_department_rounded,
+            size: 14.sp,
+            color: AppColors.amber500,
+          ),
+          SizedBox(width: 4.w),
+          Flexible(
+            child: Text(
+              '${comboCount}x STREAK',
+              softWrap: true,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w900,
+                color: isDark ? AppColors.amber400 : AppColors.amber600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (reduceMotion) return pill;
+    return pill
+        .animate(key: ValueKey(comboCount))
+        .scale(
+          begin: const Offset(0.9, 0.9),
+          end: const Offset(1.0, 1.0),
+          duration: 200.ms,
+        );
+  }
+}

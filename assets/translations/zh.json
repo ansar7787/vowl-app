@@ -1286,13 +1286,22 @@
       "title": "语音训练"
     },
     "accentShadowing": {
-      "actionText": "开始说话",
-      "objective": "听讲者并选择正确答案。一旦你答对了，就拿起你的麦克风，尝试完全按照他们的说法重复句子。",
-      "rule_0": "听他们怎么说",
-      "rule_1": "选择正确的短语",
-      "rule_2": "大声说出来",
-      "tip": "专业提示：别为追求完美而紧张！只需专注于旋律以及歌词的流畅搭配。",
-      "title": "口音模仿"
+      "actionText": "Start Shadowing",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 reached! Longer natural sentences and faster native rhythm are live—listen once, keep your breath flowing, and lock the fluency ring before time runs out.",
+        "rule_0": "Listen to the fast native cue",
+        "rule_1": "Shadow smoothly with dimmed weak words",
+        "rule_2": "Protect your streak across all 3 phrases",
+        "tip": "PRO TIP: Keep small words light and focus on landing cleanly on the bold anchor beats!",
+        "title": "Accent Shadowing: Native Pace"
+      },
+      "objective": "Catch the speaker's natural rhythm and shadow the full phrase out loud before time runs out. Matching flow and timing makes your English sound effortless.",
+      "rule_0": "Listen to the native cue",
+      "rule_1": "Shadow aloud to fill the fluency ring",
+      "rule_2": "Chain clean clears for streak multipliers",
+      "tip": "PRO TIP: Don't stress about perfection—keep your breath moving and let small grammar words glide lightly!",
+      "title": "Accent Shadowing"
     },
     "alphabet": {
       "actionText": "开始游戏",
@@ -1801,13 +1810,22 @@
       "title": "首页"
     },
     "idiomMatch": {
-      "actionText": "匹配成语",
-      "objective": "阅读短篇故事并选择最合适的成语。然后，大声朗读以练习发音，像母语者一样说话。",
-      "rule_0": "仔细阅读这个故事",
-      "rule_1": "选择匹配的成语",
-      "rule_2": "大声说出来以确认",
-      "tip": "专业提示：如果你卡住了，试着在脑海中想象场景。成语通常非常形象！",
-      "title": "成语大师"
+      "actionText": "Start Rush",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 unlocked! Read each situation, link the matching idiom halves under time pressure, and say the expression aloud.",
+        "rule_0": "Read the situation clue carefully",
+        "rule_1": "Connect the opening and closing halves",
+        "rule_2": "Say the full idiom aloud to lock it in",
+        "tip": "Watch out for look-alike halves! Picture the real situation instead of translating word by word.",
+        "title": "Idiom Match: Level 100"
+      },
+      "objective": "Read the situation, link the two halves of the matching idiom before time runs out, then say it aloud.",
+      "rule_0": "Read the situation clue carefully",
+      "rule_1": "Connect the opening and closing halves",
+      "rule_2": "Say the full idiom aloud to lock it in",
+      "tip": "Watch out for look-alike halves! Picture the real situation instead of translating word by word.",
+      "title": "Idiom Match"
     },
     "idiommatch": {
       "actionText": "匹配成语",
@@ -2323,13 +2341,22 @@
       "title": "声音掌握"
     },
     "speedSpelling": {
-      "actionText": "开始拼写",
-      "objective": "点击浮动的字母来正确拼写单词。这样做可以帮助你记住如何在现实生活中完美地书写单词。",
-      "rule_0": "准确地拼写这个单词",
-      "rule_1": "发出音节的声音",
-      "rule_2": "提交前请检查",
-      "tip": "专业提示：在开始敲击之前先大声说出这个词。这真的很有帮助！",
-      "title": "快速拼写"
+      "actionText": "Start Spelling",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 unlocked! Higher-level words and faster pace bars are live — listen closely and trust your spelling instincts on the keypad.",
+        "rule_0": "Catch the spoken word on the first play",
+        "rule_1": "Watch for silent letters and double consonants",
+        "rule_2": "Chain first-try clears for a 3x streak",
+        "tip": "PRO TIP: Tap 0.7x if a tricky vowel cluster sounds blended, and watch for double letters since keys stay reusable!",
+        "title": "Speed Spelling: Master Pace"
+      },
+      "objective": "Listen to the word and read the sentence clue, then spell it fast on the keypad. Double letters aren't given away, so trust your memory!",
+      "rule_0": "Listen to the spoken word",
+      "rule_1": "Beat the countdown pace bar",
+      "rule_2": "Spell cleanly on the reusable keypad",
+      "tip": "PRO TIP: Use 0.7x slow playback if you missed a vowel sound, or tap a filled slot to fix a slip!",
+      "title": "Speed Spelling"
     },
     "speedVariance": {
       "actionText": "开始聆听",
@@ -2341,31 +2368,49 @@
       "title": "速度差异"
     },
     "speedspelling": {
-      "actionText": "开始拼写",
-      "objective": "点击浮动的字母来正确拼写单词。这样做可以帮助你记住如何在现实生活中完美地书写单词。",
-      "rule_0": "准确地拼写这个单词",
-      "rule_1": "发出音节的声音",
-      "rule_2": "提交前请检查",
-      "tip": "专业提示：在点击字母之前，先在脑中慢慢地拼读这个词。",
-      "title": "快速拼写"
+      "actionText": "Start Spelling",
+      "objective": "Listen to the word and read the sentence clue, then spell it fast on the keypad. Double letters aren't given away, so trust your memory!",
+      "rule_0": "Listen to the spoken word",
+      "rule_1": "Beat the countdown pace bar",
+      "rule_2": "Spell cleanly on the reusable keypad",
+      "tip": "PRO TIP: Use 0.7x slow playback if you missed a vowel sound, or tap a filled slot to fix a slip!",
+      "title": "Speed Spelling"
     },
     "storyBuilder": {
-      "actionText": "构建故事",
-      "objective": "将打乱的句子按正确顺序排列，以构建完整的故事。练习这个可以帮助你在现实生活中写作和说话更加自然。",
-      "rule_0": "找到开头句",
-      "rule_1": "寻找连接词",
-      "rule_2": "在最后大声朗读故事",
-      "tip": "专业提示：寻找像“然而”或“因此”这样的过渡词，看看句子是如何连接的！",
-      "title": "故事构建器"
+      "actionText": "Build Story",
+      "objective": "Stitch the story cards into a smooth, natural narrative before time runs out, then read it aloud. Mastering story flow helps your everyday and workplace English sound effortless.",
+      "rule_0": "Find the opening scene first",
+      "rule_1": "Track pronouns and time clues",
+      "rule_2": "Lock the story and speak it aloud",
+      "tip": "PRO TIP: Follow how nouns turn into pronouns (like 'the kettle' -> 'it') to lock each sentence in place.",
+      "title": "Story Builder",
+      "level_100": {
+        "actionText": "Start Challenge",
+        "objective": "Level 100 Milestone! Stitch complex real-world scenarios fast and read the finished narrative cleanly from start to finish.",
+        "rule_0": "Spot the opening context immediately",
+        "rule_1": "Connect cause, shift, and result quickly",
+        "rule_2": "Speak the complete story clearly",
+        "tip": "PRO TIP: Catch contrast cues like \"Instead\" or \"Even with\" to lock tricky middle beats fast.",
+        "title": "Story Builder: Level 100"
+      }
     },
     "storybuilder": {
-      "actionText": "构建故事",
-      "objective": "将打乱的句子按正确顺序排列，以构建完整的故事。练习这个可以帮助你在现实生活中写作和说话更加自然。",
-      "rule_0": "找到开头句",
-      "rule_1": "寻找连接词",
-      "rule_2": "在最后大声朗读故事",
-      "tip": "专业提示：寻找像“然而”或“因此”这样的过渡词，看看句子是如何连接的！",
-      "title": "故事构建器"
+      "actionText": "Build Story",
+      "objective": "Stitch the story cards into a smooth, natural narrative before time runs out, then read it aloud. Mastering story flow helps your everyday and workplace English sound effortless.",
+      "rule_0": "Find the opening scene first",
+      "rule_1": "Track pronouns and time clues",
+      "rule_2": "Lock the story and speak it aloud",
+      "tip": "PRO TIP: Follow how nouns turn into pronouns (like 'the kettle' -> 'it') to lock each sentence in place.",
+      "title": "Story Builder",
+      "level_100": {
+        "actionText": "Start Challenge",
+        "objective": "Level 100 Milestone! Stitch complex real-world scenarios fast and read the finished narrative cleanly from start to finish.",
+        "rule_0": "Spot the opening context immediately",
+        "rule_1": "Connect cause, shift, and result quickly",
+        "rule_2": "Speak the complete story clearly",
+        "tip": "PRO TIP: Catch contrast cues like \"Instead\" or \"Even with\" to lock tricky middle beats fast.",
+        "title": "Story Builder: Level 100"
+      }
     },
     "subjectVerbAgreement": {
       "actionText": "同步核心",
@@ -4142,7 +4187,8 @@
     "yesnospeaking_beat_2": "你在快速确认方面的技能正变得非常敏锐。",
     "yesnospeaking_beat_3": "等级50！你对快速确认的掌握非常出色。",
     "yesnospeaking_beat_4": "等级 100！你在快速确认方面的专业水平非常高。",
-    "yesnospeaking_beat_5": "200级！你是快速确认的至尊大师。"
+    "yesnospeaking_beat_5": "200级！你是快速确认的至尊大师。",
+    "idiomMatch": "Time to sound like a native! Read the situation, snap the matching idiom halves together before time runs out, and say it out loud."
   },
   "streak": {
     "activity_heatmap": "活动热力图",

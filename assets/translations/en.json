@@ -906,8 +906,8 @@
     "start_recording": "Start recording",
     "start_recording_hold": "Press and hold to record",
     "stop_recording": "Stop recording",
-    "story_builder_instruction": "Assemble the fragments into a correct story.",
-    "story_builder_subtitle": "Read the sentences and arrange them in the correct order.",
+    "story_builder_instruction": "Tap cards in order to stitch a smooth story.",
+    "story_builder_subtitle": "Follow time clues and pronouns to connect every line naturally.",
     "story_builder_title": "STORY BUILDER",
     "story_master_title": "STORY MASTER!",
     "streak": "Streak",
@@ -1286,12 +1286,21 @@
       "title": "Phonetic Drill"
     },
     "accentShadowing": {
-      "actionText": "Start Speaking",
-      "objective": "Listen to the speaker and choose the right answer. Once you've got it, grab your mic and try repeating the sentence exactly how they said it.",
-      "rule_0": "Hear how they say it",
-      "rule_1": "Pick the right phrase",
-      "rule_2": "Say it out loud",
-      "tip": "PRO TIP: Don't stress about being perfect! Just focus on the melody and how the words flow together.",
+      "actionText": "Start Shadowing",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 reached! Longer natural sentences and faster native rhythm are live—listen once, keep your breath flowing, and lock the fluency ring before time runs out.",
+        "rule_0": "Listen to the fast native cue",
+        "rule_1": "Shadow smoothly with dimmed weak words",
+        "rule_2": "Protect your streak across all 3 phrases",
+        "tip": "PRO TIP: Keep small words light and focus on landing cleanly on the bold anchor beats!",
+        "title": "Accent Shadowing: Native Pace"
+      },
+      "objective": "Catch the speaker's natural rhythm and shadow the full phrase out loud before time runs out. Matching flow and timing makes your English sound effortless.",
+      "rule_0": "Listen to the native cue",
+      "rule_1": "Shadow aloud to fill the fluency ring",
+      "rule_2": "Chain clean clears for streak multipliers",
+      "tip": "PRO TIP: Don't stress about perfection—keep your breath moving and let small grammar words glide lightly!",
       "title": "Accent Shadowing"
     },
     "alphabet": {
@@ -1801,13 +1810,22 @@
       "title": "Home"
     },
     "idiomMatch": {
-      "actionText": "Match Idiom",
-      "objective": "Read the short story and choose the idiom that fits perfectly. Then, say it out loud to practice sounding just like a native speaker.",
-      "rule_0": "Read the story carefully",
-      "rule_1": "Pick the matching idiom",
-      "rule_2": "Say it out loud to confirm",
-      "tip": "PRO TIP: If you get stuck, try picturing the scene in your head. Idioms are highly visual!",
-      "title": "Idiom Master"
+      "actionText": "Start Rush",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 unlocked! Read each situation, link the matching idiom halves under time pressure, and say the expression aloud.",
+        "rule_0": "Read the situation clue carefully",
+        "rule_1": "Connect the opening and closing halves",
+        "rule_2": "Say the full idiom aloud to lock it in",
+        "tip": "Watch out for look-alike halves! Picture the real situation instead of translating word by word.",
+        "title": "Idiom Match: Level 100"
+      },
+      "objective": "Read the situation, link the two halves of the matching idiom before time runs out, then say it aloud.",
+      "rule_0": "Read the situation clue carefully",
+      "rule_1": "Connect the opening and closing halves",
+      "rule_2": "Say the full idiom aloud to lock it in",
+      "tip": "Watch out for look-alike halves! Picture the real situation instead of translating word by word.",
+      "title": "Idiom Match"
     },
     "idiommatch": {
       "actionText": "Match Idiom",
@@ -2324,11 +2342,20 @@
     },
     "speedSpelling": {
       "actionText": "Start Spelling",
-      "objective": "Tap the floating letters to spell the word correctly. Doing this helps you remember how to write words perfectly in real life.",
-      "rule_0": "Spell the word exactly",
-      "rule_1": "Sound out the syllables",
-      "rule_2": "Review before submitting",
-      "tip": "PRO TIP: Say the word out loud before you start tapping. It really helps!",
+      "level_100": {
+        "actionText": "Start Level 100",
+        "objective": "Level 100 unlocked! Higher-level words and faster pace bars are live — listen closely and trust your spelling instincts on the keypad.",
+        "rule_0": "Catch the spoken word on the first play",
+        "rule_1": "Watch for silent letters and double consonants",
+        "rule_2": "Chain first-try clears for a 3x streak",
+        "tip": "PRO TIP: Tap 0.7x if a tricky vowel cluster sounds blended, and watch for double letters since keys stay reusable!",
+        "title": "Speed Spelling: Master Pace"
+      },
+      "objective": "Listen to the word and read the sentence clue, then spell it fast on the keypad. Double letters aren't given away, so trust your memory!",
+      "rule_0": "Listen to the spoken word",
+      "rule_1": "Beat the countdown pace bar",
+      "rule_2": "Spell cleanly on the reusable keypad",
+      "tip": "PRO TIP: Use 0.7x slow playback if you missed a vowel sound, or tap a filled slot to fix a slip!",
       "title": "Speed Spelling"
     },
     "speedVariance": {
@@ -2342,30 +2369,48 @@
     },
     "speedspelling": {
       "actionText": "Start Spelling",
-      "objective": "Tap the floating letters to spell the word correctly. Doing this helps you remember how to write words perfectly in real life.",
-      "rule_0": "Spell the word exactly",
-      "rule_1": "Sound out the syllables",
-      "rule_2": "Review before submitting",
-      "tip": "PRO TIP: Sound the word out slowly in your head before tapping the letters.",
+      "objective": "Listen to the word and read the sentence clue, then spell it fast on the keypad. Double letters aren't given away, so trust your memory!",
+      "rule_0": "Listen to the spoken word",
+      "rule_1": "Beat the countdown pace bar",
+      "rule_2": "Spell cleanly on the reusable keypad",
+      "tip": "PRO TIP: Use 0.7x slow playback if you missed a vowel sound, or tap a filled slot to fix a slip!",
       "title": "Speed Spelling"
     },
     "storyBuilder": {
       "actionText": "Build Story",
-      "objective": "Put the scrambled sentences in the right order to build a complete story. Practicing this helps you write and speak much more naturally in real life.",
-      "rule_0": "Find the opening sentence",
-      "rule_1": "Look for connection words",
-      "rule_2": "Read the story aloud at the end",
-      "tip": "PRO TIP: Look for transition words like 'However' or 'Therefore' to see how the sentences connect!",
-      "title": "Story Builder"
+      "objective": "Stitch the story cards into a smooth, natural narrative before time runs out, then read it aloud. Mastering story flow helps your everyday and workplace English sound effortless.",
+      "rule_0": "Find the opening scene first",
+      "rule_1": "Track pronouns and time clues",
+      "rule_2": "Lock the story and speak it aloud",
+      "tip": "PRO TIP: Follow how nouns turn into pronouns (like 'the kettle' -> 'it') to lock each sentence in place.",
+      "title": "Story Builder",
+      "level_100": {
+        "actionText": "Start Challenge",
+        "objective": "Level 100 Milestone! Stitch complex real-world scenarios fast and read the finished narrative cleanly from start to finish.",
+        "rule_0": "Spot the opening context immediately",
+        "rule_1": "Connect cause, shift, and result quickly",
+        "rule_2": "Speak the complete story clearly",
+        "tip": "PRO TIP: Catch contrast cues like \"Instead\" or \"Even with\" to lock tricky middle beats fast.",
+        "title": "Story Builder: Level 100"
+      }
     },
     "storybuilder": {
       "actionText": "Build Story",
-      "objective": "Put the scrambled sentences in the right order to build a complete story. Practicing this helps you write and speak much more naturally in real life.",
-      "rule_0": "Find the opening sentence",
-      "rule_1": "Look for connection words",
-      "rule_2": "Read the story aloud at the end",
-      "tip": "PRO TIP: Look for transition words like 'However' or 'Therefore' to see how the sentences connect!",
-      "title": "Story Builder"
+      "objective": "Stitch the story cards into a smooth, natural narrative before time runs out, then read it aloud. Mastering story flow helps your everyday and workplace English sound effortless.",
+      "rule_0": "Find the opening scene first",
+      "rule_1": "Track pronouns and time clues",
+      "rule_2": "Lock the story and speak it aloud",
+      "tip": "PRO TIP: Follow how nouns turn into pronouns (like 'the kettle' -> 'it') to lock each sentence in place.",
+      "title": "Story Builder",
+      "level_100": {
+        "actionText": "Start Challenge",
+        "objective": "Level 100 Milestone! Stitch complex real-world scenarios fast and read the finished narrative cleanly from start to finish.",
+        "rule_0": "Spot the opening context immediately",
+        "rule_1": "Connect cause, shift, and result quickly",
+        "rule_2": "Speak the complete story clearly",
+        "tip": "PRO TIP: Catch contrast cues like \"Instead\" or \"Even with\" to lock tricky middle beats fast.",
+        "title": "Story Builder: Level 100"
+      }
     },
     "subjectVerbAgreement": {
       "actionText": "Sync Core",
@@ -4023,8 +4068,8 @@
     "speedvariance_beat_3": "50 levels cleared! You're picking up on natural speech speeds incredibly well.",
     "speedvariance_beat_4": "100 levels beat! You're an absolute pro at understanding native speaker pacing.",
     "speedvariance_beat_5": "200 levels! Your feel for conversational speed is completely natural now.",
-    "storybuilder": "Put the scrambled sentences in the right order to build a complete story, then read it aloud.",
-    "storybuilder_beat_0": "Put the scrambled sentences in the right order to build a complete story, then read it aloud.",
+    "storybuilder": "Let's sharpen how you tell stories in English! Tap cards in order to stitch a smooth story before the clock runs out, then read it aloud.",
+    "storybuilder_beat_0": "Let's sharpen how you tell stories in English! Tap cards in order to stitch a smooth story before the clock runs out, then read it aloud.",
     "storybuilder_beat_1": "Great job! Putting thoughts in order is a huge step toward fluency.",
     "storybuilder_beat_2": "You're getting really good at connecting ideas naturally.",
     "storybuilder_beat_3": "Halfway to 100! You're building great stories without even breaking a sweat.",
@@ -4142,7 +4187,8 @@
     "yesnospeaking_beat_2": "Your skills in rapid confirmation are becoming incredibly sharp.",
     "yesnospeaking_beat_3": "Level 50! Your command of rapid confirmation is exceptional.",
     "yesnospeaking_beat_4": "Level 100! Your expertise in rapid confirmation is elite.",
-    "yesnospeaking_beat_5": "Level 200! You are a supreme grandmaster of rapid confirmation."
+    "yesnospeaking_beat_5": "Level 200! You are a supreme grandmaster of rapid confirmation.",
+    "idiomMatch": "Time to sound like a native! Read the situation, snap the matching idiom halves together before time runs out, and say it out loud."
   },
   "streak": {
     "activity_heatmap": "ACTIVITY HEATMAP",

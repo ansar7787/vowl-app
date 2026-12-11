@@ -1,698 +1,951 @@
 {
   "gameType": "accentShadowing",
   "phase": "practice",
+  "cefr": "A2",
   "batchIndex": 1,
   "levels": "1-10",
   "quests": [
     {
       "id": "ELT_ACCENTSHADOWING_L1_PRACTICE_Q1",
       "level": 1,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "See you tomorrow.",
-      "phrase": "See you tomorrow.",
       "ipa": "/siː jə təˈmɒrəʊ/",
-      "flowRule": "Phrase Shadowing: follow the speaker's pitch peak instead of giving every word equal strength.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'see' — the opening word leads the beat",
-        "'you' — the person you're talking to gets the stress",
-        "'tomorrow' — its middle syllable is the loudest point",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "scenario": "Wrapping up at work or class",
+      "speedLevel": 0.85,
+      "words": [
+        "See",
+        "you",
+        "tomorrow."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "'tomorrow' — its middle syllable is the loudest point",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "In a neutral goodbye the last content word carries the peak, while 'you' shrinks to a quick /jə/. The verified delivery is: 'tomorrow' — its middle syllable is the loudest point.",
-      "hint": "Notice where the pitch peaks before it drops away."
+      "anchorIndices": [
+        0,
+        2
+      ],
+      "spokenCues": "See-yuh tuh-MOR-oh",
+      "paceDurationMs": 1900,
+      "acceptedVariants": [
+        "see ya tomorrow"
+      ],
+      "hint": "Keep 'you' quick and light between 'See' and 'tomorrow'.",
+      "explanation": "In a warm goodbye, 'tomorrow' carries the main beat while 'you' compresses to /jə/."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L1_PRACTICE_Q2",
       "level": 1,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "Could I have some water?",
-      "phrase": "Could I have some water?",
-      "ipa": "/kʊd aɪ hæv səm ˈwɔːtə/",
-      "flowRule": "Natural Flow: small grammar words shrink so the meaningful word stands out.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'Could I' and 'have some' squeeze small, with 'water' as the peak",
-        "Every word gets equal time, so 'water' has no special beat",
-        "'have' is the loudest word because it is the verb"
+      "ipa": "/kʊd‿aɪ hæv səm ˈwɔːtə/",
+      "scenario": "Ordering at a cafe or restaurant",
+      "speedLevel": 0.85,
+      "words": [
+        "Could",
+        "I",
+        "have",
+        "some",
+        "water?"
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "'Could I' and 'have some' squeeze small, with 'water' as the peak",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'Could I' and 'have some' are quick function-word groups; the listener's attention lands on 'water'. The verified delivery is: 'Could I' and 'have some' squeeze small, with 'water' as the peak.",
-      "hint": "Listen for the words that almost vanish."
+      "anchorIndices": [
+        2,
+        4
+      ],
+      "spokenCues": "Cuh-dai hav-sm WAH-ter?",
+      "paceDurationMs": 2200,
+      "acceptedVariants": [
+        "can i have some water",
+        "could i get some water"
+      ],
+      "hint": "Let 'Could I have some' flow fast so 'water' stands out.",
+      "explanation": "Small grammar words stay short and linked while your pitch rises politely at the end of 'water?'."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L1_PRACTICE_Q3",
       "level": 1,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "Nice to meet you.",
-      "phrase": "Nice to meet you.",
       "ipa": "/naɪs tə ˈmiːt juː/",
-      "flowRule": "Falling Finish: statements usually end with the voice gliding down from the last peak.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Peaks on 'nice', then stays flat until the end",
-        "The voice jumps up on 'you', like a yes/no question",
-        "Peaks on 'meet', then glides downward through 'you'",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "scenario": "Greeting someone new",
+      "speedLevel": 0.85,
+      "words": [
+        "Nice",
+        "to",
+        "meet",
+        "you."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "Peaks on 'meet', then glides downward through 'you'",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "A friendly statement peaks on 'meet' and falls, so it sounds finished and warm. The verified delivery is: Peaks on 'meet', then glides downward through 'you'.",
-      "hint": "Hum the tune first, without words."
+      "anchorIndices": [
+        0,
+        2
+      ],
+      "spokenCues": "Nice tuh MEET-yuh",
+      "paceDurationMs": 1800,
+      "acceptedVariants": [
+        "nice to meet ya"
+      ],
+      "hint": "Hit 'Nice' and 'meet' clearly while 'to' stays almost weightless.",
+      "explanation": "A friendly introduction peaks on 'meet' and falls warmly through 'you'."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L2_PRACTICE_Q1",
       "level": 2,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "I'm running late.",
-      "phrase": "I'm running late.",
       "ipa": "/aɪm ˈrʌnɪŋ ˈleɪt/",
-      "flowRule": "Information Focus: the newest, most important word receives the final peak.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'I'm' — the speaker always starts strong",
-        "'running' — the verb beats everything else",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'late' — it's the news, so it gets the last peak"
+      "scenario": "Texting or calling a friend before meeting up",
+      "speedLevel": 0.85,
+      "words": [
+        "I'm",
+        "running",
+        "late."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "'late' — it's the news, so it gets the last peak",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'Late' tells the listener the problem, so the main pitch movement lands there. The verified delivery is: 'late' — it's the news, so it gets the last peak.",
-      "hint": "Ask yourself which word is new information."
+      "anchorIndices": [
+        1,
+        2
+      ],
+      "spokenCues": "Aim RUN-ing LATE",
+      "paceDurationMs": 1800,
+      "acceptedVariants": [
+        "im running late",
+        "i am running late"
+      ],
+      "hint": "Ask which word carries the urgent update and land on it.",
+      "explanation": "'Late' delivers the new information, so it takes the strongest downward beat."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L2_PRACTICE_Q2",
       "level": 2,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "Do you want some help?",
-      "phrase": "Do you want some help?",
       "ipa": "/dʒə wɒnt səm ˈhelp/",
-      "flowRule": "Question Rise: yes/no questions usually end with rising pitch.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "It rises on 'help' because it's a yes/no question",
-        "It falls on 'help', as it would in a plain statement",
-        "It stays level on 'help' with no pitch movement",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "scenario": "Offering a hand to a coworker carrying boxes",
+      "speedLevel": 0.85,
+      "words": [
+        "Do",
+        "you",
+        "want",
+        "some",
+        "help?"
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "It rises on 'help' because it's a yes/no question",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "Yes/no questions typically lift at the end to invite an answer; 'do you' blends into /dʒə/. The verified delivery is: It rises on 'help' because it's a yes/no question.",
-      "hint": "Compare it to 'I want some help.'"
+      "anchorIndices": [
+        2,
+        4
+      ],
+      "spokenCues": "Juh WAHNT-sm HELP?",
+      "paceDurationMs": 2100,
+      "acceptedVariants": [
+        "you want some help",
+        "do ya want some help"
+      ],
+      "hint": "Merge 'Do you' together quickly instead of pausing between them.",
+      "explanation": "Yes/no offers lift upward on the final word while 'do you' blends into one quick beat."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L2_PRACTICE_Q3",
       "level": 2,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "Put it on the table.",
-      "phrase": "Put it on the table.",
       "ipa": "/ˈpʊt‿ɪt‿ɒn ðə ˈteɪbl/",
-      "flowRule": "Consonant-to-Vowel Linking: a final consonant attaches to a following vowel sound.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'the table' — the vowel of 'the' joins the /t/ of 'table'",
-        "'on the' — the two words fuse into a single sound",
-        "'Put it on' — the /t/ slides straight into the vowels"
+      "scenario": "Unpacking groceries at home",
+      "speedLevel": 0.85,
+      "words": [
+        "Put",
+        "it",
+        "on",
+        "the",
+        "table."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "'Put it on' — the /t/ slides straight into the vowels",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "Both 'put' and 'it' end in /t/ before a vowel, so the consonants move onto the next word: pu-ti-ton. The verified delivery is: 'Put it on' — the /t/ slides straight into the vowels.",
-      "hint": "Say 'put it on' slowly, then speed up until it sounds like one word."
+      "anchorIndices": [
+        0,
+        4
+      ],
+      "spokenCues": "Puh-ti-ton thuh TAY-bl",
+      "paceDurationMs": 2100,
+      "acceptedVariants": [
+        "put it on the table"
+      ],
+      "hint": "Let the /t/ in 'put' and 'it' glide straight into the next vowel.",
+      "explanation": "Final consonants attach to following vowels in natural speech, turning three short words into one chain."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L3_PRACTICE_Q1",
       "level": 3,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "I'll call you back.",
-      "phrase": "I'll call you back.",
       "ipa": "/aɪl ˈkɔːl jə ˈbæk/",
-      "flowRule": "Beat Awareness: content words carry the beats; pronouns and contractions stay light.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'call' and 'back' both carry beats, while 'I'll' and 'you' fade",
-        "Only 'I'll' is strong, because it names who is acting",
-        "All four words are equally strong and evenly timed",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "scenario": "Ending a quick phone call before stepping into a meeting",
+      "speedLevel": 0.88,
+      "words": [
+        "I'll",
+        "call",
+        "you",
+        "back."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "'call' and 'back' both carry beats, while 'I'll' and 'you' fade",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'Call' and 'back' are the meaningful words, so they get the beats; 'I'll' and 'you' are weak. The verified delivery is: 'call' and 'back' both carry beats, while 'I'll' and 'you' fade.",
-      "hint": "Tap a finger on each strong beat as you say it."
+      "anchorIndices": [
+        1,
+        3
+      ],
+      "spokenCues": "Ail KAWL-yuh BACK",
+      "paceDurationMs": 1900,
+      "acceptedVariants": [
+        "ill call you back",
+        "i will call you back",
+        "call ya back"
+      ],
+      "hint": "Tap only two beats—on 'call' and 'back'—and breeze past 'you'.",
+      "explanation": "Phrasal verbs like 'call back' carry the sentence rhythm while pronouns shrink between them."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L3_PRACTICE_Q2",
       "level": 3,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "Where's the bathroom?",
-      "phrase": "Where's the bathroom?",
       "ipa": "/ˈweəz ðə ˈbɑːθruːm/",
-      "flowRule": "WH-Falling: question-word questions normally end with a falling tune.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "It falls on 'bath-' and keeps falling, since it's a WH-question",
-        "It rises sharply at the very end, like a yes/no question",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "It stays flat until the last syllable"
+      "scenario": "Asking staff inside a restaurant or airport",
+      "speedLevel": 0.88,
+      "words": [
+        "Where's",
+        "the",
+        "bathroom?"
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "It falls on 'bath-' and keeps falling, since it's a WH-question",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "Questions beginning with a question word usually fall; 'where's the' is tucked into a quick weak opening. The verified delivery is: It falls on 'bath-' and keeps falling, since it's a WH-question.",
-      "hint": "Think about whether the question can be answered with yes or no."
+      "anchorIndices": [
+        0,
+        2
+      ],
+      "spokenCues": "Wehrz-thuh BATH-room?",
+      "paceDurationMs": 1850,
+      "acceptedVariants": [
+        "where is the bathroom",
+        "wheres the bathroom"
+      ],
+      "hint": "Remember WH-questions usually glide down at the end, not up.",
+      "explanation": "Question-word questions drop in pitch on the main noun instead of rising like yes/no questions."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L3_PRACTICE_Q3",
       "level": 3,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "Let's go home.",
-      "phrase": "Let's go home.",
-      "ipa": "/lets ˈɡəʊ ˈhəʊm/",
-      "flowRule": "Falling Finish: the last stressed word of a statement is longest and lowest.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'home' is cut short and sharp, going up",
-        "'home' is the lowest, longest note of the phrase",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'go' is stretched while 'home' is whispered"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "Let's grab some lunch.",
+      "ipa": "/lets ˈɡræb səm ˈlʌntʃ/",
+      "scenario": "Inviting a colleague around noon",
+      "speedLevel": 0.88,
+      "words": [
+        "Let's",
+        "grab",
+        "some",
+        "lunch."
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "'home' is the lowest, longest note of the phrase",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "Statements of a decision settle on a long, low final word; 'let's' is only a light lead-in. The verified delivery is: 'home' is the lowest, longest note of the phrase.",
-      "hint": "Feel where your voice is lowest."
+      "anchorIndices": [
+        1,
+        3
+      ],
+      "spokenCues": "Lets GRAB-sm LUNCH",
+      "paceDurationMs": 1950,
+      "acceptedVariants": [
+        "lets grab some lunch",
+        "let us grab some lunch"
+      ],
+      "hint": "Keep 'Let's' and 'some' short so 'grab' and 'lunch' stand out.",
+      "explanation": "Content words ('grab', 'lunch') carry the energy while 'some' reduces to a fast schwa."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L4_PRACTICE_Q1",
       "level": 4,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "Thank you so much.",
-      "phrase": "Thank you so much.",
       "ipa": "/ˈθæŋk jʊ səʊ ˈmʌtʃ/",
-      "flowRule": "Emphasis for Feeling: intensifiers like 'so' and 'much' carry expressive length.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "On 'you', which is the loudest and highest word",
-        "On 'so' and 'much', which are stretched and stressed",
-        "On 'thank' only, with the rest almost mumbled away"
+      "scenario": "Thanking someone who helped with your luggage",
+      "speedLevel": 0.9,
+      "words": [
+        "Thank",
+        "you",
+        "so",
+        "much."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "On 'so' and 'much', which are stretched and stressed",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "Warm thanks stretches 'so much' to add feeling, while 'thank you' links smoothly into one unit. The verified delivery is: On 'so' and 'much', which are stretched and stressed.",
-      "hint": "Listen for the word that feels longer."
+      "anchorIndices": [
+        0,
+        3
+      ],
+      "spokenCues": "THANG-kyuh soh MUCH",
+      "paceDurationMs": 1950,
+      "acceptedVariants": [
+        "thank you so much",
+        "thanks so much"
+      ],
+      "hint": "Put extra warmth and length on 'so much' at the finish.",
+      "explanation": "Stretching intensifiers like 'so much' makes gratitude sound genuine rather than clipped."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L4_PRACTICE_Q2",
       "level": 4,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "I love this song.",
-      "phrase": "I love this song.",
-      "ipa": "/aɪ ˈlʌv ðɪs ˈsɒŋ/",
-      "flowRule": "Content Word Beats: nouns and main verbs take the beats in short sentences.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'love' and 'this'",
-        "'love' and 'song'",
-        "'I' and 'this'"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "What time does it start?",
+      "ipa": "/wɒt ˈtaɪm dəz‿ɪt ˈstɑːt/",
+      "scenario": "Checking a workshop or movie schedule",
+      "speedLevel": 0.9,
+      "words": [
+        "What",
+        "time",
+        "does",
+        "it",
+        "start?"
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "'love' and 'song'",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'Love' and 'song' are the content words, so they get the beats; 'I' and 'this' stay light. The verified delivery is: 'love' and 'song'.",
-      "hint": "Which words carry the meaning?"
+      "anchorIndices": [
+        1,
+        4
+      ],
+      "spokenCues": "Wuht TIME duh-zit START?",
+      "paceDurationMs": 2150,
+      "acceptedVariants": [
+        "what time does it start"
+      ],
+      "hint": "Hear how 'does it' shrinks into a smooth link in the middle.",
+      "explanation": "Auxiliary verbs and pronouns ('does it') speed up between stressed nouns and main verbs."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L4_PRACTICE_Q3",
       "level": 4,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "We're almost there.",
-      "phrase": "We're almost there.",
       "ipa": "/wɪər ˈɔːlməʊst ˈðeə/",
-      "flowRule": "Information Focus: the word that completes the message receives the peak.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'we're' — it names the speaker",
-        "'almost' — it's the longest word",
-        "'there' — the goal of the sentence",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "scenario": "Walking with friends toward a train station",
+      "speedLevel": 0.9,
+      "words": [
+        "We're",
+        "almost",
+        "there."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "'there' — the goal of the sentence",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "The message is about arriving, so 'there' takes the main peak; 'we're' shrinks to one syllable. The verified delivery is: 'there' — the goal of the sentence.",
-      "hint": "Ask what news the speaker is sharing."
+      "anchorIndices": [
+        1,
+        2
+      ],
+      "spokenCues": "Weer AWL-mohst THEHR",
+      "paceDurationMs": 1850,
+      "acceptedVariants": [
+        "were almost there",
+        "we are almost there"
+      ],
+      "hint": "Keep 'We're' compact and put the steady finish on 'there'.",
+      "explanation": "The final adverb 'there' completes the update and carries the falling tone."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L5_PRACTICE_Q1",
       "level": 5,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "Take a seat.",
-      "phrase": "Take a seat.",
-      "ipa": "/ˈteɪk ə ˈsiːt/",
-      "flowRule": "Weak Articles: 'a' is reduced to /ə/ and attached to its neighbor.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "Two: 'take' and 'seat', with 'a' reduced to /ə/",
-        "Three: one tap for each word, including the 'a'",
-        "One: only 'seat' gets a beat, and nothing else does"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "Take a seat right here.",
+      "ipa": "/ˈteɪk‿ə ˈsiːt raɪt ˈhɪə/",
+      "scenario": "Welcoming a guest into a meeting room",
+      "speedLevel": 0.9,
+      "words": [
+        "Take",
+        "a",
+        "seat",
+        "right",
+        "here."
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "Two: 'take' and 'seat', with 'a' reduced to /ə/",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'A' is a weak article spoken as /ə/ and links 'take a' together; two beats are left. The verified delivery is: Two: 'take' and 'seat', with 'a' reduced to /ə/.",
-      "hint": "Count the taps you make with your hand."
+      "anchorIndices": [
+        0,
+        2,
+        4
+      ],
+      "spokenCues": "Tay-kuh SEET rait HEER",
+      "paceDurationMs": 2200,
+      "acceptedVariants": [
+        "take a seat right here"
+      ],
+      "hint": "Don't separate 'a'—let it ride straight off the /k/ in 'Take'.",
+      "explanation": "Weak articles like 'a' reduce to /ə/ and attach to the preceding consonant."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L5_PRACTICE_Q2",
       "level": 5,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "Is it cold outside?",
-      "phrase": "Is it cold outside?",
-      "ipa": "/ɪz ɪt ˈkəʊld ˈaʊtsaɪd/",
-      "flowRule": "Question Rise: yes/no questions climb toward the final stressed syllable.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "On 'cold', and then it drops at the end",
-        "On the last word 'outside'",
-        "On 'is', the first word",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "ipa": "/ˈɪz‿ɪt ˈkəʊld aʊtˈsaɪd/",
+      "scenario": "Checking the weather before leaving the house",
+      "speedLevel": 0.9,
+      "words": [
+        "Is",
+        "it",
+        "cold",
+        "outside?"
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "On the last word 'outside'",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "Yes/no questions rise toward the end; the final stress falls on 'side' and the pitch lifts there. The verified delivery is: On the last word 'outside'.",
-      "hint": "Follow the question tune to the last syllable."
+      "anchorIndices": [
+        2,
+        3
+      ],
+      "spokenCues": "Iz-it KOHLD out-SIDE?",
+      "paceDurationMs": 2000,
+      "acceptedVariants": [
+        "is it cold outside"
+      ],
+      "hint": "Follow the upward question lift right through the end of 'outside'.",
+      "explanation": "Yes/no questions keep auxiliary openings light and climb on the final stressed syllable."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L5_PRACTICE_Q3",
       "level": 5,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "Wait for me here.",
-      "phrase": "Wait for me here.",
-      "ipa": "/ˈweɪt fə mi ˈhɪə/",
-      "flowRule": "Weak Function Words: 'for' and object pronouns are reduced between beats.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'wait' and 'here' — they must be mumbled",
-        "'for' and 'me' — squeezed in the middle",
-        "All words are light, except 'for'"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "Wait for me by the door.",
+      "ipa": "/ˈweɪt fə mi baɪ ðə ˈdɔː/",
+      "scenario": "Coordinating with a friend in a crowded lobby",
+      "speedLevel": 0.9,
+      "words": [
+        "Wait",
+        "for",
+        "me",
+        "by",
+        "the",
+        "door."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "'for' and 'me' — squeezed in the middle",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'For' becomes /fə/ and 'me' is short, letting 'wait' and 'here' carry the beats. The verified delivery is: 'for' and 'me' — squeezed in the middle.",
-      "hint": "Listen to the middle of the phrase."
+      "anchorIndices": [
+        0,
+        5
+      ],
+      "spokenCues": "WAIT fuh-mee bai-thuh DOR",
+      "paceDurationMs": 2250,
+      "acceptedVariants": [
+        "wait for me by the door"
+      ],
+      "hint": "Let 'for me by the' skim lightly between the two strong words.",
+      "explanation": "Prepositions and articles squeeze between beats so the listener catches 'Wait' and 'door' instantly."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L6_PRACTICE_Q1",
       "level": 6,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "He called me yesterday.",
-      "phrase": "He called me yesterday.",
       "ipa": "/hiː ˈkɔːld mi ˈjestədeɪ/",
-      "flowRule": "Word Stress Peak: a long word peaks on its stressed syllable, then falls.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'called' — the verb is always the highest",
-        "'yesterday' — the time detail ends the statement",
-        "'me' — the person receiving the call"
+      "scenario": "Updating a teammate about a client",
+      "speedLevel": 0.92,
+      "words": [
+        "He",
+        "called",
+        "me",
+        "yesterday."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "'yesterday' — the time detail ends the statement",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'Yesterday' is the last content word, so the pitch peaks on its first syllable and falls through the rest. The verified delivery is: 'yesterday' — the time detail ends the statement.",
-      "hint": "Notice that 'called me' sounds joined."
+      "anchorIndices": [
+        1,
+        3
+      ],
+      "spokenCues": "Hee KAWLD-mee YES-ter-day",
+      "paceDurationMs": 2100,
+      "acceptedVariants": [
+        "he called me yesterday"
+      ],
+      "hint": "Notice how the pitch drops after the first syllable of 'yesterday'.",
+      "explanation": "Multi-syllable time words peak on their primary stressed syllable and step down naturally."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L6_PRACTICE_Q2",
       "level": 6,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "The bus is here.",
-      "phrase": "The bus is here.",
-      "ipa": "/ðə ˈbʌs ɪz ˈhɪə/",
-      "flowRule": "Weak Function Words: articles and 'is' are reduced beside nouns and adverbs.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'the' and 'is'",
-        "'bus' and 'here'",
-        "'the' and 'here'",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "Can you open the window?",
+      "ipa": "/kən jʊ ˈəʊpən ðə ˈwɪndəʊ/",
+      "scenario": "Asking someone across a warm room",
+      "speedLevel": 0.92,
+      "words": [
+        "Can",
+        "you",
+        "open",
+        "the",
+        "window?"
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "'the' and 'is'",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'The' (/ðə/) and 'is' (/ɪz/) are grammar words and stay light beside 'bus' and 'here'. The verified delivery is: 'the' and 'is'.",
-      "hint": "Say it again and tap only the strong words."
+      "anchorIndices": [
+        2,
+        4
+      ],
+      "spokenCues": "Kn-yuh OH-puhn thuh WIN-doh?",
+      "paceDurationMs": 2250,
+      "acceptedVariants": [
+        "can you open the window",
+        "can ya open the window"
+      ],
+      "hint": "Don't shout 'CAN'—in polite requests it shrinks to a soft 'kn'.",
+      "explanation": "Polite 'can you' requests weaken the modal verb so the action and object sound friendly."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L6_PRACTICE_Q3",
       "level": 6,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "Can you open the window?",
-      "phrase": "Can you open the window?",
-      "ipa": "/kən jʊ ˈəʊpən ðə ˈwɪndəʊ/",
-      "flowRule": "Weak Form of 'can': in questions 'can' is usually /kən/.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "It is dropped completely",
-        "It is fully stressed as /kæn/ and heard clearly",
-        "It shrinks to /kən/ and is barely heard"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "The bus is already here.",
+      "ipa": "/ðə ˈbʌs‿ɪz ɔːlˈredi ˈhɪə/",
+      "scenario": "Hurrying to catch morning transit",
+      "speedLevel": 0.92,
+      "words": [
+        "The",
+        "bus",
+        "is",
+        "already",
+        "here."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "It shrinks to /kən/ and is barely heard",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "In a polite request 'can' is a weak form /kən/, leaving 'open' and 'window' as the beats. The verified delivery is: It shrinks to /kən/ and is barely heard.",
-      "hint": "Listen to the first word very carefully."
+      "anchorIndices": [
+        1,
+        3,
+        4
+      ],
+      "spokenCues": "Thuh BUS-iz awl-RED-ee HEER",
+      "paceDurationMs": 2200,
+      "acceptedVariants": [
+        "the bus is already here"
+      ],
+      "hint": "Keep 'The' and 'is' tucked lightly against 'bus'.",
+      "explanation": "Articles and linking 'is' attach smoothly to the subject noun."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L7_PRACTICE_Q1",
       "level": 7,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "I'd like a coffee, please.",
-      "phrase": "I'd like a coffee, please.",
-      "ipa": "/aɪd ˈlaɪk ə ˈkɒfi pliːz/",
-      "flowRule": "Phrase Boundary: a comma usually signals a small pause between meaningful chunks.",
-      "speedLevel": 0.85,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "After 'I'd', before 'like'",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "After 'like', before 'a'",
-        "After 'coffee', before 'please'"
+      "ipa": "/aɪd ˈlaɪk‿ə ˈkɒfi | pliːz/",
+      "scenario": "Ordering at a busy coffee counter",
+      "speedLevel": 0.94,
+      "words": [
+        "I'd",
+        "like",
+        "a",
+        "coffee,",
+        "please."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "After 'coffee', before 'please'",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "The comma marks a short break after 'coffee', so 'please' becomes a separate polite chunk. The verified delivery is: After 'coffee', before 'please'.",
-      "hint": "Listen for the comma in the sentence."
+      "anchorIndices": [
+        1,
+        3,
+        4
+      ],
+      "spokenCues": "Aid LAI-kuh KAW-fee, pleez",
+      "paceDurationMs": 2300,
+      "acceptedVariants": [
+        "id like a coffee please",
+        "i would like a coffee please"
+      ],
+      "hint": "Hear the tiny natural pause right at the comma before 'please'.",
+      "explanation": "A brief phrase break before 'please' makes polite requests crisp and natural."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L7_PRACTICE_Q2",
       "level": 7,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "It's a long way.",
-      "phrase": "It's a long way.",
-      "ipa": "/ɪts ə ˈlɒŋ ˈweɪ/",
-      "flowRule": "Stress Groups: a quick lead-in leads to the stressed words that carry the message.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'way' alone — one word only",
-        "'It's a' — the opening sets the message",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'long way' — two strong beats together"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "Sorry I'm late for the meeting.",
+      "ipa": "/ˈsɒri aɪm ˈleɪt fə ðə ˈmiːtɪŋ/",
+      "scenario": "Stepping quietly into a team call or room",
+      "speedLevel": 0.94,
+      "words": [
+        "Sorry",
+        "I'm",
+        "late",
+        "for",
+        "the",
+        "meeting."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "'long way' — two strong beats together",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'It's a' is a quick lead-in; 'long' and 'way' share the stress and finish the phrase. The verified delivery is: 'long way' — two strong beats together.",
-      "hint": "Listen for the two slowest words."
+      "anchorIndices": [
+        0,
+        2,
+        5
+      ],
+      "spokenCues": "SAW-ree aim LATE fer-thuh MEE-ting",
+      "paceDurationMs": 2450,
+      "acceptedVariants": [
+        "sorry im late for the meeting",
+        "sorry i am late for the meeting"
+      ],
+      "hint": "Keep 'for the' smooth and quiet so 'late' and 'meeting' stand out.",
+      "explanation": "English stress timing keeps strong beats steady by squeezing function words between them."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L7_PRACTICE_Q3",
       "level": 7,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "Sorry I'm late.",
-      "phrase": "Sorry I'm late.",
-      "ipa": "/ˈsɒri aɪm ˈleɪt/",
-      "flowRule": "Beat Awareness: a short function word can slide between two beats without adding one.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Three equal beats: sorry, I'm and late all share the stress",
-        "One flat beat, with all three words at the same strength",
-        "Two beats: 'sorry' and 'late', with 'I'm' squeezed between",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "It's a long way from here.",
+      "ipa": "/ɪts‿ə ˈlɒŋ ˈweɪ frəm ˈhɪə/",
+      "scenario": "Explaining walking distance to a visitor",
+      "speedLevel": 0.94,
+      "words": [
+        "It's",
+        "a",
+        "long",
+        "way",
+        "from",
+        "here."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "Two beats: 'sorry' and 'late', with 'I'm' squeezed between",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'Sorry' and 'late' carry beats; 'I'm' is squeezed tight between them. The verified delivery is: Two beats: 'sorry' and 'late', with 'I'm' squeezed between.",
-      "hint": "Clap twice while you say it."
+      "anchorIndices": [
+        2,
+        3,
+        5
+      ],
+      "spokenCues": "It-suh LAWNG WAY fruhm HEER",
+      "paceDurationMs": 2250,
+      "acceptedVariants": [
+        "its a long way from here",
+        "it is a long way from here"
+      ],
+      "hint": "Notice how 'It's a' behaves like one quick pickup syllable.",
+      "explanation": "Weak lead-ins ('It's a') and prepositions ('from') frame the stressed words clearly."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L8_PRACTICE_Q1",
       "level": 8,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "I'm not sure yet.",
-      "phrase": "I'm not sure yet.",
-      "ipa": "/aɪm ˈnɒt ˈʃɔː ˈjet/",
-      "flowRule": "Emphasis for Attitude: stress on negatives signals hesitation.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'not' — it's stressed and stretched",
-        "'I'm' — it shows who is speaking",
-        "'yet' — it always takes the last stress",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "I'm not quite sure yet.",
+      "ipa": "/aɪm ˈnɒt kwaɪt ˈʃɔː jet/",
+      "scenario": "Giving a careful answer when asked about weekend plans",
+      "speedLevel": 0.95,
+      "words": [
+        "I'm",
+        "not",
+        "quite",
+        "sure",
+        "yet."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "'not' — it's stressed and stretched",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "Stressing 'not' and 'sure' signals doubt, while the soft 'yet' closes the phrase. The verified delivery is: 'not' — it's stressed and stretched.",
-      "hint": "Think about why the speaker says it this way."
+      "anchorIndices": [
+        1,
+        3
+      ],
+      "spokenCues": "Aim NAHT kwait SHOR yet",
+      "paceDurationMs": 2200,
+      "acceptedVariants": [
+        "im not quite sure yet",
+        "i am not quite sure yet"
+      ],
+      "hint": "Let 'not' and 'sure' carry your thoughtful hesitation.",
+      "explanation": "Stressing negative and certainty words communicates attitude clearly to the listener."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L8_PRACTICE_Q2",
       "level": 8,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "Turn left at the lights.",
-      "phrase": "Turn left at the lights.",
-      "ipa": "/ˈtɜːn ˈleft ət ðə ˈlaɪts/",
-      "flowRule": "Weak Prepositions: short prepositions use the schwa between stressed words.",
-      "speedLevel": 0.85,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'at' → /ət/",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'left' → /lɪft/",
-        "'turn' → /tən/"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "Turn left at the traffic lights.",
+      "ipa": "/ˈtɜːn ˈleft ət ðə ˈtræfɪk laɪts/",
+      "scenario": "Giving street directions to a driver",
+      "speedLevel": 0.95,
+      "words": [
+        "Turn",
+        "left",
+        "at",
+        "the",
+        "traffic",
+        "lights."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "'at' → /ət/",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'At' is a preposition between two beats, so it shrinks to /ət/. The verified delivery is: 'at' → /ət/.",
-      "hint": "Listen to the little word in the middle."
+      "anchorIndices": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "spokenCues": "TURN LEFT uht-thuh TRAF-ik LAITS",
+      "paceDurationMs": 2450,
+      "acceptedVariants": [
+        "turn left at the traffic lights"
+      ],
+      "hint": "Make sure 'Turn left' and 'traffic lights' stay crisp while 'at the' flies past.",
+      "explanation": "In directions, action + landmark words stay clear while prepositions reduce to schwa."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L8_PRACTICE_Q3",
       "level": 8,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "That sounds great!",
-      "phrase": "That sounds great!",
-      "ipa": "/ðæt ˈsaʊndz ˈɡreɪt/",
-      "flowRule": "Expressive Emphasis: enthusiasm shows in a wider pitch range on the key word.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Quiet and short, to sound polite and reserved",
-        "At exactly the same pitch as 'that', with no movement",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "Higher and stretched, to show enthusiasm"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "That sounds like a great idea!",
+      "ipa": "/ðæt ˈsaʊndz laɪk‿ə ˈɡreɪt aɪˈdɪə/",
+      "scenario": "Reacting enthusiastically to a friend's plan",
+      "speedLevel": 0.95,
+      "words": [
+        "That",
+        "sounds",
+        "like",
+        "a",
+        "great",
+        "idea!"
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "Higher and stretched, to show enthusiasm",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "A positive reaction stretches and lifts the final word, which shows genuine interest. The verified delivery is: Higher and stretched, to show enthusiasm.",
-      "hint": "Try saying it as if you really mean it."
+      "anchorIndices": [
+        1,
+        4,
+        5
+      ],
+      "spokenCues": "That SAUNDZ lai-kuh GRAYT ai-DEE-uh!",
+      "paceDurationMs": 2400,
+      "acceptedVariants": [
+        "that sounds like a great idea",
+        "sounds like a great idea"
+      ],
+      "hint": "Give 'great' and 'idea' extra brightness so it sounds genuinely excited.",
+      "explanation": "Wider pitch movement on adjectives and nouns conveys natural enthusiasm."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L9_PRACTICE_Q1",
       "level": 9,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "I left my keys on the kitchen counter.",
-      "phrase": "I left my keys on the kitchen counter.",
-      "ipa": "/aɪ ˈleft maɪ ˈkiːz ɒn ðə ˈkɪtʃɪn ˈkaʊntə/",
-      "flowRule": "Phrase Chunking: group words into meaningful chunks instead of speaking word by word.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "I left / my keys on the / kitchen counter",
-        "I / left my keys on / the kitchen counter",
-        "I left my keys / on the kitchen counter",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "ipa": "/aɪ ˈleft maɪ ˈkiːz | ɒn ðə ˈkɪtʃɪn ˈkaʊntə/",
+      "scenario": "Helping someone find misplaced keys at home",
+      "speedLevel": 0.98,
+      "words": [
+        "I",
+        "left",
+        "my",
+        "keys",
+        "on",
+        "the",
+        "kitchen",
+        "counter."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "I left my keys / on the kitchen counter",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "The sentence has two meaningful chunks: what happened, then where; splitting inside a chunk sounds broken. The verified delivery is: I left my keys / on the kitchen counter.",
-      "hint": "Try to hear where the speaker takes a tiny breath."
+      "anchorIndices": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "spokenCues": "Ai LEFT mai KEEZ | awn-thuh KICH-n KOWN-ter",
+      "paceDurationMs": 2700,
+      "acceptedVariants": [
+        "i left my keys on the kitchen counter"
+      ],
+      "hint": "Keep 'on the' light as you move into 'kitchen counter'.",
+      "explanation": "Grouping long sentences into meaningful chunks makes your speech sound fluid and natural."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L9_PRACTICE_Q2",
       "level": 9,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "Do you think we could meet a bit earlier?",
-      "phrase": "Do you think we could meet a bit earlier?",
-      "ipa": "/də jə ˈθɪŋk wi kəd ˈmiːt ə bɪ‿ˈtɜːliə/",
-      "flowRule": "Consonant-to-Vowel Linking: a final consonant slides onto the next vowel inside a longer question.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "The /t/ of 'bit' moves onto 'earlier', so it sounds like 'bi-tear-lier'",
-        "A small pause after 'bit' keeps its /t/ crisp and separate",
-        "'a' and 'bit' fuse into one syllable, sounding like /æbɪt/"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "Could we meet a bit earlier?",
+      "ipa": "/kəd wi ˈmiːt‿ə bɪ‿ˈtɜːliə/",
+      "scenario": "Rescheduling a morning catch-up",
+      "speedLevel": 0.98,
+      "words": [
+        "Could",
+        "we",
+        "meet",
+        "a",
+        "bit",
+        "earlier?"
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "The /t/ of 'bit' moves onto 'earlier', so it sounds like 'bi-tear-lier'",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "'Bit' ends in a consonant and 'earlier' begins with a vowel, so the /t/ rolls forward into the next word. The verified delivery is: The /t/ of 'bit' moves onto 'earlier', so it sounds like 'bi-tear-lier'.",
-      "hint": "Say 'bit earlier' quickly five times."
+      "anchorIndices": [
+        2,
+        5
+      ],
+      "spokenCues": "Kud-wee MEE-tuh bi-TER-lee-er?",
+      "paceDurationMs": 2350,
+      "acceptedVariants": [
+        "could we meet a bit earlier"
+      ],
+      "hint": "Say 'bit earlier' like one flowing unit without stopping on the /t/.",
+      "explanation": "Consonant-to-vowel linking carries /t/ smoothly into the start of the next word."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L9_PRACTICE_Q3",
       "level": 9,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "My sister's flight lands at half past six.",
-      "phrase": "My sister's flight lands at half past six.",
       "ipa": "/maɪ ˈsɪstəz ˈflaɪt ˈlændz ət ˈhɑːf pɑːst ˈsɪks/",
-      "flowRule": "Information Focus: the final key detail in a travel update takes the main peak.",
-      "speedLevel": 0.85,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "'sister's' — the person comes first",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "'flight' — it's the subject of the sentence",
-        "'six' — the time is the news the listener needs"
+      "scenario": "Sharing airport pickup details",
+      "speedLevel": 0.98,
+      "words": [
+        "My",
+        "sister's",
+        "flight",
+        "lands",
+        "at",
+        "half",
+        "past",
+        "six."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "'six' — the time is the news the listener needs",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "The time is the key detail, so the pitch peaks on 'six'; 'at' is weakened to /ət/ and 'past' is light. The verified delivery is: 'six' — the time is the news the listener needs.",
-      "hint": "Ask which piece of information the listener will write down."
+      "anchorIndices": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "spokenCues": "Mai SIS-terz FLAIT LANDZ uht-HAF pahst SIKS",
+      "paceDurationMs": 2800,
+      "acceptedVariants": [
+        "my sisters flight lands at half past six"
+      ],
+      "hint": "The time ('six') is the key detail—let your pitch peak and settle there.",
+      "explanation": "In schedule updates, the exact time at the end carries the clearest nuclear stress."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L10_PRACTICE_Q1",
       "level": 10,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "Honestly, I'd rather stay in tonight.",
-      "phrase": "Honestly, I'd rather stay in tonight.",
-      "ipa": "/ˈɒnɪstli aɪd ˈrɑːðə ˈsteɪ‿ɪn təˈnaɪt/",
-      "flowRule": "Phrase Boundary: openers like 'honestly' are separated from the main clause by a short break.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "After 'stay', because the verb must stand on its own",
-        "After 'I'd', so 'rather stay in tonight' is one piece",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "After 'Honestly', and then the rest flows"
+      "ipa": "/ˈɒnɪstli | aɪd ˈrɑːðə ˈsteɪ‿ɪn təˈnaɪt/",
+      "scenario": "Politely turning down late-night plans",
+      "speedLevel": 1.0,
+      "words": [
+        "Honestly,",
+        "I'd",
+        "rather",
+        "stay",
+        "in",
+        "tonight."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "After 'Honestly', and then the rest flows",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "A discourse opener like 'honestly' sits in its own chunk; 'stay in' links and 'tonight' closes the thought. The verified delivery is: After 'Honestly', and then the rest flows.",
-      "hint": "Listen for the comma after the opening word."
+      "anchorIndices": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "spokenCues": "AH-nist-lee | aid RATH-er STAY-in tuh-NAIT",
+      "paceDurationMs": 2650,
+      "acceptedVariants": [
+        "honestly id rather stay in tonight",
+        "honestly i would rather stay in tonight"
+      ],
+      "hint": "Separate 'Honestly' cleanly, then glide straight through the rest.",
+      "explanation": "Discourse openers sit in their own short chunk before the main clause flows together."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L10_PRACTICE_Q2",
       "level": 10,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
-      "targetPhrase": "She said the train would be delayed, but it arrived on time.",
-      "phrase": "She said the train would be delayed, but it arrived on time.",
-      "ipa": "/ʃi ˈsed ðə ˈtreɪn wəd bi dɪˈleɪd | bət ɪt əˈraɪvd ɒn ˈtaɪm/",
-      "flowRule": "Clause Boundaries: pause at the point where two ideas meet, not inside them.",
-      "speedLevel": 0.8,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "After 'delayed', before 'but'",
-        "After 'said', before 'the train'",
-        "After 'arrived', before 'on time'",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak"
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
+      "targetPhrase": "The train was delayed, but it arrived on time.",
+      "ipa": "/ðə ˈtreɪn wəz dɪˈleɪd | bət‿ɪt‿əˈraɪvd ɒn ˈtaɪm/",
+      "scenario": "Telling a coworker how your commute went",
+      "speedLevel": 1.0,
+      "words": [
+        "The",
+        "train",
+        "was",
+        "delayed,",
+        "but",
+        "it",
+        "arrived",
+        "on",
+        "time."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "After 'delayed', before 'but'",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "The two clauses are separated by a break at 'but', where the contrast turns; each clause flows on its own. The verified delivery is: After 'delayed', before 'but'.",
-      "hint": "Find the word that changes the direction of the story."
+      "anchorIndices": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "spokenCues": "Thuh TRAYN wuhz di-LAYD | buh-tit uh-RAIVD awn TAIM",
+      "paceDurationMs": 3000,
+      "acceptedVariants": [
+        "the train was delayed but it arrived on time"
+      ],
+      "hint": "Hear the brief contrast pause after 'delayed' before 'but it arrived'.",
+      "explanation": "Pausing at clause boundaries keeps two-part stories crystal clear at fast native speed."
     },
     {
       "id": "ELT_ACCENTSHADOWING_L10_PRACTICE_Q3",
       "level": 10,
+      "cefr": "A2",
+      "difficulty": 1,
       "phase": "practice",
+      "instruction": "Shadow along with the sweep bar, then repeat from memory when light words fade.",
       "targetPhrase": "Would you mind turning the volume down a little?",
-      "phrase": "Would you mind turning the volume down a little?",
-      "ipa": "/wʊdʒə ˈmaɪnd ˈtɜːnɪŋ ðə ˈvɒljuːm ˈdaʊn ə ˈlɪtl/",
-      "flowRule": "Sound Blending: /d/ + /j/ often merges into /dʒ/ across word boundaries.",
-      "speedLevel": 0.75,
-      "question": "Analyze the prosodic cadence and pitch contour of this phrase:",
-      "prompt": "Which prosodic description accurately characterizes this spoken delivery?",
-      "options": [
-        "Both words are said separately, each with full stress",
-        "The /d/ and /j/ merge into /dʒ/, so it sounds like 'wouldja'",
-        "Every syllable receives identical pitch and duration without a nuclear prominence peak",
-        "The /d/ vanishes and 'you' keeps its full vowel /juː/"
+      "ipa": "/wʊdʒə ˈmaɪnd ˈtɜːnɪŋ ðə ˈvɒljuːm ˈdaʊn‿ə ˈlɪtl/",
+      "scenario": "Making a polite request in a shared workspace",
+      "speedLevel": 1.0,
+      "words": [
+        "Would",
+        "you",
+        "mind",
+        "turning",
+        "the",
+        "volume",
+        "down",
+        "a",
+        "little?"
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "The /d/ and /j/ merge into /dʒ/, so it sounds like 'wouldja'",
-      "instruction": "Listen to the native cadence and identify the nuclear stress and pitch contour.",
-      "explanation": "When /d/ meets /j/, the two sounds blend into /dʒ/ in relaxed speech. The verified delivery is: The /d/ and /j/ merge into /dʒ/, so it sounds like 'wouldja'.",
-      "hint": "Say 'would you' fast and listen to the middle sound."
+      "anchorIndices": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "spokenCues": "Wuh-juh MAIND TUR-ning thuh VAWL-yoom DOWN-uh li-tl?",
+      "paceDurationMs": 3100,
+      "acceptedVariants": [
+        "would you mind turning the volume down a little",
+        "would ya mind turning the volume down a little"
+      ],
+      "hint": "Let 'Would' and 'you' merge into 'wuh-juh' without a hard /d/ stop.",
+      "explanation": "Across word boundaries, /d/ + /j/ naturally merges into /dʒ/ in relaxed fluent English."
     }
   ]
 }

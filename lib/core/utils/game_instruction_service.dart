@@ -256,28 +256,29 @@ class GameInstructionService {
       title: "Speed Spelling",
       icon: Icons.bolt_rounded,
       objective:
-          "Listen to the word carefully, then tap the floating letters to spell it out. Spelling correctly helps you write with confidence in everyday life!",
+          "Listen to the word and read the sentence clue, then spell it fast on the keypad. Double letters aren't given away, so trust your memory!",
       rules: [
         "Listen to the spoken word",
-        "You have 30 seconds to answer",
-        "Tap the letters in the correct order",
+        "Beat the countdown pace bar",
+        "Spell cleanly on the reusable keypad",
       ],
       actionText: "Start Spelling",
-      tip: "If you missed the word, tap the replay button to hear it again!",
+      tip:
+          "Use 0.7x slow playback if you missed a vowel sound, or tap a filled slot to fix a slip!",
     ),
     GameSubtype.idiomMatch: GameBriefing(
       title: "Idiom Match",
       icon: Icons.lightbulb_rounded,
       objective:
-          "Match each idiom with what it actually means in daily conversation.",
+          "Read the situation, link the two halves of the matching idiom before time runs out, then say it aloud.",
       rules: [
-        "Read the sentence and context",
-        "Choose the idiom that fits best",
-        "Say it aloud to practice speaking",
+        "Read the situation clue carefully",
+        "Connect the opening and closing halves",
+        "Say the full idiom aloud to lock it in",
       ],
-      actionText: "Match Idiom",
+      actionText: "Start Rush",
       tip:
-          "Idioms aren't literal. Focus on what the speaker is really trying to express!",
+          "Watch out for look-alike halves! Picture the real situation instead of translating word by word.",
     ),
     GameSubtype.minimalPairs: GameBriefing(
       title: "Minimal Pairs",
@@ -1519,28 +1520,32 @@ class GameInstructionService {
     // 9. Elite Mastery
     GameSubtype.storyBuilder: GameBriefing(
       title: "Story Builder",
-      icon: Icons.reorder_rounded,
+      icon: Icons.auto_stories_rounded,
       objective:
-          "Arrange the scrambled sentences into the correct logical order to master paragraph cohesion Mastering this skill ensures your written communication is clear, professional, and effective.",
+          "Stitch scrambled story cards into one smooth narrative under the clock, then read your finished story aloud. Mastering flow and transitions makes your everyday and workplace English clear and natural.",
       rules: [
-        "Identify the starting sentence",
-        "Look for logical transitions",
-        "Build a cohesive paragraph",
+        "Spot the opening scene first",
+        "Follow pronouns and time clues",
+        "Lock your story and read it aloud",
       ],
       actionText: "Build Story",
       tip:
-          "Look for transition words like 'However' or 'Therefore' to link sentences!",
+          "Watch how nouns turn into pronouns (like 'the kettle' -> 'it') and check time cues before locking!",
     ),
 
     GameSubtype.accentShadowing: GameBriefing(
       title: "Accent Shadowing",
       icon: Icons.record_voice_over_rounded,
       objective:
-          "Speak clearly to match the exact accent and rhythm of the speaker. Mastering pronunciation ensures your spoken English sounds clear and natural.",
-      rules: ["Listen to the example", "Record your voice", "Match the accent"],
+          "Catch the speaker's natural rhythm and shadow the full phrase out loud before time runs out. Matching flow and timing makes your English sound effortless.",
+      rules: [
+        "Listen to the native cue",
+        "Shadow aloud to fill the fluency ring",
+        "Chain clean clears for streak multipliers",
+      ],
       actionText: "Start Shadowing",
       tip:
-          "Pay close attention to which syllables are stressed—it makes a huge difference!",
+          "Don't stop between words—keep your breath moving and let small words glide lightly!",
     ),
   };
 

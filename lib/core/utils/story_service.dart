@@ -247,13 +247,13 @@ class StoryServiceImpl implements StoryService {
 
     // Elite Mastery
     'storyBuilder':
-        "Put the scrambled sentences in the right order to build a complete story, then read it aloud.",
+        "Let's sharpen how you tell stories in English! Tap cards in order to stitch a smooth story before the clock runs out, then read it aloud.",
     'idiomMatch':
-        "Time to sound like a native! Read the context and choose the correct English idiom that perfectly matches the situation.",
+        "Time to sound like a native! Read the situation, snap the matching idiom halves together before time runs out, and say it out loud.",
     'speedSpelling':
-        "Listen closely to the word, then tap the floating letters to spell it out. Practicing this will make spelling feel like second nature!",
+        "Listen closely to the word and read the real-life clue, then spell it fast on the keypad. Practicing this builds effortless spelling confidence!",
     'accentShadowing':
-        "Listen to the speaker and choose the right answer. Once you've got it, grab your mic and try repeating the sentence exactly how they said it.",
+        "Hear the natural rhythm, then shadow right alongside the speaker. Lock in each word at native pace before the timer runs out.",
   };
 
   static const Map<String, List<String>> legacyAdultScripts = {
