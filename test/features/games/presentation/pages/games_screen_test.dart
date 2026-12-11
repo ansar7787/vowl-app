@@ -135,6 +135,32 @@ void main() {
           },
         ),
         GoRoute(
+          path: '/learn',
+          builder: (context, state) {
+            navigatedRoutes.add(state.uri.toString());
+            return Scaffold(
+              body: Center(
+                child: Text(
+                  'Learn Screen: ${state.uri.queryParameters['gameType']}',
+                ),
+              ),
+            );
+          },
+        ),
+        GoRoute(
+          path: '/practice',
+          builder: (context, state) {
+            navigatedRoutes.add(state.uri.toString());
+            return Scaffold(
+              body: Center(
+                child: Text(
+                  'Practice Screen: ${state.uri.queryParameters['gameType']}',
+                ),
+              ),
+            );
+          },
+        ),
+        GoRoute(
           path: '/levels',
           builder: (context, state) {
             navigatedRoutes.add(state.uri.toString());
@@ -638,6 +664,49 @@ void main() {
         expect(find.textContaining('Master Tier'), findsOneWidget);
         expect(find.text('(350 lvls)'), findsOneWidget);
         expect(find.text('150 to 500 👑'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Quick Resume routes phased elite_mastery game to /learn before /practice and /game',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        const eliteResumeUser = UserEntity(
+          id: 'user_elite_resume',
+          email: 'elite@vowl.app',
+          displayName: 'Nova',
+          isPremium: true,
+          completedLevels: {
+            'storyBuilder': [1],
+          },
+          unlockedLevels: {
+            'storyBuilder': 2,
+          },
+          recentActivities: [
+            {'type': 'quest', 'gameType': 'storyBuilder'},
+          ],
+        );
+
+        when(
+          () => mockAuthBloc.state,
+        ).thenReturn(AuthState.authenticated(eliteResumeUser));
+
+        await tester.pumpWidget(createWidgetUnderTest());
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        await tester.tap(find.text('Play').first);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(
+          navigatedRoutes.first,
+          equals('/learn?category=elite_mastery&gameType=storyBuilder&level=2'),
+        );
       },
     );
   });

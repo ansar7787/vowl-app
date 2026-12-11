@@ -7,6 +7,8 @@ void main() {
     test('marks only active phasedCategories as phased', () {
       expect(QuestRegistry.isPhasedCategory('vocabulary'), isTrue);
       expect(QuestRegistry.isPhasedCategory('VOCABULARY'), isTrue);
+      expect(QuestRegistry.isPhasedCategory('elite_mastery'), isTrue);
+      expect(QuestRegistry.isPhasedCategory('ELITE_MASTERY'), isTrue);
 
       for (final category in const [
         'grammar',
@@ -16,7 +18,6 @@ void main() {
         'listening',
         'accent',
         'roleplay',
-        'elite_mastery',
       ]) {
         expect(QuestRegistry.isPhasedCategory(category), isFalse);
       }
@@ -26,7 +27,8 @@ void main() {
       expect(QuestRegistry.gameToCategory.length, equals(100));
 
       for (final entry in QuestRegistry.gameToCategory.entries) {
-        final expected = entry.value == 'vocabulary';
+        final expected =
+            entry.value == 'vocabulary' || entry.value == 'elite_mastery';
         expect(
           QuestRegistry.isPhasedGame(entry.key),
           equals(expected),
@@ -61,7 +63,17 @@ void main() {
       );
       expect(
         QuestRegistry.getAssetPath('storyBuilder', 200),
-        equals('assets/curriculum/elite_mastery/storyBuilder_191_200.json'),
+        equals('assets/curriculum/elite_mastery/storyBuilder_mastery_191_200.json'),
+      );
+      expect(
+        QuestRegistry.getAssetPath('storyBuilder', 1, phase: 'learn'),
+        equals('assets/curriculum/elite_mastery/storyBuilder_learn_1_10.json'),
+      );
+      expect(
+        QuestRegistry.getAssetPath('accentShadowing', 15, phase: 'practice'),
+        equals(
+          'assets/curriculum/elite_mastery/accentShadowing_practice_11_20.json',
+        ),
       );
     });
 

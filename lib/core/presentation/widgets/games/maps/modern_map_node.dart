@@ -25,6 +25,7 @@ import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/core/utils/tts_text_cleaner.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/presentation/phases/phase_navigator.dart';
 import 'package:vowl/core/presentation/phases/phase_progress_indicator.dart';
 
 class _LocalPalette {
@@ -875,30 +876,12 @@ class _ModernMapNodeState extends State<ModernMapNode> {
                           }
 
                           final user = context.read<AuthBloc>().state.user;
-                          final completedPhases =
-                              user?.getCompletedPhases(
-                                widget.gameType,
-                                widget.levelNumber,
-                              ) ??
-                              const {};
-
-                          final isPhasedGame = QuestRegistry.isPhasedGame(
-                            widget.gameType,
+                          final targetRoute = PhaseNavigator.resolveEntryRoute(
+                            user: user,
+                            category: widget.categoryId,
+                            gameType: widget.gameType,
+                            level: widget.levelNumber,
                           );
-
-                          String targetRoute;
-                          if (isPhasedGame &&
-                              !completedPhases.contains('learn')) {
-                            targetRoute =
-                                '/learn?category=${Uri.encodeQueryComponent(widget.categoryId)}&gameType=${Uri.encodeQueryComponent(widget.gameType)}&level=${widget.levelNumber}';
-                          } else if (isPhasedGame &&
-                              !completedPhases.contains('practice')) {
-                            targetRoute =
-                                '/practice?category=${Uri.encodeQueryComponent(widget.categoryId)}&gameType=${Uri.encodeQueryComponent(widget.gameType)}&level=${widget.levelNumber}';
-                          } else {
-                            targetRoute =
-                                '/game?category=${Uri.encodeQueryComponent(widget.categoryId)}&gameType=${Uri.encodeQueryComponent(widget.gameType)}&level=${widget.levelNumber}';
-                          }
 
                           await context.push(targetRoute);
                           if (context.mounted) {

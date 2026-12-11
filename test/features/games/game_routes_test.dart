@@ -14,6 +14,14 @@ import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/story_builder/presentation/pages/story_builder_screen.dart';
+import 'package:vowl/features/elite_mastery/story_builder/presentation/pages/story_builder_learn_screen.dart';
+import 'package:vowl/features/elite_mastery/story_builder/presentation/pages/story_builder_practice_screen.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/pages/idiom_match_learn_screen.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/pages/idiom_match_practice_screen.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/pages/speed_spelling_learn_screen.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/pages/speed_spelling_practice_screen.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/pages/accent_shadowing_learn_screen.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/pages/accent_shadowing_practice_screen.dart';
 import 'package:vowl/features/games/game_routes.dart';
 import 'package:vowl/features/grammar/grammar_quest/presentation/pages/grammar_quest_screen.dart';
 import 'package:vowl/features/grammar/presentation/bloc/grammar_bloc.dart';
@@ -575,6 +583,69 @@ void main() {
         ),
         isNull,
       );
+      expect(
+        learnRoute.redirect!(
+          mockContext,
+          createMockState('/learn?category=elite_mastery&gameType=storyBuilder&level=1'),
+        ),
+        isNull,
+      );
+      expect(
+        practiceRoute.redirect!(
+          mockContext,
+          createMockState('/practice?category=elite_mastery&gameType=accentShadowing&level=2'),
+        ),
+        isNull,
+      );
+    });
+
+    test('resolves all 4 elite_mastery games for /learn and /practice routes', () {
+      final learnRoute = findRoute(GameRoutes.learnRoute);
+      final practiceRoute = findRoute(GameRoutes.practiceRoute);
+
+      final learnSb = learnRoute.pageBuilder!(
+        mockContext,
+        createMockState('/learn?category=elite_mastery&gameType=storyBuilder&level=2'),
+      ) as CustomTransitionPage;
+      final learnIm = learnRoute.pageBuilder!(
+        mockContext,
+        createMockState('/learn?category=elite_mastery&gameType=idiomMatch&level=3'),
+      ) as CustomTransitionPage;
+      final learnSs = learnRoute.pageBuilder!(
+        mockContext,
+        createMockState('/learn?category=elite_mastery&gameType=speedSpelling&level=4'),
+      ) as CustomTransitionPage;
+      final learnAs = learnRoute.pageBuilder!(
+        mockContext,
+        createMockState('/learn?category=elite_mastery&gameType=accentShadowing&level=5'),
+      ) as CustomTransitionPage;
+
+      expect(learnSb.child, isA<StoryBuilderLearnScreen>());
+      expect(learnIm.child, isA<IdiomMatchLearnScreen>());
+      expect(learnSs.child, isA<SpeedSpellingLearnScreen>());
+      expect(learnAs.child, isA<AccentShadowingLearnScreen>());
+
+      final practiceSb = practiceRoute.pageBuilder!(
+        mockContext,
+        createMockState('/practice?category=elite_mastery&gameType=storyBuilder&level=2'),
+      ) as CustomTransitionPage;
+      final practiceIm = practiceRoute.pageBuilder!(
+        mockContext,
+        createMockState('/practice?category=elite_mastery&gameType=idiomMatch&level=3'),
+      ) as CustomTransitionPage;
+      final practiceSs = practiceRoute.pageBuilder!(
+        mockContext,
+        createMockState('/practice?category=elite_mastery&gameType=speedSpelling&level=4'),
+      ) as CustomTransitionPage;
+      final practiceAs = practiceRoute.pageBuilder!(
+        mockContext,
+        createMockState('/practice?category=elite_mastery&gameType=accentShadowing&level=5'),
+      ) as CustomTransitionPage;
+
+      expect(practiceSb.child, isA<StoryBuilderPracticeScreen>());
+      expect(practiceIm.child, isA<IdiomMatchPracticeScreen>());
+      expect(practiceSs.child, isA<SpeedSpellingPracticeScreen>());
+      expect(practiceAs.child, isA<AccentShadowingPracticeScreen>());
     });
   });
 }

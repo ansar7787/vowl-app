@@ -28,6 +28,7 @@ import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/utils/toll_gate_helper.dart';
 import 'package:vowl/core/data/constants/curriculum_manifest.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/presentation/phases/phase_navigator.dart';
 import 'package:vowl/core/utils/category_games_logic.dart';
 import 'package:vowl/features/home/presentation/widgets/category_overworld/category_overworld_map.dart';
 import 'package:vowl/features/games/presentation/widgets/overworld_realms_sliver.dart';
@@ -767,7 +768,12 @@ class _QuickResumeHeroCard extends StatelessWidget {
                                     return;
                                   }
                                   context.push(
-                                    '/game?category=${Uri.encodeQueryComponent(info.category)}&gameType=${Uri.encodeQueryComponent(info.subtype.name)}&level=${info.activeLevel}',
+                                    PhaseNavigator.resolveEntryRoute(
+                                      user: user,
+                                      category: info.category,
+                                      gameType: info.subtype.name,
+                                      level: info.activeLevel,
+                                    ),
                                   );
                                 },
                                 child: Container(
@@ -2322,7 +2328,12 @@ class _QuestGridCard extends StatelessWidget {
                       return;
                     }
                     context.push(
-                      '/game?category=${Uri.encodeQueryComponent(category)}&gameType=${Uri.encodeQueryComponent(subtype.name)}&level=$currentLevel',
+                      PhaseNavigator.resolveEntryRoute(
+                        user: user,
+                        category: category,
+                        gameType: subtype.name,
+                        level: currentLevel,
+                      ),
                     );
                   },
                   child: Container(

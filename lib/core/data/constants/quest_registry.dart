@@ -136,7 +136,10 @@ abstract class QuestRegistry {
   ///
   /// Single source of truth used by [getAssetPath], map navigation, briefing
   /// badges, exit confirmations, and route guards. Add a category here as it ships.
-  static const Set<String> phasedCategories = {'vocabulary'};
+  static const Set<String> phasedCategories = {
+    'vocabulary',
+    'elite_mastery',
+  };
 
   static final Map<String, String> _lowercaseGameToCategory = {
     for (final entry in gameToCategory.entries)

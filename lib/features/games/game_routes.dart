@@ -38,6 +38,14 @@ import 'package:vowl/features/vocabulary/collocations/presentation/pages/colloca
 import 'package:vowl/features/vocabulary/collocations/presentation/pages/collocations_practice_screen.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/pages/contextual_usage_learn_screen.dart';
 import 'package:vowl/features/vocabulary/contextual_usage/presentation/pages/contextual_usage_practice_screen.dart';
+import 'package:vowl/features/elite_mastery/story_builder/presentation/pages/story_builder_learn_screen.dart';
+import 'package:vowl/features/elite_mastery/story_builder/presentation/pages/story_builder_practice_screen.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/pages/idiom_match_learn_screen.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/pages/idiom_match_practice_screen.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/pages/speed_spelling_learn_screen.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/pages/speed_spelling_practice_screen.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/pages/accent_shadowing_learn_screen.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/pages/accent_shadowing_practice_screen.dart';
 import 'package:vowl/core/data/constants/quest_registry.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/discovery_helper.dart';
@@ -372,6 +380,30 @@ class GameRoutes {
             state: state,
           );
         }
+        if (gameType.toLowerCase() == 'storybuilder') {
+          return fadeTransitionPage(
+            child: StoryBuilderLearnScreen(level: level),
+            state: state,
+          );
+        }
+        if (gameType.toLowerCase() == 'idiommatch') {
+          return fadeTransitionPage(
+            child: IdiomMatchLearnScreen(level: level),
+            state: state,
+          );
+        }
+        if (gameType.toLowerCase() == 'speedspelling') {
+          return fadeTransitionPage(
+            child: SpeedSpellingLearnScreen(level: level),
+            state: state,
+          );
+        }
+        if (gameType.toLowerCase() == 'accentshadowing') {
+          return fadeTransitionPage(
+            child: AccentShadowingLearnScreen(level: level),
+            state: state,
+          );
+        }
 
         return fadeTransitionPage(
           child: LearnPhaseScaffold(
@@ -471,6 +503,30 @@ class GameRoutes {
         if (gameType.toLowerCase() == 'contextualusage') {
           return fadeTransitionPage(
             child: ContextualUsagePracticeScreen(level: level),
+            state: state,
+          );
+        }
+        if (gameType.toLowerCase() == 'storybuilder') {
+          return fadeTransitionPage(
+            child: StoryBuilderPracticeScreen(level: level),
+            state: state,
+          );
+        }
+        if (gameType.toLowerCase() == 'idiommatch') {
+          return fadeTransitionPage(
+            child: IdiomMatchPracticeScreen(level: level),
+            state: state,
+          );
+        }
+        if (gameType.toLowerCase() == 'speedspelling') {
+          return fadeTransitionPage(
+            child: SpeedSpellingPracticeScreen(level: level),
+            state: state,
+          );
+        }
+        if (gameType.toLowerCase() == 'accentshadowing') {
+          return fadeTransitionPage(
+            child: AccentShadowingPracticeScreen(level: level),
             state: state,
           );
         }
