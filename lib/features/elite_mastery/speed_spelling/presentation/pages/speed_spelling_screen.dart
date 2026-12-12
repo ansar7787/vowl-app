@@ -53,7 +53,7 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
   final ScrollController _scrollController = ScrollController();
   late final SpeedSpellingMasteryController _controller;
   late final AnimationController _timerController;
-  Duration _activeDuration = const Duration(seconds: 24);
+  Duration _activeDuration = const Duration(seconds: 10);
   EliteMasteryQuest? _activeQuest;
   bool _isPaused = false;
 
@@ -257,6 +257,7 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
                   (state is EliteMasteryLoaded && state.isFinalFailure),
               showConfetti: showConfettiNotifier.value,
               useScrolling: false,
+              disablePadding: true,
               fullScreenContent: true,
               onPause: onGamePaused,
               onResume: onGameResumed,

@@ -163,10 +163,13 @@ class SpeedSpellingMasteryController {
     showIpaClue.value = !showIpaClue.value;
   }
 
-  /// Computes countdown duration tuned by [EliteMasteryQuest.speedMultiplier].
+  /// Computes word-length and pace-scaled countdown (8s–20s).
   Duration durationForQuest(EliteMasteryQuest quest) {
+    final word = (quest.word ?? quest.correctAnswer ?? '').trim();
+    final charCount = word.length < 3 ? 3 : word.length;
     final multiplier = (quest.speedMultiplier ?? 1.0).clamp(0.8, 1.8);
-    final millis = (24000 / multiplier).round().clamp(12000, 30000);
+    final baseMs = 5000 + (charCount * 1300);
+    final millis = (baseMs / multiplier).round().clamp(8000, 20000);
     return Duration(milliseconds: millis);
   }
 

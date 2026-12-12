@@ -146,7 +146,8 @@ class MasterySpeedComboBar extends StatelessWidget {
               final remainingSeconds =
                   (totalDuration.inMilliseconds * remainingFraction / 1000)
                       .ceil();
-              final isUrgent = remainingSeconds <= 8;
+              final isUrgent =
+                  remainingSeconds <= 3 || remainingFraction <= 0.25;
               final barColor = isUrgent
                   ? AppColors.gameIncorrect
                   : (remainingFraction < 0.45

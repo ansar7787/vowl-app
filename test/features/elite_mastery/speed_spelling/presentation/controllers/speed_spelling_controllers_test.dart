@@ -255,7 +255,21 @@ void main() {
 
       controller.configureForQuest(quest);
       expect(controller.slots.value.length, 4);
-      expect(controller.durationForQuest(quest).inSeconds, 20);
+      expect(controller.durationForQuest(quest).inMilliseconds, 8500);
+      expect(
+        controller
+            .durationForQuest(
+              const EliteMasteryQuest(
+                id: 'Q_LONG',
+                instruction: 'Spell',
+                difficulty: 3,
+                word: 'accommodation',
+                speedMultiplier: 1.0,
+              ),
+            )
+            .inSeconds,
+        greaterThanOrEqualTo(18),
+      );
       expect(controller.consonantKeys.value, containsAll(['m', 's', 'z', 'c']));
 
       // Reusable 's' key can be tapped twice cleanly

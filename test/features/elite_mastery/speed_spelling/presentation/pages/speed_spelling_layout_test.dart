@@ -259,6 +259,11 @@ void main() {
         await tester.pump(const Duration(milliseconds: 50));
 
         expect(tester.takeException(), isNull);
+        final scrollRect = tester.getRect(
+          find.byKey(const Key('speed_spelling_scroll_view')),
+        );
+        expect(scrollRect.left, equals(0.0));
+        expect(scrollRect.right, equals(viewport.width));
         final keyBox = tester.getSize(
           find.byKey(const Key('speed_spelling_key_a')),
         );
