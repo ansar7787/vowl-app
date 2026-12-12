@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
@@ -32,6 +33,7 @@ class IdiomLinkBridge extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryInk = isDark ? Colors.white : AppColors.slate900;
     final mutedInk = isDark ? AppColors.slate300 : AppColors.slate600;
+    final emeraldInk = isDark ? AppColors.emerald400 : AppColors.emerald600;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
     return Column(
@@ -117,14 +119,16 @@ class IdiomLinkBridge extends StatelessWidget {
                 Text(
                   isLocked
                       ? 'IDIOM LINKED — NOW SAY IT ALOUD'
-                      : 'BUILD THE IDIOM (OPENING + CLOSING)',
+                      : (firstHalf != null
+                            ? 'NOW TAP CLOSING HALF (OR TAP 1ST SLOT TO SWAP)'
+                            : 'BUILD THE IDIOM (OPENING + CLOSING)'),
                   textAlign: TextAlign.center,
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 10.5.sp,
                     fontWeight: FontWeight.w800,
-                    color: isLocked ? AppColors.emerald500 : primaryColor,
+                    color: isLocked ? emeraldInk : primaryColor,
                     letterSpacing: 0.7,
                   ),
                 ),
@@ -212,49 +216,63 @@ class _BridgeSlot extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final hasValue = value != null && value!.isNotEmpty;
 
+    final box = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Container(
+        alignment: Alignment.center,
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: hasValue
+              ? (isLocked
+                    ? AppColors.emerald500.withValues(alpha: 0.16)
+                    : primaryColor.withValues(alpha: 0.14))
+              : (isDark ? AppColors.slate800 : Colors.white),
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isLocked
+                ? AppColors.emerald500
+                : (hasValue
+                      ? primaryColor
+                      : (isDark ? AppColors.slate700 : AppColors.slate300)),
+            width: hasValue ? 1.6 : 1.0,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                hasValue ? value! : placeholder,
+                textAlign: TextAlign.center,
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 14.sp,
+                  fontWeight: hasValue ? FontWeight.w800 : FontWeight.w500,
+                  color: hasValue
+                      ? (isDark ? Colors.white : AppColors.slate900)
+                      : (isDark ? AppColors.slate400 : AppColors.slate500),
+                ),
+              ),
+            ),
+            if (onTap != null && hasValue && !isLocked) ...[
+              SizedBox(width: 4.w),
+              Icon(
+                Icons.close_rounded,
+                size: 14.sp,
+                color: isDark ? AppColors.slate300 : AppColors.slate600,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+
     return Semantics(
       button: onTap != null,
       label: hasValue ? value! : placeholder,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12.r),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          child: Container(
-            alignment: Alignment.center,
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-            decoration: BoxDecoration(
-              color: hasValue
-                  ? (isLocked
-                        ? AppColors.emerald500.withValues(alpha: 0.16)
-                        : primaryColor.withValues(alpha: 0.14))
-                  : (isDark ? AppColors.slate800 : Colors.white),
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(
-                color: isLocked
-                    ? AppColors.emerald500
-                    : (hasValue
-                          ? primaryColor
-                          : (isDark ? AppColors.slate700 : AppColors.slate300)),
-                width: hasValue ? 1.6 : 1.0,
-              ),
-            ),
-            child: Text(
-              hasValue ? value! : placeholder,
-              textAlign: TextAlign.center,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 14.sp,
-                fontWeight: hasValue ? FontWeight.w800 : FontWeight.w500,
-                color: hasValue
-                    ? (isDark ? Colors.white : AppColors.slate900)
-                    : (isDark ? AppColors.slate400 : AppColors.slate500),
-              ),
-            ),
-          ),
-        ),
-      ),
+      child: onTap != null ? ScaleButton(onTap: onTap, child: box) : box,
     );
   }
 }

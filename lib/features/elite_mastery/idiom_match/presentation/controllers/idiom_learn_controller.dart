@@ -120,6 +120,7 @@ class IdiomLearnController {
   final ValueNotifier<int?> activeTokenIndex = ValueNotifier(null);
   final ValueNotifier<bool> isSlowSpeed = ValueNotifier(false);
   final ValueNotifier<bool> isPlayingAudio = ValueNotifier(false);
+  final ValueNotifier<String?> activeAudioSource = ValueNotifier(null);
   final ValueNotifier<bool> misuseBusted = ValueNotifier(false);
   final ValueNotifier<String?> busterFeedback = ValueNotifier(null);
   final ValueNotifier<int> busterShakeCount = ValueNotifier(0);
@@ -155,6 +156,7 @@ class IdiomLearnController {
   void stopAudio() {
     _audioResetTimer?.cancel();
     isPlayingAudio.value = false;
+    activeAudioSource.value = null;
     ElitePhaseHelper.stopAudio();
   }
 
@@ -201,19 +203,23 @@ class IdiomLearnController {
     ElitePhaseHelper.playSelectionHaptic();
   }
 
-  void speakText(String text) {
+  void speakText(String text, {String source = 'quote'}) {
     final trimmed = text.trim();
     if (trimmed.isEmpty || _disposed) return;
     final rate = isSlowSpeed.value ? kSlowTtsRate : kNormalTtsRate;
     ElitePhaseHelper.playAudio(trimmed, speed: rate);
     isPlayingAudio.value = true;
+    activeAudioSource.value = source;
     _audioResetTimer?.cancel();
     final estimatedMs = (trimmed.length * (isSlowSpeed.value ? 85 : 58)).clamp(
       900,
       4500,
     );
     _audioResetTimer = Timer(Duration(milliseconds: estimatedMs), () {
-      if (!_disposed) isPlayingAudio.value = false;
+      if (!_disposed) {
+        isPlayingAudio.value = false;
+        activeAudioSource.value = null;
+      }
     });
   }
 
@@ -227,7 +233,7 @@ class IdiomLearnController {
     if (!revealedTokenIndices.value.contains(index)) {
       revealedTokenIndices.value = {...revealedTokenIndices.value, index};
     }
-    speakText(item.wordBreakdown[index].word);
+    speakText(item.wordBreakdown[index].word, source: 'token');
   }
 
   void tapVariantOption({required bool isBrokenVariant}) {
@@ -321,6 +327,7 @@ class IdiomLearnController {
     activeTokenIndex.dispose();
     isSlowSpeed.dispose();
     isPlayingAudio.dispose();
+    activeAudioSource.dispose();
     misuseBusted.dispose();
     busterFeedback.dispose();
     busterShakeCount.dispose();

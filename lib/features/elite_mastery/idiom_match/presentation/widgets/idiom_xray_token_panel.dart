@@ -79,7 +79,9 @@ class IdiomXrayTokenPanel extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${revealedIndices.length}/${tokens.length}',
+                    revealedIndices.length >= tokens.length
+                        ? 'All ${tokens.length} explored'
+                        : '${revealedIndices.length}/${tokens.length}',
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,

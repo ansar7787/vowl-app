@@ -84,6 +84,7 @@ class _IdiomMatchLearnScreenState extends State<IdiomMatchLearnScreen> {
         _controller.activeTokenIndex,
         _controller.isSlowSpeed,
         _controller.isPlayingAudio,
+        _controller.activeAudioSource,
         _controller.misuseBusted,
         _controller.busterFeedback,
         _controller.busterShakeCount,
@@ -137,11 +138,17 @@ class _IdiomMatchLearnScreenState extends State<IdiomMatchLearnScreen> {
                           currentIndex: _controller.currentIndex.value,
                           totalCount: _controller.items.value.length,
                           isSlowSpeed: _controller.isSlowSpeed.value,
-                          isPlayingAudio: _controller.isPlayingAudio.value,
+                          activeAudioSource:
+                              _controller.activeAudioSource.value,
                           onToggleSpeed: _controller.toggleSpeed,
-                          onSpeakQuote: () =>
-                              _controller.speakText(item.naturalQuote),
-                          onSpeakIdiom: () => _controller.speakText(item.idiom),
+                          onSpeakQuote: () => _controller.speakText(
+                            item.naturalQuote,
+                            source: 'quote',
+                          ),
+                          onSpeakIdiom: () => _controller.speakText(
+                            item.idiom,
+                            source: 'idiom',
+                          ),
                         ),
                         SizedBox(height: 12.h),
                         IdiomXrayTokenPanel(

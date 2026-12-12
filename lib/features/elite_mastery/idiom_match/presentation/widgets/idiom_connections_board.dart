@@ -106,11 +106,23 @@ class IdiomConnectionsBoard extends StatelessWidget {
                     _PillBadge(
                       label: allDone
                           ? 'BOARD CLEARED'
-                          : 'STEP 1 • PAIR SITUATION + IDIOM',
+                          : (selectedSituationIdx != null
+                                ? 'NOW PICK THE MATCHING IDIOM'
+                                : (selectedChoiceIdx != null
+                                      ? 'NOW PICK THE MATCHING SITUATION'
+                                      : 'PAIR SITUATION + IDIOM (${matchedPairIndices.length}/${board.pairs.length})')),
                       color: allDone
                           ? AppColors.emerald500
-                          : AppColors.amber500,
-                      textColor: allDone ? emeraldInk : amberInk,
+                          : (selectedSituationIdx != null ||
+                                    selectedChoiceIdx != null
+                                ? AppColors.indigo500
+                                : AppColors.amber500),
+                      textColor: allDone
+                          ? emeraldInk
+                          : (selectedSituationIdx != null ||
+                                    selectedChoiceIdx != null
+                                ? indigoInk
+                                : amberInk),
                     ),
                     _PillBadge(
                       label: '${board.cefr} • ${board.boardTitle}',

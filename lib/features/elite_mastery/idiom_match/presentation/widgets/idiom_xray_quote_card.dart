@@ -14,7 +14,7 @@ class IdiomXrayQuoteCard extends StatelessWidget {
   final int currentIndex;
   final int totalCount;
   final bool isSlowSpeed;
-  final bool isPlayingAudio;
+  final String? activeAudioSource;
   final VoidCallback onToggleSpeed;
   final VoidCallback onSpeakQuote;
   final VoidCallback onSpeakIdiom;
@@ -25,7 +25,7 @@ class IdiomXrayQuoteCard extends StatelessWidget {
     required this.currentIndex,
     required this.totalCount,
     required this.isSlowSpeed,
-    required this.isPlayingAudio,
+    required this.activeAudioSource,
     required this.onToggleSpeed,
     required this.onSpeakQuote,
     required this.onSpeakIdiom,
@@ -98,7 +98,7 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                   key: const Key('learn_audio_button'),
                   icon: Icons.volume_up_rounded,
                   label: 'Hear',
-                  isPlaying: isPlayingAudio,
+                  isPlaying: activeAudioSource == 'idiom',
                   onTap: onSpeakIdiom,
                 ),
               ],
@@ -135,7 +135,7 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                         key: const Key('learn_quote_audio_button'),
                         icon: Icons.record_voice_over_rounded,
                         label: 'Hear sentence',
-                        isPlaying: isPlayingAudio,
+                        isPlaying: activeAudioSource == 'quote',
                         onTap: onSpeakQuote,
                       ),
                       Semantics(

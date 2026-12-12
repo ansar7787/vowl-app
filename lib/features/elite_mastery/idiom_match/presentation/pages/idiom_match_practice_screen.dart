@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
@@ -31,7 +32,9 @@ class IdiomMatchPracticeScreen extends StatefulWidget {
 class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
   late final IdiomPracticeController _controller;
   final ScrollController _scrollController = ScrollController();
+  Timer? _repairScrollTimer;
   int _lastBoardIdx = 0;
+  bool _wasRepairVisible = false;
 
   @override
   void initState() {
@@ -41,6 +44,7 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
       assetLoader: widget.assetLoader,
     );
     _controller.currentIndex.addListener(_onBoardChanged);
+    _controller.matchedPairIndices.addListener(_onPairsChanged);
     _controller.preWarmTts();
     _controller.load();
   }
@@ -48,15 +52,37 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
   void _onBoardChanged() {
     if (_controller.currentIndex.value != _lastBoardIdx) {
       _lastBoardIdx = _controller.currentIndex.value;
+      _wasRepairVisible = false;
+      _repairScrollTimer?.cancel();
       if (mounted) {
         ElitePhaseHelper.resetScroll(context, _scrollController);
       }
     }
   }
 
+  void _onPairsChanged() {
+    final nowVisible = _controller.allPairsMatched;
+    if (nowVisible && !_wasRepairVisible) {
+      _wasRepairVisible = true;
+      _repairScrollTimer?.cancel();
+      _repairScrollTimer = Timer(const Duration(milliseconds: 160), () {
+        if (!mounted || !_scrollController.hasClients) return;
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 340),
+          curve: Curves.easeOutCubic,
+        );
+      });
+    } else if (!nowVisible) {
+      _wasRepairVisible = false;
+    }
+  }
+
   @override
   void dispose() {
+    _repairScrollTimer?.cancel();
     _controller.currentIndex.removeListener(_onBoardChanged);
+    _controller.matchedPairIndices.removeListener(_onPairsChanged);
     _scrollController.dispose();
     _controller.dispose();
     super.dispose();
