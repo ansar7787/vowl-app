@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
@@ -225,6 +226,21 @@ class PracticeSentenceHeader extends StatelessWidget {
               ),
             ],
           ),
+          if (item.contextSentence.trim().isNotEmpty) ...[
+            SizedBox(height: 8.h),
+            PhaseTranslateBar(
+              buttonKey: const Key('practice_sentence_translate_button'),
+              toggleKey: const Key('practice_sentence_translate_toggle'),
+              originalText: item.contextSentence.replaceAll(
+                '____',
+                isVerifiedCorrect ? item.word : '...',
+              ),
+              accentColor: categoryInk,
+              label: 'Translate sentence',
+              minTouchTarget: 48,
+              stopAudioOnToggle: true,
+            ),
+          ],
         ],
       ),
     );

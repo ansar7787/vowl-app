@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
@@ -37,7 +40,7 @@ class _SpeedSpellingPracticeScreenState
   void initState() {
     super.initState();
     _controller = SpeedSpellingPracticeController();
-    ElitePhaseHelper.preWarmTts();
+    unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
     _controller.loadCurriculum(
       level: widget.level,
       assetLoader: widget.assetLoader,
@@ -46,6 +49,7 @@ class _SpeedSpellingPracticeScreenState
 
   @override
   void dispose() {
+    PhaseTtsHelper.stopAll(stopService: true);
     _controller.dispose();
     _scrollController.dispose();
     super.dispose();

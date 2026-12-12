@@ -276,6 +276,10 @@ void main() {
       findsOneWidget,
     );
     expect(
+      find.byKey(const Key('mastery_clue_translate_button')),
+      findsOneWidget,
+    );
+    expect(
       find.byKey(const Key('speed_spelling_reusable_keypad')),
       findsOneWidget,
     );

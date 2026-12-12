@@ -341,6 +341,7 @@ class SpeedSpellingLearnController {
       final nextIdx = currentIndex.value + 1;
       currentIndex.value = nextIdx;
       _resetPerWordState(items.value[nextIdx]);
+      PhaseTtsHelper.preWarm();
     } else {
       _haptic((h) => h.success);
       onFinished();
@@ -355,6 +356,7 @@ class SpeedSpellingLearnController {
     final prevIdx = currentIndex.value - 1;
     currentIndex.value = prevIdx;
     _resetPerWordState(items.value[prevIdx]);
+    PhaseTtsHelper.preWarm();
   }
 
   void _haptic(VoidCallback Function(HapticService) trigger) {

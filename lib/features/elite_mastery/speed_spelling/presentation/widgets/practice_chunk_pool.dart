@@ -123,57 +123,60 @@ class PracticeChunkPool extends StatelessWidget {
                 ),
               ),
             ],
-            SizedBox(height: 6.h),
-            Row(
-              children: [
-                Expanded(
-                  child: PhaseTranslateBar(
-                    originalText: item.explanation.isNotEmpty
+            SizedBox(height: 8.h),
+            PhaseTranslateBar(
+              buttonKey: const Key('practice_explanation_translate_button'),
+              toggleKey: const Key('practice_explanation_translate_toggle'),
+              originalText: item.realLifeTip.isNotEmpty
+                  ? '${item.explanation}\n${item.realLifeTip}'
+                  : (item.explanation.isNotEmpty
                         ? item.explanation
-                        : item.word,
-                    accentColor: emeraldInk,
-                  ),
-                ),
-                if (onPlaySentence != null) ...[
-                  SizedBox(width: 8.w),
-                  ScaleButton(
-                    key: const Key('practice_hear_sentence_button'),
-                    onTap: onPlaySentence,
-                    child: Container(
-                      constraints: const BoxConstraints(minHeight: 40),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 6.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: emeraldInk.withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.campaign_rounded,
-                            size: 16.sp,
+                        : item.word),
+              accentColor: emeraldInk,
+              minTouchTarget: 48,
+              stopAudioOnToggle: true,
+            ),
+            if (onPlaySentence != null) ...[
+              SizedBox(height: 8.h),
+              Align(
+                alignment: Alignment.centerRight,
+                child: ScaleButton(
+                  key: const Key('practice_hear_sentence_button'),
+                  onTap: onPlaySentence,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 8.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: emeraldInk.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.campaign_rounded,
+                          size: 16.sp,
+                          color: emeraldInk,
+                        ),
+                        SizedBox(width: 6.w),
+                        Text(
+                          'Hear Sentence',
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
                             color: emeraldInk,
                           ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            'Hear Sentence',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w700,
-                              color: emeraldInk,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ],
-            ),
+                ),
+              ),
+            ],
           ],
         ),
       );
@@ -198,26 +201,40 @@ class PracticeChunkPool extends StatelessWidget {
                 color: CategoryColors.eliteMastery.withValues(alpha: 0.6),
               ),
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(
-                  Icons.auto_fix_high_rounded,
-                  size: 17.sp,
-                  color: categoryInk,
-                ),
-                SizedBox(width: 8.w),
-                Expanded(
-                  child: Text(
-                    coachingNote!,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                      color: primaryInk,
-                      height: 1.35,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.auto_fix_high_rounded,
+                      size: 17.sp,
+                      color: categoryInk,
                     ),
-                  ),
+                    SizedBox(width: 8.w),
+                    Expanded(
+                      child: Text(
+                        coachingNote!,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                          color: primaryInk,
+                          height: 1.35,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 6.h),
+                PhaseTranslateBar(
+                  buttonKey: const Key('practice_coaching_translate_button'),
+                  originalText: coachingNote!,
+                  accentColor: categoryInk,
+                  label: 'Translate coaching',
+                  minTouchTarget: 48,
+                  stopAudioOnToggle: true,
                 ),
               ],
             ),

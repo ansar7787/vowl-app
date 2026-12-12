@@ -150,6 +150,12 @@ class LearnTrapContextCards extends StatelessWidget {
                     height: 1.4,
                   ),
                 ),
+                SizedBox(height: 6.h),
+                _translateBar(
+                  text: item.commonTrap.why,
+                  accent: roseInk,
+                  buttonKey: const Key('learn_trap_translate_button'),
+                ),
               ],
             ),
           ),
@@ -235,11 +241,19 @@ class LearnTrapContextCards extends StatelessWidget {
                       ),
                     ),
                   ),
+                  SizedBox(height: 6.h),
+                  _translateBar(
+                    text: item.memoryHook,
+                    accent: categoryInk,
+                    label: 'Translate tip',
+                    buttonKey: const Key('learn_hook_translate_button'),
+                  ),
                 ],
                 SizedBox(height: 6.h),
-                PhaseTranslateBar(
-                  originalText: item.realLifeContext,
-                  accentColor: categoryInk,
+                _translateBar(
+                  text: item.realLifeContext,
+                  accent: categoryInk,
+                  buttonKey: const Key('learn_context_translate_button'),
                 ),
               ],
             ),
@@ -317,11 +331,34 @@ class LearnTrapContextCards extends StatelessWidget {
                       )
                       .toList(),
                 ),
+                SizedBox(height: 6.h),
+                _translateBar(
+                  text: item.relatedWords.join(', '),
+                  accent: categoryInk,
+                  label: 'Translate family',
+                  buttonKey: const Key('learn_family_translate_button'),
+                ),
               ],
             ),
           ),
         ],
       ],
+    );
+  }
+
+  Widget _translateBar({
+    required String text,
+    required Color accent,
+    required Key buttonKey,
+    String label = 'Translate',
+  }) {
+    return PhaseTranslateBar(
+      buttonKey: buttonKey,
+      originalText: text,
+      accentColor: accent,
+      label: label,
+      minTouchTarget: 48,
+      stopAudioOnToggle: true,
     );
   }
 }

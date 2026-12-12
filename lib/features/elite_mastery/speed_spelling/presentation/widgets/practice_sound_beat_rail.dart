@@ -66,7 +66,7 @@ class PracticeSoundBeatRail extends StatelessWidget {
           onPlayWord: onPlayWord,
           onToggleSpeed: onToggleSpeed,
         ),
-        SizedBox(height: 14.h),
+        SizedBox(height: 10.h),
         ShakeableWrapper(
           shakeCount: shakeCount,
           offset: 5.0,

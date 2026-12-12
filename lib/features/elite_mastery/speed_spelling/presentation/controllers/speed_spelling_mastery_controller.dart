@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
-import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_keypad_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
@@ -83,6 +83,7 @@ class SpeedSpellingMasteryController {
     slots.value = List<String>.filled(word.length, '');
     activeSlotIndex.value = 0;
     consonantKeys.value = buildSpeedSpellingConsonantKeys(word, quest.options);
+    PhaseTtsHelper.preWarm();
     return true;
   }
 
@@ -320,15 +321,10 @@ class SpeedSpellingMasteryController {
     shakeCount.value = shakeCount.value + 1;
   }
 
-  /// Speaks [text] safely via DI [TtsService] when registered.
+  /// Speaks [text] safely via [PhaseTtsHelper] (with active speaker cleanup).
   void speakWord(String text, {double rate = 0.48}) {
-    final trimmed = text.trim();
-    if (trimmed.isEmpty || _disposed) return;
-    try {
-      if (di.sl.isRegistered<TtsService>()) {
-        di.sl<TtsService>().speak(trimmed, rate: rate);
-      }
-    } catch (_) {}
+    if (_disposed) return;
+    PhaseTtsHelper.speak(text, rate: rate);
   }
 
   void _haptic(Future<void> Function(HapticService service) action) {

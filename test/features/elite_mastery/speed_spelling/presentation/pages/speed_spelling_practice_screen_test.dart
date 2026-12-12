@@ -218,6 +218,10 @@ void main() {
       find.byKey(const Key('practice_beat_anchor_button')),
       findsOneWidget,
     );
+    expect(
+      find.byKey(const Key('practice_sentence_translate_button')),
+      findsOneWidget,
+    );
     expect(find.text('1.0x'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('practice_speed_toggle')));
@@ -238,8 +242,13 @@ void main() {
     await tester.tap(find.text('CHECK WORD'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('practice_coaching_banner')), findsOneWidget);
+    expect(
+      find.byKey(const Key('practice_coaching_translate_button')),
+      findsOneWidget,
+    );
 
     // Fix middle beat with 'e' -> CHECK WORD -> START MASTERY
+    await tester.ensureVisible(find.byKey(const Key('practice_chunk_tile_3')));
     await tester.tap(find.byKey(const Key('practice_chunk_tile_3')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('CHECK WORD'));
@@ -247,8 +256,15 @@ void main() {
 
     expect(find.byKey(const Key('practice_explanation_card')), findsOneWidget);
     expect(
+      find.byKey(const Key('practice_explanation_translate_button')),
+      findsOneWidget,
+    );
+    expect(
       find.byKey(const Key('practice_hear_sentence_button')),
       findsOneWidget,
+    );
+    await tester.ensureVisible(
+      find.byKey(const Key('practice_hear_sentence_button')),
     );
     await tester.tap(find.byKey(const Key('practice_hear_sentence_button')));
     await tester.pump();

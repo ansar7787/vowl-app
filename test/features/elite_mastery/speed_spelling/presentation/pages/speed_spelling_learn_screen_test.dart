@@ -264,10 +264,26 @@ void main() {
     expect(find.text('CEFR A2'), findsOneWidget);
     expect(find.byKey(const Key('learn_word_family_card')), findsOneWidget);
     expect(find.text('pencil'), findsOneWidget);
+    expect(
+      find.byKey(const Key('learn_word_translate_button')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('learn_context_translate_button')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('learn_family_translate_button')),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(const Key('learn_pattern_group_0')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('learn_group_note')), findsOneWidget);
+    expect(
+      find.byKey(const Key('learn_rule_translate_button')),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(const Key('learn_shutter_toggle_button')));
     await tester.pumpAndSettle();

@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
@@ -59,6 +62,7 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
     super.initState();
     _controller = SpeedSpellingMasteryController();
     _controller.loadBestTime(widget.level);
+    unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
     _timerController = AnimationController(
       vsync: this,
       duration: _activeDuration,
@@ -69,6 +73,7 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
 
   @override
   void dispose() {
+    PhaseTtsHelper.stopAll(stopService: true);
     _timerController.removeStatusListener(_onTimerStatusChanged);
     _timerController.dispose();
     _controller.dispose();

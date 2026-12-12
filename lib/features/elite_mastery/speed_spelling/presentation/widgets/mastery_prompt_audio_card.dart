@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
@@ -80,6 +81,15 @@ class MasteryPromptAudioCard extends StatelessWidget {
                 color: titleColor,
                 height: 1.35,
               ),
+            ),
+            SizedBox(height: 6.h),
+            PhaseTranslateBar(
+              buttonKey: const Key('mastery_clue_translate_button'),
+              originalText: quest.question!,
+              accentColor: instructionInk,
+              label: 'Translate clue',
+              minTouchTarget: 48,
+              stopAudioOnToggle: true,
             ),
           ],
           if (showIpaClue &&

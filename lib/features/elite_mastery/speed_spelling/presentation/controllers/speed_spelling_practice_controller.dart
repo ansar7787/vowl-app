@@ -349,6 +349,7 @@ class SpeedSpellingPracticeController {
       final nextIdx = currentIndex.value + 1;
       currentIndex.value = nextIdx;
       _resetForItem(items.value[nextIdx]);
+      PhaseTtsHelper.preWarm();
     } else {
       _haptic((h) => h.success());
       onFinished();
