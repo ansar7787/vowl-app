@@ -175,7 +175,7 @@ class HearMissedLinkPill extends StatelessWidget {
     return ScaleButton(
       onTap: onTap,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 44),
+        constraints: const BoxConstraints(minHeight: 48),
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
           decoration: BoxDecoration(
@@ -194,6 +194,7 @@ class HearMissedLinkPill extends StatelessWidget {
                 child: Text(
                   '${context.tr('games.accent_shadowing_hear_missed', fallback: 'Hear missed part')}: "$missedChunk"',
                   softWrap: true,
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,

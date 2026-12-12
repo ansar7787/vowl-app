@@ -152,6 +152,7 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
                                               fallback: 'Say It Out Loud',
                                             )),
                                 softWrap: true,
+                                textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 13.sp,

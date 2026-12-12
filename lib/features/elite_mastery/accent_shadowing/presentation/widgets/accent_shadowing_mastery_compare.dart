@@ -138,13 +138,27 @@ class MasteryCompareFallback extends StatelessWidget {
                         targetText: targetWords.join(' '),
                         speedMultiplier: speedMultiplier,
                       ),
-                icon: const Icon(Icons.compare_arrows_rounded),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: goldInk,
+                  side: BorderSide(
+                    color: CategoryColors.eliteMastery.withValues(alpha: 0.55),
+                  ),
+                  minimumSize: const Size.fromHeight(48),
+                  textStyle: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                icon: Icon(Icons.compare_arrows_rounded, size: 18.sp),
                 label: Text(
                   playing
                       ? (who == 'user'
                             ? 'Playing your voice...'
                             : 'Playing example...')
                       : 'Listen & Compare',
+                  softWrap: true,
+                  textAlign: TextAlign.center,
                 ),
               ),
               if (!hasPlayed) ...[

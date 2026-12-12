@@ -108,29 +108,41 @@ class _QuietStressTapQuizState extends State<QuietStressTapQuiz> {
                   key: Key('quiet_stress_word_$i'),
                   debounceDuration: const Duration(milliseconds: 120),
                   onTap: () => _toggle(i),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 8.h,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
                     ),
-                    decoration: BoxDecoration(
-                      color: isPicked
-                          ? CategoryColors.eliteMastery.withValues(alpha: 0.18)
-                          : (dark ? AppColors.slate800 : AppColors.slate100),
-                      borderRadius: BorderRadius.circular(10.r),
-                      border: Border.all(
-                        color: isPicked
-                            ? CategoryColors.eliteMastery
-                            : (dark ? AppColors.slate700 : AppColors.slate300),
+                    child: Container(
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 8.h,
                       ),
-                    ),
-                    child: Text(
-                      widget.words[i],
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                        color: isPicked ? goldInk : primaryInk,
+                      decoration: BoxDecoration(
+                        color: isPicked
+                            ? CategoryColors.eliteMastery.withValues(
+                                alpha: 0.18,
+                              )
+                            : (dark ? AppColors.slate800 : AppColors.slate100),
+                        borderRadius: BorderRadius.circular(10.r),
+                        border: Border.all(
+                          color: isPicked
+                              ? CategoryColors.eliteMastery
+                              : (dark
+                                    ? AppColors.slate700
+                                    : AppColors.slate300),
+                        ),
+                      ),
+                      child: Text(
+                        widget.words[i],
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                          color: isPicked ? goldInk : primaryInk,
+                        ),
                       ),
                     ),
                   ),

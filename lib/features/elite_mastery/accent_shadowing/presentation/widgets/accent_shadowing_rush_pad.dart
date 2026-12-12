@@ -80,6 +80,7 @@ class AccentShadowingRushPad extends StatelessWidget {
                 alignment: Alignment.center,
                 child: TextButton(
                   key: const Key('mastery_mode_switch'),
+                  style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
                   onPressed: isAnswered
                       ? null
                       : () => controller.toggleCompareMode(!compareMode),
@@ -93,6 +94,8 @@ class AccentShadowingRushPad extends StatelessWidget {
                             'games.accent_shadowing_quiet_mode',
                             fallback: 'In a quiet place? Record instead',
                           ),
+                    softWrap: true,
+                    textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
@@ -181,6 +184,7 @@ class AccentShadowingRushPad extends StatelessWidget {
                                   fallback: 'Speak Now',
                                 ),
                           softWrap: true,
+                          textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 15.sp,

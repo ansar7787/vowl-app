@@ -88,21 +88,25 @@ class AccentShadowingComparePanel extends StatelessWidget {
                         size: 18.sp,
                       ),
                       SizedBox(width: 8.w),
-                      Text(
-                        recording
-                            ? context.tr(
-                                'games.accent_shadowing_stop_recording',
-                                fallback: 'Stop Recording',
-                              )
-                            : context.tr(
-                                'games.accent_shadowing_record_yourself',
-                                fallback: 'Record Yourself',
-                              ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                      Flexible(
+                        child: Text(
+                          recording
+                              ? context.tr(
+                                  'games.accent_shadowing_stop_recording',
+                                  fallback: 'Stop Recording',
+                                )
+                              : context.tr(
+                                  'games.accent_shadowing_record_yourself',
+                                  fallback: 'Record Yourself',
+                                ),
+                          softWrap: true,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ],
@@ -128,6 +132,12 @@ class AccentShadowingComparePanel extends StatelessWidget {
                                 speedMultiplier: speedMultiplier,
                               ),
                         style: OutlinedButton.styleFrom(
+                          foregroundColor: goldInk,
+                          side: BorderSide(
+                            color: CategoryColors.eliteMastery.withValues(
+                              alpha: 0.55,
+                            ),
+                          ),
                           minimumSize: const Size.fromHeight(48),
                           textStyle: TextStyle(
                             fontFamily: 'Outfit',
@@ -135,7 +145,7 @@ class AccentShadowingComparePanel extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        icon: const Icon(Icons.compare_arrows_rounded),
+                        icon: Icon(Icons.compare_arrows_rounded, size: 18.sp),
                         label: Text(
                           playing
                               ? (who == 'user'
@@ -165,7 +175,7 @@ class AccentShadowingComparePanel extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        icon: const Icon(Icons.check_rounded),
+                        icon: Icon(Icons.check_rounded, size: 18.sp),
                         label: Text(
                           context.tr(
                             'games.accent_shadowing_sounds_good',

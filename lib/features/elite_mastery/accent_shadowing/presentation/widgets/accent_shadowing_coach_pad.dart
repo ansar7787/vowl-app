@@ -108,11 +108,20 @@ class AccentShadowingCoachPad extends StatelessWidget {
                 alignment: Alignment.center,
                 child: TextButton(
                   key: const Key('practice_mode_switch'),
+                  style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
                   onPressed: () => controller.toggleCompareMode(!compareMode),
                   child: Text(
                     compareMode
-                        ? 'Back to Live Mic'
-                        : 'In a quiet place? Record instead',
+                        ? context.tr(
+                            'games.accent_shadowing_back_live_mic',
+                            fallback: 'Back to Live Mic',
+                          )
+                        : context.tr(
+                            'games.accent_shadowing_quiet_mode',
+                            fallback: 'In a quiet place? Record instead',
+                          ),
+                    softWrap: true,
+                    textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
@@ -248,6 +257,7 @@ class _LiveCoachMicBody extends StatelessWidget {
                                         fallback: 'Speak This Step',
                                       )),
                           softWrap: true,
+                          textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 14.sp,
