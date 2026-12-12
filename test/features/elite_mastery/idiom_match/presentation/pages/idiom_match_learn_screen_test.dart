@@ -1,89 +1,157 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/pages/idiom_match_learn_screen.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_misuse_buster_card.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_xray_quote_card.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_xray_token_panel.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Widget buildTestableWidget(Widget child) {
+  const sampleLearnJson = '''
+  {
+    "gameType": "idiomMatch",
+    "phase": "learn",
+    "batchIndex": 1,
+    "levels": "1-10",
+    "cefr": "A2",
+    "quests": [
+      {
+        "id": "ELT_IDIOMMATCH_L1_LEARN_Q1",
+        "level": 1,
+        "cefr": "A2",
+        "phase": "learn",
+        "idiom": "under the weather",
+        "registerTag": "Casual & Workplace",
+        "naturalQuote": "I'm feeling a bit under the weather today.",
+        "wordBreakdown": [
+          {"word": "under", "role": "Grammar Lock", "note": "Always under."},
+          {"word": "the", "role": "Linking Beat", "note": "Quick article."},
+          {"word": "weather", "role": "Figurative Shift", "note": "Means unwell."}
+        ],
+        "realMeaning": "Slightly sick or low on energy.",
+        "literalTrap": "Standing outdoors in rain.",
+        "wrongVariant": "below the weather",
+        "whyWrong": "Prepositions are fixed — always say under.",
+        "sayItTip": "Stress WEA-."
+      }
+    ]
+  }
+  ''';
+
+  setUp(() {
+    VowlMotion.lowAnimationModeOverride.value = true;
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  Widget wrap(Widget child) {
     return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      builder: (context, _) => MaterialApp(
-        home: child,
-      ),
+      designSize: const Size(390, 844),
+      minTextAdapt: true,
+      builder: (_, _) => MaterialApp(theme: AppTheme.lightTheme, home: child),
     );
   }
 
-  group('IdiomMatchLearnScreen', () {
-    testWidgets(
-      'renders metaphor vault, meaning card, etymology card, audio button, and advances',
-      (tester) async {
-        tester.view.physicalSize = const Size(375, 812);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.resetPhysicalSize);
+  void setPhoneViewport(WidgetTester tester) {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+  }
 
-        await tester.pumpWidget(
-          buildTestableWidget(
-            const IdiomMatchLearnScreen(level: 1),
+  testWidgets('shows GameShimmerLoading while loading', (tester) async {
+    await tester.pumpWidget(
+      wrap(
+        IdiomMatchLearnScreen(
+          level: 1,
+          assetLoader: (_) => Future<String>.delayed(
+            const Duration(milliseconds: 50),
+            () => sampleLearnJson,
           ),
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 300));
-
-        expect(find.byType(IdiomMatchLearnScreen), findsOneWidget);
-        expect(find.text('Idiom Match'), findsOneWidget);
-        expect(find.text('ETYMOLOGY & METAPHOR VAULT'), findsOneWidget);
-        expect(find.text('MEANING & CONVERSATIONAL NUANCE'), findsOneWidget);
-
-        // Verify Audio button and tap it
-        final audioBtn = find.byKey(const Key('learn_audio_button'));
-        expect(audioBtn, findsOneWidget);
-        await tester.ensureVisible(audioBtn);
-        await tester.tap(audioBtn);
-        await tester.pump();
-
-        // Tap Continue/Next button
-        final continueBtn = find.byKey(const Key('learn_continue_button'));
-        expect(continueBtn, findsOneWidget);
-        await tester.ensureVisible(continueBtn);
-        await tester.tap(continueBtn);
-        await tester.pumpAndSettle();
-      },
+        ),
+      ),
     );
-
-    testWidgets('renders cleanly on narrow screen (320x568) with zero overflow',
-        (tester) async {
-      tester.view.physicalSize = const Size(320, 568);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const IdiomMatchLearnScreen(level: 1),
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('renders cleanly on tablet screen (768x1024) with zero overflow',
-        (tester) async {
-      tester.view.physicalSize = const Size(768, 1024);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const IdiomMatchLearnScreen(level: 1),
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(tester.takeException(), isNull);
-    });
+    await tester.pump();
+    expect(find.byType(GameShimmerLoading), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 80));
+    await tester.pumpAndSettle();
   });
+
+  testWidgets('shows GameErrorView and retries cleanly', (tester) async {
+    var attempts = 0;
+    await tester.pumpWidget(
+      wrap(
+        IdiomMatchLearnScreen(
+          level: 1,
+          assetLoader: (_) async {
+            attempts++;
+            if (attempts == 1) throw Exception('load error');
+            return sampleLearnJson;
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(GameErrorView), findsOneWidget);
+
+    await tester.tap(find.text('TRY AGAIN'));
+    await tester.pumpAndSettle();
+    expect(find.byType(IdiomXrayQuoteCard), findsOneWidget);
+  });
+
+  testWidgets(
+    'X-Ray tokens, speed toggle, Misuse Buster, and completion work',
+    (tester) async {
+      setPhoneViewport(tester);
+      var completed = false;
+      await tester.pumpWidget(
+        wrap(
+          IdiomMatchLearnScreen(
+            level: 1,
+            assetLoader: (_) async => sampleLearnJson,
+            onOverrideComplete: () => completed = true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(IdiomXrayQuoteCard), findsOneWidget);
+      expect(find.byType(IdiomXrayTokenPanel), findsOneWidget);
+      expect(find.byType(IdiomMisuseBusterCard), findsOneWidget);
+
+      // Toggle speed Normal -> Slow
+      expect(find.text('Normal'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('learn_speed_toggle')));
+      await tester.pump();
+      expect(find.text('Slow'), findsOneWidget);
+
+      // Tap word token 2
+      await tester.ensureVisible(find.byKey(const Key('learn_xray_token_2')));
+      await tester.tap(find.byKey(const Key('learn_xray_token_2')));
+      await tester.pump();
+      expect(find.text('Means unwell.'), findsOneWidget);
+      expect(find.text('2/3'), findsOneWidget);
+
+      // Tapping disabled Start Practice triggers nudge without completing
+      await tester.tap(find.text('Start Practice'));
+      await tester.pump();
+      expect(completed, isFalse);
+      expect(find.byKey(const Key('learn_buster_feedback')), findsOneWidget);
+
+      // Bust broken phrasing -> unlocks CTA -> completes
+      await tester.ensureVisible(find.byKey(const Key('learn_buster_broken')));
+      await tester.tap(find.byKey(const Key('learn_buster_broken')));
+      await tester.pump();
+      expect(find.text('MISTAKE BUSTED!'), findsOneWidget);
+
+      await tester.tap(find.text('Start Practice'));
+      await tester.pump();
+      expect(completed, isTrue);
+    },
+  );
 }

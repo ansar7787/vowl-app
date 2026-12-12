@@ -1,33 +1,28 @@
 import 'dart:async';
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
-import '../../../domain/entities/elite_mastery_quest.dart';
-import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
 import 'package:vowl/core/presentation/game_mechanics/speaking/speak_to_confirm_overlay.dart';
-import '../../../presentation/bloc/elite_mastery_bloc.dart';
-import '../../../presentation/layout/elite_base_layout.dart';
-import '../../../presentation/widgets/elite_hint_card.dart';
-import '../widgets/idiom_match_options_panel.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
+import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
+import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_mastery_controller.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_halves_grid.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_link_bridge.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_rush_hud.dart';
+import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
+import 'package:vowl/features/elite_mastery/presentation/layout/elite_base_layout.dart';
 import 'package:vowl/features/elite_mastery/presentation/mixins/elite_mastery_game_screen_mixin.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_hint_card.dart';
 
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color color1a1a2e = Color(0xFF1A1A2E);
-}
-
-/// Gameplay screen for the Idiom Match challenge testing cultural and figurative fluency.
+/// Mastery Phase screen for Idiom Match ("Idiom Link Rush").
 class IdiomMatchScreen extends StatefulWidget {
-  /// Target curriculum difficulty level.
   final int level;
-
-  /// Game subtype identifier.
   final GameSubtype gameType;
 
-  /// Creates an [IdiomMatchScreen] for [level] and [gameType].
   const IdiomMatchScreen({
     super.key,
     required this.level,
@@ -49,26 +44,26 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
   int get level => widget.level;
 
   @override
-  String getCompletionTitle(BuildContext context) => 'LEVEL COMPLETE!';
+  String getCompletionTitle(BuildContext context) =>
+      context.tr('games.level_complete_caps', fallback: 'LEVEL COMPLETE!');
 
-  final ValueNotifier<List<String>> _shuffledOptions = ValueNotifier([]);
+  late final IdiomMasteryController _controller;
   final ScrollController _scrollController = ScrollController();
-  final ValueNotifier<List<int>> _originalIndices = ValueNotifier([]);
-  final ValueNotifier<int?> _selectedIndex = ValueNotifier(null);
-  final ValueNotifier<List<int>> _wrongIndices = ValueNotifier([]);
   Timer? _scrollTimer;
-
-  static const double _kCompactHeightBreakpoint = 580;
+  EliteMasteryQuest? _activeQuest;
 
   @override
   void initState() {
     super.initState();
+    _controller = IdiomMasteryController();
+    timerKey = GlobalKey<SpeedChallengeTimerState>();
+    initGameLifecycle();
     initEliteMasteryGame();
+
     final initial = context.read<EliteMasteryBloc>().state;
-    if (initial is EliteMasteryLoaded) {
-      if (initial.quests.isNotEmpty) {
-        _initializeOptionsIfNeeded(initial.currentQuest);
-      }
+    if (initial is EliteMasteryLoaded && initial.quests.isNotEmpty) {
+      _activeQuest = initial.currentQuest;
+      _controller.loadQuest(initial.currentQuest);
       if (initial.answerStatus.isAnswered) {
         isAnsweredNotifier.value = true;
         isCorrectNotifier.value = initial.lastAnswerCorrect;
@@ -79,104 +74,20 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
   @override
   void dispose() {
     _scrollTimer?.cancel();
-    _shuffledOptions.dispose();
-    _originalIndices.dispose();
-    _selectedIndex.dispose();
-    _wrongIndices.dispose();
     _scrollController.dispose();
+    _controller.dispose();
     disposeEliteMasteryGame();
     super.dispose();
   }
 
-  void _scrollToBottom() {
-    _scrollTimer?.cancel();
-    _scrollTimer = Timer(const Duration(milliseconds: 150), () {
-      if (!mounted) return;
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 600),
-          curve: Curves.easeOutCubic,
-        );
-      }
-    });
-  }
-
-  void _onOptionSelected(
-    EliteMasteryQuest quest,
-    int shuffledIndex,
-    int? correctOriginalIndex,
-  ) {
-    if (isAnsweredNotifier.value ||
-        isFirstStagePassedNotifier.value ||
-        _wrongIndices.value.contains(shuffledIndex)) {
-      return;
+  @override
+  void onQuestionReset() {
+    _controller.resetForNewQuestion();
+    if (_activeQuest != null) {
+      _controller.loadQuest(_activeQuest!, forceReset: true);
     }
-
-    final actualOriginalIndex = _originalIndices.value[shuffledIndex];
-    final isCorrect = actualOriginalIndex == correctOriginalIndex;
-
-    if (isCorrect) {
-      hapticService.selection();
-      isFirstStagePassedNotifier.value = true;
-      _scrollToBottom();
-      _selectedIndex.value = shuffledIndex;
-      // Do NOT submit yet! Wait for Phase 2.
-    } else {
-      if (!_wrongIndices.value.contains(shuffledIndex)) {
-        final newWrong = List<int>.from(_wrongIndices.value);
-        newWrong.add(shuffledIndex);
-        _wrongIndices.value = newWrong;
-      }
-      _selectedIndex.value = shuffledIndex;
-
-      final userAnswer = _shuffledOptions.value.length > shuffledIndex
-          ? _shuffledOptions.value[shuffledIndex]
-          : null;
-      submitWrongAnswer(quest: quest, userAnswer: userAnswer);
-    }
-  }
-
-  void _submitVerbalEvaluation(bool nailedIt, EliteMasteryQuest quest) {
-    if (isAnsweredNotifier.value) return;
-
-    if (nailedIt) {
-      context.read<EliteMasteryBloc>().add(const EliteSpeakConfirmed(5));
-      submitCorrectAnswer();
-    } else {
-      final expectedText =
-          quest.options != null &&
-              _selectedIndex.value != null &&
-              _shuffledOptions.value.length > _selectedIndex.value!
-          ? _shuffledOptions.value[_selectedIndex.value!]
-          : "";
-      submitWrongAnswer(
-        quest: quest.copyWith(
-          question: "Speak the idiom aloud",
-          correctAnswer: expectedText,
-        ),
-        userAnswer: '[Skipped speaking]',
-      );
-    }
-  }
-
-  void _initializeOptionsIfNeeded(EliteMasteryQuest? quest) {
-    if (quest == null || quest.options == null || quest.options!.isEmpty) {
-      return;
-    }
-    if (_shuffledOptions.value.isEmpty) {
-      final options = List<String>.from(quest.options!);
-      final indices = List<int>.generate(options.length, (i) => i);
-      final combined = List.generate(
-        options.length,
-        (i) => (options[i], indices[i]),
-      );
-      combined.shuffle();
-
-      // We must not call setState or modify notifiers during build without post frame if this was called from build,
-      // but onEliteMasteryStateChanged is a listener, so it's safe to update notifiers directly.
-      _shuffledOptions.value = combined.map((e) => e.$1).toList();
-      _originalIndices.value = combined.map((e) => e.$2).toList();
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
     }
   }
 
@@ -185,26 +96,72 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
     BuildContext context,
     EliteMasteryState state,
   ) {
-    super.onEliteMasteryStateChanged(context, state);
     if (state is EliteMasteryLoaded && state.quests.isNotEmpty) {
-      _initializeOptionsIfNeeded(state.currentQuest);
+      _activeQuest = state.currentQuest;
+      _controller.loadQuest(state.currentQuest);
+    }
+    super.onEliteMasteryStateChanged(context, state);
+  }
+
+  void _scrollToSpeakPrompt() {
+    _scrollTimer?.cancel();
+    _scrollTimer = Timer(const Duration(milliseconds: 140), () {
+      if (!mounted || !_scrollController.hasClients) return;
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 380),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  void _onTapHalf(EliteMasteryQuest quest, int shuffledIdx) {
+    if (isAnsweredNotifier.value || isFirstStagePassedNotifier.value) return;
+    final outcome = _controller.tapHalfTile(shuffledIdx);
+    if (outcome == LinkEvalOutcome.none) {
+      hapticService.selection();
+      return;
+    }
+
+    if (outcome == LinkEvalOutcome.matched) {
+      // Stop countdown immediately so the player is never timed out mid-speech.
+      timerKey?.currentState?.stop();
+      hapticService.success();
+      isFirstStagePassedNotifier.value = true;
+      _scrollToSpeakPrompt();
+    } else {
+      timerKey?.currentState?.stop();
+      submitWrongAnswer(quest: quest, userAnswer: _controller.assembledIdiom);
     }
   }
 
-  @override
-  void onQuestionReset() {
-    _shuffledOptions.value = [];
-    _originalIndices.value = [];
-    _selectedIndex.value = null;
-    _wrongIndices.value = [];
+  void _onTimeUp(EliteMasteryQuest quest) {
+    if (isAnsweredNotifier.value || isFirstStagePassedNotifier.value) return;
+    _controller.markTimeout();
+    submitWrongAnswer(quest: quest, userAnswer: 'TIME_UP');
+  }
+
+  void _submitVerbalEvaluation(bool nailedIt, EliteMasteryQuest quest) {
+    if (isAnsweredNotifier.value) return;
+    if (nailedIt) {
+      context.read<EliteMasteryBloc>().add(const EliteSpeakConfirmed(5));
+      submitCorrectAnswer();
+    } else {
+      submitWrongAnswer(
+        quest: quest.copyWith(
+          question: 'Speak the idiom aloud',
+          correctAnswer: quest.idiom ?? quest.correctAnswer ?? '',
+        ),
+        userAnswer: '[Skipped speaking]',
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMidnight =
-        (Theme.of(context).brightness == Brightness.dark &&
-        Theme.of(context).scaffoldBackgroundColor == Colors.black);
+        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final theme = LevelThemeHelper.getTheme(
       widget.gameType.name,
       level: widget.level,
@@ -241,23 +198,25 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
               isAnswered: isAnswered,
               state: state,
               isCorrect: isCorrect,
-              isFinalFailure: (state is EliteMasteryLoaded)
-                  ? (state.isFinalFailure || state.livesRemaining <= 0)
-                  : false,
+              isFinalFailure:
+                  state is EliteMasteryLoaded &&
+                  (state.isFinalFailure || state.livesRemaining <= 0),
               showConfetti: showConfettiNotifier.value,
               useScrolling: false,
               disablePadding: true,
               fullScreenContent: true,
               visualConfig: quest?.visualConfig,
+              onPause: onGamePaused,
+              onResume: onGameResumed,
               onContinue: () {
                 isAnsweredNotifier.value = false;
                 isCorrectNotifier.value = null;
                 isFirstStagePassedNotifier.value = false;
-                onQuestionReset();
-                context.read<EliteMasteryBloc>().add(NextEliteQuestion());
+                _controller.clearSlotsForRetry();
+                dispatchNextQuestion();
               },
               onHint: () {},
-              child: _buildBody(context, state, isDark, theme),
+              child: _buildBody(context, state, theme),
             );
           },
         );
@@ -268,24 +227,22 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
   Widget _buildBody(
     BuildContext context,
     EliteMasteryState state,
-    bool isDark,
     ThemeResult theme,
   ) {
     if (state is EliteMasteryLoaded) {
-      return _buildGameUI(context, state, isDark, theme);
+      return _buildRushArena(context, state, theme);
     }
     if (state is EliteMasteryGameOver) {
       return Opacity(
         opacity: 0.5,
         child: AbsorbPointer(
-          child: _buildGameUI(
+          child: _buildRushArena(
             context,
             EliteMasteryLoaded(
               quests: state.quests,
               currentIndex: state.currentIndex,
               livesRemaining: 0,
             ),
-            isDark,
             theme,
           ),
         ),
@@ -294,18 +251,30 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
     return const SizedBox.shrink();
   }
 
-  Widget _buildGameUI(
+  Widget _buildRushArena(
     BuildContext context,
     EliteMasteryLoaded state,
-    bool isDark,
     ThemeResult theme,
   ) {
     if (state.quests.isEmpty) return const SizedBox.shrink();
     final quest = state.currentQuest;
 
-    return Stack(
-      children: [
-        RawScrollbar(
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        _controller.shuffledHalves,
+        _controller.originalIndices,
+        _controller.firstSlotShuffledIdx,
+        _controller.secondSlotShuffledIdx,
+        _controller.isStage1Locked,
+        _controller.comboStreak,
+        _controller.shakeCount,
+        _controller.durationSeconds,
+      ]),
+      builder: (context, _) {
+        final expectedIdiom =
+            quest.idiom ?? quest.correctAnswer ?? _controller.assembledIdiom;
+
+        return RawScrollbar(
           controller: _scrollController,
           thumbColor: theme.primaryColor.withValues(alpha: 0.5),
           radius: Radius.circular(8.r),
@@ -315,398 +284,99 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
             controller: _scrollController,
             physics: const BouncingScrollPhysics(),
             slivers: [
-              SliverToBoxAdapter(child: SizedBox(height: 24.h)),
+              // Clearance so GameScaffold's top-right peeking mascot never overlaps Rush HUD.
+              SliverToBoxAdapter(child: SizedBox(height: 44.h)),
               SliverToBoxAdapter(
-                child: Builder(
-                  builder: (context) {
-                    final isCompact =
-                        MediaQuery.of(context).size.height <
-                        _kCompactHeightBreakpoint;
-
-                    return IgnorePointer(
-                      ignoring:
-                          isFirstStagePassedNotifier.value ||
-                          isAnsweredNotifier.value,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16.w,
-                          vertical: isCompact ? 5.h : 10.h,
-                        ),
-                        child: Column(
-                          children: [
-                            if (quest.instruction.isNotEmpty) ...[
-                              Container(
-                                key: const Key(
-                                  'idiom_match_instruction_banner',
-                                ),
-                                width: double.infinity,
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 18.w,
-                                  vertical: 12.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: isDark
-                                      ? Colors.white.withValues(alpha: 0.08)
-                                      : Colors.white,
-                                  borderRadius: BorderRadius.circular(16.r),
-                                  border: Border.all(
-                                    color: isDark
-                                        ? Colors.white.withValues(alpha: 0.1)
-                                        : Colors.grey.withValues(alpha: 0.2),
-                                  ),
-                                  boxShadow: isDark
-                                      ? []
-                                      : [
-                                          BoxShadow(
-                                            color: Colors.black.withValues(
-                                              alpha: 0.03,
-                                            ),
-                                            blurRadius: 10,
-                                            offset: const Offset(0, 4),
-                                          ),
-                                        ],
-                                ),
-                                child: Text(
-                                  quest.instruction,
-                                  textAlign: TextAlign.center,
-                                  softWrap: true,
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: isCompact ? 13.sp : 14.sp,
-                                    fontWeight: FontWeight.w500,
-                                    color: isDark
-                                        ? Colors.white.withValues(alpha: 0.9)
-                                        : AppColors.slate700,
-                                    height: 1.4,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(height: 12.h),
-                            ],
-                            if (quest.question != null &&
-                                quest.question!.isNotEmpty) ...[
-                              Container(
-                                key: const Key('idiom_match_prompt_card'),
-                                width: double.infinity,
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 20.w,
-                                  vertical: isCompact ? 16.h : 20.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20.r),
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                    colors: isDark
-                                        ? [
-                                            Colors.white.withValues(alpha: 0.1),
-                                            Colors.white.withValues(
-                                              alpha: 0.02,
-                                            ),
-                                          ]
-                                        : [
-                                            Colors.white,
-                                            Colors.white.withValues(alpha: 0.7),
-                                          ],
-                                  ),
-                                  border: Border.all(
-                                    color: isDark
-                                        ? Colors.white.withValues(alpha: 0.15)
-                                        : theme.primaryColor.withValues(
-                                            alpha: 0.3,
-                                          ),
-                                    width: 1.5,
-                                  ),
-                                  boxShadow: [
-                                    if (!isDark)
-                                      BoxShadow(
-                                        color: theme.primaryColor.withValues(
-                                          alpha: 0.15,
-                                        ),
-                                        blurRadius: 24,
-                                        offset: const Offset(0, 12),
-                                      ),
-                                  ],
-                                ),
-                                child: Column(
-                                  children: [
-                                    Icon(
-                                      Icons.format_quote_rounded,
-                                      color: theme.primaryColor.withValues(
-                                        alpha: 0.6,
-                                      ),
-                                      size: 22.r,
-                                    ),
-                                    SizedBox(height: 8.h),
-                                    Text(
-                                      quest.question!,
-                                      textAlign: TextAlign.center,
-                                      softWrap: true,
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: isCompact ? 15.sp : 17.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: isDark
-                                            ? Colors.white
-                                            : AppColors.slate900,
-                                        height: 1.45,
-                                        letterSpacing: 0.1,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                            if (state.isHintVisible) ...[
-                              SizedBox(height: isCompact ? 12.h : 20.h),
-                              EliteHintCard(
-                                hintText: quest.hint,
-                                isVisible: true,
-                                onShowHint: () {},
-                                primaryColor: theme.primaryColor,
-                              ),
-                            ],
-                            SizedBox(height: isCompact ? 16.h : 24.h),
-                            ListenableBuilder(
-                              listenable: Listenable.merge([
-                                _selectedIndex,
-                                _shuffledOptions,
-                                _originalIndices,
-                                _wrongIndices,
-                              ]),
-                              builder: (context, _) {
-                                return IdiomMatchOptionsPanel(
-                                  shuffledOptions: _shuffledOptions.value,
-                                  originalIndices: _originalIndices.value,
-                                  selectedIndex: _selectedIndex.value,
-                                  wrongIndices: _wrongIndices.value,
-                                  isAnswered:
-                                      isAnsweredNotifier.value ||
-                                      isFirstStagePassedNotifier.value,
-                                  showCorrectAnswer:
-                                      isAnsweredNotifier.value ||
-                                      isFirstStagePassedNotifier.value,
-                                  correctAnswerIndex:
-                                      quest.correctAnswerIndex ?? 0,
-                                  isDark: isDark,
-                                  primaryColor: theme.primaryColor,
-                                  onOptionSelected: (index) =>
-                                      _onOptionSelected(
-                                        quest,
-                                        index,
-                                        quest.correctAnswerIndex,
-                                      ),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 8.h,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      IdiomRushHud(
+                        timerKey: timerKey!,
+                        durationSeconds: _controller.durationSeconds.value,
+                        comboStreak: _controller.comboStreak.value,
+                        difficultyTier: quest.difficultyTier,
+                        primaryColor: theme.primaryColor,
+                        onTimeUp: () => _onTimeUp(quest),
                       ),
-                    );
-                  },
+                      SizedBox(height: 12.h),
+                      IdiomLinkBridge(
+                        instruction: quest.instruction,
+                        question: quest.question ?? '',
+                        firstHalf: _controller.firstSlotText,
+                        secondHalf: _controller.secondSlotText,
+                        isLocked: _controller.isStage1Locked.value,
+                        shakeCount: _controller.shakeCount.value,
+                        primaryColor: theme.primaryColor,
+                        onTapFirstSlot: () {
+                          final idx = _controller.firstSlotShuffledIdx.value;
+                          if (idx != null) _onTapHalf(quest, idx);
+                        },
+                      ),
+                      if (state.isHintVisible) ...[
+                        SizedBox(height: 12.h),
+                        EliteHintCard(
+                          hintText: quest.hint,
+                          isVisible: true,
+                          onShowHint: () {},
+                          primaryColor: theme.primaryColor,
+                        ),
+                      ],
+                      SizedBox(height: 14.h),
+                      IdiomHalvesGrid(
+                        halves: _controller.shuffledHalves.value,
+                        originalIndices: _controller.originalIndices.value,
+                        firstSelectedIdx:
+                            _controller.firstSlotShuffledIdx.value,
+                        secondSelectedIdx:
+                            _controller.secondSlotShuffledIdx.value,
+                        removedOriginalIndices: state.removedIndices,
+                        isLocked:
+                            _controller.isStage1Locked.value ||
+                            isAnsweredNotifier.value,
+                        primaryColor: theme.primaryColor,
+                        onTapHalf: (idx) => _onTapHalf(quest, idx),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              if (isFirstStagePassedNotifier.value || isAnsweredNotifier.value)
-                if (quest.explanation != null ||
-                    quest.usageContext != null ||
-                    quest.idiomOrigin != null ||
-                    quest.visualMetaphor != null)
-                  SliverToBoxAdapter(
-                    child: IdiomMatchInsightsPanel(
-                      quest: quest,
-                      isDark: isDark,
-                      primaryColor: theme.primaryColor,
-                    ),
-                  ),
               if (isFirstStagePassedNotifier.value && !isAnsweredNotifier.value)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: 16.w,
-                      vertical: 20.h,
+                      vertical: 16.h,
                     ),
-                    child: ListenableBuilder(
-                      listenable: Listenable.merge([
-                        _selectedIndex,
-                        _shuffledOptions,
-                      ]),
-                      builder: (context, _) {
-                        final expectedText =
-                            quest.options != null &&
-                                _selectedIndex.value != null &&
-                                _shuffledOptions.value.length >
-                                    _selectedIndex.value!
-                            ? _shuffledOptions.value[_selectedIndex.value!]
-                            : "";
-                        return SpeakToConfirmOverlay(
-                          expectedText: expectedText,
-                          displayText: expectedText,
-                          title: 'SPEAK THE IDIOM',
-                          subtitle: 'Say the idiom aloud to confirm',
-                          displayFontSize: 16.sp,
-                          displayFontWeight: FontWeight.w500,
-                          displayTextAlign: TextAlign.center,
-                          primaryColor: theme.primaryColor,
-                          isPositioned: false,
-                          onConfirmed: () =>
-                              _submitVerbalEvaluation(true, quest),
-                          onSkipped: () =>
-                              _submitVerbalEvaluation(false, quest),
-                        );
-                      },
+                    child: SpeakToConfirmOverlay(
+                      expectedText: expectedIdiom,
+                      ttsText: quest.textToSpeak ?? expectedIdiom,
+                      displayText: expectedIdiom,
+                      title: 'SPEAK THE IDIOM',
+                      subtitle: 'Say the completed idiom aloud to lock it in',
+                      displayFontSize: 16.sp,
+                      displayFontWeight: FontWeight.w700,
+                      displayTextAlign: TextAlign.center,
+                      primaryColor: theme.primaryColor,
+                      isPositioned: false,
+                      onConfirmed: () => _submitVerbalEvaluation(true, quest),
+                      onSkipped: () => _submitVerbalEvaluation(false, quest),
                     ),
                   ),
                 ),
               SliverToBoxAdapter(
                 child: SizedBox(
-                  height: isAnsweredNotifier.value ? 140.h : 60.h,
+                  height: isAnsweredNotifier.value ? 140.h : 48.h,
                 ),
               ),
             ],
           ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Renders pedagogical explanations, idiom origins, and metaphorical insights.
-class IdiomMatchInsightsPanel extends StatelessWidget {
-  /// The active quest data furnishing the pedagogical feedback.
-  final EliteMasteryQuest quest;
-
-  /// Whether dark mode styling is active.
-  final bool isDark;
-
-  /// The primary thematic accent color.
-  final Color primaryColor;
-
-  /// Creates an [IdiomMatchInsightsPanel] widget.
-  const IdiomMatchInsightsPanel({
-    super.key,
-    required this.quest,
-    required this.isDark,
-    required this.primaryColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final hasInsights =
-        quest.explanation != null ||
-        quest.usageContext != null ||
-        quest.idiomOrigin != null ||
-        quest.visualMetaphor != null;
-
-    if (!hasInsights) return const SizedBox.shrink();
-
-    return Container(
-      key: const Key('idiom_match_insights_panel'),
-      width: double.infinity,
-      padding: EdgeInsets.all(20.r),
-      margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        color: isDark
-            ? _LocalPalette.color1a1a2e
-            : Colors.blue.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(
-          color: Colors.blueAccent.withValues(alpha: 0.3),
-          width: 1.5,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (quest.explanation != null)
-            _buildFeedbackItem(
-              context,
-              "EXPLANATION",
-              quest.explanation!,
-              Icons.lightbulb_outline_rounded,
-              Colors.orangeAccent,
-              isDark,
-            ),
-          if (quest.usageContext != null)
-            _buildFeedbackItem(
-              context,
-              "USAGE CONTEXT",
-              quest.usageContext!,
-              Icons.chat_bubble_outline_rounded,
-              Colors.tealAccent.shade400,
-              isDark,
-            ),
-          if (quest.idiomOrigin != null)
-            _buildFeedbackItem(
-              context,
-              "IDIOM ORIGIN",
-              quest.idiomOrigin!,
-              Icons.history_edu_rounded,
-              Colors.blueAccent,
-              isDark,
-            ),
-          if (quest.visualMetaphor != null)
-            _buildFeedbackItem(
-              context,
-              "VISUAL METAPHOR",
-              quest.visualMetaphor!,
-              Icons.visibility_rounded,
-              Colors.purpleAccent,
-              isDark,
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFeedbackItem(
-    BuildContext context,
-    String title,
-    String content,
-    IconData icon,
-    Color color,
-    bool isDark,
-  ) {
-    if (content.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: EdgeInsets.only(bottom: 16.h),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, color: color, size: 20.r),
-              SizedBox(width: 8.w),
-              Expanded(
-                child: Text(
-                  title,
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                    color: color,
-                    letterSpacing: 1.0,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 8.h),
-          Text(
-            content,
-            softWrap: true,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w400,
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.85)
-                  : AppColors.slate800,
-              height: 1.45,
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

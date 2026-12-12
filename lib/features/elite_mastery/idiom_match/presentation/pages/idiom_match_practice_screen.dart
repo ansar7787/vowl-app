@@ -2,21 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_practice_controller.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_connections_board.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_word_repair_card.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
-/// Interactive Practice Phase screen for Idiom Match ("Idiom In Context Gym").
-///
-/// Challenges learners to select the authentic idiom for complex conversational
-/// and workplace situations while eliminating literal distractor traps.
+/// Interactive Practice Phase screen for Idiom Match ("Connections Clear + Word Repair").
 class IdiomMatchPracticeScreen extends StatefulWidget {
   final int level;
   final Future<String> Function(String path)? assetLoader;
+  final VoidCallback? onOverrideComplete;
 
   const IdiomMatchPracticeScreen({
     super.key,
     required this.level,
     this.assetLoader,
+    this.onOverrideComplete,
   });
 
   @override
@@ -25,477 +29,153 @@ class IdiomMatchPracticeScreen extends StatefulWidget {
 }
 
 class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
+  late final IdiomPracticeController _controller;
   final ScrollController _scrollController = ScrollController();
-  int _exerciseIndex = 0;
-  int? _selectedOptionIndex;
-  bool _isAnswerChecked = false;
-  bool _isCorrect = false;
-  bool _showHint = false;
-
-  late List<Map<String, dynamic>> _quests;
+  int _lastBoardIdx = 0;
 
   @override
   void initState() {
     super.initState();
-    _quests = _fallbackQuests;
-    ElitePhaseHelper.preWarmTts();
-    _loadCurriculum();
+    _controller = IdiomPracticeController(
+      level: widget.level,
+      assetLoader: widget.assetLoader,
+    );
+    _controller.currentIndex.addListener(_onBoardChanged);
+    _controller.preWarmTts();
+    _controller.load();
+  }
+
+  void _onBoardChanged() {
+    if (_controller.currentIndex.value != _lastBoardIdx) {
+      _lastBoardIdx = _controller.currentIndex.value;
+      if (mounted) {
+        ElitePhaseHelper.resetScroll(context, _scrollController);
+      }
+    }
   }
 
   @override
   void dispose() {
-    ElitePhaseHelper.stopAudio();
+    _controller.currentIndex.removeListener(_onBoardChanged);
     _scrollController.dispose();
+    _controller.dispose();
     super.dispose();
   }
 
-  Future<void> _loadCurriculum() async {
-    try {
-      final levelQuests = await ElitePhaseHelper.loadQuests(
-        gameType: 'idiomMatch',
-        phase: 'practice',
-        level: widget.level,
-        assetLoader: widget.assetLoader,
-      );
-      if (levelQuests.isNotEmpty && mounted) {
-        setState(() {
-          _quests = levelQuests;
-        });
-      }
-    } catch (_) {
-      // Fallback maintains continuity during testing.
-    }
-  }
-
-  void _onSelectOption(int index) {
-    if (_isAnswerChecked) return;
-    ElitePhaseHelper.playSelectionHaptic();
-    setState(() {
-      _selectedOptionIndex = index;
-    });
-  }
-
-  void _onCheckAnswer() {
-    if (_selectedOptionIndex == null || _isAnswerChecked) return;
-
-    final current =
-        _quests.isNotEmpty ? _quests[_exerciseIndex] : _fallbackQuests.first;
-    final correctIndex = current['correctAnswerIndex'] as int? ?? 0;
-    final isCorrect = _selectedOptionIndex == correctIndex;
-
-    ElitePhaseHelper.playAnswerFeedback(isCorrect);
-
-    setState(() {
-      _isAnswerChecked = true;
-      _isCorrect = isCorrect;
-    });
-  }
-
-  void _onContinue() {
-    ElitePhaseHelper.playStepFeedback();
-
-    if (_exerciseIndex < _quests.length - 1) {
-      setState(() {
-        _exerciseIndex++;
-        _selectedOptionIndex = null;
-        _isAnswerChecked = false;
-        _isCorrect = false;
-        _showHint = false;
-      });
-      ElitePhaseHelper.resetScroll(context, _scrollController);
-    } else {
-      _markCompleteAndNavigate();
-    }
-  }
-
-  void _markCompleteAndNavigate() {
+  void _completePracticePhase() {
     ElitePhaseHelper.completePhase(
       context,
       gameType: 'idiomMatch',
       level: widget.level,
       phase: 'practice',
+      onOverrideComplete: widget.onOverrideComplete,
     );
   }
-
-  void _playAudio(String text) => ElitePhaseHelper.playAudio(text);
 
   @override
   Widget build(BuildContext context) {
-    final current = _quests.isNotEmpty ? _quests[_exerciseIndex] : _fallbackQuests.first;
-    final question = current['question'] as String? ?? 'Select the matching idiom:';
-    final instruction = current['instruction'] as String? ?? 'Pick the most natural idiom for this context.';
-    final rawOptions = current['options'] as List<dynamic>? ?? [];
-    final options = rawOptions.cast<String>();
-    final correctIndex = current['correctAnswerIndex'] as int? ?? 0;
-    final explanation = current['explanation'] as String? ?? 'The idiom naturally fits this scenario.';
-    final usageContext = current['usageContext'] as String? ?? 'Workplace Dialogue';
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        _controller.isLoading,
+        _controller.errorMessage,
+        _controller.boards,
+        _controller.currentIndex,
+        _controller.situationOrder,
+        _controller.idiomChoices,
+        _controller.selectedSituationIdx,
+        _controller.selectedChoiceIdx,
+        _controller.matchedPairIndices,
+        _controller.boardFeedback,
+        _controller.lastFeedbackWasMatch,
+        _controller.boardShakeCount,
+        _controller.showHint,
+        _controller.isRepairSolved,
+        _controller.repairFeedback,
+        _controller.repairShakeCount,
+      ]),
+      builder: (context, _) {
+        final isLoading = _controller.isLoading.value;
+        final err = _controller.errorMessage.value;
+        final board = _controller.currentBoard;
 
-    final hint = current['hint'] as String? ?? '';
-    final primaryInk = ElitePhaseHelper.primaryInk(context);
-    final mutedInk = ElitePhaseHelper.mutedInk(context);
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
-    );
-    final cyanInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.cyan400,
-      const Color(0xFF0891B2),
-    );
-    final emeraldInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.emerald500,
-      AppColors.emerald600,
-    );
-    final roseInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.rose500,
-      AppColors.rose700,
-    );
-    final dark = ElitePhaseHelper.isDark(context);
-
-    return PracticePhaseScaffold(
-      title: 'Idiom Match Practice',
-      gameType: 'idiomMatch',
-      level: widget.level,
-      currentExerciseIndex: _exerciseIndex,
-      totalExercises: _quests.length,
-      isHintAvailable: hint.isNotEmpty && !_isAnswerChecked,
-      onHint: hint.isNotEmpty && !_isAnswerChecked
-          ? () => setState(() => _showHint = !_showHint)
-          : null,
-      onComplete: _markCompleteAndNavigate,
-      child: PhaseScrollbar(
-        controller: _scrollController,
-        category: 'elite_mastery',
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Context Card
-              Container(
-                padding: EdgeInsets.all(14.r),
-                decoration: ElitePhaseHelper.cardDecoration(
-                  context,
-                  borderAccent: AppColors.amber400,
-                  radius: 16,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 8.w,
-                      runSpacing: 6.h,
+        return PracticePhaseScaffold(
+          title: 'Idiom Match Practice',
+          gameType: 'idiomMatch',
+          level: widget.level,
+          isLoading: isLoading,
+          currentExerciseIndex: _controller.currentIndex.value,
+          totalExercises: _controller.boards.value.length,
+          isHintAvailable: _controller.isHintAvailable,
+          onHint: _controller.isHintAvailable ? _controller.toggleHint : null,
+          actionLabel: _controller.actionLabel,
+          isActionEnabled: _controller.isActionEnabled,
+          onComplete: () =>
+              _controller.advanceBoard(onComplete: _completePracticePhase),
+          child: isLoading
+              ? const GameShimmerLoading(
+                  primaryColor: AppColors.amber500,
+                  includeHeader: false,
+                  includeFooter: false,
+                )
+              : (err != null || board == null)
+              ? GameErrorView(
+                  message: err ?? 'Unable to load practice boards.',
+                  primaryColor: AppColors.amber500,
+                  onRetry: _controller.load,
+                )
+              : PhaseScrollbar(
+                  controller: _scrollController,
+                  category: 'elite_mastery',
+                  child: SingleChildScrollView(
+                    controller: _scrollController,
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 12.h,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 4.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.amber400.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(8.r),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.psychology_rounded,
-                                size: 13.sp,
-                                color: amberInk,
-                              ),
-                              SizedBox(width: 4.w),
-                              Text(
-                                'IDIOM IN CONTEXT',
-                                style: TextStyle(
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: amberInk,
-                                  letterSpacing: 0.5,
-                                ),
-                              ),
-                            ],
-                          ),
+                        if (_controller.showHint.value)
+                          ElitePhaseHelper.buildHintBanner(context, board.hint),
+                        IdiomConnectionsBoard(
+                          board: board,
+                          situationOrder: _controller.situationOrder.value,
+                          idiomChoices: _controller.idiomChoices.value,
+                          selectedSituationIdx:
+                              _controller.selectedSituationIdx.value,
+                          selectedChoiceIdx:
+                              _controller.selectedChoiceIdx.value,
+                          matchedPairIndices:
+                              _controller.matchedPairIndices.value,
+                          feedbackText: _controller.boardFeedback.value,
+                          lastFeedbackWasMatch:
+                              _controller.lastFeedbackWasMatch.value,
+                          shakeCount: _controller.boardShakeCount.value,
+                          showHint: _controller.showHint.value,
+                          onSelectSituation: _controller.selectSituation,
+                          onSelectChoice: _controller.selectIdiomChoice,
+                          onSpeak: _controller.speakText,
                         ),
-                        Container(
-                          constraints: BoxConstraints(maxWidth: 170.w),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 4.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.cyan400.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(8.r),
-                          ),
-                          child: Text(
-                            usageContext.toUpperCase(),
-                            style: TextStyle(
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w600,
-                              color: cyanInk,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10.h),
-                    Text(
-                      instruction,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w600,
-                        color: mutedInk,
-                      ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      question,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        color: primaryInk,
-                        height: 1.4,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              SizedBox(height: 14.h),
-
-              if (_showHint && !_isAnswerChecked)
-                ElitePhaseHelper.buildHintBanner(context, hint),
-
-              // Options List
-              for (int i = 0; i < options.length; i++) ...[
-                Builder(
-                  builder: (context) {
-                    final isSelected = _selectedOptionIndex == i;
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: 10.h),
-                      child: InkWell(
-                        key: Key('practice_option_$i'),
-                        onTap: () => _onSelectOption(i),
-                        borderRadius: BorderRadius.circular(12.r),
-                        child: Container(
-                          padding: EdgeInsets.all(12.r),
-                          decoration: ElitePhaseHelper.optionDecoration(
-                            context,
-                            isSelected: isSelected,
-                            isChecked: _isAnswerChecked,
-                            isCorrectOption: i == correctIndex,
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 22.w,
-                                height: 22.h,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: isSelected
-                                      ? AppColors.indigo500
-                                      : (dark
-                                            ? AppColors.slate800
-                                            : AppColors.slate200),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Text(
-                                  String.fromCharCode(65 + i),
-                                  style: TextStyle(
-                                    fontSize: 11.sp,
-                                    fontWeight: FontWeight.bold,
-                                    color: isSelected
-                                        ? Colors.white
-                                        : primaryInk,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 10.w),
-                              Expanded(
-                                child: Text(
-                                  options[i],
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    color: primaryInk,
-                                    fontWeight: isSelected
-                                        ? FontWeight.bold
-                                        : FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
-
-              SizedBox(height: 12.h),
-
-              // Check or Continue Button
-              if (!_isAnswerChecked) ...[
-                ElevatedButton(
-                  key: const Key('practice_check_button'),
-                  onPressed: _selectedOptionIndex != null ? _onCheckAnswer : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.indigo500,
-                    disabledBackgroundColor: dark
-                        ? AppColors.slate800
-                        : AppColors.slate200,
-                    foregroundColor: Colors.white,
-                    padding: EdgeInsets.symmetric(vertical: 14.h),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                  ),
-                  child: Text(
-                    'CHECK IDIOM',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ),
-              ] else ...[
-                // Explanation Card
-                Container(
-                  key: const Key('practice_explanation_card'),
-                  padding: EdgeInsets.all(14.r),
-                  decoration: BoxDecoration(
-                    color: _isCorrect
-                        ? AppColors.emerald500.withValues(alpha: 0.1)
-                        : AppColors.rose500.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(14.r),
-                    border: Border.all(
-                      color: _isCorrect ? emeraldInk : roseInk,
-                      width: 1,
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Row(
-                              children: [
-                                Icon(
-                                  _isCorrect ? Icons.check_circle_rounded : Icons.info_outline_rounded,
-                                  size: 16.sp,
-                                  color: _isCorrect ? emeraldInk : roseInk,
-                                ),
-                                SizedBox(width: 6.w),
-                                Expanded(
-                                  child: Text(
-                                    _isCorrect ? 'IDIOM IDENTIFIED' : 'LITERAL TRAP DETECTED',
-                                    overflow: TextOverflow.ellipsis,
-                                    maxLines: 1,
-                                    style: TextStyle(
-                                      fontSize: 11.sp,
-                                      fontWeight: FontWeight.bold,
-                                      color: _isCorrect ? emeraldInk : roseInk,
-                                      letterSpacing: 0.5,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          IconButton(
-                            key: const Key('practice_audio_button'),
-                            icon: Icon(
-                              Icons.volume_up_rounded,
-                              size: 18.sp,
-                              color: _isCorrect ? emeraldInk : roseInk,
-                            ),
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(),
-                            onPressed: () => _playAudio(explanation),
-                            tooltip: 'Listen to explanation',
+                        if (_controller.allPairsMatched) ...[
+                          SizedBox(height: 14.h),
+                          IdiomWordRepairCard(
+                            board: board,
+                            isSolved: _controller.isRepairSolved.value,
+                            feedbackText: _controller.repairFeedback.value,
+                            shakeCount: _controller.repairShakeCount.value,
+                            onTapWord: _controller.tapRepairWord,
+                            onSpeakRepaired: () =>
+                                _controller.speakText(board.repairedSentence),
                           ),
                         ],
-                      ),
-                      SizedBox(height: 8.h),
-                      Text(
-                        explanation,
-                        style: TextStyle(
-                          fontSize: 13.sp,
-                          color: primaryInk,
-                          height: 1.45,
-                        ),
-                      ),
-                      ElitePhaseHelper.buildTranslateBar(
-                        context,
-                        text: explanation,
-                        accentColor: _isCorrect ? emeraldInk : roseInk,
-                      ),
-                    ],
-                  ),
-                ),
-
-                SizedBox(height: 14.h),
-
-                ElevatedButton(
-                  key: const Key('practice_continue_button'),
-                  onPressed: _onContinue,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.indigo500,
-                    foregroundColor: Colors.white,
-                    padding: EdgeInsets.symmetric(vertical: 14.h),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                  ),
-                  child: Text(
-                    _exerciseIndex < _quests.length - 1 ? 'NEXT EXERCISE' : 'START MASTERY TEST',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
+                        SizedBox(height: 16.h),
+                      ],
                     ),
                   ),
                 ),
-              ],
-              SizedBox(height: 16.h),
-            ],
-          ),
-        ),
-      ),
+        );
+      },
     );
   }
-
-  static const List<Map<String, dynamic>> _fallbackQuests = [
-    {
-      "id": "ELT_IDIOMMATCH_L1_PRACTICE_Q1",
-      "level": 1,
-      "phase": "practice",
-      "instruction": "Pick the most natural idiom for this context.",
-      "question":
-          "Marco texted his manager: 'I can't come in today. I've been sneezing all morning and I feel awful.' How is he feeling?",
-      "options": [
-        "all ears",
-        "over the moon",
-        "under the weather",
-        "on thin ice"
-      ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "under the weather",
-      "explanation":
-          "'Under the weather' means slightly ill or not quite yourself. It is a mild, polite way to explain a sick day without giving details.",
-      "hint": "Think of a storm cloud sitting right over your head.",
-      "usageContext": "Casual and polite sick-day disclosure",
-      "visualMetaphor":
-          "Picture a small grey rain cloud parked over someone's head as they sneeze into a tissue."
-    }
-  ];
 }

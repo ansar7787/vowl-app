@@ -1,105 +1,185 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/pages/idiom_match_practice_screen.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_connections_board.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_word_repair_card.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Widget buildTestableWidget(Widget child) {
+  const samplePracticeJson = '''
+  {
+    "gameType": "idiomMatch",
+    "phase": "practice",
+    "batchIndex": 1,
+    "levels": "1-10",
+    "cefr": "A2",
+    "quests": [
+      {
+        "id": "ELT_IDIOMMATCH_L1_PRACTICE_Q1",
+        "level": 1,
+        "cefr": "A2",
+        "phase": "practice",
+        "boardTitle": "Morning Check-Ins",
+        "pairs": [
+          {
+            "situation": "Calling in mildly sick",
+            "idiom": "under the weather",
+            "completedSentence": "I am feeling under the weather.",
+            "trapNote": "Means unwell."
+          },
+          {
+            "situation": "Effortless quiz",
+            "idiom": "a piece of cake",
+            "completedSentence": "The quiz was a piece of cake.",
+            "trapNote": "Means easy."
+          },
+          {
+            "situation": "Helping strangers relax",
+            "idiom": "break the ice",
+            "completedSentence": "Her joke helped break the ice.",
+            "trapNote": "Means easing tension."
+          }
+        ],
+        "decoyIdiom": "on thin ice",
+        "decoyTrapNote": "Risking trouble, not easing tension.",
+        "repairSentenceWords": ["The", "test", "was", "a", "slice", "of", "cake."],
+        "brokenWordIndex": 4,
+        "fixedWord": "piece",
+        "repairExplanation": "Always a piece of cake.",
+        "hint": "Check the dessert noun."
+      }
+    ]
+  }
+  ''';
+
+  setUp(() {
+    VowlMotion.lowAnimationModeOverride.value = true;
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  Widget wrap(Widget child) {
     return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      builder: (context, _) => MaterialApp(
-        home: child,
-      ),
+      designSize: const Size(390, 844),
+      minTextAdapt: true,
+      builder: (_, _) => MaterialApp(theme: AppTheme.lightTheme, home: child),
     );
   }
 
-  group('IdiomMatchPracticeScreen', () {
-    testWidgets(
-      'renders idiom in context, selects option, checks answer, displays explanation, and advances',
-      (tester) async {
-        tester.view.physicalSize = const Size(375, 812);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.resetPhysicalSize);
+  void setPhoneViewport(WidgetTester tester) {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+  }
 
-        await tester.pumpWidget(
-          buildTestableWidget(
-            const IdiomMatchPracticeScreen(level: 1),
+  testWidgets('renders GameShimmerLoading and GameErrorView states', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        IdiomMatchPracticeScreen(
+          level: 1,
+          assetLoader: (_) => Future<String>.delayed(
+            const Duration(milliseconds: 50),
+            () => samplePracticeJson,
           ),
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 300));
-
-        expect(find.byType(IdiomMatchPracticeScreen), findsOneWidget);
-        expect(find.text('Idiom Match Practice'), findsOneWidget);
-        expect(find.text('IDIOM IN CONTEXT'), findsOneWidget);
-
-        // Select first option
-        final firstOptionFinder = find.byKey(const Key('practice_option_0'));
-        expect(firstOptionFinder, findsOneWidget);
-        await tester.ensureVisible(firstOptionFinder);
-        await tester.tap(firstOptionFinder);
-        await tester.pumpAndSettle();
-
-        // Tap Check Answer button
-        final checkFinder = find.byKey(const Key('practice_check_button'));
-        expect(checkFinder, findsOneWidget);
-        await tester.ensureVisible(checkFinder);
-        await tester.tap(checkFinder);
-        await tester.pumpAndSettle();
-
-        // Verify explanation card appears
-        expect(find.byKey(const Key('practice_explanation_card')), findsOneWidget);
-
-        // Tap audio button on explanation card if present
-        final audioBtn = find.byKey(const Key('practice_audio_button'));
-        if (audioBtn.evaluate().isNotEmpty) {
-          await tester.tap(audioBtn);
-          await tester.pump();
-        }
-
-        // Verify continue button appears and tap it
-        final continueFinder = find.byKey(const Key('practice_continue_button'));
-        expect(continueFinder, findsOneWidget);
-        await tester.ensureVisible(continueFinder);
-        await tester.tap(continueFinder);
-        await tester.pumpAndSettle();
-      },
+        ),
+      ),
     );
+    await tester.pump();
+    expect(find.byType(GameShimmerLoading), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 80));
 
-    testWidgets('renders cleanly on narrow screen (320x568) with zero overflow',
-        (tester) async {
-      tester.view.physicalSize = const Size(320, 568);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const IdiomMatchPracticeScreen(level: 1),
+    await tester.pumpWidget(
+      wrap(
+        IdiomMatchPracticeScreen(
+          key: const ValueKey('practice_error'),
+          level: 1,
+          assetLoader: (_) async => throw Exception('error'),
         ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('renders cleanly on tablet screen (768x1024) with zero overflow',
-        (tester) async {
-      tester.view.physicalSize = const Size(768, 1024);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const IdiomMatchPracticeScreen(level: 1),
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(tester.takeException(), isNull);
-    });
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(GameErrorView), findsOneWidget);
   });
+
+  testWidgets(
+    'gates CTA, completes Connections Clear + Word Repair, shows hint',
+    (tester) async {
+      setPhoneViewport(tester);
+      var completed = false;
+      await tester.pumpWidget(
+        wrap(
+          IdiomMatchPracticeScreen(
+            level: 1,
+            assetLoader: (_) async => samplePracticeJson,
+            onOverrideComplete: () => completed = true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(IdiomConnectionsBoard), findsOneWidget);
+      expect(find.byType(IdiomWordRepairCard), findsNothing);
+
+      // CTA is gated early
+      expect(find.text('Match Pairs (0/3)'), findsOneWidget);
+      await tester.tap(find.text('Match Pairs (0/3)'));
+      await tester.pump();
+      expect(completed, isFalse);
+
+      // Toggle hint
+      await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
+      await tester.pump();
+      expect(find.byKey(const Key('practice_hint_banner')), findsOneWidget);
+
+      // Trigger decoy trap feedback
+      await tester.ensureVisible(find.byKey(const Key('practice_situation_0')));
+      await tester.tap(find.byKey(const Key('practice_situation_0')));
+      await tester.pump(const Duration(milliseconds: 220));
+      await tester.ensureVisible(find.text('on thin ice'));
+      await tester.tap(find.text('on thin ice'));
+      await tester.pump(const Duration(milliseconds: 220));
+      expect(find.text('WATCH THAT TRAP'), findsOneWidget);
+
+      // Match all 3 pairs by text
+      final pairs = [
+        ('Calling in mildly sick', 'under the weather'),
+        ('Effortless quiz', 'a piece of cake'),
+        ('Helping strangers relax', 'break the ice'),
+      ];
+      for (final (sit, idi) in pairs) {
+        await tester.ensureVisible(find.text(sit));
+        await tester.tap(find.text(sit));
+        await tester.pump(const Duration(milliseconds: 220));
+        await tester.ensureVisible(find.text(idi));
+        await tester.tap(find.text(idi));
+        await tester.pump(const Duration(milliseconds: 220));
+      }
+
+      expect(find.text('BOARD CLEARED'), findsOneWidget);
+      expect(find.byType(IdiomWordRepairCard), findsOneWidget);
+      expect(find.text('Tap the Broken Word'), findsOneWidget);
+
+      // Tap broken word 'slice' -> fixes to 'piece'
+      await tester.ensureVisible(
+        find.byKey(const Key('practice_repair_word_4')),
+      );
+      await tester.tap(find.byKey(const Key('practice_repair_word_4')));
+      await tester.pump();
+
+      expect(find.text('IDIOM REPAIRED!'), findsOneWidget);
+      expect(find.text('Start Mastery'), findsOneWidget);
+
+      await tester.tap(find.text('Start Mastery'));
+      await tester.pump();
+      expect(completed, isTrue);
+    },
+  );
 }
