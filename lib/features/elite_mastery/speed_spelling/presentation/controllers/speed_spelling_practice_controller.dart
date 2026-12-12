@@ -139,6 +139,7 @@ class SpeedSpellingPracticeController {
   );
   final ValueNotifier<bool> isVerifiedCorrect = ValueNotifier<bool>(false);
   final ValueNotifier<bool> showHint = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isSlowAudio = ValueNotifier<bool>(false);
   final ValueNotifier<int> shakeCount = ValueNotifier<int>(0);
   final ValueNotifier<String?> coachingNote = ValueNotifier<String?>(null);
 
@@ -313,59 +314,48 @@ class SpeedSpellingPracticeController {
     showHint.value = !showHint.value;
   }
 
-  /// Speaks [text] safely via [PhaseTtsHelper].
+  /// Toggles normal (1.0x) vs slow (0.7x) audio playback and replays current word.
+  void toggleAudioSpeed() {
+    _haptic((h) => h.selection());
+    isSlowAudio.value = !isSlowAudio.value;
+    final item = currentItem;
+    if (item != null) playAudio(item.word);
+  }
+
+  /// Speaks [text] safely via [PhaseTtsHelper] at the active playback speed.
   void playAudio(String text) {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
-    _hapticLight();
-    PhaseTtsHelper.speak(trimmed, rate: 0.45);
+    _haptic((h) => h.light());
+    PhaseTtsHelper.speak(trimmed, rate: isSlowAudio.value ? 0.34 : 0.46);
   }
 
   /// Advances to the next exercise or invokes [onFinished] on completion.
   void next(VoidCallback onFinished) {
     PhaseTtsHelper.stopAll();
     if (currentIndex.value < items.value.length - 1) {
-      _hapticLight();
+      _haptic((h) => h.light());
       final nextIdx = currentIndex.value + 1;
       currentIndex.value = nextIdx;
       _resetForItem(items.value[nextIdx]);
     } else {
-      _hapticSuccess();
+      _haptic((h) => h.success());
       onFinished();
     }
   }
 
-  void _hapticSelection() {
+  void _haptic(Future<void> Function(HapticService service) action) {
     try {
       if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().selection();
+        action(di.sl<HapticService>());
       }
     } catch (_) {}
   }
 
-  void _hapticLight() {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().light();
-      }
-    } catch (_) {}
-  }
-
-  void _hapticSuccess() {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().success();
-      }
-    } catch (_) {}
-  }
-
-  void _hapticError() {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().error();
-      }
-    } catch (_) {}
-  }
+  void _hapticSelection() => _haptic((h) => h.selection());
+  void _hapticLight() => _haptic((h) => h.light());
+  void _hapticSuccess() => _haptic((h) => h.success());
+  void _hapticError() => _haptic((h) => h.error());
 
   /// Releases all notifiers and stops pending TTS.
   void dispose() {
@@ -381,6 +371,7 @@ class SpeedSpellingPracticeController {
     highlightedWrongBeats.dispose();
     isVerifiedCorrect.dispose();
     showHint.dispose();
+    isSlowAudio.dispose();
     shakeCount.dispose();
     coachingNote.dispose();
   }

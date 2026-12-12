@@ -279,8 +279,17 @@ void main() {
       find.byKey(const Key('speed_spelling_reusable_keypad')),
       findsOneWidget,
     );
+    final beforeKeypadY = tester
+        .getTopLeft(find.byKey(const Key('speed_spelling_reusable_keypad')))
+        .dy;
 
     await tester.tap(find.byKey(const Key('speed_spelling_key_m')));
+    await tester.pump();
+    final afterFirstKeyY = tester
+        .getTopLeft(find.byKey(const Key('speed_spelling_reusable_keypad')))
+        .dy;
+    expect(afterFirstKeyY, equals(beforeKeypadY));
+
     await tester.tap(find.byKey(const Key('speed_spelling_key_i')));
     await tester.tap(find.byKey(const Key('speed_spelling_key_s')));
     await tester.tap(find.byKey(const Key('speed_spelling_key_s')));

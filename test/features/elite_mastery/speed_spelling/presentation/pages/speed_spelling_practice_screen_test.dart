@@ -199,6 +199,11 @@ void main() {
 
     expect(find.byKey(const Key('practice_sound_beat_rail')), findsOneWidget);
     expect(find.byKey(const Key('practice_chunk_pool')), findsOneWidget);
+    expect(find.text('1.0x'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('practice_speed_toggle')));
+    await tester.pumpAndSettle();
+    expect(find.text('0.7x'), findsOneWidget);
 
     // Hint toggles banner
     await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
@@ -222,6 +227,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('practice_explanation_card')), findsOneWidget);
+    expect(find.textContaining('pen', findRichText: true), findsWidgets);
     await tester.tap(find.text('START MASTERY'));
     await tester.pumpAndSettle();
     expect(completed, isTrue);

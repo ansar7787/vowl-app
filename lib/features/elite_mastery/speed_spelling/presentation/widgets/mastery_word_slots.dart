@@ -160,29 +160,36 @@ class MasteryWordSlots extends StatelessWidget {
                 );
               }),
             ),
-            if (hasUnlockedInput && !isAnswered) ...[
-              SizedBox(height: 10.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _MiniControlButton(
+            SizedBox(height: 10.h),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10.w,
+              runSpacing: 8.h,
+              children: [
+                Opacity(
+                  opacity: (hasUnlockedInput && !isAnswered) ? 1.0 : 0.35,
+                  child: _MiniControlButton(
                     key: const Key('speed_spelling_backspace_button'),
                     icon: Icons.backspace_rounded,
                     label: 'Delete',
+                    enabled: hasUnlockedInput && !isAnswered,
                     isDark: isDark,
                     onTap: onBackspace,
                   ),
-                  SizedBox(width: 10.w),
-                  _MiniControlButton(
+                ),
+                Opacity(
+                  opacity: (hasUnlockedInput && !isAnswered) ? 1.0 : 0.35,
+                  child: _MiniControlButton(
                     key: const Key('speed_spelling_clear_button'),
                     icon: Icons.refresh_rounded,
                     label: 'Clear',
+                    enabled: hasUnlockedInput && !isAnswered,
                     isDark: isDark,
                     onTap: onClear,
                   ),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ],
         ),
       ),
@@ -193,6 +200,7 @@ class MasteryWordSlots extends StatelessWidget {
 class _MiniControlButton extends StatelessWidget {
   final IconData icon;
   final String label;
+  final bool enabled;
   final bool isDark;
   final VoidCallback onTap;
 
@@ -200,6 +208,7 @@ class _MiniControlButton extends StatelessWidget {
     super.key,
     required this.icon,
     required this.label,
+    required this.enabled,
     required this.isDark,
     required this.onTap,
   });
@@ -207,14 +216,15 @@ class _MiniControlButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      button: true,
+      button: enabled,
+      enabled: enabled,
       label: label,
       child: ScaleButton(
-        onTap: onTap,
+        onTap: enabled ? onTap : null,
         debounceDuration: Duration.zero,
         child: Container(
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-          padding: EdgeInsets.symmetric(horizontal: 14.w),
+          padding: EdgeInsets.symmetric(horizontal: 12.w),
           decoration: BoxDecoration(
             color: isDark ? AppColors.slate800 : AppColors.slate100,
             borderRadius: BorderRadius.circular(10.r),

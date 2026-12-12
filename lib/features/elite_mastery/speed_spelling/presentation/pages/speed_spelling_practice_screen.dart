@@ -177,6 +177,7 @@ class _SpeedSpellingPracticeScreenState
                 _controller.lockedCorrectBeats,
                 _controller.highlightedWrongBeats,
                 _controller.isVerifiedCorrect,
+                _controller.isSlowAudio,
                 _controller.shakeCount,
               ]),
               builder: (context, _) {
@@ -188,8 +189,10 @@ class _SpeedSpellingPracticeScreenState
                   highlightedWrongBeats:
                       _controller.highlightedWrongBeats.value,
                   isVerifiedCorrect: _controller.isVerifiedCorrect.value,
+                  isSlowAudio: _controller.isSlowAudio.value,
                   shakeCount: _controller.shakeCount.value,
                   onPlayWord: () => _controller.playAudio(item.word),
+                  onToggleSpeed: _controller.toggleAudioSpeed,
                   onTapBeatSlot: _controller.tapBeatSlot,
                 );
               },

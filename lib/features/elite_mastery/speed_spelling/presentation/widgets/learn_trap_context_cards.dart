@@ -59,6 +59,17 @@ class LearnTrapContextCards extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(
+                  'Watch Out For This Trap',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w700,
+                    color: roseInk,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+                SizedBox(height: 8.h),
                 Wrap(
                   spacing: 8.w,
                   runSpacing: 6.h,
@@ -73,15 +84,26 @@ class LearnTrapContextCards extends StatelessWidget {
                         color: AppColors.rose500.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8.r),
                       ),
-                      child: Text(
-                        item.commonTrap.wrong,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w700,
-                          color: roseInk,
-                          decoration: TextDecoration.lineThrough,
-                        ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.close_rounded,
+                            size: 14.sp,
+                            color: roseInk,
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            item.commonTrap.wrong,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.w700,
+                              color: roseInk,
+                              decoration: TextDecoration.lineThrough,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     Icon(
@@ -98,14 +120,25 @@ class LearnTrapContextCards extends StatelessWidget {
                         color: AppColors.emerald500.withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(8.r),
                       ),
-                      child: Text(
-                        item.word,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w800,
-                          color: emeraldInk,
-                        ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.check_rounded,
+                            size: 14.sp,
+                            color: emeraldInk,
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            item.word,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.w800,
+                              color: emeraldInk,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -136,6 +169,21 @@ class LearnTrapContextCards extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(
+                  'In Real Life',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w700,
+                    color: ElitePhaseHelper.accentInk(
+                      context,
+                      AppColors.cyan400,
+                      const Color(0xFF0891B2),
+                    ),
+                    letterSpacing: 0.4,
+                  ),
+                ),
+                SizedBox(height: 4.h),
                 Row(
                   children: [
                     Expanded(

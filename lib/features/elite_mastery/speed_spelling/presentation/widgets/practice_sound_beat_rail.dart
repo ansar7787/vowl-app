@@ -5,11 +5,9 @@ import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/practice_sentence_header.dart';
 
 /// Guided Sound-Beat Rail for the Practice phase ("Sound-Beat Chunk Forge").
-///
-/// Displays the real-world sentence prompt, whole-word audio replay, and
-/// segmented spoken beat slots where grapheme chunks snap into place.
 class PracticeSoundBeatRail extends StatelessWidget {
   final SpeedSpellingPracticeItem item;
   final List<int?> placedPoolIndices;
@@ -17,8 +15,10 @@ class PracticeSoundBeatRail extends StatelessWidget {
   final Set<int> lockedCorrectBeats;
   final Set<int> highlightedWrongBeats;
   final bool isVerifiedCorrect;
+  final bool isSlowAudio;
   final int shakeCount;
   final VoidCallback onPlayWord;
+  final VoidCallback onToggleSpeed;
   final ValueChanged<int> onTapBeatSlot;
 
   const PracticeSoundBeatRail({
@@ -29,8 +29,10 @@ class PracticeSoundBeatRail extends StatelessWidget {
     required this.lockedCorrectBeats,
     required this.highlightedWrongBeats,
     required this.isVerifiedCorrect,
+    required this.isSlowAudio,
     required this.shakeCount,
     required this.onPlayWord,
+    required this.onToggleSpeed,
     required this.onTapBeatSlot,
   });
 
@@ -39,121 +41,22 @@ class PracticeSoundBeatRail extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final mutedInk = ElitePhaseHelper.mutedInk(context);
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
-    );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.emerald500,
       AppColors.emerald600,
     );
-    final indigoInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.indigo400,
-      AppColors.indigo600,
-    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: EdgeInsets.all(14.r),
-          decoration: ElitePhaseHelper.cardDecoration(
-            context,
-            borderAccent: AppColors.amber500,
-            borderWidth: 1.4,
-            radius: 16,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Wrap(
-                spacing: 8.w,
-                runSpacing: 6.h,
-                children: [
-                  _PracticeTag(
-                    label: 'CEFR ${item.cefr}',
-                    bg: AppColors.indigo500.withValues(alpha: 0.14),
-                    fg: indigoInk,
-                  ),
-                  _PracticeTag(
-                    label: item.spellingRule,
-                    bg: AppColors.amber400.withValues(alpha: 0.16),
-                    fg: amberInk,
-                  ),
-                  _PracticeTag(
-                    label: item.difficultyTier,
-                    bg: AppColors.emerald500.withValues(alpha: 0.14),
-                    fg: emeraldInk,
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Build the word sound by sound:',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                            color: mutedInk,
-                          ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          item.contextSentence.isNotEmpty
-                              ? item.contextSentence
-                              : 'Listen and snap each sound chunk below.',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 15.sp,
-                            fontWeight: FontWeight.w600,
-                            color: primaryInk,
-                            height: 1.4,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: 10.w),
-                  Semantics(
-                    button: true,
-                    label: 'Hear word pronunciation',
-                    child: ScaleButton(
-                      key: const Key('practice_audio_button'),
-                      onTap: onPlayWord,
-                      child: Container(
-                        width: 48,
-                        height: 48,
-                        decoration: BoxDecoration(
-                          color: AppColors.amber500.withValues(
-                            alpha: dark ? 0.22 : 0.16,
-                          ),
-                          borderRadius: BorderRadius.circular(14.r),
-                          border: Border.all(
-                            color: AppColors.amber500.withValues(alpha: 0.5),
-                          ),
-                        ),
-                        child: Icon(
-                          Icons.volume_up_rounded,
-                          size: 22.r,
-                          color: amberInk,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+        PracticeSentenceHeader(
+          item: item,
+          placedPoolIndices: placedPoolIndices,
+          isVerifiedCorrect: isVerifiedCorrect,
+          isSlowAudio: isSlowAudio,
+          onPlayWord: onPlayWord,
+          onToggleSpeed: onToggleSpeed,
         ),
         SizedBox(height: 14.h),
         ShakeableWrapper(
@@ -256,16 +159,29 @@ class PracticeSoundBeatRail extends StatelessWidget {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
-                                beat.beatAudio.isNotEmpty
-                                    ? '/${beat.beatAudio}/'
-                                    : 'Beat ${i + 1}',
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: mutedInk,
-                                ),
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (isLocked || isVerifiedCorrect) ...[
+                                    Icon(
+                                      Icons.check_circle_rounded,
+                                      size: 12.sp,
+                                      color: emeraldInk,
+                                    ),
+                                    SizedBox(width: 3.w),
+                                  ],
+                                  Text(
+                                    beat.beatAudio.isNotEmpty
+                                        ? '/${beat.beatAudio}/'
+                                        : 'Beat ${i + 1}',
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 10.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: mutedInk,
+                                    ),
+                                  ),
+                                ],
                               ),
                               SizedBox(height: 3.h),
                               Text(
@@ -294,34 +210,6 @@ class PracticeSoundBeatRail extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _PracticeTag extends StatelessWidget {
-  final String label;
-  final Color bg;
-  final Color fg;
-
-  const _PracticeTag({required this.label, required this.bg, required this.fg});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(8.r),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontFamily: 'Outfit',
-          fontSize: 11.sp,
-          fontWeight: FontWeight.w700,
-          color: fg,
-        ),
-      ),
     );
   }
 }
