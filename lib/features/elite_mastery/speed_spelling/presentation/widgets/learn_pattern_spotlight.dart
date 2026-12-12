@@ -42,7 +42,10 @@ class LearnPatternSpotlight extends StatelessWidget {
     final mutedInk = ElitePhaseHelper.mutedInk(context);
     final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      const Color(0xFFFFB300),
+      CategoryColors.accessibleAccent(
+        CategoryColors.eliteMastery,
+        isDark: true,
+      ),
       CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
@@ -60,9 +63,11 @@ class LearnPatternSpotlight extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.all(16.r),
-      decoration: ElitePhaseHelper.heroCardDecoration(
+      decoration: ElitePhaseHelper.cardDecoration(
         context,
-        accentColor: CategoryColors.eliteMastery,
+        borderAccent: CategoryColors.eliteMastery,
+        borderWidth: 1.5,
+        radius: 16,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

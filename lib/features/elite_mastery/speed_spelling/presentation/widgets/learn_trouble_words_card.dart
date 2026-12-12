@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
-import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
 
@@ -37,10 +37,13 @@ class _LearnTroubleWordsCardState extends State<LearnTroubleWordsCard> {
 
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final mutedInk = ElitePhaseHelper.mutedInk(context);
-    final amberInk = ElitePhaseHelper.accentInk(
+    final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      AppColors.amber400,
-      AppColors.amber600,
+      CategoryColors.accessibleAccent(
+        CategoryColors.eliteMastery,
+        isDark: true,
+      ),
+      CategoryColors.eliteMasteryDark,
     );
 
     return ValueListenableBuilder<bool>(
@@ -52,7 +55,7 @@ class _LearnTroubleWordsCardState extends State<LearnTroubleWordsCard> {
           padding: EdgeInsets.all(12.r),
           decoration: ElitePhaseHelper.cardDecoration(
             context,
-            borderAccent: AppColors.amber500,
+            borderAccent: CategoryColors.eliteMastery,
             borderWidth: 1.2,
           ),
           child: Column(
@@ -66,7 +69,7 @@ class _LearnTroubleWordsCardState extends State<LearnTroubleWordsCard> {
                     Icon(
                       Icons.history_edu_rounded,
                       size: 18.sp,
-                      color: amberInk,
+                      color: categoryInk,
                     ),
                     SizedBox(width: 8.w),
                     Expanded(
@@ -101,7 +104,9 @@ class _LearnTroubleWordsCardState extends State<LearnTroubleWordsCard> {
                         vertical: 8.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.amber500.withValues(alpha: 0.09),
+                        color: CategoryColors.eliteMastery.withValues(
+                          alpha: 0.09,
+                        ),
                         borderRadius: BorderRadius.circular(10.r),
                       ),
                       child: Row(
@@ -133,7 +138,7 @@ class _LearnTroubleWordsCardState extends State<LearnTroubleWordsCard> {
                                   ),
                                   PhaseTranslateBar(
                                     originalText: entry.rule,
-                                    accentColor: amberInk,
+                                    accentColor: categoryInk,
                                     label: 'Translate rule',
                                     minTouchTarget: 48,
                                     stopAudioOnToggle: true,
@@ -153,7 +158,7 @@ class _LearnTroubleWordsCardState extends State<LearnTroubleWordsCard> {
                               child: Icon(
                                 Icons.volume_up_rounded,
                                 size: 18.sp,
-                                color: amberInk,
+                                color: categoryInk,
                               ),
                             ),
                           ),

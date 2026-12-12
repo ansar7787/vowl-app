@@ -143,13 +143,6 @@ class MasteryPromptAudioCard extends StatelessWidget {
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
-                                shadows: const [
-                                  Shadow(
-                                    color: AppColors.goldShadow,
-                                    offset: Offset(0, 1),
-                                    blurRadius: 2,
-                                  ),
-                                ],
                               ),
                             ),
                           ),

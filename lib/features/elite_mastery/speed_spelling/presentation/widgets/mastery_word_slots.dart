@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 
 /// Responsive wrapping letter-slot strip for the Mastery Speed Pad.
 ///
@@ -84,22 +85,26 @@ class MasteryWordSlots extends StatelessWidget {
                 Color fillColor;
                 Color textColor;
 
+                final categoryInk = isDark
+                    ? CategoryColors.accessibleAccent(
+                        CategoryColors.eliteMastery,
+                        isDark: true,
+                      )
+                    : CategoryColors.eliteMasteryDark;
                 if (isAnswered) {
                   borderColor = isSlotMatch
                       ? AppColors.emerald500
-                      : AppColors.amber500;
+                      : CategoryColors.eliteMastery;
                   fillColor = isSlotMatch
                       ? AppColors.emerald500.withValues(alpha: 0.14)
-                      : AppColors.amber500.withValues(alpha: 0.14);
-                  textColor = isSlotMatch
-                      ? AppColors.emerald500
-                      : (isDark ? AppColors.amber400 : AppColors.amber600);
+                      : CategoryColors.eliteMastery.withValues(alpha: 0.14);
+                  textColor = isSlotMatch ? AppColors.emerald500 : categoryInk;
                 } else if (isHintLocked) {
-                  borderColor = AppColors.amber500;
-                  fillColor = AppColors.amber500.withValues(
+                  borderColor = CategoryColors.eliteMastery;
+                  fillColor = CategoryColors.eliteMastery.withValues(
                     alpha: isDark ? 0.18 : 0.14,
                   );
-                  textColor = isDark ? AppColors.amber400 : AppColors.amber600;
+                  textColor = categoryInk;
                 } else if (isActive) {
                   borderColor = primaryColor;
                   fillColor = primaryColor.withValues(
@@ -180,7 +185,12 @@ class MasteryWordSlots extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
-                      color: isDark ? AppColors.amber400 : AppColors.goldInk,
+                      color: isDark
+                          ? CategoryColors.accessibleAccent(
+                              CategoryColors.eliteMastery,
+                              isDark: true,
+                            )
+                          : CategoryColors.eliteMasteryDark,
                     ),
                   );
                 },

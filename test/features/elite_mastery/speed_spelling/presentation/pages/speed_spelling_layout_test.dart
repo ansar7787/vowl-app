@@ -207,6 +207,14 @@ void main() {
           isFalse,
           reason: '${file.path} contains banned TextOverflow.ellipsis',
         );
+        expect(
+          text.contains('Gradient') ||
+              text.contains('heroCardDecoration') ||
+              text.contains('Color(0x') ||
+              text.contains('indigo'),
+          isFalse,
+          reason: '${file.path} uses gradients, magic hex colors, or indigo',
+        );
       }
     },
   );

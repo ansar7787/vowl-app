@@ -143,7 +143,10 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
         final item = items[currentIndex.clamp(0, items.length - 1)];
         final categoryInk = ElitePhaseHelper.accentInk(
           context,
-          const Color(0xFFFFB300),
+          CategoryColors.accessibleAccent(
+            CategoryColors.eliteMastery,
+            isDark: true,
+          ),
           CategoryColors.eliteMasteryDark,
         );
 

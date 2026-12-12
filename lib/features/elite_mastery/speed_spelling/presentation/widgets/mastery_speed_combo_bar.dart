@@ -65,14 +65,14 @@ class MasterySpeedComboBar extends StatelessWidget {
                     color: difficultyTier == 'Rare'
                         ? AppColors.rose500
                         : (difficultyTier == 'Advanced'
-                              ? AppColors.amber500
+                              ? CategoryColors.eliteMastery
                               : AppColors.emerald500),
                     isDark: isDark,
                   ),
                 if (speedMultiplier > 1.0)
                   _MetaPill(
                     label: '${speedMultiplier.toStringAsFixed(1)}x Pace',
-                    color: AppColors.amber500,
+                    color: CategoryColors.eliteMastery,
                     isDark: isDark,
                   ),
                 if (bestTimeMs != null)
@@ -91,12 +91,12 @@ class MasterySpeedComboBar extends StatelessWidget {
                 key: const Key('speed_spelling_combo_badge'),
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: AppColors.amber500.withValues(
+                  color: CategoryColors.eliteMastery.withValues(
                     alpha: isDark ? 0.22 : 0.16,
                   ),
                   borderRadius: BorderRadius.circular(10.r),
                   border: Border.all(
-                    color: AppColors.amber500.withValues(alpha: 0.65),
+                    color: CategoryColors.eliteMastery.withValues(alpha: 0.65),
                   ),
                 ),
                 child: Row(
@@ -105,7 +105,12 @@ class MasterySpeedComboBar extends StatelessWidget {
                     Icon(
                       Icons.local_fire_department_rounded,
                       size: 14.sp,
-                      color: isDark ? AppColors.amber400 : AppColors.amber600,
+                      color: isDark
+                          ? CategoryColors.accessibleAccent(
+                              CategoryColors.eliteMastery,
+                              isDark: true,
+                            )
+                          : CategoryColors.eliteMasteryDark,
                     ),
                     SizedBox(width: 4.w),
                     Text(
@@ -116,7 +121,12 @@ class MasterySpeedComboBar extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 11.5.sp,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? AppColors.amber400 : AppColors.amber600,
+                        color: isDark
+                            ? CategoryColors.accessibleAccent(
+                                CategoryColors.eliteMastery,
+                                isDark: true,
+                              )
+                            : CategoryColors.eliteMasteryDark,
                       ),
                     ),
                   ],
@@ -140,12 +150,15 @@ class MasterySpeedComboBar extends StatelessWidget {
               final barColor = isUrgent
                   ? AppColors.gameIncorrect
                   : (remainingFraction < 0.45
-                        ? AppColors.amber500
+                        ? CategoryColors.eliteMastery
                         : primaryColor);
               final timerInk = isUrgent
                   ? AppColors.gameIncorrect
                   : (isDark
-                        ? AppColors.amber400
+                        ? CategoryColors.accessibleAccent(
+                            CategoryColors.eliteMastery,
+                            isDark: true,
+                          )
                         : CategoryColors.eliteMasteryDark);
 
               return Column(

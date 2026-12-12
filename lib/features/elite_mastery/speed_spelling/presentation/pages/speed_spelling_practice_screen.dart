@@ -8,7 +8,6 @@ import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
@@ -175,10 +174,13 @@ class _SpeedSpellingPracticeScreenState
                     item.hint.trim().isEmpty) {
                   return const SizedBox.shrink();
                 }
-                final amberInk = ElitePhaseHelper.accentInk(
+                final categoryInk = ElitePhaseHelper.accentInk(
                   context,
-                  AppColors.amber400,
-                  AppColors.amber600,
+                  CategoryColors.accessibleAccent(
+                    CategoryColors.eliteMastery,
+                    isDark: true,
+                  ),
+                  CategoryColors.eliteMasteryDark,
                 );
                 return Container(
                   key: const Key('practice_hint_banner'),
@@ -186,7 +188,7 @@ class _SpeedSpellingPracticeScreenState
                   padding: EdgeInsets.all(12.r),
                   decoration: ElitePhaseHelper.cardDecoration(
                     context,
-                    borderAccent: AppColors.amber500,
+                    borderAccent: CategoryColors.eliteMastery,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -197,7 +199,7 @@ class _SpeedSpellingPracticeScreenState
                           Icon(
                             Icons.lightbulb_rounded,
                             size: 16.sp,
-                            color: amberInk,
+                            color: categoryInk,
                           ),
                           SizedBox(width: 8.w),
                           Expanded(
@@ -217,7 +219,7 @@ class _SpeedSpellingPracticeScreenState
                       PhaseTranslateBar(
                         buttonKey: const Key('practice_hint_translate_button'),
                         originalText: item.hint,
-                        accentColor: amberInk,
+                        accentColor: categoryInk,
                         label: 'Translate hint',
                         minTouchTarget: 48,
                         stopAudioOnToggle: true,

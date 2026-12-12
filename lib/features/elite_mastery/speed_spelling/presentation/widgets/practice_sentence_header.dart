@@ -96,7 +96,10 @@ class PracticeSentenceHeader extends StatelessWidget {
     final mutedInk = ElitePhaseHelper.mutedInk(context);
     final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      const Color(0xFFFFB300),
+      CategoryColors.accessibleAccent(
+        CategoryColors.eliteMastery,
+        isDark: true,
+      ),
       CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(

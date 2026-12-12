@@ -46,7 +46,10 @@ class PracticeSoundBeatRail extends StatelessWidget {
     final mutedInk = ElitePhaseHelper.mutedInk(context);
     final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      const Color(0xFFFFB300),
+      CategoryColors.accessibleAccent(
+        CategoryColors.eliteMastery,
+        isDark: true,
+      ),
       CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
@@ -118,7 +121,7 @@ class PracticeSoundBeatRail extends StatelessWidget {
                     final borderColor = isLocked || isVerifiedCorrect
                         ? AppColors.emerald500
                         : (isWrong
-                              ? AppColors.amber500
+                              ? CategoryColors.eliteMastery
                               : (isActive
                                     ? CategoryColors.eliteMastery
                                     : (dark
@@ -129,7 +132,7 @@ class PracticeSoundBeatRail extends StatelessWidget {
                             alpha: dark ? 0.18 : 0.1,
                           )
                         : (isWrong
-                              ? AppColors.amber500.withValues(
+                              ? CategoryColors.eliteMastery.withValues(
                                   alpha: dark ? 0.18 : 0.12,
                                 )
                               : (dark
