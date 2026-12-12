@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Flat, zero-gradient, zero-glow surface and typography helpers scoped to Idiom Match,
@@ -73,4 +75,40 @@ class IdiomSurfaceStyle {
     color: color,
     height: 1.45,
   );
+
+  /// Inline native-language translation bar with Back-to-English toggle,
+  /// budget-device TTS pre-warming, and translated voice speaker button.
+  static Widget translateBar(
+    BuildContext context, {
+    required String text,
+    Key? buttonKey,
+    Key? toggleKey,
+    Key? translatedBoxKey,
+    String? label,
+    Color? accentColor,
+  }) {
+    if (text.trim().isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: EdgeInsets.only(top: 10.h),
+      child: PhaseTranslateBar(
+        buttonKey: buttonKey,
+        toggleKey: toggleKey,
+        translatedBoxKey: translatedBoxKey,
+        originalText: text,
+        accentColor: accentColor ?? categoryTextInk(context),
+        label: label ?? context.tr('common.translate', fallback: 'Translate'),
+        backToEnglishLabel: context.tr(
+          'games.idiom_match_back_to_english',
+          fallback: 'Back to English',
+        ),
+        showTranslationLabel: context.tr(
+          'games.idiom_match_show_translation',
+          fallback: 'Show translation',
+        ),
+        minTouchTarget: 48,
+        stopAudioOnToggle: true,
+        preWarmOnTranslate: true,
+      ),
+    );
+  }
 }

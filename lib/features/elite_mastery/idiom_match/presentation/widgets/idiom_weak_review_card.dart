@@ -191,6 +191,17 @@ class IdiomWeakReviewCard extends StatelessWidget {
               ),
             ],
           ),
+          IdiomSurfaceStyle.translateBar(
+            context,
+            buttonKey: const Key('practice_weak_translate_button'),
+            toggleKey: const Key('practice_weak_translate_toggle'),
+            text: [
+              entry.idiom,
+              if (entry.sentence.trim().isNotEmpty) entry.sentence.trim(),
+              if (entry.note.trim().isNotEmpty) entry.note.trim(),
+            ].join(' • '),
+            accentColor: catTextInk,
+          ),
         ],
       ),
     );

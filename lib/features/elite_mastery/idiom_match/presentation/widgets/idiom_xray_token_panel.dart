@@ -196,6 +196,14 @@ class IdiomXrayTokenPanel extends StatelessWidget {
                         softWrap: true,
                         style: IdiomSurfaceStyle.bodyStyle(primaryInk),
                       ),
+                      IdiomSurfaceStyle.translateBar(
+                        context,
+                        buttonKey: const Key('learn_token_translate_button'),
+                        toggleKey: const Key('learn_token_translate_toggle'),
+                        text:
+                            '${safeActive.word} (${safeActive.role}): ${safeActive.note}',
+                        accentColor: catTextInk,
+                      ),
                     ],
                   ),
                 ),

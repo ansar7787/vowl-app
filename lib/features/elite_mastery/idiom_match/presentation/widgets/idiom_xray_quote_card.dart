@@ -194,9 +194,11 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                 ],
               ),
             ),
-            ElitePhaseHelper.buildTranslateBar(
+            IdiomSurfaceStyle.translateBar(
               context,
-              text: '${item.idiom}: ${item.realMeaning}',
+              buttonKey: const Key('learn_quote_translate_button'),
+              toggleKey: const Key('learn_quote_translate_toggle'),
+              text: item.naturalQuote,
               accentColor: catTextInk,
             ),
           ],

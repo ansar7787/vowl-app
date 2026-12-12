@@ -216,10 +216,22 @@ class IdiomMisuseBusterCard extends StatelessWidget {
                         .withValues(alpha: dark ? 0.14 : 0.09),
                     borderRadius: BorderRadius.circular(12.r),
                   ),
-                  child: Text(
-                    feedbackText!,
-                    softWrap: true,
-                    style: IdiomSurfaceStyle.bodyStyle(primaryInk),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        feedbackText!,
+                        softWrap: true,
+                        style: IdiomSurfaceStyle.bodyStyle(primaryInk),
+                      ),
+                      IdiomSurfaceStyle.translateBar(
+                        context,
+                        buttonKey: const Key('learn_buster_translate_button'),
+                        toggleKey: const Key('learn_buster_translate_toggle'),
+                        text: feedbackText!,
+                        accentColor: isBusted ? emeraldInk : catTextInk,
+                      ),
+                    ],
                   ),
                 ),
               ),

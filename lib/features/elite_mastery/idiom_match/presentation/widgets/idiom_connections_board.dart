@@ -193,18 +193,35 @@ class IdiomConnectionsBoard extends StatelessWidget {
                                 : 1.1,
                           ),
                         ),
-                        child: Text(
-                          board.pairs[sIdx].situation,
-                          softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 14.5.sp,
-                            fontWeight: selectedSituationIdx == sIdx
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                            color: primaryInk,
-                            height: 1.42,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              board.pairs[sIdx].situation,
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 14.5.sp,
+                                fontWeight: selectedSituationIdx == sIdx
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                                color: primaryInk,
+                                height: 1.42,
+                              ),
+                            ),
+                            if (selectedSituationIdx == sIdx)
+                              IdiomSurfaceStyle.translateBar(
+                                context,
+                                buttonKey: const Key(
+                                  'practice_situation_translate_button',
+                                ),
+                                toggleKey: const Key(
+                                  'practice_situation_translate_toggle',
+                                ),
+                                text: board.pairs[sIdx].situation,
+                                accentColor: catTextInk,
+                              ),
+                          ],
                         ),
                       ),
                     ),

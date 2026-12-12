@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
@@ -53,6 +54,7 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
     super.initState();
     _controller = IdiomMasteryController();
     _controller.loadBestTime(widget.level);
+    unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
     initEliteMasteryGame();
@@ -80,6 +82,7 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
   @override
   void onGamePaused() {
     _controller.pauseAttemptClock();
+    PhaseTtsHelper.stopAll(stopService: true);
     super.onGamePaused();
   }
 

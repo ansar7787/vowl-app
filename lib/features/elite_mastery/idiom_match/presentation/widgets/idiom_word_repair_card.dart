@@ -186,6 +186,18 @@ class IdiomWordRepairCard extends StatelessWidget {
                 );
               }),
             ),
+            if (!isSolved)
+              IdiomSurfaceStyle.translateBar(
+                context,
+                buttonKey: const Key(
+                  'practice_repair_sentence_translate_button',
+                ),
+                toggleKey: const Key(
+                  'practice_repair_sentence_translate_toggle',
+                ),
+                text: board.repairSentenceWords.join(' '),
+                accentColor: catTextInk,
+              ),
             if (feedbackText != null && feedbackText!.trim().isNotEmpty) ...[
               SizedBox(height: 12.h),
               Semantics(
@@ -206,12 +218,19 @@ class IdiomWordRepairCard extends StatelessWidget {
                         softWrap: true,
                         style: IdiomSurfaceStyle.bodyStyle(primaryInk),
                       ),
-                      if (isSolved)
-                        ElitePhaseHelper.buildTranslateBar(
-                          context,
-                          text: '${board.repairedSentence} — $feedbackText',
-                          accentColor: emeraldInk,
+                      IdiomSurfaceStyle.translateBar(
+                        context,
+                        buttonKey: const Key(
+                          'practice_repair_translate_button',
                         ),
+                        toggleKey: const Key(
+                          'practice_repair_translate_toggle',
+                        ),
+                        text: isSolved
+                            ? '${board.repairedSentence} — $feedbackText'
+                            : feedbackText!,
+                        accentColor: isSolved ? emeraldInk : roseInk,
+                      ),
                     ],
                   ),
                 ),

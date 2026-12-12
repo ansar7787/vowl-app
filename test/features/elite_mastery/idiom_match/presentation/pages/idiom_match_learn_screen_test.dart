@@ -125,6 +125,18 @@ void main() {
       expect(find.byType(IdiomXrayQuoteCard), findsOneWidget);
       expect(find.byType(IdiomXrayTokenPanel), findsOneWidget);
       expect(find.byType(IdiomMisuseBusterCard), findsOneWidget);
+      expect(
+        find.byKey(const Key('learn_quote_translate_button')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('learn_token_translate_button')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('learn_meaning_translate_button')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('learn_reply_audio_button')), findsOneWidget);
       expect(find.text('When to skip it'), findsOneWidget);
 

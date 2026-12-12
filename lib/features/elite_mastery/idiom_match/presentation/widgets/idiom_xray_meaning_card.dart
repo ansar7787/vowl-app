@@ -234,6 +234,23 @@ class IdiomXrayMeaningCard extends StatelessWidget {
               bodyColor: secondaryInk,
             ),
           ],
+          IdiomSurfaceStyle.translateBar(
+            context,
+            buttonKey: const Key('learn_meaning_translate_button'),
+            toggleKey: const Key('learn_meaning_translate_toggle'),
+            text: [
+              if (meaningRevealed && item.realMeaning.trim().isNotEmpty)
+                item.realMeaning.trim(),
+              if (item.literalTrap.trim().isNotEmpty)
+                'Not literal: ${item.literalTrap.trim()}',
+              if (item.sayItTip.trim().isNotEmpty) item.sayItTip.trim(),
+              if (item.naturalReply.trim().isNotEmpty)
+                'Reply: ${item.naturalReply.trim()}',
+              if (item.avoidWhen.trim().isNotEmpty)
+                'Skip: ${item.avoidWhen.trim()}',
+            ].join(' • '),
+            accentColor: emeraldInk,
+          ),
         ],
       ),
     );

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_practice_models.dart';
@@ -85,9 +86,9 @@ class IdiomPracticeController {
     return isLastBoard ? 'Start Mastery' : 'Next Board';
   }
 
-  void preWarmTts() => ElitePhaseHelper.preWarmTts();
+  void preWarmTts() => unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
 
-  void stopAudio() => ElitePhaseHelper.stopAudio();
+  void stopAudio() => PhaseTtsHelper.stopAll(stopService: true);
 
   Future<void> load() async {
     if (_disposed) return;

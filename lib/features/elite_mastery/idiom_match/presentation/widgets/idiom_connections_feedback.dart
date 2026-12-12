@@ -172,12 +172,13 @@ class IdiomConnectionsFeedback extends StatelessWidget {
               softWrap: true,
               style: IdiomSurfaceStyle.bodyStyle(primaryInk),
             ),
-            if (isMatch)
-              ElitePhaseHelper.buildTranslateBar(
-                context,
-                text: feedbackText,
-                accentColor: emeraldInk,
-              ),
+            IdiomSurfaceStyle.translateBar(
+              context,
+              buttonKey: const Key('practice_board_feedback_translate_button'),
+              toggleKey: const Key('practice_board_feedback_translate_toggle'),
+              text: feedbackText,
+              accentColor: accent,
+            ),
           ],
         ),
       ),

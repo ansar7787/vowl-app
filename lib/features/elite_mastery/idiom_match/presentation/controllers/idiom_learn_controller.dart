@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_learn_models.dart';
@@ -55,13 +56,13 @@ class IdiomLearnController {
 
   String get actionLabel => isLastItem ? 'Start Practice' : 'Next Idiom';
 
-  void preWarmTts() => ElitePhaseHelper.preWarmTts();
+  void preWarmTts() => unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
 
   void stopAudio() {
     _audioResetTimer?.cancel();
     isPlayingAudio.value = false;
     activeAudioSource.value = null;
-    ElitePhaseHelper.stopAudio();
+    PhaseTtsHelper.stopAll(stopService: true);
   }
 
   Future<void> load() async {

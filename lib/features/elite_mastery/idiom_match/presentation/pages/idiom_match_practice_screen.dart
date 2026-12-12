@@ -6,8 +6,10 @@ import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/category_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_connections_board.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_weak_review_card.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_word_repair_card.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
@@ -178,10 +180,65 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
                                 ),
                                 onDismiss: _controller.dismissWeakWarmup,
                               ),
-                            if (_controller.showHint.value)
-                              ElitePhaseHelper.buildHintBanner(
-                                context,
-                                board.hint,
+                            if (_controller.showHint.value &&
+                                board.hint.trim().isNotEmpty)
+                              Container(
+                                key: const Key('practice_hint_banner'),
+                                margin: EdgeInsets.only(bottom: 12.h),
+                                padding: EdgeInsets.all(14.r),
+                                decoration: IdiomSurfaceStyle.flatCard(
+                                  context,
+                                  borderColor: IdiomSurfaceStyle.categoryAccent(
+                                    context,
+                                  ).withValues(alpha: 0.45),
+                                  radius: 14,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Icon(
+                                          Icons.lightbulb_rounded,
+                                          size: 17.sp,
+                                          color:
+                                              IdiomSurfaceStyle.categoryTextInk(
+                                                context,
+                                              ),
+                                        ),
+                                        SizedBox(width: 8.w),
+                                        Expanded(
+                                          child: Text(
+                                            board.hint,
+                                            softWrap: true,
+                                            style: IdiomSurfaceStyle.bodyStyle(
+                                              ElitePhaseHelper.primaryInk(
+                                                context,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    IdiomSurfaceStyle.translateBar(
+                                      context,
+                                      buttonKey: const Key(
+                                        'practice_hint_translate_button',
+                                      ),
+                                      toggleKey: const Key(
+                                        'practice_hint_translate_toggle',
+                                      ),
+                                      text: board.hint,
+                                      label: context.tr(
+                                        'games.idiom_match_translate_hint',
+                                        fallback: 'Translate hint',
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             IdiomConnectionsBoard(
                               board: board,

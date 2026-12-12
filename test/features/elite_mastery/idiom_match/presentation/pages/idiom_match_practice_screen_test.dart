@@ -140,15 +140,27 @@ void main() {
       await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
       await tester.pump();
       expect(find.byKey(const Key('practice_hint_banner')), findsOneWidget);
+      expect(
+        find.byKey(const Key('practice_hint_translate_button')),
+        findsOneWidget,
+      );
 
-      // Trigger decoy trap feedback
+      // Selecting a situation reveals its inline Translate action
       await tester.ensureVisible(find.byKey(const Key('practice_situation_0')));
       await tester.tap(find.byKey(const Key('practice_situation_0')));
       await tester.pump(const Duration(milliseconds: 220));
+      expect(
+        find.byKey(const Key('practice_situation_translate_button')),
+        findsOneWidget,
+      );
       await tester.ensureVisible(find.text('on thin ice'));
       await tester.tap(find.text('on thin ice'));
       await tester.pump(const Duration(milliseconds: 220));
       expect(find.text('Look closely'), findsOneWidget);
+      expect(
+        find.byKey(const Key('practice_board_feedback_translate_button')),
+        findsOneWidget,
+      );
 
       // Match all 3 pairs by text
       final pairs = [
@@ -185,6 +197,10 @@ void main() {
       await tester.pump();
 
       expect(find.text('Fixed!'), findsOneWidget);
+      expect(
+        find.byKey(const Key('practice_repair_translate_button')),
+        findsOneWidget,
+      );
       expect(find.text('Start Mastery'), findsOneWidget);
 
       await tester.tap(find.text('Start Mastery'));
