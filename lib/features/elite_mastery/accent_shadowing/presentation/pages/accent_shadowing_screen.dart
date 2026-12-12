@@ -156,7 +156,10 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
               useScrolling: false,
               disablePadding: true,
               fullScreenContent: true,
-              onPause: onGamePaused,
+              onPause: () {
+                _voice.stopAllAudio();
+                onGamePaused();
+              },
               onResume: onGameResumed,
               onContinue: _handleContinue,
               onHint: () {},
