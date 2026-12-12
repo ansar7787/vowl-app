@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
@@ -38,10 +39,10 @@ class LearnMemoryShutterCard extends StatelessWidget {
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final secondaryInk = ElitePhaseHelper.secondaryInk(context);
     final mutedInk = ElitePhaseHelper.mutedInk(context);
-    final indigoInk = ElitePhaseHelper.accentInk(
+    final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      AppColors.indigo400,
-      AppColors.indigo600,
+      const Color(0xFFFFB300),
+      CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
@@ -52,11 +53,6 @@ class LearnMemoryShutterCard extends StatelessWidget {
       context,
       AppColors.rose500,
       AppColors.rose700,
-    );
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
     );
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
@@ -75,8 +71,8 @@ class LearnMemoryShutterCard extends StatelessWidget {
               context,
               borderAccent: isShutterCorrect == true
                   ? AppColors.emerald500
-                  : AppColors.indigo500,
-              borderWidth: isShutterCorrect == true ? 1.5 : 1.0,
+                  : CategoryColors.eliteMastery,
+              borderWidth: isShutterCorrect == true ? 1.5 : 1.1,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -90,23 +86,25 @@ class LearnMemoryShutterCard extends StatelessWidget {
                                 ? Icons.verified_rounded
                                 : Icons.visibility_rounded),
                       size: 18.sp,
-                      color: isShutterCorrect == true ? emeraldInk : indigoInk,
+                      color: isShutterCorrect == true
+                          ? emeraldInk
+                          : categoryInk,
                     ),
                     SizedBox(width: 8.w),
                     Expanded(
                       child: Text(
                         isShutterCorrect == true
-                            ? 'Memory check passed!'
+                            ? 'Got it!'
                             : (isShutterClosed
-                                  ? 'Memory Shutter Closed'
-                                  : 'Look-Cover-Check'),
+                                  ? 'Word Hidden'
+                                  : 'Quick Recall'),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w700,
                           color: isShutterCorrect == true
                               ? emeraldInk
-                              : indigoInk,
+                              : categoryInk,
                         ),
                       ),
                     ),
@@ -118,18 +116,18 @@ class LearnMemoryShutterCard extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: 12.w),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: AppColors.indigo500.withValues(
+                          color: CategoryColors.eliteMastery.withValues(
                             alpha: dark ? 0.22 : 0.12,
                           ),
                           borderRadius: BorderRadius.circular(10.r),
                         ),
                         child: Text(
-                          isShutterClosed ? 'Open & Peek' : 'Cover & Test',
+                          isShutterClosed ? 'Show Word' : 'Hide Word',
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w700,
-                            color: indigoInk,
+                            color: categoryInk,
                           ),
                         ),
                       ),
@@ -176,8 +174,8 @@ class LearnMemoryShutterCard extends StatelessWidget {
                                             alignment: Alignment.center,
                                             decoration: BoxDecoration(
                                               color: isBlank
-                                                  ? AppColors.indigo500
-                                                        .withValues(alpha: 0.16)
+                                                  ? CategoryColors.eliteMastery
+                                                        .withValues(alpha: 0.14)
                                                   : (dark
                                                         ? AppColors.slate700
                                                         : Colors.white),
@@ -185,7 +183,8 @@ class LearnMemoryShutterCard extends StatelessWidget {
                                                   BorderRadius.circular(8.r),
                                               border: Border.all(
                                                 color: isBlank
-                                                    ? AppColors.indigo500
+                                                    ? CategoryColors
+                                                          .eliteMastery
                                                     : (dark
                                                           ? AppColors.slate600
                                                           : AppColors.slate300),
@@ -199,9 +198,9 @@ class LearnMemoryShutterCard extends StatelessWidget {
                                               style: TextStyle(
                                                 fontFamily: 'Outfit',
                                                 fontSize: 18.sp,
-                                                fontWeight: FontWeight.w800,
+                                                fontWeight: FontWeight.w700,
                                                 color: isBlank
-                                                    ? indigoInk
+                                                    ? categoryInk
                                                     : primaryInk,
                                               ),
                                             ),
@@ -257,9 +256,9 @@ class LearnMemoryShutterCard extends StatelessWidget {
                                           border: Border.all(
                                             color: isWrongPicked
                                                 ? AppColors.rose500
-                                                : AppColors.indigo500
-                                                      .withValues(alpha: 0.45),
-                                            width: 1.5,
+                                                : CategoryColors.eliteMastery
+                                                      .withValues(alpha: 0.5),
+                                            width: 1.4,
                                           ),
                                         ),
                                         child: Text(
@@ -281,12 +280,12 @@ class LearnMemoryShutterCard extends StatelessWidget {
                                 if (isShutterCorrect == false) ...[
                                   SizedBox(height: 8.h),
                                   Text(
-                                    'Not quite — tap "Open & Peek" anytime to double-check!',
+                                    'Not quite — tap "Show Word" anytime to check.',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
                                       fontSize: 12.sp,
-                                      color: amberInk,
+                                      color: categoryInk,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -298,8 +297,8 @@ class LearnMemoryShutterCard extends StatelessWidget {
                             padding: EdgeInsets.only(top: 6.h),
                             child: Text(
                               isShutterCorrect == true
-                                  ? 'Locked in: "${item.shutterPrompt.answer}" completes ${item.word}.'
-                                  : 'Tap "Cover & Test" to hide the word and check your recall.',
+                                  ? 'Nice! "${item.shutterPrompt.answer}" completes ${item.word}.'
+                                  : 'Tap "Hide Word" to test yourself from memory.',
                               style: TextStyle(
                                 fontFamily: 'Outfit',
                                 fontSize: 12.sp,

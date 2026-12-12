@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
@@ -117,7 +118,7 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
       return const GameShimmerLoading(
         includeHeader: false,
         includeFooter: false,
-        primaryColor: AppColors.indigo500,
+        primaryColor: CategoryColors.eliteMastery,
       );
     }
 
@@ -127,7 +128,7 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
         if (errorMessage != null || items.isEmpty) {
           return GameErrorView(
             message: errorMessage ?? 'No spelling cards found for this level.',
-            primaryColor: AppColors.indigo500,
+            primaryColor: CategoryColors.eliteMastery,
             onRetry: () => _controller.loadCurriculum(
               level: widget.level,
               assetLoader: widget.assetLoader,
@@ -136,10 +137,10 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
         }
 
         final item = items[currentIndex.clamp(0, items.length - 1)];
-        final indigoInk = ElitePhaseHelper.accentInk(
+        final categoryInk = ElitePhaseHelper.accentInk(
           context,
-          AppColors.indigo400,
-          AppColors.indigo600,
+          const Color(0xFFFFB300),
+          CategoryColors.eliteMasteryDark,
         );
 
         return PhaseScrollbar(
@@ -171,17 +172,18 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
                         vertical: 5.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.indigo500.withValues(alpha: 0.14),
+                        color: CategoryColors.eliteMastery.withValues(
+                          alpha: 0.14,
+                        ),
                         borderRadius: BorderRadius.circular(10.r),
                       ),
                       child: Text(
-                        'WORD ${currentIndex + 1} OF ${items.length}',
+                        'Word ${currentIndex + 1} of ${items.length}',
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w800,
-                          color: indigoInk,
-                          letterSpacing: 0.6,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
+                          color: categoryInk,
                         ),
                       ),
                     ),
@@ -197,14 +199,12 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
                         );
                         return Text(
                           allChecked
-                              ? 'All ${items.length} patterns locked!'
-                              : '${recalled.length}/${items.length} memory checked',
+                              ? 'All ${items.length} practiced!'
+                              : '${recalled.length}/${items.length} practiced',
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
-                            fontWeight: allChecked
-                                ? FontWeight.w700
-                                : FontWeight.w600,
+                            fontWeight: FontWeight.w600,
                             color: allChecked
                                 ? emeraldInk
                                 : ElitePhaseHelper.mutedInk(context),

@@ -85,12 +85,12 @@ class MasteryPromptAudioCard extends StatelessWidget {
               quest.targetAccent!.trim().isNotEmpty) ...[
             SizedBox(height: 6.h),
             Text(
-              'Pronunciation cue: ${quest.targetAccent!}',
+              'Sound: ${quest.targetAccent!}',
               key: const Key('speed_spelling_ipa_clue_text'),
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w700,
+                fontSize: 12.5.sp,
+                fontWeight: FontWeight.w600,
                 color: instructionInk,
               ),
             ),
@@ -265,11 +265,11 @@ class MasteryPromptAudioCard extends StatelessWidget {
                       SizedBox(width: 6.w),
                       Flexible(
                         child: Text(
-                          'Hear in Sentence (Spelling-Bee Read)',
+                          'Hear Sentence',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 12.sp,
+                            fontSize: 13.sp,
                             fontWeight: FontWeight.w600,
                             color: subColor,
                           ),

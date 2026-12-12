@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/practice_sentence_header.dart';
@@ -43,6 +44,11 @@ class PracticeSoundBeatRail extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final mutedInk = ElitePhaseHelper.mutedInk(context);
+    final categoryInk = ElitePhaseHelper.accentInk(
+      context,
+      const Color(0xFFFFB300),
+      CategoryColors.eliteMasteryDark,
+    );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.emerald500,
@@ -80,8 +86,8 @@ class PracticeSoundBeatRail extends StatelessWidget {
               children: [
                 Text(
                   isVerifiedCorrect
-                      ? 'All sound beats locked!'
-                      : 'Tap a beat slot to target or clear it:',
+                      ? 'All sounds matched!'
+                      : 'Tap a box to change a letter group:',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
@@ -114,7 +120,7 @@ class PracticeSoundBeatRail extends StatelessWidget {
                         : (isWrong
                               ? AppColors.amber500
                               : (isActive
-                                    ? AppColors.indigo500
+                                    ? CategoryColors.eliteMastery
                                     : (dark
                                           ? AppColors.slate700
                                           : AppColors.slate300)));
@@ -175,10 +181,10 @@ class PracticeSoundBeatRail extends StatelessWidget {
                                   Text(
                                     beat.beatAudio.isNotEmpty
                                         ? '/${beat.beatAudio}/'
-                                        : 'Beat ${i + 1}',
+                                        : 'Part ${i + 1}',
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 10.sp,
+                                      fontSize: 11.5.sp,
                                       fontWeight: FontWeight.w600,
                                       color: mutedInk,
                                     ),
@@ -191,7 +197,7 @@ class PracticeSoundBeatRail extends StatelessWidget {
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 18.sp,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   color: isLocked || isVerifiedCorrect
                                       ? emeraldInk
                                       : (placedText.isEmpty
@@ -229,8 +235,8 @@ class PracticeSoundBeatRail extends StatelessWidget {
                           vertical: 8.h,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.indigo500.withValues(
-                            alpha: dark ? 0.20 : 0.10,
+                          color: CategoryColors.eliteMastery.withValues(
+                            alpha: dark ? 0.18 : 0.10,
                           ),
                           borderRadius: BorderRadius.circular(10.r),
                         ),
@@ -240,25 +246,17 @@ class PracticeSoundBeatRail extends StatelessWidget {
                             Icon(
                               Icons.hearing_rounded,
                               size: 16.sp,
-                              color: ElitePhaseHelper.accentInk(
-                                context,
-                                AppColors.indigo400,
-                                AppColors.indigo600,
-                              ),
+                              color: categoryInk,
                             ),
                             SizedBox(width: 6.w),
                             Flexible(
                               child: Text(
-                                'Hear beat sound (like "${item.soundBeats[activeBeatIndex].soundExample}")',
+                                'Hear sound (as in "${item.soundBeats[activeBeatIndex].soundExample}")',
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w600,
-                                  color: ElitePhaseHelper.accentInk(
-                                    context,
-                                    AppColors.indigo400,
-                                    AppColors.indigo600,
-                                  ),
+                                  color: categoryInk,
                                 ),
                               ),
                             ),

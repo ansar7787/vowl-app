@@ -156,7 +156,7 @@ class _ArcadeKey extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 18.sp,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: textColor,
               ),
             ),

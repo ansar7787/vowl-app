@@ -4,7 +4,7 @@ import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/practice_chunk_pool.dart';
@@ -133,7 +133,7 @@ class _SpeedSpellingPracticeScreenState
       return const GameShimmerLoading(
         includeHeader: false,
         includeFooter: false,
-        primaryColor: AppColors.amber500,
+        primaryColor: CategoryColors.eliteMastery,
       );
     }
 
@@ -141,7 +141,7 @@ class _SpeedSpellingPracticeScreenState
     if (errorMessage != null || items.isEmpty) {
       return GameErrorView(
         message: errorMessage ?? 'No practice exercises found for this level.',
-        primaryColor: AppColors.amber500,
+        primaryColor: CategoryColors.eliteMastery,
         onRetry: () => _controller.loadCurriculum(
           level: widget.level,
           assetLoader: widget.assetLoader,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/tts_speak_icon.dart';
@@ -74,7 +75,7 @@ class PracticeSentenceHeader extends StatelessWidget {
           TextSpan(
             text: hasAnyChunk ? built : '____',
             style: TextStyle(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: hasAnyChunk ? accentInk : primaryInk,
               decoration: isVerifiedCorrect
                   ? TextDecoration.none
@@ -92,27 +93,22 @@ class PracticeSentenceHeader extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final mutedInk = ElitePhaseHelper.mutedInk(context);
-    final amberInk = ElitePhaseHelper.accentInk(
+    final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      AppColors.amber400,
-      AppColors.amber600,
+      const Color(0xFFFFB300),
+      CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.emerald500,
       AppColors.emerald600,
     );
-    final indigoInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.indigo400,
-      AppColors.indigo600,
-    );
 
     return Container(
       padding: EdgeInsets.all(14.r),
       decoration: ElitePhaseHelper.cardDecoration(
         context,
-        borderAccent: AppColors.amber500,
+        borderAccent: CategoryColors.eliteMastery,
         borderWidth: 1.4,
         radius: 16,
       ),
@@ -125,17 +121,17 @@ class PracticeSentenceHeader extends StatelessWidget {
             children: [
               _PracticeTag(
                 label: 'CEFR ${item.cefr}',
-                bg: AppColors.indigo500.withValues(alpha: 0.14),
-                fg: indigoInk,
+                bg: CategoryColors.eliteMastery.withValues(alpha: 0.14),
+                fg: categoryInk,
               ),
               _PracticeTag(
                 label: item.spellingRule,
-                bg: AppColors.amber400.withValues(alpha: 0.16),
-                fg: amberInk,
+                bg: dark ? AppColors.slate800 : AppColors.slate100,
+                fg: ElitePhaseHelper.secondaryInk(context),
               ),
               _PracticeTag(
                 label: item.difficultyTier,
-                bg: AppColors.emerald500.withValues(alpha: 0.14),
+                bg: AppColors.emerald500.withValues(alpha: 0.12),
                 fg: emeraldInk,
               ),
             ],
@@ -149,7 +145,7 @@ class PracticeSentenceHeader extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Build the word sound by sound:',
+                      'Listen and build the missing word:',
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
@@ -160,7 +156,7 @@ class PracticeSentenceHeader extends StatelessWidget {
                     SizedBox(height: 4.h),
                     _buildLiveSentence(
                       primaryInk,
-                      isVerifiedCorrect ? emeraldInk : amberInk,
+                      isVerifiedCorrect ? emeraldInk : categoryInk,
                     ),
                   ],
                 ),
@@ -181,14 +177,14 @@ class PracticeSentenceHeader extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: isSlowAudio
-                          ? AppColors.amber500.withValues(
-                              alpha: dark ? 0.22 : 0.16,
+                          ? CategoryColors.eliteMastery.withValues(
+                              alpha: dark ? 0.22 : 0.14,
                             )
                           : (dark ? AppColors.slate800 : AppColors.slate100),
                       borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
                         color: isSlowAudio
-                            ? AppColors.amber500
+                            ? CategoryColors.eliteMastery
                             : (dark ? AppColors.slate700 : AppColors.slate300),
                       ),
                     ),
@@ -198,7 +194,7 @@ class PracticeSentenceHeader extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w700,
-                        color: isSlowAudio ? amberInk : primaryInk,
+                        color: isSlowAudio ? categoryInk : primaryInk,
                       ),
                     ),
                   ),
@@ -215,15 +211,15 @@ class PracticeSentenceHeader extends StatelessWidget {
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: AppColors.amber500.withValues(
-                        alpha: dark ? 0.22 : 0.16,
-                      ),
+                      color: dark
+                          ? CategoryColors.eliteMastery
+                          : CategoryColors.eliteMasteryDark,
                       borderRadius: BorderRadius.circular(14.r),
-                      border: Border.all(
-                        color: AppColors.amber500.withValues(alpha: 0.5),
-                      ),
                     ),
-                    child: SpeedSpellingSpeakIcon(size: 22.r, color: amberInk),
+                    child: SpeedSpellingSpeakIcon(
+                      size: 22.r,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),

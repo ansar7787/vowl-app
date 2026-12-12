@@ -71,7 +71,7 @@ class MasterySpeedComboBar extends StatelessWidget {
                   ),
                 if (speedMultiplier > 1.0)
                   _MetaPill(
-                    label: '${speedMultiplier.toStringAsFixed(1)}x PACE',
+                    label: '${speedMultiplier.toStringAsFixed(1)}x Pace',
                     color: AppColors.amber500,
                     isDark: isDark,
                   ),
@@ -79,8 +79,8 @@ class MasterySpeedComboBar extends StatelessWidget {
                   _MetaPill(
                     key: const Key('speed_spelling_best_time_pill'),
                     label: isNewBestTime
-                        ? 'NEW PB ${(bestTimeMs! / 1000).toStringAsFixed(1)}s'
-                        : 'PB ${(bestTimeMs! / 1000).toStringAsFixed(1)}s',
+                        ? 'New Best ${(bestTimeMs! / 1000).toStringAsFixed(1)}s'
+                        : 'Best ${(bestTimeMs! / 1000).toStringAsFixed(1)}s',
                     color: isNewBestTime ? AppColors.emerald500 : primaryColor,
                     isDark: isDark,
                   ),
@@ -110,12 +110,12 @@ class MasterySpeedComboBar extends StatelessWidget {
                     SizedBox(width: 4.w),
                     Text(
                       isFastSolve
-                          ? '${comboStreak}x STREAK · FAST'
-                          : '${comboStreak}x STREAK',
+                          ? '${comboStreak}x Streak · Fast'
+                          : '${comboStreak}x Streak',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 11.5.sp,
+                        fontWeight: FontWeight.w700,
                         color: isDark ? AppColors.amber400 : AppColors.amber600,
                       ),
                     ),
@@ -176,7 +176,7 @@ class MasterySpeedComboBar extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 12.sp,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: timerInk,
                         ),
                       ),

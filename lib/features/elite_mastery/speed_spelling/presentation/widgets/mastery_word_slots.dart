@@ -146,8 +146,8 @@ class MasteryWordSlots extends StatelessWidget {
                         char.isEmpty ? '•' : char.toUpperCase(),
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 20.sp,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w700,
                           color: char.isEmpty
                               ? (isDark
                                     ? AppColors.slate500
@@ -173,7 +173,7 @@ class MasteryWordSlots extends StatelessWidget {
                     if (slots[i] == targetWord[i]) matched++;
                   }
                   return Text(
-                    '$matched/${targetWord.length} spots matched — keep green, fix amber',
+                    '$matched/${targetWord.length} letters right — fix the yellow ones',
                     key: const Key('speed_spelling_retry_match_hint'),
                     textAlign: TextAlign.center,
                     style: TextStyle(

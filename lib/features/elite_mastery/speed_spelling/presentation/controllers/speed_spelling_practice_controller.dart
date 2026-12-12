@@ -313,7 +313,7 @@ class SpeedSpellingPracticeController {
       activeBeatIndex.value = wrongSlots.first;
       coachingNote.value = firstNote?.isNotEmpty == true
           ? firstNote
-          : 'Check the highlighted beat and try a different sound chunk.';
+          : 'Try a different piece in the highlighted spot.';
       shakeCount.value++;
     }
   }

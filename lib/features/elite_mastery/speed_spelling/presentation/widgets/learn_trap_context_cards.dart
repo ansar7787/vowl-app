@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
 
@@ -23,10 +24,10 @@ class LearnTrapContextCards extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final mutedInk = ElitePhaseHelper.mutedInk(context);
-    final indigoInk = ElitePhaseHelper.accentInk(
+    final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      AppColors.indigo400,
-      AppColors.indigo600,
+      const Color(0xFFFFB300),
+      CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
@@ -37,11 +38,6 @@ class LearnTrapContextCards extends StatelessWidget {
       context,
       AppColors.rose500,
       AppColors.rose700,
-    );
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
     );
 
     return Column(
@@ -60,13 +56,12 @@ class LearnTrapContextCards extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Watch Out For This Trap',
+                  'Common Mistake',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
+                    fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
                     color: roseInk,
-                    letterSpacing: 0.4,
                   ),
                 ),
                 SizedBox(height: 8.h),
@@ -134,7 +129,7 @@ class LearnTrapContextCards extends StatelessWidget {
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 13.sp,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: emeraldInk,
                             ),
                           ),
@@ -164,26 +159,21 @@ class LearnTrapContextCards extends StatelessWidget {
             padding: EdgeInsets.all(14.r),
             decoration: ElitePhaseHelper.cardDecoration(
               context,
-              borderAccent: AppColors.cyan400,
+              borderAccent: CategoryColors.eliteMastery,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'In Real Life',
+                  'Real-Life Example',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
+                    fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
-                    color: ElitePhaseHelper.accentInk(
-                      context,
-                      AppColors.cyan400,
-                      const Color(0xFF0891B2),
-                    ),
-                    letterSpacing: 0.4,
+                    color: categoryInk,
                   ),
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: 6.h),
                 Row(
                   children: [
                     Expanded(
@@ -191,8 +181,8 @@ class LearnTrapContextCards extends StatelessWidget {
                         item.realLifeContext,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 14.5.sp,
+                          fontWeight: FontWeight.w500,
                           color: primaryInk,
                           height: 1.4,
                         ),
@@ -206,17 +196,15 @@ class LearnTrapContextCards extends StatelessWidget {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          color: AppColors.cyan400.withValues(alpha: 0.15),
+                          color: CategoryColors.eliteMastery.withValues(
+                            alpha: 0.14,
+                          ),
                           borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: Icon(
                           Icons.campaign_rounded,
                           size: 20.r,
-                          color: ElitePhaseHelper.accentInk(
-                            context,
-                            AppColors.cyan400,
-                            const Color(0xFF0891B2),
-                          ),
+                          color: categoryInk,
                         ),
                       ),
                     ),
@@ -230,8 +218,8 @@ class LearnTrapContextCards extends StatelessWidget {
                       vertical: 6.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.amber400.withValues(
-                        alpha: dark ? 0.12 : 0.14,
+                      color: CategoryColors.eliteMastery.withValues(
+                        alpha: dark ? 0.14 : 0.12,
                       ),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
@@ -241,7 +229,7 @@ class LearnTrapContextCards extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w600,
-                        color: amberInk,
+                        color: categoryInk,
                       ),
                     ),
                   ),
@@ -249,7 +237,7 @@ class LearnTrapContextCards extends StatelessWidget {
                 SizedBox(height: 6.h),
                 PhaseTranslateBar(
                   originalText: item.realLifeContext,
-                  accentColor: indigoInk,
+                  accentColor: categoryInk,
                 ),
               ],
             ),

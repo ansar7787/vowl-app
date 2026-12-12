@@ -272,7 +272,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('learn_shutter_choice_e')));
     await tester.pumpAndSettle();
-    expect(find.text('Memory check passed!'), findsOneWidget);
+    expect(find.text('Got it!'), findsOneWidget);
 
     await tester.tap(find.text('NEXT WORD'));
     await tester.pumpAndSettle();

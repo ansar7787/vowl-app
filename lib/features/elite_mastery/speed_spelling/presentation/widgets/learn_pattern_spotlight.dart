@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
@@ -39,15 +40,10 @@ class LearnPatternSpotlight extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final mutedInk = ElitePhaseHelper.mutedInk(context);
-    final indigoInk = ElitePhaseHelper.accentInk(
+    final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      AppColors.indigo400,
-      AppColors.indigo600,
-    );
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
+      const Color(0xFFFFB300),
+      CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
@@ -65,23 +61,22 @@ class LearnPatternSpotlight extends StatelessWidget {
     Widget buildHighlightedWord() {
       if (isShutterClosed) {
         return Text(
-          'Word hidden — tap a sound or open shutter',
+          'Hidden — test your memory below',
           style: TextStyle(
             fontFamily: 'Outfit',
-            fontSize: 15.sp,
-            fontWeight: FontWeight.w800,
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w600,
             color: mutedInk,
-            letterSpacing: 0.2,
           ),
         );
       }
       final joined = item.patternGroups.map((g) => g.letters).join();
       final wordStyle = TextStyle(
         fontFamily: 'Outfit',
-        fontSize: 28.sp,
-        fontWeight: FontWeight.w800,
+        fontSize: 26.sp,
+        fontWeight: FontWeight.w700,
         color: primaryInk,
-        letterSpacing: 1.2,
+        letterSpacing: 0.8,
       );
       if (joined != item.word || activeGroupIndex == null) {
         return Text(item.word, style: wordStyle);
@@ -95,9 +90,7 @@ class LearnPatternSpotlight extends StatelessWidget {
                 text: item.patternGroups[i].letters,
                 style: activeGroupIndex == i
                     ? TextStyle(
-                        color: item.patternGroups[i].highlight
-                            ? amberInk
-                            : indigoInk,
+                        color: categoryInk,
                         decoration: TextDecoration.underline,
                       )
                     : null,
@@ -119,7 +112,7 @@ class LearnPatternSpotlight extends StatelessWidget {
       padding: EdgeInsets.all(16.r),
       decoration: ElitePhaseHelper.heroCardDecoration(
         context,
-        accentColor: AppColors.indigo500,
+        accentColor: CategoryColors.eliteMastery,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -131,18 +124,17 @@ class LearnPatternSpotlight extends StatelessWidget {
             children: [
               _badgeChip(
                 'CEFR ${item.cefr}',
-                AppColors.indigo500.withValues(alpha: 0.14),
-                indigoInk,
+                CategoryColors.eliteMastery.withValues(alpha: 0.14),
+                categoryInk,
               ),
               _badgeChip(
                 item.spellingRule,
-                AppColors.amber400.withValues(alpha: 0.16),
-                amberInk,
-                icon: Icons.auto_awesome_rounded,
+                dark ? AppColors.slate800 : AppColors.slate100,
+                ElitePhaseHelper.secondaryInk(context),
               ),
               _badgeChip(
                 item.difficultyTier,
-                AppColors.emerald500.withValues(alpha: 0.14),
+                AppColors.emerald500.withValues(alpha: 0.12),
                 emeraldInk,
               ),
             ],
@@ -164,7 +156,7 @@ class LearnPatternSpotlight extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w600,
-                          color: indigoInk,
+                          color: categoryInk,
                         ),
                       ),
                     ],
@@ -189,12 +181,12 @@ class LearnPatternSpotlight extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: isSlowAudio
-                          ? AppColors.amber500.withValues(alpha: 0.18)
+                          ? CategoryColors.eliteMastery.withValues(alpha: 0.16)
                           : (dark ? AppColors.slate800 : AppColors.slate100),
                       borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
                         color: isSlowAudio
-                            ? AppColors.amber500
+                            ? CategoryColors.eliteMastery
                             : (dark ? AppColors.slate700 : AppColors.slate300),
                       ),
                     ),
@@ -204,7 +196,7 @@ class LearnPatternSpotlight extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w700,
-                        color: isSlowAudio ? amberInk : primaryInk,
+                        color: isSlowAudio ? categoryInk : primaryInk,
                       ),
                     ),
                   ),
@@ -221,7 +213,9 @@ class LearnPatternSpotlight extends StatelessWidget {
                     width: math.max(48.0, 48.r),
                     height: math.max(48.0, 48.r),
                     decoration: BoxDecoration(
-                      color: AppColors.indigo500,
+                      color: dark
+                          ? CategoryColors.eliteMastery
+                          : CategoryColors.eliteMasteryDark,
                       borderRadius: BorderRadius.circular(14.r),
                     ),
                     child: SpeedSpellingSpeakIcon(
@@ -236,11 +230,11 @@ class LearnPatternSpotlight extends StatelessWidget {
           if (!isShutterClosed) ...[
             SizedBox(height: 14.h),
             Text(
-              'Tap each sound block to inspect why it is spelled this way:',
+              'Tap a part to see why it is spelled this way:',
               style: TextStyle(
                 fontFamily: 'Outfit',
                 fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
                 color: mutedInk,
               ),
             ),
@@ -253,16 +247,16 @@ class LearnPatternSpotlight extends StatelessWidget {
                 final isSelected = activeGroupIndex == i;
                 final isFocus = group.highlight;
                 final borderColor = isSelected
-                    ? AppColors.indigo500
+                    ? CategoryColors.eliteMastery
                     : (isFocus
-                          ? AppColors.amber500.withValues(alpha: 0.7)
+                          ? CategoryColors.eliteMastery.withValues(alpha: 0.55)
                           : (dark ? AppColors.slate700 : AppColors.slate300));
                 final bgColor = isSelected
-                    ? AppColors.indigo500.withValues(alpha: dark ? 0.28 : 0.14)
+                    ? CategoryColors.eliteMastery.withValues(
+                        alpha: dark ? 0.24 : 0.14,
+                      )
                     : (isFocus
-                          ? AppColors.amber400.withValues(
-                              alpha: dark ? 0.14 : 0.12,
-                            )
+                          ? CategoryColors.eliteMastery.withValues(alpha: 0.08)
                           : (dark ? AppColors.slate800 : Colors.white));
 
                 return Semantics(
@@ -300,15 +294,15 @@ class LearnPatternSpotlight extends StatelessWidget {
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 18.sp,
-                              fontWeight: FontWeight.w800,
-                              color: isFocus ? amberInk : primaryInk,
+                              fontWeight: FontWeight.w700,
+                              color: isFocus ? categoryInk : primaryInk,
                             ),
                           ),
                           Text(
                             group.sound,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 11.sp,
+                              fontSize: 11.5.sp,
                               fontWeight: FontWeight.w500,
                               color: mutedInk,
                             ),
@@ -335,7 +329,11 @@ class LearnPatternSpotlight extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.hearing_rounded, size: 16.sp, color: indigoInk),
+                    Icon(
+                      Icons.hearing_rounded,
+                      size: 16.sp,
+                      color: categoryInk,
+                    ),
                     SizedBox(width: 8.w),
                     Expanded(
                       child: Text(
@@ -356,43 +354,27 @@ class LearnPatternSpotlight extends StatelessWidget {
             ],
           ],
           SizedBox(height: 8.h),
-          PhaseTranslateBar(originalText: item.word, accentColor: indigoInk),
+          PhaseTranslateBar(originalText: item.word, accentColor: categoryInk),
         ],
       ),
     );
   }
 
-  Widget _badgeChip(
-    String label,
-    Color bgColor,
-    Color textColor, {
-    IconData? icon,
-  }) {
+  Widget _badgeChip(String label, Color bgColor, Color textColor) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(8.r),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[
-            Icon(icon, size: 13.sp, color: textColor),
-            SizedBox(width: 4.w),
-          ],
-          Flexible(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w700,
-                color: textColor,
-              ),
-            ),
-          ),
-        ],
+      child: Text(
+        label,
+        style: TextStyle(
+          fontFamily: 'Outfit',
+          fontSize: 11.5.sp,
+          fontWeight: FontWeight.w600,
+          color: textColor,
+        ),
       ),
     );
   }
