@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
@@ -72,8 +73,15 @@ class IdiomWordRepairCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     isSolved
-                        ? 'IDIOM REPAIRED!'
-                        : 'STEP 2 • TAP THE 1 BROKEN WORD TO FIX IT',
+                        ? context.tr(
+                            'games.idiom_match_idiom_repaired',
+                            fallback: 'IDIOM REPAIRED!',
+                          )
+                        : context.tr(
+                            'games.idiom_match_tap_broken_word',
+                            fallback:
+                                'STEP 2 • TAP THE 1 BROKEN WORD TO FIX IT',
+                          ),
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
@@ -185,34 +193,37 @@ class IdiomWordRepairCard extends StatelessWidget {
             ),
             if (feedbackText != null && feedbackText!.trim().isNotEmpty) ...[
               SizedBox(height: 12.h),
-              Container(
-                key: const Key('practice_repair_feedback'),
-                padding: EdgeInsets.all(12.r),
-                decoration: BoxDecoration(
-                  color: (isSolved ? AppColors.emerald500 : AppColors.rose500)
-                      .withValues(alpha: dark ? 0.14 : 0.08),
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      feedbackText!,
-                      softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 13.5.sp,
-                        color: primaryInk,
-                        height: 1.4,
+              Semantics(
+                liveRegion: true,
+                child: Container(
+                  key: const Key('practice_repair_feedback'),
+                  padding: EdgeInsets.all(12.r),
+                  decoration: BoxDecoration(
+                    color: (isSolved ? AppColors.emerald500 : AppColors.rose500)
+                        .withValues(alpha: dark ? 0.14 : 0.08),
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        feedbackText!,
+                        softWrap: true,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.5.sp,
+                          color: primaryInk,
+                          height: 1.4,
+                        ),
                       ),
-                    ),
-                    if (isSolved)
-                      ElitePhaseHelper.buildTranslateBar(
-                        context,
-                        text: '${board.repairedSentence} — $feedbackText',
-                        accentColor: emeraldInk,
-                      ),
-                  ],
+                      if (isSolved)
+                        ElitePhaseHelper.buildTranslateBar(
+                          context,
+                          text: '${board.repairedSentence} — $feedbackText',
+                          accentColor: emeraldInk,
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ],

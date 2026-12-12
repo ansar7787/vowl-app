@@ -39,7 +39,9 @@ void main() {
         "literalTrap": "Standing outdoors in rain.",
         "wrongVariant": "below the weather",
         "whyWrong": "Prepositions are fixed — always say under.",
-        "sayItTip": "Stress WEA-."
+        "sayItTip": "Stress WEA-.",
+        "naturalReply": "Hope you rest up and feel better soon!",
+        "avoidWhen": "Avoid in formal HR or legal documents."
       }
     ]
   }
@@ -123,6 +125,8 @@ void main() {
       expect(find.byType(IdiomXrayQuoteCard), findsOneWidget);
       expect(find.byType(IdiomXrayTokenPanel), findsOneWidget);
       expect(find.byType(IdiomMisuseBusterCard), findsOneWidget);
+      expect(find.byKey(const Key('learn_reply_audio_button')), findsOneWidget);
+      expect(find.text('WHEN TO AVOID IT'), findsOneWidget);
 
       // Toggle speed Normal -> Slow
       expect(find.text('Normal'), findsOneWidget);

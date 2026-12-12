@@ -111,6 +111,8 @@ void main() {
     hint: 'Link beneath with climate.',
     explanation: 'Polite way to say mildly ill.',
     usageContext: 'Casual or workplace sick-day note.',
+    visualMetaphor: 'A small cloud hovering indoors.',
+    idiomOrigin: 'Sailors resting below deck out of rough weather.',
   );
 
   const initialLoaded = EliteMasteryLoaded(
@@ -356,6 +358,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 550));
 
       expect(find.text('IDIOM LINKED — NOW SAY IT ALOUD'), findsOneWidget);
+      expect(
+        find.byKey(const Key('mastery_metaphor_origin_card')),
+        findsOneWidget,
+      );
       expect(find.byType(SpeakToConfirmOverlay), findsOneWidget);
     },
   );

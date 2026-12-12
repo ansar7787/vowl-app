@@ -159,44 +159,54 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
                       horizontal: 16.w,
                       vertical: 12.h,
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (_controller.showHint.value)
-                          ElitePhaseHelper.buildHintBanner(context, board.hint),
-                        IdiomConnectionsBoard(
-                          board: board,
-                          situationOrder: _controller.situationOrder.value,
-                          idiomChoices: _controller.idiomChoices.value,
-                          selectedSituationIdx:
-                              _controller.selectedSituationIdx.value,
-                          selectedChoiceIdx:
-                              _controller.selectedChoiceIdx.value,
-                          matchedPairIndices:
-                              _controller.matchedPairIndices.value,
-                          feedbackText: _controller.boardFeedback.value,
-                          lastFeedbackWasMatch:
-                              _controller.lastFeedbackWasMatch.value,
-                          shakeCount: _controller.boardShakeCount.value,
-                          showHint: _controller.showHint.value,
-                          onSelectSituation: _controller.selectSituation,
-                          onSelectChoice: _controller.selectIdiomChoice,
-                          onSpeak: _controller.speakText,
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 640),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (_controller.showHint.value)
+                              ElitePhaseHelper.buildHintBanner(
+                                context,
+                                board.hint,
+                              ),
+                            IdiomConnectionsBoard(
+                              board: board,
+                              situationOrder: _controller.situationOrder.value,
+                              idiomChoices: _controller.idiomChoices.value,
+                              selectedSituationIdx:
+                                  _controller.selectedSituationIdx.value,
+                              selectedChoiceIdx:
+                                  _controller.selectedChoiceIdx.value,
+                              matchedPairIndices:
+                                  _controller.matchedPairIndices.value,
+                              feedbackText: _controller.boardFeedback.value,
+                              lastFeedbackWasMatch:
+                                  _controller.lastFeedbackWasMatch.value,
+                              shakeCount: _controller.boardShakeCount.value,
+                              showHint: _controller.showHint.value,
+                              onSelectSituation: _controller.selectSituation,
+                              onSelectChoice: _controller.selectIdiomChoice,
+                              onReviewMatchedPair:
+                                  _controller.reviewMatchedPair,
+                            ),
+                            if (_controller.allPairsMatched) ...[
+                              SizedBox(height: 14.h),
+                              IdiomWordRepairCard(
+                                board: board,
+                                isSolved: _controller.isRepairSolved.value,
+                                feedbackText: _controller.repairFeedback.value,
+                                shakeCount: _controller.repairShakeCount.value,
+                                onTapWord: _controller.tapRepairWord,
+                                onSpeakRepaired: () => _controller.speakText(
+                                  board.repairedSentence,
+                                ),
+                              ),
+                            ],
+                            SizedBox(height: 16.h),
+                          ],
                         ),
-                        if (_controller.allPairsMatched) ...[
-                          SizedBox(height: 14.h),
-                          IdiomWordRepairCard(
-                            board: board,
-                            isSolved: _controller.isRepairSolved.value,
-                            feedbackText: _controller.repairFeedback.value,
-                            shakeCount: _controller.repairShakeCount.value,
-                            onTapWord: _controller.tapRepairWord,
-                            onSpeakRepaired: () =>
-                                _controller.speakText(board.repairedSentence),
-                          ),
-                        ],
-                        SizedBox(height: 16.h),
-                      ],
+                      ),
                     ),
                   ),
                 ),

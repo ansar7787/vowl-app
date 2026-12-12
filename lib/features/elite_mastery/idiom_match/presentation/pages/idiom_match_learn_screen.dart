@@ -130,45 +130,59 @@ class _IdiomMatchLearnScreenState extends State<IdiomMatchLearnScreen> {
                       horizontal: 16.w,
                       vertical: 12.h,
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        IdiomXrayQuoteCard(
-                          item: item,
-                          currentIndex: _controller.currentIndex.value,
-                          totalCount: _controller.items.value.length,
-                          isSlowSpeed: _controller.isSlowSpeed.value,
-                          activeAudioSource:
-                              _controller.activeAudioSource.value,
-                          onToggleSpeed: _controller.toggleSpeed,
-                          onSpeakQuote: () => _controller.speakText(
-                            item.naturalQuote,
-                            source: 'quote',
-                          ),
-                          onSpeakIdiom: () => _controller.speakText(
-                            item.idiom,
-                            source: 'idiom',
-                          ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 640),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            IdiomXrayQuoteCard(
+                              item: item,
+                              currentIndex: _controller.currentIndex.value,
+                              totalCount: _controller.items.value.length,
+                              isSlowSpeed: _controller.isSlowSpeed.value,
+                              activeAudioSource:
+                                  _controller.activeAudioSource.value,
+                              onToggleSpeed: _controller.toggleSpeed,
+                              onSpeakQuote: () => _controller.speakText(
+                                item.naturalQuote,
+                                source: 'quote',
+                              ),
+                              onSpeakIdiom: () => _controller.speakText(
+                                item.idiom,
+                                source: 'idiom',
+                              ),
+                            ),
+                            SizedBox(height: 12.h),
+                            IdiomXrayTokenPanel(
+                              item: item,
+                              revealedIndices:
+                                  _controller.revealedTokenIndices.value,
+                              activeIndex: _controller.activeTokenIndex.value,
+                              isPlayingReply:
+                                  _controller.activeAudioSource.value ==
+                                  'reply',
+                              onTapToken: _controller.tapWordToken,
+                              onSpeakReply: item.naturalReply.trim().isNotEmpty
+                                  ? () => _controller.speakText(
+                                      item.naturalReply,
+                                      source: 'reply',
+                                    )
+                                  : null,
+                            ),
+                            SizedBox(height: 12.h),
+                            IdiomMisuseBusterCard(
+                              item: item,
+                              isBusted: _controller.misuseBusted.value,
+                              feedbackText: _controller.busterFeedback.value,
+                              shakeCount: _controller.busterShakeCount.value,
+                              showNudge: _controller.showActionNudge.value,
+                              onTapVariant: _controller.tapVariantOption,
+                            ),
+                            SizedBox(height: 16.h),
+                          ],
                         ),
-                        SizedBox(height: 12.h),
-                        IdiomXrayTokenPanel(
-                          item: item,
-                          revealedIndices:
-                              _controller.revealedTokenIndices.value,
-                          activeIndex: _controller.activeTokenIndex.value,
-                          onTapToken: _controller.tapWordToken,
-                        ),
-                        SizedBox(height: 12.h),
-                        IdiomMisuseBusterCard(
-                          item: item,
-                          isBusted: _controller.misuseBusted.value,
-                          feedbackText: _controller.busterFeedback.value,
-                          shakeCount: _controller.busterShakeCount.value,
-                          showNudge: _controller.showActionNudge.value,
-                          onTapVariant: _controller.tapVariantOption,
-                        ),
-                        SizedBox(height: 16.h),
-                      ],
+                      ),
                     ),
                   ),
                 ),

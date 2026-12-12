@@ -1,22 +1,17 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
-import 'package:vowl/core/presentation/game_mechanics/speaking/speak_to_confirm_overlay.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_mastery_controller.dart';
-import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_halves_grid.dart';
-import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_link_bridge.dart';
-import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_rush_hud.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_mastery_arena.dart';
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/layout/elite_base_layout.dart';
 import 'package:vowl/features/elite_mastery/presentation/mixins/elite_mastery_game_screen_mixin.dart';
-import 'package:vowl/features/elite_mastery/presentation/widgets/elite_hint_card.dart';
 
 /// Mastery Phase screen for Idiom Match ("Idiom Link Rush").
 class IdiomMatchScreen extends StatefulWidget {
@@ -234,154 +229,46 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
     EliteMasteryState state,
     ThemeResult theme,
   ) {
-    if (state is EliteMasteryLoaded) {
-      return _buildRushArena(context, state, theme);
+    if (state is EliteMasteryLoaded && state.quests.isNotEmpty) {
+      final quest = state.currentQuest;
+      return IdiomMasteryArena(
+        state: state,
+        controller: _controller,
+        scrollController: _scrollController,
+        timerKey: timerKey!,
+        theme: theme,
+        isFirstStagePassed: isFirstStagePassedNotifier.value,
+        isAnswered: isAnsweredNotifier.value,
+        onTimeUp: () => _onTimeUp(quest),
+        onTapHalf: (idx) => _onTapHalf(quest, idx),
+        onVerbalSubmit: (ok) => _submitVerbalEvaluation(ok, quest),
+      );
     }
-    if (state is EliteMasteryGameOver) {
+    if (state is EliteMasteryGameOver && state.quests.isNotEmpty) {
+      final snapshot = EliteMasteryLoaded(
+        quests: state.quests,
+        currentIndex: state.currentIndex,
+        livesRemaining: 0,
+      );
+      final quest = snapshot.currentQuest;
       return Opacity(
         opacity: 0.5,
         child: AbsorbPointer(
-          child: _buildRushArena(
-            context,
-            EliteMasteryLoaded(
-              quests: state.quests,
-              currentIndex: state.currentIndex,
-              livesRemaining: 0,
-            ),
-            theme,
+          child: IdiomMasteryArena(
+            state: snapshot,
+            controller: _controller,
+            scrollController: _scrollController,
+            timerKey: timerKey!,
+            theme: theme,
+            isFirstStagePassed: false,
+            isAnswered: true,
+            onTimeUp: () => _onTimeUp(quest),
+            onTapHalf: (_) {},
+            onVerbalSubmit: (_) {},
           ),
         ),
       );
     }
     return const SizedBox.shrink();
-  }
-
-  Widget _buildRushArena(
-    BuildContext context,
-    EliteMasteryLoaded state,
-    ThemeResult theme,
-  ) {
-    if (state.quests.isEmpty) return const SizedBox.shrink();
-    final quest = state.currentQuest;
-
-    return ListenableBuilder(
-      listenable: Listenable.merge([
-        _controller.shuffledHalves,
-        _controller.originalIndices,
-        _controller.firstSlotShuffledIdx,
-        _controller.secondSlotShuffledIdx,
-        _controller.isStage1Locked,
-        _controller.comboStreak,
-        _controller.shakeCount,
-        _controller.durationSeconds,
-      ]),
-      builder: (context, _) {
-        final expectedIdiom =
-            quest.idiom ?? quest.correctAnswer ?? _controller.assembledIdiom;
-
-        return RawScrollbar(
-          controller: _scrollController,
-          thumbColor: theme.primaryColor.withValues(alpha: 0.5),
-          radius: Radius.circular(8.r),
-          thickness: 4.w,
-          child: CustomScrollView(
-            key: const Key('idiom_match_scroll_view'),
-            controller: _scrollController,
-            physics: const BouncingScrollPhysics(),
-            slivers: [
-              // Clearance so GameScaffold's top-right peeking mascot never overlaps Rush HUD.
-              SliverToBoxAdapter(child: SizedBox(height: 44.h)),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 8.h,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      IdiomRushHud(
-                        timerKey: timerKey!,
-                        durationSeconds: _controller.durationSeconds.value,
-                        comboStreak: _controller.comboStreak.value,
-                        difficultyTier: quest.difficultyTier,
-                        primaryColor: theme.primaryColor,
-                        onTimeUp: () => _onTimeUp(quest),
-                      ),
-                      SizedBox(height: 12.h),
-                      IdiomLinkBridge(
-                        instruction: quest.instruction,
-                        question: quest.question ?? '',
-                        firstHalf: _controller.firstSlotText,
-                        secondHalf: _controller.secondSlotText,
-                        isLocked: _controller.isStage1Locked.value,
-                        shakeCount: _controller.shakeCount.value,
-                        primaryColor: theme.primaryColor,
-                        onTapFirstSlot: () {
-                          final idx = _controller.firstSlotShuffledIdx.value;
-                          if (idx != null) _onTapHalf(quest, idx);
-                        },
-                      ),
-                      if (state.isHintVisible) ...[
-                        SizedBox(height: 12.h),
-                        EliteHintCard(
-                          hintText: quest.hint,
-                          isVisible: true,
-                          onShowHint: () {},
-                          primaryColor: theme.primaryColor,
-                        ),
-                      ],
-                      SizedBox(height: 14.h),
-                      IdiomHalvesGrid(
-                        halves: _controller.shuffledHalves.value,
-                        originalIndices: _controller.originalIndices.value,
-                        firstSelectedIdx:
-                            _controller.firstSlotShuffledIdx.value,
-                        secondSelectedIdx:
-                            _controller.secondSlotShuffledIdx.value,
-                        removedOriginalIndices: state.removedIndices,
-                        isLocked:
-                            _controller.isStage1Locked.value ||
-                            isAnsweredNotifier.value,
-                        primaryColor: theme.primaryColor,
-                        onTapHalf: (idx) => _onTapHalf(quest, idx),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              if (isFirstStagePassedNotifier.value && !isAnsweredNotifier.value)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 16.h,
-                    ),
-                    child: SpeakToConfirmOverlay(
-                      expectedText: expectedIdiom,
-                      ttsText: quest.textToSpeak ?? expectedIdiom,
-                      displayText: expectedIdiom,
-                      title: 'SPEAK THE IDIOM',
-                      subtitle: 'Say the completed idiom aloud to lock it in',
-                      displayFontSize: 16.sp,
-                      displayFontWeight: FontWeight.w700,
-                      displayTextAlign: TextAlign.center,
-                      primaryColor: theme.primaryColor,
-                      isPositioned: false,
-                      onConfirmed: () => _submitVerbalEvaluation(true, quest),
-                      onSkipped: () => _submitVerbalEvaluation(false, quest),
-                    ),
-                  ),
-                ),
-              SliverToBoxAdapter(
-                child: SizedBox(
-                  height: isAnsweredNotifier.value ? 140.h : 48.h,
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
   }
 }

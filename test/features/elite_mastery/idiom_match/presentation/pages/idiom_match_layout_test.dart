@@ -278,100 +278,105 @@ void main() {
     );
   }
 
-  testWidgets('Mastery renders cleanly at 320x568 with 1.4x textScale', (
-    tester,
-  ) async {
-    const viewport = Size(320, 568);
-    tester.view.physicalSize = viewport;
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
+  testWidgets(
+    'Mastery renders cleanly at 320x568 with 1.4x textScale & 48dp nav bar',
+    (tester) async {
+      const viewport = Size(320, 568);
+      tester.view.physicalSize = viewport;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
 
-    final mockBloc = _MockEliteBloc();
-    final mockAuth = _MockAuthBloc();
-    final mockEcon = _MockEconomyBloc();
+      final mockBloc = _MockEliteBloc();
+      final mockAuth = _MockAuthBloc();
+      final mockEcon = _MockEconomyBloc();
 
-    const longQuest = EliteMasteryQuest(
-      id: 'ELT_IDIOMMATCH_L10_MASTERY_Q3',
-      subtype: GameSubtype.idiomMatch,
-      interactionType: InteractionType.match,
-      instruction:
-          'Connect the two halves to complete the matching idiom, then say it aloud.',
-      difficulty: 10,
-      difficultyTier: 'Negotiation',
-      question:
-          'You answered every client question and emailed the final quote. Now you await their signature.',
-      idiom: 'the ball is in your court',
-      correctAnswer: 'the ball is in your court',
-      sentences: [
-        'the coast',
-        'is clear',
-        'the ball is',
-        'in your court',
-        'the sky is',
-        'the limit',
-      ],
-      correctOrder: [2, 3],
-      speedMultiplier: 1.15,
-      hint: 'Match the ball is with the tennis-side phrase.',
-    );
-
-    const loaded = EliteMasteryLoaded(
-      gameType: GameSubtype.idiomMatch,
-      level: 10,
-      quests: [longQuest],
-      currentIndex: 0,
-      livesRemaining: 3,
-    );
-
-    when(() => mockBloc.state).thenReturn(loaded);
-    whenListen(
-      mockBloc,
-      const Stream<EliteMasteryState>.empty(),
-      initialState: loaded,
-    );
-    when(() => mockAuth.state).thenReturn(
-      AuthState.authenticated(
-        const UserEntity(
-          id: 'u1',
-          email: 'u1@vowl.app',
-          displayName: 'Learner',
-        ),
-      ),
-    );
-    when(() => mockAuth.stream).thenAnswer((_) => const Stream.empty());
-    when(() => mockEcon.state).thenReturn(const EconomyState());
-    when(() => mockEcon.stream).thenAnswer((_) => const Stream.empty());
-
-    await tester.pumpWidget(
-      MultiBlocProvider(
-        providers: [
-          BlocProvider<EliteMasteryBloc>.value(value: mockBloc),
-          BlocProvider<AuthBloc>.value(value: mockAuth),
-          BlocProvider<EconomyBloc>.value(value: mockEcon),
-          BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
+      const longQuest = EliteMasteryQuest(
+        id: 'ELT_IDIOMMATCH_L10_MASTERY_Q3',
+        subtype: GameSubtype.idiomMatch,
+        interactionType: InteractionType.match,
+        instruction:
+            'Connect the two halves to complete the matching idiom, then say it aloud.',
+        difficulty: 10,
+        difficultyTier: 'Negotiation',
+        question:
+            'You answered every client question and emailed the final quote. Now you await their signature.',
+        idiom: 'the ball is in your court',
+        correctAnswer: 'the ball is in your court',
+        sentences: [
+          'the coast',
+          'is clear',
+          'the ball is',
+          'in your court',
+          'the sky is',
+          'the limit',
         ],
-        child: ScreenUtilInit(
-          designSize: const Size(390, 844),
-          minTextAdapt: true,
-          builder: (_, _) => MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: MediaQuery(
-              data: const MediaQueryData(
-                size: viewport,
-                textScaler: TextScaler.linear(1.4),
+        correctOrder: [2, 3],
+        speedMultiplier: 1.15,
+        hint: 'Match the ball is with the tennis-side phrase.',
+        visualMetaphor: 'A bright tennis ball landing on their side.',
+        idiomOrigin: 'Borrowed directly from tennis.',
+      );
+
+      const loaded = EliteMasteryLoaded(
+        gameType: GameSubtype.idiomMatch,
+        level: 10,
+        quests: [longQuest],
+        currentIndex: 0,
+        livesRemaining: 3,
+      );
+
+      when(() => mockBloc.state).thenReturn(loaded);
+      whenListen(
+        mockBloc,
+        const Stream<EliteMasteryState>.empty(),
+        initialState: loaded,
+      );
+      when(() => mockAuth.state).thenReturn(
+        AuthState.authenticated(
+          const UserEntity(
+            id: 'u1',
+            email: 'u1@vowl.app',
+            displayName: 'Learner',
+          ),
+        ),
+      );
+      when(() => mockAuth.stream).thenAnswer((_) => const Stream.empty());
+      when(() => mockEcon.state).thenReturn(const EconomyState());
+      when(() => mockEcon.stream).thenAnswer((_) => const Stream.empty());
+
+      await tester.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider<EliteMasteryBloc>.value(value: mockBloc),
+            BlocProvider<AuthBloc>.value(value: mockAuth),
+            BlocProvider<EconomyBloc>.value(value: mockEcon),
+            BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
+          ],
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            minTextAdapt: true,
+            builder: (_, _) => MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: MediaQuery(
+                data: const MediaQueryData(
+                  size: viewport,
+                  padding: EdgeInsets.only(bottom: 48),
+                  viewPadding: EdgeInsets.only(bottom: 48),
+                  textScaler: TextScaler.linear(1.4),
+                ),
+                child: const IdiomMatchScreen(level: 10),
               ),
-              child: const IdiomMatchScreen(level: 10),
             ),
           ),
         ),
-      ),
-    );
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(tester.takeException(), isNull);
-    assertNoGameEllipsis(tester, [
-      IdiomRushHud,
-      IdiomLinkBridge,
-      IdiomHalvesGrid,
-    ]);
-  });
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.takeException(), isNull);
+      assertNoGameEllipsis(tester, [
+        IdiomRushHud,
+        IdiomLinkBridge,
+        IdiomHalvesGrid,
+      ]);
+    },
+  );
 }

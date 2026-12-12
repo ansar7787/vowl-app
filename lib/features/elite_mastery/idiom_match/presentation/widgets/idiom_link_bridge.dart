@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 /// Scenario prompt card + 2-slot Split-Half Idiom Bridge for Mastery Rush.
 class IdiomLinkBridge extends StatelessWidget {
@@ -14,6 +15,9 @@ class IdiomLinkBridge extends StatelessWidget {
   final bool isLocked;
   final int shakeCount;
   final Color primaryColor;
+  final String? visualMetaphor;
+  final String? idiomOrigin;
+  final bool showInsightCard;
   final VoidCallback? onTapFirstSlot;
 
   const IdiomLinkBridge({
@@ -25,6 +29,9 @@ class IdiomLinkBridge extends StatelessWidget {
     required this.isLocked,
     required this.shakeCount,
     required this.primaryColor,
+    this.visualMetaphor,
+    this.idiomOrigin,
+    this.showInsightCard = false,
     this.onTapFirstSlot,
   });
 
@@ -118,7 +125,10 @@ class IdiomLinkBridge extends StatelessWidget {
               children: [
                 Text(
                   isLocked
-                      ? 'IDIOM LINKED — NOW SAY IT ALOUD'
+                      ? context.tr(
+                          'games.idiom_match_linked_say_aloud',
+                          fallback: 'IDIOM LINKED — NOW SAY IT ALOUD',
+                        )
                       : (firstHalf != null
                             ? 'NOW TAP CLOSING HALF (OR TAP 1ST SLOT TO SWAP)'
                             : 'BUILD THE IDIOM (OPENING + CLOSING)'),
@@ -186,6 +196,59 @@ class IdiomLinkBridge extends StatelessWidget {
                     );
                   },
                 ),
+                if (showInsightCard &&
+                    ((visualMetaphor?.trim().isNotEmpty ?? false) ||
+                        (idiomOrigin?.trim().isNotEmpty ?? false))) ...[
+                  SizedBox(height: 12.h),
+                  Container(
+                    key: const Key('mastery_metaphor_origin_card'),
+                    padding: EdgeInsets.all(11.r),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.05)
+                          : Colors.white,
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(
+                        color: primaryColor.withValues(alpha: 0.25),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (visualMetaphor != null &&
+                            visualMetaphor!.trim().isNotEmpty)
+                          Text(
+                            '${context.tr('games.idiom_match_picture_it', fallback: 'PICTURE IT')}: ${visualMetaphor!.trim()}',
+                            softWrap: true,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.5.sp,
+                              fontWeight: FontWeight.w600,
+                              color: primaryInk,
+                              height: 1.35,
+                            ),
+                          ),
+                        if (isLocked &&
+                            idiomOrigin != null &&
+                            idiomOrigin!.trim().isNotEmpty) ...[
+                          if (visualMetaphor != null &&
+                              visualMetaphor!.trim().isNotEmpty)
+                            SizedBox(height: 5.h),
+                          Text(
+                            '${context.tr('games.idiom_match_origin_note', fallback: 'ORIGIN NOTE')}: ${idiomOrigin!.trim()}',
+                            softWrap: true,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              color: mutedInk,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

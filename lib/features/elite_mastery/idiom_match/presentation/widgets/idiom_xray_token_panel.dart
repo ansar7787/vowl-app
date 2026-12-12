@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_learn_controller.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_xray_meaning_card.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Interactive word-by-word X-Ray explorer + Literal Trap vs Real Meaning contrast.
@@ -11,21 +13,24 @@ class IdiomXrayTokenPanel extends StatelessWidget {
   final IdiomLearnItem item;
   final Set<int> revealedIndices;
   final int? activeIndex;
+  final bool isPlayingReply;
   final ValueChanged<int> onTapToken;
+  final VoidCallback? onSpeakReply;
 
   const IdiomXrayTokenPanel({
     super.key,
     required this.item,
     required this.revealedIndices,
     required this.activeIndex,
+    this.isPlayingReply = false,
     required this.onTapToken,
+    this.onSpeakReply,
   });
 
   @override
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
-    final secondaryInk = ElitePhaseHelper.secondaryInk(context);
     final indigoInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.indigo400,
@@ -35,11 +40,6 @@ class IdiomXrayTokenPanel extends StatelessWidget {
       context,
       AppColors.emerald400,
       AppColors.emerald600,
-    );
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
     );
 
     final tokens = item.wordBreakdown;
@@ -67,7 +67,10 @@ class IdiomXrayTokenPanel extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'TAP EACH WORD TO X-RAY',
+                      context.tr(
+                        'games.idiom_match_tap_xray',
+                        fallback: 'TAP EACH WORD TO X-RAY',
+                      ),
                       softWrap: true,
                       style: TextStyle(
                         fontFamily: 'Outfit',
@@ -216,102 +219,10 @@ class IdiomXrayTokenPanel extends StatelessWidget {
           ),
         ),
         SizedBox(height: 12.h),
-        Container(
-          padding: EdgeInsets.all(16.r),
-          decoration: ElitePhaseHelper.cardDecoration(
-            context,
-            borderAccent: AppColors.emerald500,
-            radius: 16,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _ContrastLine(
-                icon: Icons.lightbulb_rounded,
-                label: 'REAL MEANING',
-                body: item.realMeaning,
-                accent: emeraldInk,
-                bodyColor: primaryInk,
-              ),
-              SizedBox(height: 12.h),
-              _ContrastLine(
-                icon: Icons.warning_amber_rounded,
-                label: 'LITERAL TRAP (NOT THIS)',
-                body: item.literalTrap,
-                accent: amberInk,
-                bodyColor: secondaryInk,
-              ),
-              if (item.sayItTip.trim().isNotEmpty) ...[
-                SizedBox(height: 12.h),
-                _ContrastLine(
-                  icon: Icons.graphic_eq_rounded,
-                  label: 'HOW TO SAY IT',
-                  body: item.sayItTip,
-                  accent: indigoInk,
-                  bodyColor: secondaryInk,
-                ),
-              ],
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ContrastLine extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String body;
-  final Color accent;
-  final Color bodyColor;
-
-  const _ContrastLine({
-    required this.icon,
-    required this.label,
-    required this.body,
-    required this.accent,
-    required this.bodyColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: EdgeInsets.only(top: 2.h),
-          child: Icon(icon, size: 17.sp, color: accent),
-        ),
-        SizedBox(width: 8.w),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.w800,
-                  color: accent,
-                  letterSpacing: 0.6,
-                ),
-              ),
-              SizedBox(height: 3.h),
-              Text(
-                body,
-                softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 13.5.sp,
-                  color: bodyColor,
-                  height: 1.4,
-                ),
-              ),
-            ],
-          ),
+        IdiomXrayMeaningCard(
+          item: item,
+          isPlayingReply: isPlayingReply,
+          onSpeakReply: onSpeakReply,
         ),
       ],
     );

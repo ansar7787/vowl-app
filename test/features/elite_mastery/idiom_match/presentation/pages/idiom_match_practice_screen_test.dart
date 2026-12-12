@@ -167,6 +167,14 @@ void main() {
       expect(find.byType(IdiomWordRepairCard), findsOneWidget);
       expect(find.text('Tap the Broken Word'), findsOneWidget);
 
+      // Tapping a matched chip displays its completed sentence cleanly for review
+      await tester.ensureVisible(
+        find.byKey(const Key('practice_matched_chip_0')),
+      );
+      await tester.tap(find.byKey(const Key('practice_matched_chip_0')));
+      await tester.pump(const Duration(milliseconds: 220));
+      expect(find.text('I am feeling under the weather.'), findsOneWidget);
+
       // Tap broken word 'slice' -> fixes to 'piece'
       await tester.ensureVisible(
         find.byKey(const Key('practice_repair_word_4')),

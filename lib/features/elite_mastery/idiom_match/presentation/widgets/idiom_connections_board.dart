@@ -23,7 +23,7 @@ class IdiomConnectionsBoard extends StatelessWidget {
   final bool showHint;
   final ValueChanged<int> onSelectSituation;
   final ValueChanged<int> onSelectChoice;
-  final ValueChanged<String> onSpeak;
+  final ValueChanged<int> onReviewMatchedPair;
 
   const IdiomConnectionsBoard({
     super.key,
@@ -39,7 +39,7 @@ class IdiomConnectionsBoard extends StatelessWidget {
     required this.showHint,
     required this.onSelectSituation,
     required this.onSelectChoice,
-    required this.onSpeak,
+    required this.onReviewMatchedPair,
   });
 
   @override
@@ -153,8 +153,7 @@ class IdiomConnectionsBoard extends StatelessWidget {
                         if (pairIdx >= 0 && pairIdx < board.pairs.length)
                           ScaleButton(
                             key: Key('practice_matched_chip_$pairIdx'),
-                            onTap: () =>
-                                onSpeak(board.pairs[pairIdx].completedSentence),
+                            onTap: () => onReviewMatchedPair(pairIdx),
                             child: ConstrainedBox(
                               constraints: const BoxConstraints(minHeight: 48),
                               child: Container(

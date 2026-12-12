@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_learn_controller.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
@@ -90,8 +91,14 @@ class IdiomMisuseBusterCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     isBusted
-                        ? 'MISTAKE BUSTED!'
-                        : 'SPOT THE BROKEN VERSION TO CONTINUE',
+                        ? context.tr(
+                            'games.idiom_match_mistake_busted',
+                            fallback: 'MISTAKE BUSTED!',
+                          )
+                        : context.tr(
+                            'games.idiom_match_spot_broken',
+                            fallback: 'SPOT THE BROKEN VERSION TO CONTINUE',
+                          ),
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
@@ -187,23 +194,27 @@ class IdiomMisuseBusterCard extends StatelessWidget {
             ],
             if (feedbackText != null && feedbackText!.trim().isNotEmpty) ...[
               SizedBox(height: 4.h),
-              Container(
-                key: const Key('learn_buster_feedback'),
-                padding: EdgeInsets.all(12.r),
-                decoration: BoxDecoration(
-                  color: (isBusted ? AppColors.emerald500 : AppColors.amber500)
-                      .withValues(alpha: dark ? 0.14 : 0.1),
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Text(
-                  feedbackText!,
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w500,
-                    color: primaryInk,
-                    height: 1.4,
+              Semantics(
+                liveRegion: true,
+                child: Container(
+                  key: const Key('learn_buster_feedback'),
+                  padding: EdgeInsets.all(12.r),
+                  decoration: BoxDecoration(
+                    color:
+                        (isBusted ? AppColors.emerald500 : AppColors.amber500)
+                            .withValues(alpha: dark ? 0.14 : 0.1),
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Text(
+                    feedbackText!,
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w500,
+                      color: primaryInk,
+                      height: 1.4,
+                    ),
                   ),
                 ),
               ),
