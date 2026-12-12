@@ -32,17 +32,27 @@ class MasteryCompareFallback extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final goldInk = isDark
+        ? AppColors.amber400
+        : CategoryColors.eliteMasteryDark;
+
     return ListenableBuilder(
       listenable: Listenable.merge([
         controller.isRecording,
         controller.hasRecording,
+        controller.hasPlayedComparison,
         controller.isPlayingBack,
+        controller.playingLabel,
+        controller.recordedContour,
         controller.statusMessage,
       ]),
       builder: (context, _) {
         final recording = controller.isRecording.value;
         final hasRec = controller.hasRecording.value;
+        final hasPlayed = controller.hasPlayedComparison.value;
         final playing = controller.isPlayingBack.value;
+        final who = controller.playingLabel.value;
+        final contour = controller.recordedContour.value;
         final msg = controller.statusMessage.value;
 
         final recLabel = recording
@@ -120,6 +130,8 @@ class MasteryCompareFallback extends StatelessWidget {
             ],
             if (hasRec) ...[
               SizedBox(height: 10.h),
+              UserAcousticContourBar(contour: contour, isDark: isDark),
+              SizedBox(height: 8.h),
               OutlinedButton.icon(
                 key: const Key('mastery_compare_play_button'),
                 onPressed: playing || isAnswered
@@ -129,8 +141,27 @@ class MasteryCompareFallback extends StatelessWidget {
                         speedMultiplier: speedMultiplier,
                       ),
                 icon: const Icon(Icons.compare_arrows_rounded),
-                label: const Text('Listen & Compare'),
+                label: Text(
+                  playing
+                      ? (who == 'user'
+                            ? 'Playing your voice...'
+                            : 'Playing example...')
+                      : 'Listen & Compare',
+                ),
               ),
+              if (!hasPlayed) ...[
+                SizedBox(height: 6.h),
+                Text(
+                  'Tap Listen & Compare first before grading.',
+                  softWrap: true,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    color: goldInk,
+                  ),
+                ),
+              ],
             ],
             if (msg != null) ...[
               SizedBox(height: 8.h),
@@ -141,9 +172,7 @@ class MasteryCompareFallback extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
-                  color: isDark
-                      ? AppColors.amber400
-                      : CategoryColors.eliteMasteryDark,
+                  color: goldInk,
                 ),
               ),
             ],
@@ -171,7 +200,9 @@ class MasteryCompareFallback extends StatelessWidget {
                 Expanded(
                   child: ElevatedButton(
                     key: const Key('mastery_nailed_it_button'),
-                    onPressed: isAnswered ? null : onPassed,
+                    onPressed: (isAnswered || !(hasRec && hasPlayed))
+                        ? null
+                        : onPassed,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.emerald500,
                       foregroundColor: Colors.white,

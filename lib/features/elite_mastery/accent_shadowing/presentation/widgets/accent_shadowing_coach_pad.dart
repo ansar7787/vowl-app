@@ -16,12 +16,14 @@ import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helpe
 class AccentShadowingCoachPad extends StatelessWidget {
   final AccentShadowingVoiceController controller;
   final List<String> targetWords;
+  final Set<int> anchorIndices;
   final List<String> acceptedVariants;
   final bool isSlowSpeed;
   final bool isCurrentPassCleared;
   final VoidCallback onToggleSpeed;
   final VoidCallback onPlayTempo;
   final VoidCallback? onHearAndShadow;
+  final VoidCallback? onSpeechStarted;
   final VoidCallback onPassCleared;
   final int? targetWpm;
 
@@ -29,12 +31,14 @@ class AccentShadowingCoachPad extends StatelessWidget {
     super.key,
     required this.controller,
     required this.targetWords,
+    this.anchorIndices = const {},
     required this.acceptedVariants,
     required this.isSlowSpeed,
     required this.isCurrentPassCleared,
     required this.onToggleSpeed,
     required this.onPlayTempo,
     this.onHearAndShadow,
+    this.onSpeechStarted,
     required this.onPassCleared,
     this.targetWpm,
   });
@@ -72,7 +76,8 @@ class AccentShadowingCoachPad extends StatelessWidget {
               if (compareMode) {
                 return AccentShadowingComparePanel(
                   controller: controller,
-                  targetPhrase: targetWords.join(' '),
+                  targetWords: targetWords,
+                  anchorIndices: anchorIndices,
                   speedMultiplier: isSlowSpeed ? 0.75 : 1.0,
                   onConfirmClear: onPassCleared,
                 );
@@ -80,6 +85,7 @@ class AccentShadowingCoachPad extends StatelessWidget {
               return _LiveCoachMicBody(
                 controller: controller,
                 targetWords: targetWords,
+                anchorIndices: anchorIndices,
                 acceptedVariants: acceptedVariants,
                 isCleared: isCurrentPassCleared,
                 targetWpm: targetWpm,
@@ -89,6 +95,7 @@ class AccentShadowingCoachPad extends StatelessWidget {
                 emeraldInk: emeraldInk,
                 amberInk: amberInk,
                 onHearAndShadow: onHearAndShadow,
+                onSpeechStarted: onSpeechStarted,
                 onPassed: onPassCleared,
               );
             },
@@ -126,6 +133,7 @@ class AccentShadowingCoachPad extends StatelessWidget {
 class _LiveCoachMicBody extends StatelessWidget {
   final AccentShadowingVoiceController controller;
   final List<String> targetWords;
+  final Set<int> anchorIndices;
   final List<String> acceptedVariants;
   final bool isCleared;
   final int? targetWpm;
@@ -135,11 +143,13 @@ class _LiveCoachMicBody extends StatelessWidget {
   final Color emeraldInk;
   final Color amberInk;
   final VoidCallback? onHearAndShadow;
+  final VoidCallback? onSpeechStarted;
   final VoidCallback onPassed;
 
   const _LiveCoachMicBody({
     required this.controller,
     required this.targetWords,
+    required this.anchorIndices,
     required this.acceptedVariants,
     required this.isCleared,
     this.targetWpm,
@@ -149,6 +159,7 @@ class _LiveCoachMicBody extends StatelessWidget {
     required this.emeraldInk,
     required this.amberInk,
     this.onHearAndShadow,
+    this.onSpeechStarted,
     required this.onPassed,
   });
 
@@ -160,12 +171,14 @@ class _LiveCoachMicBody extends StatelessWidget {
         controller.spokenText,
         controller.matchedWordIndices,
         controller.statusMessage,
+        controller.diagnosticTip,
       ]),
       builder: (context, _) {
         final listening = controller.isListening.value;
         final spoken = controller.spokenText.value;
         final matched = controller.matchedWordIndices.value;
         final msg = controller.statusMessage.value;
+        final tip = controller.diagnosticTip.value;
 
         return Column(
           children: [
@@ -177,9 +190,11 @@ class _LiveCoachMicBody extends StatelessWidget {
                       if (listening) {
                         controller.stopListening();
                       } else {
+                        onSpeechStarted?.call();
                         controller.startLiveShadowing(
                           targetWords: targetWords,
                           acceptedVariants: acceptedVariants,
+                          anchorIndices: anchorIndices,
                           passThreshold: 0.70,
                           targetWpm: targetWpm,
                           onPassed: onPassed,
@@ -285,6 +300,20 @@ class _LiveCoachMicBody extends StatelessWidget {
                 ),
               ),
               if (!isCleared && matched.length < targetWords.length) ...[
+                if (tip != null) ...[
+                  SizedBox(height: 6.h),
+                  Text(
+                    tip,
+                    softWrap: true,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: amberInk,
+                    ),
+                  ),
+                ],
                 SizedBox(height: 8.h),
                 HearMissedLinkPill(
                   missedChunk: AccentShadowingEvaluator.extractMissedChunk(

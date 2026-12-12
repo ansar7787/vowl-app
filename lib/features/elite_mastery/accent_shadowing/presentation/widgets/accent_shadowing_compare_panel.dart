@@ -5,38 +5,52 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_quiet_rhythm_quiz.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
-/// Practice-mode A/B Compare Voice recorder fallback panel.
+/// Practice-mode A/B Compare Voice recorder & quiet stress-tap fallback panel.
 class AccentShadowingComparePanel extends StatelessWidget {
   final AccentShadowingVoiceController controller;
-  final String targetPhrase;
+  final List<String> targetWords;
+  final Set<int> anchorIndices;
   final double speedMultiplier;
   final VoidCallback onConfirmClear;
 
   const AccentShadowingComparePanel({
     super.key,
     required this.controller,
-    required this.targetPhrase,
+    required this.targetWords,
+    required this.anchorIndices,
     required this.speedMultiplier,
     required this.onConfirmClear,
   });
 
   @override
   Widget build(BuildContext context) {
-    final secondaryInk = ElitePhaseHelper.secondaryInk(context);
+    final dark = ElitePhaseHelper.isDark(context);
+    final goldInk = ElitePhaseHelper.accentInk(
+      context,
+      AppColors.amber400,
+      CategoryColors.eliteMasteryDark,
+    );
     return ListenableBuilder(
       listenable: Listenable.merge([
         controller.isRecording,
         controller.hasRecording,
         controller.isPlayingBack,
+        controller.playingLabel,
+        controller.recordedContour,
         controller.statusMessage,
       ]),
       builder: (context, _) {
         final recording = controller.isRecording.value;
         final hasRec = controller.hasRecording.value;
         final playing = controller.isPlayingBack.value;
+        final who = controller.playingLabel.value;
+        final contour = controller.recordedContour.value;
         final msg = controller.statusMessage.value;
+        final phrase = targetWords.join(' ');
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -102,6 +116,8 @@ class AccentShadowingComparePanel extends StatelessWidget {
             ),
             if (hasRec) ...[
               SizedBox(height: 10.h),
+              UserAcousticContourBar(contour: contour, isDark: dark),
+              SizedBox(height: 8.h),
               Row(
                 children: [
                   Expanded(
@@ -110,15 +126,19 @@ class AccentShadowingComparePanel extends StatelessWidget {
                       onPressed: playing
                           ? null
                           : () => controller.playComparison(
-                              targetText: targetPhrase,
+                              targetText: phrase,
                               speedMultiplier: speedMultiplier,
                             ),
                       icon: const Icon(Icons.compare_arrows_rounded),
                       label: Text(
-                        context.tr(
-                          'games.accent_shadowing_compare',
-                          fallback: 'Compare',
-                        ),
+                        playing
+                            ? (who == 'user'
+                                  ? 'Playing you...'
+                                  : 'Playing example...')
+                            : context.tr(
+                                'games.accent_shadowing_compare',
+                                fallback: 'Compare',
+                              ),
                       ),
                     ),
                   ),
@@ -143,20 +163,24 @@ class AccentShadowingComparePanel extends StatelessWidget {
                 ],
               ),
             ] else ...[
-              SizedBox(height: 8.h),
-              TextButton(
-                key: const Key('practice_quiet_skip_button'),
-                onPressed: onConfirmClear,
-                child: Text(
-                  msg ?? 'Practice silently & mark pass complete',
+              if (msg != null) ...[
+                SizedBox(height: 8.h),
+                Text(
+                  msg,
                   softWrap: true,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
-                    color: secondaryInk,
+                    color: goldInk,
                   ),
                 ),
+              ],
+              SizedBox(height: 10.h),
+              QuietStressTapQuiz(
+                words: targetWords,
+                anchorIndices: anchorIndices,
+                onPassed: onConfirmClear,
               ),
             ],
           ],

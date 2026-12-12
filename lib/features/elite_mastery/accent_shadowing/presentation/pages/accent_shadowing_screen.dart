@@ -230,9 +230,14 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
         ? quest.sentences!
         : targetText.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
     final anchorIndices = (quest.correctOrder ?? const [0]).toSet();
+    final variants = quest.options ?? const <String>[];
     final speedMultiplier = quest.speedMultiplier ?? 0.95;
     final dimWeakWords =
         widget.level >= 4 && !state.isHintVisible && !isAnswered;
+    final isFinalPhrase =
+        state.quests.length >= 2 &&
+        state.currentIndex == state.quests.length - 1;
+    final pureEarMode = isFinalPhrase && !state.isHintVisible && !isAnswered;
 
     return SingleChildScrollView(
       key: const Key('accent_shadowing_scroll_view'),
@@ -315,6 +320,7 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
                   showFocus: state.isHintVisible || isAnswered,
                   hasAttempt: _voice.spokenText.value.trim().isNotEmpty,
                   dimWeakWords: dimWeakWords,
+                  pureEarMode: pureEarMode,
                   isListening: _voice.isListening.value,
                   isPlayingAudio: _voice.isPlayingBack.value,
                   isAnswered: isAnswered,
@@ -346,6 +352,8 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
           AccentShadowingRushPad(
             controller: _voice,
             targetWords: words,
+            anchorIndices: anchorIndices,
+            acceptedVariants: variants,
             speedMultiplier: speedMultiplier,
             targetWpm: AccentShadowingEvaluator.resolveTargetWpm(
               difficulty: quest.difficulty,
@@ -358,6 +366,9 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
               text: targetText,
               speedMultiplier: speedMultiplier,
               targetWords: words,
+              acceptedVariants: variants,
+              anchorIndices: anchorIndices,
+              requireAnchors: true,
               passThreshold: 0.74,
               targetWpm: AccentShadowingEvaluator.resolveTargetWpm(
                 difficulty: quest.difficulty,

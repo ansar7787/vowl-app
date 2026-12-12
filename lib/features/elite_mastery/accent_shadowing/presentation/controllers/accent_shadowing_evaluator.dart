@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:vowl/core/utils/text_similarity_helper.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_diagnostics.dart';
 
 /// Result of evaluating a spoken transcript against a target phrase.
 class ShadowMatchEvaluation {
@@ -10,6 +11,9 @@ class ShadowMatchEvaluation {
   final String paceLabel;
   final int wpm;
   final bool isChoppy;
+  final bool missedAnchors;
+  final String? phoneticTip;
+  final String? rhythmTip;
 
   const ShadowMatchEvaluation({
     required this.matchedIndices,
@@ -18,6 +22,9 @@ class ShadowMatchEvaluation {
     required this.paceLabel,
     this.wpm = 0,
     this.isChoppy = false,
+    this.missedAnchors = false,
+    this.phoneticTip,
+    this.rhythmTip,
   });
 }
 
@@ -25,12 +32,12 @@ class ShadowMatchEvaluation {
 class AccentShadowingEvaluator {
   const AccentShadowingEvaluator._();
 
-  static const double baseTtsRate = 0.44;
-  static const double minTtsRate = 0.28;
-  static const double maxTtsRate = 0.54;
+  static const double baseTtsRate = 0.50;
+  static const double minTtsRate = 0.30;
+  static const double maxTtsRate = 0.58;
 
   /// Converts a human speed multiplier (e.g. `0.75`, `0.90`, `1.0`, `1.05`)
-  /// into a calibrated `flutter_tts` rate around `0.44`.
+  /// into a calibrated `flutter_tts` rate around `0.50`.
   static double toCalibratedTtsRate(double multiplier) {
     return (baseTtsRate * multiplier).clamp(minTtsRate, maxTtsRate);
   }
@@ -106,15 +113,18 @@ class AccentShadowingEvaluator {
     return words.sublist(start, end).join(' ');
   }
 
-  /// Evaluates spoken [transcript] against [targetWords] using [TextSimilarityHelper].
+  /// Evaluates spoken [transcript] sequentially against [targetWords].
   static ShadowMatchEvaluation evaluateTranscript({
     required String transcript,
     required List<String> targetWords,
     List<String> acceptedVariants = const [],
+    Set<int> anchorIndices = const {},
+    bool requireAnchors = false,
     double passThreshold = 0.72,
     Duration? elapsed,
     int? targetWpm,
     bool enforcePace = false,
+    AcousticContourSummary? contour,
   }) {
     if (targetWords.isEmpty) {
       return const ShadowMatchEvaluation(
@@ -133,13 +143,13 @@ class AccentShadowingEvaluator {
         matchedIndices: {},
         fluency: 0.0,
         isPass: false,
-        paceLabel: 'Listening...',
+        paceLabel: 'Listening',
       );
     }
 
-    final targetJoined = expandConnectedForms(
-      TextSimilarityHelper.normalize(targetWords.join(' ')),
-    );
+    final pauseLimit = targetWords.length >= 6 ? 2 : 1;
+    final hasTooManyPauses =
+        contour != null && contour.pauseCount >= pauseLimit;
 
     for (final variant in acceptedVariants) {
       final cleanVariant = expandConnectedForms(
@@ -152,13 +162,15 @@ class AccentShadowingEvaluator {
             threshold: 0.78,
           )) {
         final wpm = computeWpm(targetWords.length, elapsed);
-        final choppy = _isChoppyPace(
-          wordCount: targetWords.length,
-          wordsMatched: true,
-          elapsed: elapsed,
-          wpm: wpm,
-          targetWpm: targetWpm,
-        );
+        final choppy =
+            hasTooManyPauses ||
+            _isChoppyPace(
+              wordCount: targetWords.length,
+              wordsMatched: true,
+              elapsed: elapsed,
+              wpm: wpm,
+              targetWpm: targetWpm,
+            );
         return ShadowMatchEvaluation(
           matchedIndices: Set<int>.from(
             List<int>.generate(targetWords.length, (i) => i),
@@ -170,6 +182,7 @@ class AccentShadowingEvaluator {
               : resolvePaceLabel(targetWords.length, elapsed),
           wpm: wpm,
           isChoppy: choppy,
+          rhythmTip: _buildRhythmTip(choppy, contour),
         );
       }
     }
@@ -179,55 +192,45 @@ class AccentShadowingEvaluator {
         .where((w) => w.isNotEmpty)
         .toList();
 
-    final matched = <int>{};
-    for (int i = 0; i < targetWords.length; i++) {
-      final targetNorm = expandConnectedForms(
-        TextSimilarityHelper.normalize(targetWords[i]),
-      );
-      if (targetNorm.isEmpty) continue;
-      final targetParts = targetNorm.split(' ');
-      if (targetParts.length > 1 &&
-          targetParts.every(
-            (part) => spokenTokens.any(
-              (t) =>
-                  t == part || TextSimilarityHelper.isSpokenWordMatch(t, part),
-            ),
-          )) {
-        matched.add(i);
-        continue;
-      }
-      for (final spokenToken in spokenTokens) {
-        if (spokenToken == targetNorm ||
-            TextSimilarityHelper.isSpokenWordMatch(spokenToken, targetNorm) ||
-            (targetNorm.length >= 4 &&
-                TextSimilarityHelper.levenshteinSimilarity(
-                      spokenToken,
-                      targetNorm,
-                    ) >=
-                    0.78)) {
-          matched.add(i);
-          break;
-        }
-      }
-    }
-
+    final matched = PhoneticDiagnostics.alignSequentialWords(
+      targetWords,
+      spokenTokens,
+      expandConnectedForms,
+    );
     final wordRatio = matched.length / targetWords.length;
-    final phraseMatch = TextSimilarityHelper.isMatch(
-      cleanTranscript,
-      targetJoined,
-      threshold: 0.74,
+
+    final targetJoined = expandConnectedForms(
+      TextSimilarityHelper.normalize(targetWords.join(' ')),
     );
-    final fluency = phraseMatch ? math.max(wordRatio, 0.92) : wordRatio;
-    final wordsMatched = phraseMatch || fluency >= passThreshold;
+    final seqSafePhraseMatch =
+        wordRatio >= 0.60 &&
+        TextSimilarityHelper.isMatch(
+          cleanTranscript,
+          targetJoined,
+          threshold: 0.74,
+        );
+    final fluency = seqSafePhraseMatch ? math.max(wordRatio, 0.92) : wordRatio;
+    final wordsMatched = seqSafePhraseMatch || fluency >= passThreshold;
+
+    final anchorTotal = anchorIndices.length;
+    final anchorHits = anchorIndices.where(matched.contains).length;
+    final minAnchors = anchorTotal <= 1
+        ? anchorTotal
+        : (anchorTotal * 0.6).ceil();
+    final anchorsOk =
+        !requireAnchors || anchorTotal == 0 || anchorHits >= minAnchors;
+
     final wpm = computeWpm(matched.length, elapsed);
-    final choppy = _isChoppyPace(
-      wordCount: targetWords.length,
-      wordsMatched: wordsMatched,
-      elapsed: elapsed,
-      wpm: wpm,
-      targetWpm: targetWpm,
-    );
-    final isPass = wordsMatched && !(enforcePace && choppy);
+    final choppy =
+        (wordsMatched && hasTooManyPauses) ||
+        _isChoppyPace(
+          wordCount: targetWords.length,
+          wordsMatched: wordsMatched,
+          elapsed: elapsed,
+          wpm: wpm,
+          targetWpm: targetWpm,
+        );
+    final isPass = wordsMatched && anchorsOk && !(enforcePace && choppy);
 
     return ShadowMatchEvaluation(
       matchedIndices: matched,
@@ -238,7 +241,26 @@ class AccentShadowingEvaluator {
           : resolvePaceLabel(matched.length, elapsed),
       wpm: wpm,
       isChoppy: choppy,
+      missedAnchors: wordsMatched && !anchorsOk,
+      phoneticTip: matched.length < targetWords.length
+          ? PhoneticDiagnostics.detectTip(
+              targetWords: targetWords,
+              matchedIndices: matched,
+              spokenTokens: spokenTokens,
+            )
+          : null,
+      rhythmTip: _buildRhythmTip(wordsMatched && choppy, contour),
     );
+  }
+
+  static String? _buildRhythmTip(bool choppy, AcousticContourSummary? contour) {
+    if (choppy && (contour?.pauseCount ?? 0) > 0) {
+      return 'Keep your breath moving without stopping mid-phrase.';
+    }
+    if (contour?.isFlatMonotone == true) {
+      return 'Lift your voice a bit louder on the bold key words.';
+    }
+    return null;
   }
 
   static int computeWpm(int matchedWords, Duration? elapsed) {
@@ -272,30 +294,39 @@ class AccentShadowingEvaluator {
     required List<String> candidates,
     required List<String> targetWords,
     List<String> acceptedVariants = const [],
+    Set<int> anchorIndices = const {},
+    bool requireAnchors = false,
     double passThreshold = 0.72,
     Duration? elapsed,
     int? targetWpm,
     bool enforcePace = false,
+    AcousticContourSummary? contour,
   }) {
     var bestText = candidates.first;
     var bestEval = evaluateTranscript(
       transcript: bestText,
       targetWords: targetWords,
       acceptedVariants: acceptedVariants,
+      anchorIndices: anchorIndices,
+      requireAnchors: requireAnchors,
       passThreshold: passThreshold,
       elapsed: elapsed,
       targetWpm: targetWpm,
       enforcePace: enforcePace,
+      contour: contour,
     );
     for (int i = 1; i < candidates.length; i++) {
       final candidateEval = evaluateTranscript(
         transcript: candidates[i],
         targetWords: targetWords,
         acceptedVariants: acceptedVariants,
+        anchorIndices: anchorIndices,
+        requireAnchors: requireAnchors,
         passThreshold: passThreshold,
         elapsed: elapsed,
         targetWpm: targetWpm,
         enforcePace: enforcePace,
+        contour: contour,
       );
       if (candidateEval.fluency > bestEval.fluency) {
         bestEval = candidateEval;

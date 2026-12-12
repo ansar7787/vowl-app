@@ -322,5 +322,53 @@ void main() {
         voice.dispose();
       },
     );
+
+    testWidgets(
+      'Sounds Good stays disabled until recorded & compared, and final phrase activates By-Ear mode',
+      (tester) async {
+        tester.view.physicalSize = const Size(412, 915);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+
+        final twoQuests = [sampleQuests.first, sampleQuests.first];
+        final loaded = EliteMasteryLoaded(
+          gameType: GameSubtype.accentShadowing,
+          level: 1,
+          quests: twoQuests,
+          currentIndex: 1,
+          livesRemaining: 3,
+        );
+        when(() => bloc.state).thenReturn(loaded);
+
+        final voice = AccentShadowingVoiceController(
+          speechService: speech,
+          soundService: sound,
+          hapticService: haptic,
+        );
+
+        await tester.pumpWidget(
+          wrap(AccentShadowingScreen(level: 1, voiceController: voice)),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+
+        // Final phrase hides words behind By-Ear dots until speaking begins
+        expect(find.text('By ear'), findsOneWidget);
+
+        final modeSwitch = find.byKey(const Key('mastery_mode_switch'));
+        await tester.ensureVisible(modeSwitch);
+        await tester.tap(modeSwitch);
+        await tester.pump();
+
+        // Sounds Good is disabled before recording + Listen & Compare
+        final nailedBtn = tester.widget<ElevatedButton>(
+          find.byKey(const Key('mastery_nailed_it_button')),
+        );
+        expect(nailedBtn.onPressed, isNull);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(const Duration(milliseconds: 50));
+        voice.dispose();
+      },
+    );
   });
 }

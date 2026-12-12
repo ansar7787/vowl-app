@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:record/record.dart';
 import 'package:vowl/core/utils/audio_recording_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_diagnostics.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_evaluator.dart';
 
 /// Manages local microphone recording and A/B native-vs-user comparison playback.
@@ -14,10 +15,16 @@ class AccentShadowingCompareRecorder {
 
   final ValueNotifier<bool> isRecording = ValueNotifier(false);
   final ValueNotifier<bool> hasRecording = ValueNotifier(false);
+  final ValueNotifier<bool> hasPlayedComparison = ValueNotifier(false);
   final ValueNotifier<bool> isPlayingBack = ValueNotifier(false);
   final ValueNotifier<String> playingLabel = ValueNotifier('');
   final ValueNotifier<double> soundLevel = ValueNotifier(0.0);
   final ValueNotifier<String?> statusMessage = ValueNotifier(null);
+  final ValueNotifier<AcousticContourSummary> recordedContour = ValueNotifier(
+    AcousticContourSummary.empty,
+  );
+
+  final SpeechEnvelopeTracker _envelope = SpeechEnvelopeTracker();
 
   StreamSubscription<Amplitude>? _amplitudeSub;
   DateTime? _recordStartTime;
@@ -43,8 +50,11 @@ class AccentShadowingCompareRecorder {
     playingLabel.value = '';
     isRecording.value = false;
     hasRecording.value = false;
+    hasPlayedComparison.value = false;
     soundLevel.value = 0.0;
     statusMessage.value = null;
+    recordedContour.value = AcousticContourSummary.empty;
+    _envelope.reset();
     _recordingPath = null;
   }
 
@@ -107,6 +117,9 @@ class AccentShadowingCompareRecorder {
         _onSelectionHaptic();
         isRecording.value = true;
         hasRecording.value = false;
+        hasPlayedComparison.value = false;
+        recordedContour.value = AcousticContourSummary.empty;
+        _envelope.start();
         _recordingPath = null;
         _maxSoundLevel = 0.0;
         _recordStartTime = DateTime.now();
@@ -119,6 +132,7 @@ class AccentShadowingCompareRecorder {
               if (_disposed) return;
               final norm = ((amp.current + 50.0) / 50.0).clamp(0.0, 1.0);
               soundLevel.value = norm;
+              _envelope.record(norm);
               if (norm > _maxSoundLevel) _maxSoundLevel = norm;
             });
       }
@@ -151,11 +165,13 @@ class AccentShadowingCompareRecorder {
           _maxSoundLevel < 0.03) {
         _recordingPath = null;
         hasRecording.value = false;
+        recordedContour.value = AcousticContourSummary.empty;
         statusMessage.value =
             'We could not hear you clearly. Try speaking closer.';
       } else {
         _recordingPath = path;
         hasRecording.value = true;
+        recordedContour.value = _envelope.summarize();
         statusMessage.value = null;
       }
     } catch (_) {
@@ -207,6 +223,9 @@ class AccentShadowingCompareRecorder {
       await Future<void>.delayed(
         _recordDuration + const Duration(milliseconds: 250),
       );
+      if (!_disposed && token == _playbackToken) {
+        hasPlayedComparison.value = true;
+      }
     } catch (_) {
     } finally {
       if (!_disposed && token == _playbackToken) {
@@ -238,9 +257,11 @@ class AccentShadowingCompareRecorder {
     } catch (_) {}
     isRecording.dispose();
     hasRecording.dispose();
+    hasPlayedComparison.dispose();
     isPlayingBack.dispose();
     playingLabel.dispose();
     soundLevel.dispose();
     statusMessage.dispose();
+    recordedContour.dispose();
   }
 }

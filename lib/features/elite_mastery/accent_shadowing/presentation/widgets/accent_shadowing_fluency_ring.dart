@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
@@ -27,6 +26,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
   final String shadowingFocus;
   final bool showFocus;
   final bool dimWeakWords;
+  final bool pureEarMode;
   final bool isListening;
   final bool isPlayingAudio;
   final bool isAnswered;
@@ -48,6 +48,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
     this.shadowingFocus = '',
     this.showFocus = false,
     required this.dimWeakWords,
+    this.pureEarMode = false,
     required this.isListening,
     required this.isPlayingAudio,
     required this.isAnswered,
@@ -143,6 +144,13 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                 color: goldInk,
                 isDark: isDark,
               ),
+              if (pureEarMode && !hasAttempt && !isAnswered)
+                ShadowingInfoPill(
+                  icon: Icons.hearing_rounded,
+                  label: 'By ear',
+                  color: goldInk,
+                  isDark: isDark,
+                ),
               if (isListening)
                 ShadowingInfoPill(
                   icon: Icons.graphic_eq_rounded,
@@ -235,59 +243,12 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                   ),
                 ),
               ),
-              ScaleButton(
-                key: const Key('accent_shadowing_listen_button'),
-                onTap: onListenTap,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: 48,
-                    minHeight: 48,
-                  ),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 14.w,
-                      vertical: 12.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isPlayingAudio
-                          ? primaryColor
-                          : primaryColor.withValues(
-                              alpha: isDark ? 0.18 : 0.10,
-                            ),
-                      borderRadius: BorderRadius.circular(14.r),
-                      border: Border.all(
-                        color: primaryColor.withValues(alpha: 0.4),
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.volume_up_rounded,
-                          color: isPlayingAudio
-                              ? CategoryColors.onEliteMastery
-                              : goldInk,
-                          size: 24.r,
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          context.tr(
-                            'games.accent_shadowing_native_cue',
-                            fallback: 'Listen',
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                            color: isPlayingAudio
-                                ? CategoryColors.onEliteMastery
-                                : (isDark ? Colors.white : AppColors.slate900),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+              NativeCueListenButton(
+                isPlayingAudio: isPlayingAudio,
+                isDark: isDark,
+                primaryColor: primaryColor,
+                goldInk: goldInk,
+                onListenTap: onListenTap,
               ),
             ],
           ),
@@ -301,12 +262,22 @@ class AccentShadowingFluencyRing extends StatelessWidget {
             children: List.generate(words.length, (i) {
               final matched = matchedWordIndices.contains(i);
               final isAnchor = anchorIndices.contains(i);
+              final maskEar =
+                  pureEarMode && !matched && !hasAttempt && !isAnswered;
               final fadeFiller =
                   dimWeakWords && !isAnchor && !matched && !isAnswered;
-
+              final wordLabel = maskEar
+                  ? '•' *
+                        words[i]
+                            .replaceAll(RegExp(r'[^A-Za-z]'), '')
+                            .length
+                            .clamp(2, 5)
+                  : words[i];
               final wordColor = matched
                   ? AppColors.emerald500
-                  : (isDark ? Colors.white : AppColors.slate900);
+                  : (maskEar
+                        ? (isDark ? AppColors.slate400 : AppColors.slate500)
+                        : (isDark ? Colors.white : AppColors.slate900));
 
               Widget chip = AnimatedOpacity(
                 duration: const Duration(milliseconds: 200),
@@ -319,9 +290,13 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                         ? AppColors.emerald500.withValues(
                             alpha: isDark ? 0.22 : 0.14,
                           )
-                        : Colors.transparent,
+                        : (maskEar
+                              ? (isDark
+                                    ? AppColors.slate800
+                                    : AppColors.slate100)
+                              : Colors.transparent),
                     borderRadius: BorderRadius.circular(8.r),
-                    border: (isAnchor || hasAttempt) && !matched
+                    border: (isAnchor || hasAttempt) && !matched && !maskEar
                         ? Border(
                             bottom: BorderSide(
                               color:
@@ -335,7 +310,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                         : null,
                   ),
                   child: Text(
-                    words[i],
+                    wordLabel,
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',

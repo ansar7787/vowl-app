@@ -8,8 +8,11 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/speech_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_compare_recorder.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_diagnostics.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_evaluator.dart';
 
+export 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_diagnostics.dart'
+    show AcousticContourSummary;
 export 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_evaluator.dart'
     show ShadowMatchEvaluation;
 
@@ -21,6 +24,7 @@ class AccentShadowingVoiceController {
   final HapticService? _hapticOverride;
 
   late final AccentShadowingCompareRecorder _compare;
+  final SpeechEnvelopeTracker _envelope = SpeechEnvelopeTracker();
 
   final ValueNotifier<bool> isListening = ValueNotifier(false);
   final ValueNotifier<String> spokenText = ValueNotifier('');
@@ -29,6 +33,7 @@ class AccentShadowingVoiceController {
   final ValueNotifier<String> paceLabel = ValueNotifier('Ready');
   final ValueNotifier<bool> isQuietCompareMode = ValueNotifier(false);
   final ValueNotifier<bool> isHeadphoneMode = ValueNotifier(false);
+  final ValueNotifier<String?> diagnosticTip = ValueNotifier(null);
 
   DateTime? _sessionStartTime;
   DateTime? _firstSpeechTime;
@@ -55,10 +60,13 @@ class AccentShadowingVoiceController {
 
   ValueNotifier<bool> get isRecording => _compare.isRecording;
   ValueNotifier<bool> get hasRecording => _compare.hasRecording;
+  ValueNotifier<bool> get hasPlayedComparison => _compare.hasPlayedComparison;
   ValueNotifier<bool> get isPlayingBack => _compare.isPlayingBack;
   ValueNotifier<String> get playingLabel => _compare.playingLabel;
   ValueNotifier<double> get soundLevel => _compare.soundLevel;
   ValueNotifier<String?> get statusMessage => _compare.statusMessage;
+  ValueNotifier<AcousticContourSummary> get recordedContour =>
+      _compare.recordedContour;
 
   static double toCalibratedTtsRate(double multiplier) =>
       AccentShadowingEvaluator.toCalibratedTtsRate(multiplier);
@@ -70,59 +78,43 @@ class AccentShadowingVoiceController {
     required String transcript,
     required List<String> targetWords,
     List<String> acceptedVariants = const [],
+    Set<int> anchorIndices = const {},
+    bool requireAnchors = false,
     double passThreshold = 0.72,
     Duration? elapsed,
     int? targetWpm,
     bool enforcePace = false,
+    AcousticContourSummary? contour,
   }) => AccentShadowingEvaluator.evaluateTranscript(
     transcript: transcript,
     targetWords: targetWords,
     acceptedVariants: acceptedVariants,
+    anchorIndices: anchorIndices,
+    requireAnchors: requireAnchors,
     passThreshold: passThreshold,
     elapsed: elapsed,
     targetWpm: targetWpm,
     enforcePace: enforcePace,
+    contour: contour,
   );
 
-  SpeechService? get _speech {
-    if (_speechOverride != null) return _speechOverride;
-    return di.sl.isRegistered<SpeechService>() ? di.sl<SpeechService>() : null;
-  }
+  T? _svc<T extends Object>(T? override) =>
+      override ?? (di.sl.isRegistered<T>() ? di.sl<T>() : null);
+  SpeechService? get _speech => _svc(_speechOverride);
+  AudioRecordingService? get _recorder => _svc(_recorderOverride);
+  SoundService? get _sound => _svc(_soundOverride);
+  HapticService? get _haptic => _svc(_hapticOverride);
 
-  AudioRecordingService? get _recorder {
-    if (_recorderOverride != null) return _recorderOverride;
-    return di.sl.isRegistered<AudioRecordingService>()
-        ? di.sl<AudioRecordingService>()
-        : null;
-  }
-
-  SoundService? get _sound {
-    if (_soundOverride != null) return _soundOverride;
-    return di.sl.isRegistered<SoundService>() ? di.sl<SoundService>() : null;
-  }
-
-  HapticService? get _haptic {
-    if (_hapticOverride != null) return _hapticOverride;
-    return di.sl.isRegistered<HapticService>() ? di.sl<HapticService>() : null;
-  }
-
-  void selectionHaptic() {
+  void _hapticRun(void Function(HapticService h)? fn) {
     try {
-      _haptic?.selection();
+      final h = _haptic;
+      if (h != null) fn?.call(h);
     } catch (_) {}
   }
 
-  void successHaptic() {
-    try {
-      _haptic?.success();
-    } catch (_) {}
-  }
-
-  void errorHaptic() {
-    try {
-      _haptic?.error();
-    } catch (_) {}
-  }
+  void selectionHaptic() => _hapticRun((h) => h.selection());
+  void successHaptic() => _hapticRun((h) => h.success());
+  void errorHaptic() => _hapticRun((h) => h.error());
 
   Future<void> playTts({
     required String text,
@@ -152,12 +144,14 @@ class AccentShadowingVoiceController {
     _listenToken++;
     _handoffToken++;
     _firstSpeechTime = null;
+    _envelope.reset();
     _compare.reset();
     isListening.value = false;
     spokenText.value = '';
     matchedWordIndices.value = const {};
     fluencyScore.value = 0.0;
     paceLabel.value = 'Ready';
+    diagnosticTip.value = null;
   }
 
   /// 1-tap auto-handoff: plays native cue then immediately opens the mic
@@ -167,6 +161,8 @@ class AccentShadowingVoiceController {
     required double speedMultiplier,
     required List<String> targetWords,
     List<String> acceptedVariants = const [],
+    Set<int> anchorIndices = const {},
+    bool requireAnchors = false,
     double passThreshold = 0.72,
     int? targetWpm,
     bool enforcePace = false,
@@ -174,19 +170,21 @@ class AccentShadowingVoiceController {
     VoidCallback? onStoppedWithoutPass,
   }) async {
     if (_isDisposed) return;
+    Future<void> beginMic(bool simultaneous) => startLiveShadowing(
+      targetWords: targetWords,
+      acceptedVariants: acceptedVariants,
+      anchorIndices: anchorIndices,
+      requireAnchors: requireAnchors,
+      passThreshold: passThreshold,
+      targetWpm: targetWpm,
+      enforcePace: enforcePace,
+      allowSimultaneousAudio: simultaneous,
+      onPassed: onPassed,
+      onStoppedWithoutPass: onStoppedWithoutPass,
+    );
+
     if (isHeadphoneMode.value) {
-      unawaited(
-        startLiveShadowing(
-          targetWords: targetWords,
-          acceptedVariants: acceptedVariants,
-          passThreshold: passThreshold,
-          targetWpm: targetWpm,
-          enforcePace: enforcePace,
-          allowSimultaneousAudio: true,
-          onPassed: onPassed,
-          onStoppedWithoutPass: onStoppedWithoutPass,
-        ),
-      );
+      unawaited(beginMic(true));
       await _compare.playTts(
         text: text,
         speedMultiplier: speedMultiplier,
@@ -205,20 +203,14 @@ class AccentShadowingVoiceController {
     if (_isDisposed || handoff != _handoffToken) return;
     await Future<void>.delayed(const Duration(milliseconds: 80));
     if (_isDisposed || handoff != _handoffToken) return;
-    await startLiveShadowing(
-      targetWords: targetWords,
-      acceptedVariants: acceptedVariants,
-      passThreshold: passThreshold,
-      targetWpm: targetWpm,
-      enforcePace: enforcePace,
-      onPassed: onPassed,
-      onStoppedWithoutPass: onStoppedWithoutPass,
-    );
+    await beginMic(false);
   }
 
   Future<void> startLiveShadowing({
     required List<String> targetWords,
     List<String> acceptedVariants = const [],
+    Set<int> anchorIndices = const {},
+    bool requireAnchors = false,
     double passThreshold = 0.72,
     int? targetWpm,
     bool enforcePace = false,
@@ -233,7 +225,7 @@ class AccentShadowingVoiceController {
     if (speech == null) {
       _busySttAction = false;
       statusMessage.value =
-          'Live speech recognizer is unavailable here — switch to Compare Voice.';
+          'Live speech recognizer is unavailable here — switch to Record & Compare.';
       isQuietCompareMode.value = true;
       return;
     }
@@ -247,7 +239,6 @@ class AccentShadowingVoiceController {
         await _sound?.stopAudio();
       }
       await _compare.stopRecordingIfActive();
-
       if (_isDisposed || token != _listenToken) return;
 
       selectionHaptic();
@@ -255,18 +246,22 @@ class AccentShadowingVoiceController {
       matchedWordIndices.value = const {};
       fluencyScore.value = 0.0;
       statusMessage.value = null;
+      diagnosticTip.value = null;
       paceLabel.value = 'Listening';
       _firstSpeechTime = null;
       _sessionStartTime = DateTime.now();
+      _envelope.start();
       isListening.value = true;
 
       await speech.listen(
         listenMode: ListenMode.dictation,
         onSoundLevelChange: (level) {
           if (_isDisposed || token != _listenToken) return;
-          soundLevel.value = defaultTargetPlatform == TargetPlatform.iOS
+          final norm = defaultTargetPlatform == TargetPlatform.iOS
               ? ((level + 50) / 50.0).clamp(0.0, 1.0)
               : ((level + 2) / 12.0).clamp(0.0, 1.0);
+          soundLevel.value = norm;
+          _envelope.record(norm);
         },
         onResult: (candidates, isFinal) {
           if (_isDisposed || token != _listenToken || passed) return;
@@ -286,16 +281,20 @@ class AccentShadowingVoiceController {
             candidates: candidates,
             targetWords: targetWords,
             acceptedVariants: acceptedVariants,
+            anchorIndices: anchorIndices,
+            requireAnchors: requireAnchors,
             passThreshold: passThreshold,
             elapsed: elapsed,
             targetWpm: targetWpm,
             enforcePace: enforcePace,
+            contour: _envelope.summarize(),
           );
 
           spokenText.value = text;
           matchedWordIndices.value = eval.matchedIndices;
           fluencyScore.value = eval.fluency;
           paceLabel.value = eval.paceLabel;
+          diagnosticTip.value = eval.phoneticTip ?? eval.rhythmTip;
 
           if (eval.isPass) {
             passed = true;
@@ -305,13 +304,17 @@ class AccentShadowingVoiceController {
             successHaptic();
             if (eval.isChoppy && targetWpm != null) {
               statusMessage.value =
-                  'Cleared! Next time link smoothly near $targetWpm WPM.';
+                  'Cleared! Next time link smoothly near $targetWpm wpm.';
+            } else if (eval.rhythmTip != null) {
+              statusMessage.value = eval.rhythmTip;
             }
             onPassed();
+          } else if (eval.missedAnchors) {
+            statusMessage.value = 'Speak the bold key words clearly.';
           } else if (enforcePace && eval.isChoppy && targetWpm != null) {
             final minWpm = (targetWpm * 0.68).round();
             statusMessage.value =
-                'Words right, rhythm choppy (${eval.wpm} WPM) — link smoothly at $minWpm+ WPM!';
+                'Words right, rhythm choppy (${eval.wpm} wpm) — link smoothly at $minWpm+ wpm.';
           }
         },
         onDone: () {
@@ -320,8 +323,8 @@ class AccentShadowingVoiceController {
           soundLevel.value = 0.0;
           if (!passed) {
             statusMessage.value = spokenText.value.trim().isEmpty
-                ? 'No speech heard yet. Tap the mic and speak clearly, or use Compare Voice.'
-                : 'Good try! Match the highlighted words at a smooth pace.';
+                ? 'No speech heard yet. Tap the mic and speak clearly, or record instead.'
+                : 'Good try! Say the remaining words smoothly.';
             onStoppedWithoutPass?.call();
           }
         },
@@ -330,7 +333,7 @@ class AccentShadowingVoiceController {
       if (!_isDisposed && token == _listenToken) {
         isListening.value = false;
         statusMessage.value =
-            'Microphone unavailable — use Compare Voice below.';
+            'Microphone unavailable — use Record & Compare below.';
         isQuietCompareMode.value = true;
       }
     } finally {
@@ -346,9 +349,7 @@ class AccentShadowingVoiceController {
     }
     try {
       final speech = _speech;
-      if (speech != null && speech.isListening) {
-        await speech.cancel();
-      }
+      if (speech != null && speech.isListening) await speech.cancel();
     } catch (_) {}
   }
 
@@ -394,5 +395,6 @@ class AccentShadowingVoiceController {
     paceLabel.dispose();
     isQuietCompareMode.dispose();
     isHeadphoneMode.dispose();
+    diagnosticTip.dispose();
   }
 }

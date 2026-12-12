@@ -14,6 +14,8 @@ import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widget
 class AccentShadowingRushPad extends StatelessWidget {
   final AccentShadowingVoiceController controller;
   final List<String> targetWords;
+  final Set<int> anchorIndices;
+  final List<String> acceptedVariants;
   final double speedMultiplier;
   final bool isDark;
   final Color primaryColor;
@@ -27,6 +29,8 @@ class AccentShadowingRushPad extends StatelessWidget {
     super.key,
     required this.controller,
     required this.targetWords,
+    this.anchorIndices = const {},
+    this.acceptedVariants = const [],
     required this.speedMultiplier,
     required this.isDark,
     required this.primaryColor,
@@ -112,12 +116,14 @@ class AccentShadowingRushPad extends StatelessWidget {
         controller.spokenText,
         controller.matchedWordIndices,
         controller.statusMessage,
+        controller.diagnosticTip,
       ]),
       builder: (context, _) {
         final listening = controller.isListening.value;
         final spoken = controller.spokenText.value;
         final matched = controller.matchedWordIndices.value;
         final msg = controller.statusMessage.value;
+        final tip = controller.diagnosticTip.value;
 
         return Column(
           children: [
@@ -131,6 +137,9 @@ class AccentShadowingRushPad extends StatelessWidget {
                       } else {
                         controller.startLiveShadowing(
                           targetWords: targetWords,
+                          acceptedVariants: acceptedVariants,
+                          anchorIndices: anchorIndices,
+                          requireAnchors: true,
                           passThreshold: 0.74,
                           targetWpm: targetWpm,
                           enforcePace: targetWpm != null,
@@ -226,6 +235,22 @@ class AccentShadowingRushPad extends StatelessWidget {
                 ),
               ),
               if (!isAnswered && matched.length < targetWords.length) ...[
+                if (tip != null) ...[
+                  SizedBox(height: 6.h),
+                  Text(
+                    tip,
+                    softWrap: true,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: isDark
+                          ? AppColors.amber400
+                          : CategoryColors.eliteMasteryDark,
+                    ),
+                  ),
+                ],
                 SizedBox(height: 8.h),
                 HearMissedLinkPill(
                   missedChunk: AccentShadowingEvaluator.extractMissedChunk(

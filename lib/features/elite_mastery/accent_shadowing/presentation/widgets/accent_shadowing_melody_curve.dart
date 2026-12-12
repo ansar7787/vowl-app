@@ -128,23 +128,17 @@ class _MelodyCurvePainter extends CustomPainter {
       path.cubicTo(midX, p0.dy, midX, p1.dy, p1.dx, p1.dy);
     }
 
-    final trackPaint = Paint()
-      ..color = trackColor
+    Paint stroke(Color c, double w) => Paint()
+      ..color = c
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.0
+      ..strokeWidth = w
       ..strokeCap = StrokeCap.round;
-    canvas.drawPath(path, trackPaint);
 
+    canvas.drawPath(path, stroke(trackColor, 2.0));
     if (progress > 0.0) {
-      final fillRect = Rect.fromLTWH(0, 0, size.width * progress, size.height);
       canvas.save();
-      canvas.clipRect(fillRect);
-      final activePaint = Paint()
-        ..color = activeColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.8
-        ..strokeCap = StrokeCap.round;
-      canvas.drawPath(path, activePaint);
+      canvas.clipRect(Rect.fromLTWH(0, 0, size.width * progress, size.height));
+      canvas.drawPath(path, stroke(activeColor, 2.8));
       canvas.restore();
     }
 
@@ -247,12 +241,13 @@ class HearAndShadowBar extends StatelessWidget {
     return Row(
       children: [
         Expanded(
+          flex: 3,
           child: ScaleButton(
             onTap: onHearAndShadow,
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 46),
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
                 decoration: BoxDecoration(
                   color: accentColor.withValues(alpha: dark ? 0.16 : 0.09),
                   borderRadius: BorderRadius.circular(12.r),
@@ -292,21 +287,19 @@ class HearAndShadowBar extends StatelessWidget {
           ),
         ),
         SizedBox(width: 8.w),
-        ValueListenableBuilder<bool>(
-          valueListenable: isHeadphoneMode,
-          builder: (context, headphones, _) {
-            return ScaleButton(
-              onTap: onToggleHeadphones,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 46, minWidth: 48),
-                child: Tooltip(
-                  message: context.tr(
-                    'games.accent_shadowing_headphones_tip',
-                    fallback: 'Earbuds simultaneous mode',
-                  ),
+        Expanded(
+          flex: 2,
+          child: ValueListenableBuilder<bool>(
+            valueListenable: isHeadphoneMode,
+            builder: (context, headphones, _) {
+              return ScaleButton(
+                key: const Key('headphone_chorus_toggle'),
+                onTap: onToggleHeadphones,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 46),
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
+                      horizontal: 8.w,
                       vertical: 10.h,
                     ),
                     decoration: BoxDecoration(
@@ -320,16 +313,39 @@ class HearAndShadowBar extends StatelessWidget {
                             : (dark ? AppColors.slate700 : AppColors.slate300),
                       ),
                     ),
-                    child: Icon(
-                      Icons.headphones_rounded,
-                      size: 18.sp,
-                      color: headphones ? AppColors.emerald500 : secondaryInk,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.headphones_rounded,
+                          size: 16.sp,
+                          color: headphones
+                              ? AppColors.emerald500
+                              : secondaryInk,
+                        ),
+                        SizedBox(width: 4.w),
+                        Flexible(
+                          child: Text(
+                            headphones ? 'Together' : 'Echo',
+                            softWrap: true,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
+                              color: headphones
+                                  ? AppColors.emerald500
+                                  : secondaryInk,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ],
     );

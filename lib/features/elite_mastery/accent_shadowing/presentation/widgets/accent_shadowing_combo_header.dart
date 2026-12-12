@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
 /// Mastery top bar uniting [SpeedChallengeTimer], CEFR/pace tier badge,
 /// and a live combo streak flame badge (`2x`, `3x`).
@@ -221,5 +223,69 @@ class FluencyArcPainter extends CustomPainter {
     return oldDelegate.progress != progress ||
         oldDelegate.activeColor != activeColor ||
         oldDelegate.trackColor != trackColor;
+  }
+}
+
+/// Speaker trigger tile placed next to the radial Fluency Ring in Mastery.
+class NativeCueListenButton extends StatelessWidget {
+  final bool isPlayingAudio;
+  final bool isDark;
+  final Color primaryColor;
+  final Color goldInk;
+  final VoidCallback onListenTap;
+
+  const NativeCueListenButton({
+    super.key,
+    required this.isPlayingAudio,
+    required this.isDark,
+    required this.primaryColor,
+    required this.goldInk,
+    required this.onListenTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleButton(
+      key: const Key('accent_shadowing_listen_button'),
+      onTap: onListenTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+          decoration: BoxDecoration(
+            color: isPlayingAudio
+                ? primaryColor
+                : primaryColor.withValues(alpha: isDark ? 0.18 : 0.10),
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(color: primaryColor.withValues(alpha: 0.4)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.volume_up_rounded,
+                color: isPlayingAudio ? CategoryColors.onEliteMastery : goldInk,
+                size: 24.r,
+              ),
+              SizedBox(height: 4.h),
+              Text(
+                context.tr(
+                  'games.accent_shadowing_native_cue',
+                  fallback: 'Listen',
+                ),
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: isPlayingAudio
+                      ? CategoryColors.onEliteMastery
+                      : (isDark ? Colors.white : AppColors.slate900),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

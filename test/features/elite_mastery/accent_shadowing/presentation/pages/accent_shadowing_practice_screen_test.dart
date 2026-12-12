@@ -185,7 +185,7 @@ void main() {
         verify(
           () => sound.playTts(
             'See you tomorrow.',
-            speed: any(named: 'speed', that: closeTo(0.33, 0.002)),
+            speed: any(named: 'speed', that: closeTo(0.375, 0.002)),
           ),
         ).called(1);
 
@@ -233,6 +233,52 @@ void main() {
         expect(completed, isTrue);
 
         controller.dispose();
+      },
+    );
+
+    testWidgets(
+      'Quiet mode replaces free skip with stress-beat ear quiz that requires exact anchors',
+      (tester) async {
+        tester.view.physicalSize = const Size(412, 915);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+
+        await tester.pumpWidget(
+          wrap(
+            AccentShadowingPracticeScreen(
+              level: 1,
+              assetLoader: (_) async => samplePracticeJson(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(
+          find.byKey(const Key('practice_mode_switch')),
+        );
+        await tester.tap(find.byKey(const Key('practice_mode_switch')));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const Key('practice_quiet_stress_quiz')),
+          findsOneWidget,
+        );
+
+        // Wrong anchor pair shows feedback and does NOT unlock Pass 2
+        await tester.ensureVisible(
+          find.byKey(const Key('quiet_stress_word_0')),
+        );
+        await tester.tap(find.byKey(const Key('quiet_stress_word_0')));
+        await tester.tap(find.byKey(const Key('quiet_stress_word_1')));
+        await tester.pumpAndSettle();
+        expect(find.text('Next: From Memory'), findsNothing);
+
+        // Unselect 1, select 2 -> exact anchors {0, 2} unlock Next: From Memory
+        await tester.pump(const Duration(milliseconds: 150));
+        await tester.tap(find.byKey(const Key('quiet_stress_word_1')));
+        await tester.tap(find.byKey(const Key('quiet_stress_word_2')));
+        await tester.pumpAndSettle();
+        expect(find.text('Next: From Memory'), findsOneWidget);
       },
     );
 

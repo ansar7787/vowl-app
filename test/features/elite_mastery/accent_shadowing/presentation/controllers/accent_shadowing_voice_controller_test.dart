@@ -117,21 +117,21 @@ void main() {
   });
 
   group('AccentShadowingVoiceController unit tests', () {
-    test('calibrates human speed multipliers against 0.44 base rate', () {
+    test('calibrates human speed multipliers against 0.50 base rate', () {
       expect(
         AccentShadowingVoiceController.toCalibratedTtsRate(0.75),
-        closeTo(0.33, 0.001),
+        closeTo(0.375, 0.001),
       );
       expect(
         AccentShadowingVoiceController.toCalibratedTtsRate(1.0),
-        closeTo(0.44, 0.001),
+        closeTo(0.50, 0.001),
       );
       expect(
         AccentShadowingVoiceController.toCalibratedTtsRate(1.05),
-        closeTo(0.462, 0.001),
+        closeTo(0.525, 0.001),
       );
-      expect(AccentShadowingVoiceController.toCalibratedTtsRate(3.0), 0.54);
-      expect(AccentShadowingVoiceController.toCalibratedTtsRate(0.1), 0.28);
+      expect(AccentShadowingVoiceController.toCalibratedTtsRate(3.0), 0.58);
+      expect(AccentShadowingVoiceController.toCalibratedTtsRate(0.1), 0.30);
     });
 
     test('formats flat spaced breakdown cleanly', () {
@@ -201,7 +201,7 @@ void main() {
       verify(
         () => sound.playTts(
           'See you tomorrow.',
-          speed: any(named: 'speed', that: closeTo(0.374, 0.002)),
+          speed: any(named: 'speed', that: closeTo(0.425, 0.002)),
         ),
       ).called(1);
       expect(controller.isPlayingBack.value, isFalse);
@@ -295,7 +295,7 @@ void main() {
         verify(
           () => sound.playTts(
             'See you tomorrow.',
-            speed: any(named: 'speed', that: closeTo(0.396, 0.002)),
+            speed: any(named: 'speed', that: closeTo(0.45, 0.002)),
           ),
         ).called(1);
         expect(controller.isListening.value, isTrue);
@@ -352,9 +352,11 @@ void main() {
           }
           if (phase == 'mastery') {
             expect(firstQuest['acceptedVariants'], isA<List<dynamic>>());
+            expect(firstQuest['options'], isA<List<dynamic>>());
             final parsed = EliteMasteryQuestModel.fromJson(firstQuest);
             expect(parsed.subtype, GameSubtype.accentShadowing);
             expect(parsed.interactionType, InteractionType.speaking);
+            expect(parsed.options, isNotNull);
           }
         }
       }

@@ -147,7 +147,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('See / you / to-mor-row'), findsOneWidget);
 
-        // Tap Hear Native -> calibrated speed (0.44 * 0.85 = 0.374)
+        // Tap Hear Native -> calibrated speed (0.50 * 0.85 = 0.425)
         final audioBtn = find.byKey(const Key('learn_audio_button'));
         await tester.ensureVisible(audioBtn);
         await tester.tap(audioBtn);
@@ -155,7 +155,7 @@ void main() {
         verify(
           () => sound.playTts(
             'See you tomorrow.',
-            speed: any(named: 'speed', that: closeTo(0.374, 0.002)),
+            speed: any(named: 'speed', that: closeTo(0.425, 0.002)),
           ),
         ).called(1);
 

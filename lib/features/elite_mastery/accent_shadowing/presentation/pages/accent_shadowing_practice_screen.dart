@@ -108,15 +108,19 @@ class _AccentShadowingPracticeScreenState
     }
   }
 
-  void _playAndSweep(Map<String, dynamic> quest) {
-    final phrase = quest['targetPhrase'] as String? ?? '';
-    final baseSpeed = (quest['speedLevel'] as num? ?? 0.90).toDouble();
-    final speed = _isSlowSpeed.value ? 0.75 : baseSpeed;
+  void _startSweepForSpeech(Map<String, dynamic> quest) {
     final baseMs = (quest['paceDurationMs'] as num? ?? 2200).toInt();
     _sweepController.duration = Duration(
       milliseconds: _isSlowSpeed.value ? (baseMs * 1.28).round() : baseMs,
     );
     _sweepController.forward(from: 0.0);
+  }
+
+  void _playAndSweep(Map<String, dynamic> quest) {
+    final phrase = quest['targetPhrase'] as String? ?? '';
+    final baseSpeed = (quest['speedLevel'] as num? ?? 0.90).toDouble();
+    final speed = _isSlowSpeed.value ? 0.75 : baseSpeed;
+    _startSweepForSpeech(quest);
     _voice.playTts(text: phrase, speedMultiplier: speed, label: 'practice');
   }
 
@@ -329,6 +333,7 @@ class _AccentShadowingPracticeScreenState
               builder: (context, _) => AccentShadowingCoachPad(
                 controller: _voice,
                 targetWords: words,
+                anchorIndices: anchorIndices,
                 acceptedVariants: variants,
                 isSlowSpeed: _isSlowSpeed.value,
                 isCurrentPassCleared: _isPassCleared.value,
@@ -338,15 +343,18 @@ class _AccentShadowingPracticeScreenState
                   _isSlowSpeed.value = !_isSlowSpeed.value;
                 },
                 onPlayTempo: () => _playAndSweep(current),
+                onSpeechStarted: () => _startSweepForSpeech(current),
                 onHearAndShadow: () {
                   final baseSpeed = (current['speedLevel'] as num? ?? 0.90)
                       .toDouble();
                   final spd = _isSlowSpeed.value ? 0.75 : baseSpeed;
+                  _startSweepForSpeech(current);
                   _voice.playThenShadow(
                     text: targetPhrase,
                     speedMultiplier: spd,
                     targetWords: words,
                     acceptedVariants: variants,
+                    anchorIndices: anchorIndices,
                     passThreshold: 0.70,
                     targetWpm: targetWpm,
                     onPassed: _onPassCleared,
