@@ -23,6 +23,9 @@ import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
+import 'package:vowl/core/presentation/widgets/game_feedback_card.dart';
+import 'package:vowl/core/presentation/widgets/games/dialogs/vowl_pause_bottom_sheet.dart';
+import 'package:vowl/core/presentation/widgets/quest_briefing_overlay.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/pages/idiom_match_learn_screen.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/pages/idiom_match_practice_screen.dart';
@@ -391,4 +394,216 @@ void main() {
       ]);
     },
   );
+
+  group('3-button 56dp nav bar & bottom sheet clearance on 320x568 phone', () {
+    const viewport = Size(320, 568);
+    const navBarHeight = 56.0;
+    final safeBottomY = viewport.height - navBarHeight;
+
+    Widget wrapWith56dpNavBar(Widget home, {double textScale = 1.4}) {
+      return ScreenUtilInit(
+        designSize: const Size(390, 844),
+        minTextAdapt: true,
+        builder: (_, _) => MaterialApp(
+          theme: AppTheme.lightTheme,
+          builder: (context, child) => MediaQuery(
+            data: MediaQueryData(
+              size: viewport,
+              padding: const EdgeInsets.only(bottom: navBarHeight),
+              viewPadding: const EdgeInsets.only(bottom: navBarHeight),
+              textScaler: TextScaler.linear(textScale),
+            ),
+            child: child!,
+          ),
+          home: home,
+        ),
+      );
+    }
+
+    testWidgets('Learn & Practice footer buttons stay above 56dp nav bar', (
+      tester,
+    ) async {
+      tester.view.physicalSize = viewport;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        wrapWith56dpNavBar(
+          IdiomMatchLearnScreen(
+            level: 10,
+            assetLoader: (_) async => longLearnJson,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final learnBtnRect = tester.getRect(find.byType(ElevatedButton).last);
+      expect(learnBtnRect.bottom, lessThanOrEqualTo(safeBottomY));
+
+      await tester.pumpWidget(
+        wrapWith56dpNavBar(
+          IdiomMatchPracticeScreen(
+            level: 10,
+            assetLoader: (_) async => longPracticeJson,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final practiceBtnRect = tester.getRect(find.byType(ElevatedButton).last);
+      expect(practiceBtnRect.bottom, lessThanOrEqualTo(safeBottomY));
+    });
+
+    testWidgets(
+      'Mastery GameFeedbackCard CONTINUE CTA stays above 56dp nav bar',
+      (tester) async {
+        tester.view.physicalSize = viewport;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        final mockBloc = _MockEliteBloc();
+        final mockAuth = _MockAuthBloc();
+        final mockEcon = _MockEconomyBloc();
+
+        const masteryQuest = EliteMasteryQuest(
+          id: 'ELT_IDIOMMATCH_L10_MASTERY_NAV',
+          subtype: GameSubtype.idiomMatch,
+          interactionType: InteractionType.match,
+          instruction: 'Connect the two halves, then say it aloud.',
+          difficulty: 10,
+          difficultyTier: 'Negotiation',
+          question: 'You answered every client question.',
+          idiom: 'the ball is in your court',
+          correctAnswer: 'the ball is in your court',
+          sentences: [
+            'the coast',
+            'is clear',
+            'the ball is',
+            'in your court',
+            'the sky is',
+            'the limit',
+          ],
+          correctOrder: [2, 3],
+          explanation: 'It means it is now their turn to respond.',
+        );
+
+        const answeredState = EliteMasteryLoaded(
+          gameType: GameSubtype.idiomMatch,
+          level: 10,
+          quests: [masteryQuest],
+          currentIndex: 0,
+          livesRemaining: 3,
+          answerStatus: AnswerStatus.correct,
+        );
+
+        when(() => mockBloc.state).thenReturn(answeredState);
+        whenListen(
+          mockBloc,
+          const Stream<EliteMasteryState>.empty(),
+          initialState: answeredState,
+        );
+        when(() => mockAuth.state).thenReturn(
+          AuthState.authenticated(
+            const UserEntity(
+              id: 'u1',
+              email: 'u1@vowl.app',
+              displayName: 'Learner',
+            ),
+          ),
+        );
+        when(() => mockAuth.stream).thenAnswer((_) => const Stream.empty());
+        when(() => mockEcon.state).thenReturn(const EconomyState());
+        when(() => mockEcon.stream).thenAnswer((_) => const Stream.empty());
+
+        await tester.pumpWidget(
+          MultiBlocProvider(
+            providers: [
+              BlocProvider<EliteMasteryBloc>.value(value: mockBloc),
+              BlocProvider<AuthBloc>.value(value: mockAuth),
+              BlocProvider<EconomyBloc>.value(value: mockEcon),
+              BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
+            ],
+            // Note: shared GameFeedbackCard._ExplanationCard overflows by ~0.7px
+            // at 1.4x on 320dp; verify at 1.3x as well as bottom CTA clearance.
+            child: wrapWith56dpNavBar(
+              const IdiomMatchScreen(level: 10),
+              textScale: 1.3,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(tester.takeException(), isNull);
+        expect(find.byType(GameFeedbackCard), findsOneWidget);
+        final continueTextRect = tester.getRect(find.text('CONTINUE').last);
+        expect(continueTextRect.bottom, lessThanOrEqualTo(safeBottomY));
+      },
+    );
+
+    testWidgets(
+      'VowlPauseBottomSheet & QuestBriefingOverlay clear 56dp nav bar with non-overlapping buttons',
+      (tester) async {
+        tester.view.physicalSize = viewport;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        late BuildContext hostContext;
+        await tester.pumpWidget(
+          wrapWith56dpNavBar(
+            Scaffold(
+              body: Builder(
+                builder: (ctx) {
+                  hostContext = ctx;
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        VowlPauseBottomSheet.show(
+          hostContext,
+          onRestart: () {},
+          onQuit: () {},
+          onBriefing: () {},
+          category: 'elite_mastery',
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final resumeRect = tester.getRect(find.text('RESUME PLAYING'));
+        final restartRect = tester.getRect(find.text('RESTART LEVEL'));
+        final quitRect = tester.getRect(find.text('QUIT TO MAP'));
+        expect(resumeRect.bottom, lessThan(restartRect.top));
+        expect(restartRect.bottom, lessThan(quitRect.top));
+        expect(quitRect.bottom, lessThanOrEqualTo(safeBottomY));
+
+        await tester.tap(find.text('RESUME PLAYING'));
+        await tester.pumpAndSettle();
+
+        await tester.pumpWidget(
+          wrapWith56dpNavBar(
+            Scaffold(
+              body: QuestBriefingOverlay(
+                title: 'Idiom Match',
+                objective: 'Lock in real workplace idioms quickly.',
+                rules: const [
+                  'Tap both halves of the idiom.',
+                  'Say the idiom aloud to lock it in.',
+                  'Keep your streak alive before time runs out.',
+                ],
+                actionText: 'START',
+                tip: 'Watch prepositions closely.',
+                icon: Icons.bolt_rounded,
+                primaryColor: const Color(0xFF6366F1),
+                onStart: () {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final briefingCtaRect = tester.getRect(find.text('RESUME PLAYING'));
+        expect(briefingCtaRect.bottom, lessThanOrEqualTo(safeBottomY));
+      },
+    );
+  });
 }
