@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Toggle chip used inside the Flat vs. Native contrast switch.
@@ -12,6 +13,7 @@ class ContrastModeChip extends StatelessWidget {
   final IconData icon;
   final bool active;
   final Color activeColor;
+  final Color activeForegroundColor;
 
   const ContrastModeChip({
     super.key,
@@ -19,6 +21,7 @@ class ContrastModeChip extends StatelessWidget {
     required this.icon,
     required this.active,
     required this.activeColor,
+    this.activeForegroundColor = Colors.white,
   });
 
   @override
@@ -37,8 +40,8 @@ class ContrastModeChip extends StatelessWidget {
           children: [
             Icon(
               icon,
-              size: 15.sp,
-              color: active ? Colors.white : secondaryInk,
+              size: 16.sp,
+              color: active ? activeForegroundColor : secondaryInk,
             ),
             SizedBox(width: 6.w),
             Flexible(
@@ -48,9 +51,9 @@ class ContrastModeChip extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
-                  color: active ? Colors.white : secondaryInk,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
+                  color: active ? activeForegroundColor : secondaryInk,
                 ),
               ),
             ),
@@ -67,6 +70,7 @@ class AudioContrastButton extends StatelessWidget {
   final IconData icon;
   final bool isActive;
   final Color accentColor;
+  final Color activeForegroundColor;
   final VoidCallback onTap;
   final bool reduceMotion;
 
@@ -76,6 +80,7 @@ class AudioContrastButton extends StatelessWidget {
     required this.icon,
     required this.isActive,
     required this.accentColor,
+    this.activeForegroundColor = Colors.white,
     required this.onTap,
     required this.reduceMotion,
   });
@@ -84,6 +89,9 @@ class AudioContrastButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
+    final fgColor = isActive
+        ? activeForegroundColor
+        : (dark ? Colors.white : primaryInk);
 
     final btn = ScaleButton(
       onTap: onTap,
@@ -95,7 +103,7 @@ class AudioContrastButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: isActive
                 ? accentColor
-                : accentColor.withValues(alpha: dark ? 0.18 : 0.10),
+                : accentColor.withValues(alpha: dark ? 0.16 : 0.10),
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(
               color: accentColor.withValues(alpha: isActive ? 1.0 : 0.35),
@@ -105,13 +113,7 @@ class AudioContrastButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
-                size: 18.sp,
-                color: isActive
-                    ? Colors.white
-                    : (dark ? Colors.white : primaryInk),
-              ),
+              Icon(icon, size: 18.sp, color: fgColor),
               SizedBox(width: 6.w),
               Flexible(
                 child: Text(
@@ -120,10 +122,8 @@ class AudioContrastButton extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 13.sp,
-                    fontWeight: FontWeight.w700,
-                    color: isActive
-                        ? Colors.white
-                        : (dark ? Colors.white : primaryInk),
+                    fontWeight: FontWeight.w600,
+                    color: fgColor,
                   ),
                 ),
               ),
@@ -138,7 +138,7 @@ class AudioContrastButton extends StatelessWidget {
           .animate(onPlay: (c) => c.repeat(reverse: true))
           .scale(
             begin: const Offset(1, 1),
-            end: const Offset(1.02, 1.02),
+            end: const Offset(1.015, 1.015),
             duration: 500.ms,
           );
     }
@@ -161,10 +161,10 @@ class MouthCueNoteCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
-    final amberInk = ElitePhaseHelper.accentInk(
+    final categoryInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.amber400,
-      AppColors.amber600,
+      CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
@@ -176,7 +176,7 @@ class MouthCueNoteCard extends StatelessWidget {
       padding: EdgeInsets.all(14.r),
       decoration: ElitePhaseHelper.cardDecoration(
         context,
-        borderAccent: AppColors.amber400,
+        borderAccent: CategoryColors.eliteMastery,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,18 +186,17 @@ class MouthCueNoteCard extends StatelessWidget {
               Icon(
                 Icons.record_voice_over_rounded,
                 size: 16.sp,
-                color: amberInk,
+                color: categoryInk,
               ),
               SizedBox(width: 6.w),
               Expanded(
                 child: Text(
-                  'MOUTH & FLOW CUE',
+                  'Speaking tip',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    color: amberInk,
-                    letterSpacing: 0.6,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: categoryInk,
                   ),
                 ),
               ),
@@ -209,7 +208,8 @@ class MouthCueNoteCard extends StatelessWidget {
             softWrap: true,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 13.sp,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w400,
               color: primaryInk,
               height: 1.45,
             ),
@@ -228,7 +228,7 @@ class MouthCueNoteCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: AppColors.emerald500.withValues(
-                          alpha: dark ? 0.16 : 0.10,
+                          alpha: dark ? 0.14 : 0.08,
                         ),
                         borderRadius: BorderRadius.circular(10.r),
                         border: Border.all(
@@ -241,7 +241,7 @@ class MouthCueNoteCard extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: emeraldInk,
                         ),
                       ),

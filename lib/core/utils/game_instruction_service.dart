@@ -1537,15 +1537,15 @@ class GameInstructionService {
       title: "Accent Shadowing",
       icon: Icons.record_voice_over_rounded,
       objective:
-          "Catch the speaker's natural rhythm and shadow the full phrase out loud before time runs out. Matching flow and timing makes your English sound effortless.",
+          "Listen to natural speech and repeat each phrase at a steady pace. Practicing rhythm and connected words helps your English sound smooth and clear.",
       rules: [
-        "Listen to the native cue",
-        "Shadow aloud to fill the fluency ring",
-        "Chain clean clears for streak multipliers",
+        "Listen to the example phrase",
+        "Repeat it out loud at a natural pace",
+        "Get several right in a row for bonus points",
       ],
-      actionText: "Start Shadowing",
+      actionText: "Start Speaking",
       tip:
-          "Don't stop between words—keep your breath moving and let small words glide lightly!",
+          "Don't pause between every word — keep speaking smoothly and let small words stay light.",
     ),
   };
 

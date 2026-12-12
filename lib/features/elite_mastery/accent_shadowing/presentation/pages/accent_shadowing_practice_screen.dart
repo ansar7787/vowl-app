@@ -4,7 +4,7 @@ import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_coach_pad.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_compare_panel.dart';
@@ -163,11 +163,11 @@ class _AccentShadowingPracticeScreenState
   String _resolveActionLabel(int total, int index, int pass, bool cleared) {
     if (!cleared) {
       return pass == 1
-          ? 'Shadow Pass 1 to Continue'
-          : 'Shadow From Memory to Continue';
+          ? 'Say the phrase to continue'
+          : 'Say from memory to continue';
     }
-    if (pass == 1) return 'NEXT: MEMORY ECHO (PASS 2)';
-    return index < total - 1 ? 'NEXT PHRASE' : 'START MASTERY';
+    if (pass == 1) return 'Next: From Memory';
+    return index < total - 1 ? 'Next Phrase' : 'Start Mastery';
   }
 
   @override
@@ -229,7 +229,7 @@ class _AccentShadowingPracticeScreenState
     if (error != null || current == null) {
       return GameErrorView(
         message: error ?? 'Unable to load practice exercises.',
-        primaryColor: AppColors.amber500,
+        primaryColor: CategoryColors.eliteMastery,
         onRetry: _loadCurriculum,
       );
     }

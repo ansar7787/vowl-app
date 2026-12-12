@@ -162,21 +162,21 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(AccentShadowingPacingStrip), findsOneWidget);
-        expect(find.text('PASS 1 OF 2 • TEMPO SWEEP'), findsOneWidget);
+        expect(find.text('Step 1 of 2 • Guided'), findsOneWidget);
 
         // Cannot skip before Pass 1 clears
-        final ctaPass1 = find.text('Shadow Pass 1 to Continue');
+        final ctaPass1 = find.text('Say the phrase to continue');
         await tester.ensureVisible(ctaPass1);
         await tester.tap(ctaPass1);
         await tester.pumpAndSettle();
         expect(completed, isFalse);
 
-        // Toggle 0.75x Slow speed and hear sweep
+        // Toggle Slow (0.75x) speed and hear sweep
         final speedToggle = find.byKey(const Key('practice_speed_toggle'));
         await tester.ensureVisible(speedToggle);
         await tester.tap(speedToggle);
         await tester.pumpAndSettle();
-        expect(find.text('0.75x Slow'), findsOneWidget);
+        expect(find.text('Slow (0.75x)'), findsOneWidget);
 
         final audioBtn = find.byKey(const Key('practice_audio_button'));
         await tester.ensureVisible(audioBtn);
@@ -198,13 +198,13 @@ void main() {
         await tester.pumpAndSettle();
 
         // Advance to Pass 2
-        expect(find.text('NEXT: MEMORY ECHO (PASS 2)'), findsOneWidget);
-        final nextBtn = find.text('NEXT: MEMORY ECHO (PASS 2)');
+        expect(find.text('Next: From Memory'), findsOneWidget);
+        final nextBtn = find.text('Next: From Memory');
         await tester.ensureVisible(nextBtn);
         await tester.tap(nextBtn);
         await tester.pumpAndSettle();
 
-        expect(find.text('PASS 2 OF 2 • MEMORY ECHO'), findsOneWidget);
+        expect(find.text('Step 2 of 2 • From memory'), findsOneWidget);
         // 'you' (index 1) is faded into bullet mask in Pass 2
         expect(find.text('•••'), findsOneWidget);
 
@@ -226,7 +226,7 @@ void main() {
           find.byKey(const Key('practice_explanation_card')),
           findsOneWidget,
         );
-        final startMastery = find.text('START MASTERY');
+        final startMastery = find.text('Start Mastery');
         await tester.ensureVisible(startMastery);
         await tester.tap(startMastery);
         await tester.pumpAndSettle();

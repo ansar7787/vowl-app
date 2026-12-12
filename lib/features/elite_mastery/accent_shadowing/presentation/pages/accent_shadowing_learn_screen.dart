@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_card.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_learn_echo_card.dart';
@@ -151,7 +152,7 @@ class _AccentShadowingLearnScreenState
           level: widget.level,
           isLoading: loading,
           isActionEnabled: !loading && error == null && quests.isNotEmpty,
-          actionLabel: hasMore ? 'NEXT PHRASE' : 'START PRACTICE',
+          actionLabel: hasMore ? 'Next Phrase' : 'Start Practice',
           onComplete: _onNextOrComplete,
           onPrevious: index > 0 ? _onPrevious : null,
           child: _buildBody(context, loading, error, quests, index),
@@ -176,7 +177,7 @@ class _AccentShadowingLearnScreenState
     if (error != null || quests.isEmpty) {
       return GameErrorView(
         message: error ?? 'Unable to load phrases for this level.',
-        primaryColor: AppColors.indigo500,
+        primaryColor: CategoryColors.eliteMastery,
         onRetry: _loadCurriculum,
       );
     }
@@ -207,10 +208,10 @@ class _AccentShadowingLearnScreenState
         .where((w) => w.isNotEmpty)
         .toList();
 
-    final indigoInk = ElitePhaseHelper.accentInk(
+    final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      AppColors.indigo400,
-      AppColors.indigo600,
+      AppColors.amber400,
+      CategoryColors.eliteMasteryDark,
     );
 
     return PhaseScrollbar(
@@ -236,17 +237,16 @@ class _AccentShadowingLearnScreenState
                     vertical: 5.h,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.indigo500.withValues(alpha: 0.14),
+                    color: CategoryColors.eliteMastery.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(10.r),
                   ),
                   child: Text(
-                    'PHRASE ${index + 1} OF ${quests.length}',
+                    'Phrase ${index + 1} of ${quests.length}',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
-                      color: indigoInk,
-                      letterSpacing: 0.5,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: categoryInk,
                     ),
                   ),
                 ),
@@ -254,18 +254,18 @@ class _AccentShadowingLearnScreenState
                   Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: 8.w,
-                      vertical: 4.h,
+                      vertical: 5.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.emerald500.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(8.r),
+                      color: AppColors.emerald500.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Text(
                       cefr,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
                         color: ElitePhaseHelper.accentInk(
                           context,
                           AppColors.emerald500,
@@ -275,12 +275,12 @@ class _AccentShadowingLearnScreenState
                     ),
                   ),
                 Text(
-                  'Tap a word to hear it clearly',
+                  'Tap any word to hear it',
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                     color: ElitePhaseHelper.secondaryInk(context),
                   ),
                 ),

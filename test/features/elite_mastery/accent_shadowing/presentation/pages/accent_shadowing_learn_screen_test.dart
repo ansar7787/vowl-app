@@ -137,7 +137,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(AccentShadowingContrastCard), findsOneWidget);
-        expect(find.text('PHRASE 1 OF 2'), findsOneWidget);
+        expect(find.text('Phrase 1 of 2'), findsOneWidget);
         expect(find.text('See-yuh tuh-MOR-oh'), findsOneWidget);
 
         // Flip from Native Flow to Flat Words
@@ -160,14 +160,14 @@ void main() {
         ).called(1);
 
         // Advance from Phrase 1 -> Phrase 2 -> Complete
-        final nextPhrase = find.text('NEXT PHRASE');
+        final nextPhrase = find.text('Next Phrase');
         await tester.ensureVisible(nextPhrase);
         await tester.tap(nextPhrase);
         await tester.pumpAndSettle();
-        expect(find.text('PHRASE 2 OF 2'), findsOneWidget);
-        expect(find.text('START PRACTICE'), findsOneWidget);
+        expect(find.text('Phrase 2 of 2'), findsOneWidget);
+        expect(find.text('Start Practice'), findsOneWidget);
 
-        final startPractice = find.text('START PRACTICE');
+        final startPractice = find.text('Start Practice');
         await tester.ensureVisible(startPractice);
         await tester.tap(startPractice);
         await tester.pumpAndSettle();

@@ -273,7 +273,7 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
                       words.length,
                     ),
                 comboCount: combo,
-                tierLabel: quest.difficultyTier ?? 'Native Pace',
+                tierLabel: quest.difficultyTier ?? 'Natural Pace',
                 primaryColor: theme.primaryColor,
                 isDark: isDark,
                 onTimeUp: () => _handleFail(quest, 'Time Up'),

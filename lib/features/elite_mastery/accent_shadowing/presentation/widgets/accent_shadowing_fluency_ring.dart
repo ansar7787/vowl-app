@@ -5,6 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_combo_header.dart';
@@ -61,9 +62,15 @@ class AccentShadowingFluencyRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
     final percent = (fluency * 100).round().clamp(0, 100);
+    final goldInk = isDark
+        ? AppColors.amber400
+        : CategoryColors.eliteMasteryDark;
     final ringColor = isAnswered
         ? (isCorrect == true ? AppColors.emerald500 : AppColors.rose500)
         : (fluency >= 0.72 ? AppColors.emerald500 : primaryColor);
+    final ringTextColor = isAnswered
+        ? (isCorrect == true ? AppColors.emerald500 : AppColors.rose500)
+        : (fluency >= 0.72 ? AppColors.emerald500 : goldInk);
 
     final (IconData toneIcon, String toneText) = switch (intonationTone) {
       'rise' => (
@@ -127,13 +134,13 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                 ShadowingInfoPill(
                   icon: Icons.work_outline_rounded,
                   label: usageContext,
-                  color: primaryColor,
+                  color: goldInk,
                   isDark: isDark,
                 ),
               ShadowingInfoPill(
                 icon: toneIcon,
                 label: toneText,
-                color: AppColors.amber500,
+                color: goldInk,
                 isDark: isDark,
               ),
               if (isListening)
@@ -141,7 +148,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                   icon: Icons.graphic_eq_rounded,
                   label: context.tr(
                     'games.accent_shadowing_live_mic',
-                    fallback: 'LIVE MIC',
+                    fallback: 'Listening',
                   ),
                   color: AppColors.rose500,
                   isDark: isDark,
@@ -149,7 +156,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
               else
                 ShadowingInfoPill(
                   icon: Icons.check_circle_outline_rounded,
-                  label: '${matchedWordIndices.length}/${words.length} WORDS',
+                  label: '${matchedWordIndices.length}/${words.length} words',
                   color: AppColors.emerald500,
                   isDark: isDark,
                 ),
@@ -202,7 +209,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
                                         fontSize: 20.sp,
-                                        fontWeight: FontWeight.w900,
+                                        fontWeight: FontWeight.w700,
                                         color: isDark
                                             ? Colors.white
                                             : AppColors.slate900,
@@ -212,9 +219,9 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                                       paceLabel,
                                       style: TextStyle(
                                         fontFamily: 'Outfit',
-                                        fontSize: 10.sp,
-                                        fontWeight: FontWeight.w700,
-                                        color: ringColor,
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: ringTextColor,
                                       ),
                                     ),
                                   ],
@@ -257,21 +264,23 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.volume_up_rounded,
-                          color: isPlayingAudio ? Colors.white : primaryColor,
+                          color: isPlayingAudio
+                              ? CategoryColors.onEliteMastery
+                              : goldInk,
                           size: 24.r,
                         ),
                         SizedBox(height: 4.h),
                         Text(
                           context.tr(
                             'games.accent_shadowing_native_cue',
-                            fallback: 'Native Cue',
+                            fallback: 'Listen',
                           ),
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
                             color: isPlayingAudio
-                                ? Colors.white
+                                ? CategoryColors.onEliteMastery
                                 : (isDark ? Colors.white : AppColors.slate900),
                           ),
                         ),
@@ -312,35 +321,26 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                           )
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(8.r),
-                    border: isAnchor && !matched
+                    border: (isAnchor || hasAttempt) && !matched
                         ? Border(
                             bottom: BorderSide(
                               color:
                                   (hasAttempt
-                                          ? AppColors.amber500
+                                          ? CategoryColors.eliteMastery
                                           : primaryColor)
                                       .withValues(alpha: 0.8),
-                              width: 2,
+                              width: isAnchor ? 2 : 1.5,
                             ),
                           )
-                        : (hasAttempt && !matched
-                              ? Border(
-                                  bottom: BorderSide(
-                                    color: AppColors.amber500.withValues(
-                                      alpha: 0.75,
-                                    ),
-                                    width: 1.5,
-                                  ),
-                                )
-                              : null),
+                        : null,
                   ),
                   child: Text(
                     words[i],
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: isAnchor ? 21.sp : 19.sp,
-                      fontWeight: isAnchor ? FontWeight.w800 : FontWeight.w600,
+                      fontSize: isAnchor ? 19.sp : 18.sp,
+                      fontWeight: isAnchor ? FontWeight.w700 : FontWeight.w600,
                       color: wordColor,
                       height: 1.3,
                     ),
@@ -364,7 +364,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
             anchorIndices: anchorIndices,
             intonationTone: intonationTone,
             progress: isPlayingAudio ? 1.0 : fluency,
-            accentColor: ringColor,
+            accentColor: ringTextColor,
           ),
           if (showFocus && shadowingFocus.isNotEmpty) ...[
             SizedBox(height: 12.h),

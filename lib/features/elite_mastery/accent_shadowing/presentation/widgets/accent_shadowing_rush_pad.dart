@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_evaluator.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
-import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_combo_header.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_mastery_compare.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_melody_curve.dart';
 
 /// Mastery-only live rush voice pad with compact Quiet/Compare fallback.
@@ -82,11 +83,11 @@ class AccentShadowingRushPad extends StatelessWidget {
                     compareMode
                         ? context.tr(
                             'games.accent_shadowing_back_live_mic',
-                            fallback: 'Back to Live Mic Shadow',
+                            fallback: 'Back to Live Mic',
                           )
                         : context.tr(
                             'games.accent_shadowing_quiet_mode',
-                            fallback: 'Quiet / Record & Compare Mode',
+                            fallback: 'In a quiet place? Record instead',
                           ),
                     style: TextStyle(
                       fontFamily: 'Outfit',
@@ -155,7 +156,9 @@ class AccentShadowingRushPad extends StatelessWidget {
                     children: [
                       Icon(
                         listening ? Icons.stop_rounded : Icons.mic_rounded,
-                        color: Colors.white,
+                        color: listening
+                            ? Colors.white
+                            : CategoryColors.onEliteMastery,
                         size: 22.sp,
                       ),
                       SizedBox(width: 8.w),
@@ -164,18 +167,20 @@ class AccentShadowingRushPad extends StatelessWidget {
                           listening
                               ? context.tr(
                                   'games.accent_shadowing_stop_shadow',
-                                  fallback: 'Shadowing Live... Tap to Stop',
+                                  fallback: 'Listening... Tap to Stop',
                                 )
                               : context.tr(
                                   'games.accent_shadowing_shadow_now',
-                                  fallback: 'Shadow Now',
+                                  fallback: 'Speak Now',
                                 ),
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 15.sp,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                            color: listening
+                                ? Colors.white
+                                : CategoryColors.onEliteMastery,
                           ),
                         ),
                       ),
@@ -194,7 +199,9 @@ class AccentShadowingRushPad extends StatelessWidget {
                       !controller.isHeadphoneMode.value;
                 },
                 onHearAndShadow: listening ? null : onHearAndShadow,
-                accentColor: primaryColor,
+                accentColor: isDark
+                    ? AppColors.amber400
+                    : CategoryColors.eliteMasteryDark,
               ),
             ],
             if (listening) ...[
@@ -245,13 +252,15 @@ class AccentShadowingRushPad extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w600,
-                  color: isDark ? AppColors.amber400 : AppColors.amber600,
+                  color: isDark
+                      ? AppColors.amber400
+                      : CategoryColors.eliteMasteryDark,
                 ),
               ),
             ] else ...[
               SizedBox(height: 8.h),
               Text(
-                'Speak clearly at native pace — locks automatically when matched.',
+                'Speak at a steady, natural pace.',
                 softWrap: true,
                 textAlign: TextAlign.center,
                 style: TextStyle(

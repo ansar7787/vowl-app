@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
@@ -72,8 +73,8 @@ class ShadowMelodyCurve extends StatelessWidget {
             label,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w700,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
               color: accentColor,
             ),
           ),
@@ -179,39 +180,39 @@ class HearMissedLinkPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (missedChunk.trim().isEmpty) return const SizedBox.shrink();
-    final amberInk = ElitePhaseHelper.accentInk(
+    final goldInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.amber400,
-      AppColors.amber600,
+      CategoryColors.eliteMasteryDark,
     );
 
     return ScaleButton(
       onTap: onTap,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 40),
+        constraints: const BoxConstraints(minHeight: 44),
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
           decoration: BoxDecoration(
-            color: AppColors.amber500.withValues(alpha: 0.14),
+            color: CategoryColors.eliteMastery.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(
-              color: AppColors.amber500.withValues(alpha: 0.5),
+              color: CategoryColors.eliteMastery.withValues(alpha: 0.45),
             ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.hearing_rounded, size: 15.sp, color: amberInk),
+              Icon(Icons.hearing_rounded, size: 16.sp, color: goldInk),
               SizedBox(width: 6.w),
               Flexible(
                 child: Text(
-                  '${context.tr('games.accent_shadowing_hear_missed', fallback: 'Hear Missed')}: "$missedChunk"',
+                  '${context.tr('games.accent_shadowing_hear_missed', fallback: 'Hear missed part')}: "$missedChunk"',
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                    color: amberInk,
+                    fontWeight: FontWeight.w600,
+                    color: goldInk,
                   ),
                 ),
               ),
@@ -272,14 +273,14 @@ class HearAndShadowBar extends StatelessWidget {
                       child: Text(
                         context.tr(
                           'games.accent_shadowing_hear_then_shadow',
-                          fallback: 'Hear & Shadow',
+                          fallback: 'Listen & Speak',
                         ),
                         softWrap: true,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
                           color: accentColor,
                         ),
                       ),
@@ -360,17 +361,20 @@ class PassStepDot extends StatelessWidget {
           done
               ? Icons.check_circle_rounded
               : (active ? Icons.circle : Icons.circle_outlined),
-          size: 11.sp,
+          size: 12.sp,
           color: active ? color : secondaryInk,
         ),
         SizedBox(width: 4.w),
-        Text(
-          label,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 10.sp,
-            fontWeight: FontWeight.w700,
-            color: active ? color : secondaryInk,
+        Flexible(
+          child: Text(
+            label,
+            softWrap: true,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
+              color: active ? color : secondaryInk,
+            ),
           ),
         ),
       ],

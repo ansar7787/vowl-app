@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_evaluator.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
@@ -45,7 +46,7 @@ class AccentShadowingCoachPad extends StatelessWidget {
     final amberInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.amber400,
-      AppColors.amber600,
+      CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
@@ -103,8 +104,8 @@ class AccentShadowingCoachPad extends StatelessWidget {
                   onPressed: () => controller.toggleCompareMode(!compareMode),
                   child: Text(
                     compareMode
-                        ? 'Switch to Live Speech Check'
-                        : 'In a quiet place? Record & Compare instead',
+                        ? 'Back to Live Mic'
+                        : 'In a quiet place? Record instead',
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
@@ -197,7 +198,9 @@ class _LiveCoachMicBody extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isCleared
                         ? AppColors.emerald500
-                        : (listening ? AppColors.rose500 : AppColors.indigo600),
+                        : (listening
+                              ? AppColors.rose500
+                              : CategoryColors.eliteMastery),
                     borderRadius: BorderRadius.circular(14.r),
                   ),
                   child: Row(
@@ -209,7 +212,9 @@ class _LiveCoachMicBody extends StatelessWidget {
                             : (listening
                                   ? Icons.stop_rounded
                                   : Icons.mic_rounded),
-                        color: Colors.white,
+                        color: (isCleared || listening)
+                            ? Colors.white
+                            : CategoryColors.onEliteMastery,
                         size: 22.sp,
                       ),
                       SizedBox(width: 8.w),
@@ -218,7 +223,7 @@ class _LiveCoachMicBody extends StatelessWidget {
                           isCleared
                               ? context.tr(
                                   'games.accent_shadowing_pass_complete',
-                                  fallback: 'Pass Complete! Continue Below',
+                                  fallback: 'Done! Tap Continue',
                                 )
                               : (listening
                                     ? context.tr(
@@ -227,14 +232,16 @@ class _LiveCoachMicBody extends StatelessWidget {
                                       )
                                     : context.tr(
                                         'games.accent_shadowing_tap_pass',
-                                        fallback: 'Tap to Shadow This Pass',
+                                        fallback: 'Speak This Step',
                                       )),
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 14.sp,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                            color: (isCleared || listening)
+                                ? Colors.white
+                                : CategoryColors.onEliteMastery,
                           ),
                         ),
                       ),
@@ -253,7 +260,7 @@ class _LiveCoachMicBody extends StatelessWidget {
                       !controller.isHeadphoneMode.value;
                 },
                 onHearAndShadow: listening ? null : onHearAndShadow,
-                accentColor: AppColors.indigo500,
+                accentColor: amberInk,
               ),
             ],
             if (listening) ...[
@@ -267,7 +274,7 @@ class _LiveCoachMicBody extends StatelessWidget {
             if (spoken.isNotEmpty) ...[
               SizedBox(height: 10.h),
               Text(
-                'Heard: "$spoken" (${matched.length}/${targetWords.length} words locked)',
+                'Heard: "$spoken" (${matched.length}/${targetWords.length} words)',
                 softWrap: true,
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -310,7 +317,7 @@ class _LiveCoachMicBody extends StatelessWidget {
             ] else ...[
               SizedBox(height: 8.h),
               Text(
-                'Speak smoothly with the rhythm — matched words light up live.',
+                'Speak smoothly — words turn green as you say them.',
                 softWrap: true,
                 textAlign: TextAlign.center,
                 style: TextStyle(

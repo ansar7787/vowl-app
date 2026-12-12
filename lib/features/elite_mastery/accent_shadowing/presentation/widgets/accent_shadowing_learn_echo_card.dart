@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
@@ -28,10 +29,10 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
-    final indigoInk = ElitePhaseHelper.accentInk(
+    final categoryInk = ElitePhaseHelper.accentInk(
       context,
-      AppColors.indigo400,
-      AppColors.indigo600,
+      AppColors.amber400,
+      CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
@@ -72,13 +73,12 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
                       SizedBox(width: 6.w),
                       Expanded(
                         child: Text(
-                          'OPTIONAL QUICK ECHO',
+                          'Try saying it',
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
                             color: emeraldInk,
-                            letterSpacing: 0.5,
                           ),
                         ),
                       ),
@@ -138,7 +138,7 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
                                 echoed
                                     ? context.tr(
                                         'games.accent_shadowing_nice_rhythm',
-                                        fallback: 'Nice Rhythm!',
+                                        fallback: 'Sounds good!',
                                       )
                                     : (listening
                                           ? context.tr(
@@ -148,13 +148,13 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
                                             )
                                           : context.tr(
                                               'games.accent_shadowing_try_aloud',
-                                              fallback: 'Try Saying It Aloud',
+                                              fallback: 'Say It Out Loud',
                                             )),
                                 softWrap: true,
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 13.sp,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   color: echoed || listening
                                       ? Colors.white
                                       : emeraldInk,
@@ -201,13 +201,12 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'WHY IT SOUNDS NATURAL',
+                  'Why it sounds natural',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
-                    color: indigoInk,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: categoryInk,
                   ),
                 ),
                 SizedBox(height: 6.h),
@@ -216,7 +215,8 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 13.sp,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w400,
                     color: primaryInk,
                     height: 1.45,
                   ),
@@ -224,7 +224,7 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
                 ElitePhaseHelper.buildTranslateBar(
                   context,
                   text: targetPhrase,
-                  accentColor: indigoInk,
+                  accentColor: categoryInk,
                 ),
               ],
             ),

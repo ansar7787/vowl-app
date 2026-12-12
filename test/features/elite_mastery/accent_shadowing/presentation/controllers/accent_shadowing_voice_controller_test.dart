@@ -250,7 +250,7 @@ void main() {
         );
         expect(slowMastery.isChoppy, isTrue);
         expect(slowMastery.isPass, isFalse);
-        expect(slowMastery.paceLabel, contains('Too Slow'));
+        expect(slowMastery.paceLabel, contains('A bit slow'));
 
         final slowPractice = AccentShadowingEvaluator.evaluateTranscript(
           transcript: 'Could I have some water',

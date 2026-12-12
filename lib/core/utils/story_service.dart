@@ -253,7 +253,7 @@ class StoryServiceImpl implements StoryService {
     'speedSpelling':
         "Listen closely to the word and read the real-life clue, then spell it fast on the keypad. Practicing this builds effortless spelling confidence!",
     'accentShadowing':
-        "Hear the natural rhythm, then shadow right alongside the speaker. Lock in each word at native pace before the timer runs out.",
+        "Listen to how the phrase flows, then say it right after the speaker at a natural pace.",
   };
 
   static const Map<String, List<String>> legacyAdultScripts = {

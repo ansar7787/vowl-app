@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_melody_curve.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
@@ -50,15 +51,10 @@ class AccentShadowingPacingStrip extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final secondaryInk = ElitePhaseHelper.secondaryInk(context);
-    final amberInk = ElitePhaseHelper.accentInk(
+    final goldInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.amber400,
-      AppColors.amber600,
-    );
-    final indigoInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.indigo400,
-      AppColors.indigo600,
+      CategoryColors.eliteMasteryDark,
     );
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
@@ -75,7 +71,9 @@ class AccentShadowingPacingStrip extends StatelessWidget {
       padding: EdgeInsets.all(16.r),
       decoration: ElitePhaseHelper.cardDecoration(
         context,
-        borderAccent: isPass2 ? AppColors.amber500 : AppColors.indigo500,
+        borderAccent: CategoryColors.eliteMastery.withValues(
+          alpha: isPass2 ? 0.9 : 0.45,
+        ),
         borderWidth: 1.5,
         radius: 16,
       ),
@@ -93,21 +91,19 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                 key: const Key('practice_pass_badge'),
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
                 decoration: BoxDecoration(
-                  color: (isPass2 ? AppColors.amber500 : AppColors.indigo500)
-                      .withValues(alpha: 0.15),
+                  color: CategoryColors.eliteMastery.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Text(
                   isPass2
-                      ? 'PASS 2 OF 2 • MEMORY ECHO'
-                      : 'PASS 1 OF 2 • TEMPO SWEEP',
+                      ? 'Step 2 of 2 • From memory'
+                      : 'Step 1 of 2 • Guided',
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
-                    color: isPass2 ? amberInk : indigoInk,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: goldInk,
                   ),
                 ),
               ),
@@ -122,8 +118,8 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                     cefr,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
                       color: emeraldInk,
                     ),
                   ),
@@ -134,8 +130,8 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
                     color: secondaryInk,
                   ),
                 ),
@@ -143,39 +139,42 @@ class AccentShadowingPacingStrip extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
 
-          // Horizontal Tempo Sweep Ribbon + Pass Progress Dots
+          // Pass Progress Dots + Full-Width Tempo Sweep Ribbon
           Row(
             children: [
-              PassStepDot(
-                active: true,
-                done: isPass2,
-                color: AppColors.indigo500,
-                label: '1 Sweep',
-              ),
-              SizedBox(width: 8.w),
               Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(6.r),
-                  child: LinearProgressIndicator(
-                    value: isSweepActive ? sweepProgress.clamp(0.0, 1.0) : 0.0,
-                    minHeight: 6.h,
-                    backgroundColor: dark
-                        ? AppColors.slate800
-                        : AppColors.slate200,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      isPass2 ? AppColors.amber500 : AppColors.indigo500,
-                    ),
-                  ),
+                child: PassStepDot(
+                  active: true,
+                  done: isPass2,
+                  color: goldInk,
+                  label: '1 Guided',
                 ),
               ),
               SizedBox(width: 8.w),
-              PassStepDot(
-                active: isPass2,
-                done: false,
-                color: AppColors.amber500,
-                label: '2 Echo',
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: PassStepDot(
+                    active: isPass2,
+                    done: false,
+                    color: goldInk,
+                    label: '2 Memory',
+                  ),
+                ),
               ),
             ],
+          ),
+          SizedBox(height: 6.h),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6.r),
+            child: LinearProgressIndicator(
+              value: isSweepActive ? sweepProgress.clamp(0.0, 1.0) : 0.0,
+              minHeight: 6.h,
+              backgroundColor: dark ? AppColors.slate800 : AppColors.slate200,
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                CategoryColors.eliteMastery,
+              ),
+            ),
           ),
           SizedBox(height: 14.h),
 
@@ -209,8 +208,8 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                           alpha: dark ? 0.22 : 0.14,
                         )
                       : (isSweepingHere
-                            ? AppColors.indigo500.withValues(
-                                alpha: dark ? 0.25 : 0.15,
+                            ? CategoryColors.eliteMastery.withValues(
+                                alpha: dark ? 0.24 : 0.16,
                               )
                             : (hideInPass2
                                   ? (dark
@@ -222,13 +221,12 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                     color: isMatched
                         ? AppColors.emerald500
                         : (isSweepingHere
-                              ? AppColors.indigo500
+                              ? CategoryColors.eliteMastery
                               : (hasSpokenAttempt && !hideInPass2
-                                    ? AppColors.amber500
+                                    ? CategoryColors.eliteMastery
                                     : (isAnchor
-                                          ? AppColors.amber500.withValues(
-                                              alpha: 0.45,
-                                            )
+                                          ? CategoryColors.eliteMastery
+                                                .withValues(alpha: 0.45)
                                           : (dark
                                                 ? AppColors.slate700
                                                 : AppColors.slate300)))),
@@ -240,8 +238,8 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: isAnchor ? 19.sp : 17.sp,
-                    fontWeight: isAnchor ? FontWeight.w800 : FontWeight.w600,
+                    fontSize: isAnchor ? 19.sp : 18.sp,
+                    fontWeight: isAnchor ? FontWeight.w700 : FontWeight.w600,
                     color: isMatched
                         ? emeraldInk
                         : (hideInPass2 ? secondaryInk : primaryInk),
@@ -270,7 +268,7 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                 : (words.isEmpty
                       ? 0.0
                       : matchedWordIndices.length / words.length),
-            accentColor: isPass2 ? AppColors.amber500 : AppColors.indigo500,
+            accentColor: goldInk,
           ),
           SizedBox(height: 12.h),
 
@@ -288,13 +286,12 @@ class AccentShadowingPacingStrip extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'SPOKEN RHYTHM GUIDE ($ipa)',
+                  'How to say it ($ipa)',
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
                     color: secondaryInk,
                   ),
                 ),
@@ -305,7 +302,7 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: primaryInk,
                   ),
                 ),
@@ -335,7 +332,7 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                               ? Icons.visibility_off_rounded
                               : Icons.visibility_rounded,
                           size: 16.sp,
-                          color: amberInk,
+                          color: goldInk,
                         ),
                         SizedBox(width: 6.w),
                         Flexible(
@@ -343,19 +340,19 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                             isPeekActive
                                 ? context.tr(
                                     'games.accent_shadowing_hide_peek',
-                                    fallback: 'Hide light words again',
+                                    fallback: 'Hide words again',
                                   )
                                 : context.tr(
                                     'games.accent_shadowing_show_peek',
-                                    fallback: 'Peek hidden words',
+                                    fallback: 'Show hidden words',
                                   ),
                             softWrap: true,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 12.sp,
-                              fontWeight: FontWeight.w700,
-                              color: amberInk,
+                              fontWeight: FontWeight.w600,
+                              color: goldInk,
                             ),
                           ),
                         ),

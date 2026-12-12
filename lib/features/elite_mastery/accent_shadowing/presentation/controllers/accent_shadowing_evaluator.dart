@@ -166,7 +166,7 @@ class AccentShadowingEvaluator {
           fluency: 1.0,
           isPass: !(enforcePace && choppy),
           paceLabel: (enforcePace && choppy)
-              ? 'Too Slow ($wpm WPM)'
+              ? 'A bit slow ($wpm wpm)'
               : resolvePaceLabel(targetWords.length, elapsed),
           wpm: wpm,
           isChoppy: choppy,
@@ -234,7 +234,7 @@ class AccentShadowingEvaluator {
       fluency: fluency.clamp(0.0, 1.0),
       isPass: isPass,
       paceLabel: (enforcePace && choppy)
-          ? 'Too Slow ($wpm WPM)'
+          ? 'A bit slow ($wpm wpm)'
           : resolvePaceLabel(matched.length, elapsed),
       wpm: wpm,
       isChoppy: choppy,
@@ -262,7 +262,7 @@ class AccentShadowingEvaluator {
   static String resolvePaceLabel(int matchedWords, Duration? elapsed) {
     if (elapsed == null || matchedWords == 0) return 'Listening';
     final wpm = computeWpm(matchedWords, elapsed);
-    if (wpm >= 135) return 'Fast Native';
+    if (wpm >= 135) return 'Quick';
     if (wpm >= 90) return 'Natural';
     return 'Steady';
   }
