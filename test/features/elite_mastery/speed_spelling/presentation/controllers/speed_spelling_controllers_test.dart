@@ -2,12 +2,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/features/elite_mastery/data/models/elite_mastery_quest_model.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_mastery_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
 
 void main() {
   group('60-File Curriculum JSON & CEFR Integrity', () {
@@ -91,6 +93,8 @@ void main() {
         expect(joined, item.word);
         final remainingPool = List<String>.from(item.chunkPool);
         for (final beat in item.soundBeats) {
+          expect(beat.soundExample, isNotEmpty);
+          expect(beat.soundExample.toLowerCase(), isNot(item.word));
           final matchIdx = remainingPool.indexOf(beat.targetChunk);
           expect(
             matchIdx,
@@ -288,6 +292,48 @@ void main() {
       expect(controller.comboStreak.value, 0);
       expect(controller.lastSolveWasFast.value, isFalse);
       expect(controller.shakeCount.value, 1);
+
+      expect(
+        SpeedSpellingMasteryController.buildSpellingBeeSpeech(
+          const EliteMasteryQuest(
+            id: 'Q_PEN',
+            instruction: 'Spell',
+            difficulty: 1,
+            word: 'pen',
+            textToSpeak: 'pen',
+            usageContext: 'Could I borrow a pen? (Office essential.)',
+          ),
+        ),
+        'pen. Could I borrow a pen? pen.',
+      );
     });
+
+    test(
+      'persists trouble words and personal best clear times locally',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final store = SpeedSpellingStatsStore();
+
+        await store.recordTroubleWord(
+          const SpeedSpellingTroubleWord(word: 'miss', ipa: '/mɪs/'),
+        );
+        expect((await store.loadTroubleWords()).first.word, 'miss');
+
+        await store.clearTroubleWord('miss');
+        expect(await store.loadTroubleWords(), isEmpty);
+
+        final first = await store.recordLevelClearTime(1, 9500);
+        expect(first.isNewRecord, isTrue);
+        expect(first.bestMs, 9500);
+
+        final slower = await store.recordLevelClearTime(1, 12000);
+        expect(slower.isNewRecord, isFalse);
+        expect(slower.bestMs, 9500);
+
+        final faster = await store.recordLevelClearTime(1, 7800);
+        expect(faster.isNewRecord, isTrue);
+        expect(faster.bestMs, 7800);
+      },
+    );
   });
 }

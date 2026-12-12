@@ -62,9 +62,24 @@ void main() {
         'spellingRule': 'Short Vowel E',
         'contextSentence': 'Sign your name with a black ____.',
         'soundBeats': [
-          {'beatAudio': 'p', 'targetChunk': 'p', 'note': 'Opening /p/'},
-          {'beatAudio': 'eh', 'targetChunk': 'e', 'note': 'Use e, not a'},
-          {'beatAudio': 'n', 'targetChunk': 'n', 'note': 'Closing /n/'},
+          {
+            'beatAudio': 'p',
+            'targetChunk': 'p',
+            'soundExample': 'park',
+            'note': 'Opening /p/',
+          },
+          {
+            'beatAudio': 'eh',
+            'targetChunk': 'e',
+            'soundExample': 'bed',
+            'note': 'Use e, not a',
+          },
+          {
+            'beatAudio': 'n',
+            'targetChunk': 'n',
+            'soundExample': 'nice',
+            'note': 'Closing /n/',
+          },
         ],
         'chunkPool': ['p', 'a', 'n', 'e'],
         'hint': 'Short vowel matches bed.',
@@ -199,6 +214,10 @@ void main() {
 
     expect(find.byKey(const Key('practice_sound_beat_rail')), findsOneWidget);
     expect(find.byKey(const Key('practice_chunk_pool')), findsOneWidget);
+    expect(
+      find.byKey(const Key('practice_beat_anchor_button')),
+      findsOneWidget,
+    );
     expect(find.text('1.0x'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('practice_speed_toggle')));

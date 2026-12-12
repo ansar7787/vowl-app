@@ -58,6 +58,7 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
   void initState() {
     super.initState();
     _controller = SpeedSpellingMasteryController();
+    _controller.loadBestTime(widget.level);
     _timerController = AnimationController(
       vsync: this,
       duration: _activeDuration,
@@ -81,7 +82,7 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
         mounted &&
         !isAnsweredNotifier.value &&
         _activeQuest != null) {
-      _controller.recordWrong();
+      _controller.recordMissedQuest(_activeQuest!);
       submitWrongAnswer(
         quest: _activeQuest!,
         userAnswer: _controller.currentGuess,
@@ -159,15 +160,18 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
   void _evaluateGuess(EliteMasteryQuest quest, String guess) {
     if (isAnsweredNotifier.value) return;
     _timerController.stop();
-    final remaining = (1.0 - _timerController.value).clamp(0.0, 1.0);
+    final elapsedFraction = _timerController.value.clamp(0.0, 1.0);
+    final elapsedMs = (_activeDuration.inMilliseconds * elapsedFraction)
+        .round();
+    final remaining = (1.0 - elapsedFraction).clamp(0.0, 1.0);
     final target = (quest.word ?? quest.correctAnswer ?? '')
         .trim()
         .toLowerCase();
     if (guess.toLowerCase() == target) {
-      _controller.recordCorrect(isFast: remaining >= 0.45);
+      _controller.onQuestSolved(quest, elapsedMs, isFast: remaining >= 0.45);
       submitCorrectAnswer();
     } else {
-      _controller.recordWrong();
+      _controller.recordMissedQuest(quest);
       submitWrongAnswer(quest: quest, userAnswer: guess);
     }
   }
@@ -219,6 +223,9 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
         }
         if (state is EliteMasteryLoaded && state.answerStatus.isAnswered) {
           _timerController.stop();
+        }
+        if (state is EliteMasteryGameComplete) {
+          _controller.finalizeLevelTime(widget.level);
         }
         onEliteMasteryStateChanged(context, state);
       },

@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
 
 /// Immutable grapheme-to-sound segment inside a Learn phase word.
 @immutable
@@ -204,7 +205,10 @@ class SpeedSpellingLearnController {
   final ValueNotifier<Set<String>> recalledIds = ValueNotifier<Set<String>>(
     const {},
   );
+  final ValueNotifier<List<SpeedSpellingTroubleWord>> troubleWords =
+      ValueNotifier<List<SpeedSpellingTroubleWord>>(const []);
 
+  final SpeedSpellingStatsStore _statsStore = SpeedSpellingStatsStore();
   bool _disposed = false;
 
   SpeedSpellingLearnItem? get currentItem {
@@ -247,6 +251,9 @@ class SpeedSpellingLearnController {
       currentIndex.value = 0;
       _resetPerWordState(parsed.first);
       isLoading.value = false;
+      _statsStore.loadTroubleWords().then((saved) {
+        if (!_disposed) troubleWords.value = saved;
+      });
     } catch (_) {
       if (_disposed) return;
       errorMessage.value =
@@ -382,5 +389,6 @@ class SpeedSpellingLearnController {
     shutterShakeCount.dispose();
     isSlowAudio.dispose();
     recalledIds.dispose();
+    troubleWords.dispose();
   }
 }

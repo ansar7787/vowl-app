@@ -7,8 +7,10 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/learn_memory_shutter_card.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/learn_pattern_spotlight.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/learn_trouble_words_card.dart';
 
 /// Interactive Learn Phase screen for Speed Spelling ("Look-Cover-Flash Memory Shutter").
 class SpeedSpellingLearnScreen extends StatefulWidget {
@@ -150,6 +152,13 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                ValueListenableBuilder<List<SpeedSpellingTroubleWord>>(
+                  valueListenable: _controller.troubleWords,
+                  builder: (context, trouble, _) => LearnTroubleWordsCard(
+                    troubleWords: trouble,
+                    onSpeakWord: _controller.playWordAudio,
+                  ),
+                ),
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,
                   crossAxisAlignment: WrapCrossAlignment.center,

@@ -193,6 +193,7 @@ class _SpeedSpellingPracticeScreenState
                   shakeCount: _controller.shakeCount.value,
                   onPlayWord: () => _controller.playAudio(item.word),
                   onToggleSpeed: _controller.toggleAudioSpeed,
+                  onPlayAnchor: _controller.playAudio,
                   onTapBeatSlot: _controller.tapBeatSlot,
                 );
               },

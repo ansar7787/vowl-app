@@ -155,16 +155,59 @@ class LearnMemoryShutterCard extends StatelessWidget {
                                         : AppColors.slate100,
                                     borderRadius: BorderRadius.circular(12.r),
                                   ),
-                                  child: Text(
-                                    item.shutterPrompt.focusLetters,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 20.sp,
-                                      fontWeight: FontWeight.w800,
-                                      color: primaryInk,
-                                      letterSpacing: 2.0,
-                                    ),
+                                  child: Wrap(
+                                    alignment: WrapAlignment.center,
+                                    spacing: 6.w,
+                                    runSpacing: 6.h,
+                                    children: item.shutterPrompt.focusLetters
+                                        .split(' ')
+                                        .where((t) => t.isNotEmpty)
+                                        .map((token) {
+                                          final isBlank = token.contains('_');
+                                          return Container(
+                                            constraints: const BoxConstraints(
+                                              minWidth: 34,
+                                              minHeight: 36,
+                                            ),
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 8.w,
+                                              vertical: 4.h,
+                                            ),
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                              color: isBlank
+                                                  ? AppColors.indigo500
+                                                        .withValues(alpha: 0.16)
+                                                  : (dark
+                                                        ? AppColors.slate700
+                                                        : Colors.white),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.r),
+                                              border: Border.all(
+                                                color: isBlank
+                                                    ? AppColors.indigo500
+                                                    : (dark
+                                                          ? AppColors.slate600
+                                                          : AppColors.slate300),
+                                                width: isBlank ? 1.5 : 1.0,
+                                              ),
+                                            ),
+                                            child: Text(
+                                              isBlank
+                                                  ? (selectedChoice ?? '?')
+                                                  : token,
+                                              style: TextStyle(
+                                                fontFamily: 'Outfit',
+                                                fontSize: 18.sp,
+                                                fontWeight: FontWeight.w800,
+                                                color: isBlank
+                                                    ? indigoInk
+                                                    : primaryInk,
+                                              ),
+                                            ),
+                                          );
+                                        })
+                                        .toList(),
                                   ),
                                 ),
                                 SizedBox(height: 10.h),

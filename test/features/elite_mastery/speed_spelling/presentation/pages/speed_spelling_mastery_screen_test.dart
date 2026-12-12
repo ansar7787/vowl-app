@@ -309,6 +309,14 @@ void main() {
       find.byKey(const Key('speed_spelling_ipa_clue_text')),
       findsOneWidget,
     );
+    expect(
+      find.byKey(const Key('speed_spelling_context_audio_button')),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.byKey(const Key('speed_spelling_context_audio_button')),
+    );
+    await tester.pump();
 
     await tester.tap(find.byKey(const Key('speed_spelling_key_m')));
     await tester.tap(find.byKey(const Key('speed_spelling_key_i')));

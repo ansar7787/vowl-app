@@ -70,6 +70,8 @@ class MasteryGameBoard extends StatelessWidget {
                       listenable: Listenable.merge([
                         controller.comboStreak,
                         controller.lastSolveWasFast,
+                        controller.bestTimeMs,
+                        controller.isNewBestTime,
                       ]),
                       builder: (context, _) {
                         return MasterySpeedComboBar(
@@ -80,6 +82,8 @@ class MasteryGameBoard extends StatelessWidget {
                           speedMultiplier: quest.speedMultiplier ?? 1.0,
                           comboStreak: controller.comboStreak.value,
                           isFastSolve: controller.lastSolveWasFast.value,
+                          bestTimeMs: controller.bestTimeMs.value,
+                          isNewBestTime: controller.isNewBestTime.value,
                           isAnswered: isAnswered,
                           primaryColor: theme.primaryColor,
                           isDark: isDark,
@@ -100,6 +104,12 @@ class MasteryGameBoard extends StatelessWidget {
                               controller.speakWord(spokenText, rate: 0.48),
                           onSpeakSlow: () =>
                               controller.speakWord(spokenText, rate: 0.34),
+                          onSpeakContext: () => controller.speakWord(
+                            SpeedSpellingMasteryController.buildSpellingBeeSpeech(
+                              quest,
+                            ),
+                            rate: 0.46,
+                          ),
                         );
                       },
                     ),

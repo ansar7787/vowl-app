@@ -16,6 +16,7 @@ class MasteryPromptAudioCard extends StatelessWidget {
   final bool showIpaClue;
   final VoidCallback onSpeakNormal;
   final VoidCallback onSpeakSlow;
+  final VoidCallback? onSpeakContext;
   final VoidCallback? onToggleIpaClue;
 
   const MasteryPromptAudioCard({
@@ -26,6 +27,7 @@ class MasteryPromptAudioCard extends StatelessWidget {
     this.showIpaClue = false,
     required this.onSpeakNormal,
     required this.onSpeakSlow,
+    this.onSpeakContext,
     this.onToggleIpaClue,
   });
 
@@ -229,6 +231,56 @@ class MasteryPromptAudioCard extends StatelessWidget {
               ],
             ],
           ),
+          if (onSpeakContext != null &&
+              quest.usageContext != null &&
+              quest.usageContext!.trim().isNotEmpty) ...[
+            SizedBox(height: 8.h),
+            Semantics(
+              button: true,
+              label: 'Hear word inside example sentence',
+              child: ScaleButton(
+                key: const Key('speed_spelling_context_audio_button'),
+                onTap: onSpeakContext,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 8.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.slate800 : AppColors.slate100,
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: isDark ? AppColors.slate700 : AppColors.slate300,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.record_voice_over_rounded,
+                        size: 16.sp,
+                        color: instructionInk,
+                      ),
+                      SizedBox(width: 6.w),
+                      Flexible(
+                        child: Text(
+                          'Hear in Sentence (Spelling-Bee Read)',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
+                            color: subColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

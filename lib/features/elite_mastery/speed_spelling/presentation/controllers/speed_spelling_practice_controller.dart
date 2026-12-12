@@ -10,11 +10,13 @@ import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helpe
 class SpeedSpellingSoundBeat {
   final String beatAudio;
   final String targetChunk;
+  final String soundExample;
   final String note;
 
   const SpeedSpellingSoundBeat({
     required this.beatAudio,
     required this.targetChunk,
+    this.soundExample = '',
     required this.note,
   });
 
@@ -22,6 +24,7 @@ class SpeedSpellingSoundBeat {
     return SpeedSpellingSoundBeat(
       beatAudio: (json['beatAudio'] ?? '').toString(),
       targetChunk: (json['targetChunk'] ?? '').toString(),
+      soundExample: (json['soundExample'] ?? '').toString(),
       note: (json['note'] ?? '').toString(),
     );
   }

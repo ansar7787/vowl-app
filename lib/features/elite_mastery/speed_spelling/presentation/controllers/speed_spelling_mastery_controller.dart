@@ -3,6 +3,8 @@ import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_keypad_helper.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
 
 /// Controller managing Mastery Speed Spelling ("Reusable-Key Speed Pad").
 ///
@@ -12,43 +14,6 @@ import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.
 class SpeedSpellingMasteryController {
   static const List<String> vowelKeys = ['a', 'e', 'i', 'o', 'u'];
   static const Set<String> _vowelSet = {'a', 'e', 'i', 'o', 'u'};
-
-  static const Map<String, List<String>> _phoneticNeighbors = {
-    'b': ['p', 'd'],
-    'c': ['k', 's'],
-    'd': ['t', 'b'],
-    'f': ['v', 'p'],
-    'g': ['j', 'k'],
-    'h': ['w', 'y'],
-    'j': ['g', 'y'],
-    'k': ['c', 'q'],
-    'l': ['r', 'n'],
-    'm': ['n', 'b'],
-    'n': ['m', 'l'],
-    'p': ['b', 'f'],
-    'q': ['k', 'w'],
-    'r': ['l', 'w'],
-    's': ['z', 'c'],
-    't': ['d', 'k'],
-    'v': ['f', 'w'],
-    'w': ['v', 'h'],
-    'x': ['z', 's'],
-    'y': ['j', 'h'],
-    'z': ['s', 'x'],
-  };
-
-  static const List<String> _fallbackConsonants = [
-    's',
-    't',
-    'n',
-    'r',
-    'l',
-    'c',
-    'd',
-    'm',
-    'p',
-    'k',
-  ];
 
   final ValueNotifier<List<String>> slots = ValueNotifier<List<String>>(
     const [],
@@ -64,11 +29,26 @@ class SpeedSpellingMasteryController {
   final ValueNotifier<int> shakeCount = ValueNotifier<int>(0);
   final ValueNotifier<bool> showIpaClue = ValueNotifier<bool>(false);
   final ValueNotifier<bool> lastSolveWasFast = ValueNotifier<bool>(false);
+  final ValueNotifier<int?> bestTimeMs = ValueNotifier<int?>(null);
+  final ValueNotifier<bool> isNewBestTime = ValueNotifier<bool>(false);
 
+  final SpeedSpellingStatsStore _statsStore = SpeedSpellingStatsStore();
   String _targetWord = '';
   String? _configuredQuestKey;
+  int _accumulatedElapsedMs = 0;
   bool _hintAppliedForCurrentQuest = false;
   bool _disposed = false;
+
+  /// Builds IELTS/Spelling-Bee 3-part spoken cue (`word. sentence. word.`).
+  static String buildSpellingBeeSpeech(EliteMasteryQuest quest) {
+    final w = (quest.textToSpeak ?? quest.word ?? '').trim();
+    final raw = (quest.usageContext ?? '').trim();
+    final cut = raw.indexOf('(');
+    final cleanSentence = (cut > 0 ? raw.substring(0, cut) : raw).trim();
+    if (cleanSentence.isEmpty) return w;
+    if (w.isEmpty) return cleanSentence;
+    return '$w. $cleanSentence $w.';
+  }
 
   String get targetWord => _targetWord;
 
@@ -100,20 +80,68 @@ class SpeedSpellingMasteryController {
     lockedHintIndices.value = const {};
     slots.value = List<String>.filled(word.length, '');
     activeSlotIndex.value = 0;
-    consonantKeys.value = _buildConsonantKeys(word, quest.options);
+    consonantKeys.value = buildSpeedSpellingConsonantKeys(word, quest.options);
     return true;
   }
 
   /// Clears session state so restarting a level from the pause menu starts fresh.
   void resetSession() {
     _configuredQuestKey = null;
+    _accumulatedElapsedMs = 0;
     _hintAppliedForCurrentQuest = false;
     showIpaClue.value = false;
     lastSolveWasFast.value = false;
+    isNewBestTime.value = false;
     comboStreak.value = 0;
     lockedHintIndices.value = const {};
     slots.value = const [];
     activeSlotIndex.value = 0;
+  }
+
+  /// Loads cached personal-best clear time for [level].
+  void loadBestTime(int level) {
+    _statsStore.loadBestLevelTimeMs(level).then((ms) {
+      if (!_disposed && ms != null) bestTimeMs.value = ms;
+    });
+  }
+
+  /// Records elapsed time for a solved quest and updates trouble-word store.
+  void onQuestSolved(
+    EliteMasteryQuest quest,
+    int elapsedMs, {
+    bool isFast = false,
+  }) {
+    _accumulatedElapsedMs += elapsedMs.clamp(0, 120000);
+    recordCorrect(isFast: isFast);
+    final word = (quest.word ?? quest.correctAnswer ?? '').trim();
+    if (word.isNotEmpty) {
+      _statsStore.clearTroubleWord(word);
+    }
+  }
+
+  /// Persists personal-best time when the full Mastery level completes.
+  void finalizeLevelTime(int level) {
+    if (_accumulatedElapsedMs <= 0) return;
+    _statsStore.recordLevelClearTime(level, _accumulatedElapsedMs).then((res) {
+      if (_disposed) return;
+      bestTimeMs.value = res.bestMs;
+      isNewBestTime.value = res.isNewRecord;
+    });
+  }
+
+  /// Records a missed Mastery word for free spaced warm-up in Learn.
+  void recordMissedQuest(EliteMasteryQuest quest) {
+    recordWrong();
+    final word = (quest.word ?? quest.correctAnswer ?? '').trim();
+    if (word.isEmpty) return;
+    _statsStore.recordTroubleWord(
+      SpeedSpellingTroubleWord(
+        word: word,
+        ipa: quest.targetAccent ?? '',
+        rule: quest.spellingRule ?? '',
+        usageContext: quest.usageContext ?? '',
+      ),
+    );
   }
 
   /// Resets typed slots for the current quest (e.g. on retry after wrong answer).
@@ -136,57 +164,6 @@ class SpeedSpellingMasteryController {
     final multiplier = (quest.speedMultiplier ?? 1.0).clamp(0.8, 1.8);
     final millis = (24000 / multiplier).round().clamp(12000, 30000);
     return Duration(milliseconds: millis);
-  }
-
-  /// Deterministic O(k) keypad construction: includes every distinct consonant
-  /// in [word], plus curated phonetic decoys from [options], padded up to 10.
-  List<String> _buildConsonantKeys(String word, List<String>? options) {
-    final chosen = <String>{};
-    for (var i = 0; i < word.length; i++) {
-      final ch = word[i];
-      if (_isAsciiLetter(ch) && !_vowelSet.contains(ch)) {
-        chosen.add(ch);
-      }
-    }
-
-    if (options != null) {
-      for (final raw in options) {
-        final clean = raw.trim().toLowerCase();
-        if (clean.length == 1 &&
-            _isAsciiLetter(clean) &&
-            !_vowelSet.contains(clean)) {
-          chosen.add(clean);
-        }
-        if (chosen.length >= 10) break;
-      }
-    }
-
-    if (chosen.length < 10) {
-      for (var i = 0; i < word.length && chosen.length < 10; i++) {
-        final neighbors = _phoneticNeighbors[word[i]];
-        if (neighbors == null) continue;
-        for (final n in neighbors) {
-          if (!_vowelSet.contains(n)) {
-            chosen.add(n);
-            if (chosen.length >= 10) break;
-          }
-        }
-      }
-    }
-
-    for (final fb in _fallbackConsonants) {
-      if (chosen.length >= 10) break;
-      chosen.add(fb);
-    }
-
-    final sorted = chosen.toList()..sort();
-    return sorted;
-  }
-
-  bool _isAsciiLetter(String ch) {
-    if (ch.length != 1) return false;
-    final code = ch.codeUnitAt(0);
-    return code >= 97 && code <= 122;
   }
 
   /// Places [letter] into the active unlocked slot. Returns the completed guess
@@ -371,5 +348,7 @@ class SpeedSpellingMasteryController {
     shakeCount.dispose();
     showIpaClue.dispose();
     lastSolveWasFast.dispose();
+    bestTimeMs.dispose();
+    isNewBestTime.dispose();
   }
 }

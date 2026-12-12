@@ -19,6 +19,7 @@ class PracticeSoundBeatRail extends StatelessWidget {
   final int shakeCount;
   final VoidCallback onPlayWord;
   final VoidCallback onToggleSpeed;
+  final ValueChanged<String>? onPlayAnchor;
   final ValueChanged<int> onTapBeatSlot;
 
   const PracticeSoundBeatRail({
@@ -33,6 +34,7 @@ class PracticeSoundBeatRail extends StatelessWidget {
     required this.shakeCount,
     required this.onPlayWord,
     required this.onToggleSpeed,
+    this.onPlayAnchor,
     required this.onTapBeatSlot,
   });
 
@@ -205,6 +207,67 @@ class PracticeSoundBeatRail extends StatelessWidget {
                     );
                   }),
                 ),
+                if (!isVerifiedCorrect &&
+                    onPlayAnchor != null &&
+                    activeBeatIndex >= 0 &&
+                    activeBeatIndex < item.soundBeats.length &&
+                    item
+                        .soundBeats[activeBeatIndex]
+                        .soundExample
+                        .isNotEmpty) ...[
+                  SizedBox(height: 10.h),
+                  Center(
+                    child: ScaleButton(
+                      key: const Key('practice_beat_anchor_button'),
+                      onTap: () => onPlayAnchor!(
+                        item.soundBeats[activeBeatIndex].soundExample,
+                      ),
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 8.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.indigo500.withValues(
+                            alpha: dark ? 0.20 : 0.10,
+                          ),
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.hearing_rounded,
+                              size: 16.sp,
+                              color: ElitePhaseHelper.accentInk(
+                                context,
+                                AppColors.indigo400,
+                                AppColors.indigo600,
+                              ),
+                            ),
+                            SizedBox(width: 6.w),
+                            Flexible(
+                              child: Text(
+                                'Hear beat sound (like "${item.soundBeats[activeBeatIndex].soundExample}")',
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: ElitePhaseHelper.accentInk(
+                                    context,
+                                    AppColors.indigo400,
+                                    AppColors.indigo600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

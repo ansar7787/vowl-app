@@ -14,6 +14,8 @@ class MasterySpeedComboBar extends StatelessWidget {
   final double speedMultiplier;
   final int comboStreak;
   final bool isFastSolve;
+  final int? bestTimeMs;
+  final bool isNewBestTime;
   final bool isAnswered;
   final Color primaryColor;
   final bool isDark;
@@ -27,6 +29,8 @@ class MasterySpeedComboBar extends StatelessWidget {
     required this.speedMultiplier,
     required this.comboStreak,
     this.isFastSolve = false,
+    this.bestTimeMs,
+    this.isNewBestTime = false,
     required this.isAnswered,
     required this.primaryColor,
     required this.isDark,
@@ -69,6 +73,15 @@ class MasterySpeedComboBar extends StatelessWidget {
                   _MetaPill(
                     label: '${speedMultiplier.toStringAsFixed(1)}x PACE',
                     color: AppColors.amber500,
+                    isDark: isDark,
+                  ),
+                if (bestTimeMs != null)
+                  _MetaPill(
+                    key: const Key('speed_spelling_best_time_pill'),
+                    label: isNewBestTime
+                        ? 'NEW PB ${(bestTimeMs! / 1000).toStringAsFixed(1)}s'
+                        : 'PB ${(bestTimeMs! / 1000).toStringAsFixed(1)}s',
+                    color: isNewBestTime ? AppColors.emerald500 : primaryColor,
                     isDark: isDark,
                   ),
               ],
