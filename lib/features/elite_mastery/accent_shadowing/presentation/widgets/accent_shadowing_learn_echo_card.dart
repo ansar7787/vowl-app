@@ -6,6 +6,7 @@ import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_quiet_rhythm_quiz.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Optional zero-penalty echo practice & natural-flow explanation cards for Learn phase.
@@ -221,10 +222,14 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
                     height: 1.45,
                   ),
                 ),
-                ElitePhaseHelper.buildTranslateBar(
-                  context,
-                  text: targetPhrase,
-                  accentColor: categoryInk,
+                Padding(
+                  padding: EdgeInsets.only(top: 10.h),
+                  child: buildShadowingTranslateBar(
+                    context,
+                    key: ValueKey('learn_note_translate_$explanation'),
+                    text: explanation,
+                    accentColor: categoryInk,
+                  ),
                 ),
               ],
             ),

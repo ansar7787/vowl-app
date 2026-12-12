@@ -1,6 +1,9 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
@@ -9,6 +12,7 @@ import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/contro
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_coach_pad.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_compare_panel.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_pacing_strip.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_quiet_rhythm_quiz.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Practice Phase screen for Accent Shadowing: "Fading-Cue Coaching Lab".
@@ -60,13 +64,14 @@ class _AccentShadowingPracticeScreenState
       vsync: this,
       duration: const Duration(milliseconds: 2200),
     );
-    ElitePhaseHelper.preWarmTts();
+    unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
     _loadCurriculum();
   }
 
   @override
   void dispose() {
     _sweepController.dispose();
+    PhaseTtsHelper.stopAll(stopService: true);
     _voice.stopAllAudio();
     if (_ownsVoiceController) _voice.dispose();
     _scrollController.dispose();
@@ -133,6 +138,7 @@ class _AccentShadowingPracticeScreenState
   void _onActionPressed() {
     final quests = _quests.value;
     if (quests.isEmpty || !_isPassCleared.value) return;
+    PhaseTtsHelper.stopAll(stopService: true);
     _voice.stopAllAudio();
     _sweepController.reset();
 
@@ -291,7 +297,7 @@ class _AccentShadowingPracticeScreenState
             ValueListenableBuilder<bool>(
               valueListenable: _showHint,
               builder: (context, showHint, _) => showHint
-                  ? ElitePhaseHelper.buildHintBanner(context, hint)
+                  ? PracticeHintCard(hint: hint)
                   : const SizedBox.shrink(),
             ),
             AnimatedBuilder(

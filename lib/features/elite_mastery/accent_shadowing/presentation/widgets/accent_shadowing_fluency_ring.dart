@@ -9,6 +9,7 @@ import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_combo_header.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_melody_curve.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_quiet_rhythm_quiz.dart';
 
 /// Radial 0–100% Live Fluency Ring & target phrase stage for Mastery.
 ///
@@ -147,7 +148,10 @@ class AccentShadowingFluencyRing extends StatelessWidget {
               if (pureEarMode && !hasAttempt && !isAnswered)
                 ShadowingInfoPill(
                   icon: Icons.hearing_rounded,
-                  label: 'By ear',
+                  label: context.tr(
+                    'games.accent_shadowing_by_ear',
+                    fallback: 'By ear',
+                  ),
                   color: goldInk,
                   isDark: isDark,
                 ),
@@ -350,16 +354,28 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                 color: primaryColor.withValues(alpha: isDark ? 0.14 : 0.08),
                 borderRadius: BorderRadius.circular(12.r),
               ),
-              child: Text(
-                shadowingFocus,
-                softWrap: true,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white : AppColors.slate800,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    shadowingFocus,
+                    softWrap: true,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? Colors.white : AppColors.slate800,
+                    ),
+                  ),
+                  SizedBox(height: 6.h),
+                  buildShadowingTranslateBar(
+                    context,
+                    key: ValueKey('mastery_focus_translate_$shadowingFocus'),
+                    text: shadowingFocus,
+                    accentColor: goldInk,
+                  ),
+                ],
               ),
             ),
           ],

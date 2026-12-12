@@ -139,6 +139,8 @@ void main() {
         expect(find.byType(AccentShadowingContrastCard), findsOneWidget);
         expect(find.text('Phrase 1 of 2'), findsOneWidget);
         expect(find.text('See-yuh tuh-MOR-oh'), findsOneWidget);
+        // Phrase card + explanation card both provide inline translation
+        expect(find.text('Translate'), findsAtLeastNWidgets(2));
 
         // Flip from Native Flow to Flat Words
         final toggle = find.byKey(const Key('learn_contrast_toggle'));

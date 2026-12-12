@@ -7,6 +7,7 @@ import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_melody_curve.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_quiet_rhythm_quiz.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Interactive Flat-vs-Native contrast card for the Accent Shadowing Learn phase.
@@ -345,6 +346,13 @@ class AccentShadowingContrastCard extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+              SizedBox(height: 10.h),
+              buildShadowingTranslateBar(
+                context,
+                key: ValueKey('learn_phrase_translate_$targetPhrase'),
+                text: targetPhrase,
+                accentColor: categoryInk,
               ),
             ],
           ),

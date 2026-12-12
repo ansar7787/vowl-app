@@ -5,7 +5,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
-import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_mastery_compare.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_quiet_rhythm_quiz.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
@@ -256,12 +256,14 @@ class PracticeRhythmSummaryCard extends StatelessWidget {
                   height: 1.45,
                 ),
               ),
+              SizedBox(height: 10.h),
+              buildShadowingTranslateBar(
+                context,
+                key: ValueKey('practice_note_translate_$explanation'),
+                text: explanation,
+                accentColor: emeraldInk,
+              ),
             ],
-            ElitePhaseHelper.buildTranslateBar(
-              context,
-              text: targetPhrase,
-              accentColor: emeraldInk,
-            ),
           ],
         ),
       ),

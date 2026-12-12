@@ -30,20 +30,12 @@ class ShadowMelodyCurve extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
-    final label = switch (intonationTone) {
-      'rise' => context.tr(
-        'games.accent_shadowing_tone_rise',
-        fallback: 'Rising Finish',
-      ),
-      'fall-rise' => context.tr(
-        'games.accent_shadowing_tone_lift',
-        fallback: 'Lift & Settle',
-      ),
-      _ => context.tr(
-        'games.accent_shadowing_tone_fall',
-        fallback: 'Falling Finish',
-      ),
+    final (toneKey, toneFallback) = switch (intonationTone) {
+      'rise' => ('games.accent_shadowing_tone_rise', 'Rising Finish'),
+      'fall-rise' => ('games.accent_shadowing_tone_lift', 'Lift & Settle'),
+      _ => ('games.accent_shadowing_tone_fall', 'Falling Finish'),
     };
+    final label = context.tr(toneKey, fallback: toneFallback);
 
     return Semantics(
       label: 'Intonation curve: $label',
@@ -326,7 +318,12 @@ class HearAndShadowBar extends StatelessWidget {
                         SizedBox(width: 4.w),
                         Flexible(
                           child: Text(
-                            headphones ? 'Together' : 'Echo',
+                            context.tr(
+                              headphones
+                                  ? 'games.accent_shadowing_together'
+                                  : 'games.accent_shadowing_echo',
+                              fallback: headphones ? 'Together' : 'Echo',
+                            ),
                             softWrap: true,
                             textAlign: TextAlign.center,
                             style: TextStyle(

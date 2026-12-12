@@ -1,7 +1,10 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -51,12 +54,13 @@ class _AccentShadowingLearnScreenState
     super.initState();
     _ownsVoiceController = widget.voiceController == null;
     _voice = widget.voiceController ?? AccentShadowingVoiceController();
-    ElitePhaseHelper.preWarmTts();
+    unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
     _loadCurriculum();
   }
 
   @override
   void dispose() {
+    PhaseTtsHelper.stopAll(stopService: true);
     _voice.stopAllAudio();
     if (_ownsVoiceController) _voice.dispose();
     _scrollController.dispose();
@@ -99,6 +103,7 @@ class _AccentShadowingLearnScreenState
     final quests = _quests.value;
     if (quests.isEmpty) return;
 
+    PhaseTtsHelper.stopAll(stopService: true);
     _voice.stopAllAudio();
     _voice.selectionHaptic();
 
@@ -121,6 +126,7 @@ class _AccentShadowingLearnScreenState
 
   void _onPrevious() {
     if (_currentIndex.value <= 0) return;
+    PhaseTtsHelper.stopAll(stopService: true);
     _voice.stopAllAudio();
     _voice.selectionHaptic();
     _currentIndex.value--;

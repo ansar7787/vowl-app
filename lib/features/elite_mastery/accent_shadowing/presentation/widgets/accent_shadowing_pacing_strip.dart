@@ -5,6 +5,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_melody_curve.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_quiet_rhythm_quiz.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Practice-phase 2-pass sentence strip with a horizontal Tempo Sweep Ribbon,
@@ -308,6 +309,13 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          SizedBox(height: 10.h),
+          buildShadowingTranslateBar(
+            context,
+            key: ValueKey('practice_phrase_translate_${words.join('_')}'),
+            text: words.join(' '),
+            accentColor: goldInk,
           ),
 
           if (isPass2) ...[

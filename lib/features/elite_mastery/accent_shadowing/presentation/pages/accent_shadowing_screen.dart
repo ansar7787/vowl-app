@@ -1,9 +1,12 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -63,10 +66,12 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
     initEliteMasteryGame();
+    unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
   }
 
   @override
   void dispose() {
+    PhaseTtsHelper.stopAll(stopService: true);
     _voice.stopAllAudio();
     if (_ownsVoiceController) {
       _voice.dispose();
@@ -94,6 +99,7 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
 
   void _handleFail(EliteMasteryQuest quest, String reason) {
     if (isAnsweredNotifier.value) return;
+    PhaseTtsHelper.stopAll(stopService: true);
     _voice.stopAllAudio();
     _comboCount.value = 0;
     _shakeCount.value++;
@@ -101,6 +107,7 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
   }
 
   void _handleContinue() {
+    PhaseTtsHelper.stopAll(stopService: true);
     _voice.stopAllAudio();
     // Do NOT clear isAnsweredNotifier manually here so GameScreenMixin.handleStateUpdate
     // detects isRetry / isNewQuestion accurately when EliteMasteryBloc emits.
@@ -152,6 +159,7 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
               disablePadding: true,
               fullScreenContent: true,
               onPause: () {
+                PhaseTtsHelper.stopAll(stopService: true);
                 _voice.stopAllAudio();
                 onGamePaused();
               },

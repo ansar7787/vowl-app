@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
-import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_diagnostics.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_quiet_rhythm_quiz.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Toggle chip used inside the Flat vs. Native contrast switch.
@@ -251,6 +251,16 @@ class MouthCueNoteCard extends StatelessWidget {
                   .toList(),
             ),
           ],
+          SizedBox(height: 10.h),
+          buildShadowingTranslateBar(
+            context,
+            key: ValueKey('learn_tip_translate_$mouthTip'),
+            text: [
+              mouthTip,
+              ...linkingNotes,
+            ].where((s) => s.trim().isNotEmpty).join(' '),
+            accentColor: categoryInk,
+          ),
         ],
       ),
     );
@@ -303,84 +313,6 @@ class ShadowVoiceLevelBars extends StatelessWidget {
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-/// 20-bar recorded amplitude contour + delivery balance cue shown in Compare view.
-class UserAcousticContourBar extends StatelessWidget {
-  final AcousticContourSummary contour;
-  final bool isDark;
-
-  const UserAcousticContourBar({
-    super.key,
-    required this.contour,
-    required this.isDark,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    if (contour.bins.isEmpty) return const SizedBox.shrink();
-    final muted = isDark ? AppColors.slate300 : AppColors.slate600;
-    final status = contour.pauseCount > 0
-        ? '${contour.pauseCount} pause(s) — keep breath flowing'
-        : (contour.isFlatMonotone
-              ? 'Steady volume — punch key words more'
-              : 'Smooth rhythm contrast');
-    final barColor = contour.pauseCount > 0
-        ? (isDark ? AppColors.amber400 : CategoryColors.eliteMasteryDark)
-        : AppColors.emerald500;
-
-    return Container(
-      key: const Key('user_acoustic_contour'),
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.slate800 : AppColors.slate100,
-        borderRadius: BorderRadius.circular(10.r),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.graphic_eq_rounded, size: 14.sp, color: barColor),
-              SizedBox(width: 6.w),
-              Expanded(
-                child: Text(
-                  'Your voice: $status',
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                    color: muted,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 6.h),
-          SizedBox(
-            height: 20.h,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: List.generate(contour.bins.length, (i) {
-                final v = contour.bins[i].clamp(0.10, 1.0);
-                return Expanded(
-                  child: Container(
-                    height: (20 * v).h,
-                    margin: EdgeInsets.symmetric(horizontal: 1.w),
-                    decoration: BoxDecoration(
-                      color: barColor.withValues(alpha: 0.35 + (0.65 * v)),
-                      borderRadius: BorderRadius.circular(3.r),
-                    ),
-                  ),
-                );
-              }),
-            ),
-          ),
-        ],
       ),
     );
   }

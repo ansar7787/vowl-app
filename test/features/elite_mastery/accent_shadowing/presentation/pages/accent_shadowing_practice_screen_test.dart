@@ -163,6 +163,7 @@ void main() {
 
         expect(find.byType(AccentShadowingPacingStrip), findsOneWidget);
         expect(find.text('Step 1 of 2 • Guided'), findsOneWidget);
+        expect(find.text('Translate'), findsAtLeastNWidgets(1));
 
         // Cannot skip before Pass 1 clears
         final ctaPass1 = find.text('Say the phrase to continue');
