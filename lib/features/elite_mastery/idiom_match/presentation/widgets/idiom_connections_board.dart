@@ -157,74 +157,78 @@ class IdiomConnectionsBoard extends StatelessWidget {
             for (final sIdx in unmatchedSituations) ...[
               Padding(
                 padding: EdgeInsets.only(bottom: 8.h),
-                child: Semantics(
-                  button: true,
-                  selected: selectedSituationIdx == sIdx,
-                  label: 'Situation: ${board.pairs[sIdx].situation}',
-                  child: ScaleButton(
-                    key: Key('practice_situation_$sIdx'),
-                    debounceDuration: const Duration(milliseconds: 180),
-                    onTap: () => onSelectSituation(sIdx),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 48),
-                      child: AnimatedContainer(
-                        duration: VowlMotion.shouldReduceMotion(context)
-                            ? Duration.zero
-                            : VowlMotion.fast,
-                        width: double.infinity,
-                        padding: EdgeInsets.all(14.r),
-                        decoration: BoxDecoration(
-                          color: selectedSituationIdx == sIdx
-                              ? catAccent.withValues(alpha: dark ? 0.18 : 0.1)
-                              : IdiomSurfaceStyle.cardBg(context),
-                          borderRadius: BorderRadius.circular(14.r),
-                          border: Border.all(
-                            color: selectedSituationIdx == sIdx
-                                ? catAccent
-                                : (hintedPairIdx == sIdx
-                                      ? catAccent.withValues(alpha: 0.75)
-                                      : (dark
-                                            ? AppColors.slate700
-                                            : AppColors.slate200)),
-                            width:
-                                selectedSituationIdx == sIdx ||
-                                    hintedPairIdx == sIdx
-                                ? 1.6
-                                : 1.1,
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              board.pairs[sIdx].situation,
-                              softWrap: true,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 14.5.sp,
-                                fontWeight: selectedSituationIdx == sIdx
-                                    ? FontWeight.w600
-                                    : FontWeight.w400,
-                                color: primaryInk,
-                                height: 1.42,
+                child: AnimatedContainer(
+                  duration: VowlMotion.shouldReduceMotion(context)
+                      ? Duration.zero
+                      : VowlMotion.fast,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: selectedSituationIdx == sIdx
+                        ? catAccent.withValues(alpha: dark ? 0.18 : 0.1)
+                        : IdiomSurfaceStyle.cardBg(context),
+                    borderRadius: BorderRadius.circular(14.r),
+                    border: Border.all(
+                      color: selectedSituationIdx == sIdx
+                          ? catAccent
+                          : (hintedPairIdx == sIdx
+                                ? catAccent.withValues(alpha: 0.75)
+                                : (dark
+                                      ? AppColors.slate700
+                                      : AppColors.slate200)),
+                      width:
+                          selectedSituationIdx == sIdx || hintedPairIdx == sIdx
+                          ? 1.6
+                          : 1.1,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Semantics(
+                        button: true,
+                        selected: selectedSituationIdx == sIdx,
+                        label: 'Situation: ${board.pairs[sIdx].situation}',
+                        child: ScaleButton(
+                          key: Key('practice_situation_$sIdx'),
+                          debounceDuration: const Duration(milliseconds: 180),
+                          onTap: () => onSelectSituation(sIdx),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
+                            child: Padding(
+                              padding: EdgeInsets.all(14.r),
+                              child: Text(
+                                board.pairs[sIdx].situation,
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 14.5.sp,
+                                  fontWeight: selectedSituationIdx == sIdx
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                  color: primaryInk,
+                                  height: 1.42,
+                                ),
                               ),
                             ),
-                            if (selectedSituationIdx == sIdx)
-                              IdiomSurfaceStyle.translateBar(
-                                context,
-                                buttonKey: const Key(
-                                  'practice_situation_translate_button',
-                                ),
-                                toggleKey: const Key(
-                                  'practice_situation_translate_toggle',
-                                ),
-                                text: board.pairs[sIdx].situation,
-                                accentColor: catTextInk,
-                              ),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
+                      if (selectedSituationIdx == sIdx)
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(14.w, 0, 14.w, 12.h),
+                          child: IdiomSurfaceStyle.translateBar(
+                            context,
+                            buttonKey: const Key(
+                              'practice_situation_translate_button',
+                            ),
+                            toggleKey: const Key(
+                              'practice_situation_translate_toggle',
+                            ),
+                            text: board.pairs[sIdx].situation,
+                            accentColor: catTextInk,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ),

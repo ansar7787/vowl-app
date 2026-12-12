@@ -246,6 +246,12 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        await tester.ensureVisible(
+          find.byKey(const Key('learn_meaning_shutter')),
+        );
+        await tester.tap(find.byKey(const Key('learn_meaning_shutter')));
+        await tester.pump();
+        expect(tester.takeException(), isNull);
         assertNoGameEllipsis(tester, [
           IdiomXrayQuoteCard,
           IdiomXrayTokenPanel,
@@ -272,6 +278,12 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.ensureVisible(
+          find.byKey(const Key('practice_situation_0')),
+        );
+        await tester.tap(find.byKey(const Key('practice_situation_0')));
+        await tester.pump(const Duration(milliseconds: 220));
         expect(tester.takeException(), isNull);
         assertNoGameEllipsis(tester, [IdiomConnectionsBoard]);
       },
