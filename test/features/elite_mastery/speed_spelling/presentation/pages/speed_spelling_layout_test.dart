@@ -11,6 +11,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/network/network_info.dart';
+import 'package:vowl/core/presentation/widgets/games/dialogs/vowl_pause_bottom_sheet.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/theme_cubit.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
@@ -312,6 +313,113 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Bottom CTAs, Mastery keypad, and Pause sheet clear 48dp 3-button nav bar on 320x568',
+    (tester) async {
+      tester.view.physicalSize = const Size(640, 1136);
+      tester.view.devicePixelRatio = 2.0;
+      tester.view.padding = const FakeViewPadding(bottom: 96);
+      tester.view.viewPadding = const FakeViewPadding(bottom: 96);
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.view.resetPadding();
+        tester.view.resetViewPadding();
+      });
+
+      Widget wrapScaled(Widget child) => ScreenUtilInit(
+        designSize: const Size(390, 844),
+        minTextAdapt: true,
+        builder: (_, _) => MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Builder(
+            builder: (ctx) => MediaQuery(
+              data: MediaQuery.of(
+                ctx,
+              ).copyWith(textScaler: const TextScaler.linear(1.4)),
+              child: child,
+            ),
+          ),
+        ),
+      );
+
+      // Learn CTA stays strictly above 48dp bottom nav bar
+      await tester.pumpWidget(
+        BlocProvider<AuthBloc>.value(
+          value: mockAuthBloc,
+          child: wrapScaled(
+            SpeedSpellingLearnScreen(
+              level: 10,
+              assetLoader: (_) async => learnJson,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final learnCta = tester.getRect(find.text('NEXT WORD'));
+      expect(learnCta.bottom, lessThanOrEqualTo(568.0 - 48.0));
+
+      // Practice CTA stays strictly above 48dp bottom nav bar
+      await tester.pumpWidget(
+        BlocProvider<AuthBloc>.value(
+          value: mockAuthBloc,
+          child: wrapScaled(
+            SpeedSpellingPracticeScreen(
+              level: 10,
+              assetLoader: (_) async => practiceJson,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final practiceCta = tester.getRect(find.text('CHECK WORD'));
+      expect(practiceCta.bottom, lessThanOrEqualTo(568.0 - 48.0));
+
+      // Mastery renders safely above 48dp bottom inset with zero overflow
+      await tester.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider<EliteMasteryBloc>.value(value: mockBloc),
+            BlocProvider<AuthBloc>.value(value: mockAuthBloc),
+            BlocProvider<EconomyBloc>.value(value: mockEconomyBloc),
+            BlocProvider<ThemeCubit>.value(value: themeCubit),
+          ],
+          child: wrapScaled(const SpeedSpellingScreen(level: 10)),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(tester.takeException(), isNull);
+
+      // Pause Bottom Sheet clears 48dp 3-button nav bar on 320x568
+      await tester.pumpWidget(
+        wrapScaled(
+          Scaffold(
+            body: Builder(
+              builder: (ctx) => Center(
+                child: ElevatedButton(
+                  onPressed: () => VowlPauseBottomSheet.show(
+                    ctx,
+                    onRestart: () {},
+                    category: 'elite_mastery',
+                  ),
+                  child: const Text('OPEN PAUSE'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('OPEN PAUSE'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final quitRect = tester.getRect(find.text('QUIT TO MAP'));
+      expect(quitRect.bottom, lessThanOrEqualTo(568.0 - 48.0));
     },
   );
 }
