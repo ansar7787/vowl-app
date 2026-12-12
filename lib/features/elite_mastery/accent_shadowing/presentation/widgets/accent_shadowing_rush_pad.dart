@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
 
@@ -63,8 +64,14 @@ class AccentShadowingRushPad extends StatelessWidget {
                       : () => controller.toggleCompareMode(!compareMode),
                   child: Text(
                     compareMode
-                        ? 'Back to Live Mic Shadow'
-                        : 'Quiet / Record & Compare Mode',
+                        ? context.tr(
+                            'games.accent_shadowing_back_live_mic',
+                            fallback: 'Back to Live Mic Shadow',
+                          )
+                        : context.tr(
+                            'games.accent_shadowing_quiet_mode',
+                            fallback: 'Quiet / Record & Compare Mode',
+                          ),
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,
@@ -135,8 +142,14 @@ class AccentShadowingRushPad extends StatelessWidget {
                       Flexible(
                         child: Text(
                           listening
-                              ? 'Shadowing Live... Tap to Stop'
-                              : 'Shadow Now',
+                              ? context.tr(
+                                  'games.accent_shadowing_stop_shadow',
+                                  fallback: 'Shadowing Live... Tap to Stop',
+                                )
+                              : context.tr(
+                                  'games.accent_shadowing_shadow_now',
+                                  fallback: 'Shadow Now',
+                                ),
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
@@ -256,7 +269,15 @@ class AccentShadowingRushPad extends StatelessWidget {
                       SizedBox(width: 8.w),
                       Flexible(
                         child: Text(
-                          recording ? 'Stop Recording' : 'Record & Compare',
+                          recording
+                              ? context.tr(
+                                  'games.accent_shadowing_stop_recording',
+                                  fallback: 'Stop Recording',
+                                )
+                              : context.tr(
+                                  'games.accent_shadowing_record_compare',
+                                  fallback: 'Record & Compare',
+                                ),
                           softWrap: true,
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -319,7 +340,12 @@ class AccentShadowingRushPad extends StatelessWidget {
                       side: const BorderSide(color: AppColors.rose500),
                       minimumSize: const Size.fromHeight(48),
                     ),
-                    child: const Text('Needs Work'),
+                    child: Text(
+                      context.tr(
+                        'games.accent_shadowing_needs_work',
+                        fallback: 'Needs Work',
+                      ),
+                    ),
                   ),
                 ),
                 SizedBox(width: 10.w),
@@ -332,7 +358,12 @@ class AccentShadowingRushPad extends StatelessWidget {
                       foregroundColor: Colors.white,
                       minimumSize: const Size.fromHeight(48),
                     ),
-                    child: const Text('Nailed It'),
+                    child: Text(
+                      context.tr(
+                        'games.accent_shadowing_nailed_it',
+                        fallback: 'Nailed It',
+                      ),
+                    ),
                   ),
                 ),
               ],

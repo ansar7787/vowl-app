@@ -194,6 +194,12 @@ class _AccentShadowingLearnScreenState
         .map((e) => e.toString())
         .toList();
     final speedLevel = (current['speedLevel'] as num? ?? 0.85).toDouble();
+    final cefr = (current['cefr'] as String? ?? '').trim();
+    final stressIndices =
+        (current['stressIndices'] as List<dynamic>?)
+            ?.map((e) => (e as num).toInt())
+            .toSet() ??
+        const <int>{};
     final explanation = current['explanation'] as String? ?? '';
     final words = targetPhrase
         .split(RegExp(r'\s+'))
@@ -243,8 +249,32 @@ class _AccentShadowingLearnScreenState
                     ),
                   ),
                 ),
+                if (cefr.isNotEmpty)
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 4.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.emerald500.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: Text(
+                      cefr,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w800,
+                        color: ElitePhaseHelper.accentInk(
+                          context,
+                          AppColors.emerald500,
+                          AppColors.emerald600,
+                        ),
+                      ),
+                    ),
+                  ),
                 Text(
-                  'Tap Flat vs. Native to hear the shift',
+                  'Tap a word to hear it clearly',
                   softWrap: true,
                   style: TextStyle(
                     fontFamily: 'Outfit',
@@ -276,6 +306,12 @@ class _AccentShadowingLearnScreenState
                   isPlayingAudio: _voice.isPlayingBack.value,
                   activeAudioLabel: _voice.playingLabel.value,
                   matchedWordIndices: _voice.matchedWordIndices.value,
+                  stressIndices: stressIndices,
+                  onWordTap: (word) => _voice.playTts(
+                    text: word,
+                    speedMultiplier: 0.90,
+                    label: 'word',
+                  ),
                   onToggleMode: () {
                     _voice.selectionHaptic();
                     _showNativeFlow.value = !_showNativeFlow.value;

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
@@ -19,9 +20,11 @@ class AccentShadowingContrastCard extends StatelessWidget {
   final bool isPlayingAudio;
   final String activeAudioLabel;
   final Set<int> matchedWordIndices;
+  final Set<int> stressIndices;
   final VoidCallback onToggleMode;
   final VoidCallback onPlayFlat;
   final VoidCallback onPlayNative;
+  final ValueChanged<String>? onWordTap;
 
   const AccentShadowingContrastCard({
     super.key,
@@ -36,9 +39,11 @@ class AccentShadowingContrastCard extends StatelessWidget {
     required this.isPlayingAudio,
     required this.activeAudioLabel,
     required this.matchedWordIndices,
+    this.stressIndices = const {},
     required this.onToggleMode,
     required this.onPlayFlat,
     required this.onPlayNative,
+    this.onWordTap,
   });
 
   @override
@@ -149,7 +154,8 @@ class AccentShadowingContrastCard extends StatelessWidget {
                 runSpacing: 6.h,
                 children: List.generate(words.length, (i) {
                   final matched = matchedWordIndices.contains(i);
-                  return AnimatedContainer(
+                  final isStressed = stressIndices.contains(i);
+                  final chip = AnimatedContainer(
                     duration: const Duration(milliseconds: 220),
                     padding: EdgeInsets.symmetric(
                       horizontal: 8.w,
@@ -162,6 +168,14 @@ class AccentShadowingContrastCard extends StatelessWidget {
                             )
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(8.r),
+                      border: isStressed && !matched
+                          ? Border(
+                              bottom: BorderSide(
+                                color: indigoInk.withValues(alpha: 0.65),
+                                width: 2,
+                              ),
+                            )
+                          : null,
                     ),
                     child: Text(
                       words[i],
@@ -173,6 +187,16 @@ class AccentShadowingContrastCard extends StatelessWidget {
                         color: matched ? emeraldInk : primaryInk,
                         height: 1.3,
                       ),
+                    ),
+                  );
+                  if (onWordTap == null) return chip;
+                  return Semantics(
+                    button: true,
+                    label: 'Hear word ${words[i]}',
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(8.r),
+                      onTap: () => onWordTap!(words[i]),
+                      child: chip,
                     ),
                   );
                 }),
@@ -195,13 +219,19 @@ class AccentShadowingContrastCard extends StatelessWidget {
                     child: Row(
                       children: [
                         ContrastModeChip(
-                          label: 'Flat Words',
+                          label: context.tr(
+                            'games.accent_shadowing_flat_words',
+                            fallback: 'Flat Words',
+                          ),
                           icon: Icons.view_week_rounded,
                           active: !showNativeFlow,
                           activeColor: AppColors.slate600,
                         ),
                         ContrastModeChip(
-                          label: 'Native Flow',
+                          label: context.tr(
+                            'games.accent_shadowing_native_flow',
+                            fallback: 'Native Flow',
+                          ),
                           icon: Icons.graphic_eq_rounded,
                           active: showNativeFlow,
                           activeColor: AppColors.indigo500,
@@ -271,7 +301,10 @@ class AccentShadowingContrastCard extends StatelessWidget {
                   Expanded(
                     child: AudioContrastButton(
                       key: const Key('learn_hear_flat_button'),
-                      label: 'Hear Flat',
+                      label: context.tr(
+                        'games.accent_shadowing_hear_flat',
+                        fallback: 'Hear Flat',
+                      ),
                       icon: Icons.slow_motion_video_rounded,
                       isActive: isPlayingAudio && activeAudioLabel == 'flat',
                       accentColor: AppColors.slate600,
@@ -283,7 +316,10 @@ class AccentShadowingContrastCard extends StatelessWidget {
                   Expanded(
                     child: AudioContrastButton(
                       key: const Key('learn_audio_button'),
-                      label: 'Hear Native',
+                      label: context.tr(
+                        'games.accent_shadowing_hear_native',
+                        fallback: 'Hear Native',
+                      ),
                       icon: Icons.volume_up_rounded,
                       isActive: isPlayingAudio && activeAudioLabel == 'native',
                       accentColor: AppColors.indigo500,

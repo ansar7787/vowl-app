@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
@@ -135,10 +136,20 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
                             Flexible(
                               child: Text(
                                 echoed
-                                    ? 'Nice Rhythm!'
+                                    ? context.tr(
+                                        'games.accent_shadowing_nice_rhythm',
+                                        fallback: 'Nice Rhythm!',
+                                      )
                                     : (listening
-                                          ? 'Listening... Tap to Stop'
-                                          : 'Try Saying It Aloud'),
+                                          ? context.tr(
+                                              'games.accent_shadowing_listening_stop',
+                                              fallback:
+                                                  'Listening... Tap to Stop',
+                                            )
+                                          : context.tr(
+                                              'games.accent_shadowing_try_aloud',
+                                              fallback: 'Try Saying It Aloud',
+                                            )),
                                 softWrap: true,
                                 style: TextStyle(
                                   fontFamily: 'Outfit',

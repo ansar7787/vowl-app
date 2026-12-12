@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
@@ -71,7 +72,15 @@ class AccentShadowingComparePanel extends StatelessWidget {
                       ),
                       SizedBox(width: 8.w),
                       Text(
-                        recording ? 'Stop Recording' : 'Record Yourself',
+                        recording
+                            ? context.tr(
+                                'games.accent_shadowing_stop_recording',
+                                fallback: 'Stop Recording',
+                              )
+                            : context.tr(
+                                'games.accent_shadowing_record_yourself',
+                                fallback: 'Record Yourself',
+                              ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,
@@ -98,7 +107,12 @@ class AccentShadowingComparePanel extends StatelessWidget {
                               speedMultiplier: speedMultiplier,
                             ),
                       icon: const Icon(Icons.compare_arrows_rounded),
-                      label: const Text('Compare'),
+                      label: Text(
+                        context.tr(
+                          'games.accent_shadowing_compare',
+                          fallback: 'Compare',
+                        ),
+                      ),
                     ),
                   ),
                   SizedBox(width: 10.w),
@@ -111,7 +125,12 @@ class AccentShadowingComparePanel extends StatelessWidget {
                         foregroundColor: Colors.white,
                       ),
                       icon: const Icon(Icons.check_rounded),
-                      label: const Text('Sounds Good'),
+                      label: Text(
+                        context.tr(
+                          'games.accent_shadowing_sounds_good',
+                          fallback: 'Sounds Good',
+                        ),
+                      ),
                     ),
                   ),
                 ],

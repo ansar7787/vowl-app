@@ -253,6 +253,7 @@ class _AccentShadowingPracticeScreenState
     final spokenCues = current['spokenCues'] as String? ?? targetPhrase;
     final ipa = current['ipa'] as String? ?? '';
     final scenario = current['scenario'] as String? ?? '';
+    final cefr = (current['cefr'] as String? ?? '').trim();
     final hint = current['hint'] as String? ?? '';
     final explanation = current['explanation'] as String? ?? '';
     final instruction = current['instruction'] as String? ?? '';
@@ -305,6 +306,12 @@ class _AccentShadowingPracticeScreenState
                 spokenCues: spokenCues,
                 ipa: ipa,
                 scenario: scenario,
+                cefr: cefr,
+                onWordTap: (word) => _voice.playTts(
+                  text: word,
+                  speedMultiplier: _isSlowSpeed.value ? 0.75 : 0.90,
+                  label: 'word',
+                ),
                 onTogglePeek: () {
                   _voice.selectionHaptic();
                   _isPeekActive.value = !_isPeekActive.value;

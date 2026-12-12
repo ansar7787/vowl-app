@@ -7,6 +7,7 @@ import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_evaluator.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_combo_header.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_fluency_ring.dart';
@@ -53,12 +54,6 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
   late final bool _ownsVoiceController;
   final ValueNotifier<int> _comboCount = ValueNotifier(0);
   final ValueNotifier<int> _shakeCount = ValueNotifier(0);
-
-  int _durationForLevel(int lvl) {
-    if (lvl >= 8) return 22;
-    if (lvl >= 4) return 26;
-    return 30;
-  }
 
   @override
   void initState() {
@@ -272,7 +267,11 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
             builder: (context, combo, _) {
               return AccentShadowingComboHeader(
                 timerKey: timerKey!,
-                durationSeconds: _durationForLevel(widget.level),
+                durationSeconds:
+                    AccentShadowingEvaluator.resolveMasteryDurationSeconds(
+                      widget.level,
+                      words.length,
+                    ),
                 comboCount: combo,
                 tierLabel: quest.difficultyTier ?? 'Native Pace',
                 primaryColor: theme.primaryColor,
@@ -311,6 +310,8 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
                   paceLabel: _voice.paceLabel.value,
                   intonationTone: quest.visualMetaphor ?? 'fall',
                   usageContext: quest.usageContext ?? '',
+                  shadowingFocus: quest.shadowingFocus ?? '',
+                  showFocus: state.isHintVisible || isAnswered,
                   dimWeakWords: dimWeakWords,
                   isListening: _voice.isListening.value,
                   isPlayingAudio: _voice.isPlayingBack.value,

@@ -40,6 +40,46 @@ class AccentShadowingEvaluator {
     return words.join(', ');
   }
 
+  /// Dynamic timer duration scaling with both level speed and phrase word count.
+  static int resolveMasteryDurationSeconds(int level, int wordCount) {
+    final base = level >= 8 ? 22 : (level >= 4 ? 26 : 30);
+    return math.max(base, wordCount * 2 + 12).clamp(22, 46);
+  }
+
+  static const Map<String, String> _connectedExpansions = {
+    'gonna': 'going to',
+    'wanna': 'want to',
+    'gotta': 'got to',
+    'kinda': 'kind of',
+    'sorta': 'sort of',
+    'outta': 'out of',
+    'gimme': 'give me',
+    'lemme': 'let me',
+    'dunno': 'do not know',
+    'cuz': 'because',
+    'ya': 'you',
+    'im': 'i am',
+    'its': 'it is',
+    'youre': 'you are',
+    'dont': 'do not',
+    'cant': 'cannot',
+    'wont': 'will not',
+    'thats': 'that is',
+    'theres': 'there is',
+    'whats': 'what is',
+    'lets': 'let us',
+  };
+
+  /// Expands casual spoken contractions/reductions symmetrically before matching.
+  static String expandConnectedForms(String normalized) {
+    if (normalized.isEmpty) return '';
+    return normalized
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .map((token) => _connectedExpansions[token] ?? token)
+        .join(' ');
+  }
+
   /// Evaluates spoken [transcript] against [targetWords] using [TextSimilarityHelper].
   static ShadowMatchEvaluation evaluateTranscript({
     required String transcript,
@@ -57,7 +97,9 @@ class AccentShadowingEvaluator {
       );
     }
 
-    final cleanTranscript = TextSimilarityHelper.normalize(transcript);
+    final cleanTranscript = expandConnectedForms(
+      TextSimilarityHelper.normalize(transcript),
+    );
     if (cleanTranscript.isEmpty) {
       return const ShadowMatchEvaluation(
         matchedIndices: {},
@@ -67,13 +109,18 @@ class AccentShadowingEvaluator {
       );
     }
 
-    final targetJoined = TextSimilarityHelper.normalize(targetWords.join(' '));
+    final targetJoined = expandConnectedForms(
+      TextSimilarityHelper.normalize(targetWords.join(' ')),
+    );
 
     for (final variant in acceptedVariants) {
-      if (variant.isNotEmpty &&
+      final cleanVariant = expandConnectedForms(
+        TextSimilarityHelper.normalize(variant),
+      );
+      if (cleanVariant.isNotEmpty &&
           TextSimilarityHelper.isMatch(
             cleanTranscript,
-            variant,
+            cleanVariant,
             threshold: 0.78,
           )) {
         return ShadowMatchEvaluation(
@@ -94,8 +141,21 @@ class AccentShadowingEvaluator {
 
     final matched = <int>{};
     for (int i = 0; i < targetWords.length; i++) {
-      final targetNorm = TextSimilarityHelper.normalize(targetWords[i]);
+      final targetNorm = expandConnectedForms(
+        TextSimilarityHelper.normalize(targetWords[i]),
+      );
       if (targetNorm.isEmpty) continue;
+      final targetParts = targetNorm.split(' ');
+      if (targetParts.length > 1 &&
+          targetParts.every(
+            (part) => spokenTokens.any(
+              (t) =>
+                  t == part || TextSimilarityHelper.isSpokenWordMatch(t, part),
+            ),
+          )) {
+        matched.add(i);
+        continue;
+      }
       for (final spokenToken in spokenTokens) {
         if (spokenToken == targetNorm ||
             TextSimilarityHelper.isSpokenWordMatch(spokenToken, targetNorm) ||

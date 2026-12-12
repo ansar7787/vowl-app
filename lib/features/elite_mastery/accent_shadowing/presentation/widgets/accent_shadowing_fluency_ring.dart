@@ -6,6 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_combo_header.dart';
 
 /// Radial 0–100% Live Fluency Ring & target phrase stage for Mastery.
 ///
@@ -20,6 +22,8 @@ class AccentShadowingFluencyRing extends StatelessWidget {
   final String paceLabel;
   final String intonationTone; // 'fall' | 'rise' | 'fall-rise'
   final String usageContext;
+  final String shadowingFocus;
+  final bool showFocus;
   final bool dimWeakWords;
   final bool isListening;
   final bool isPlayingAudio;
@@ -38,6 +42,8 @@ class AccentShadowingFluencyRing extends StatelessWidget {
     required this.paceLabel,
     required this.intonationTone,
     required this.usageContext,
+    this.shadowingFocus = '',
+    this.showFocus = false,
     required this.dimWeakWords,
     required this.isListening,
     required this.isPlayingAudio,
@@ -57,9 +63,27 @@ class AccentShadowingFluencyRing extends StatelessWidget {
         : (fluency >= 0.72 ? AppColors.emerald500 : primaryColor);
 
     final (IconData toneIcon, String toneText) = switch (intonationTone) {
-      'rise' => (Icons.trending_up_rounded, 'Rising Finish'),
-      'fall-rise' => (Icons.waves_rounded, 'Lift & Settle'),
-      _ => (Icons.trending_down_rounded, 'Falling Finish'),
+      'rise' => (
+        Icons.trending_up_rounded,
+        context.tr(
+          'games.accent_shadowing_tone_rise',
+          fallback: 'Rising Finish',
+        ),
+      ),
+      'fall-rise' => (
+        Icons.waves_rounded,
+        context.tr(
+          'games.accent_shadowing_tone_lift',
+          fallback: 'Lift & Settle',
+        ),
+      ),
+      _ => (
+        Icons.trending_down_rounded,
+        context.tr(
+          'games.accent_shadowing_tone_fall',
+          fallback: 'Falling Finish',
+        ),
+      ),
     };
 
     final ringSide = math.max(96.0, 102.r);
@@ -97,27 +121,30 @@ class AccentShadowingFluencyRing extends StatelessWidget {
             alignment: WrapAlignment.center,
             children: [
               if (usageContext.isNotEmpty)
-                _InfoPill(
+                ShadowingInfoPill(
                   icon: Icons.work_outline_rounded,
                   label: usageContext,
                   color: primaryColor,
                   isDark: isDark,
                 ),
-              _InfoPill(
+              ShadowingInfoPill(
                 icon: toneIcon,
                 label: toneText,
                 color: AppColors.amber500,
                 isDark: isDark,
               ),
               if (isListening)
-                _InfoPill(
+                ShadowingInfoPill(
                   icon: Icons.graphic_eq_rounded,
-                  label: 'LIVE MIC',
+                  label: context.tr(
+                    'games.accent_shadowing_live_mic',
+                    fallback: 'LIVE MIC',
+                  ),
                   color: AppColors.rose500,
                   isDark: isDark,
                 )
               else
-                _InfoPill(
+                ShadowingInfoPill(
                   icon: Icons.check_circle_outline_rounded,
                   label: '${matchedWordIndices.length}/${words.length} WORDS',
                   color: AppColors.emerald500,
@@ -152,7 +179,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                           : const Duration(milliseconds: 240),
                       builder: (context, value, _) {
                         return CustomPaint(
-                          painter: _FluencyArcPainter(
+                          painter: FluencyArcPainter(
                             progress: value,
                             activeColor: ringColor,
                             trackColor: isDark
@@ -232,7 +259,10 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                         ),
                         SizedBox(height: 4.h),
                         Text(
-                          'Native Cue',
+                          context.tr(
+                            'games.accent_shadowing_native_cue',
+                            fallback: 'Native Cue',
+                          ),
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 11.sp,
@@ -312,101 +342,30 @@ class AccentShadowingFluencyRing extends StatelessWidget {
               return chip;
             }),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _InfoPill extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
-  final bool isDark;
-
-  const _InfoPill({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.isDark,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: isDark ? 0.16 : 0.10),
-        borderRadius: BorderRadius.circular(10.r),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 13.sp, color: color),
-          SizedBox(width: 5.w),
-          Flexible(
-            child: Text(
-              label,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white : AppColors.slate800,
+          if (showFocus && shadowingFocus.isNotEmpty) ...[
+            SizedBox(height: 12.h),
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+              decoration: BoxDecoration(
+                color: primaryColor.withValues(alpha: isDark ? 0.14 : 0.08),
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+              child: Text(
+                shadowingFocus,
+                softWrap: true,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? Colors.white : AppColors.slate800,
+                ),
               ),
             ),
-          ),
+          ],
         ],
       ),
     );
-  }
-}
-
-class _FluencyArcPainter extends CustomPainter {
-  final double progress;
-  final Color activeColor;
-  final Color trackColor;
-
-  _FluencyArcPainter({
-    required this.progress,
-    required this.activeColor,
-    required this.trackColor,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = (math.min(size.width, size.height) / 2) - 6;
-    const strokeWidth = 8.0;
-
-    final trackPaint = Paint()
-      ..color = trackColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    final activePaint = Paint()
-      ..color = activeColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawCircle(center, radius, trackPaint);
-    if (progress > 0) {
-      canvas.drawArc(
-        Rect.fromCircle(center: center, radius: radius),
-        -math.pi / 2,
-        2 * math.pi * progress,
-        false,
-        activePaint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _FluencyArcPainter oldDelegate) {
-    return oldDelegate.progress != progress ||
-        oldDelegate.activeColor != activeColor ||
-        oldDelegate.trackColor != trackColor;
   }
 }

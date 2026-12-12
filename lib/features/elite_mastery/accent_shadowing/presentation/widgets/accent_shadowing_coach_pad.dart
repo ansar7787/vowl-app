@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_compare_panel.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
@@ -91,7 +92,10 @@ class AccentShadowingCoachPad extends StatelessWidget {
                           SizedBox(width: 6.w),
                           Flexible(
                             child: Text(
-                              'Hear & Sweep',
+                              context.tr(
+                                'games.accent_shadowing_hear_sweep',
+                                fallback: 'Hear & Sweep',
+                              ),
                               softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
@@ -134,7 +138,15 @@ class AccentShadowingCoachPad extends StatelessWidget {
                     ),
                     child: Center(
                       child: Text(
-                        isSlowSpeed ? '0.75x Slow' : '1.0x Normal',
+                        isSlowSpeed
+                            ? context.tr(
+                                'games.accent_shadowing_speed_slow',
+                                fallback: '0.75x Slow',
+                              )
+                            : context.tr(
+                                'games.accent_shadowing_speed_normal',
+                                fallback: '1.0x Normal',
+                              ),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 12.sp,
@@ -290,10 +302,19 @@ class _LiveCoachMicBody extends StatelessWidget {
                       Flexible(
                         child: Text(
                           isCleared
-                              ? 'Pass Complete! Continue Below'
+                              ? context.tr(
+                                  'games.accent_shadowing_pass_complete',
+                                  fallback: 'Pass Complete! Continue Below',
+                                )
                               : (listening
-                                    ? 'Listening... Tap to Stop'
-                                    : 'Tap to Shadow This Pass'),
+                                    ? context.tr(
+                                        'games.accent_shadowing_listening_stop',
+                                        fallback: 'Listening... Tap to Stop',
+                                      )
+                                    : context.tr(
+                                        'games.accent_shadowing_tap_pass',
+                                        fallback: 'Tap to Shadow This Pass',
+                                      )),
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',

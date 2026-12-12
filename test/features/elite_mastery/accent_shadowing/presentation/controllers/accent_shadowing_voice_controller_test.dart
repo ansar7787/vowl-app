@@ -10,6 +10,7 @@ import 'package:vowl/core/utils/audio_recording_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/speech_service.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_evaluator.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/data/models/elite_mastery_quest_model.dart';
 
@@ -206,6 +207,36 @@ void main() {
       expect(controller.isPlayingBack.value, isFalse);
       expect(controller.playingLabel.value, '');
     });
+
+    test(
+      'evaluateTranscript matches colloquial connected speech reductions and contractions',
+      () {
+        final evalGonna = AccentShadowingEvaluator.evaluateTranscript(
+          transcript: "I'm gonna check it",
+          targetWords: const ['I', 'am', 'going', 'to', 'check', 'it.'],
+        );
+        expect(evalGonna.isPass, isTrue);
+        expect(
+          evalGonna.matchedIndices.containsAll({0, 1, 2, 3, 4, 5}),
+          isTrue,
+        );
+
+        final evalYa = AccentShadowingEvaluator.evaluateTranscript(
+          transcript: 'See ya tomorrow',
+          targetWords: const ['See', 'you', 'tomorrow.'],
+        );
+        expect(evalYa.isPass, isTrue);
+      },
+    );
+
+    test('resolveMasteryDurationSeconds scales for longer C1/C2 phrases', () {
+      expect(AccentShadowingEvaluator.resolveMasteryDurationSeconds(1, 3), 30);
+      expect(AccentShadowingEvaluator.resolveMasteryDurationSeconds(10, 3), 22);
+      expect(
+        AccentShadowingEvaluator.resolveMasteryDurationSeconds(10, 14),
+        40,
+      );
+    });
   });
 
   group('Curriculum JSON schema & CEFR band validation (60 files)', () {
@@ -243,10 +274,14 @@ void main() {
           if (expectedCefr.containsKey(batch)) {
             expect(decoded['cefr'], expectedCefr[batch]);
           }
+          final firstQuest = Map<String, dynamic>.from(quests.first as Map);
+          expect(firstQuest.containsKey('targetWpm'), isTrue);
+          if (phase == 'learn') {
+            expect(firstQuest['stressIndices'], isA<List<dynamic>>());
+          }
           if (phase == 'mastery') {
-            final parsed = EliteMasteryQuestModel.fromJson(
-              Map<String, dynamic>.from(quests.first as Map),
-            );
+            expect(firstQuest['acceptedVariants'], isA<List<dynamic>>());
+            final parsed = EliteMasteryQuestModel.fromJson(firstQuest);
             expect(parsed.subtype, GameSubtype.accentShadowing);
             expect(parsed.interactionType, InteractionType.speaking);
           }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Practice-phase 2-pass sentence strip with a horizontal Tempo Sweep Ribbon,
@@ -18,7 +19,9 @@ class AccentShadowingPacingStrip extends StatelessWidget {
   final String spokenCues;
   final String ipa;
   final String scenario;
+  final String cefr;
   final VoidCallback onTogglePeek;
+  final ValueChanged<String>? onWordTap;
 
   const AccentShadowingPacingStrip({
     super.key,
@@ -32,7 +35,9 @@ class AccentShadowingPacingStrip extends StatelessWidget {
     required this.spokenCues,
     required this.ipa,
     required this.scenario,
+    this.cefr = '',
     required this.onTogglePeek,
+    this.onWordTap,
   });
 
   @override
@@ -101,6 +106,23 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                   ),
                 ),
               ),
+              if (cefr.isNotEmpty)
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.emerald500.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Text(
+                    cefr,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.w800,
+                      color: emeraldInk,
+                    ),
+                  ),
+                ),
               if (scenario.isNotEmpty)
                 Text(
                   scenario,
@@ -173,7 +195,7 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                             .clamp(2, 6)
                   : word;
 
-              return AnimatedContainer(
+              final chip = AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
                 decoration: BoxDecoration(
@@ -215,6 +237,16 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                         ? emeraldInk
                         : (hideInPass2 ? secondaryInk : primaryInk),
                   ),
+                ),
+              );
+              if (hideInPass2 || onWordTap == null) return chip;
+              return Semantics(
+                button: true,
+                label: 'Hear word $word',
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(10.r),
+                  onTap: () => onWordTap!(word),
+                  child: chip,
                 ),
               );
             }),
@@ -288,8 +320,14 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                         Flexible(
                           child: Text(
                             isPeekActive
-                                ? 'Hide light words again'
-                                : 'Peek hidden words',
+                                ? context.tr(
+                                    'games.accent_shadowing_hide_peek',
+                                    fallback: 'Hide light words again',
+                                  )
+                                : context.tr(
+                                    'games.accent_shadowing_show_peek',
+                                    fallback: 'Peek hidden words',
+                                  ),
                             softWrap: true,
                             textAlign: TextAlign.center,
                             style: TextStyle(
