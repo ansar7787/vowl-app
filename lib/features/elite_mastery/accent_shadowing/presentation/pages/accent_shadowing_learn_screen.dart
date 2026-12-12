@@ -195,6 +195,7 @@ class _AccentShadowingLearnScreenState
         .toList();
     final speedLevel = (current['speedLevel'] as num? ?? 0.85).toDouble();
     final cefr = (current['cefr'] as String? ?? '').trim();
+    final intonationTone = current['intonationTone'] as String? ?? 'fall';
     final stressIndices =
         (current['stressIndices'] as List<dynamic>?)
             ?.map((e) => (e as num).toInt())
@@ -307,6 +308,7 @@ class _AccentShadowingLearnScreenState
                   activeAudioLabel: _voice.playingLabel.value,
                   matchedWordIndices: _voice.matchedWordIndices.value,
                   stressIndices: stressIndices,
+                  intonationTone: intonationTone,
                   onWordTap: (word) => _voice.playTts(
                     text: word,
                     speedMultiplier: 0.90,

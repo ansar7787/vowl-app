@@ -254,6 +254,8 @@ class _AccentShadowingPracticeScreenState
     final ipa = current['ipa'] as String? ?? '';
     final scenario = current['scenario'] as String? ?? '';
     final cefr = (current['cefr'] as String? ?? '').trim();
+    final intonationTone = current['intonationTone'] as String? ?? 'fall';
+    final targetWpm = (current['targetWpm'] as num?)?.toInt();
     final hint = current['hint'] as String? ?? '';
     final explanation = current['explanation'] as String? ?? '';
     final instruction = current['instruction'] as String? ?? '';
@@ -292,6 +294,7 @@ class _AccentShadowingPracticeScreenState
               animation: Listenable.merge([
                 _sweepController,
                 _voice.matchedWordIndices,
+                _voice.spokenText,
                 _passNumber,
                 _isPeekActive,
               ]),
@@ -307,6 +310,8 @@ class _AccentShadowingPracticeScreenState
                 ipa: ipa,
                 scenario: scenario,
                 cefr: cefr,
+                intonationTone: intonationTone,
+                hasSpokenAttempt: _voice.spokenText.value.trim().isNotEmpty,
                 onWordTap: (word) => _voice.playTts(
                   text: word,
                   speedMultiplier: _isSlowSpeed.value ? 0.75 : 0.90,
@@ -327,11 +332,26 @@ class _AccentShadowingPracticeScreenState
                 acceptedVariants: variants,
                 isSlowSpeed: _isSlowSpeed.value,
                 isCurrentPassCleared: _isPassCleared.value,
+                targetWpm: targetWpm,
                 onToggleSpeed: () {
                   _voice.selectionHaptic();
                   _isSlowSpeed.value = !_isSlowSpeed.value;
                 },
                 onPlayTempo: () => _playAndSweep(current),
+                onHearAndShadow: () {
+                  final baseSpeed = (current['speedLevel'] as num? ?? 0.90)
+                      .toDouble();
+                  final spd = _isSlowSpeed.value ? 0.75 : baseSpeed;
+                  _voice.playThenShadow(
+                    text: targetPhrase,
+                    speedMultiplier: spd,
+                    targetWords: words,
+                    acceptedVariants: variants,
+                    passThreshold: 0.70,
+                    targetWpm: targetWpm,
+                    onPassed: _onPassCleared,
+                  );
+                },
                 onPassCleared: _onPassCleared,
               ),
             ),

@@ -4,8 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
 
 /// Mastery top bar uniting [SpeedChallengeTimer], CEFR/pace tier badge,
 /// and a live combo streak flame badge (`2x`, `3x`).
@@ -213,5 +217,187 @@ class FluencyArcPainter extends CustomPainter {
     return oldDelegate.progress != progress ||
         oldDelegate.activeColor != activeColor ||
         oldDelegate.trackColor != trackColor;
+  }
+}
+
+/// Quiet/headphones Record & Compare fallback used inside Mastery RushPad.
+class MasteryCompareFallback extends StatelessWidget {
+  final AccentShadowingVoiceController controller;
+  final List<String> targetWords;
+  final double speedMultiplier;
+  final bool isDark;
+  final Color primaryColor;
+  final bool isAnswered;
+  final VoidCallback onPassed;
+  final VoidCallback onNeedsPractice;
+
+  const MasteryCompareFallback({
+    super.key,
+    required this.controller,
+    required this.targetWords,
+    required this.speedMultiplier,
+    required this.isDark,
+    required this.primaryColor,
+    required this.isAnswered,
+    required this.onPassed,
+    required this.onNeedsPractice,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        controller.isRecording,
+        controller.hasRecording,
+        controller.isPlayingBack,
+        controller.statusMessage,
+      ]),
+      builder: (context, _) {
+        final recording = controller.isRecording.value;
+        final hasRec = controller.hasRecording.value;
+        final playing = controller.isPlayingBack.value;
+        final msg = controller.statusMessage.value;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ScaleButton(
+              key: const Key('mastery_record_button'),
+              onTap: isAnswered
+                  ? null
+                  : () {
+                      if (recording) {
+                        controller.stopRecordingForCompare();
+                      } else {
+                        controller.startRecordingForCompare();
+                      }
+                    },
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 12.h,
+                    horizontal: 14.w,
+                  ),
+                  decoration: BoxDecoration(
+                    color: recording ? AppColors.rose500 : primaryColor,
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        recording
+                            ? Icons.stop_rounded
+                            : Icons.fiber_manual_record_rounded,
+                        color: Colors.white,
+                        size: 18.sp,
+                      ),
+                      SizedBox(width: 8.w),
+                      Flexible(
+                        child: Text(
+                          recording
+                              ? context.tr(
+                                  'games.accent_shadowing_stop_recording',
+                                  fallback: 'Stop Recording',
+                                )
+                              : context.tr(
+                                  'games.accent_shadowing_record_compare',
+                                  fallback: 'Record & Compare',
+                                ),
+                          softWrap: true,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            if (recording) ...[
+              SizedBox(height: 8.h),
+              ShadowVoiceLevelBars(
+                soundLevel: controller.soundLevel,
+                active: true,
+                color: AppColors.rose500,
+              ),
+            ],
+            if (hasRec) ...[
+              SizedBox(height: 10.h),
+              OutlinedButton.icon(
+                key: const Key('mastery_compare_play_button'),
+                onPressed: playing || isAnswered
+                    ? null
+                    : () => controller.playComparison(
+                        targetText: targetWords.join(' '),
+                        speedMultiplier: speedMultiplier,
+                      ),
+                icon: const Icon(Icons.compare_arrows_rounded),
+                label: const Text('Play Native vs. You'),
+              ),
+            ],
+            if (msg != null) ...[
+              SizedBox(height: 8.h),
+              Text(
+                msg,
+                softWrap: true,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.sp,
+                  color: isDark ? AppColors.amber400 : AppColors.amber600,
+                ),
+              ),
+            ],
+            SizedBox(height: 10.h),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    key: const Key('mastery_needs_work_button'),
+                    onPressed: isAnswered ? null : onNeedsPractice,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.rose500,
+                      side: const BorderSide(color: AppColors.rose500),
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                    child: Text(
+                      context.tr(
+                        'games.accent_shadowing_needs_work',
+                        fallback: 'Needs Work',
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: ElevatedButton(
+                    key: const Key('mastery_nailed_it_button'),
+                    onPressed: isAnswered ? null : onPassed,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.emerald500,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                    child: Text(
+                      context.tr(
+                        'games.accent_shadowing_nailed_it',
+                        fallback: 'Nailed It',
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
   }
 }

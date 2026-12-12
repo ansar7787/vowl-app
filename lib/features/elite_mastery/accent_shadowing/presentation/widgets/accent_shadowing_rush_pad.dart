@@ -3,8 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_evaluator.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_combo_header.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_melody_curve.dart';
 
 /// Mastery-only live rush voice pad with compact Quiet/Compare fallback.
 class AccentShadowingRushPad extends StatelessWidget {
@@ -16,6 +19,8 @@ class AccentShadowingRushPad extends StatelessWidget {
   final bool isAnswered;
   final VoidCallback onPassed;
   final VoidCallback onNeedsPractice;
+  final int? targetWpm;
+  final VoidCallback? onHearAndShadow;
 
   const AccentShadowingRushPad({
     super.key,
@@ -27,6 +32,8 @@ class AccentShadowingRushPad extends StatelessWidget {
     required this.isAnswered,
     required this.onPassed,
     required this.onNeedsPractice,
+    this.targetWpm,
+    this.onHearAndShadow,
   });
 
   @override
@@ -53,7 +60,16 @@ class AccentShadowingRushPad extends StatelessWidget {
               if (!compareMode)
                 _buildLiveRushMic(textPrimary, textMuted)
               else
-                _buildCompareFallback(textPrimary, textMuted),
+                MasteryCompareFallback(
+                  controller: controller,
+                  targetWords: targetWords,
+                  speedMultiplier: speedMultiplier,
+                  isDark: isDark,
+                  primaryColor: primaryColor,
+                  isAnswered: isAnswered,
+                  onPassed: onPassed,
+                  onNeedsPractice: onNeedsPractice,
+                ),
               SizedBox(height: 8.h),
               Align(
                 alignment: Alignment.center,
@@ -93,11 +109,13 @@ class AccentShadowingRushPad extends StatelessWidget {
       listenable: Listenable.merge([
         controller.isListening,
         controller.spokenText,
+        controller.matchedWordIndices,
         controller.statusMessage,
       ]),
       builder: (context, _) {
         final listening = controller.isListening.value;
         final spoken = controller.spokenText.value;
+        final matched = controller.matchedWordIndices.value;
         final msg = controller.statusMessage.value;
 
         return Column(
@@ -113,6 +131,8 @@ class AccentShadowingRushPad extends StatelessWidget {
                         controller.startLiveShadowing(
                           targetWords: targetWords,
                           passThreshold: 0.74,
+                          targetWpm: targetWpm,
+                          enforcePace: targetWpm != null,
                           onPassed: onPassed,
                         );
                       }
@@ -164,6 +184,19 @@ class AccentShadowingRushPad extends StatelessWidget {
                 ),
               ),
             ),
+            if (!isAnswered && onHearAndShadow != null) ...[
+              SizedBox(height: 8.h),
+              HearAndShadowBar(
+                isHeadphoneMode: controller.isHeadphoneMode,
+                onToggleHeadphones: () {
+                  controller.selectionHaptic();
+                  controller.isHeadphoneMode.value =
+                      !controller.isHeadphoneMode.value;
+                },
+                onHearAndShadow: listening ? null : onHearAndShadow,
+                accentColor: primaryColor,
+              ),
+            ],
             if (listening) ...[
               SizedBox(height: 8.h),
               ShadowVoiceLevelBars(
@@ -185,6 +218,23 @@ class AccentShadowingRushPad extends StatelessWidget {
                   color: textPrimary,
                 ),
               ),
+              if (!isAnswered && matched.length < targetWords.length) ...[
+                SizedBox(height: 8.h),
+                HearMissedLinkPill(
+                  missedChunk: AccentShadowingEvaluator.extractMissedChunk(
+                    targetWords,
+                    matched,
+                  ),
+                  onTap: () => controller.playTts(
+                    text: AccentShadowingEvaluator.extractMissedChunk(
+                      targetWords,
+                      matched,
+                    ),
+                    speedMultiplier: speedMultiplier,
+                    label: 'missed',
+                  ),
+                ),
+              ],
             ] else if (msg != null) ...[
               SizedBox(height: 10.h),
               Text(
@@ -211,163 +261,6 @@ class AccentShadowingRushPad extends StatelessWidget {
                 ),
               ),
             ],
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildCompareFallback(Color textPrimary, Color textMuted) {
-    return ListenableBuilder(
-      listenable: Listenable.merge([
-        controller.isRecording,
-        controller.hasRecording,
-        controller.isPlayingBack,
-        controller.statusMessage,
-      ]),
-      builder: (context, _) {
-        final recording = controller.isRecording.value;
-        final hasRec = controller.hasRecording.value;
-        final playing = controller.isPlayingBack.value;
-        final msg = controller.statusMessage.value;
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ScaleButton(
-              key: const Key('mastery_record_button'),
-              onTap: isAnswered
-                  ? null
-                  : () {
-                      if (recording) {
-                        controller.stopRecordingForCompare();
-                      } else {
-                        controller.startRecordingForCompare();
-                      }
-                    },
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 12.h,
-                    horizontal: 14.w,
-                  ),
-                  decoration: BoxDecoration(
-                    color: recording ? AppColors.rose500 : primaryColor,
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        recording
-                            ? Icons.stop_rounded
-                            : Icons.fiber_manual_record_rounded,
-                        color: Colors.white,
-                        size: 18.sp,
-                      ),
-                      SizedBox(width: 8.w),
-                      Flexible(
-                        child: Text(
-                          recording
-                              ? context.tr(
-                                  'games.accent_shadowing_stop_recording',
-                                  fallback: 'Stop Recording',
-                                )
-                              : context.tr(
-                                  'games.accent_shadowing_record_compare',
-                                  fallback: 'Record & Compare',
-                                ),
-                          softWrap: true,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            if (recording) ...[
-              SizedBox(height: 8.h),
-              ShadowVoiceLevelBars(
-                soundLevel: controller.soundLevel,
-                active: true,
-                color: AppColors.rose500,
-              ),
-            ],
-            if (hasRec) ...[
-              SizedBox(height: 10.h),
-              OutlinedButton.icon(
-                key: const Key('mastery_compare_play_button'),
-                onPressed: playing || isAnswered
-                    ? null
-                    : () => controller.playComparison(
-                        targetText: targetWords.join(' '),
-                        speedMultiplier: speedMultiplier,
-                      ),
-                icon: const Icon(Icons.compare_arrows_rounded),
-                label: const Text('Play Native vs. You'),
-              ),
-            ],
-            if (msg != null) ...[
-              SizedBox(height: 8.h),
-              Text(
-                msg,
-                softWrap: true,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  color: isDark ? AppColors.amber400 : AppColors.amber600,
-                ),
-              ),
-            ],
-            SizedBox(height: 10.h),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    key: const Key('mastery_needs_work_button'),
-                    onPressed: isAnswered ? null : onNeedsPractice,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.rose500,
-                      side: const BorderSide(color: AppColors.rose500),
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    child: Text(
-                      context.tr(
-                        'games.accent_shadowing_needs_work',
-                        fallback: 'Needs Work',
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: ElevatedButton(
-                    key: const Key('mastery_nailed_it_button'),
-                    onPressed: isAnswered ? null : onPassed,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.emerald500,
-                      foregroundColor: Colors.white,
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    child: Text(
-                      context.tr(
-                        'games.accent_shadowing_nailed_it',
-                        fallback: 'Nailed It',
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
           ],
         );
       },

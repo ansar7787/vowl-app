@@ -8,12 +8,16 @@ class ShadowMatchEvaluation {
   final double fluency;
   final bool isPass;
   final String paceLabel;
+  final int wpm;
+  final bool isChoppy;
 
   const ShadowMatchEvaluation({
     required this.matchedIndices,
     required this.fluency,
     required this.isPass,
     required this.paceLabel,
+    this.wpm = 0,
+    this.isChoppy = false,
   });
 }
 
@@ -80,6 +84,28 @@ class AccentShadowingEvaluator {
         .join(' ');
   }
 
+  /// Target natural speaking pace (WPM) scaling by CEFR level band.
+  static int resolveTargetWpm({required int difficulty, required int level}) {
+    if (level <= 40 && difficulty <= 1) return 90;
+    if (level <= 80 && difficulty <= 2) return 105;
+    if (level <= 120 && difficulty <= 3) return 115;
+    if (level <= 160 && difficulty <= 4) return 125;
+    return 135;
+  }
+
+  /// Extracts a compact 1–3 word missed span so learners can replay weak links.
+  static String extractMissedChunk(List<String> words, Set<int> matched) {
+    if (words.isEmpty) return '';
+    final missedIndices = <int>[];
+    for (int i = 0; i < words.length; i++) {
+      if (!matched.contains(i)) missedIndices.add(i);
+    }
+    if (missedIndices.isEmpty) return '';
+    final start = math.max(0, missedIndices.first);
+    final end = math.min(words.length, start + 3);
+    return words.sublist(start, end).join(' ');
+  }
+
   /// Evaluates spoken [transcript] against [targetWords] using [TextSimilarityHelper].
   static ShadowMatchEvaluation evaluateTranscript({
     required String transcript,
@@ -87,6 +113,8 @@ class AccentShadowingEvaluator {
     List<String> acceptedVariants = const [],
     double passThreshold = 0.72,
     Duration? elapsed,
+    int? targetWpm,
+    bool enforcePace = false,
   }) {
     if (targetWords.isEmpty) {
       return const ShadowMatchEvaluation(
@@ -123,13 +151,25 @@ class AccentShadowingEvaluator {
             cleanVariant,
             threshold: 0.78,
           )) {
+        final wpm = computeWpm(targetWords.length, elapsed);
+        final choppy = _isChoppyPace(
+          wordCount: targetWords.length,
+          wordsMatched: true,
+          elapsed: elapsed,
+          wpm: wpm,
+          targetWpm: targetWpm,
+        );
         return ShadowMatchEvaluation(
           matchedIndices: Set<int>.from(
             List<int>.generate(targetWords.length, (i) => i),
           ),
           fluency: 1.0,
-          isPass: true,
-          paceLabel: resolvePaceLabel(targetWords.length, elapsed),
+          isPass: !(enforcePace && choppy),
+          paceLabel: (enforcePace && choppy)
+              ? 'Too Slow ($wpm WPM)'
+              : resolvePaceLabel(targetWords.length, elapsed),
+          wpm: wpm,
+          isChoppy: choppy,
         );
       }
     }
@@ -178,22 +218,90 @@ class AccentShadowingEvaluator {
       threshold: 0.74,
     );
     final fluency = phraseMatch ? math.max(wordRatio, 0.92) : wordRatio;
-    final isPass = phraseMatch || fluency >= passThreshold;
+    final wordsMatched = phraseMatch || fluency >= passThreshold;
+    final wpm = computeWpm(matched.length, elapsed);
+    final choppy = _isChoppyPace(
+      wordCount: targetWords.length,
+      wordsMatched: wordsMatched,
+      elapsed: elapsed,
+      wpm: wpm,
+      targetWpm: targetWpm,
+    );
+    final isPass = wordsMatched && !(enforcePace && choppy);
 
     return ShadowMatchEvaluation(
       matchedIndices: matched,
       fluency: fluency.clamp(0.0, 1.0),
       isPass: isPass,
-      paceLabel: resolvePaceLabel(matched.length, elapsed),
+      paceLabel: (enforcePace && choppy)
+          ? 'Too Slow ($wpm WPM)'
+          : resolvePaceLabel(matched.length, elapsed),
+      wpm: wpm,
+      isChoppy: choppy,
     );
+  }
+
+  static int computeWpm(int matchedWords, Duration? elapsed) {
+    if (elapsed == null || matchedWords == 0) return 0;
+    final seconds = math.max(0.6, elapsed.inMilliseconds / 1000.0);
+    return ((matchedWords / seconds) * 60.0).round();
+  }
+
+  static bool _isChoppyPace({
+    required int wordCount,
+    required bool wordsMatched,
+    required Duration? elapsed,
+    required int wpm,
+    required int? targetWpm,
+  }) {
+    if (!wordsMatched || targetWpm == null || elapsed == null) return false;
+    if (wordCount < 4 || elapsed.inMilliseconds < 900) return false;
+    return wpm < (targetWpm * 0.68).round();
   }
 
   static String resolvePaceLabel(int matchedWords, Duration? elapsed) {
     if (elapsed == null || matchedWords == 0) return 'Listening';
-    final seconds = math.max(0.6, elapsed.inMilliseconds / 1000.0);
-    final wpm = (matchedWords / seconds) * 60.0;
+    final wpm = computeWpm(matchedWords, elapsed);
     if (wpm >= 135) return 'Fast Native';
     if (wpm >= 90) return 'Natural';
     return 'Steady';
+  }
+
+  /// Picks the highest-fluency STT recognition hypothesis across candidates.
+  static ({String text, ShadowMatchEvaluation eval}) evaluateCandidates({
+    required List<String> candidates,
+    required List<String> targetWords,
+    List<String> acceptedVariants = const [],
+    double passThreshold = 0.72,
+    Duration? elapsed,
+    int? targetWpm,
+    bool enforcePace = false,
+  }) {
+    var bestText = candidates.first;
+    var bestEval = evaluateTranscript(
+      transcript: bestText,
+      targetWords: targetWords,
+      acceptedVariants: acceptedVariants,
+      passThreshold: passThreshold,
+      elapsed: elapsed,
+      targetWpm: targetWpm,
+      enforcePace: enforcePace,
+    );
+    for (int i = 1; i < candidates.length; i++) {
+      final candidateEval = evaluateTranscript(
+        transcript: candidates[i],
+        targetWords: targetWords,
+        acceptedVariants: acceptedVariants,
+        passThreshold: passThreshold,
+        elapsed: elapsed,
+        targetWpm: targetWpm,
+        enforcePace: enforcePace,
+      );
+      if (candidateEval.fluency > bestEval.fluency) {
+        bestEval = candidateEval;
+        bestText = candidates[i];
+      }
+    }
+    return (text: bestText, eval: bestEval);
   }
 }

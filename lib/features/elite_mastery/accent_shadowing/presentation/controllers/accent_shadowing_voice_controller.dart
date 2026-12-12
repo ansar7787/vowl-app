@@ -28,9 +28,12 @@ class AccentShadowingVoiceController {
   final ValueNotifier<double> fluencyScore = ValueNotifier(0.0);
   final ValueNotifier<String> paceLabel = ValueNotifier('Ready');
   final ValueNotifier<bool> isQuietCompareMode = ValueNotifier(false);
+  final ValueNotifier<bool> isHeadphoneMode = ValueNotifier(false);
 
   DateTime? _sessionStartTime;
+  DateTime? _firstSpeechTime;
   int _listenToken = 0;
+  int _handoffToken = 0;
   bool _isDisposed = false;
   bool _busySttAction = false;
 
@@ -69,12 +72,16 @@ class AccentShadowingVoiceController {
     List<String> acceptedVariants = const [],
     double passThreshold = 0.72,
     Duration? elapsed,
+    int? targetWpm,
+    bool enforcePace = false,
   }) => AccentShadowingEvaluator.evaluateTranscript(
     transcript: transcript,
     targetWords: targetWords,
     acceptedVariants: acceptedVariants,
     passThreshold: passThreshold,
     elapsed: elapsed,
+    targetWpm: targetWpm,
+    enforcePace: enforcePace,
   );
 
   SpeechService? get _speech {
@@ -130,6 +137,7 @@ class AccentShadowingVoiceController {
 
   Future<void> stopAllAudio() async {
     _listenToken++;
+    _handoffToken++;
     _compare.stopPlaybackToken();
     try {
       await _sound?.stopTts();
@@ -142,6 +150,8 @@ class AccentShadowingVoiceController {
   void resetForNewPrompt() {
     if (_isDisposed) return;
     _listenToken++;
+    _handoffToken++;
+    _firstSpeechTime = null;
     _compare.reset();
     isListening.value = false;
     spokenText.value = '';
@@ -150,10 +160,69 @@ class AccentShadowingVoiceController {
     paceLabel.value = 'Ready';
   }
 
+  /// 1-tap auto-handoff: plays native cue then immediately opens the mic
+  /// (or starts mic simultaneously when [isHeadphoneMode] is enabled).
+  Future<void> playThenShadow({
+    required String text,
+    required double speedMultiplier,
+    required List<String> targetWords,
+    List<String> acceptedVariants = const [],
+    double passThreshold = 0.72,
+    int? targetWpm,
+    bool enforcePace = false,
+    required VoidCallback onPassed,
+    VoidCallback? onStoppedWithoutPass,
+  }) async {
+    if (_isDisposed) return;
+    if (isHeadphoneMode.value) {
+      unawaited(
+        startLiveShadowing(
+          targetWords: targetWords,
+          acceptedVariants: acceptedVariants,
+          passThreshold: passThreshold,
+          targetWpm: targetWpm,
+          enforcePace: enforcePace,
+          allowSimultaneousAudio: true,
+          onPassed: onPassed,
+          onStoppedWithoutPass: onStoppedWithoutPass,
+        ),
+      );
+      await _compare.playTts(
+        text: text,
+        speedMultiplier: speedMultiplier,
+        label: 'native',
+        stopListening: () async {},
+      );
+      return;
+    }
+
+    final handoff = ++_handoffToken;
+    await playTts(
+      text: text,
+      speedMultiplier: speedMultiplier,
+      label: 'native',
+    );
+    if (_isDisposed || handoff != _handoffToken) return;
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    if (_isDisposed || handoff != _handoffToken) return;
+    await startLiveShadowing(
+      targetWords: targetWords,
+      acceptedVariants: acceptedVariants,
+      passThreshold: passThreshold,
+      targetWpm: targetWpm,
+      enforcePace: enforcePace,
+      onPassed: onPassed,
+      onStoppedWithoutPass: onStoppedWithoutPass,
+    );
+  }
+
   Future<void> startLiveShadowing({
     required List<String> targetWords,
     List<String> acceptedVariants = const [],
     double passThreshold = 0.72,
+    int? targetWpm,
+    bool enforcePace = false,
+    bool allowSimultaneousAudio = false,
     required VoidCallback onPassed,
     VoidCallback? onStoppedWithoutPass,
   }) async {
@@ -173,8 +242,10 @@ class AccentShadowingVoiceController {
     bool passed = false;
 
     try {
-      await _sound?.stopTts();
-      await _sound?.stopAudio();
+      if (!allowSimultaneousAudio) {
+        await _sound?.stopTts();
+        await _sound?.stopAudio();
+      }
       await _compare.stopRecordingIfActive();
 
       if (_isDisposed || token != _listenToken) return;
@@ -185,6 +256,7 @@ class AccentShadowingVoiceController {
       fluencyScore.value = 0.0;
       statusMessage.value = null;
       paceLabel.value = 'Listening';
+      _firstSpeechTime = null;
       _sessionStartTime = DateTime.now();
       isListening.value = true;
 
@@ -200,45 +272,46 @@ class AccentShadowingVoiceController {
           if (_isDisposed || token != _listenToken || passed) return;
           if (candidates.isEmpty) return;
 
-          final elapsed = _sessionStartTime != null
-              ? DateTime.now().difference(_sessionStartTime!)
+          final now = DateTime.now();
+          if (_firstSpeechTime == null &&
+              candidates.any((c) => c.trim().isNotEmpty)) {
+            _firstSpeechTime = now;
+          }
+          final anchorTime = _firstSpeechTime ?? _sessionStartTime;
+          final elapsed = anchorTime != null
+              ? now.difference(anchorTime)
               : null;
 
-          var best = evaluateTranscript(
-            transcript: candidates.first,
+          final (:text, :eval) = AccentShadowingEvaluator.evaluateCandidates(
+            candidates: candidates,
             targetWords: targetWords,
             acceptedVariants: acceptedVariants,
             passThreshold: passThreshold,
             elapsed: elapsed,
+            targetWpm: targetWpm,
+            enforcePace: enforcePace,
           );
-          var bestText = candidates.first;
 
-          for (int i = 1; i < candidates.length; i++) {
-            final eval = evaluateTranscript(
-              transcript: candidates[i],
-              targetWords: targetWords,
-              acceptedVariants: acceptedVariants,
-              passThreshold: passThreshold,
-              elapsed: elapsed,
-            );
-            if (eval.fluency > best.fluency) {
-              best = eval;
-              bestText = candidates[i];
-            }
-          }
+          spokenText.value = text;
+          matchedWordIndices.value = eval.matchedIndices;
+          fluencyScore.value = eval.fluency;
+          paceLabel.value = eval.paceLabel;
 
-          spokenText.value = bestText;
-          matchedWordIndices.value = best.matchedIndices;
-          fluencyScore.value = best.fluency;
-          paceLabel.value = best.paceLabel;
-
-          if (best.isPass) {
+          if (eval.isPass) {
             passed = true;
             isListening.value = false;
             soundLevel.value = 0.0;
             speech.stop();
             successHaptic();
+            if (eval.isChoppy && targetWpm != null) {
+              statusMessage.value =
+                  'Cleared! Next time link smoothly near $targetWpm WPM.';
+            }
             onPassed();
+          } else if (enforcePace && eval.isChoppy && targetWpm != null) {
+            final minWpm = (targetWpm * 0.68).round();
+            statusMessage.value =
+                'Words right, rhythm choppy (${eval.wpm} WPM) — link smoothly at $minWpm+ WPM!';
           }
         },
         onDone: () {
@@ -294,6 +367,7 @@ class AccentShadowingVoiceController {
 
   void toggleCompareMode(bool value) {
     if (_isDisposed) return;
+    _handoffToken++;
     stopListening();
     _compare.stopRecordingIfActive();
     isQuietCompareMode.value = value;
@@ -304,6 +378,7 @@ class AccentShadowingVoiceController {
     if (_isDisposed) return;
     _isDisposed = true;
     _listenToken++;
+    _handoffToken++;
     try {
       if (_speech?.isListening ?? false) _speech?.cancel();
     } catch (_) {}
@@ -318,5 +393,6 @@ class AccentShadowingVoiceController {
     fluencyScore.dispose();
     paceLabel.dispose();
     isQuietCompareMode.dispose();
+    isHeadphoneMode.dispose();
   }
 }

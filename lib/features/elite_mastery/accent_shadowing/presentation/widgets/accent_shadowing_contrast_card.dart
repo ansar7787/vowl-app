@@ -5,6 +5,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_melody_curve.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Interactive Flat-vs-Native contrast card for the Accent Shadowing Learn phase.
@@ -21,6 +22,7 @@ class AccentShadowingContrastCard extends StatelessWidget {
   final String activeAudioLabel;
   final Set<int> matchedWordIndices;
   final Set<int> stressIndices;
+  final String intonationTone;
   final VoidCallback onToggleMode;
   final VoidCallback onPlayFlat;
   final VoidCallback onPlayNative;
@@ -40,6 +42,7 @@ class AccentShadowingContrastCard extends StatelessWidget {
     required this.activeAudioLabel,
     required this.matchedWordIndices,
     this.stressIndices = const {},
+    this.intonationTone = 'fall',
     required this.onToggleMode,
     required this.onPlayFlat,
     required this.onPlayNative,
@@ -201,6 +204,16 @@ class AccentShadowingContrastCard extends StatelessWidget {
                   );
                 }),
               ),
+              if (showNativeFlow) ...[
+                SizedBox(height: 10.h),
+                ShadowMelodyCurve(
+                  wordCount: words.length,
+                  anchorIndices: stressIndices,
+                  intonationTone: intonationTone,
+                  progress: isPlayingAudio ? 1.0 : 0.65,
+                  accentColor: indigoInk,
+                ),
+              ],
               SizedBox(height: 14.h),
               ScaleButton(
                 key: const Key('learn_contrast_toggle'),

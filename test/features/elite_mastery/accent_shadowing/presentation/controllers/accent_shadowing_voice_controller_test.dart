@@ -237,6 +237,73 @@ void main() {
         40,
       );
     });
+
+    test(
+      'enforcePace blocks choppy slow reading in Mastery while Coaching stays permissive',
+      () {
+        final slowMastery = AccentShadowingEvaluator.evaluateTranscript(
+          transcript: 'Could I have some water',
+          targetWords: const ['Could', 'I', 'have', 'some', 'water?'],
+          elapsed: const Duration(milliseconds: 6200),
+          targetWpm: 100,
+          enforcePace: true,
+        );
+        expect(slowMastery.isChoppy, isTrue);
+        expect(slowMastery.isPass, isFalse);
+        expect(slowMastery.paceLabel, contains('Too Slow'));
+
+        final slowPractice = AccentShadowingEvaluator.evaluateTranscript(
+          transcript: 'Could I have some water',
+          targetWords: const ['Could', 'I', 'have', 'some', 'water?'],
+          elapsed: const Duration(milliseconds: 6200),
+          targetWpm: 100,
+          enforcePace: false,
+        );
+        expect(slowPractice.isChoppy, isTrue);
+        expect(slowPractice.isPass, isTrue);
+      },
+    );
+
+    test('extractMissedChunk isolates missing weak-link span', () {
+      expect(
+        AccentShadowingEvaluator.extractMissedChunk(
+          const ['Would', 'you', 'mind', 'turning', 'down'],
+          const {0, 1, 4},
+        ),
+        'mind turning down',
+      );
+      expect(
+        AccentShadowingEvaluator.extractMissedChunk(
+          const ['See', 'you', 'tomorrow.'],
+          const {0, 1, 2},
+        ),
+        isEmpty,
+      );
+    });
+
+    test(
+      'playThenShadow plays native audio then opens live mic automatically',
+      () async {
+        bool passed = false;
+        await controller.playThenShadow(
+          text: 'See you tomorrow.',
+          speedMultiplier: 0.90,
+          targetWords: const ['See', 'you', 'tomorrow.'],
+          onPassed: () => passed = true,
+        );
+
+        verify(
+          () => sound.playTts(
+            'See you tomorrow.',
+            speed: any(named: 'speed', that: closeTo(0.396, 0.002)),
+          ),
+        ).called(1);
+        expect(controller.isListening.value, isTrue);
+
+        speech.capturedOnResult?.call(['See you tomorrow'], true);
+        expect(passed, isTrue);
+      },
+    );
   });
 
   group('Curriculum JSON schema & CEFR band validation (60 files)', () {
@@ -278,6 +345,10 @@ void main() {
           expect(firstQuest.containsKey('targetWpm'), isTrue);
           if (phase == 'learn') {
             expect(firstQuest['stressIndices'], isA<List<dynamic>>());
+            expect(firstQuest['intonationTone'], isNotNull);
+          }
+          if (phase == 'practice') {
+            expect(firstQuest['intonationTone'], isNotNull);
           }
           if (phase == 'mastery') {
             expect(firstQuest['acceptedVariants'], isA<List<dynamic>>());

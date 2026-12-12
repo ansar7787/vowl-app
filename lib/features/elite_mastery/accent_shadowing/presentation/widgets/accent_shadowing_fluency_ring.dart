@@ -8,6 +8,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_combo_header.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_melody_curve.dart';
 
 /// Radial 0–100% Live Fluency Ring & target phrase stage for Mastery.
 ///
@@ -32,6 +33,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
   final bool isDark;
   final Color primaryColor;
   final VoidCallback onListenTap;
+  final bool hasAttempt;
 
   const AccentShadowingFluencyRing({
     super.key,
@@ -52,6 +54,7 @@ class AccentShadowingFluencyRing extends StatelessWidget {
     required this.isDark,
     required this.primaryColor,
     required this.onListenTap,
+    this.hasAttempt = false,
   });
 
   @override
@@ -312,11 +315,24 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                     border: isAnchor && !matched
                         ? Border(
                             bottom: BorderSide(
-                              color: primaryColor.withValues(alpha: 0.7),
+                              color:
+                                  (hasAttempt
+                                          ? AppColors.amber500
+                                          : primaryColor)
+                                      .withValues(alpha: 0.8),
                               width: 2,
                             ),
                           )
-                        : null,
+                        : (hasAttempt && !matched
+                              ? Border(
+                                  bottom: BorderSide(
+                                    color: AppColors.amber500.withValues(
+                                      alpha: 0.75,
+                                    ),
+                                    width: 1.5,
+                                  ),
+                                )
+                              : null),
                   ),
                   child: Text(
                     words[i],
@@ -341,6 +357,14 @@ class AccentShadowingFluencyRing extends StatelessWidget {
               }
               return chip;
             }),
+          ),
+          SizedBox(height: 10.h),
+          ShadowMelodyCurve(
+            wordCount: words.length,
+            anchorIndices: anchorIndices,
+            intonationTone: intonationTone,
+            progress: isPlayingAudio ? 1.0 : fluency,
+            accentColor: ringColor,
           ),
           if (showFocus && shadowingFocus.isNotEmpty) ...[
             SizedBox(height: 12.h),

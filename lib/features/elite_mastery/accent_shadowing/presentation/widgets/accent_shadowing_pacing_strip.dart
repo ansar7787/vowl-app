@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_melody_curve.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Practice-phase 2-pass sentence strip with a horizontal Tempo Sweep Ribbon,
@@ -20,6 +21,8 @@ class AccentShadowingPacingStrip extends StatelessWidget {
   final String ipa;
   final String scenario;
   final String cefr;
+  final String intonationTone;
+  final bool hasSpokenAttempt;
   final VoidCallback onTogglePeek;
   final ValueChanged<String>? onWordTap;
 
@@ -36,6 +39,8 @@ class AccentShadowingPacingStrip extends StatelessWidget {
     required this.ipa,
     required this.scenario,
     this.cefr = '',
+    this.intonationTone = 'fall',
+    this.hasSpokenAttempt = false,
     required this.onTogglePeek,
     this.onWordTap,
   });
@@ -141,7 +146,7 @@ class AccentShadowingPacingStrip extends StatelessWidget {
           // Horizontal Tempo Sweep Ribbon + Pass Progress Dots
           Row(
             children: [
-              _PassStepDot(
+              PassStepDot(
                 active: true,
                 done: isPass2,
                 color: AppColors.indigo500,
@@ -164,7 +169,7 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 8.w),
-              _PassStepDot(
+              PassStepDot(
                 active: isPass2,
                 done: false,
                 color: AppColors.amber500,
@@ -218,11 +223,15 @@ class AccentShadowingPacingStrip extends StatelessWidget {
                         ? AppColors.emerald500
                         : (isSweepingHere
                               ? AppColors.indigo500
-                              : (isAnchor
-                                    ? AppColors.amber500.withValues(alpha: 0.45)
-                                    : (dark
-                                          ? AppColors.slate700
-                                          : AppColors.slate300))),
+                              : (hasSpokenAttempt && !hideInPass2
+                                    ? AppColors.amber500
+                                    : (isAnchor
+                                          ? AppColors.amber500.withValues(
+                                              alpha: 0.45,
+                                            )
+                                          : (dark
+                                                ? AppColors.slate700
+                                                : AppColors.slate300)))),
                     width: isAnchor || isMatched || isSweepingHere ? 1.5 : 1,
                   ),
                 ),
@@ -251,7 +260,19 @@ class AccentShadowingPacingStrip extends StatelessWidget {
               );
             }),
           ),
-          SizedBox(height: 14.h),
+          SizedBox(height: 10.h),
+          ShadowMelodyCurve(
+            wordCount: words.length,
+            anchorIndices: anchorIndices,
+            intonationTone: intonationTone,
+            progress: isSweepActive
+                ? sweepProgress
+                : (words.isEmpty
+                      ? 0.0
+                      : matchedWordIndices.length / words.length),
+            accentColor: isPass2 ? AppColors.amber500 : AppColors.indigo500,
+          ),
+          SizedBox(height: 12.h),
 
           // Spoken Phonetic Cue & Pass-2 Peek Control
           Container(
@@ -347,47 +368,6 @@ class AccentShadowingPacingStrip extends StatelessWidget {
           ],
         ],
       ),
-    );
-  }
-}
-
-class _PassStepDot extends StatelessWidget {
-  final bool active;
-  final bool done;
-  final Color color;
-  final String label;
-
-  const _PassStepDot({
-    required this.active,
-    required this.done,
-    required this.color,
-    required this.label,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final secondaryInk = ElitePhaseHelper.secondaryInk(context);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          done
-              ? Icons.check_circle_rounded
-              : (active ? Icons.circle : Icons.circle_outlined),
-          size: 11.sp,
-          color: active ? color : secondaryInk,
-        ),
-        SizedBox(width: 4.w),
-        Text(
-          label,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 10.sp,
-            fontWeight: FontWeight.w700,
-            color: active ? color : secondaryInk,
-          ),
-        ),
-      ],
     );
   }
 }
