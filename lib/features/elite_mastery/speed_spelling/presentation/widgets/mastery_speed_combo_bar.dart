@@ -13,6 +13,7 @@ class MasterySpeedComboBar extends StatelessWidget {
   final String? difficultyTier;
   final double speedMultiplier;
   final int comboStreak;
+  final bool isFastSolve;
   final bool isAnswered;
   final Color primaryColor;
   final bool isDark;
@@ -25,6 +26,7 @@ class MasterySpeedComboBar extends StatelessWidget {
     this.difficultyTier,
     required this.speedMultiplier,
     required this.comboStreak,
+    this.isFastSolve = false,
     required this.isAnswered,
     required this.primaryColor,
     required this.isDark,
@@ -94,7 +96,9 @@ class MasterySpeedComboBar extends StatelessWidget {
                     ),
                     SizedBox(width: 4.w),
                     Text(
-                      '${comboStreak}x STREAK',
+                      isFastSolve
+                          ? '${comboStreak}x STREAK · FAST'
+                          : '${comboStreak}x STREAK',
                       style: TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 11.sp,

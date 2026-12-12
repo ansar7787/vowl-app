@@ -160,6 +160,32 @@ class MasteryWordSlots extends StatelessWidget {
                 );
               }),
             ),
+            if (isAnswered && isCorrect == false && targetWord.isNotEmpty) ...[
+              SizedBox(height: 8.h),
+              Builder(
+                builder: (context) {
+                  var matched = 0;
+                  for (
+                    var i = 0;
+                    i < slots.length && i < targetWord.length;
+                    i++
+                  ) {
+                    if (slots[i] == targetWord[i]) matched++;
+                  }
+                  return Text(
+                    '$matched/${targetWord.length} spots matched — keep green, fix amber',
+                    key: const Key('speed_spelling_retry_match_hint'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? AppColors.amber400 : AppColors.goldInk,
+                    ),
+                  );
+                },
+              ),
+            ],
             SizedBox(height: 10.h),
             Wrap(
               alignment: WrapAlignment.center,
@@ -175,6 +201,7 @@ class MasteryWordSlots extends StatelessWidget {
                     enabled: hasUnlockedInput && !isAnswered,
                     isDark: isDark,
                     onTap: onBackspace,
+                    onLongPress: onClear,
                   ),
                 ),
                 Opacity(
@@ -203,6 +230,7 @@ class _MiniControlButton extends StatelessWidget {
   final bool enabled;
   final bool isDark;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   const _MiniControlButton({
     super.key,
@@ -211,6 +239,7 @@ class _MiniControlButton extends StatelessWidget {
     required this.enabled,
     required this.isDark,
     required this.onTap,
+    this.onLongPress,
   });
 
   @override
@@ -221,6 +250,7 @@ class _MiniControlButton extends StatelessWidget {
       label: label,
       child: ScaleButton(
         onTap: enabled ? onTap : null,
+        onLongPress: enabled ? onLongPress : null,
         debounceDuration: Duration.zero,
         child: Container(
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),

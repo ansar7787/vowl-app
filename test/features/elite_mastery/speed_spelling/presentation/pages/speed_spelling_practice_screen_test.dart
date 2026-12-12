@@ -227,6 +227,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('practice_explanation_card')), findsOneWidget);
+    expect(
+      find.byKey(const Key('practice_hear_sentence_button')),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const Key('practice_hear_sentence_button')));
+    await tester.pump();
     expect(find.textContaining('pen', findRichText: true), findsWidgets);
     await tester.tap(find.text('START MASTERY'));
     await tester.pumpAndSettle();

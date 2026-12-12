@@ -47,6 +47,7 @@ void main() {
                 expect(model.subtype, GameSubtype.speedSpelling);
                 expect(model.interactionType, InteractionType.typing);
                 expect(model.word, isNotNull);
+                expect(RegExp(r'^[a-zA-Z]+$').hasMatch(model.word!), isTrue);
               }
             }
           }
@@ -67,6 +68,8 @@ void main() {
         final item = SpeedSpellingLearnItem.fromJson(raw, fallbackLevel: 1);
         final joined = item.patternGroups.map((g) => g.letters).join();
         expect(joined, item.word);
+        expect(item.partOfSpeech, isNotEmpty);
+        expect(item.syllables.join(), item.word);
         expect(item.shutterPrompt.choices, contains(item.shutterPrompt.answer));
         expect(
           item.shutterPrompt.choices.toSet().length,
@@ -190,6 +193,8 @@ void main() {
 
         final item = controller.currentItem!;
         expect(item.word, 'pen');
+        expect(item.confusableTrap, 'pan vs. pen');
+        expect(item.completedSentence, 'Sign your name with a black pen.');
 
         // Find indices in chunkPool: 'p', 'e', 'n', trap 'a'
         final pIdx = item.chunkPool.indexOf('p');
@@ -255,8 +260,12 @@ void main() {
       final guess = controller.tapKey('s');
       expect(guess, 'miss');
 
-      controller.recordCorrect();
+      controller.recordCorrect(isFast: true);
       expect(controller.comboStreak.value, 1);
+      expect(controller.lastSolveWasFast.value, isTrue);
+
+      controller.toggleIpaClue();
+      expect(controller.showIpaClue.value, isTrue);
 
       // Tap slot 1 to clear, then backspace removes last filled slot (3)
       controller.tapSlot(1);
@@ -266,16 +275,18 @@ void main() {
       controller.clear();
       expect(controller.hasUnlockedInput, isFalse);
 
-      // Hint lock places 1 gold letter that clear/backspace will not remove
+      // Hint lock targets doubled letter (index 3 's' in 'miss') and persists across clear
       controller.applyHintReveal();
       expect(controller.lockedHintIndices.value.length, 1);
       final lockedIdx = controller.lockedHintIndices.value.first;
+      expect(lockedIdx, 3);
       expect(controller.slots.value[lockedIdx], 'miss'[lockedIdx]);
       controller.clear();
       expect(controller.slots.value[lockedIdx], 'miss'[lockedIdx]);
 
       controller.recordWrong();
       expect(controller.comboStreak.value, 0);
+      expect(controller.lastSolveWasFast.value, isFalse);
       expect(controller.shakeCount.value, 1);
     });
   });

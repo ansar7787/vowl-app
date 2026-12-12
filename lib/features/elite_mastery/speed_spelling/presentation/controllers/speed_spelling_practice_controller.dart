@@ -41,6 +41,7 @@ class SpeedSpellingPracticeItem {
   final List<SpeedSpellingSoundBeat> soundBeats;
   final List<String> chunkPool;
   final String hint;
+  final String confusableTrap;
   final String explanation;
   final String realLifeTip;
 
@@ -56,9 +57,15 @@ class SpeedSpellingPracticeItem {
     required this.soundBeats,
     required this.chunkPool,
     required this.hint,
+    this.confusableTrap = '',
     required this.explanation,
     required this.realLifeTip,
   });
+
+  /// Returns [contextSentence] with the `____` blank filled by [word].
+  String get completedSentence => contextSentence.contains('____')
+      ? contextSentence.replaceFirst('____', word)
+      : word;
 
   factory SpeedSpellingPracticeItem.fromJson(
     Map<String, dynamic> json, {
@@ -111,6 +118,7 @@ class SpeedSpellingPracticeItem {
       soundBeats: beats,
       chunkPool: pool,
       hint: (json['hint'] ?? '').toString(),
+      confusableTrap: (json['confusableTrap'] ?? '').toString(),
       explanation: (json['explanation'] ?? '').toString(),
       realLifeTip: (json['realLifeTip'] ?? '').toString(),
     );

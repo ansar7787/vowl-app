@@ -62,6 +62,8 @@ class SpeedSpellingMasteryController {
   );
   final ValueNotifier<int> comboStreak = ValueNotifier<int>(0);
   final ValueNotifier<int> shakeCount = ValueNotifier<int>(0);
+  final ValueNotifier<bool> showIpaClue = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> lastSolveWasFast = ValueNotifier<bool>(false);
 
   String _targetWord = '';
   String? _configuredQuestKey;
@@ -94,6 +96,7 @@ class SpeedSpellingMasteryController {
     _configuredQuestKey = key;
     _targetWord = word;
     _hintAppliedForCurrentQuest = false;
+    showIpaClue.value = false;
     lockedHintIndices.value = const {};
     slots.value = List<String>.filled(word.length, '');
     activeSlotIndex.value = 0;
@@ -105,6 +108,8 @@ class SpeedSpellingMasteryController {
   void resetSession() {
     _configuredQuestKey = null;
     _hintAppliedForCurrentQuest = false;
+    showIpaClue.value = false;
+    lastSolveWasFast.value = false;
     comboStreak.value = 0;
     lockedHintIndices.value = const {};
     slots.value = const [];
@@ -114,9 +119,16 @@ class SpeedSpellingMasteryController {
   /// Resets typed slots for the current quest (e.g. on retry after wrong answer).
   void resetSlotsForRetry() {
     _hintAppliedForCurrentQuest = false;
+    showIpaClue.value = false;
     lockedHintIndices.value = const {};
     slots.value = List<String>.filled(_targetWord.length, '');
     activeSlotIndex.value = 0;
+  }
+
+  /// Toggles the optional IPA pronunciation cue for muted/noisy environments.
+  void toggleIpaClue() {
+    _haptic((h) => h.selection());
+    showIpaClue.value = !showIpaClue.value;
   }
 
   /// Computes countdown duration tuned by [EliteMasteryQuest.speedMultiplier].
@@ -270,30 +282,14 @@ class SpeedSpellingMasteryController {
     if (firstOpen != -1) activeSlotIndex.value = firstOpen;
   }
 
-  /// Locks 1 tricky/unfilled letter in gold when hint is activated.
+  /// Locks 1 doubled/tricky/vowel letter in gold when hint is activated.
   /// Returns completed guess if locking that final slot finishes the word.
   String? applyHintReveal() {
     if (_hintAppliedForCurrentQuest || _targetWord.isEmpty) return null;
     _hintAppliedForCurrentQuest = true;
 
     final nextSlots = List<String>.from(slots.value);
-    // Prefer revealing an unfilled middle/tricky slot, else index 0.
-    int? revealIdx;
-    final mid = _targetWord.length ~/ 2;
-    if (mid < nextSlots.length &&
-        nextSlots[mid] != _targetWord[mid] &&
-        !lockedHintIndices.value.contains(mid)) {
-      revealIdx = mid;
-    } else {
-      for (var i = 0; i < _targetWord.length; i++) {
-        if (nextSlots[i] != _targetWord[i] &&
-            !lockedHintIndices.value.contains(i)) {
-          revealIdx = i;
-          break;
-        }
-      }
-    }
-    revealIdx ??= 0;
+    final revealIdx = _pickTrickySlotIndex(nextSlots);
 
     nextSlots[revealIdx] = _targetWord[revealIdx];
     lockedHintIndices.value = {...lockedHintIndices.value, revealIdx};
@@ -307,14 +303,38 @@ class SpeedSpellingMasteryController {
     return nextSlots.join();
   }
 
-  /// Updates combo streak on correct answer.
-  void recordCorrect() {
+  int _pickTrickySlotIndex(List<String> nextSlots) {
+    bool eligible(int i) =>
+        i >= 0 &&
+        i < _targetWord.length &&
+        i < nextSlots.length &&
+        nextSlots[i] != _targetWord[i] &&
+        !lockedHintIndices.value.contains(i);
+
+    for (var i = 1; i < _targetWord.length; i++) {
+      if (_targetWord[i] == _targetWord[i - 1] && eligible(i)) return i;
+    }
+    for (var i = 1; i < _targetWord.length - 1; i++) {
+      if (_vowelSet.contains(_targetWord[i]) && eligible(i)) return i;
+    }
+    final mid = _targetWord.length ~/ 2;
+    if (eligible(mid)) return mid;
+    for (var i = 0; i < _targetWord.length; i++) {
+      if (eligible(i)) return i;
+    }
+    return 0;
+  }
+
+  /// Updates combo streak and speed flag on correct answer.
+  void recordCorrect({bool isFast = false}) {
     comboStreak.value = comboStreak.value + 1;
+    lastSolveWasFast.value = isFast;
   }
 
   /// Resets combo streak and triggers slot shake on wrong answer.
   void recordWrong() {
     comboStreak.value = 0;
+    lastSolveWasFast.value = false;
     shakeCount.value = shakeCount.value + 1;
   }
 
@@ -329,21 +349,16 @@ class SpeedSpellingMasteryController {
     } catch (_) {}
   }
 
-  void _hapticLight() {
+  void _haptic(Future<void> Function(HapticService service) action) {
     try {
       if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().light();
+        action(di.sl<HapticService>());
       }
     } catch (_) {}
   }
 
-  void _hapticSelection() {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().selection();
-      }
-    } catch (_) {}
-  }
+  void _hapticLight() => _haptic((h) => h.light());
+  void _hapticSelection() => _haptic((h) => h.selection());
 
   /// Releases all ValueNotifiers.
   void dispose() {
@@ -354,5 +369,7 @@ class SpeedSpellingMasteryController {
     consonantKeys.dispose();
     comboStreak.dispose();
     shakeCount.dispose();
+    showIpaClue.dispose();
+    lastSolveWasFast.dispose();
   }
 }

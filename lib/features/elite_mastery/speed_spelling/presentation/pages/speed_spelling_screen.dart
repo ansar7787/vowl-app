@@ -1,21 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/layout/elite_base_layout.dart';
 import 'package:vowl/features/elite_mastery/presentation/mixins/elite_mastery_game_screen_mixin.dart';
-import 'package:vowl/features/elite_mastery/presentation/widgets/elite_hint_card.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_mastery_controller.dart';
-import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/mastery_prompt_audio_card.dart';
-import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/mastery_reusable_keypad.dart';
-import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/mastery_speed_combo_bar.dart';
-import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/mastery_word_slots.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/mastery_game_board.dart';
 
 /// Mastery phase screen for Speed Spelling ("Reusable-Key Speed Pad").
 ///
@@ -164,16 +159,40 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
   void _evaluateGuess(EliteMasteryQuest quest, String guess) {
     if (isAnsweredNotifier.value) return;
     _timerController.stop();
+    final remaining = (1.0 - _timerController.value).clamp(0.0, 1.0);
     final target = (quest.word ?? quest.correctAnswer ?? '')
         .trim()
         .toLowerCase();
     if (guess.toLowerCase() == target) {
-      _controller.recordCorrect();
+      _controller.recordCorrect(isFast: remaining >= 0.45);
       submitCorrectAnswer();
     } else {
       _controller.recordWrong();
       submitWrongAnswer(quest: quest, userAnswer: guess);
     }
+  }
+
+  KeyEventResult _handleHardwareKey(KeyEvent event) {
+    final quest = _activeQuest;
+    if (event is! KeyDownEvent ||
+        quest == null ||
+        _isPaused ||
+        isAnsweredNotifier.value) {
+      return KeyEventResult.ignored;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.backspace) {
+      _controller.backspace();
+      return KeyEventResult.handled;
+    }
+    final ch = event.character?.toLowerCase();
+    if (ch != null &&
+        ch.length == 1 &&
+        ch.codeUnitAt(0) >= 97 &&
+        ch.codeUnitAt(0) <= 122) {
+      _onKeyTap(quest, ch);
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
   }
 
   @override
@@ -278,107 +297,19 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
     bool isDark,
     ThemeResult theme,
   ) {
-    final quest = state.currentQuest;
-    final spokenText = quest.textToSpeak ?? quest.word ?? '';
-
-    return PhaseScrollbar(
-      controller: _scrollController,
-      category: 'elite_mastery',
-      child: CustomScrollView(
-        key: const Key('speed_spelling_scroll_view'),
-        controller: _scrollController,
-        physics: const BouncingScrollPhysics(),
-        slivers: [
-          // Top clearance for ElitePeekingMascot positioned at top: 4.h, right: 16.w
-          SliverToBoxAdapter(child: SizedBox(height: 44.h)),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ValueListenableBuilder<int>(
-                    valueListenable: _controller.comboStreak,
-                    builder: (context, streak, _) {
-                      return MasterySpeedComboBar(
-                        timerController: _timerController,
-                        totalDuration: _activeDuration,
-                        level: widget.level,
-                        difficultyTier: quest.difficultyTier,
-                        speedMultiplier: quest.speedMultiplier ?? 1.0,
-                        comboStreak: streak,
-                        isAnswered: isAnsweredNotifier.value,
-                        primaryColor: theme.primaryColor,
-                        isDark: isDark,
-                      );
-                    },
-                  ),
-                  SizedBox(height: 12.h),
-                  MasteryPromptAudioCard(
-                    quest: quest,
-                    isDark: isDark,
-                    primaryColor: theme.primaryColor,
-                    onSpeakNormal: () =>
-                        _controller.speakWord(spokenText, rate: 0.48),
-                    onSpeakSlow: () =>
-                        _controller.speakWord(spokenText, rate: 0.34),
-                  ),
-                  SizedBox(height: 12.h),
-                  ListenableBuilder(
-                    listenable: Listenable.merge([
-                      _controller.slots,
-                      _controller.activeSlotIndex,
-                      _controller.lockedHintIndices,
-                      _controller.shakeCount,
-                    ]),
-                    builder: (context, _) {
-                      return MasteryWordSlots(
-                        slots: _controller.slots.value,
-                        targetWord: _controller.targetWord,
-                        activeSlotIndex: _controller.activeSlotIndex.value,
-                        lockedHintIndices: _controller.lockedHintIndices.value,
-                        isAnswered: isAnsweredNotifier.value,
-                        isCorrect: isCorrectNotifier.value,
-                        shakeCount: _controller.shakeCount.value,
-                        hasUnlockedInput: _controller.hasUnlockedInput,
-                        primaryColor: theme.primaryColor,
-                        isDark: isDark,
-                        onTapSlot: _controller.tapSlot,
-                        onBackspace: _controller.backspace,
-                        onClear: _controller.clear,
-                      );
-                    },
-                  ),
-                  if (state.isHintVisible) ...[
-                    SizedBox(height: 12.h),
-                    EliteHintCard(
-                      hintText: quest.hint,
-                      isVisible: true,
-                      onShowHint: () {},
-                      primaryColor: theme.primaryColor,
-                    ),
-                  ],
-                  SizedBox(height: 14.h),
-                  ValueListenableBuilder<List<String>>(
-                    valueListenable: _controller.consonantKeys,
-                    builder: (context, consonants, _) {
-                      return MasteryReusableKeypad(
-                        vowelKeys: SpeedSpellingMasteryController.vowelKeys,
-                        consonantKeys: consonants,
-                        enabled: !isAnsweredNotifier.value,
-                        isDark: isDark,
-                        primaryColor: theme.primaryColor,
-                        onKeyTap: (letter) => _onKeyTap(quest, letter),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(child: SizedBox(height: 80.h)),
-        ],
-      ),
+    return MasteryGameBoard(
+      scrollController: _scrollController,
+      timerController: _timerController,
+      activeDuration: _activeDuration,
+      controller: _controller,
+      state: state,
+      level: widget.level,
+      isDark: isDark,
+      isAnswered: isAnsweredNotifier.value,
+      isCorrect: isCorrectNotifier.value,
+      theme: theme,
+      onHardwareKey: _handleHardwareKey,
+      onKeyTap: _onKeyTap,
     );
   }
 }

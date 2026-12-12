@@ -14,6 +14,7 @@ class PracticeChunkPool extends StatelessWidget {
   final bool isVerifiedCorrect;
   final String? coachingNote;
   final ValueChanged<int> onTapChunk;
+  final VoidCallback? onPlaySentence;
 
   const PracticeChunkPool({
     super.key,
@@ -22,6 +23,7 @@ class PracticeChunkPool extends StatelessWidget {
     required this.isVerifiedCorrect,
     required this.coachingNote,
     required this.onTapChunk,
+    this.onPlaySentence,
   });
 
   @override
@@ -87,6 +89,27 @@ class PracticeChunkPool extends StatelessWidget {
                 ),
               ),
             ],
+            if (item.confusableTrap.isNotEmpty) ...[
+              SizedBox(height: 8.h),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+                decoration: BoxDecoration(
+                  color: AppColors.amber500.withValues(
+                    alpha: dark ? 0.14 : 0.12,
+                  ),
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: Text(
+                  'Watch trap: ${item.confusableTrap}',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: amberInk,
+                  ),
+                ),
+              ),
+            ],
             if (item.realLifeTip.isNotEmpty) ...[
               SizedBox(height: 8.h),
               Text(
@@ -100,11 +123,55 @@ class PracticeChunkPool extends StatelessWidget {
               ),
             ],
             SizedBox(height: 6.h),
-            PhaseTranslateBar(
-              originalText: item.explanation.isNotEmpty
-                  ? item.explanation
-                  : item.word,
-              accentColor: emeraldInk,
+            Row(
+              children: [
+                Expanded(
+                  child: PhaseTranslateBar(
+                    originalText: item.explanation.isNotEmpty
+                        ? item.explanation
+                        : item.word,
+                    accentColor: emeraldInk,
+                  ),
+                ),
+                if (onPlaySentence != null) ...[
+                  SizedBox(width: 8.w),
+                  ScaleButton(
+                    key: const Key('practice_hear_sentence_button'),
+                    onTap: onPlaySentence,
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 40),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 6.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: emeraldInk.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.campaign_rounded,
+                            size: 16.sp,
+                            color: emeraldInk,
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            'Hear Sentence',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w700,
+                              color: emeraldInk,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ],
         ),

@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/tts_speak_icon.dart';
 
 /// Live sentence-in-context card with 1.0x / 0.7x audio playback controls
 /// for the Practice phase ("Sound-Beat Chunk Forge").
@@ -222,11 +223,7 @@ class PracticeSentenceHeader extends StatelessWidget {
                         color: AppColors.amber500.withValues(alpha: 0.5),
                       ),
                     ),
-                    child: Icon(
-                      Icons.volume_up_rounded,
-                      size: 22.r,
-                      color: amberInk,
-                    ),
+                    child: SpeedSpellingSpeakIcon(size: 22.r, color: amberInk),
                   ),
                 ),
               ),

@@ -303,6 +303,13 @@ void main() {
   ) async {
     await pumpMastery(tester);
 
+    await tester.tap(find.byKey(const Key('speed_spelling_ipa_clue_toggle')));
+    await tester.pump();
+    expect(
+      find.byKey(const Key('speed_spelling_ipa_clue_text')),
+      findsOneWidget,
+    );
+
     await tester.tap(find.byKey(const Key('speed_spelling_key_m')));
     await tester.tap(find.byKey(const Key('speed_spelling_key_i')));
     await tester.tap(find.byKey(const Key('speed_spelling_key_s')));
@@ -320,6 +327,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
 
+    expect(
+      find.byKey(const Key('speed_spelling_retry_match_hint')),
+      findsOneWidget,
+    );
     expect(find.byType(GameFeedbackCard), findsOneWidget);
   });
 }

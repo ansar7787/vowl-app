@@ -8,6 +8,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/tts_speak_icon.dart';
 
 /// Interactive sound-to-letter discovery card for the Learn phase.
 ///
@@ -61,6 +62,59 @@ class LearnPatternSpotlight extends StatelessWidget {
         ? item.patternGroups[activeGroupIndex!]
         : null;
 
+    Widget buildHighlightedWord() {
+      if (isShutterClosed) {
+        return Text(
+          'Word hidden — tap a sound or open shutter',
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 15.sp,
+            fontWeight: FontWeight.w800,
+            color: mutedInk,
+            letterSpacing: 0.2,
+          ),
+        );
+      }
+      final joined = item.patternGroups.map((g) => g.letters).join();
+      final wordStyle = TextStyle(
+        fontFamily: 'Outfit',
+        fontSize: 28.sp,
+        fontWeight: FontWeight.w800,
+        color: primaryInk,
+        letterSpacing: 1.2,
+      );
+      if (joined != item.word || activeGroupIndex == null) {
+        return Text(item.word, style: wordStyle);
+      }
+      return Text.rich(
+        TextSpan(
+          style: wordStyle,
+          children: [
+            for (var i = 0; i < item.patternGroups.length; i++)
+              TextSpan(
+                text: item.patternGroups[i].letters,
+                style: activeGroupIndex == i
+                    ? TextStyle(
+                        color: item.patternGroups[i].highlight
+                            ? amberInk
+                            : indigoInk,
+                        decoration: TextDecoration.underline,
+                      )
+                    : null,
+              ),
+          ],
+        ),
+        key: const Key('learn_highlighted_word'),
+      );
+    }
+
+    final metaParts = <String>[
+      if (item.ipa.isNotEmpty) item.ipa,
+      if (item.partOfSpeech.isNotEmpty) item.partOfSpeech,
+      if (!isShutterClosed && item.syllables.length > 1)
+        item.syllables.join(' · '),
+    ];
+
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: ElitePhaseHelper.heroCardDecoration(
@@ -75,21 +129,21 @@ class LearnPatternSpotlight extends StatelessWidget {
             runSpacing: 6.h,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              _BadgeChip(
-                label: 'CEFR ${item.cefr}',
-                bgColor: AppColors.indigo500.withValues(alpha: 0.14),
-                textColor: indigoInk,
+              _badgeChip(
+                'CEFR ${item.cefr}',
+                AppColors.indigo500.withValues(alpha: 0.14),
+                indigoInk,
               ),
-              _BadgeChip(
-                label: item.spellingRule,
-                bgColor: AppColors.amber400.withValues(alpha: 0.16),
-                textColor: amberInk,
+              _badgeChip(
+                item.spellingRule,
+                AppColors.amber400.withValues(alpha: 0.16),
+                amberInk,
                 icon: Icons.auto_awesome_rounded,
               ),
-              _BadgeChip(
-                label: item.difficultyTier,
-                bgColor: AppColors.emerald500.withValues(alpha: 0.14),
-                textColor: emeraldInk,
+              _badgeChip(
+                item.difficultyTier,
+                AppColors.emerald500.withValues(alpha: 0.14),
+                emeraldInk,
               ),
             ],
           ),
@@ -101,22 +155,11 @@ class LearnPatternSpotlight extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      isShutterClosed
-                          ? 'Word hidden — tap a sound or open shutter'
-                          : item.word,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: isShutterClosed ? 15.sp : 28.sp,
-                        fontWeight: FontWeight.w800,
-                        color: isShutterClosed ? mutedInk : primaryInk,
-                        letterSpacing: isShutterClosed ? 0.2 : 1.2,
-                      ),
-                    ),
-                    if (item.ipa.isNotEmpty) ...[
+                    buildHighlightedWord(),
+                    if (metaParts.isNotEmpty) ...[
                       SizedBox(height: 2.h),
                       Text(
-                        item.ipa,
+                        metaParts.join(' · '),
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,
@@ -181,10 +224,9 @@ class LearnPatternSpotlight extends StatelessWidget {
                       color: AppColors.indigo500,
                       borderRadius: BorderRadius.circular(14.r),
                     ),
-                    child: Icon(
-                      Icons.volume_up_rounded,
-                      size: 22.r,
+                    child: SpeedSpellingSpeakIcon(
                       color: Colors.white,
+                      size: 22.r,
                     ),
                   ),
                 ),
@@ -319,23 +361,13 @@ class LearnPatternSpotlight extends StatelessWidget {
       ),
     );
   }
-}
 
-class _BadgeChip extends StatelessWidget {
-  final String label;
-  final Color bgColor;
-  final Color textColor;
-  final IconData? icon;
-
-  const _BadgeChip({
-    required this.label,
-    required this.bgColor,
-    required this.textColor,
-    this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _badgeChip(
+    String label,
+    Color bgColor,
+    Color textColor, {
+    IconData? icon,
+  }) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(

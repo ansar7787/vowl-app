@@ -258,7 +258,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('pen'), findsWidgets);
+    expect(find.byKey(const Key('learn_highlighted_word')), findsOneWidget);
+    expect(find.textContaining('pen', findRichText: true), findsWidgets);
     expect(find.text('CEFR A2'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('learn_pattern_group_0')));

@@ -5,23 +5,28 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
+import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/tts_speak_icon.dart';
 
-/// Real-world context prompt card with 1.0x and 0.7x audio playback controls
-/// for the Mastery Speed Pad screen.
+/// Real-world context prompt card with 1.0x / 0.7x playback and optional
+/// muted-mode IPA sound cue toggle for the Mastery Speed Pad screen.
 class MasteryPromptAudioCard extends StatelessWidget {
   final EliteMasteryQuest quest;
   final bool isDark;
   final Color primaryColor;
+  final bool showIpaClue;
   final VoidCallback onSpeakNormal;
   final VoidCallback onSpeakSlow;
+  final VoidCallback? onToggleIpaClue;
 
   const MasteryPromptAudioCard({
     super.key,
     required this.quest,
     required this.isDark,
     required this.primaryColor,
+    this.showIpaClue = false,
     required this.onSpeakNormal,
     required this.onSpeakSlow,
+    this.onToggleIpaClue,
   });
 
   @override
@@ -73,6 +78,21 @@ class MasteryPromptAudioCard extends StatelessWidget {
               ),
             ),
           ],
+          if (showIpaClue &&
+              quest.targetAccent != null &&
+              quest.targetAccent!.trim().isNotEmpty) ...[
+            SizedBox(height: 6.h),
+            Text(
+              'Pronunciation cue: ${quest.targetAccent!}',
+              key: const Key('speed_spelling_ipa_clue_text'),
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w700,
+                color: instructionInk,
+              ),
+            ),
+          ],
           SizedBox(height: 12.h),
           Row(
             children: [
@@ -96,16 +116,8 @@ class MasteryPromptAudioCard extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.volume_up_rounded,
+                          SpeedSpellingSpeakIcon(
                             color: Colors.white,
-                            shadows: const [
-                              Shadow(
-                                color: AppColors.goldShadow,
-                                offset: Offset(0, 1),
-                                blurRadius: 2,
-                              ),
-                            ],
                             size: 20.r,
                           ),
                           SizedBox(width: 8.w),
@@ -166,6 +178,55 @@ class MasteryPromptAudioCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (onToggleIpaClue != null &&
+                  quest.targetAccent != null &&
+                  quest.targetAccent!.trim().isNotEmpty) ...[
+                SizedBox(width: 8.w),
+                Semantics(
+                  button: true,
+                  label: showIpaClue
+                      ? 'Hide pronunciation cue'
+                      : 'Show pronunciation cue',
+                  child: ScaleButton(
+                    key: const Key('speed_spelling_ipa_clue_toggle'),
+                    onTap: onToggleIpaClue,
+                    child: Container(
+                      constraints: const BoxConstraints(
+                        minWidth: 56,
+                        minHeight: 48,
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 10.w),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: showIpaClue
+                            ? primaryColor.withValues(
+                                alpha: isDark ? 0.2 : 0.14,
+                              )
+                            : (isDark
+                                  ? AppColors.slate800
+                                  : AppColors.slate100),
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color: showIpaClue
+                              ? primaryColor.withValues(alpha: 0.6)
+                              : (isDark
+                                    ? AppColors.slate700
+                                    : AppColors.slate300),
+                        ),
+                      ),
+                      child: Text(
+                        'IPA',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
+                          color: showIpaClue ? instructionInk : subColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         ],

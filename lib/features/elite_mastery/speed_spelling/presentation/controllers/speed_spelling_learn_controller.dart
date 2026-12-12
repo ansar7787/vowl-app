@@ -91,6 +91,8 @@ class SpeedSpellingLearnItem {
   final String cefr;
   final String word;
   final String ipa;
+  final String partOfSpeech;
+  final List<String> syllables;
   final String difficultyTier;
   final String spellingRule;
   final List<SpeedSpellingPatternGroup> patternGroups;
@@ -105,6 +107,8 @@ class SpeedSpellingLearnItem {
     required this.cefr,
     required this.word,
     required this.ipa,
+    this.partOfSpeech = '',
+    this.syllables = const [],
     required this.difficultyTier,
     required this.spellingRule,
     required this.patternGroups,
@@ -152,12 +156,19 @@ class SpeedSpellingLearnItem {
         ? cefrRaw.toUpperCase()
         : PhasedQuest.getCefrForLevel(level);
 
+    final rawSyllables = (json['syllables'] as List<dynamic>?)
+        ?.map((e) => e.toString().trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+
     return SpeedSpellingLearnItem(
       id: (json['id'] ?? '').toString(),
       level: level,
       cefr: cefr,
       word: word,
       ipa: (json['ipa'] ?? '').toString(),
+      partOfSpeech: (json['partOfSpeech'] ?? '').toString(),
+      syllables: rawSyllables ?? const [],
       difficultyTier: (json['difficultyTier'] ?? 'Common').toString(),
       spellingRule: (json['spellingRule'] ?? 'Spelling Pattern').toString(),
       patternGroups: groups,

@@ -179,13 +179,26 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
                     ValueListenableBuilder<Set<String>>(
                       valueListenable: _controller.recalledIds,
                       builder: (context, recalled, _) {
+                        final allChecked =
+                            items.isNotEmpty && recalled.length == items.length;
+                        final emeraldInk = ElitePhaseHelper.accentInk(
+                          context,
+                          AppColors.emerald500,
+                          AppColors.emerald600,
+                        );
                         return Text(
-                          '${recalled.length}/${items.length} memory checked',
+                          allChecked
+                              ? 'All ${items.length} patterns locked!'
+                              : '${recalled.length}/${items.length} memory checked',
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                            color: ElitePhaseHelper.mutedInk(context),
+                            fontWeight: allChecked
+                                ? FontWeight.w700
+                                : FontWeight.w600,
+                            color: allChecked
+                                ? emeraldInk
+                                : ElitePhaseHelper.mutedInk(context),
                           ),
                         );
                       },

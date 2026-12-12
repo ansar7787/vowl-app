@@ -211,6 +211,8 @@ class _SpeedSpellingPracticeScreenState
                   isVerifiedCorrect: _controller.isVerifiedCorrect.value,
                   coachingNote: _controller.coachingNote.value,
                   onTapChunk: _controller.tapPoolChunk,
+                  onPlaySentence: () =>
+                      _controller.playAudio(item.completedSentence),
                 );
               },
             ),
