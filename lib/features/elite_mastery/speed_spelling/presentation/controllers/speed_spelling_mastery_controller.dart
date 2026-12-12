@@ -28,6 +28,7 @@ class SpeedSpellingMasteryController {
   final ValueNotifier<int> comboStreak = ValueNotifier<int>(0);
   final ValueNotifier<int> shakeCount = ValueNotifier<int>(0);
   final ValueNotifier<bool> showIpaClue = ValueNotifier<bool>(false);
+  final ValueNotifier<String?> lastWrongGuess = ValueNotifier<String?>(null);
   final ValueNotifier<bool> lastSolveWasFast = ValueNotifier<bool>(false);
   final ValueNotifier<int?> bestTimeMs = ValueNotifier<int?>(null);
   final ValueNotifier<bool> isNewBestTime = ValueNotifier<bool>(false);
@@ -77,6 +78,7 @@ class SpeedSpellingMasteryController {
     _targetWord = word;
     _hintAppliedForCurrentQuest = false;
     showIpaClue.value = false;
+    lastWrongGuess.value = null;
     lockedHintIndices.value = const {};
     slots.value = List<String>.filled(word.length, '');
     activeSlotIndex.value = 0;
@@ -90,6 +92,7 @@ class SpeedSpellingMasteryController {
     _accumulatedElapsedMs = 0;
     _hintAppliedForCurrentQuest = false;
     showIpaClue.value = false;
+    lastWrongGuess.value = null;
     lastSolveWasFast.value = false;
     isNewBestTime.value = false;
     comboStreak.value = 0;
@@ -312,6 +315,8 @@ class SpeedSpellingMasteryController {
   void recordWrong() {
     comboStreak.value = 0;
     lastSolveWasFast.value = false;
+    final guess = currentGuess;
+    if (guess.isNotEmpty) lastWrongGuess.value = guess;
     shakeCount.value = shakeCount.value + 1;
   }
 
@@ -347,6 +352,7 @@ class SpeedSpellingMasteryController {
     comboStreak.dispose();
     shakeCount.dispose();
     showIpaClue.dispose();
+    lastWrongGuess.dispose();
     lastSolveWasFast.dispose();
     bestTimeMs.dispose();
     isNewBestTime.dispose();

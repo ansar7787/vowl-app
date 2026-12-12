@@ -340,5 +340,23 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(GameFeedbackCard), findsOneWidget);
+
+    // Retry returns to unanswered while keeping Compare Sound contrast available.
+    when(() => mockBloc.state).thenReturn(loadedUnanswered);
+    streamController.add(loadedUnanswered);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(
+      find.byKey(const Key('speed_spelling_compare_sound_button')),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.byKey(const Key('speed_spelling_compare_sound_button')),
+    );
+    await tester.pump();
+    verify(
+      () => mockTts.speak('You spelled: misz. Listen again: miss.', rate: 0.44),
+    ).called(1);
   });
 }

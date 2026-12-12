@@ -94,6 +94,7 @@ class SpeedSpellingLearnItem {
   final String ipa;
   final String partOfSpeech;
   final List<String> syllables;
+  final List<String> relatedWords;
   final String difficultyTier;
   final String spellingRule;
   final List<SpeedSpellingPatternGroup> patternGroups;
@@ -110,6 +111,7 @@ class SpeedSpellingLearnItem {
     required this.ipa,
     this.partOfSpeech = '',
     this.syllables = const [],
+    this.relatedWords = const [],
     required this.difficultyTier,
     required this.spellingRule,
     required this.patternGroups,
@@ -161,6 +163,10 @@ class SpeedSpellingLearnItem {
         ?.map((e) => e.toString().trim())
         .where((e) => e.isNotEmpty)
         .toList();
+    final rawRelated = (json['relatedWords'] as List<dynamic>?)
+        ?.map((e) => e.toString().trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
 
     return SpeedSpellingLearnItem(
       id: (json['id'] ?? '').toString(),
@@ -170,6 +176,7 @@ class SpeedSpellingLearnItem {
       ipa: (json['ipa'] ?? '').toString(),
       partOfSpeech: (json['partOfSpeech'] ?? '').toString(),
       syllables: rawSyllables ?? const [],
+      relatedWords: rawRelated ?? const [],
       difficultyTier: (json['difficultyTier'] ?? 'Common').toString(),
       spellingRule: (json['spellingRule'] ?? 'Spelling Pattern').toString(),
       patternGroups: groups,
@@ -274,14 +281,14 @@ class SpeedSpellingLearnController {
   void selectPatternGroup(int index) {
     final item = currentItem;
     if (item == null || index < 0 || index >= item.patternGroups.length) return;
-    _hapticSelection();
+    _haptic((h) => h.selection);
     activeGroupIndex.value = index;
     playWordAudio(item.word);
   }
 
   /// Toggles normal (1.0x) vs slow (0.7x) speech playback and replays the word.
   void toggleAudioSpeed() {
-    _hapticSelection();
+    _haptic((h) => h.selection);
     isSlowAudio.value = !isSlowAudio.value;
     final item = currentItem;
     if (item != null) {
@@ -293,13 +300,13 @@ class SpeedSpellingLearnController {
   void playWordAudio(String text) {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
-    _hapticLight();
+    _haptic((h) => h.light);
     PhaseTtsHelper.speak(trimmed, rate: isSlowAudio.value ? 0.35 : 0.5);
   }
 
   /// Opens or closes the Look-Cover-Flash memory shutter.
   void toggleShutter() {
-    _hapticSelection();
+    _haptic((h) => h.selection);
     final nextClosed = !isShutterClosed.value;
     isShutterClosed.value = nextClosed;
     if (nextClosed && isShutterCorrect.value != true) {
@@ -315,12 +322,12 @@ class SpeedSpellingLearnController {
     selectedShutterChoice.value = choice;
 
     if (choice == item.shutterPrompt.answer) {
-      _hapticSuccess();
+      _haptic((h) => h.success);
       isShutterCorrect.value = true;
       isShutterClosed.value = false;
       recalledIds.value = {...recalledIds.value, item.id};
     } else {
-      _hapticLight();
+      _haptic((h) => h.light);
       isShutterCorrect.value = false;
       shutterShakeCount.value++;
     }
@@ -330,12 +337,12 @@ class SpeedSpellingLearnController {
   void next(VoidCallback onFinished) {
     PhaseTtsHelper.stopAll();
     if (currentIndex.value < items.value.length - 1) {
-      _hapticLight();
+      _haptic((h) => h.light);
       final nextIdx = currentIndex.value + 1;
       currentIndex.value = nextIdx;
       _resetPerWordState(items.value[nextIdx]);
     } else {
-      _hapticSuccess();
+      _haptic((h) => h.success);
       onFinished();
     }
   }
@@ -344,32 +351,16 @@ class SpeedSpellingLearnController {
   void previous() {
     if (currentIndex.value <= 0) return;
     PhaseTtsHelper.stopAll();
-    _hapticSelection();
+    _haptic((h) => h.selection);
     final prevIdx = currentIndex.value - 1;
     currentIndex.value = prevIdx;
     _resetPerWordState(items.value[prevIdx]);
   }
 
-  void _hapticSelection() {
+  void _haptic(VoidCallback Function(HapticService) trigger) {
     try {
       if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().selection();
-      }
-    } catch (_) {}
-  }
-
-  void _hapticLight() {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().light();
-      }
-    } catch (_) {}
-  }
-
-  void _hapticSuccess() {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().success();
+        trigger(di.sl<HapticService>())();
       }
     } catch (_) {}
   }

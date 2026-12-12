@@ -91,14 +91,18 @@ class MasteryGameBoard extends StatelessWidget {
                       },
                     ),
                     SizedBox(height: 12.h),
-                    ValueListenableBuilder<bool>(
-                      valueListenable: controller.showIpaClue,
-                      builder: (context, showIpa, _) {
+                    ListenableBuilder(
+                      listenable: Listenable.merge([
+                        controller.showIpaClue,
+                        controller.lastWrongGuess,
+                      ]),
+                      builder: (context, _) {
+                        final wrongGuess = controller.lastWrongGuess.value;
                         return MasteryPromptAudioCard(
                           quest: quest,
                           isDark: isDark,
                           primaryColor: theme.primaryColor,
-                          showIpaClue: showIpa,
+                          showIpaClue: controller.showIpaClue.value,
                           onToggleIpaClue: controller.toggleIpaClue,
                           onSpeakNormal: () =>
                               controller.speakWord(spokenText, rate: 0.48),
@@ -110,6 +114,15 @@ class MasteryGameBoard extends StatelessWidget {
                             ),
                             rate: 0.46,
                           ),
+                          onCompareSounds:
+                              !isAnswered &&
+                                  wrongGuess != null &&
+                                  wrongGuess.isNotEmpty
+                              ? () => controller.speakWord(
+                                  'You spelled: $wrongGuess. Listen again: $spokenText.',
+                                  rate: 0.44,
+                                )
+                              : null,
                         );
                       },
                     ),

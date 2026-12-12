@@ -20,6 +20,7 @@ class LearnMemoryShutterCard extends StatelessWidget {
   final VoidCallback onToggleShutter;
   final ValueChanged<String> onAnswerShutter;
   final VoidCallback onPlayContext;
+  final ValueChanged<String>? onSpeakWord;
 
   const LearnMemoryShutterCard({
     super.key,
@@ -31,6 +32,7 @@ class LearnMemoryShutterCard extends StatelessWidget {
     required this.onToggleShutter,
     required this.onAnswerShutter,
     required this.onPlayContext,
+    this.onSpeakWord,
   });
 
   @override
@@ -321,7 +323,11 @@ class LearnMemoryShutterCard extends StatelessWidget {
           ),
         ),
 
-        LearnTrapContextCards(item: item, onPlayContext: onPlayContext),
+        LearnTrapContextCards(
+          item: item,
+          onPlayContext: onPlayContext,
+          onSpeakWord: onSpeakWord,
+        ),
       ],
     );
   }

@@ -252,6 +252,7 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
                       onAnswerShutter: _controller.answerShutterPrompt,
                       onPlayContext: () =>
                           _controller.playWordAudio(item.realLifeContext),
+                      onSpeakWord: _controller.playWordAudio,
                     );
                   },
                 ),

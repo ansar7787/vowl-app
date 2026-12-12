@@ -58,6 +58,7 @@ void main() {
         'cefr': 'A2',
         'word': 'pen',
         'ipa': '/pɛn/',
+        'relatedWords': ['pencil', 'open'],
         'difficultyTier': 'Common',
         'spellingRule': 'Short Vowel E',
         'patternGroups': [
@@ -261,6 +262,8 @@ void main() {
     expect(find.byKey(const Key('learn_highlighted_word')), findsOneWidget);
     expect(find.textContaining('pen', findRichText: true), findsWidgets);
     expect(find.text('CEFR A2'), findsOneWidget);
+    expect(find.byKey(const Key('learn_word_family_card')), findsOneWidget);
+    expect(find.text('pencil'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('learn_pattern_group_0')));
     await tester.pumpAndSettle();

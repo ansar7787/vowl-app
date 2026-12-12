@@ -18,6 +18,7 @@ class MasteryPromptAudioCard extends StatelessWidget {
   final VoidCallback onSpeakSlow;
   final VoidCallback? onSpeakContext;
   final VoidCallback? onToggleIpaClue;
+  final VoidCallback? onCompareSounds;
 
   const MasteryPromptAudioCard({
     super.key,
@@ -29,6 +30,7 @@ class MasteryPromptAudioCard extends StatelessWidget {
     required this.onSpeakSlow,
     this.onSpeakContext,
     this.onToggleIpaClue,
+    this.onCompareSounds,
   });
 
   @override
@@ -272,6 +274,54 @@ class MasteryPromptAudioCard extends StatelessWidget {
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w600,
                             color: subColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+          if (onCompareSounds != null) ...[
+            SizedBox(height: 8.h),
+            Semantics(
+              button: true,
+              label: 'Compare your spelling sound against target word',
+              child: ScaleButton(
+                key: const Key('speed_spelling_compare_sound_button'),
+                onTap: onCompareSounds,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 8.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: primaryColor.withValues(alpha: isDark ? 0.14 : 0.1),
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: primaryColor.withValues(alpha: 0.45),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.hearing_rounded,
+                        size: 16.sp,
+                        color: instructionInk,
+                      ),
+                      SizedBox(width: 6.w),
+                      Flexible(
+                        child: Text(
+                          'Compare Sound',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w600,
+                            color: instructionInk,
                           ),
                         ),
                       ),

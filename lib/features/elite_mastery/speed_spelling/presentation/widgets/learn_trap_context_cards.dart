@@ -12,11 +12,13 @@ import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controll
 class LearnTrapContextCards extends StatelessWidget {
   final SpeedSpellingLearnItem item;
   final VoidCallback onPlayContext;
+  final ValueChanged<String>? onSpeakWord;
 
   const LearnTrapContextCards({
     super.key,
     required this.item,
     required this.onPlayContext,
+    this.onSpeakWord,
   });
 
   @override
@@ -238,6 +240,82 @@ class LearnTrapContextCards extends StatelessWidget {
                 PhaseTranslateBar(
                   originalText: item.realLifeContext,
                   accentColor: categoryInk,
+                ),
+              ],
+            ),
+          ),
+        ],
+        if (item.relatedWords.isNotEmpty) ...[
+          SizedBox(height: 12.h),
+          Container(
+            key: const Key('learn_word_family_card'),
+            padding: EdgeInsets.all(14.r),
+            decoration: ElitePhaseHelper.cardDecoration(context),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Word Family — Tap to Hear',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: mutedInk,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                Wrap(
+                  spacing: 8.w,
+                  runSpacing: 8.h,
+                  children: item.relatedWords
+                      .map(
+                        (related) => ScaleButton(
+                          onTap: () => onSpeakWord?.call(related),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(minHeight: 48.h),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 10.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: CategoryColors.eliteMastery.withValues(
+                                  alpha: dark ? 0.14 : 0.12,
+                                ),
+                                borderRadius: BorderRadius.circular(10.r),
+                                border: Border.all(
+                                  color: CategoryColors.eliteMastery.withValues(
+                                    alpha: 0.4,
+                                  ),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.volume_up_rounded,
+                                    size: 16.r,
+                                    color: categoryInk,
+                                  ),
+                                  SizedBox(width: 6.w),
+                                  Flexible(
+                                    child: Text(
+                                      related,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 13.5.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: primaryInk,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      )
+                      .toList(),
                 ),
               ],
             ),

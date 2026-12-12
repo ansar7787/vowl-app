@@ -134,6 +134,7 @@ void main() {
         expect(controller.isLoading.value, isFalse);
         expect(controller.items.value.length, 3);
         expect(controller.currentItem!.word, 'pen');
+        expect(controller.currentItem!.relatedWords, isNotEmpty);
 
         controller.toggleAudioSpeed();
         expect(controller.isSlowAudio.value, isTrue);
