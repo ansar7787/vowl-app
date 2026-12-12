@@ -192,6 +192,8 @@ void main() {
         ctrl.selectSituation(0);
         ctrl.selectIdiomChoice(decoyIdx);
         expect(ctrl.boardShakeCount.value, 1);
+        expect(ctrl.boardMistakes.value, 1);
+        expect(ctrl.trippedPairIndices.value, contains(0));
         expect(ctrl.lastFeedbackWasMatch.value, isFalse);
         expect(ctrl.boardFeedback.value, 'Means risking trouble.');
 
@@ -271,6 +273,9 @@ void main() {
         expect(ctrl.tapHalfTile(rightIdx), LinkEvalOutcome.matched);
         expect(ctrl.isStage1Locked.value, isTrue);
         expect(ctrl.comboStreak.value, 1);
+        expect(ctrl.lastSolveMs.value, isNotNull);
+        expect(ctrl.isFastSolve.value, isTrue);
+        expect(ctrl.bestSolveMs.value, ctrl.lastSolveMs.value);
 
         ctrl.markTimeout();
         expect(ctrl.comboStreak.value, 0);

@@ -49,14 +49,29 @@ class IdiomMisuseBusterCard extends StatelessWidget {
 
     // Deterministic order per item ID so broken phrase isn't always first or second.
     final brokenFirst = item.id.hashCode.isEven;
+    final quoteLower = item.naturalQuote.toLowerCase();
+    final idiomLower = item.idiom.toLowerCase();
+    final canSwapSentence =
+        idiomLower.isNotEmpty && quoteLower.contains(idiomLower);
+
+    String buildLine(String variant) {
+      if (!canSwapSentence) return '"$variant"';
+      final idx = quoteLower.indexOf(idiomLower);
+      final replaced =
+          item.naturalQuote.substring(0, idx) +
+          variant +
+          item.naturalQuote.substring(idx + item.idiom.length);
+      return '"$replaced"';
+    }
+
     final options = brokenFirst
         ? [
-            (text: item.wrongVariant, isBroken: true),
-            (text: item.idiom, isBroken: false),
+            (text: buildLine(item.wrongVariant), isBroken: true),
+            (text: buildLine(item.idiom), isBroken: false),
           ]
         : [
-            (text: item.idiom, isBroken: false),
-            (text: item.wrongVariant, isBroken: true),
+            (text: buildLine(item.idiom), isBroken: false),
+            (text: buildLine(item.wrongVariant), isBroken: true),
           ];
 
     return ShakeableWrapper(
@@ -161,7 +176,7 @@ class IdiomMisuseBusterCard extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                '"${opt.text}"',
+                                opt.text,
                                 softWrap: true,
                                 style: TextStyle(
                                   fontFamily: 'Outfit',

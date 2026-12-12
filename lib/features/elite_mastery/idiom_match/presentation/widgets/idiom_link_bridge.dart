@@ -17,6 +17,7 @@ class IdiomLinkBridge extends StatelessWidget {
   final Color primaryColor;
   final String? visualMetaphor;
   final String? idiomOrigin;
+  final String? sayItContext;
   final bool showInsightCard;
   final VoidCallback? onTapFirstSlot;
 
@@ -31,6 +32,7 @@ class IdiomLinkBridge extends StatelessWidget {
     required this.primaryColor,
     this.visualMetaphor,
     this.idiomOrigin,
+    this.sayItContext,
     this.showInsightCard = false,
     this.onTapFirstSlot,
   });
@@ -43,10 +45,14 @@ class IdiomLinkBridge extends StatelessWidget {
     final emeraldInk = isDark ? AppColors.emerald400 : AppColors.emerald600;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
 
+    final promptText = question.trim().isNotEmpty
+        ? question.trim()
+        : instruction.trim();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (question.trim().isNotEmpty)
+        if (promptText.isNotEmpty)
           Container(
             key: const Key('idiom_match_prompt_card'),
             width: double.infinity,
@@ -68,35 +74,16 @@ class IdiomLinkBridge extends StatelessWidget {
                       ),
                     ],
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (instruction.trim().isNotEmpty) ...[
-                  Text(
-                    instruction,
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                      color: mutedInk,
-                      height: 1.35,
-                    ),
-                  ),
-                  SizedBox(height: 8.h),
-                ],
-                Text(
-                  question,
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                    color: primaryInk,
-                    height: 1.4,
-                  ),
-                ),
-              ],
+            child: Text(
+              promptText,
+              softWrap: true,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w700,
+                color: primaryInk,
+                height: 1.4,
+              ),
             ),
           ),
         SizedBox(height: 14.h),
@@ -196,6 +183,23 @@ class IdiomLinkBridge extends StatelessWidget {
                     );
                   },
                 ),
+                if (isLocked &&
+                    sayItContext != null &&
+                    sayItContext!.trim().isNotEmpty) ...[
+                  SizedBox(height: 10.h),
+                  Text(
+                    '${context.tr('games.idiom_match_in_flow', fallback: 'IN FLOW')}: "${sayItContext!.trim()}"',
+                    textAlign: TextAlign.center,
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                      color: primaryInk,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
                 if (showInsightCard &&
                     ((visualMetaphor?.trim().isNotEmpty ?? false) ||
                         (idiomOrigin?.trim().isNotEmpty ?? false))) ...[

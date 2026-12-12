@@ -51,6 +51,7 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
   void initState() {
     super.initState();
     _controller = IdiomMasteryController();
+    _controller.loadBestTime(widget.level);
     timerKey = GlobalKey<SpeedChallengeTimerState>();
     initGameLifecycle();
     initEliteMasteryGame();

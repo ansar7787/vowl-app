@@ -86,6 +86,7 @@ class _IdiomMatchLearnScreenState extends State<IdiomMatchLearnScreen> {
         _controller.isPlayingAudio,
         _controller.activeAudioSource,
         _controller.misuseBusted,
+        _controller.meaningRevealed,
         _controller.busterFeedback,
         _controller.busterShakeCount,
         _controller.showActionNudge,
@@ -159,10 +160,13 @@ class _IdiomMatchLearnScreenState extends State<IdiomMatchLearnScreen> {
                               revealedIndices:
                                   _controller.revealedTokenIndices.value,
                               activeIndex: _controller.activeTokenIndex.value,
+                              meaningRevealed:
+                                  _controller.meaningRevealed.value,
                               isPlayingReply:
                                   _controller.activeAudioSource.value ==
                                   'reply',
                               onTapToken: _controller.tapWordToken,
+                              onRevealMeaning: _controller.revealMeaning,
                               onSpeakReply: item.naturalReply.trim().isNotEmpty
                                   ? () => _controller.speakText(
                                       item.naturalReply,

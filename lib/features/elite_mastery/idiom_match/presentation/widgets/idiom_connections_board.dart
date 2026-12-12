@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_connections_feedback.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
@@ -20,6 +21,8 @@ class IdiomConnectionsBoard extends StatelessWidget {
   final String? feedbackText;
   final bool lastFeedbackWasMatch;
   final int shakeCount;
+  final int boardMistakes;
+  final Set<int> trippedPairIndices;
   final bool showHint;
   final ValueChanged<int> onSelectSituation;
   final ValueChanged<int> onSelectChoice;
@@ -36,6 +39,8 @@ class IdiomConnectionsBoard extends StatelessWidget {
     required this.feedbackText,
     required this.lastFeedbackWasMatch,
     required this.shakeCount,
+    this.boardMistakes = 0,
+    this.trippedPairIndices = const {},
     required this.showHint,
     required this.onSelectSituation,
     required this.onSelectChoice,
@@ -105,7 +110,10 @@ class IdiomConnectionsBoard extends StatelessWidget {
                   children: [
                     _PillBadge(
                       label: allDone
-                          ? 'BOARD CLEARED'
+                          ? context.tr(
+                              'games.idiom_match_board_cleared',
+                              fallback: 'BOARD CLEARED',
+                            )
                           : (selectedSituationIdx != null
                                 ? 'NOW PICK THE MATCHING IDIOM'
                                 : (selectedChoiceIdx != null
@@ -129,74 +137,25 @@ class IdiomConnectionsBoard extends StatelessWidget {
                       color: AppColors.indigo500,
                       textColor: indigoInk,
                     ),
+                    if (allDone && boardMistakes == 0)
+                      _PillBadge(
+                        key: const Key('practice_clean_sweep_badge'),
+                        label: context.tr(
+                          'games.idiom_match_clean_sweep',
+                          fallback: 'CLEAN SWEEP',
+                        ),
+                        color: AppColors.emerald500,
+                        textColor: emeraldInk,
+                      ),
                   ],
                 ),
                 if (matchedPairIndices.isNotEmpty) ...[
                   SizedBox(height: 10.h),
-                  Text(
-                    'MATCHED (${matchedPairIndices.length}/${board.pairs.length}) — TAP TO HEAR',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
-                      color: emeraldInk,
-                      letterSpacing: 0.6,
-                    ),
-                  ),
-                  SizedBox(height: 6.h),
-                  Wrap(
-                    spacing: 8.w,
-                    runSpacing: 8.h,
-                    children: [
-                      for (final pairIdx in matchedPairIndices)
-                        if (pairIdx >= 0 && pairIdx < board.pairs.length)
-                          ScaleButton(
-                            key: Key('practice_matched_chip_$pairIdx'),
-                            onTap: () => onReviewMatchedPair(pairIdx),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(minHeight: 48),
-                              child: Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 12.w,
-                                  vertical: 8.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.emerald500.withValues(
-                                    alpha: dark ? 0.18 : 0.11,
-                                  ),
-                                  borderRadius: BorderRadius.circular(12.r),
-                                  border: Border.all(
-                                    color: AppColors.emerald500,
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.volume_up_rounded,
-                                      size: 15.sp,
-                                      color: emeraldInk,
-                                    ),
-                                    SizedBox(width: 6.w),
-                                    Flexible(
-                                      child: Text(
-                                        board.pairs[pairIdx].idiom,
-                                        softWrap: true,
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 13.sp,
-                                          fontWeight: FontWeight.w700,
-                                          color: primaryInk,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                    ],
+                  IdiomMatchedChipsRow(
+                    board: board,
+                    matchedPairIndices: matchedPairIndices,
+                    trippedPairIndices: trippedPairIndices,
+                    onReviewMatchedPair: onReviewMatchedPair,
                   ),
                 ],
               ],
@@ -370,6 +329,7 @@ class _PillBadge extends StatelessWidget {
   final Color textColor;
 
   const _PillBadge({
+    super.key,
     required this.label,
     required this.color,
     required this.textColor,

@@ -53,6 +53,9 @@ class IdiomMasteryArena extends StatelessWidget {
         controller.comboStreak,
         controller.shakeCount,
         controller.durationSeconds,
+        controller.lastSolveMs,
+        controller.isFastSolve,
+        controller.bestSolveMs,
       ]),
       builder: (context, _) {
         final expectedIdiom =
@@ -86,6 +89,9 @@ class IdiomMasteryArena extends StatelessWidget {
                             timerKey: timerKey,
                             durationSeconds: controller.durationSeconds.value,
                             comboStreak: controller.comboStreak.value,
+                            lastSolveMs: controller.lastSolveMs.value,
+                            isFastSolve: controller.isFastSolve.value,
+                            bestSolveMs: controller.bestSolveMs.value,
                             difficultyTier: quest.difficultyTier,
                             primaryColor: theme.primaryColor,
                             onTimeUp: onTimeUp,
@@ -101,6 +107,7 @@ class IdiomMasteryArena extends StatelessWidget {
                             primaryColor: theme.primaryColor,
                             visualMetaphor: quest.visualMetaphor,
                             idiomOrigin: quest.idiomOrigin,
+                            sayItContext: quest.textToSpeak,
                             showInsightCard:
                                 state.isHintVisible ||
                                 controller.isStage1Locked.value,

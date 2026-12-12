@@ -32,6 +32,8 @@ class IdiomPracticeController {
   final ValueNotifier<String?> boardFeedback = ValueNotifier(null);
   final ValueNotifier<bool> lastFeedbackWasMatch = ValueNotifier(false);
   final ValueNotifier<int> boardShakeCount = ValueNotifier(0);
+  final ValueNotifier<int> boardMistakes = ValueNotifier(0);
+  final ValueNotifier<Set<int>> trippedPairIndices = ValueNotifier(const {});
   final ValueNotifier<bool> showHint = ValueNotifier(false);
 
   final ValueNotifier<bool> isRepairSolved = ValueNotifier(false);
@@ -195,6 +197,8 @@ class IdiomPracticeController {
     } else {
       lastFeedbackWasMatch.value = false;
       boardShakeCount.value = boardShakeCount.value + 1;
+      boardMistakes.value = boardMistakes.value + 1;
+      trippedPairIndices.value = {...trippedPairIndices.value, sitIdx};
       boardFeedback.value = choice.pairIndex == -1
           ? (board.decoyTrapNote.isNotEmpty
                 ? board.decoyTrapNote
@@ -272,6 +276,8 @@ class IdiomPracticeController {
     matchedPairIndices.value = const {};
     boardFeedback.value = null;
     lastFeedbackWasMatch.value = false;
+    boardMistakes.value = 0;
+    trippedPairIndices.value = const {};
     showHint.value = false;
     isRepairSolved.value = false;
     repairFeedback.value = null;
@@ -304,6 +310,8 @@ class IdiomPracticeController {
     boardFeedback.dispose();
     lastFeedbackWasMatch.dispose();
     boardShakeCount.dispose();
+    boardMistakes.dispose();
+    trippedPairIndices.dispose();
     showHint.dispose();
     isRepairSolved.dispose();
     repairFeedback.dispose();

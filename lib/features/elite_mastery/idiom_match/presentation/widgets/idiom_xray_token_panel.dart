@@ -13,8 +13,10 @@ class IdiomXrayTokenPanel extends StatelessWidget {
   final IdiomLearnItem item;
   final Set<int> revealedIndices;
   final int? activeIndex;
+  final bool meaningRevealed;
   final bool isPlayingReply;
   final ValueChanged<int> onTapToken;
+  final VoidCallback? onRevealMeaning;
   final VoidCallback? onSpeakReply;
 
   const IdiomXrayTokenPanel({
@@ -22,8 +24,10 @@ class IdiomXrayTokenPanel extends StatelessWidget {
     required this.item,
     required this.revealedIndices,
     required this.activeIndex,
+    this.meaningRevealed = true,
     this.isPlayingReply = false,
     required this.onTapToken,
+    this.onRevealMeaning,
     this.onSpeakReply,
   });
 
@@ -221,7 +225,9 @@ class IdiomXrayTokenPanel extends StatelessWidget {
         SizedBox(height: 12.h),
         IdiomXrayMeaningCard(
           item: item,
+          meaningRevealed: meaningRevealed,
           isPlayingReply: isPlayingReply,
+          onRevealMeaning: onRevealMeaning,
           onSpeakReply: onSpeakReply,
         ),
       ],

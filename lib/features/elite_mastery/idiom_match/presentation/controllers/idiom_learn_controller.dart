@@ -25,6 +25,7 @@ class IdiomLearnController {
   final ValueNotifier<bool> isPlayingAudio = ValueNotifier(false);
   final ValueNotifier<String?> activeAudioSource = ValueNotifier(null);
   final ValueNotifier<bool> misuseBusted = ValueNotifier(false);
+  final ValueNotifier<bool> meaningRevealed = ValueNotifier(false);
   final ValueNotifier<String?> busterFeedback = ValueNotifier(null);
   final ValueNotifier<int> busterShakeCount = ValueNotifier(0);
   final ValueNotifier<bool> showActionNudge = ValueNotifier(false);
@@ -106,6 +107,12 @@ class IdiomLearnController {
     ElitePhaseHelper.playSelectionHaptic();
   }
 
+  void revealMeaning() {
+    if (_disposed || meaningRevealed.value) return;
+    ElitePhaseHelper.playSelectionHaptic();
+    meaningRevealed.value = true;
+  }
+
   void speakText(String text, {String source = 'quote'}) {
     final trimmed = text.trim();
     if (trimmed.isEmpty || _disposed) return;
@@ -145,6 +152,7 @@ class IdiomLearnController {
 
     if (isBrokenVariant) {
       misuseBusted.value = true;
+      meaningRevealed.value = true;
       showActionNudge.value = false;
       busterFeedback.value = item.whyWrong;
       _triggerHaptic(success: true);
@@ -201,6 +209,7 @@ class IdiomLearnController {
         ? 0
         : null;
     misuseBusted.value = false;
+    meaningRevealed.value = false;
     busterFeedback.value = null;
     showActionNudge.value = false;
   }
@@ -232,6 +241,7 @@ class IdiomLearnController {
     isPlayingAudio.dispose();
     activeAudioSource.dispose();
     misuseBusted.dispose();
+    meaningRevealed.dispose();
     busterFeedback.dispose();
     busterShakeCount.dispose();
     showActionNudge.dispose();

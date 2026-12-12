@@ -141,6 +141,15 @@ void main() {
       expect(find.text('Means unwell.'), findsOneWidget);
       expect(find.text('2/3'), findsOneWidget);
 
+      // Real Meaning sits behind active recall shutter until tapped
+      expect(find.byKey(const Key('learn_meaning_shutter')), findsOneWidget);
+      await tester.ensureVisible(
+        find.byKey(const Key('learn_meaning_shutter')),
+      );
+      await tester.tap(find.byKey(const Key('learn_meaning_shutter')));
+      await tester.pump();
+      expect(find.text('Slightly sick or low on energy.'), findsOneWidget);
+
       // Tapping disabled Start Practice triggers nudge without completing
       await tester.tap(find.text('Start Practice'));
       await tester.pump();

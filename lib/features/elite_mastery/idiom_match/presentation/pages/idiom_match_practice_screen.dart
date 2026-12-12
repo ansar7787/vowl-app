@@ -114,6 +114,8 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
         _controller.boardFeedback,
         _controller.lastFeedbackWasMatch,
         _controller.boardShakeCount,
+        _controller.boardMistakes,
+        _controller.trippedPairIndices,
         _controller.showHint,
         _controller.isRepairSolved,
         _controller.repairFeedback,
@@ -184,6 +186,9 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
                               lastFeedbackWasMatch:
                                   _controller.lastFeedbackWasMatch.value,
                               shakeCount: _controller.boardShakeCount.value,
+                              boardMistakes: _controller.boardMistakes.value,
+                              trippedPairIndices:
+                                  _controller.trippedPairIndices.value,
                               showHint: _controller.showHint.value,
                               onSelectSituation: _controller.selectSituation,
                               onSelectChoice: _controller.selectIdiomChoice,

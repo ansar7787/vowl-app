@@ -1,13 +1,17 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 
 /// Outcome emitted when the player selects the second half on the Idiom Bridge.
 enum LinkEvalOutcome { none, matched, mismatched }
 
-/// Controller managing the Split-Half Bridge, shuffle mapping, streak, and
-/// timer duration for the Idiom Match Mastery screen ("Idiom Link Rush").
+/// Controller managing the Split-Half Bridge, shuffle mapping, streak, solve
+/// speed + personal-best tracking, and timer duration for Mastery Rush.
 class IdiomMasteryController {
+  static const int kFastSolveThresholdMs = 8000;
+
   final Random? random;
 
   final ValueNotifier<List<String>> shuffledHalves = ValueNotifier(const []);
@@ -18,8 +22,13 @@ class IdiomMasteryController {
   final ValueNotifier<int> comboStreak = ValueNotifier(0);
   final ValueNotifier<int> shakeCount = ValueNotifier(0);
   final ValueNotifier<int> durationSeconds = ValueNotifier(24);
+  final ValueNotifier<int?> lastSolveMs = ValueNotifier(null);
+  final ValueNotifier<bool> isFastSolve = ValueNotifier(false);
+  final ValueNotifier<int?> bestSolveMs = ValueNotifier(null);
 
+  final Stopwatch _attemptWatch = Stopwatch();
   String? _loadedQuestKey;
+  int? _boundLevel;
   int _expectedLeftOriginalIdx = 0;
   int _expectedRightOriginalIdx = 1;
   bool _disposed = false;
@@ -46,6 +55,18 @@ class IdiomMasteryController {
     final a = firstSlotText ?? '';
     final b = secondSlotText ?? '';
     return '$a $b'.trim();
+  }
+
+  Future<void> loadBestTime(int level) async {
+    _boundLevel = level;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (_disposed) return;
+      final saved = prefs.getInt('idiom_match_best_ms_L$level');
+      if (saved != null && saved > 0) {
+        bestSolveMs.value = saved;
+      }
+    } catch (_) {}
   }
 
   /// Prepares shuffled halves and timer duration for [quest].
@@ -88,6 +109,11 @@ class IdiomMasteryController {
     firstSlotShuffledIdx.value = null;
     secondSlotShuffledIdx.value = null;
     isStage1Locked.value = false;
+    lastSolveMs.value = null;
+    isFastSolve.value = false;
+    _attemptWatch
+      ..reset()
+      ..start();
 
     final mult = (quest.speedMultiplier ?? 1.0).clamp(0.7, 1.8);
     durationSeconds.value = (24 / mult).round().clamp(14, 30);
@@ -154,8 +180,13 @@ class IdiomMasteryController {
         (expectedCombined.isNotEmpty && tappedCombined == expectedCombined);
 
     if (isMatch) {
+      _attemptWatch.stop();
+      final elapsed = _attemptWatch.elapsedMilliseconds.clamp(100, 60000);
+      lastSolveMs.value = elapsed;
+      isFastSolve.value = elapsed <= kFastSolveThresholdMs;
       isStage1Locked.value = true;
       comboStreak.value = comboStreak.value + 1;
+      _recordPersonalBest(elapsed);
       return LinkEvalOutcome.matched;
     } else {
       comboStreak.value = 0;
@@ -164,15 +195,39 @@ class IdiomMasteryController {
     }
   }
 
+  void _recordPersonalBest(int elapsedMs) {
+    final prev = bestSolveMs.value;
+    if (prev == null || elapsedMs < prev) {
+      bestSolveMs.value = elapsedMs;
+      final lv = _boundLevel;
+      if (lv != null) {
+        unawaited(_persistBestTime(lv, elapsedMs));
+      }
+    }
+  }
+
+  Future<void> _persistBestTime(int level, int elapsedMs) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('idiom_match_best_ms_L$level', elapsedMs);
+    } catch (_) {}
+  }
+
   void clearSlotsForRetry() {
     if (_disposed) return;
     firstSlotShuffledIdx.value = null;
     secondSlotShuffledIdx.value = null;
     isStage1Locked.value = false;
+    lastSolveMs.value = null;
+    isFastSolve.value = false;
+    _attemptWatch
+      ..reset()
+      ..start();
   }
 
   void markTimeout() {
     if (_disposed) return;
+    _attemptWatch.stop();
     comboStreak.value = 0;
     shakeCount.value = shakeCount.value + 1;
   }
@@ -184,6 +239,7 @@ class IdiomMasteryController {
 
   void dispose() {
     _disposed = true;
+    _attemptWatch.stop();
     shuffledHalves.dispose();
     originalIndices.dispose();
     firstSlotShuffledIdx.dispose();
@@ -192,5 +248,8 @@ class IdiomMasteryController {
     comboStreak.dispose();
     shakeCount.dispose();
     durationSeconds.dispose();
+    lastSolveMs.dispose();
+    isFastSolve.dispose();
+    bestSolveMs.dispose();
   }
 }

@@ -292,6 +292,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.byType(IdiomRushHud), findsOneWidget);
+    expect(find.text('Fast < 8s'), findsOneWidget);
     expect(find.byType(SpeedChallengeTimer), findsOneWidget);
     expect(find.byType(IdiomLinkBridge), findsOneWidget);
     expect(find.byType(IdiomHalvesGrid), findsOneWidget);
@@ -358,6 +359,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 550));
 
       expect(find.text('IDIOM LINKED — NOW SAY IT ALOUD'), findsOneWidget);
+      expect(find.byKey(const Key('idiom_rush_speed_badge')), findsOneWidget);
+      expect(find.textContaining('IN FLOW:'), findsOneWidget);
       expect(
         find.byKey(const Key('mastery_metaphor_origin_card')),
         findsOneWidget,

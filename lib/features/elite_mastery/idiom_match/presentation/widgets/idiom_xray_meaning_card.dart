@@ -10,13 +10,17 @@ import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helpe
 /// and Avoid-When boundaries for one Learn item.
 class IdiomXrayMeaningCard extends StatelessWidget {
   final IdiomLearnItem item;
+  final bool meaningRevealed;
   final bool isPlayingReply;
+  final VoidCallback? onRevealMeaning;
   final VoidCallback? onSpeakReply;
 
   const IdiomXrayMeaningCard({
     super.key,
     required this.item,
+    this.meaningRevealed = true,
     this.isPlayingReply = false,
+    this.onRevealMeaning,
     this.onSpeakReply,
   });
 
@@ -52,16 +56,85 @@ class IdiomXrayMeaningCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _ContrastLine(
-            icon: Icons.lightbulb_rounded,
-            label: context.tr(
-              'games.idiom_match_real_meaning',
-              fallback: 'REAL MEANING',
+          if (!meaningRevealed && onRevealMeaning != null)
+            ScaleButton(
+              key: const Key('learn_meaning_shutter'),
+              onTap: onRevealMeaning,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 54),
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(12.r),
+                  decoration: BoxDecoration(
+                    color: AppColors.emerald500.withValues(
+                      alpha: dark ? 0.14 : 0.08,
+                    ),
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: AppColors.emerald500.withValues(alpha: 0.4),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.visibility_rounded,
+                        size: 18.sp,
+                        color: emeraldInk,
+                      ),
+                      SizedBox(width: 8.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              context.tr(
+                                'games.idiom_match_real_meaning',
+                                fallback: 'REAL MEANING',
+                              ),
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 10.sp,
+                                fontWeight: FontWeight.w800,
+                                color: emeraldInk,
+                                letterSpacing: 0.6,
+                              ),
+                            ),
+                            SizedBox(height: 3.h),
+                            Text(
+                              context.tr(
+                                'games.idiom_match_guess_meaning',
+                                fallback:
+                                    'Picture what this means from the quote above — tap to reveal',
+                              ),
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w600,
+                                color: primaryInk,
+                                height: 1.35,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            )
+          else
+            _ContrastLine(
+              icon: Icons.lightbulb_rounded,
+              label: context.tr(
+                'games.idiom_match_real_meaning',
+                fallback: 'REAL MEANING',
+              ),
+              body: item.realMeaning,
+              accent: emeraldInk,
+              bodyColor: primaryInk,
             ),
-            body: item.realMeaning,
-            accent: emeraldInk,
-            bodyColor: primaryInk,
-          ),
           SizedBox(height: 12.h),
           _ContrastLine(
             icon: Icons.warning_amber_rounded,
