@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:record/record.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/utils/audio_recording_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_diagnostics.dart';
@@ -75,6 +76,7 @@ class AccentShadowingCompareRecorder {
     _onSelectionHaptic();
 
     try {
+      stopSpeakerButtons();
       final sound = _soundGetter();
       await sound?.stopTts();
       await sound?.playTts(
@@ -103,6 +105,7 @@ class AccentShadowingCompareRecorder {
     }
 
     try {
+      stopSpeakerButtons();
       await _soundGetter()?.stopTts();
       await _soundGetter()?.stopAudio();
       await stopListening();
@@ -209,6 +212,7 @@ class AccentShadowingCompareRecorder {
     _onSelectionHaptic();
 
     try {
+      stopSpeakerButtons();
       final sound = _soundGetter();
       await sound?.playTts(
         targetText,
@@ -234,6 +238,8 @@ class AccentShadowingCompareRecorder {
       }
     }
   }
+
+  void stopSpeakerButtons() => PhaseTtsHelper.stopAll();
 
   void stopPlaybackToken() {
     _playbackToken++;

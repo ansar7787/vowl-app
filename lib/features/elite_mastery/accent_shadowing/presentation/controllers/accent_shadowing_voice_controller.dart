@@ -235,12 +235,12 @@ class AccentShadowingVoiceController {
 
     try {
       if (!allowSimultaneousAudio) {
+        _compare.stopSpeakerButtons();
         await _sound?.stopTts();
         await _sound?.stopAudio();
       }
       await _compare.stopRecordingIfActive();
       if (_isDisposed || token != _listenToken) return;
-
       selectionHaptic();
       spokenText.value = '';
       matchedWordIndices.value = const {};
