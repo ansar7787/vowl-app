@@ -8,6 +8,7 @@ import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_connections_board.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_weak_review_card.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_word_repair_card.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
@@ -120,6 +121,7 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
         _controller.isRepairSolved,
         _controller.repairFeedback,
         _controller.repairShakeCount,
+        _controller.weakWarmupItem,
       ]),
       builder: (context, _) {
         final isLoading = _controller.isLoading.value;
@@ -167,6 +169,15 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (_controller.weakWarmupItem.value != null &&
+                                _controller.currentIndex.value == 0)
+                              IdiomWeakReviewCard(
+                                entry: _controller.weakWarmupItem.value!,
+                                onSpeak: () => _controller.speakText(
+                                  _controller.weakWarmupItem.value!.sentence,
+                                ),
+                                onDismiss: _controller.dismissWeakWarmup,
+                              ),
                             if (_controller.showHint.value)
                               ElitePhaseHelper.buildHintBanner(
                                 context,

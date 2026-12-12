@@ -225,6 +225,18 @@ class IdiomMasteryController {
       ..start();
   }
 
+  void pauseAttemptClock() {
+    if (_disposed) return;
+    _attemptWatch.stop();
+  }
+
+  void resumeAttemptClock() {
+    if (_disposed || isStage1Locked.value) return;
+    if (!_attemptWatch.isRunning) {
+      _attemptWatch.start();
+    }
+  }
+
   void markTimeout() {
     if (_disposed) return;
     _attemptWatch.stop();

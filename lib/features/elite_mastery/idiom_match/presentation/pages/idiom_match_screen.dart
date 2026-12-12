@@ -8,6 +8,7 @@ import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_mastery_controller.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_weak_memory_store.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_mastery_arena.dart';
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/layout/elite_base_layout.dart';
@@ -77,6 +78,20 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
   }
 
   @override
+  void onGamePaused() {
+    _controller.pauseAttemptClock();
+    super.onGamePaused();
+  }
+
+  @override
+  void onGameResumed() {
+    super.onGameResumed();
+    if (!isAnsweredNotifier.value && !isFirstStagePassedNotifier.value) {
+      _controller.resumeAttemptClock();
+    }
+  }
+
+  @override
   void onQuestionReset() {
     _controller.resetForNewQuestion();
     if (_activeQuest != null) {
@@ -137,6 +152,7 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
       _scrollToSpeakPrompt();
     } else {
       timerKey?.currentState?.stop();
+      _recordWeakQuest(quest);
       submitWrongAnswer(quest: quest, userAnswer: _controller.assembledIdiom);
     }
   }
@@ -144,15 +160,36 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
   void _onTimeUp(EliteMasteryQuest quest) {
     if (isAnsweredNotifier.value || isFirstStagePassedNotifier.value) return;
     _controller.markTimeout();
+    _recordWeakQuest(quest);
     submitWrongAnswer(quest: quest, userAnswer: 'TIME_UP');
+  }
+
+  void _recordWeakQuest(EliteMasteryQuest quest) {
+    final idiom = (quest.idiom ?? quest.correctAnswer ?? '').trim();
+    if (idiom.isEmpty) return;
+    unawaited(
+      IdiomWeakMemoryStore.recordWeak(
+        WeakIdiomEntry(
+          idiom: idiom,
+          sentence: quest.textToSpeak ?? '',
+          note: quest.explanation ?? '',
+          fromLevel: level,
+        ),
+      ),
+    );
   }
 
   void _submitVerbalEvaluation(bool nailedIt, EliteMasteryQuest quest) {
     if (isAnsweredNotifier.value) return;
     if (nailedIt) {
+      final idiom = (quest.idiom ?? quest.correctAnswer ?? '').trim();
+      if (idiom.isNotEmpty) {
+        unawaited(IdiomWeakMemoryStore.markMastered(idiom));
+      }
       context.read<EliteMasteryBloc>().add(const EliteSpeakConfirmed(5));
       submitCorrectAnswer();
     } else {
+      _recordWeakQuest(quest);
       submitWrongAnswer(
         quest: quest.copyWith(
           question: 'Speak the idiom aloud',

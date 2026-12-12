@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_learn_controller.dart';
@@ -11,6 +12,10 @@ import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
 
   group('IdiomLearnController', () {
     const learnJson = '''
@@ -283,18 +288,59 @@ void main() {
       },
     );
 
-    test('builds safe halves when sentences is null', () {
-      const minimal = EliteMasteryQuest(
-        id: 'FALLBACK_Q1',
-        instruction: 'Link',
-        difficulty: 1,
-        idiom: 'break the ice',
-      );
-      final ctrl = IdiomMasteryController(random: Random(0));
-      ctrl.loadQuest(minimal);
-      expect(ctrl.shuffledHalves.value.length, 2);
-      ctrl.dispose();
-    });
+    test(
+      'builds safe halves when sentences is null and pauses attempt clock',
+      () {
+        const minimal = EliteMasteryQuest(
+          id: 'FALLBACK_Q1',
+          instruction: 'Link',
+          difficulty: 1,
+          idiom: 'break the ice',
+        );
+        final ctrl = IdiomMasteryController(random: Random(0));
+        ctrl.loadQuest(minimal);
+        expect(ctrl.shuffledHalves.value.length, 2);
+        ctrl.pauseAttemptClock();
+        ctrl.resumeAttemptClock();
+        ctrl.dispose();
+      },
+    );
+  });
+
+  group('IdiomWeakMemoryStore', () {
+    test(
+      'records weak idioms, excludes current board, and marks mastered',
+      () async {
+        await IdiomWeakMemoryStore.recordWeak(
+          const WeakIdiomEntry(
+            idiom: 'cut corners',
+            sentence: 'Never cut corners on safety.',
+            note: 'Avoid shortcuts that risk quality.',
+            fromLevel: 7,
+          ),
+        );
+        await IdiomWeakMemoryStore.recordWeak(
+          const WeakIdiomEntry(
+            idiom: 'under the weather',
+            sentence: 'Feeling under the weather.',
+            note: 'Mildly sick.',
+            fromLevel: 1,
+          ),
+        );
+
+        final picked = await IdiomWeakMemoryStore.pickNextReview(
+          excludeIdioms: {'under the weather'},
+        );
+        expect(picked?.idiom, 'cut corners');
+        expect(picked?.fromLevel, 7);
+
+        await IdiomWeakMemoryStore.markMastered('CUT CORNERS');
+        final afterMastery = await IdiomWeakMemoryStore.pickNextReview(
+          excludeIdioms: {'under the weather'},
+        );
+        expect(afterMastery, isNull);
+      },
+    );
   });
 
   group('Curriculum JSON Integrity (All 60 Files)', () {

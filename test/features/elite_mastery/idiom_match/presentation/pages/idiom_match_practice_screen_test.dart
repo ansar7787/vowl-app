@@ -6,8 +6,10 @@ import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_weak_memory_store.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/pages/idiom_match_practice_screen.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_connections_board.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_weak_review_card.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_word_repair_card.dart';
 
 void main() {
@@ -188,6 +190,39 @@ void main() {
       await tester.tap(find.text('Start Mastery'));
       await tester.pump();
       expect(completed, isTrue);
+    },
+  );
+
+  testWidgets(
+    'surfaces saved weak idiom refresher from earlier level and clears on Got it',
+    (tester) async {
+      setPhoneViewport(tester);
+      await IdiomWeakMemoryStore.recordWeak(
+        const WeakIdiomEntry(
+          idiom: 'cut corners',
+          sentence: 'Never cut corners on safety.',
+          note: 'Avoid cheap shortcuts.',
+          fromLevel: 7,
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrap(
+          IdiomMatchPracticeScreen(
+            level: 1,
+            assetLoader: (_) async => samplePracticeJson,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(IdiomWeakReviewCard), findsOneWidget);
+      expect(find.text('"cut corners"'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('practice_weak_dismiss_btn')));
+      await tester.pump();
+      expect(find.byType(IdiomWeakReviewCard), findsNothing);
+      expect(await IdiomWeakMemoryStore.loadAll(), isEmpty);
     },
   );
 }

@@ -1,11 +1,14 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_practice_models.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_weak_memory_store.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 export 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_practice_models.dart';
+export 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_weak_memory_store.dart';
 
 /// Controller managing Connections Clear and Broken-Word Tap Repair state.
 class IdiomPracticeController {
@@ -39,6 +42,7 @@ class IdiomPracticeController {
   final ValueNotifier<bool> isRepairSolved = ValueNotifier(false);
   final ValueNotifier<String?> repairFeedback = ValueNotifier(null);
   final ValueNotifier<int> repairShakeCount = ValueNotifier(0);
+  final ValueNotifier<WeakIdiomEntry?> weakWarmupItem = ValueNotifier(null);
 
   bool _disposed = false;
 
@@ -110,6 +114,7 @@ class IdiomPracticeController {
         boards.value = parsed;
         currentIndex.value = 0;
         _prepareBoard();
+        await _loadWeakWarmup(parsed);
       }
     } catch (_) {
       if (!_disposed) {
@@ -133,6 +138,27 @@ class IdiomPracticeController {
     final trimmed = text.trim();
     if (trimmed.isEmpty || _disposed) return;
     ElitePhaseHelper.playAudio(trimmed, speed: kTtsRate);
+  }
+
+  Future<void> _loadWeakWarmup(List<IdiomPracticeBoard> loadedBoards) async {
+    final activeIdioms = {
+      for (final b in loadedBoards)
+        for (final p in b.pairs) p.idiom,
+    };
+    final candidate = await IdiomWeakMemoryStore.pickNextReview(
+      excludeIdioms: activeIdioms,
+    );
+    if (!_disposed && candidate != null) {
+      weakWarmupItem.value = candidate;
+    }
+  }
+
+  void dismissWeakWarmup() {
+    final item = weakWarmupItem.value;
+    if (item == null || _disposed) return;
+    ElitePhaseHelper.playSelectionHaptic();
+    weakWarmupItem.value = null;
+    unawaited(IdiomWeakMemoryStore.markMastered(item.idiom));
   }
 
   /// Displays and plays the completed sentence of an already matched pair chip.
@@ -204,6 +230,17 @@ class IdiomPracticeController {
                 ? board.decoyTrapNote
                 : 'Careful — "${choice.idiom}" is a decoy that fits a different context.')
           : board.pairs[sitIdx].trapNote;
+      final missedPair = board.pairs[sitIdx];
+      unawaited(
+        IdiomWeakMemoryStore.recordWeak(
+          WeakIdiomEntry(
+            idiom: missedPair.idiom,
+            sentence: missedPair.completedSentence,
+            note: missedPair.trapNote,
+            fromLevel: level,
+          ),
+        ),
+      );
       _triggerHaptic(success: false);
     }
   }
@@ -316,5 +353,6 @@ class IdiomPracticeController {
     isRepairSolved.dispose();
     repairFeedback.dispose();
     repairShakeCount.dispose();
+    weakWarmupItem.dispose();
   }
 }
