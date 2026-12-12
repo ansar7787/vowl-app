@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 
@@ -27,6 +28,12 @@ class MasteryPromptAudioCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final titleColor = isDark ? Colors.white : AppColors.slate900;
     final subColor = isDark ? AppColors.slate300 : AppColors.slate700;
+    final instructionInk = isDark
+        ? CategoryColors.accessibleAccent(primaryColor, isDark: true)
+        : CategoryColors.eliteMasteryDark;
+    final hearButtonBg = isDark
+        ? primaryColor
+        : CategoryColors.eliteMasteryDark;
 
     return Container(
       padding: EdgeInsets.all(14.r),
@@ -49,7 +56,7 @@ class MasteryPromptAudioCard extends StatelessWidget {
                 fontFamily: 'Outfit',
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
-                color: primaryColor,
+                color: instructionInk,
               ),
             ),
           if (quest.question != null && quest.question!.trim().isNotEmpty) ...[
@@ -83,7 +90,7 @@ class MasteryPromptAudioCard extends StatelessWidget {
                       constraints: const BoxConstraints(minHeight: 48),
                       padding: EdgeInsets.symmetric(horizontal: 14.w),
                       decoration: BoxDecoration(
-                        color: primaryColor,
+                        color: hearButtonBg,
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: Row(
@@ -92,6 +99,13 @@ class MasteryPromptAudioCard extends StatelessWidget {
                           Icon(
                             Icons.volume_up_rounded,
                             color: Colors.white,
+                            shadows: const [
+                              Shadow(
+                                color: AppColors.goldShadow,
+                                offset: Offset(0, 1),
+                                blurRadius: 2,
+                              ),
+                            ],
                             size: 20.r,
                           ),
                           SizedBox(width: 8.w),
@@ -103,6 +117,13 @@ class MasteryPromptAudioCard extends StatelessWidget {
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
+                                shadows: const [
+                                  Shadow(
+                                    color: AppColors.goldShadow,
+                                    offset: Offset(0, 1),
+                                    blurRadius: 2,
+                                  ),
+                                ],
                               ),
                             ),
                           ),

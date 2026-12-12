@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
 /// Pause-aware arcade speed bar + combo streak + CEFR badge for Mastery.
@@ -124,6 +125,11 @@ class MasterySpeedComboBar extends StatelessWidget {
                   : (remainingFraction < 0.45
                         ? AppColors.amber500
                         : primaryColor);
+              final timerInk = isUrgent
+                  ? AppColors.gameIncorrect
+                  : (isDark
+                        ? AppColors.amber400
+                        : CategoryColors.eliteMasteryDark);
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -154,7 +160,7 @@ class MasterySpeedComboBar extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w800,
-                          color: barColor,
+                          color: timerInk,
                         ),
                       ),
                     ],
@@ -193,6 +199,14 @@ class _MetaPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textColor = isDark
+        ? CategoryColors.accessibleAccent(color, isDark: true)
+        : (color == AppColors.rose500
+              ? AppColors.rose700
+              : (color == AppColors.emerald500
+                    ? AppColors.emerald600
+                    : CategoryColors.eliteMasteryDark));
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
       decoration: BoxDecoration(
@@ -206,7 +220,7 @@ class _MetaPill extends StatelessWidget {
           fontFamily: 'Outfit',
           fontSize: 11.sp,
           fontWeight: FontWeight.w700,
-          color: color,
+          color: textColor,
           letterSpacing: 0.4,
         ),
       ),

@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 
 /// Color-coded reusable arcade keypad for Mastery Speed Spelling.
 ///
@@ -28,11 +31,11 @@ class MasteryReusableKeypad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final firstRowCount = consonantKeys.length > 5
-        ? (consonantKeys.length / 2).ceil()
-        : consonantKeys.length;
-    final topConsonants = consonantKeys.take(firstRowCount).toList();
-    final bottomConsonants = consonantKeys.skip(firstRowCount).toList();
+    final consonantRows = <List<String>>[];
+    for (var start = 0; start < consonantKeys.length; start += 5) {
+      final end = math.min(start + 5, consonantKeys.length);
+      consonantRows.add(consonantKeys.sublist(start, end));
+    }
 
     return Column(
       key: const Key('speed_spelling_reusable_keypad'),
@@ -60,13 +63,9 @@ class MasteryReusableKeypad extends StatelessWidget {
             );
           }),
         ),
-        if (topConsonants.isNotEmpty) ...[
+        for (final row in consonantRows) ...[
           SizedBox(height: 8.h),
-          _buildConsonantRow(topConsonants),
-        ],
-        if (bottomConsonants.isNotEmpty) ...[
-          SizedBox(height: 8.h),
-          _buildConsonantRow(bottomConsonants),
+          _buildConsonantRow(row),
         ],
       ],
     );
@@ -122,7 +121,7 @@ class _ArcadeKey extends StatelessWidget {
         ? primaryColor.withValues(alpha: 0.45)
         : (isDark ? AppColors.slate700 : AppColors.slate300);
     final textColor = isVowel
-        ? (isDark ? Colors.white : primaryColor)
+        ? (isDark ? Colors.white : CategoryColors.eliteMasteryDark)
         : (isDark ? Colors.white : AppColors.slate900);
 
     return Semantics(

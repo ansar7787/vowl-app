@@ -297,7 +297,9 @@ class LearnPatternSpotlight extends StatelessWidget {
                     SizedBox(width: 8.w),
                     Expanded(
                       child: Text(
-                        '${activeGroup.letters} (${activeGroup.sound}): ${activeGroup.note}',
+                        activeGroup.sound.isNotEmpty
+                            ? '${activeGroup.letters} (${activeGroup.sound}): ${activeGroup.note}'
+                            : '${activeGroup.letters}: ${activeGroup.note}',
                         style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 13.sp,

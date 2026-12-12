@@ -86,8 +86,16 @@ void main() {
         final item = SpeedSpellingPracticeItem.fromJson(raw, fallbackLevel: 1);
         final joined = item.soundBeats.map((b) => b.targetChunk).join();
         expect(joined, item.word);
+        final remainingPool = List<String>.from(item.chunkPool);
         for (final beat in item.soundBeats) {
-          expect(item.chunkPool, contains(beat.targetChunk));
+          final matchIdx = remainingPool.indexOf(beat.targetChunk);
+          expect(
+            matchIdx,
+            isNonNegative,
+            reason:
+                'Chunk "${beat.targetChunk}" missing/exhausted in ${item.id}',
+          );
+          remainingPool.removeAt(matchIdx);
         }
       }
     });

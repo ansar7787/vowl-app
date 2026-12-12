@@ -62,7 +62,9 @@ class PracticeChunkPool extends StatelessWidget {
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(
-                    'Cleanly Built: ${item.word} (${item.ipa})',
+                    item.ipa.isNotEmpty
+                        ? 'Cleanly Built: ${item.word} (${item.ipa})'
+                        : 'Cleanly Built: ${item.word}',
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 13.sp,
